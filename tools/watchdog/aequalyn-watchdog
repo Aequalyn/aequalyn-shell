@@ -129,19 +129,28 @@ def enable_qt_screen_fix(env: dict) -> None:
     patched, original = QT_SCREEN_FIX_DIR / name, QT_SCREEN_FIX_DIR / (name + ".orig")
     fixer = Path.home() / ".local/bin/aequalyn-qt-screen-fix"
     system = Path("/usr/lib") / name
-    stale = False
-    if system.is_file():
+    def is_stale() -> bool:
+        if not system.is_file():
+            return False
         try:
-            stale = (not original.is_file() or not patched.is_file()
-                     or hashlib.sha256(original.read_bytes()).digest()
-                     != hashlib.sha256(system.read_bytes()).digest())
+            return (not original.is_file() or not patched.is_file()
+                    or hashlib.sha256(original.read_bytes()).digest()
+                    != hashlib.sha256(system.read_bytes()).digest())
         except OSError:
-            stale = False
-    if fixer.is_file() and stale:
-        try:
-            subprocess.run([str(fixer)], capture_output=True, timeout=30)
-        except (OSError, subprocess.SubprocessError):
-            pass
+            return False
+
+    if is_stale():
+        if fixer.is_file():
+            try:
+                subprocess.run([str(fixer)], capture_output=True, timeout=30)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        if is_stale():
+            # The fixer refused this Qt (it changed the handler): a copy made for
+            # the previous Qt must never load beside the new one, so the shell
+            # goes back to the system library.
+            patched.unlink(missing_ok=True)
+            return
     if not patched.is_file():
         return
     parts = [p for p in env.get("LD_LIBRARY_PATH", "").split(":") if p]
@@ -997,6 +1006,10 @@ class Supervisor:
             ensure_display(env)
             enable_qt_screen_fix(env)
             quiet_wayland_logs(env)
+            # This supervisor restarts a crashed shell. Quickshell's own crash
+            # handler would relaunch it too, as a process outside our watch that
+            # keeps the instance lock, so every later `qs -n` exits at once.
+            env["QS_DISABLE_CRASH_HANDLER"] = "1"
             if unit.kind == "shell":
                 args = [QS_BIN, "-n", "-p", str(CONFIG_DIR)]
             else:
