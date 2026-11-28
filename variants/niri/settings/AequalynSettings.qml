@@ -529,8 +529,8 @@ QtObject {
     property int sensitivity: 0
 
     // ---- Power / idle -----------------------------------------------------
-    // Applied by bin/aequalyn-idle, which writes ~/.config/aequalyn/hypridle.conf and
-    // restarts hypridle. Each action can be turned off independently; a
+    // Applied by aequalyn-idle-niri, which writes the swayidle config and restarts
+    // swayidle. Each action can be turned off independently; a
     // timeout of 0 is treated as "never" too.
     property bool lockEnabled: true
     property int lockMinutes: 5
@@ -741,13 +741,13 @@ QtObject {
         hyprProc.running = true
     }
 
-    // Regenerate ~/.config/aequalyn/hypridle.conf from the power settings and
-    // restart hypridle (it has no live reload).
+    // Regenerate the swayidle config from the power settings and restart swayidle
+    // (it has no live reload).
     function applyIdle() {
         // Absolute path: the Settings UI must keep working even when
         // ~/.local/bin is not on PATH (e.g. a shell started outside the
         // session's autostart environment).
-        idleProc.command = [Quickshell.env("HOME") + "/.local/bin/aequalyn-idle"]
+        idleProc.command = [Quickshell.env("HOME") + "/.local/bin/aequalyn-idle-niri"]
         idleProc.running = true
     }
 
