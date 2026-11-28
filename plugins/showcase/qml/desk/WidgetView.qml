@@ -6,6 +6,7 @@ import "../js/Card.js" as Card
 import "../js/Stage.js" as Stage
 import "../js/Effects.js" as Effects
 import "../js/Draw.js" as D
+import "../js/Schema.js" as Schema
 
 // One widget: its card (painted only when the look changes) and what it shows
 // (painted when that changes: a minute, a second, a new reading).
@@ -23,7 +24,7 @@ Item {
     property real dragY: NaN
     property real dragSize: NaN
 
-    readonly property var cfg: svc ? svc.worn : null
+    readonly property var cfg: svc && svc.worn ? svc.worn : Schema.resolve({})
     readonly property var kind: w ? Kinds.kindOf(w.kind) : null
     readonly property var style: w ? Kinds.styleOf(w) : null
     readonly property var shown: {
@@ -31,8 +32,12 @@ Item {
         if (isFinite(root.dragSize)) { const c = JSON.parse(JSON.stringify(w)); c.size = root.dragSize; return c }
         return w
     }
-    readonly property var colors: cfg && shown ? Look.colorsFor(cfg, svc.wornTheme, shown, index, shown.x / 1000) : null
-    readonly property var box: cfg && shown ? Look.boxOf(cfg, shown, screenK) : ({ w: 10, h: 10, content: { x: 0, y: 0, w: 10, h: 10 }, captionH: 0, card: false })
+    readonly property var colors: shown && svc && svc.wornTheme ? Look.colorsFor(cfg, svc.wornTheme, shown, index, shown.x / 1000) : null
+    readonly property var box: {
+        const b = shown ? Look.boxOf(cfg, shown, screenK) : null
+        return b && isFinite(b.w) && isFinite(b.h) && b.content ? b
+            : ({ w: 10, h: 10, content: { x: 0, y: 0, w: 10, h: 10 }, captionH: 0, card: false })
+    }
 
     width: box.w
     height: box.h
@@ -80,7 +85,7 @@ Item {
         enterDelay.restart()
         enterSafety.restart()
     }
-    readonly property int serial: svc ? svc.appearSerial : 0
+    readonly property int serial: svc && svc.appearSerial !== undefined ? svc.appearSerial : 0
     onSerialChanged: comeIn()
     Component.onCompleted: {
         comeIn()
@@ -97,8 +102,9 @@ Item {
         cfg.frame, cfg.surface, cfg.lines, cfg.ornaments, cfg.cardOpacity, cfg.fill, cfg.pattern, cfg.depth, cfg.radius,
         cfg.border, cfg.borderWidth, cfg.outlineGradient, cfg.outlineGradientTo, colors.bg, colors.accent, colors.ink,
         cfg.pointing, cfg.flatCorners, cfg.railSide, cfg.gradientTo, cfg.gradientDir, cfg.followed, cfg.followedEdge,
-        svc.wornTheme.palette, svc.wornTheme.borders, colors.fg,
-        Math.round(box.w), Math.round(box.h), svc.borderColors, svc.borderAngle])
+        (svc && svc.wornTheme ? svc.wornTheme.palette : ""),
+        (svc && svc.wornTheme ? svc.wornTheme.borders : ""), colors.fg,
+        Math.round(box.w), Math.round(box.h), (svc ? svc.borderColors : ""), (svc ? svc.borderAngle : 0)])
 
     Canvas {
         id: card
@@ -123,17 +129,17 @@ Item {
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 48
-            shadowBlur: root.shadow ? root.shadow.blur : 0
-            shadowColor: root.shadow ? root.shadow.color : "transparent"
-            shadowVerticalOffset: root.shadow ? root.shadow.y : 0
+            shadowBlur: root.shadow && isFinite(root.shadow.blur) ? root.shadow.blur : 0
+            shadowColor: root.shadow && root.shadow.color ? root.shadow.color : "transparent"
+            shadowVerticalOffset: root.shadow && isFinite(root.shadow.y) ? root.shadow.y : 0
             autoPaddingEnabled: true
         }
     }
 
     // ---- what it shows ------------------------------------------------------------------
 
-    readonly property var c: box.content
-    readonly property var now: svc ? svc.now : new Date()
+    readonly property var c: box.content || { x: 0, y: 0, w: 10, h: 10 }
+    readonly property var now: svc && svc.now ? svc.now : new Date()
     readonly property var zoneOffset: w && w.kind === "clock" && w.zone !== "" && svc ? svc.zones.offsetOf(w.zone) : null
     readonly property var t: Stage.timeParts(root.now, root.zoneOffset)
     readonly property bool sweeping: !!(style && style.sweep && cfg && cfg.sweep && w && w.seconds && root.live && root.visible && root.opacity > 0)
@@ -149,7 +155,7 @@ Item {
     // what the widget is showing: when this changes, it is painted again
     readonly property string stamp: {
         if (!w || !style) return ""
-        const tt = root.t
+        const tt = root.t || {}
         if (w.kind === "clock") return tt.y + "-" + tt.doy + " " + tt.h + ":" + tt.m + (root.showsSeconds ? ":" + tt.s : "")
         if (w.kind === "system") return "s" + (svc ? svc.system.serial : 0)
         if (w.kind === "media") return "m" + (svc ? svc.media.serial : 0) + (art.ready ? "a" : "")
@@ -157,7 +163,7 @@ Item {
         return tt.y + "-" + tt.doy + " " + tt.h + ":" + tt.m
     }
     // everything else that changes how it is drawn
-    readonly property string lookKey: !cfg || !colors || !w ? "" : JSON.stringify([w, colors, svc.mainFont, svc.fonts, cfg.weight, svc.fontsReady, Math.round(c.w), Math.round(c.h)])
+    readonly property string lookKey: !svc || !cfg || !colors || !w ? "" : JSON.stringify([w, colors, svc.mainFont, svc.fonts, cfg.weight, svc.fontsReady, Math.round(c.w), Math.round(c.h)])
 
     // Flip and Odometer animate from the digits they showed before
     property var prevTexts: []
@@ -188,7 +194,7 @@ Item {
     readonly property var mediaNow: w && w.kind === "media" && svc ? (svc.media.serial, svc.media.dataFor(w.player)) : null
     readonly property string rawArt: mediaNow && mediaNow.artUrl ? String(mediaNow.artUrl) : ""
     onRawArtChanged: if (rawArt !== "" && svc) svc.covers.ask(rawArt)
-    readonly property string cleanArt: svc ? (svc.covers.done, svc.covers.fileFor(rawArt)) : ""
+    readonly property string cleanArt: svc && svc.covers ? (svc.covers.done, svc.covers.fileFor(rawArt)) : ""
     onCleanArtChanged: takeArt()
     function takeArt() {
         const u = root.cleanArt
@@ -262,9 +268,9 @@ Item {
         layer.effect: MultiEffect {
             shadowEnabled: true
             blurMax: 32
-            shadowBlur: root.shadow ? root.shadow.blur : 0
-            shadowColor: root.shadow ? root.shadow.color : "transparent"
-            shadowVerticalOffset: root.shadow ? root.shadow.y : 0
+            shadowBlur: root.shadow && isFinite(root.shadow.blur) ? root.shadow.blur : 0
+            shadowColor: root.shadow && root.shadow.color ? root.shadow.color : "transparent"
+            shadowVerticalOffset: root.shadow && isFinite(root.shadow.y) ? root.shadow.y : 0
             autoPaddingEnabled: true
         }
     }

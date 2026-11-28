@@ -24,7 +24,7 @@ Rectangle {
     Text {
         anchors.centerIn: parent
         text: "󰹉"
-        color: bar.inked(ink, on ? bar.theme.accentPrimary : bar.theme.textDisabled)
+        color: bar.inked(ink, on ? bar.theme.accentPrimary : bar.theme.textMuted)
         font.pixelSize: 13
         font.family: bar.iconFont
     }

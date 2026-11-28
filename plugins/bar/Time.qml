@@ -16,6 +16,7 @@ Singleton {
   // Guard against the settings singleton not being initialised yet on the
   // very first evaluation (avoids "Unable to assign [undefined] to QString").
   readonly property string timeString: {
+    if (!clock.date) return ""
     const use24 = AequalynSettings.use24h === undefined ? true : AequalynSettings.use24h
     const secs = AequalynSettings.clockSeconds === undefined ? false : AequalynSettings.clockSeconds
     const fmt = use24
@@ -25,6 +26,7 @@ Singleton {
   }
 
   readonly property string dateString: {
+    if (!clock.date) return ""
     Qt.formatDateTime(clock.date, AequalynSettings.clockDateFormat || "ddd MMM d")
   }
 
