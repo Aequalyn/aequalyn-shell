@@ -82,7 +82,7 @@ Item {
     property bool layerBlur: false
     Binding on layerBlur {
         when: !bd.shown
-        value: bd.kind === "instant" && !bd.preview && Quickshell.env("AEQUALYN_COMPOSITOR") !== "niri"
+        value: false // niri has no compositor blur rules; use the painted backdrop
         restoreMode: Binding.RestoreNone
     }
     function layerName(name) { return (layerBlur ? "aequalyn-panel-" : "aequalyn_panel_") + name; }

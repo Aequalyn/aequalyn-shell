@@ -125,8 +125,7 @@ Item {
     FileView {
         id: borderLua
         printErrors: false                  // rewritten whole on every theme switch
-        path: Quickshell.env("AEQUALYN_COMPOSITOR") === "niri" ? ""
-            : (Quickshell.env("XDG_CONFIG_HOME") || (Quickshell.env("HOME") + "/.config")) + "/hypr/aequalyn/colors.lua"
+        path: "" // niri has no Hyprland border lua
         watchChanges: true
         onFileChanged: reload()
         onLoaded: root.luaBorder = Theme.parseBorder(root.fileText(borderLua))

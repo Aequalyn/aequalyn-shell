@@ -41,11 +41,9 @@ Item {
                                    plugins: rows })
         }
 
-        // Hyprland's monitors, workspaces and windows, read again as at the start: after its
-        // titlebar plugin was loaded they are numbered anew
+        // Re-read niri's monitors, workspaces and windows after a reconnect.
         function resync(): string {
-            if (Quickshell.env("AEQUALYN_COMPOSITOR") === "niri") return NiriService.resync()
-            return "niri: no Hyprland to resync"
+            return NiriService.resync()
         }
 
         // turn a plugin off the same way the Plugins page does: the loader

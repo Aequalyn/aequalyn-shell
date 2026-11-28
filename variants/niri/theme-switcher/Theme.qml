@@ -342,7 +342,6 @@ Singleton {
     // niri has no Lua border config: write the included KDL file from the
     // active theme palette so border/focus colours follow theme changes.
     function applyNiriBorders(t) {
-        if (Quickshell.env("AEQUALYN_COMPOSITOR") !== "niri") return;
         const dir = (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config")
             + "/niri/aequalyn";
         const active = String(t.accentPrimary || "#89b4fa").slice(0, 7);

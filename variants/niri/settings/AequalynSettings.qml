@@ -558,9 +558,7 @@ QtObject {
         if (!/^[a-z0-9-]+$/.test(String(name))) return
         root.lockStyle = name
         root.save()
-        if (Quickshell.env("AEQUALYN_COMPOSITOR") === "niri") return
-        root.lockStyleProc.command = [Quickshell.env("HOME") + "/.local/bin/aequalyn-lockscreen", "apply", name]
-        root.lockStyleProc.running = true
+        // hyprlock designs do not exist on niri; the shell lock plugin is used.
     }
     property Process lockStyleProc: Process { running: false }
 
@@ -738,8 +736,8 @@ QtObject {
     }
 
     function applyHyprland() {
-        const niri = Quickshell.env("AEQUALYN_COMPOSITOR") === "niri";
-        hyprProc.command = niri ? ["aequalyn-niri-apply"] : ["aequalyn-hypr-apply"];
+        // Name kept for API compatibility; on niri it renders the KDL look.
+        hyprProc.command = ["aequalyn-niri-apply"];
         hyprProc.running = true
     }
 
@@ -839,8 +837,7 @@ QtObject {
         }
         root.rawSettings = d
         const a = d.appearance || {}
-        const compositor = Quickshell.env("AEQUALYN_COMPOSITOR") === "niri" ? "niri" : "hyprland";
-        const h = d[compositor] || d.hyprland || {}
+        const h = d.niri || d.hyprland || {}
         const p = d.power || {}
         const dk = d.dock || {}
         const w = d.wifi || {}

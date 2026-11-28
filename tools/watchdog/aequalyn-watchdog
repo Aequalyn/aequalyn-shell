@@ -82,6 +82,73 @@ LOCK_FILE = RUNTIME / "aequalyn-watchdog.lock"
 # written by `stop`: a deliberate stop must stick (the shell's Watchdog.qml
 # would otherwise restart the supervisor two minutes later)
 STOP_MARKER = RUNTIME / "aequalyn-watchdog.stopped"
+
+
+def ensure_display(env: dict) -> None:
+    # The shell's file daemon starts apps with its own environment. If this
+    # supervisor was started before niri found xwayland-satellite, that
+    # environment has no DISPLAY, so an X11 app like VLC falls back to its CLI
+    # ("no suitable interface module") while nautilus, spawned by niri, works.
+    # niri exports the display into the user bus activation environment; use
+    # that when the supervisor itself did not inherit one.
+    if env.get("DISPLAY"):
+        return
+    try:
+        out = subprocess.run(["systemctl", "--user", "show-environment"],
+                             capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.SubprocessError):
+        return
+    for line in out.splitlines():
+        if line.startswith("DISPLAY="):
+            env["DISPLAY"] = line.split("=", 1)[1]
+            return
+
+
+QT_SCREEN_FIX_DIR = Path.home() / ".local/lib/aequalyn-qtfix"
+
+# Qt 6.12 also segfaults in QWaylandSurface::surface_enter()'s debug path when
+# niri sends an enter event for a stale output: it logs through qt.qpa.wayland,
+# and that cold path dereferences a null wl_output. Disabling that logging
+# category skips the crash without changing any rendering behaviour.
+WAYLAND_LOG_RULE = "qt.qpa.wayland=false"
+
+
+def quiet_wayland_logs(env: dict) -> None:
+    rules = [r for r in env.get("QT_LOGGING_RULES", "").split(",") if r]
+    if WAYLAND_LOG_RULE not in rules:
+        env["QT_LOGGING_RULES"] = ",".join([*rules, WAYLAND_LOG_RULE])
+
+
+def enable_qt_screen_fix(env: dict) -> None:
+    # Qt 6.12 can segfault in QWaylandWindow::handleScreensChanged() when niri
+    # reconfigures an output (theme/wallpaper changes rewrite an included KDL
+    # file). A patched libQt6WaylandClient in this directory makes that handler
+    # a no-op; keep the fix ahead of the system library only for our own
+    # quickshell processes, never for the rest of the session.
+    name = "libQt6WaylandClient.so.6"
+    patched, original = QT_SCREEN_FIX_DIR / name, QT_SCREEN_FIX_DIR / (name + ".orig")
+    fixer = Path.home() / ".local/bin/aequalyn-qt-screen-fix"
+    system = Path("/usr/lib") / name
+    stale = False
+    if system.is_file():
+        try:
+            stale = (not original.is_file() or not patched.is_file()
+                     or hashlib.sha256(original.read_bytes()).digest()
+                     != hashlib.sha256(system.read_bytes()).digest())
+        except OSError:
+            stale = False
+    if fixer.is_file() and stale:
+        try:
+            subprocess.run([str(fixer)], capture_output=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            pass
+    if not patched.is_file():
+        return
+    parts = [p for p in env.get("LD_LIBRARY_PATH", "").split(":") if p]
+    if str(QT_SCREEN_FIX_DIR) not in parts:
+        env["LD_LIBRARY_PATH"] = ":".join([str(QT_SCREEN_FIX_DIR), *parts])
+
+
 PLUGINS_JS = CONFIG_DIR / "Plugins.js"
 AEQUALYN_SETTINGS_QML = CONFIG_DIR / "settings" / "AequalynSettings.qml"
 STORE_DIR = Path(os.environ.get("AEQUALYN_STORE_DIR")
@@ -127,7 +194,9 @@ HOST_LINKS = ["plugins", "settings", "style", "assets", "theme-switcher", "defau
 HOST_ROOT_FILES = sorted(p.name for p in (CONFIG_DIR).glob("*.js"))
 
 DEFAULTS = {
-    "shellRamMb": 2048,          # the shell as a whole (it was ~600 MB in use)
+    # the shell idles ~600-900 MB, but Store's icon/list refresh peaks around
+    # 2.3 GB; a 2 GB budget made opening Store look like a leak/restart
+    "shellRamMb": 3072,
     "pluginRamMb": 256,         # per sandboxed plugin process: a bare host
                                 # instance idles at ~150 MiB RSS (resident
                                 # shared Qt pages count per process), so the
@@ -924,13 +993,15 @@ class Supervisor:
                 return
         logf = open(LOGS_DIR / f"{unit.name}.log", "ab", buffering=0)
         try:
+            env = dict(os.environ)
+            ensure_display(env)
+            enable_qt_screen_fix(env)
+            quiet_wayland_logs(env)
             if unit.kind == "shell":
                 args = [QS_BIN, "-n", "-p", str(CONFIG_DIR)]
-                env = dict(os.environ)
             else:
                 host = ensure_host_dir(unit.name)
                 args = [QS_BIN, "-n", "-p", str(host)]
-                env = dict(os.environ)
                 env["AEQUALYN_PLUGIN_ID"] = unit.name
                 env["AEQUALYN_PLUGIN_SOURCE"] = unit.source
                 # each host registers with the portals as itself, instead of
@@ -1077,11 +1148,20 @@ class Supervisor:
             if not pid:
                 continue
             try:
+                # Always address the exact process: a variant shell (e.g.
+                # ~/.config/quickshell-niri) is not Quickshell's "default"
+                # config, so a bare `qs ipc call` would ping nothing.
                 if unit.kind == "shell":
-                    args = [QS_BIN, "ipc", "call", "watchdog", "ping"]
+                    args = [QS_BIN, "ipc", "--pid", str(pid), "call", "watchdog", "ping"]
                 else:
                     args = [QS_BIN, "ipc", "--pid", str(pid), "call", "sandbox", "ping"]
-                r = subprocess.run(args, capture_output=True, text=True, timeout=timeout)
+                # Instance selection via --pid excludes config selection; a
+                # QS_CONFIG_PATH inherited from the compositor makes `qs ipc`
+                # reject --pid outright.
+                env = dict(os.environ)
+                env.pop("QS_CONFIG_PATH", None)
+                env.pop("QS_CONFIG_NAME", None)
+                r = subprocess.run(args, capture_output=True, text=True, timeout=timeout, env=env)
                 ok = r.returncode == 0 and "ok" in (r.stdout or "")
             except subprocess.TimeoutExpired:
                 ok = False
