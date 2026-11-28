@@ -5,7 +5,7 @@ the bar, up to 16 docks, the control center, the Store, the lock screen, launche
 notifications, Aequalyn FM, Showcase desktop widgets and more than forty plugins, each on or
 off at once.
 
-![The desktop](docs/screenshots/desktop.jpg)
+![The desktop](common/docs/screenshots/desktop.jpg)
 
 Installed to `~/.config/quickshell` by [aequalyn](https://github.com/Aequalyn/aequalyn)'s
 `install.sh`, which also provides the `aequalyn-*` commands the shell calls.
@@ -41,11 +41,11 @@ See `PORTING.md` before changing a compositor-facing file.
 
 | Home | Bar | Dock |
 | --- | --- | --- |
-| ![](docs/screenshots/control-center.jpg) | ![](docs/screenshots/control-center-bar.jpg) | ![](docs/screenshots/control-center-dock.jpg) |
+| ![](common/docs/screenshots/control-center.jpg) | ![](common/docs/screenshots/control-center-bar.jpg) | ![](common/docs/screenshots/control-center-dock.jpg) |
 | **Theme** | **Arranging windows** | **Window look** |
-| ![](docs/screenshots/control-center-theme.jpg) | ![](docs/screenshots/control-center-layouts.jpg) | ![](docs/screenshots/control-center-windows.jpg) |
+| ![](common/docs/screenshots/control-center-theme.jpg) | ![](common/docs/screenshots/control-center-layouts.jpg) | ![](common/docs/screenshots/control-center-windows.jpg) |
 | **Plugins** | **Login screen** | |
-| ![](docs/screenshots/control-center-plugins.jpg) | ![](docs/screenshots/control-center-login.jpg) | |
+| ![](common/docs/screenshots/control-center-plugins.jpg) | ![](common/docs/screenshots/control-center-login.jpg) | |
 
 ## Themes and wallpapers
 
@@ -55,11 +55,11 @@ grid, filmstrip, radial, list and spotlight.
 
 | Grid | List | Radial |
 | --- | --- | --- |
-| ![](docs/screenshots/picker-themes-grid.jpg) | ![](docs/screenshots/picker-themes-list.jpg) | ![](docs/screenshots/picker-themes-radial.jpg) |
+| ![](common/docs/screenshots/picker-themes-grid.jpg) | ![](common/docs/screenshots/picker-themes-list.jpg) | ![](common/docs/screenshots/picker-themes-radial.jpg) |
 | **Showcase** | **Slices** | **Filmstrip** |
-| ![](docs/screenshots/picker-wallpapers-showcase.jpg) | ![](docs/screenshots/picker-wallpapers-slices.jpg) | ![](docs/screenshots/picker-wallpapers-filmstrip.jpg) |
+| ![](common/docs/screenshots/picker-wallpapers-showcase.jpg) | ![](common/docs/screenshots/picker-wallpapers-slices.jpg) | ![](common/docs/screenshots/picker-wallpapers-filmstrip.jpg) |
 
-![Spotlight, over the whole screen](docs/screenshots/picker-wallpapers.jpg)
+![Spotlight, over the whole screen](common/docs/screenshots/picker-wallpapers.jpg)
 
 ## Bar and docks
 
@@ -71,7 +71,7 @@ Right-click any dock for its settings.
 
 | Battery | Clipboard |
 | --- | --- |
-| ![](docs/screenshots/quick-panel-battery.jpg) | ![](docs/screenshots/quick-panel-clipscape.jpg) |
+| ![](common/docs/screenshots/quick-panel-battery.jpg) | ![](common/docs/screenshots/quick-panel-clipscape.jpg) |
 
 **Quick looks** change the bar, the docks, the lock screen, the login screen, the cursor
 (`Super + Ctrl + C`), Showcase's widgets (`Super + Ctrl + W`) and one look for all of them
@@ -79,9 +79,9 @@ Right-click any dock for its settings.
 
 | Bar · `Super + Ctrl + B` | Docks · `Super + Ctrl + D` |
 | --- | --- |
-| ![](docs/screenshots/quick-looks-bar.jpg) | ![](docs/screenshots/quick-looks-dock.jpg) |
+| ![](common/docs/screenshots/quick-looks-bar.jpg) | ![](common/docs/screenshots/quick-looks-dock.jpg) |
 | **Lock screen · `Super + Ctrl + K`** | **Login screen · `Super + Ctrl + G`** |
-| ![](docs/screenshots/quick-looks-lock.jpg) | ![](docs/screenshots/quick-looks-login.jpg) |
+| ![](common/docs/screenshots/quick-looks-lock.jpg) | ![](common/docs/screenshots/quick-looks-login.jpg) |
 
 Settings: `settings.json` → `barStyle` (checked by `style/BarLooks.js`), and
 `~/.config/aequalyn/docks.json`.
@@ -96,20 +96,20 @@ its `plugin.json`). `Super + I` and `Super + R` choose what to install and remov
 
 | Plugins | Market |
 | --- | --- |
-| ![](docs/screenshots/store-plugins.jpg) | ![](docs/screenshots/store-market.jpg) |
+| ![](common/docs/screenshots/store-plugins.jpg) | ![](common/docs/screenshots/store-market.jpg) |
 
 ## Lock screen
 
 Thirty designs, set on the Lock and sleep page or with `Super + Ctrl + K`; `Super + Ctrl +
 Shift + L` locks.
 
-![](docs/screenshots/lock-screen.jpg)
+![](common/docs/screenshots/lock-screen.jpg)
 
 ## Aequalyn FM
 
 `Super + Alt + F` — the file manager, and the open and save dialogs of every app.
 
-![](docs/screenshots/files.jpg)
+![](common/docs/screenshots/files.jpg)
 
 ### Keys
 
