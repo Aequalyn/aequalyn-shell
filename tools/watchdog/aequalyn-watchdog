@@ -882,10 +882,21 @@ class Supervisor:
 
     def shell_ipc(self, args: list[str], timeout: float | None = 8) -> str | None:
         """Call the running shell's watchdog IPC target; None if it did not
-        answer (down, starting, or hung)."""
+        answer (down, starting, or hung).
+
+        `qs ipc` picks the instance by config path and by display. The shell may
+        be running from the niri config (quickshell-niri) while this daemon was
+        started from a launcher with no WAYLAND_DISPLAY at all; without both
+        flags the call goes to the nonexistent "default" config and the
+        escalation window can never open.
+        """
+        cmd = [QS_BIN, "ipc", "--any-display", "--path", str(CONFIG_DIR),
+               "call", "watchdog", *args]
+        env = dict(os.environ)
+        env.pop("QS_CONFIG_NAME", None)   # --path already selects the config
+        env.pop("QS_CONFIG_PATH", None)
         try:
-            r = subprocess.run([QS_BIN, "ipc", "call", "watchdog", *args],
-                               capture_output=True, text=True, timeout=timeout)
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, env=env)
             if r.returncode == 0:
                 return (r.stdout or "").strip() or ""
             return None
