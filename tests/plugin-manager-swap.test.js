@@ -1,7 +1,7 @@
 const fs = require("fs");
 const path = require("path");
 const root = path.resolve(__dirname, "..");
-function read(p) { return fs.readFileSync(path.join(root, p), "utf8"); }
+function read(p) { return fs.readFileSync(path.join(root, "variants/hyprland", p), "utf8"); }
 let pass = 0, fail = 0;
 function ok(cond, msg) { if (cond) { pass++; console.log("ok - " + msg); } else { fail++; console.log("not ok - " + msg); } }
 

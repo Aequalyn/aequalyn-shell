@@ -8,16 +8,17 @@ const path = require("path");
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
 const root = path.join(__dirname, "..");
-const here = f => path.join(root, f);
+const here = f => path.join(root, "variants/hyprland", f);
 const read = f => fs.readFileSync(here(f), "utf8");
 const lists = read("plugins/installMenu/InstallLists.qml");
 const menu = read("plugins/installMenu/InstallMenu.qml");
 const binds = read("plugins/keybinds/js/Binds.js");
 // the core checkout beside this one
-const core = ["../aequalyn-fix", "../aequalyn"].find(d => fs.existsSync(here(d + "/migrations/20261122-6.sh")));
-const keys = read(core + "/config/hypr/keybinds.lua");
-const installMigration = read(core + "/migrations/20261122-5.sh");
-const removeMigration = read(core + "/migrations/20261122-6.sh");
+const core = ["../aequalyn-fix", "../aequalyn"].find(d => fs.existsSync(path.join(root, d, "migrations/20261122-6.sh")));
+const coreRead = f => fs.readFileSync(path.join(root, f), "utf8");
+const keys = coreRead(core + "/config/hypr/keybinds.lua");
+const installMigration = coreRead(core + "/migrations/20261122-5.sh");
+const removeMigration = coreRead(core + "/migrations/20261122-6.sh");
 
 for (const marker of [
     "readonly property var categoryRows",

@@ -9,10 +9,10 @@ const path = require("path");
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
 const root = path.join(__dirname, "..");
-const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const read = f => fs.readFileSync(path.join(root, "variants/hyprland", f), "utf8");
 
 const bridge = read("plugins/kit/SandboxSettings.qml");
-const host = read("tools/watchdog/host/shell.qml");
+const host = read("../../tools/watchdog/host/shell.qml");
 const page = read("settings/center/PluginSettings.qml");
 const quick = read("plugins/bar/widgets/BrightnessQuick.qml");
 const kit = read("plugins/kit/qmldir");

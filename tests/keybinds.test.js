@@ -6,7 +6,7 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const load = require("./jsload.js");
-const B = load(path.join(__dirname, "../plugins/keybinds/js/Binds.js"));
+const B = load(path.join(__dirname, "../variants/hyprland/plugins/keybinds/js/Binds.js"));
 
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
@@ -275,7 +275,7 @@ ok(Empty.text.indexOf("hl.bind") >= 0 && Empty.text.indexOf('pcall(hl.unbind, "S
 
 // Super + T and Super + W call atelier, so an install saved before atelier existed
 // must gain the plugin once; otherwise both keys are silently dead.
-const settings = fs.readFileSync(path.join(__dirname, "../settings/AequalynSettings.qml"), "utf8");
+const settings = fs.readFileSync(path.join(__dirname, "../variants/hyprland/settings/AequalynSettings.qml"), "utf8");
 ok(/readonly property var newPlugins: \[[^\]]*"atelier"/.test(settings),
     "existing installs gain the theme and wallpaper picker once");
 

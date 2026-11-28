@@ -10,6 +10,23 @@ off at once.
 Installed to `~/.config/quickshell` by [aequalyn](https://github.com/Aequalyn/aequalyn)'s
 `install.sh`, which also provides the `aequalyn-*` commands the shell calls.
 
+## Two compositor variants
+
+The shell ships two standalone trees: `variants/hyprland/` and `variants/niri/`.
+They are authored separately — there is no patch step and no runtime `if compositor`
+branching inside a variant. Both are installed side by side at
+`~/.config/quickshell` and `~/.config/quickshell-niri`; the SDDM session entry
+chooses which one QuickShell loads.
+
+User preferences (theme, wallpaper, bar style, dock, plugins) are shared in
+`~/.config/aequalyn/settings.json`. Before a session starts,
+`aequalyn-theme-resolve` filters those preferences through the chosen variant's
+`theme-contract.json`, drops details the compositor cannot honour with a warning,
+and validates the generated compositor config (rolling back to the last good set
+on failure). A read-only shared view is written to `~/.config/aequalyn/user.json`.
+
+See `PORTING.md` before changing a compositor-facing file.
+
 ## Control center
 
 `Super + ,` — every setting, and a search over all of them (`Ctrl + K`).

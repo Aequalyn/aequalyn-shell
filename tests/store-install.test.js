@@ -7,8 +7,8 @@ const path = require("path");
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
 const root = path.join(__dirname, "..");
-const store = fs.readFileSync(path.join(root, "plugins/store/Store.qml"), "utf8");
-const menu = fs.readFileSync(path.join(root, "plugins/installMenu/InstallMenu.qml"), "utf8");
+const store = fs.readFileSync(path.join(root, "variants/hyprland/plugins/store/Store.qml"), "utf8");
+const menu = fs.readFileSync(path.join(root, "variants/hyprland/plugins/installMenu/InstallMenu.qml"), "utf8");
 
 for (const marker of [
     'import "root:/plugins/installMenu/InstallOptions.js" as InstallOptions',
@@ -135,11 +135,11 @@ for (const word of ["omarchy", "omaudix", "baroque", "multi-docks", "qempexe"]) 
 }
 
 const load = require("./jsload.js");
-const icons = load(path.join(root, "plugins/store/AppIcons.js"));
-const menuOptions = load(path.join(root, "plugins/installMenu/InstallOptions.js"));
+const icons = load(path.join(root, "variants/hyprland/plugins/store/AppIcons.js"));
+const menuOptions = load(path.join(root, "variants/hyprland/plugins/installMenu/InstallOptions.js"));
 ok(icons.names.length > 4000, "the icon snapshot is complete");
 const appChoices = menuOptions.options.filter(o => o.cmd && o.cmd[0] === "qs" && o.cmd[4] === "package");
-const meta = load(path.join(root, "plugins/store/AppMeta.js"));
+const meta = load(path.join(root, "variants/hyprland/plugins/store/AppMeta.js"));
 ok(Object.keys(meta.about).length === appChoices.length,
     "every curated app has a real description");
 ok(Object.keys(meta.icon).length > 140, "most curated apps have a publisher icon");

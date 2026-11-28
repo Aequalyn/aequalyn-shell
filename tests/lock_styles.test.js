@@ -4,7 +4,7 @@ const fs = require("fs");
 const path = require("path");
 
 const root = path.join(__dirname, "..");
-const read = p => fs.readFileSync(path.join(root, p), "utf8");
+const read = p => fs.readFileSync(path.join(root, "variants/hyprland", p), "utf8");
 
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
@@ -19,7 +19,7 @@ const lockView = read("plugins/lock/LockView.qml");
 const lockService = read("plugins/lock/LockService.qml");
 const lockQml = read("plugins/lock/Lock.qml");
 const sleepPage = read("settings/center/pages/Sleep.qml");
-const designs = require("./jsload.js")(path.join(root, "settings/center/LockDesigns.js")).list;
+const designs = require("./jsload.js")(path.join(root, "variants/hyprland/settings/center/LockDesigns.js")).list;
 
 // LockView interface
 ok(/property bool use24h/.test(lockView), "LockView exposes use24h");

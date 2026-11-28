@@ -3,7 +3,7 @@
 const assert = require("assert");
 const path = require("path");
 const load = require("./jsload.js");
-const S = p => path.join(__dirname, "../style", p);
+const S = p => path.join(__dirname, "../variants/hyprland/style", p);
 const Looks = load(S("AequalynLooks.js"));
 const Bar = load(S("BarLooks.js"));
 const Style = load(S("Style.js"));

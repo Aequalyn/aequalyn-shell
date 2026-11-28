@@ -1,0 +1,42 @@
+// Aequalyn integration for niri. Include this from ~/.config/niri/config.kdl.
+// This file is shipped by the niri shell variant and is identical on every
+// install. Machine-specific details (outputs, cursor, look, colours, keys and
+// the shell config path) are generated into the included files below by
+// aequalyn-theme-resolve and the variant helpers — never edited here.
+include optional=true "aequalyn/env.kdl"
+include optional=true "aequalyn/look.kdl"
+include optional=true "aequalyn/colors.kdl"
+include optional=true "aequalyn/keys.kdl"
+include optional=true "aequalyn/user-keys.kdl"
+include optional=true "aequalyn/outputs.kdl"
+include optional=true "aequalyn/cursor.kdl"
+
+environment {
+    QT_QPA_PLATFORMTHEME "gtk3"
+    AEQUALYN_COMPOSITOR "niri"
+}
+
+prefer-no-csd
+
+// Start the Aequalyn session (shell, wallpaper, keyring, portals, polkit, idle).
+// aequalyn-session-start resolves the shell config dir through
+// aequalyn-compositor, so no absolute path is baked into this file.
+spawn-sh-at-startup "bash $HOME/.local/bin/aequalyn-session-start"
+
+// Aequalyn FM dialogs float instead of tiling into a column.
+window-rule {
+    match title=" — Aequalyn FM$"
+    open-floating true
+}
+
+// Nautilus restores a maximized state from its own session, which looks like a
+// full-screen window on niri. Keep it tiled at half the monitor instead.
+window-rule {
+    match app-id="org.gnome.Nautilus"
+    open-maximized false
+    open-maximized-to-edges false
+    open-fullscreen false
+    open-floating false
+    tiled-state true
+    default-column-width { proportion 0.5; }
+}

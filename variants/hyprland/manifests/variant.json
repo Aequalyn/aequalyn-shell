@@ -1,0 +1,16 @@
+{
+  "id": "hyprland",
+  "label": "Aequalyn (Hyprland)",
+  "configDir": "~/.config/quickshell",
+  "dataDir": "~/.config/aequalyn/hyprland",
+  "sessionEntry": "aequalyn.desktop",
+  "shellWrapper": "aequalyn-shell-hyprland",
+  "compositorConfig": "~/.config/hypr/hyprland.lua",
+  "packages": ["hyprland", "hyprlock", "hypridle", "xdg-desktop-portal-hyprland"],
+  "capabilities": [
+    "bar", "dock", "launcher", "notifications", "lock", "settings", "store",
+    "custom-layouts", "snap", "night-light-shader", "plume-cursor", "monitor-live-apply",
+    "hyprbars", "hyprcursor", "lock-designs"
+  ],
+  "themeContract": "theme-contract.json"
+}

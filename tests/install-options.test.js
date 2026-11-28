@@ -4,8 +4,8 @@
 const assert = require("assert");
 const path = require("path");
 const load = require("./jsload.js");
-const O = load(path.join(__dirname, "../plugins/installMenu/InstallOptions.js"));
-const PackageIds = load(path.join(__dirname, "../plugins/store/PackageIds.js"));
+const O = load(path.join(__dirname, "../variants/hyprland/plugins/installMenu/InstallOptions.js"));
+const PackageIds = load(path.join(__dirname, "../variants/hyprland/plugins/store/PackageIds.js"));
 
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };

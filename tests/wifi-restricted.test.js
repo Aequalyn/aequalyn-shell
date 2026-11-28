@@ -9,7 +9,7 @@ const cp = require("child_process");
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
 const root = path.join(__dirname, "..");
-const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const read = f => fs.readFileSync(path.join(root, "variants/hyprland", f), "utf8");
 
 const settings = read("settings/AequalynSettings.qml");
 const service = read("plugins/wifi/WifiService.qml");
@@ -70,7 +70,7 @@ for (const marker of [
 // -- the helper itself -------------------------------------------------------
 const helper = path.join(root, "tools/wifi/aequalyn-wifi-eap");
 ok((fs.statSync(helper).mode & 0o111) !== 0, "the EAP helper is executable");
-const source = read("tools/wifi/aequalyn-wifi-eap");
+const source = read("../../tools/wifi/aequalyn-wifi-eap");
 ok(source.includes("add_and_activate_connection_async"), "profile is added and activated in one call");
 ok(source.includes("sys.stdin.read"), "credentials come from stdin");
 ok(!source.includes("subprocess"), "the helper never spawns nmcli with a password");

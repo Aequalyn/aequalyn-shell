@@ -1,0 +1,15 @@
+{
+  "id": "niri",
+  "label": "Aequalyn (niri)",
+  "configDir": "~/.config/quickshell-niri",
+  "dataDir": "~/.config/aequalyn/niri",
+  "sessionEntry": "aequalyn-niri.desktop",
+  "shellWrapper": "aequalyn-shell-niri",
+  "compositorConfig": "~/.config/niri/config.kdl",
+  "packages": ["niri", "xwayland-satellite", "swaylock", "swayidle", "xdg-desktop-portal-gtk", "xdg-desktop-portal-gnome"],
+  "capabilities": [
+    "bar", "dock", "launcher", "notifications", "lock", "settings", "store",
+    "niri-workspaces", "column-arrangement", "keybinds", "monitor-config"
+  ],
+  "themeContract": "theme-contract.json"
+}

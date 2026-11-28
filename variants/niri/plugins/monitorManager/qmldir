@@ -1,0 +1,10 @@
+singleton MonitorServiceNiri 1.0 MonitorServiceNiri.qml
+MonitorMap 1.0 MonitorMap.qml
+BrightnessControl 1.0 BrightnessControl.qml
+DefaultTheme 1.0 DefaultTheme.qml
+Divider 1.0 Divider.qml
+IconButton 1.0 IconButton.qml
+MonitorCanvas 1.0 MonitorCanvas.qml
+MonitorPanel 1.0 MonitorPanel.qml
+MonitorTile 1.0 MonitorTile.qml
+MonitorUtils 1.0 MonitorUtils.qml

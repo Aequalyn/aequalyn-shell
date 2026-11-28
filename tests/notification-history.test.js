@@ -8,10 +8,10 @@ const load = require("./jsload.js");
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
 const root = path.join(__dirname, "..");
-const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const read = f => fs.readFileSync(path.join(root, "variants/hyprland", f), "utf8");
 
 // -- pure model -------------------------------------------------------------
-const H = load(path.join(root, "plugins/notifications/js/History.js"));
+const H = load(path.join(root, "variants/hyprland/plugins/notifications/js/History.js"));
 const e = H.entry({ id: 7, summary: "Build failed", body: "unit tests", appName: "kitty",
                     appIcon: "", image: "", urgency: 2 }, 3, false);
 ok(e.summary === "Build failed" && e.body === "unit tests" && e.appName === "kitty", "entry snapshots the fields");

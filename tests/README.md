@@ -45,7 +45,7 @@ Two extra static checks are worth running after editing QML or generated data:
 
 ```sh
 python3 tools/cc-index.py --check   # Settings search index is up to date
-timeout 8 quickshell -p ./shell.qml # config loads without QML type/binding errors
+for v in hyprland niri; do timeout 8 qs -p "variants/$v"; done # both configs load
 ```
 
 ## Live-session harness

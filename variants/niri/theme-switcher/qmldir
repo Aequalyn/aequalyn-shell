@@ -1,0 +1,5 @@
+module qstheme_switcher
+
+DefaultTheme 1.0 DefaultTheme.qml
+singleton Theme 1.0 Theme.qml
+ThemeSwitcher 1.0 ThemeSwitcher.qml

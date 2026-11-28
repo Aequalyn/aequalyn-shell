@@ -9,7 +9,7 @@ const cp = require("child_process");
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
 const root = path.join(__dirname, "..");
-const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const read = f => fs.readFileSync(path.join(root, "variants/hyprland", f), "utf8");
 
 const page = read("settings/center/pages/Wifi.qml");
 const service = read("plugins/wifi/WifiService.qml");
@@ -44,7 +44,7 @@ for (const marker of [
 
 const secrets = path.join(root, "tools/wifi/aequalyn-wifi-secrets");
 ok((fs.statSync(secrets).mode & 0o111) !== 0, "the secrets helper is executable");
-const secretsSrc = read("tools/wifi/aequalyn-wifi-secrets");
+const secretsSrc = read("../../tools/wifi/aequalyn-wifi-secrets");
 for (const marker of [
     "SUDO_USER",
     "wifi-reveal.json",
@@ -82,7 +82,7 @@ const speed = path.join(root, "tools/wifi/aequalyn-wifi-speed");
 ok((fs.statSync(speed).mode & 0o111) !== 0, "the speed helper is executable");
 r = cp.spawnSync("python3", [speed, "--self-test"], { encoding: "utf8", timeout: 10000 });
 ok(r.status === 0 && JSON.parse(r.stdout).selfTest === true, "speed helper self-test passes");
-const speedSrc = read("tools/wifi/aequalyn-wifi-speed");
+const speedSrc = read("../../tools/wifi/aequalyn-wifi-speed");
 for (const marker of [
     "https://api.fast.com/netflix/speedtest/v2",
     'RANGE = "/range/0-26214400"',

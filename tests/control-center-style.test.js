@@ -8,7 +8,7 @@ const path = require("path");
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
 const root = path.join(__dirname, "..");
-const read = f => fs.readFileSync(path.join(root, f), "utf8");
+const read = f => fs.readFileSync(path.join(root, "variants/hyprland", f), "utf8");
 const page = read("settings/center/pages/Clipboard.qml");
 const store = read("plugins/store/Store.qml");
 const shellPage = read("settings/center/CcPage.qml");
