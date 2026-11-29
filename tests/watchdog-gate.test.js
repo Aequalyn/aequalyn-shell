@@ -27,7 +27,8 @@ def ready():
     except Exception: return 0
 if sys.argv[1] == "ipc":
     if not ready(): sys.exit(1)
-    fn, args = sys.argv[4], sys.argv[5:]
+    i = sys.argv.index("call")
+    fn, args = sys.argv[i + 2], sys.argv[i + 3:]
     if fn == "escalationRequest":
         d = json.loads(args[0]); d["shell"] = ready()
         open(T + "/asked", "a").write(json.dumps(d) + "\\n")

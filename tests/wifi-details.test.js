@@ -101,7 +101,8 @@ if (fs.existsSync(installer)) {
 if (fs.existsSync(apply)) {
     const text = fs.readFileSync(apply, "utf8");
     for (const f of ["aequalyn-wifi-speed", "aequalyn-wifi-secrets"])
-        ok(text.includes(f), "the ISO installer ships " + f);
+        // every aequalyn-* helper under the shell tools is linked by one loop
+        ok(text.includes(f) || /quickshell\*\/tools -type f -name 'aequalyn-\*'/.test(text), "the ISO installer ships " + f);
 }
 
 console.log("wifi-details: " + n + " checks passed");

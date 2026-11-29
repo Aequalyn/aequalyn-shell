@@ -102,6 +102,6 @@ const apply = path.join(path.dirname(root), "aequalyn-installer/lib/apply.sh");
 if (fs.existsSync(installer))
     ok(fs.readFileSync(installer, "utf8").includes("aequalyn-wifi-eap"), "install.sh links the helper");
 if (fs.existsSync(apply))
-    ok(fs.readFileSync(apply, "utf8").includes("aequalyn-wifi-eap"), "the ISO installer links the helper");
+    ok(((text) => text.includes("aequalyn-wifi-eap") || /quickshell\*\/tools -type f -name 'aequalyn-\*'/.test(text))(fs.readFileSync(apply, "utf8")), "the ISO installer links the helper");
 
 console.log("wifi-restricted: " + n + " checks passed");
