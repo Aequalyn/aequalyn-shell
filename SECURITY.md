@@ -35,7 +35,10 @@ needs privileges.
 - Caller pinned by `SO_PEERCRED` + `/proc` ancestors.
 - Escalation window names the plugin and the exact command.
 - Password fed to `sudo -S` on a pipe (never argv/log); 2-minute timeout = denial.
-- "Always allow" remembers consent only.
+- "Always allow" on a built-in's plain command has `aequalyn-gate-rules allow` write a sudoers
+  rule for that one pinned argv and that user (root-owned commands from its fixed list only;
+  the installer and Store packages always ask). Taking it back in Settings removes the rule
+  at the next approved run.
 - Tripwire scans process trees for `sudo/pkexec/su/doas` (direct, shell args, env/
   timeout pass-throughs), kills the attempt, counts it as a failure.
 - First-party flows (browser theme, SDDM, store packages, installer) use the same gate.

@@ -322,9 +322,10 @@ QtObject {
     // here; the supervisor sets it through the watchdog IPC target). Saved as noSandboxPlugins.
     property var noSandboxPlugins: []
     // Root actions the user answered "Always allow this" to in the escalation
-    // window: plugin id -> { action id: true }. Consent only -- the command
-    // itself stays pinned in the plugin's manifest (needsRoot), and the window
-    // still opens for the password on every run. Saved as rootAllowed.
+    // window: plugin id -> { action id: true }. The command stays pinned in the
+    // plugin's manifest (needsRoot); for a built-in's plain command the watchdog
+    // also has sudo run it without the password from then on (aequalyn-gate-rules
+    // allow), and taking it back here removes that at the next run. Saved as rootAllowed.
     property var rootAllowed: ({})
     function allowRoot(id, action, on) {
         const n = Object.assign({}, root.rootAllowed)

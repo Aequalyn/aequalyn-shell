@@ -1437,7 +1437,10 @@ class Supervisor:
                     "error": f"'{plugin_id}' declares no root action '{action_id}' "
                              "(the command must be pinned in the manifest, not passed in)"})
                 return
-            if act["quiet"]:
+            # quiet by design, or "Always allow this" was answered: sudo's own rules
+            # (aequalyn-gate-rules) may run it without the window
+            if act["quiet"] or (self.allowable(plugin_id, act)
+                                and action_id in allowed_root().get(plugin_id, set())):
                 out = self.run_quiet(act["command"])
                 if out is not None:
                     log(f"'{plugin_id}' ran '{' '.join(act['command'])}' without asking, as the rules allow, "
@@ -1545,8 +1548,6 @@ class Supervisor:
             self.esc_reply(conn, {"ok": False, "error": "denied by the user"})
             return
         if pend["decision"] == "always":
-            # consent remembered; the window still opens next time,
-            # because sudo still needs the password
             log(f"escalation {rid}: allowed, always, for '{action_id}'")
         else:
             log(f"escalation {rid}: allowed once")
@@ -1556,11 +1557,54 @@ class Supervisor:
             out = self.run_sanctioned(act["command"], pend["password"])
         log(f"escalation {rid}: ran '{cmd_text}', "
             + ("still running" if out.get("started") else f"exit {out.get('code')}"))
+        if out.get("code") == 0 and self.allowable(plugin_id, act):
+            remembered = action_id in allowed_root().get(plugin_id, set())
+            if pend["decision"] == "always" or remembered:
+                # from now on sudo runs it without the password (the rule was
+                # missing if a remembered one still reached the window)
+                self.set_allowance("allow", act["command"], pend["password"], rid)
+            elif not act["quiet"]:
+                # taken back in Settings: so is sudo's rule, if there was one
+                self.set_allowance("disallow", act["command"], pend["password"], rid)
         self.esc_reply(conn, {"ok": out.get("code") == 0, **out})
 
     def store_version(self, pid: str) -> str:
         d = read_json(STORE_DIR / pid / "plugin.json", None)
         return str(d.get("version", "")) if isinstance(d, dict) else ""
+
+    GATE_RULES = "/usr/local/bin/aequalyn-gate-rules"
+
+    def allowable(self, plugin_id: str, act: dict) -> bool:
+        """Whether "Always allow this" can drop the password for this action: a built-in's
+        plain command only (never the installer, never Store packages), and only where the
+        root-owned aequalyn-gate-rules is there to write the rule; it checks the command
+        against its own fixed list too."""
+        if act["interactive"] or (plugin_id == "store" and act["id"] in self.STORE_PKG):
+            return False
+        if (STORE_DIR / plugin_id / "plugin.json").is_file():
+            return False
+        try:
+            st = os.stat(self.GATE_RULES)
+        except OSError:
+            return False
+        return st.st_uid == 0 and not st.st_mode & 0o022
+
+    def set_allowance(self, op: str, argv: list[str], password: str, rid: str) -> None:
+        """aequalyn-gate-rules allow|disallow for this user, with the password just given."""
+        try:
+            r = subprocess.run(["sudo", "-S", "-p", "", "--", self.GATE_RULES, op, "--"] + argv,
+                               input=(password or "") + "\n", capture_output=True, text=True,
+                               env=dict(os.environ, LC_ALL="C"), start_new_session=True,
+                               umask=CHILD_UMASK, timeout=30)
+        except (OSError, subprocess.SubprocessError) as e:
+            log(f"escalation {rid}: could not {op} it without the password: {e!r}")
+            return
+        if r.returncode == 0:
+            if op == "allow":
+                log(f"escalation {rid}: from now on it runs without the password")
+        else:
+            log(f"escalation {rid}: could not {op} it without the password: "
+                + (r.stderr or "").strip()[:200])
 
     def run_quiet(self, argv: list[str]) -> dict | None:
         """The same without a password, where the rules have it so; None where they do not."""

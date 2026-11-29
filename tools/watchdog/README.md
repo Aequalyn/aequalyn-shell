@@ -132,8 +132,10 @@ The gate is the only door, and it has three locks on it, in this order:
    `aequalyn-watchdog decide` on a pipe (never argv, never a log line), and
    from there over the uid-checked socket to the supervisor, which runs
    `sudo -S -- <the declared argv>` with the password on stdin. No answer in
-   two minutes is a denial; "Always allow this" only remembers consent (the
-   password is asked again, because sudo wants it); the run and its exit
+   two minutes is a denial; "Always allow this" on a built-in's plain command
+   has `aequalyn-gate-rules allow` (root-owned, its own fixed list) write a
+   sudoers rule for that argv, so later runs go through `sudo -n` without the
+   window; the installer and Store packages always ask. The run and its exit
    code are logged.
 
 A request belongs to whoever made it, not to one window. A shell that is starting
