@@ -2015,20 +2015,61 @@ def supervisor_there() -> bool:
         time.sleep(0.25)
 
 
+def _env_of(pid: int, key: str) -> str:
+    """Read one variable from another process's environment ("" if unreadable)."""
+    try:
+        with open(f"/proc/{pid}/environ", "rb") as f:
+            for item in f.read().split(b"\0"):
+                if item.startswith((key + "=").encode()):
+                    return item.split(b"=", 1)[1].decode("utf-8", "replace")
+    except (OSError, ValueError):
+        pass
+    return ""
+
+
 def supervisor_stale() -> bool:
-    """Does the running supervisor belong to a Hyprland session that has ended? (One from
-    before it said so is known by what it was started with.)"""
+    """Does the running supervisor belong to a different session/compositor than this one,
+    or to a Hyprland session that has ended? A supervisor started for another compositor
+    (e.g. niri while we are Hyprland) or another Hyprland instance can never serve this
+    session, so it must be replaced rather than adopted."""
     try:
         st = send_to_daemon({"cmd": "status"}, timeout=3)
     except (OSError, ValueError):
         return False
-    sig = st.get("hyprland")
-    if sig is None:
+    pid = 0
+    try:
+        pid = int(st.get("pid") or 0)
+    except (TypeError, ValueError):
+        pid = 0
+
+    # Different config directory / compositor / session socket: not ours.
+    running_cfg = _env_of(pid, "AEQUALYN_QS_CONFIG")
+    current_cfg = os.environ.get("AEQUALYN_QS_CONFIG", str(CONFIG_DIR))
+    if running_cfg and running_cfg != current_cfg:
+        return True
+    running_comp = _env_of(pid, "AEQUALYN_COMPOSITOR")
+    current_comp = os.environ.get("AEQUALYN_COMPOSITOR", "")
+    if running_comp and current_comp and running_comp != current_comp:
+        return True
+    running_niri = _env_of(pid, "NIRI_SOCKET")
+    current_niri = os.environ.get("NIRI_SOCKET", "")
+    if running_niri and current_niri and running_niri != current_niri:
+        return True
+
+    # Hyprland session that has ended (the original check).
+    sig = _env_of(pid, "HYPRLAND_INSTANCE_SIGNATURE") or st.get("hyprland") or ""
+    if not sig:
         try:
-            sig = session_of(int(st.get("pid") or 0))
+            sig = session_of(pid)
         except (TypeError, ValueError):
-            return False
-    return bool(sig) and sig != HYPR_SIG and not hyprland_alive(sig)
+            sig = ""
+    current_sig = os.environ.get("HYPRLAND_INSTANCE_SIGNATURE", HYPR_SIG)
+    if sig and sig != current_sig and not hyprland_alive(sig):
+        return True
+    # Compositor switch: ours targets Hyprland but the running one has none.
+    if current_sig and not sig:
+        return True
+    return False
 
 
 def cmd_start(args) -> int:
