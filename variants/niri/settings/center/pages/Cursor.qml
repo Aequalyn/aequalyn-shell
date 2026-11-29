@@ -2,6 +2,7 @@
 // The XCursor theme and size live in an included cursor.kdl, applied by
 // aequalyn-niri-cursor and usable by every X11 and Wayland app.
 import QtQuick
+import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import "root:/settings"
