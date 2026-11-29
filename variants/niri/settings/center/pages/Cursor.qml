@@ -3,6 +3,7 @@
 // aequalyn-niri-cursor and usable by every X11 and Wayland app.
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import "root:/settings"
@@ -68,15 +69,117 @@ CcPage {
     CcNote {
         text: "Trails, halos and pointer finding need a cursor-position protocol niri does not expose."
     }
+    property bool themeOpen: false
+    function filterThemes(q) {
+        const query = String(q || "").trim().toLowerCase()
+        const out = []
+        for (const t of page.themes) {
+            if (query === "" || String(t).toLowerCase().indexOf(query) >= 0) out.push(t)
+        }
+        return out
+    }
+
     CcSection {
         title: "XCursor"
         hint: "Written to ~/.config/niri/aequalyn/cursor.kdl; niri reloads it on change."
-        CcSearchableChoice {
+        // dropdown theme selector
+        ColumnLayout {
             Layout.fillWidth: true
-            options: page.themes
-            current: page.theme
-            placeholder: "Search installed cursor themes..."
-            onChosen: v => page.theme = v
+            spacing: 6
+            Rectangle {
+                Layout.fillWidth: true
+                implicitHeight: 34
+                radius: 6
+                color: Cc.alpha(Cc.theme.textPrimary, 0.05)
+                border.width: 1
+                border.color: Cc.alpha(Cc.theme.textPrimary, page.themeOpen ? 0.28 : 0.08)
+                RowLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 10
+                    anchors.rightMargin: 10
+                    spacing: 8
+                    Text {
+                        Layout.fillWidth: true
+                        text: page.theme
+                        color: Cc.theme.textPrimary
+                        font.family: Cc.sans
+                        font.pixelSize: 12
+                        elide: Text.ElideRight
+                    }
+                    Text {
+                        text: page.themeOpen ? "\u25B2" : "\u25BC"
+                        color: Cc.theme.textSecondary
+                        font.family: Cc.sans
+                        font.pixelSize: 10
+                    }
+                }
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: page.themeOpen = !page.themeOpen
+                }
+            }
+            Rectangle {
+                visible: page.themeOpen
+                Layout.fillWidth: true
+                implicitHeight: Math.min(260, themeList.contentHeight + themeFilter.implicitHeight + 16)
+                radius: 8
+                color: Cc.alpha(Cc.theme.textPrimary, 0.03)
+                border.width: 1
+                border.color: Cc.alpha(Cc.theme.textPrimary, 0.08)
+                clip: true
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 6
+                    spacing: 6
+                    CcField {
+                        id: themeFilter
+                        Layout.fillWidth: true
+                        placeholder: "Search installed cursor themes..."
+                    }
+                    ListView {
+                        id: themeList
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        clip: true
+                        model: page.filterThemes(themeFilter.text)
+                        delegate: Rectangle {
+                            required property var modelData
+                            width: ListView.view.width
+                            height: 30
+                            radius: 4
+                            color: String(modelData) === page.theme
+                                ? Cc.alpha(Cc.theme.accentPrimary, 0.16)
+                                : (ma.containsMouse ? Cc.theme.bgHover : "transparent")
+                            border.width: String(modelData) === page.theme ? 1 : 0
+                            border.color: Cc.theme.accentPrimary
+                            Text {
+                                anchors.left: parent.left
+                                anchors.leftMargin: 10
+                                anchors.right: parent.right
+                                anchors.rightMargin: 10
+                                anchors.verticalCenter: parent.verticalCenter
+                                text: modelData
+                                color: String(modelData) === page.theme ? Cc.theme.textPrimary : Cc.theme.textSecondary
+                                font.family: Cc.sans
+                                font.pixelSize: 12
+                                elide: Text.ElideRight
+                            }
+                            MouseArea {
+                                id: ma
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: {
+                                    page.theme = modelData
+                                    page.themeOpen = false
+                                }
+                            }
+                        }
+                        ScrollBar.vertical: ScrollBar { }
+                    }
+                }
+            }
         }
         CcRow {
             icon: "\u{F0B35}"
