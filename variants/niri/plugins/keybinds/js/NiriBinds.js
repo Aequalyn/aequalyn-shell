@@ -25,7 +25,8 @@ var keyWords = {
     Return: "Enter", Escape: "Esc", Space: "Space", Tab: "Tab",
     Backspace: "Backspace", Delete: "Delete", Insert: "Insert", Home: "Home", End: "End",
     Comma: ",", Period: ".", Slash: "/", Minus: "-", Equal: "=", Grave: "`",
-    Bracketleft: "[", Bracketright: "]", Backslash: "\\", Semicolon: ";", Apostrophe: "'",
+    Bracketleft: "[", Bracketright: "]", BracketLeft: "[", BracketRight: "]",
+    Page_Up: "Page Up", Page_Down: "Page Down", Backslash: "\\", Semicolon: ";", Apostrophe: "'",
     Left: "\u2190", Right: "\u2192", Up: "\u2191", Down: "\u2193",
     WheelScrollDown: "wheel down", WheelScrollUp: "wheel up",
     XF86AudioRaiseVolume: "volume up", XF86AudioLowerVolume: "volume down",
@@ -85,7 +86,7 @@ function callLabel(args) {
     if (base === "aequalyn-qs-ipc" || base === "qs") {
         const pages = {
             programs: "Programs menu", launcher: "App launcher", defaults: "Default apps",
-            store: "Store", installMenu: "Install apps", notifications: "Notifications",
+            store: "Store", installMenu: "Install apps", removeMenu: "Remove apps", notifications: "Notifications",
             palette: "Palette", calculator: "Calculator", emoji: "Emoji picker",
             notes: "Notes", sysmon: "System monitor", timer: "Timer", keyHints: "Key hints",
             manual: "Manual", power: "Power menu", idle: "Idle inhibitor",
@@ -135,7 +136,8 @@ function translate(bind) {
             low.indexOf("notifications") >= 0 || low.indexOf("looks") >= 0 ||
             low.indexOf("inhibitor") >= 0 || low.indexOf("fonts") >= 0 ||
             low.indexOf("launcher") >= 0 || low.indexOf("fm") >= 0 ||
-            low.indexOf("hints") >= 0 || low.indexOf("manual") >= 0)
+            low.indexOf("hints") >= 0 || low.indexOf("manual") >= 0 ||
+            low.indexOf("apps") >= 0 || low.indexOf("screens") >= 0)
             group = "apps";
         else if (low.indexOf("recording") >= 0) group = "shots";
         else if (low.indexOf("volume") >= 0 || low.indexOf("media") >= 0 ||
@@ -165,6 +167,16 @@ function translate(bind) {
     } else if (first === "focus-column-left" || first === "focus-column-right" ||
                first === "focus-window-down" || first === "focus-window-up") {
         label = first.replace(/^(focus-|column-|window-)/g, "").replace(/-/g, " "); group = "windows";
+    } else if (first === "set-column-width") {
+        const arg = (parts[1] || "").replace(/"/g, "");
+        label = arg.charAt(0) === "-" ? "Narrower column" : arg.charAt(0) === "+" ? "Wider column" : "Column width " + arg;
+        group = "windows";
+    } else if (/column|window/.test(first)) {
+        // move-column-left, consume-or-expel-window-right, set-column-width "+10%", ...
+        const arg = parts.slice(1).join(" ").replace(/"/g, "");
+        label = (first + (arg ? " " + arg : "")).replace(/-/g, " ");
+        label = label.charAt(0).toUpperCase() + label.slice(1);
+        group = first.indexOf("workspace") >= 0 ? "workspaces" : "windows";
     }
     return {
         keys: bind.keys, chord: chordText(bind.keys), label: label,
