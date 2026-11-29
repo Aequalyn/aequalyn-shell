@@ -1,4 +1,5 @@
-// Screens: brightness, and the screens there are; the screen map (Super + O) arranges them.
+// Screens on Hyprland: brightness, scale and the outputs there are. Arranging
+// happens in the single Super+O panel, opened from the button below.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -10,7 +11,25 @@ CcPage {
     id: page
     title: "Screens"
     plugin: "monitorManager"
-    sub: "How bright, and where each screen sits."
+    sub: "Brightness, scale, and where each screen sits."
+
+    Component.onCompleted: MonitorService.refresh()
+
+    function applyScale(name, scale) {
+        const edits = (MonitorService.monitors || []).map(m => Object.assign({}, m, {
+            scale: (m.name === name) ? Number(scale) : (Number(m.scale) || 1)
+        }));
+        MonitorService.apply(edits);
+        MonitorService.persistToFile(edits);
+        refreshTimer.restart();
+    }
+
+    Timer {
+        id: refreshTimer
+        interval: 400
+        onTriggered: MonitorService.refresh()
+    }
+
     actions: [
         CcButton { text: "Arrange screens"; icon: "\u{F0379}"; primary: true; onClicked: Cc.ipc(["monitors", "toggle"], true) }
     ]
@@ -32,16 +51,55 @@ CcPage {
         }
     }
     CcSection {
-        title: Quickshell.screens.length === 1 ? "Your screen" : "Your screens"
-        hint: "Size, refresh rate, position, rotation and mirroring are set in the screen map. Super + O opens it from anywhere."
+        title: (MonitorService.monitors.length === 1 ? "Your screen" : "Your screens")
+        hint: "Scale applies right away; positions, resolution, rotation and mirroring are set in the Arrange screens panel (Super + O)."
         Repeater {
-            model: Quickshell.screens
-            delegate: CcRow {
+            model: MonitorService.monitors
+            delegate: ColumnLayout {
+                id: monCol
                 required property var modelData
-                icon: "\u{F0379}"
-                title: modelData.model || modelData.name
-                sub: modelData.name + "  ·  " + modelData.width + " × " + modelData.height
-                    + (Math.abs(modelData.devicePixelRatio - 1) > 0.01 ? "  ·  scaled " + Math.round(modelData.devicePixelRatio * 100) + "%" : "")
+                property var monitor: modelData
+                Layout.fillWidth: true
+                spacing: 4
+
+                CcRow {
+                    Layout.fillWidth: true
+                    icon: "\u{F0379}"
+                    title: (monCol.monitor.description || monCol.monitor.model || monCol.monitor.name)
+                    sub: monCol.monitor.name + "  ·  " + monCol.monitor.width + " × " + monCol.monitor.height
+                        + "  ·  " + Number(monCol.monitor.scale).toFixed(2).replace(/\.00$/, "") + "×"
+                }
+
+                Flow {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 12
+                    Layout.rightMargin: 12
+                    Layout.bottomMargin: 8
+                    spacing: 4
+                    Repeater {
+                        model: [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
+                        delegate: Rectangle {
+                            id: scaleBtn
+                            required property real modelData
+                            readonly property var mon: monCol.monitor
+                            width: 40; height: 24; radius: 6
+                            color: Math.abs(Number(mon.scale) - modelData) < 0.01 ? Cc.theme.accentPrimary : Cc.theme.bgSurface
+                            border.color: Cc.theme.bgBorder
+                            border.width: 1
+                            Text {
+                                anchors.centerIn: parent
+                                text: modelData + "×"
+                                color: Math.abs(Number(scaleBtn.mon.scale) - scaleBtn.modelData) < 0.01 ? Cc.theme.bgBase : Cc.theme.textPrimary
+                                font { pixelSize: 10; family: Cc.mono }
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: page.applyScale(scaleBtn.mon.name, scaleBtn.modelData)
+                            }
+                        }
+                    }
+                }
             }
         }
     }
