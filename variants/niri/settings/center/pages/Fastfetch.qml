@@ -185,8 +185,8 @@ CcPage {
                             text: tile.modelData.preview || ""
                             textFormat: Text.PlainText
                             font.family: Cc.mono
-                            font.pixelSize: 10
-                            lineHeight: 0.92
+                            font.pixelSize: 11
+                            lineHeight: 1.0
                             color: tile.modelData.kind === "builtin" ? Cc.theme.accentCyan : page.previewInk
                             scale: Math.min(1, (box.width - 8) / Math.max(1, implicitWidth), (box.height - 8) / Math.max(1, implicitHeight))
                         }
@@ -211,7 +211,7 @@ CcPage {
                             elide: Text.ElideRight; Layout.fillWidth: true
                         }
                         Text {
-                            text: tile.on ? "In use" : tile.modelData.style
+                            text: tile.on ? "In use · " + tile.modelData.style : tile.modelData.style
                             color: tile.on ? Cc.theme.accentPrimary : Cc.theme.textMuted
                             font.family: Cc.sans; font.pixelSize: 9
                             elide: Text.ElideRight; Layout.fillWidth: true
