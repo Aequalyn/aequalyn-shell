@@ -147,6 +147,7 @@ QtObject {
     property var wallpaperCfg: wallpaperDefaults
     property var paletteCfg: paletteDefaults
     property var atelierCfg: atelierDefaults
+    property var labwcCfg: (root.rawSettings && root.rawSettings.labwc) ? root.rawSettings.labwc : ({})
 
     // ---- the bar's look (Atelier -> Bar) ------------------------------------
     // Every key is checked by BarLooks.clean(); "chips" keeps the widgets' own
@@ -704,7 +705,7 @@ QtObject {
                 animationsEnabled: root.animationsEnabled,
                 kbLayout: root.kbLayout,
                 naturalScroll: root.naturalScroll
-            }, (root.rawSettings && root.rawSettings.labwc) || {}),
+            }, (root.rawSettings && root.rawSettings.labwc) || {}, root.labwcCfg || {}),
             power: {
                 lockEnabled: root.lockEnabled,
                 lockMinutes: root.lockMinutes,
