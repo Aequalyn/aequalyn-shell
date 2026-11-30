@@ -51,7 +51,7 @@ var entries = [
     {"page": "dock", "title": "Add a dock", "kind": "button"},
     {"page": "dock", "title": "Open apps that aren't pinned", "kind": "group"},
     {"page": "picker", "title": "Try it", "kind": "button"},
-    {"page": "fastfetch", "title": "Layout", "kind": "group", "sub": "Where the logo goes. Automatic puts the wide logos (wordmark, lockup) above the details and the others beside them. Fastfetch cannot put a logo below the details."},
+    {"page": "fastfetch", "title": "Layout", "kind": "group", "sub": "Where the logo goes, always right next to the details and centred against them. Automatic puts the wide logos (wordmark, lockup) above the details and the others beside them. On the right, typing fastfetch in bash or zsh measures the window first so the logo stays beside the details. Fastfetch cannot put a logo below the details."},
     {"page": "fastfetch", "title": "Colour", "kind": "group", "sub": "One colour for the Aequalyn text logos. Theme is the theme's own accent; the others are the terminal's colours, which change with the theme too."},
     {"page": "fastfetch", "title": "Gradient", "kind": "group", "sub": "Several colours flowing across the logo instead of one. Theme uses the theme's colours and changes with it."},
     {"page": "fastfetch", "title": "Use these colours", "kind": "button", "group": "Gradient"},

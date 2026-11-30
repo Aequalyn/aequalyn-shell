@@ -84,7 +84,7 @@ CcPage {
 
     CcSection {
         title: "Layout"
-        hint: "Where the logo goes. Automatic puts the wide logos (wordmark, lockup) above the details and the others beside them. Fastfetch cannot put a logo below the details."
+        hint: "Where the logo goes, always right next to the details and centred against them. Automatic puts the wide logos (wordmark, lockup) above the details and the others beside them. On the right, typing fastfetch in bash or zsh measures the window first so the logo stays beside the details. Fastfetch cannot put a logo below the details."
         CcSegments {
             options: [{ key: "auto", label: "Automatic" }, { key: "left", label: "Logo left" },
                       { key: "right", label: "Logo right" }, { key: "top", label: "Logo above" }]
@@ -237,7 +237,7 @@ CcPage {
             text: "Show Fastfetch in a terminal"
             icon: "\u{F018D}"
             onClicked: Quickshell.execDetached(["sh", "-c",
-                "cmd='fastfetch; printf \"\\nPress Enter to close \"; read _'; " +
+                "cmd='aequalyn-fastfetch run || fastfetch; printf \"\\nPress Enter to close \"; read _'; " +
                 "if command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec sh -c \"$cmd\"; " +
                 "elif command -v kitty >/dev/null 2>&1; then exec kitty sh -c \"$cmd\"; " +
                 "elif command -v foot >/dev/null 2>&1; then exec foot sh -c \"$cmd\"; fi"])
