@@ -6,7 +6,7 @@
   "sessionEntry": "aequalyn-labwc.desktop",
   "shellWrapper": "aequalyn-shell-labwc",
   "compositorConfig": "~/.config/labwc/rc.xml",
-  "packages": ["labwc", "swaylock", "swayidle", "xdg-desktop-portal-gtk", "xdg-desktop-portal-wlr", "wlr-randr"],
+  "packages": ["labwc", "swaylock", "swayidle", "xdg-desktop-portal-gtk", "xdg-desktop-portal-wlr", "wlr-randr", "libinput", "wtype"],
   "capabilities": [
     "bar", "dock", "launcher", "notifications", "lock", "settings", "store",
     "workspaces", "window-snapping", "keybinds", "monitor-config"

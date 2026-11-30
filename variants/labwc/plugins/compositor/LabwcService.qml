@@ -1,11 +1,12 @@
 pragma Singleton
 
 // labwc compositor connector for the Aequalyn shell.
-// labwc has no compositor-specific IPC or custom layout engine. Window
-// enumeration uses the standard wlr foreign-toplevel protocol exposed by
-// Quickshell's ToplevelManager; workspaces are the global XDG desktops
-// defined in rc.xml and are driven through labwc keybinds (GoToDesktop /
-// SendToDesktop) plus shell-side state tracking.
+// labwc has no compositor-specific IPC, but it implements the standard
+// ext-workspace-v1 protocol (via wlroots).  aequalyn-labwc-workspaces reads
+// that protocol, so the shell sees the *real* active workspace -- including
+// switches made by labwc's own W-1..W-9 keybinds -- instead of keeping a
+// stale in-process guess.  Window enumeration still uses the standard
+// wlr foreign-toplevel protocol exposed by Quickshell's ToplevelManager.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -23,6 +24,14 @@ Singleton {
 
     readonly property bool available: true
     readonly property string socketPath: ""
+
+    // Path to the ext-workspace-v1 bridge installed by aequalyn.
+    readonly property string helper: String(Quickshell.env("HOME") || "")
+        + "/.local/bin/aequalyn-labwc-workspaces"
+
+    // Signature of the last state applied, so the 10-pill model is not rebuilt
+    // (and the bar does not flicker) on every unchanged watch tick.
+    property string workspaceSignature: ""
 
     property int events: 0
 
@@ -53,12 +62,13 @@ Singleton {
         const active = ToplevelManager.activeToplevel || null
         root.focusedWindow = (root.windows || []).find(w => w.toplevel === active) || null
         if (!root.focusedWorkspace && root.workspaces.length)
-            root.focusedWorkspace = root.workspaces[0]
+            root.focusedWorkspace = root.workspaces.find(w => w.is_active) || root.workspaces[0]
         if (root.focusedWindow && root.focusedWindow.screens && root.focusedWindow.screens.length)
             root.focusedMonitor = root.focusedWindow.screens[0].name
     }
 
-    // Default workspace set: ten global slots, matching labwc's <desktops>.
+    // Fallback workspace set until the ext-workspace watch process reports the
+    // real state (or if the helper is unavailable).
     function rebuildWorkspaces() {
         const count = 10
         const list = []
@@ -68,53 +78,69 @@ Singleton {
         }
         root.workspaces = list
         root.focusedWorkspace = list[0]
+        root.workspaceSignature = list.map(w => w.id + ":" + (w.is_active ? 1 : 0)).join(",")
     }
 
-    Component.onCompleted: {
-        root.rebuildWorkspaces()
-        root.refreshOutputs()
-        root.refreshWindows()
+    // Parse one JSON line from aequalyn-labwc-workspaces (state or watch).
+    function applyWorkspaceState(text) {
+        if (!text) return
+        let data
+        try { data = JSON.parse(String(text).trim()) } catch (e) { return }
+        const list = Array.from(data.workspaces || []).map((w, i) => {
+            const idx = Number(w.idx) || Number(w.id) || (i + 1)
+            return {
+                id: idx,
+                idx: idx,
+                output: "all",
+                is_active: !!w.active,
+                is_focused: !!w.active,
+                is_urgent: !!w.urgent,
+                active_window_id: 0,
+                name: String(w.name || ("Workspace " + idx))
+            }
+        })
+        if (!list.length) return
+        const signature = list.map(w => w.id + ":" + (w.is_active ? 1 : 0)).join(",")
+        if (signature === root.workspaceSignature) return
+        root.workspaceSignature = signature
+        root.workspaces = list
+        const active = list.find(w => w.is_active)
+        if (active) root.focusedWorkspace = active
     }
 
-    Connections {
-        target: ToplevelManager
-        function onActiveToplevelChanged() { root.refreshWindows() }
-    }
-    Timer {
-        interval: 1000
-        running: true
-        repeat: true
-        onTriggered: root.refreshWindows()
-    }
-    Connections {
-        target: Quickshell
-        function onScreensChanged() { root.refreshOutputs() }
+    // Record the intended slot immediately for a responsive pill, then let the
+    // watch process confirm the real state.
+    function setActive(target) {
+        const n = Number(target)
+        if (!(n > 0)) return
+        root.workspaces = (root.workspaces || []).map(w => Object.assign({}, w, {
+            is_active: Number(w.id) === n,
+            is_focused: Number(w.id) === n
+        }))
+        root.focusedWorkspace = root.workspaces.find(w => Number(w.id) === n) || root.focusedWorkspace
+        root.workspaceSignature = (root.workspaces || [])
+            .map(w => w.id + ":" + (w.is_active ? 1 : 0)).join(",")
     }
 
-    // Workspace activation is performed by labwc itself via a keybind. The
-    // shell records the intended slot and asks labwc to switch; labwc's own
-    // OSD confirms the result.
+    // Workspace activation is a real ext-workspace-v1 request, not a synthetic
+    // keypress. labwc applies it atomically on commit.
     function activateWorkspace(id, output) {
         const target = Number(id)
-        // Re-entrancy guard. rawRequestGoTo() synthesizes Super+N (wtype), which
-        // would re-trigger whatever W-N keybind is bound. If the target is
-        // already active, don't re-request; otherwise scroll/gesture/key could
-        // re-enter activateWorkspace forever and the bar's pills "loop".
-        const alreadyActive = (root.workspaces || []).some(w => Number(w.id) === target && w.is_active)
-        root.workspaces = (root.workspaces || []).map(w => Object.assign({}, w, {
-            is_active: Number(w.id) === target,
-            is_focused: Number(w.id) === target
-        }))
-        root.focusedWorkspace = root.workspaces.find(w => Number(w.id) === target) || root.focusedWorkspace
-        if (alreadyActive)
-            return
-        root.rawRequestGoTo(target)
+        if (!(target > 0)) return
+        root.setActive(target)
+        if (gotoProc.running) gotoProc.running = false
+        gotoProc.command = [root.helper, "goto", String(target)]
+        gotoProc.running = true
     }
-    function rawRequestGoTo(n) {
-        const proc = Qt.createQmlObject('import QtQuick; import Quickshell.Io; Process {}', root)
-        proc.command = ["wtype", "-M", "logo", "-k", String(n)]
-        proc.running = true
-        proc.onExited = () => proc.destroy()
+
+    // Used by the optional W-N sync actions: update the pill without asking
+    // labwc to switch again.
+    function sync(id) { root.setActive(Number(id)) }
+
+    function refreshWorkspacesNow() {
+        if (stateProc.running) return
+        stateProc.command = [root.helper, "state"]
+        stateProc.running = true
     }
 
     function focusWindow(id) {
@@ -136,12 +162,66 @@ Singleton {
     function quit() { /* no-op: use session manager */ }
     function power(off) { /* no-op */ }
     function reload() {
-        const proc = Qt.createQmlObject('import QtQuick; import Quickshell.Io; Process {}', root)
-        proc.command = ["labwc", "--reconfigure"]
-        proc.running = true
-        proc.onExited = () => proc.destroy()
+        if (reloadProc.running) return
+        reloadProc.command = ["labwc", "--reconfigure"]
+        reloadProc.running = true
     }
-    function resync() { root.refreshWindows(); return "ok" }
+    function resync() {
+        root.refreshWindows()
+        root.refreshWorkspacesNow()
+        return "ok"
+    }
+
+    // Stream real workspace changes from labwc. This keeps the bar correct
+    // after keyboard switches (W-1..W-9) as well as shell-driven ones.
+    Process {
+        id: watchProc
+        command: [root.helper, "watch"]
+        running: true
+        stdout: SplitParser {
+            onRead: data => root.applyWorkspaceState(data)
+        }
+        onExited: watchRestart.restart()
+    }
+    Timer {
+        id: watchRestart
+        interval: 2000
+        repeat: false
+        onTriggered: root.watchProc.running = true
+    }
+    Process {
+        id: gotoProc
+        onExited: root.refreshWorkspacesNow()
+    }
+    Process {
+        id: stateProc
+        stdout: StdioCollector {
+            onStreamFinished: root.applyWorkspaceState(this.text)
+        }
+    }
+    Process { id: reloadProc }
+
+    Component.onCompleted: {
+        if (!root.workspaces.length)
+            root.rebuildWorkspaces()
+        root.refreshOutputs()
+        root.refreshWindows()
+    }
+
+    Connections {
+        target: ToplevelManager
+        function onActiveToplevelChanged() { root.refreshWindows() }
+    }
+    Timer {
+        interval: 1000
+        running: true
+        repeat: true
+        onTriggered: root.refreshWindows()
+    }
+    Connections {
+        target: Quickshell
+        function onScreensChanged() { root.refreshOutputs() }
+    }
 
     IpcHandler {
         target: "labwc"
@@ -154,6 +234,8 @@ Singleton {
             })
         }
         function goto(id: string): string { root.activateWorkspace(Number(id), ""); return "ok" }
+        // Update the pill after a native keybind switch without switching again.
+        function sync(id: string): string { root.sync(Number(id)); return "ok" }
         // app_id of the currently focused window ("" if none) -- used by
         // universal clipboard to pick Ctrl vs Ctrl+Shift in terminals.
         function focusedApp(): string { return (root.focusedWindow && root.focusedWindow.app_id) ? String(root.focusedWindow.app_id) : "" }

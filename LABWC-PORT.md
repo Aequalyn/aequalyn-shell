@@ -17,9 +17,10 @@ Hyprland, but without niri's JSON event stream or scrollable tiling.
 
 Consequences for the shell:
 
-- **No live compositor queries.** There is no `labwc msg`. Workspace and
-  window state must be tracked by the shell, or driven through labwc keybinds
-  that call back into Quickshell IPC.
+- **No compositor-specific IPC.** There is no `labwc msg`, but wlroots'
+  `ext-workspace-v1` exposes the real workspace list, active state and an
+  activate request, so `LabwcService` reads and drives workspaces through that
+  protocol instead of guessing. Window state still comes from `ToplevelManager`.
 - **Global workspaces.** One workspace set covers every output, so the bar's
   per-monitor filtering collapses to "show the same pills everywhere".
 - **No custom layouts.** The 38 Aequalyn layouts and the snap-layout plugin's
@@ -36,14 +37,15 @@ Consequences for the shell:
 - `manifests/variant.json` — id `labwc`, config dir `~/.config/quickshell-labwc`,
   data dir `~/.config/aequalyn/labwc`, compositor config `~/.config/labwc/rc.xml`,
   packages `labwc swaylock swayidle xdg-desktop-portal-gtk xdg-desktop-portal-wlr
-  wlr-randr`.
+  wlr-randr libinput wtype`.
 - `plugins/compositor/LabwcService.qml` — singleton exposing the same surface as
   `NiriService` (`workspaces`, `windows`, `outputs`, `focusedWorkspace`,
   `focusedWindow`, `focusedMonitor`, `available`, `activateWorkspace`,
   `focusWindow`, `closeWindow`, `reload`, `resync`) so the rest of the tree
-  keeps compiling. Backed by `ToplevelManager` + `Quickshell.screens`; workspace
-  activation is forwarded to labwc through `wtype` (the bound key) and the
-  shell records the intended slot.
+  keeps compiling. Windows come from `ToplevelManager`; workspaces come from
+  `aequalyn-labwc-workspaces watch` (ext-workspace-v1), and
+  `activateWorkspace` sends a real activate request through the same helper.
+  Native `W-1`..`W-9` switches therefore update the bar too.
 - `Workspaces.qml` filter widened to treat `output === "all"` as global.
 - Settings use a `labwc` section in `settings.json` and call
   `aequalyn-labwc-apply` / `aequalyn-idle-labwc`.
@@ -71,16 +73,17 @@ Consequences for the shell:
 2. `aequalyn-idle-labwc` — write `swayidle` config from power settings.
 3. `aequalyn-labwc-keys` — generate the `<keybind>` block from Aequalyn's
    keybind catalogue into `rc.xml`.
-4. A small IPC bridge so labwc keybinds can call `qs ipc call labwc goto N`
-   (or `wtype`-driven) to keep `LabwcService`'s active workspace in sync.
+4. An ext-workspace-v1 bridge (`aequalyn-labwc-workspaces`) so the shell can
+   read and activate labwc workspaces without simulated keys.
 5. Monitor page using `wlr-randr` instead of compositor IPC.
 
 ## Known gaps in the scaffold
 
 - `plugins/snap/Snap.qml`, `clipscape` and `plume` still call niri-specific
   commands and are non-functional on labwc; they should be disabled or rewritten.
-- `LabwcService` tracks workspaces in-process only; clicks on a pill drive labwc
-  via simulated keys, which is fragile.
+- Workspace changes are watched through ext-workspace-v1; per-window workspace
+  membership is still unknown (labwc's foreign-toplevel protocol has no
+  workspace field), so `windows[].workspace_id` stays 0.
 - No labwc session entry / wrapper / autostart yet (`aequalyn-labwc.desktop`,
   `aequalyn-shell-labwc`).
 
@@ -105,7 +108,8 @@ names; equivalents may differ on other distributions.
 ### Shell helpers
 - `awww` — wallpaper daemon used by `aequalyn-wallpaper`.
 - `matugen` — palette generation.
-- `wtype` — drives labwc workspace activation from `LabwcService`.
+- `wtype` — synthesises keys for clipscape and `aequalyn-universal` (workspace
+  switching no longer uses it).
 - `fuzzel` — application launcher fallback.
 - `grim`, `slurp`, `wl-clipboard` (`wl-copy`) — screenshots and clipboard.
 
@@ -137,3 +141,17 @@ names; equivalents may differ on other distributions.
 - Manual and settings compositor page updated for labwc.
 - Removed niri/hyprland-specific helper scripts from the labwc variant.
 - Installed session entry: `/usr/share/wayland-sessions/aequalyn-labwc.desktop`.
+
+### Touchpad gestures (3-finger swipe)
+- `aequalyn-gestures` — labwc gesture client (`variants/labwc/src/aequalyn-gestures.c`),
+  built against `libinput` + `libudev` + `wayland-scanner`. It ships in
+  `variants/labwc/bin/`, so `install.sh` puts it in `~/.local/bin`.
+- `libinput` / `libudev` — runtime library deps.
+- `libinput-tools` — optional diagnostics (`libinput list-devices`, `libinput debug-events`).
+- **User must be in the `input` group** to read `/dev/input/event*` (`sudo usermod -aG input $USER`, re-login).
+- `aequalyn-labwc-workspace` — `next`/`prev` entry point used by the gesture
+  client and the scroll/page keybinds; it calls `aequalyn-labwc-workspaces`.
+- `wtype` — only for clipscape and `aequalyn-universal`; workspaces use
+  ext-workspace-v1.
+- `AEQUALYN_GESTURES_INVERT=1` (optional) — flip swipe direction.
+- `AEQUALYN_GESTURES_DEBUG=1` (optional) — log swipe events.
