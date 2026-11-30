@@ -18,9 +18,13 @@ Store's install pipeline, see the `aequalyn` core repo and `aequalyn-themes`.
 
 ## Folder themes
 
-- Activated via `setFolderTheme(id)` → writes `~/.config/quickshell/theme.conf`
+- Activated via `setFolderTheme(id)` → writes `theme.conf`
   (`theme:<id>` or `wallpaper`), calls `aequalyn-themes set`, applies palette, updates
   `~/.config/aequalyn/current/theme` symlink.
+- `theme.conf` is central: after install each variant's `theme.conf` is a symlink to
+  `~/.config/aequalyn/theme.conf`, so a change in hyprland, niri or labwc is seen by
+  every session. The current wallpaper (`wallpaper.conf`) and the wallpaper palette
+  (`theme-switcher/wallpaper-theme.json`) are linked the same way.
 - `plugins/atelier/` is the picker (Themes and wallpapers); settings page
   `settings/center/pages/Theme.qml` (and `Picker.qml`).
 

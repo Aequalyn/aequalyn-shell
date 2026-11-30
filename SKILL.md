@@ -41,7 +41,7 @@ components. Run `aequalyn-shell-restart` (or restart `qs`) after editing QML.
 - Provider: `theme-switcher/ThemeSwitcher.qml` instantiates `Theme` and exposes `ts.theme` plus IPC target `theme` (`wallpaper`, `follow`, `set`, `reapply`, `reload`, `current`, `toggle`).
 - `theme-switcher/Theme.qml` (Singleton): curated fallback `themes` plus folder themes from `aequalyn-themes list --json`; `wallpaperMode` (matugen) reads `~/.config/quickshell/theme-switcher/wallpaper-theme.json` via FileView; `currentFolderId`; preview palette.
 - `applyTheme(t)` propagates to kitty, lock screen, terminal palette, system colour scheme, Hyprland borders (`colors.lua`), KDE (if integration), Nautilus palette, browser policy.
-- Folder themes activated via `setFolderTheme(id)` → writes `~/.config/quickshell/theme.conf` (`theme:<id>` or `wallpaper`), calls `aequalyn-themes set`, applies palette, updates `~/.config/aequalyn/current/theme` symlink.
+- Folder themes activated via `setFolderTheme(id)` → writes `theme.conf` (`theme:<id>` or `wallpaper`), calls `aequalyn-themes set`, applies palette, updates `~/.config/aequalyn/current/theme` symlink. After install, each variant's `theme.conf`, `wallpaper.conf` and `theme-switcher/wallpaper-theme.json` are symlinks to one shared source of truth, so all sessions stay in sync.
 - Themes-and-wallpapers picker (`plugins/atelier/`) is the picker UI; settings page `settings/center/pages/Theme.qml` (and `Picker.qml`).
 
 ## Plugin system

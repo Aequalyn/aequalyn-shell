@@ -9,16 +9,24 @@ VARIANT=${1:?usage: build.sh <hyprland|niri> [destination]}
 [[ $VARIANT == hyprland || $VARIANT == niri || $VARIANT == labwc ]] || { echo "unknown variant: $VARIANT" >&2; exit 2; }
 [[ -f "$SRC/variants/$VARIANT/theme-contract.json" ]] || { echo "variant has no theme contract" >&2; exit 2; }
 
+CONF_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}"
 DEST=${2:-}
 if [[ -z $DEST ]]; then
     case $VARIANT in
-        hyprland) DEST="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell" ;;
-        niri)     DEST="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell-niri" ;;
-        labwc)    DEST="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell-labwc" ;;
+        hyprland) DEST="$CONF_ROOT/quickshell" ;;
+        niri)     DEST="$CONF_ROOT/quickshell-niri" ;;
+        labwc)    DEST="$CONF_ROOT/quickshell-labwc" ;;
     esac
 fi
 
 echo "building $VARIANT shell -> $DEST"
+# hyprland's config dir is also where the shared wallpaper file lives: keep it
+# across a rebuild instead of wiping the one source of truth.
+WALL_BACKUP=""
+if [[ "$DEST" == "$CONF_ROOT/quickshell" && -f "$CONF_ROOT/quickshell/wallpaper.conf" ]]; then
+    WALL_BACKUP=$(mktemp)
+    cp -p "$CONF_ROOT/quickshell/wallpaper.conf" "$WALL_BACKUP"
+fi
 rm -rf "$DEST"
 mkdir -p "$DEST"
 
@@ -30,5 +38,30 @@ cp -aL "$SRC/variants/$VARIANT/." "$DEST/"
 # helpers and the small Python tools are compositor-neutral.
 cp -a "$SRC/tools/." "$DEST/tools/"
 [[ -d "$SRC/default" ]] && cp -a "$SRC/default/." "$DEST/default/"
+
+# The active theme and the current wallpaper are shared by every session. The
+# variant trees ship their own theme.conf/wallpaper.conf, but after install
+# those are symlinks to one source of truth: a change made in any session is
+# seen by the others immediately, and a rebuild keeps the link.
+THEME_STATE="$CONF_ROOT/aequalyn/theme.conf"
+WALL_STATE="$CONF_ROOT/quickshell/wallpaper.conf"
+PALETTE_STATE="$CONF_ROOT/quickshell/theme-switcher/wallpaper-theme.json"
+mkdir -p "$CONF_ROOT/aequalyn" "$(dirname "$PALETTE_STATE")"
+[[ -e "$THEME_STATE" ]] || printf 'theme:basalt\n' > "$THEME_STATE"
+[[ -e "$WALL_STATE" ]] || : > "$WALL_STATE"
+if [[ -n "$WALL_BACKUP" ]]; then
+    cp -p "$WALL_BACKUP" "$WALL_STATE"
+    rm -f "$WALL_BACKUP"
+fi
+[[ -e "$PALETTE_STATE" ]] || printf '{}\n' > "$PALETTE_STATE"
+
+ln -sfn "$THEME_STATE" "$DEST/theme.conf"
+# hyprland's config dir is the canonical home of wallpaper.conf; the other
+# variants point at it instead of keeping their own stale copy.
+if [[ "$DEST" != "$CONF_ROOT/quickshell" ]]; then
+    ln -sfn "$WALL_STATE" "$DEST/wallpaper.conf"
+    mkdir -p "$DEST/theme-switcher"
+    ln -sfn "$PALETTE_STATE" "$DEST/theme-switcher/wallpaper-theme.json"
+fi
 
 echo "built $VARIANT shell at $DEST"
