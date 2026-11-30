@@ -40,7 +40,8 @@ Scope {
             out.push({ name: m.name,
                        x: Number(root.value(m, "x", m.x)) || 0,
                        y: Number(root.value(m, "y", m.y)) || 0,
-                       scale: Number(root.value(m, "scale", m.scale)) || 1 });
+                       scale: Number(root.value(m, "scale", m.scale)) || 1,
+                       transform: Number(root.value(m, "transform", m.transform)) || 0 });
         }
         MonitorServiceNiri.apply(out);
         root.panelVisible = false;

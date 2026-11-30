@@ -1,0 +1,139 @@
+# Porting the Aequalyn shell to labwc
+
+This document is the design for a third variant, `variants/labwc/`, alongside
+`variants/hyprland/` and `variants/niri/`. It follows the rules in `PORTING.md`:
+a variant is a full, standalone tree; no patch generator, no compositor
+branches inside shared files, no imports from another variant.
+
+## Why labwc is different
+
+labwc is an Openbox-style, wlroots-based compositor. It deliberately exposes
+no compositor-specific IPC or layout engine: configuration is XML (`rc.xml`),
+workspaces are global across all outputs, window snapping is built in, and
+integration with the rest of the desktop happens through standard Wayland
+protocols (`ext_workspace_manager_v1`, `zwlr_foreign_toplevel_manager_v1`,
+`zwlr_layer_shell_v1`, `wlr-output-management`). This is closer to niri than to
+Hyprland, but without niri's JSON event stream or scrollable tiling.
+
+Consequences for the shell:
+
+- **No live compositor queries.** There is no `labwc msg`. Workspace and
+  window state must be tracked by the shell, or driven through labwc keybinds
+  that call back into Quickshell IPC.
+- **Global workspaces.** One workspace set covers every output, so the bar's
+  per-monitor filtering collapses to "show the same pills everywhere".
+- **No custom layouts.** The 38 Aequalyn layouts and the snap-layout plugin's
+  compositor calls do not apply; labwc's own `SnapToEdge`/regions are used.
+- **No compositor blur / per-window opacity / rounding control.** The shell
+  keeps its painted fallbacks.
+- **Monitor changes need a reload.** labwc reads `rc.xml`/outputs via
+  `wlr-randr`; live apply is not available.
+
+## Variant skeleton
+
+`variants/labwc/` is seeded from `variants/niri/` and then de-nirified:
+
+- `manifests/variant.json` — id `labwc`, config dir `~/.config/quickshell-labwc`,
+  data dir `~/.config/aequalyn/labwc`, compositor config `~/.config/labwc/rc.xml`,
+  packages `labwc swaylock swayidle xdg-desktop-portal-gtk xdg-desktop-portal-wlr
+  wlr-randr`.
+- `plugins/compositor/LabwcService.qml` — singleton exposing the same surface as
+  `NiriService` (`workspaces`, `windows`, `outputs`, `focusedWorkspace`,
+  `focusedWindow`, `focusedMonitor`, `available`, `activateWorkspace`,
+  `focusWindow`, `closeWindow`, `reload`, `resync`) so the rest of the tree
+  keeps compiling. Backed by `ToplevelManager` + `Quickshell.screens`; workspace
+  activation is forwarded to labwc through `wtype` (the bound key) and the
+  shell records the intended slot.
+- `Workspaces.qml` filter widened to treat `output === "all"` as global.
+- Settings use a `labwc` section in `settings.json` and call
+  `aequalyn-labwc-apply` / `aequalyn-idle-labwc`.
+- Keybinds page renamed to `KeybindsLabwc.qml`.
+
+## Capability matrix
+
+| Feature | Hyprland | niri | labwc |
+|---|---|---|---|
+| Bar / docks / launcher / notifications / lock / settings / store | yes | yes | yes |
+| Workspaces | per-monitor, r~N | per-output, persistent | global, numbered |
+| Window switcher (altscape) | yes | yes | yes (foreign toplevel) |
+| Snap / tiling layouts | 38 layouts | scrollable columns | labwc native snap only |
+| Monitor config | live apply | static KDL + reload | wlr-randr + reload |
+| Idle / lock | hypridle/hyprlock | swayidle/swaylock | swayidle/swaylock |
+| Blur / opacity / rounding | compositor | painted fallback | painted fallback |
+| Cursor | hyprcursor | XCursor | XCursor |
+| Keybinds | Lua | KDL | rc.xml |
+
+## Required new glue (not yet implemented)
+
+1. `aequalyn-labwc-apply` — generate `~/.config/labwc/rc.xml` fragments
+   (keybinds, margins, theme) and `~/.config/labwc/aequalyn/colors` from the
+   resolved theme; validate with `labwc --reconfigure`.
+2. `aequalyn-idle-labwc` — write `swayidle` config from power settings.
+3. `aequalyn-labwc-keys` — generate the `<keybind>` block from Aequalyn's
+   keybind catalogue into `rc.xml`.
+4. A small IPC bridge so labwc keybinds can call `qs ipc call labwc goto N`
+   (or `wtype`-driven) to keep `LabwcService`'s active workspace in sync.
+5. Monitor page using `wlr-randr` instead of compositor IPC.
+
+## Known gaps in the scaffold
+
+- `plugins/snap/Snap.qml`, `clipscape` and `plume` still call niri-specific
+  commands and are non-functional on labwc; they should be disabled or rewritten.
+- `LabwcService` tracks workspaces in-process only; clicks on a pill drive labwc
+  via simulated keys, which is fragile.
+- No labwc session entry / wrapper / autostart yet (`aequalyn-labwc.desktop`,
+  `aequalyn-shell-labwc`).
+
+## Next steps
+
+1. Build the apply/idle/keys helpers.
+2. Add a labwc session entry and autostart.
+3. Wire `dev/build.sh` (done) and test `dev/check.sh labwc`.
+4. Decide which of the 38 layouts and snap features are in scope for labwc.
+
+## Requirements
+
+Install these before running the labwc variant. Package names are Arch Linux
+names; equivalents may differ on other distributions.
+
+### Core session
+- `labwc` — compositor.
+- `quickshell` — shell runtime (`qs`).
+- `aequalyn-session` / `aequalyn-watchdog` — session and shell supervisor.
+- `xdg-desktop-portal-gtk`, `xdg-desktop-portal-wlr` — file dialogs and screen capture.
+
+### Shell helpers
+- `awww` — wallpaper daemon used by `aequalyn-wallpaper`.
+- `matugen` — palette generation.
+- `wtype` — drives labwc workspace activation from `LabwcService`.
+- `fuzzel` — application launcher fallback.
+- `grim`, `slurp`, `wl-clipboard` (`wl-copy`) — screenshots and clipboard.
+
+### Idle, lock, display power
+- `swayidle` — idle daemon driven by `aequalyn-idle-labwc`.
+- `swaylock` — lock screen.
+- `wlopm` — DPMS power on/off for `aequalyn-dpms` (optional but recommended).
+- `wlr-randr` — monitor listing and configuration.
+
+### Optional
+- `mpvpaper` — live/video wallpapers.
+- `kitty` / `foot` — terminal (configurable via `XDG_TERMINAL`).
+- `nautilus` — file manager (configurable via `XDG_FILE_MANAGER`).
+- `chromium` — browser (configurable via `XDG_BROWSER`).
+
+### Runtime expectations
+- `AEQUALYN_COMPOSITOR=labwc`
+- `AEQUALYN_QS_CONFIG=~/.config/quickshell-labwc`
+- `QS_CONFIG_PATH=$AEQUALYN_QS_CONFIG`
+- `XDG_CURRENT_DESKTOP=labwc`
+
+## Porting progress (continued)
+
+- Keybinds are generated into `~/.config/labwc/rc.xml` by `aequalyn-labwc-apply`; the in-shell keybinds editor is a no-op stub on labwc.
+- Snap layouts plugin disabled (labwc has no column-width model).
+- Window switcher (altscape) uses `LabwcService` + `ToplevelManager`.
+- Monitor manager retargeted to `aequalyn-labwc-monitors` (`wlr-randr`).
+- Power menu logout falls back to `pkill labwc`.
+- Manual and settings compositor page updated for labwc.
+- Removed niri/hyprland-specific helper scripts from the labwc variant.
+- Installed session entry: `/usr/share/wayland-sessions/aequalyn-labwc.desktop`.

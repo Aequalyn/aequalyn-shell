@@ -43,3 +43,7 @@ explicitly marked unsupported in the other variant's `theme-contract.json`.
 CI reports files that exist in both trees and how far they differ. A growing diff
 is expected for compositor-specific implementations; an unexpected one means a
 feature was ported to only one side.
+
+## labwc
+
+A third variant (`variants/labwc/`) follows the same rules. See `LABWC-PORT.md`.

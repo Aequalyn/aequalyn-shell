@@ -6,7 +6,7 @@
 set -euo pipefail
 SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 VARIANT=${1:?usage: build.sh <hyprland|niri> [destination]}
-[[ $VARIANT == hyprland || $VARIANT == niri ]] || { echo "unknown variant: $VARIANT" >&2; exit 2; }
+[[ $VARIANT == hyprland || $VARIANT == niri || $VARIANT == labwc ]] || { echo "unknown variant: $VARIANT" >&2; exit 2; }
 [[ -f "$SRC/variants/$VARIANT/theme-contract.json" ]] || { echo "variant has no theme contract" >&2; exit 2; }
 
 DEST=${2:-}
@@ -14,6 +14,7 @@ if [[ -z $DEST ]]; then
     case $VARIANT in
         hyprland) DEST="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell" ;;
         niri)     DEST="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell-niri" ;;
+        labwc)    DEST="${XDG_CONFIG_HOME:-$HOME/.config}/quickshell-labwc" ;;
     esac
 fi
 

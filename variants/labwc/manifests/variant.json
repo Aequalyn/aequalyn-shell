@@ -1,0 +1,15 @@
+{
+  "id": "labwc",
+  "label": "Aequalyn (labwc)",
+  "configDir": "~/.config/quickshell-labwc",
+  "dataDir": "~/.config/aequalyn/labwc",
+  "sessionEntry": "aequalyn-labwc.desktop",
+  "shellWrapper": "aequalyn-shell-labwc",
+  "compositorConfig": "~/.config/labwc/rc.xml",
+  "packages": ["labwc", "swaylock", "swayidle", "xdg-desktop-portal-gtk", "xdg-desktop-portal-wlr", "wlr-randr"],
+  "capabilities": [
+    "bar", "dock", "launcher", "notifications", "lock", "settings", "store",
+    "workspaces", "window-snapping", "keybinds", "monitor-config"
+  ],
+  "themeContract": "theme-contract.json"
+}

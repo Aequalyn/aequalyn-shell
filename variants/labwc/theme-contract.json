@@ -1,0 +1,70 @@
+{
+  "variant": "labwc",
+  "version": 1,
+  "comment": "Shared user.json keys this variant can honour. Anything else is dropped with a warning by aequalyn-theme-resolve.",
+  "accepts": {
+    "theme": true,
+    "wallpaper": true,
+    "barStyle": true,
+    "appearance": true,
+    "dock": true,
+    "plugins": true,
+    "power": true,
+    "atelier": true,
+    "uiFont": true,
+    "monoFont": true,
+    "fontSize": true,
+    "fontAntialiasing": true,
+    "fontHinting": true,
+    "fontSubpixel": true,
+    "fontSame": true,
+    "userWidgets": true,
+    "match": true,
+    "wifi": true,
+    "pluginsKnown": true,
+    "noSandboxPlugins": true,
+    "rootAllowed": true,
+    "version": true,
+    "lock.plugin": true,
+    "docks.urgency": true,
+    "keybinds": true
+  },
+  "rejects": {
+    "hyprland": "compositor-specific settings belong to the Hyprland variant only",
+    "niri": "compositor-specific settings belong to the niri variant only",
+    "layouts": "labwc uses its own snapping; Aequalyn Lua layouts do not apply",
+    "backdrop": "generated from the resolved theme, not copied from Hyprland",
+    "palette": "regenerated into labwc theme files by matugen",
+    "session": "the runner is selected by the SDDM session entry, not by theme data",
+    "barStyle.blurRules": "labwc has no compositor blur layer rules; the shell uses its painted fallback",
+    "appearance.windowOpacity": "no per-window opacity in labwc",
+    "cursor.hyprcursor": "labwc uses XCursor",
+    "lock.designs": "hyprlock designs have no labwc equivalent; the shell lock plugin is used",
+    "lock.face": "hyprlock face unlock has no labwc equivalent",
+    "power.hypridle": "hypridle is Hyprland-specific; swayidle is used",
+    "monitors.liveApply": "labwc outputs require a compositor reload"
+  },
+  "fallbacks": {
+    "barStyle.shape": "pill",
+    "barStyle.opacity": 100,
+    "barStyle.regions": "all",
+    "appearance.accent": "#ff6a1f",
+    "appearance.font": "Inter",
+    "appearance.fontSize": 11,
+    "power.lockOnIdle": true,
+    "power.idleMinutes": 5
+  },
+  "generates": [
+    "~/.config/labwc/aequalyn/colors.xml",
+    "~/.config/aequalyn/labwc/theme.resolved.json"
+  ],
+  "validator": "true",
+  "requiredCommands": [
+    "labwc",
+    "swaylock",
+    "swayidle",
+    "wlr-randr",
+    "matugen",
+    "awww"
+  ]
+}

@@ -21,7 +21,21 @@ CcPage {
             out.push({ name: m.name,
                        x: Number(m.x) || 0,
                        y: Number(m.y) || 0,
-                       scale: (m.name === name) ? Number(scale) : (Number(m.scale) || 1) });
+                       scale: (m.name === name) ? Number(scale) : (Number(m.scale) || 1),
+                       transform: Number(m.transform) || 0 });
+        }
+        MonitorServiceNiri.apply(out);
+        refreshTimer.restart();
+    }
+
+    function applyTransform(name, transform) {
+        const out = [];
+        for (const m of (MonitorServiceNiri.monitors || [])) {
+            out.push({ name: m.name,
+                       x: Number(m.x) || 0,
+                       y: Number(m.y) || 0,
+                       scale: Number(m.scale) || 1,
+                       transform: (m.name === name) ? Number(transform) : (Number(m.transform) || 0) });
         }
         MonitorServiceNiri.apply(out);
         refreshTimer.restart();
@@ -55,7 +69,7 @@ CcPage {
     }
     CcSection {
         title: (MonitorServiceNiri.monitors.length === 1 ? "Your screen" : "Your screens")
-        hint: "Scale applies right away; positions, rotation and mirroring are set in the Arrange screens panel (Super + Shift + O)."
+        hint: "Scale and rotation apply right away; positions and mirroring are set in the Arrange screens panel (Super + Shift + O)."
         Repeater {
             model: MonitorServiceNiri.monitors
             delegate: ColumnLayout {
@@ -99,6 +113,42 @@ CcPage {
                                 anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: page.applyScale(scaleBtn.mon.name, scaleBtn.modelData)
+                            }
+                        }
+                    }
+                }
+
+                Flow {
+                    Layout.fillWidth: true
+                    Layout.leftMargin: 12
+                    Layout.rightMargin: 12
+                    Layout.bottomMargin: 8
+                    spacing: 4
+                    Repeater {
+                        model: [
+                            { t: 0, label: "0°" },
+                            { t: 1, label: "90°" },
+                            { t: 2, label: "180°" },
+                            { t: 3, label: "270°" }
+                        ]
+                        delegate: Rectangle {
+                            id: rotBtn
+                            required property var modelData
+                            readonly property var mon: monCol.monitor
+                            width: 46; height: 24; radius: 6
+                            color: Number(mon.transform) === modelData.t ? Cc.theme.accentPrimary : Cc.theme.bgSurface
+                            border.color: Cc.theme.bgBorder
+                            border.width: 1
+                            Text {
+                                anchors.centerIn: parent
+                                text: modelData.label
+                                color: Number(rotBtn.mon.transform) === rotBtn.modelData.t ? Cc.theme.bgBase : Cc.theme.textPrimary
+                                font { pixelSize: 10; family: Cc.mono }
+                            }
+                            MouseArea {
+                                anchors.fill: parent
+                                cursorShape: Qt.PointingHandCursor
+                                onClicked: page.applyTransform(rotBtn.mon.name, rotBtn.modelData.t)
                             }
                         }
                     }

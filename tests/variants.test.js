@@ -11,7 +11,7 @@ const root = path.join(__dirname, "..");
 const read = f => fs.readFileSync(path.join(root, f), "utf8");
 const exists = f => fs.existsSync(path.join(root, f));
 
-const variants = ["hyprland", "niri"];
+const variants = ["hyprland", "niri", "labwc"];
 for (const v of variants) {
     const base = `variants/${v}`;
     ok(exists(`${base}/shell.qml`), `${v}: shell.qml`);
@@ -28,13 +28,15 @@ for (const v of variants) {
 }
 
 ok(!exists("variants/niri/patch.py"), "no patch generator in the niri tree");
+ok(!exists("variants/labwc/patch.py"), "no patch generator in the labwc tree");
 ok(fs.readdirSync(path.join(root, "dev")).every(f => !f.includes("patch")), "dev/ has no patch step");
 
 // Only executable lines matter: comments explaining a port, and test fixtures
 // that fake a command, are not code reaching the compositor.
 const forbidden = {
     niri: ["hyprctl", "Quickshell.Hyprland", "HYPRLAND_INSTANCE_SIGNATURE", ".config/hypr/"],
-    hyprland: ["niri msg", "$NIRI_SOCKET", "NiriService", ".config/niri/"]
+    hyprland: ["niri msg", "$NIRI_SOCKET", "NiriService", ".config/niri/"],
+    labwc: []
 };
 function codeLines(dir, names) {
     const out = [];
