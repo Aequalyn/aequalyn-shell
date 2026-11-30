@@ -16,10 +16,19 @@ import os
 import re
 import sys
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PAGES = os.path.join(ROOT, "settings", "center", "pages")
-OUT = os.path.join(ROOT, "settings", "center", "SettingsIndex.js")
-PAGES_JS = os.path.join(ROOT, "settings", "center", "Pages.js")
+REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+# every variant (variants/hyprland, variants/niri) has its own control center and index
+VARIANTS = sorted(d for d in os.listdir(os.path.join(REPO, "variants"))
+                  if os.path.isfile(os.path.join(REPO, "variants", d, "settings", "center", "Pages.js")))
+
+
+def use(variant):
+    """point the paths below at one variant's control center"""
+    global ROOT, PAGES, OUT, PAGES_JS
+    ROOT = os.path.join(REPO, "variants", variant)
+    PAGES = os.path.join(ROOT, "settings", "center", "pages")
+    OUT = os.path.join(ROOT, "settings", "center", "SettingsIndex.js")
+    PAGES_JS = os.path.join(ROOT, "settings", "center", "Pages.js")
 
 KINDS = {"CcToggle": "toggle", "CcSlider": "slider", "CcChoice": "choice", "CcSection": "group",
          "CcRow": "row", "CcMore": "more", "CcField": "field", "CcButton": "button"}
@@ -219,16 +228,22 @@ def render(entries):
 
 
 def main():
-    text = render(build())
+    stale = []
+    for variant in VARIANTS:
+        use(variant)
+        text = render(build())
+        if "--check" in sys.argv:
+            cur = open(OUT).read() if os.path.exists(OUT) else ""
+            if cur != text:
+                stale.append(variant)
+            continue
+        with open(OUT, "w") as fh:
+            fh.write(text)
+        print("%s: %d settings indexed" % (variant, text.count("\n    {")))
     if "--check" in sys.argv:
-        cur = open(OUT).read() if os.path.exists(OUT) else ""
-        if cur != text:
-            sys.exit("SettingsIndex.js is out of date: run tools/cc-index.py")
-        print("SettingsIndex.js is up to date")
-        return
-    with open(OUT, "w") as fh:
-        fh.write(text)
-    print("%d settings indexed" % text.count("\n    {"))
+        if stale:
+            sys.exit("SettingsIndex.js is out of date in %s: run tools/cc-index.py" % ", ".join(stale))
+        print("SettingsIndex.js is up to date in every variant")
 
 
 if __name__ == "__main__":
