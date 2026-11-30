@@ -84,16 +84,29 @@ QtObject {
         return security === WifiSecurityType.WpaEap || security === WifiSecurityType.Wpa2Eap
     }
 
-    function connectWithEap(network, identity, password, caCert) {
+    // options (all optional): eap (peap | ttls | tls | pwd), phase2, anonymousIdentity,
+    // domain, clientCert, privateKey, privateKeyPassword (see tools/wifi/aequalyn-wifi-eap)
+    function connectWithEap(network, identity, password, caCert, options) {
         if (!network || !root.allowRestricted) return false
         const ssid = String(network.name || "")
-        if (!ssid || !String(identity || "") || !String(password || "")) return false
+        const o = options || {}
+        const tls = o.eap === "tls"
+        if (!ssid || !String(identity || "")) return false
+        if (tls ? !(o.clientCert && o.privateKey) : !String(password || "")) return false
         root.eapStatus = "Connecting to " + ssid + "…"
+        // what is not set stays undefined, and JSON.stringify leaves it out
         root.eapPending = JSON.stringify({
             ssid: ssid,
             identity: String(identity),
-            password: String(password),
-            caCert: String(caCert || "")
+            password: tls ? "" : String(password),
+            caCert: String(caCert || ""),
+            eap: o.eap || undefined,
+            phase2: o.phase2 || undefined,
+            anonymousIdentity: o.anonymousIdentity || undefined,
+            domain: o.domain || undefined,
+            clientCert: o.clientCert || undefined,
+            privateKey: o.privateKey || undefined,
+            privateKeyPassword: tls && password ? String(password) : undefined
         })
         root.eapProc.running = false
         root.eapProc.running = true

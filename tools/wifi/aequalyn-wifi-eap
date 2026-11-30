@@ -1,28 +1,47 @@
 #!/usr/bin/env python3
-"""Join a WPA2-Enterprise (PEAP/MSCHAPv2) Wi-Fi network, e.g. eduroam.
+"""Join a WPA-Enterprise (802.1X) Wi-Fi network, e.g. eduroam.
 
 Credentials are read as one JSON object from stdin, so the password never
-shows up in the process list:
+shows up in the process list. Only ssid and identity are always needed:
 
-  {"ssid": "eduroam", "identity": "user@example.edu",
-   "password": "...", "caCert": "/absolute/path/to/ca.pem"}
+  {"ssid": "eduroam", "identity": "user@example.edu", "password": "...",
+   "eap": "peap",               peap (default) | ttls | tls | pwd
+   "phase2": "mschapv2",        the inner method of peap and ttls:
+                                mschapv2 (default) | pap | gtc | mschap | chap | md5
+   "anonymousIdentity": "anonymous@example.edu",
+                                the outer identity, which many eduroam setups ask for
+   "caCert": "/absolute/path/to/ca.pem",
+   "systemCa": true,            check the server against the system's certificates
+                                (the default when there is no caCert)
+   "domain": "example.edu",     the server's name must end in this (domain-suffix-match)
+   "hidden": false,             the network does not announce its name
+   "clientCert": "/abs/client.pem", "privateKey": "/abs/key.pem",
+   "privateKeyPassword": "..."} for tls, which signs in with a certificate, not a password
 
-The connection is created and activated in one NetworkManager D-Bus call
-(Seme4eg/captive-portal-sh style, but through libnm instead of a dispatcher
-script). A successful run prints {"ok": true, "uuid": "..."}; a failed one
-prints {"ok": false, "error": "..."} and exits non-zero.
+The profile is private to the account that runs this (no administrator needed)
+and replaces an enterprise profile this account already has for the same
+network, so a second try never leaves two behind. It is created and activated in
+one NetworkManager D-Bus call through libnm. A successful run prints
+{"ok": true, "uuid": "..."}; a failed one prints {"ok": false, "error": "..."}
+and exits non-zero.
 
 Pass "dryRun": true (or --dry-run) to only validate and print the profile
-that would be created, with the password redacted. No NetworkManager call is
+that would be created, with the secrets redacted. No NetworkManager call is
 made in that mode, which makes it safe to use in tests.
 """
 
 import json
 import os
+import pwd
 import sys
 
 
-LIMITS = {"ssid": 32, "identity": 256, "password": 512, "caCert": 4096}
+LIMITS = {"ssid": 32, "identity": 256, "password": 512, "caCert": 4096, "anonymousIdentity": 256,
+          "domain": 255, "clientCert": 4096, "privateKey": 4096, "privateKeyPassword": 512}
+EAPS = ("peap", "ttls", "tls", "pwd")
+PHASE2 = {"peap": ("mschapv2", "gtc", "md5"), "ttls": ("mschapv2", "pap", "mschap", "chap", "gtc", "md5")}
+PATHS = ("caCert", "clientCert", "privateKey")
+SECRETS = ("password", "private-key-password")
 
 
 def emit(obj, code=0):
@@ -50,6 +69,15 @@ def read_payload():
     return payload
 
 
+def flag(payload, key, default):
+    value = payload.get(key, default)
+    if value is None:
+        value = default
+    if not isinstance(value, bool):
+        fail("%s must be true or false" % key)
+    return value
+
+
 def validate(payload):
     clean = {}
     for key, limit in LIMITS.items():
@@ -61,49 +89,105 @@ def validate(payload):
         if "\0" in value or len(value.encode("utf-8")) > limit:
             fail("%s is empty, contains NUL, or is too long" % key)
         clean[key] = value
+    eap = payload.get("eap") or "peap"
+    phase2 = payload.get("phase2") or "mschapv2"
+    if eap not in EAPS:
+        fail("eap must be one of: %s" % ", ".join(EAPS))
+    if eap in PHASE2 and phase2 not in PHASE2[eap]:
+        fail("phase2 for %s must be one of: %s" % (eap, ", ".join(PHASE2[eap])))
+    clean["eap"], clean["phase2"] = eap, phase2 if eap in PHASE2 else ""
     if not clean["ssid"]:
         fail("ssid is required")
     if not clean["identity"]:
         fail("identity is required")
-    if not clean["password"]:
+    if eap == "tls":
+        if not clean["clientCert"] or not clean["privateKey"]:
+            fail("tls needs clientCert and privateKey")
+    elif not clean["password"]:
         fail("password is required")
-    ca = clean["caCert"]
-    if ca and not ca.startswith("/"):
-        fail("caCert must be an absolute path")
-    dry = payload.get("dryRun", False)
+    for key in PATHS:
+        if clean[key] and not clean[key].startswith("/"):
+            fail("%s must be an absolute path" % key)
+    clean["systemCa"] = flag(payload, "systemCa", not clean["caCert"])
+    clean["hidden"] = flag(payload, "hidden", False)
+    dry = flag(payload, "dryRun", False)
     if "--dry-run" in sys.argv[1:]:
         dry = True
-    if not isinstance(dry, bool):
-        fail("dryRun must be a boolean")
     return clean, dry
 
 
 def profile(request):
-    eap = {
-        "eap": ["peap"],
-        "phase2-auth": "mschapv2",
-        "identity": request["identity"],
-        "password": request["password"],
-    }
+    """the connection's settings, as NetworkManager names them"""
+    eap = {"eap": [request["eap"]], "identity": request["identity"]}
+    if request["phase2"]:
+        eap["phase2-auth"] = request["phase2"]
+    if request["password"] and request["eap"] != "tls":
+        eap["password"] = request["password"]
+    if request["anonymousIdentity"]:
+        eap["anonymous-identity"] = request["anonymousIdentity"]
     if request["caCert"]:
         eap["ca-cert"] = request["caCert"]
+    if request["systemCa"]:
+        eap["system-ca-certs"] = True
+    if request["domain"]:
+        eap["domain-suffix-match"] = request["domain"]
+    if request["eap"] == "tls":
+        eap["client-cert"] = request["clientCert"]
+        eap["private-key"] = request["privateKey"]
+        if request["privateKeyPassword"]:
+            eap["private-key-password"] = request["privateKeyPassword"]
+    wireless = {"ssid": request["ssid"]}
+    if request["hidden"]:
+        wireless["hidden"] = True
     return {
-        "connection": {"id": request["ssid"], "autoconnect": True},
-        "802-11-wireless": {"ssid": request["ssid"]},
+        "connection": {"id": request["ssid"], "autoconnect": True, "permissions": ["user:" + account()]},
+        "802-11-wireless": wireless,
         "802-11-wireless-security": {"key-mgmt": "wpa-eap"},
         "802-1x": eap,
     }
 
 
+def account():
+    try:
+        return pwd.getpwuid(os.getuid()).pw_name
+    except KeyError:
+        return os.environ.get("USER", "")
+
+
 def redacted(settings):
     out = json.loads(json.dumps(settings))
-    out["802-1x"]["password"] = "<redacted>"
+    for key in SECRETS:
+        if key in out["802-1x"]:
+            out["802-1x"][key] = "<redacted>"
     return out
 
 
-def activate(request):
-    if request["caCert"] and not os.path.isfile(request["caCert"]):
-        fail("CA certificate is not a file: %s" % request["caCert"])
+def run_async(loop, start, seconds=15):
+    """run one libnm call that ends in a callback, and wait for it (never forever)"""
+    from gi.repository import GLib
+
+    box = {}
+
+    def done(*args):
+        box["args"] = args
+        loop.quit()
+
+    def give_up():
+        loop.quit()
+        return False
+    start(done)
+    if "args" not in box:  # it may have answered already
+        timer = GLib.timeout_add_seconds(seconds, give_up)
+        loop.run()
+        if "args" in box:
+            GLib.source_remove(timer)
+    return box.get("args", ())
+
+
+def activate(request, settings):
+    for key in PATHS:
+        if request[key] and not os.path.isfile(request[key]):
+            fail("%s is not a file: %s" % (key, request[key]))
     try:
         import gi
 
@@ -130,11 +214,15 @@ def activate(request):
         conn = NM.SimpleConnection.new()
         basic = NM.SettingConnection.new()
         basic.props.id = request["ssid"]
+        basic.props.uuid = NM.utils_uuid_generate()
+        basic.props.type = NM.SETTING_WIRELESS_SETTING_NAME
         basic.props.autoconnect = True
+        basic.add_permission("user", account(), None)
         conn.add_setting(basic)
 
         wifi = NM.SettingWireless.new()
         wifi.props.ssid = GLib.Bytes.new(request["ssid"].encode("utf-8"))
+        wifi.props.hidden = request["hidden"]
         conn.add_setting(wifi)
 
         security = NM.SettingWirelessSecurity.new()
@@ -142,12 +230,26 @@ def activate(request):
         conn.add_setting(security)
 
         auth = NM.Setting8021x.new()
-        auth.props.eap = ["peap"]
-        auth.props.phase2_auth = "mschapv2"
-        auth.props.identity = request["identity"]
-        auth.props.password = request["password"]
-        if request["caCert"]:
-            auth.props.ca_cert = request["caCert"]
+        x = settings["802-1x"]
+        auth.props.eap = x["eap"]
+        auth.props.identity = x["identity"]
+        if "phase2-auth" in x:
+            auth.props.phase2_auth = x["phase2-auth"]
+        if "password" in x:
+            auth.props.password = x["password"]
+        if "anonymous-identity" in x:
+            auth.props.anonymous_identity = x["anonymous-identity"]
+        # certificates are given as files: libnm loads and checks them (a wrong file fails here)
+        path, unknown = NM.Setting8021xCKScheme.PATH, NM.Setting8021xCKFormat.UNKNOWN
+        if "ca-cert" in x:
+            auth.set_ca_cert(x["ca-cert"], path, unknown)
+        if x.get("system-ca-certs"):
+            auth.props.system_ca_certs = True
+        if "domain-suffix-match" in x:
+            auth.props.domain_suffix_match = x["domain-suffix-match"]
+        if "client-cert" in x:
+            auth.set_client_cert(x["client-cert"], path, unknown)
+            auth.set_private_key(x["private-key"], x.get("private-key-password") or "", path, unknown)
         conn.add_setting(auth)
     except SystemExit:
         raise
@@ -155,6 +257,21 @@ def activate(request):
         fail("could not build the connection profile: %s" % e)
 
     loop = GLib.MainLoop()
+    # an earlier profile for the same enterprise network is replaced, not doubled: this
+    # account's own, and one with no owner (what earlier versions of this helper made)
+    me = account()
+    for old in client.get_connections():
+        try:
+            w, s, c = old.get_setting_wireless(), old.get_setting_wireless_security(), old.get_setting_connection()
+            if not (w and s and c) or s.props.key_mgmt != "wpa-eap":
+                continue
+            ssid = w.props.ssid.get_data().decode("utf-8", "replace") if w.props.ssid else ""
+            users = [e.split(":")[1] for e in (c.props.permissions or []) if e.startswith("user:")]  # "user:name:"
+            if ssid == request["ssid"] and (not users or me in users):
+                run_async(loop, lambda done, o=old: o.delete_async(None, done, None))
+        except Exception:
+            continue  # one that cannot go (another account's, no right to) stays; NM picks ours
+
     result = {}
 
     def finished(_client, async_result, _user_data):
@@ -176,7 +293,7 @@ def activate(request):
 
     try:
         client.add_and_activate_connection_async(conn, device, None, None, finished, None)
-        GLib.timeout_add(45000, timeout)
+        GLib.timeout_add(60000, timeout)
         loop.run()
     except SystemExit:
         raise
@@ -194,7 +311,7 @@ def main():
     settings = profile(request)
     if dry:
         emit({"ok": True, "dryRun": True, "settings": redacted(settings)})
-    activate(request)
+    activate(request, settings)
 
 
 if __name__ == "__main__":

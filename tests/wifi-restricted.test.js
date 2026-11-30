@@ -52,7 +52,7 @@ for (const marker of [
 // -- enterprise networks -----------------------------------------------------
 for (const marker of [
     "security === WifiSecurityType.WpaEap || security === WifiSecurityType.Wpa2Eap",
-    "function connectWithEap(network, identity, password, caCert)",
+    "function connectWithEap(network, identity, password, caCert, options)",
     "root.eapProc.write(root.eapPending)",
     "stdinEnabled: true"
 ]) ok(service.includes(marker), "WifiService joins EAP: " + marker);
@@ -63,7 +63,7 @@ for (const marker of [
     "WifiService.isEnterprise(modelData.security)",
     'placeholder: "Username, e.g. user@example.edu"',
     'placeholder: "CA certificate file (optional)"',
-    "WifiService.connectWithEap(net, eapIdentity.text, password.text, eapCa.text)",
+    "WifiService.connectWithEap(net, eapIdentity.text, password.text, page.eapMore ? eapCa.text : \"\",",
     'text: page.askingEnterprise ? "Sign in" : "Join"'
 ]) ok(page.includes(marker), "Wi-Fi page offers " + marker);
 
@@ -95,6 +95,24 @@ ok(r.status !== 0 && JSON.parse(r.stdout).ok === false, "a relative CA path is r
 
 r = run(Object.assign({}, valid, { identity: "" }));
 ok(r.status !== 0 && /identity/.test(JSON.parse(r.stdout).error), "an identity is required");
+
+// -- the settings eduroam and other enterprise networks need ------------------
+const dry = obj => cp.spawnSync("python3", [helper, "--dry-run"], { input: JSON.stringify(obj), encoding: "utf8" });
+const base = { ssid: "eduroam", identity: "me@example.edu", password: "s3cr3t" };
+let x = JSON.parse(dry({ ...base, anonymousIdentity: "anonymous@example.edu", domain: "example.edu" }).stdout).settings["802-1x"];
+ok(x["anonymous-identity"] === "anonymous@example.edu", "an anonymous (outer) identity is passed through");
+ok(x["domain-suffix-match"] === "example.edu", "the server's domain is checked");
+ok(x["system-ca-certs"] === true, "without a CA file, the system's certificates check the server");
+x = JSON.parse(dry({ ...base, eap: "ttls", phase2: "pap" }).stdout).settings["802-1x"];
+ok(JSON.stringify(x.eap) === '["ttls"]' && x["phase2-auth"] === "pap", "TTLS with PAP");
+r = dry({ ssid: "eduroam", identity: "me", eap: "tls", clientCert: "/c.pem", privateKey: "/k.pem", privateKeyPassword: "kp" });
+x = JSON.parse(r.stdout).settings["802-1x"];
+ok(x["client-cert"] === "/c.pem" && x["private-key"] === "/k.pem" && !("password" in x), "TLS signs in with a certificate, no password");
+ok(!r.stdout.includes('"kp"'), "the private key's password is redacted");
+ok(dry({ ...base, eap: "peap", phase2: "pap" }).status !== 0, "an inner method the outer one cannot carry is refused");
+ok(dry({ ssid: "x", identity: "me", eap: "tls" }).status !== 0, "TLS without a certificate is refused");
+ok(JSON.parse(dry(base).stdout).settings.connection.permissions.length === 1, "the profile belongs to the account that made it");
+ok(source.includes("delete_async"), "an earlier profile for the same network is replaced, not doubled");
 
 // -- installs link the helper on PATH (optional: sibling repos) --------------
 const installer = path.join(path.dirname(root), "aequalyn/install.sh");
