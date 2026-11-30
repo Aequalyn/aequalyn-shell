@@ -74,6 +74,35 @@ function chordText(key) {
     return mods.join(" + ") + " + " + readableKey;
 }
 
+// Accept either labwc's own syntax (W-A-k) or a readable chord
+// (Super + Alt + k) and return the labwc form written into rc.xml.
+function toLabwcKey(text) {
+    const s = String(text || "").trim();
+    if (s === "") return "";
+    if (s.indexOf("+") < 0) return s;
+    const rev = { super: "W", win: "W", windows: "W", shift: "S", ctrl: "C", control: "C", alt: "A" };
+    const keyRev = {
+        enter: "Return", return: "Return", esc: "Escape", escape: "Escape", space: "Space",
+        tab: "Tab", comma: "Comma", period: "Period", slash: "Slash", minus: "Minus",
+        equal: "Equal", grave: "Grave", backslash: "Backslash", semicolon: "Semicolon",
+        apostrophe: "Apostrophe", "page up": "Page_Up", "page down": "Page_Down",
+        "←": "Left", "→": "Right", "↑": "Up", "↓": "Down",
+        "volume up": "XF86AudioRaiseVolume", "volume down": "XF86AudioLowerVolume",
+        mute: "XF86AudioMute", "mic mute": "XF86AudioMicMute", play: "XF86AudioPlay",
+        "next track": "XF86AudioNext", "previous track": "XF86AudioPrev", stop: "XF86AudioStop",
+        brighter: "XF86MonBrightnessUp", darker: "XF86MonBrightnessDown"
+    };
+    const parts = s.split("+").map(function (p) { return p.trim(); }).filter(Boolean);
+    const mods = [];
+    const rest = [];
+    for (let i = 0; i < parts.length; i++) {
+        const low = parts[i].toLowerCase();
+        if (rev[low]) mods.push(rev[low]);
+        else rest.push(keyRev[low] || parts[i]);
+    }
+    return mods.concat(rest).join("-");
+}
+
 function callLabel(args) {
     const words = (args || []).slice(1).map(function (w) {
         return String(w).replace(/^["']|["']$/g, "");
@@ -128,11 +157,14 @@ function callLabel(args) {
 
 function parseXml(text) {
     const out = [];
-    const re = /<keybind\b[^>]*?\skey="([^"]+)"[^>]*>([\s\S]*?)<\/keybind>/gi;
+    // an edited bind carries a marker comment with its original id and the
+    // label the person gave it, so the page can edit it after its key changed
+    const re = /(<!--\s*aequalyn:\s*([^>]*?)-->\s*)?<keybind\b[^>]*?\skey="([^"]+)"[^>]*>([\s\S]*?)<\/keybind>/gi;
     let m;
     while ((m = re.exec(String(text || ""))) !== null) {
-        const key = m[1];
-        const inner = m[2];
+        const marker = attrsOf(m[2] || "");
+        const key = m[3];
+        const inner = m[4];
         const am = inner.match(/<action\b([^>]*?)(?:\/>|>)/i);
         const attrsStr = am ? am[1] : "";
         const nameMatch = attrsStr.match(/\bname="([^"]*)"/i);
@@ -140,7 +172,12 @@ function parseXml(text) {
         const actionName = nameMatch ? unescapeXml(nameMatch[1]) : "";
         const command = commandMatch ? unescapeXml(commandMatch[1]) : "";
         const attrs = attrsOf(attrsStr);
-        out.push({ keys: key, actionName: actionName, command: command, attrs: attrs, source: "Aequalyn" });
+        out.push({
+            id: marker.id || key,
+            label: marker.label || "",
+            keys: key, actionName: actionName, command: command,
+            attrs: attrs, source: "Aequalyn"
+        });
     }
     return out;
 }
@@ -149,15 +186,18 @@ function parseLine(line, source) {
     // Accept a whole <keybind ...>...</keybind> chunk on one line too.
     const s = String(line || "").trim();
     if (s === "") return null;
-    const m = s.match(/<keybind\b[^>]*?\skey="([^"]+)"[^>]*>([\s\S]*?)<\/keybind>/i);
+    const m = s.match(/(<!--\s*aequalyn:\s*([^>]*?)-->\s*)?<keybind\b[^>]*?\skey="([^"]+)"[^>]*>([\s\S]*?)<\/keybind>/i);
     if (!m) return null;
-    const inner = m[2];
+    const marker = attrsOf(m[2] || "");
+    const inner = m[4];
     const am = inner.match(/<action\b([^>]*?)(?:\/>|>)/i);
     const attrsStr = am ? am[1] : "";
     const nameMatch = attrsStr.match(/\bname="([^"]*)"/i);
     const commandMatch = attrsStr.match(/\bcommand="([^"]*)"/i);
     return {
-        keys: m[1],
+        id: marker.id || m[3],
+        label: marker.label || "",
+        keys: m[3],
         actionName: nameMatch ? unescapeXml(nameMatch[1]) : "",
         command: commandMatch ? unescapeXml(commandMatch[1]) : "",
         attrs: attrsOf(attrsStr),
@@ -217,11 +257,15 @@ function translate(bind) {
         label = key; action = ""; group = "other";
     }
 
+    if (b.label) label = b.label;
+
     return {
+        id: b.id || key,
         keys: key,
         chord: chord,
         label: label,
         action: action,
+        execute: actionName === "Execute",
         group: group,
         source: b.source || "Aequalyn"
     };

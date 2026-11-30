@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""Apply the Keyboard shortcuts page's edits to labwc's rc.xml.
+
+The page writes its edits to <labwc>/aequalyn/keybinds.json, then calls:
+
+  keybinds-sync apply              re-apply the saved edits to rc.xml
+  keybinds-sync set id keys label command   edit one bind, then apply
+  keybinds-sync reset-one id       put one bind back, then apply
+  keybinds-sync reset              drop all edits and put every bind back
+  keybinds-sync status             one JSON line
+
+An edited keybind is marked in rc.xml with
+  <!-- aequalyn: id="W-Return" label="My terminal" -->
+so the page can keep editing it after its key has changed. The person's other
+rc.xml settings are left exactly as they are.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+CONF = Path(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config")))
+LAB = CONF / "labwc"
+RC = LAB / "rc.xml"
+OVR = LAB / "aequalyn" / "keybinds.json"
+
+BLOCK = re.compile(
+    r'(?P<prefix>(?:^[ \t]*<!--\s*aequalyn:[^>]*-->\s*\n)?)(?P<indent>^[ \t]*)'
+    r'<keybind\b[^>]*\bkey="(?P<key>[^"]+)"[^>]*>(?P<body>.*?)</keybind>',
+    re.S | re.M)
+
+
+def xml_escape(value):
+    return (str(value).replace("&", "&amp;").replace("<", "&lt;")
+            .replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def report(**kw):
+    out = {"ok": True, "compositor": "labwc", "config": str(RC),
+           "state": str(OVR), "count": 0, "error": ""}
+    out.update(kw)
+    print(json.dumps(out))
+
+
+def load_overrides():
+    try:
+        data = json.loads(OVR.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    if isinstance(data, dict) and isinstance(data.get("binds"), dict):
+        return data["binds"]
+    return {}
+
+
+def save_overrides(binds):
+    OVR.parent.mkdir(parents=True, exist_ok=True)
+    tmp = OVR.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps({"binds": binds}, indent=2) + "\n", encoding="utf-8")
+    os.replace(tmp, OVR)
+
+
+def read_rc():
+    try:
+        return RC.read_text(encoding="utf-8")
+    except OSError:
+        return ('<?xml version="1.0"?>\n<labwc_config>\n  <keyboard>\n'
+                '  </keyboard>\n</labwc_config>\n')
+
+
+def find_block(text, ident):
+    """The block whose stable id is ident, or whose original key still is."""
+    ident = str(ident)
+    for m in BLOCK.finditer(text):
+        marker = re.search(r'id="([^"]*)"', m.group("prefix") or "")
+        if (marker and marker.group(1) == ident) or m.group("key") == ident:
+            return m
+    return None
+
+
+def block_text(indent, keys, label, body):
+    marker = '<!-- aequalyn: id="%s" label="%s" -->' % (
+        xml_escape(label.get("id", "")), xml_escape(label.get("label", "")))
+    return '%s%s\n%s<keybind key="%s">\n%s\n%s</keybind>' % (
+        indent, marker, indent, xml_escape(keys), body, indent)
+
+
+def apply_edits(text, binds):
+    for ident, ov in binds.items():
+        if not isinstance(ov, dict):
+            continue
+        m = find_block(text, ident)
+        if not m:
+            print("keybinds-sync: no bind for %s" % ident, file=sys.stderr)
+            continue
+        keys = str(ov.get("keys") or ident)
+        command = str(ov.get("command") or "")
+        action = str(ov.get("action") or "Execute")
+        if action == "Execute" or command:
+            body = '    <action name="Execute" command="%s" />' % xml_escape(command)
+        else:
+            body = m.group("body").rstrip()
+        replacement = block_text(
+            m.group("indent"), keys,
+            {"id": ident, "label": ov.get("label", "")}, body)
+        text = text[:m.start()] + replacement + text[m.end():]
+    return text
+
+
+def restore_edits(text, binds):
+    for ident, ov in binds.items():
+        if not isinstance(ov, dict):
+            continue
+        m = find_block(text, ident)
+        if not m:
+            continue
+        original_keys = str(ov.get("originalKeys") or ident)
+        original_body = str(ov.get("originalBody") or m.group("body")).rstrip()
+        replacement = '%s<keybind key="%s">%s\n%s</keybind>' % (
+            m.group("indent"), xml_escape(original_keys), original_body, m.group("indent"))
+        text = text[:m.start()] + replacement + text[m.end():]
+    return text
+
+
+def write_rc(text):
+    RC.parent.mkdir(parents=True, exist_ok=True)
+    tmp = RC.with_suffix(".xml.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, RC)
+
+
+def reload():
+    if os.environ.get("KEYBINDS_NO_RELOAD") == "1":
+        return
+    try:
+        subprocess.run(["labwc", "--reconfigure"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10)
+    except (OSError, subprocess.SubprocessError):
+        pass
+
+
+def main():
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "status"
+    binds = load_overrides()
+    text = read_rc()
+    if cmd == "apply":
+        write_rc(apply_edits(text, binds))
+        reload()
+        report(count=len(binds))
+    elif cmd == "set":
+        # set <id> <keys> <label> <command>
+        if len(sys.argv) < 6:
+            report(ok=False, error="usage: keybinds-sync set id keys label command")
+            sys.exit(1)
+        ident, keys, label, command = sys.argv[2:6]
+        if ident not in binds:
+            m = find_block(text, ident)
+            binds[ident] = {
+                "originalKeys": m.group("key") if m else ident,
+                "originalBody": (m.group("body") if m else ""),
+            }
+        binds[ident].update({"keys": keys, "label": label,
+                             "command": command, "action": "Execute"})
+        save_overrides(binds)
+        write_rc(apply_edits(text, binds))
+        reload()
+        report(count=len(binds))
+    elif cmd == "reset-one":
+        if len(sys.argv) < 3:
+            report(ok=False, error="usage: keybinds-sync reset-one id")
+            sys.exit(1)
+        ident = sys.argv[2]
+        if ident in binds:
+            text = restore_edits(text, {ident: binds[ident]})
+            del binds[ident]
+            save_overrides(binds)
+            write_rc(text)
+            reload()
+        report(count=len(binds))
+    elif cmd == "reset":
+        write_rc(restore_edits(text, binds))
+        try:
+            OVR.unlink()
+        except OSError:
+            pass
+        reload()
+        report(count=0)
+    elif cmd == "list":
+        print(json.dumps({"binds": binds}))
+    else:
+        report(count=len(binds))
+
+
+if __name__ == "__main__":
+    main()

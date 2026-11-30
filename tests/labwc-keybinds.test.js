@@ -53,4 +53,22 @@ ok(byKey["XF86AudioRaiseVolume"].chord === "volume up" && byKey["XF86AudioRaiseV
 ok(byKey["Print"].action.indexOf('"$(slurp)"') >= 0, "escaped XML quotes come back as quotes");
 ok(B.chordText("W-C-S-Space") === "Super + Ctrl + Shift + Space", "several modifiers in their written order");
 
+// ---- edits written back into rc.xml -------------------------------------------------
+ok(B.toLabwcKey("Super + Alt + k") === "W-A-k", "a readable chord becomes labwc syntax");
+ok(B.toLabwcKey("W-A-k") === "W-A-k", "labwc syntax is left alone");
+ok(B.toLabwcKey("Ctrl + Shift + Enter") === "C-S-Return", "words map back to key names");
+ok(byKey["W-Return"].execute === true, "an Execute bind is marked as editable as a command");
+ok(byKey["W-q"].execute === false, "a labwc action is not a command");
+
+const EDITED = RC.replace(
+    '<keybind key="W-Return">\n      <action name="Execute" command="kitty" />\n    </keybind>',
+    '<!-- aequalyn: id="W-Return" label="My terminal" -->\n' +
+    '    <keybind key="W-A-Return">\n      <action name="Execute" command="kitty --class term" />\n    </keybind>');
+const e = B.catalog(EDITED);
+const edited = e.binds.find(b => b.id === "W-Return");
+ok(!!edited, "an edited bind keeps its original id");
+ok(edited.keys === "W-A-Return" && edited.chord === "Super + Alt + Enter", "its new key is shown");
+ok(edited.label === "My terminal", "its description comes from the marker");
+ok(edited.action === "kitty --class term", "its command comes from the file");
+
 console.log("labwc keybinds: " + n + " ok");
