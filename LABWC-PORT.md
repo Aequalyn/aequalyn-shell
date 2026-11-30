@@ -133,7 +133,7 @@ names; equivalents may differ on other distributions.
 
 ## Porting progress (continued)
 
-- Keybinds are generated into `~/.config/labwc/rc.xml` by `aequalyn-labwc-apply`; the in-shell keybinds editor is a no-op stub on labwc.
+- Keybinds are generated into `~/.config/labwc/rc.xml` by `aequalyn-labwc-apply`. The Keyboard shortcuts page reads that file and lists every bind read-only; editing the keys means editing `rc.xml` and reconfiguring labwc.
 - Snap layouts plugin disabled (labwc has no column-width model).
 - Window switcher (altscape) uses `LabwcService` + `ToplevelManager`.
 - Monitor manager retargeted to `aequalyn-labwc-monitors` (`wlr-randr`).
