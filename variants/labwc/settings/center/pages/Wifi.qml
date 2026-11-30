@@ -25,6 +25,13 @@ CcPage {
     // the network credentials are being typed for, and which form to show
     property string askingFor: ""
     property bool askingEnterprise: false
+    // the enterprise sign-in's own settings; PEAP with MSCHAPv2 is what most eduroam networks use
+    property bool eapMore: false
+    property string eapMethod: "peap"
+    property string eapPhase2: "mschapv2"
+    readonly property var eapPhase2Options: eapMethod === "ttls"
+        ? [{ key: "pap", label: "PAP" }, { key: "mschapv2", label: "MSCHAPv2" }, { key: "mschap", label: "MSCHAP" }, { key: "chap", label: "CHAP" }, { key: "gtc", label: "GTC" }]
+        : [{ key: "mschapv2", label: "MSCHAPv2" }, { key: "gtc", label: "GTC" }]
 
     // the network whose details are open (click a row, not its Connect button)
     property string selectedSsid: ""
@@ -276,11 +283,61 @@ CcPage {
                 placeholder: "Username, e.g. user@example.edu"
                 onAccepted: password.forceActiveFocus()
             }
-            CcField {
-                id: eapCa
+            RowLayout {
                 visible: page.askingEnterprise
                 Layout.fillWidth: true
-                placeholder: "CA certificate file (optional)"
+                spacing: 8
+                CcSwitch { scale: 0.8; checked: page.eapMore; onToggled: v => page.eapMore = v }
+                Text {
+                    text: "More settings: the method, an anonymous identity, the server's domain and certificates"
+                    color: Cc.theme.textSecondary; font.family: Cc.sans; font.pixelSize: 12
+                    wrapMode: Text.WordWrap; Layout.fillWidth: true
+                }
+            }
+            CcSegments {
+                visible: page.askingEnterprise && page.eapMore
+                options: [{ key: "peap", label: "PEAP" }, { key: "ttls", label: "TTLS" }, { key: "tls", label: "TLS (certificate)" }, { key: "pwd", label: "PWD" }]
+                current: page.eapMethod
+                onChosen: key => {
+                    page.eapMethod = key
+                    if (!page.eapPhase2Options.some(o => o.key === page.eapPhase2)) page.eapPhase2 = page.eapPhase2Options[0].key
+                }
+            }
+            CcSegments {
+                visible: page.askingEnterprise && page.eapMore && (page.eapMethod === "peap" || page.eapMethod === "ttls")
+                options: page.eapPhase2Options
+                current: page.eapPhase2
+                onChosen: key => page.eapPhase2 = key
+            }
+            CcField {
+                id: eapAnon
+                visible: page.askingEnterprise && page.eapMore && page.eapMethod !== "pwd"
+                Layout.fillWidth: true
+                placeholder: "Anonymous identity, e.g. anonymous@example.edu (if your network asks for one)"
+            }
+            CcField {
+                id: eapDomain
+                visible: page.askingEnterprise && page.eapMore
+                Layout.fillWidth: true
+                placeholder: "Server domain, e.g. example.edu (checks you reach the real network)"
+            }
+            CcField {
+                id: eapCa
+                visible: page.askingEnterprise && page.eapMore
+                Layout.fillWidth: true
+                placeholder: "CA certificate file (optional; without one, the system's certificates are used)"
+            }
+            CcField {
+                id: eapClientCert
+                visible: page.askingEnterprise && page.eapMore && page.eapMethod === "tls"
+                Layout.fillWidth: true
+                placeholder: "Your certificate file, e.g. /home/you/eduroam.pem"
+            }
+            CcField {
+                id: eapKey
+                visible: page.askingEnterprise && page.eapMore && page.eapMethod === "tls"
+                Layout.fillWidth: true
+                placeholder: "Your private key file"
             }
             CcNote {
                 visible: page.askingEnterprise && !WifiService.allowRestricted
@@ -311,13 +368,19 @@ CcPage {
                 Layout.fillWidth: true
                 spacing: 8
                 CcSwitch { id: show; scale: 0.8; onToggled: v => checked = v }
-                Text { text: "Show the password"; color: Cc.theme.textSecondary; font.family: Cc.sans; font.pixelSize: 12; Layout.fillWidth: true }
+                Text {
+                    text: page.askingEnterprise && page.eapMore && page.eapMethod === "tls" ? "Show the key's password (if it has one)" : "Show the password"
+                    color: Cc.theme.textSecondary; font.family: Cc.sans; font.pixelSize: 12; Layout.fillWidth: true
+                }
                 CcButton { text: "Cancel"; onClicked: page.cancel() }
                 CcButton {
                     text: page.askingEnterprise ? "Sign in" : "Join"
                     primary: true
                     enabled: page.askingEnterprise
-                        ? (WifiService.allowRestricted && eapIdentity.text.length > 0 && password.text.length > 0)
+                        ? (WifiService.allowRestricted && eapIdentity.text.length > 0
+                           && (page.eapMore && page.eapMethod === "tls"
+                               ? (eapClientCert.text.length > 0 && eapKey.text.length > 0)
+                               : password.text.length > 0))
                         : password.text.length > 0
                     onClicked: page.join()
                 }
@@ -328,7 +391,9 @@ CcPage {
         const net = WifiService.networkForSsid(page.askingFor);
         if (net) {
             if (page.askingEnterprise)
-                WifiService.connectWithEap(net, eapIdentity.text, password.text, eapCa.text);
+                WifiService.connectWithEap(net, eapIdentity.text, password.text, page.eapMore ? eapCa.text : "",
+                    page.eapMore ? { eap: page.eapMethod, phase2: page.eapPhase2, anonymousIdentity: eapAnon.text,
+                                     domain: eapDomain.text, clientCert: eapClientCert.text, privateKey: eapKey.text } : {});
             else
                 WifiService.connectWithPsk(net, password.text);
         }
@@ -336,6 +401,8 @@ CcPage {
     }
     function cancel() {
         password.text = ""; eapIdentity.text = ""; eapCa.text = "";
+        eapAnon.text = ""; eapDomain.text = ""; eapClientCert.text = ""; eapKey.text = "";
+        page.eapMore = false; page.eapMethod = "peap"; page.eapPhase2 = "mschapv2";
         page.askingFor = ""; page.askingEnterprise = false;
     }
 
