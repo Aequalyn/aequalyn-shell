@@ -137,3 +137,15 @@ names; equivalents may differ on other distributions.
 - Manual and settings compositor page updated for labwc.
 - Removed niri/hyprland-specific helper scripts from the labwc variant.
 - Installed session entry: `/usr/share/wayland-sessions/aequalyn-labwc.desktop`.
+
+### Touchpad gestures (3-finger swipe)
+- `aequalyn-gestures` — labwc gesture client (`variants/labwc/src/aequalyn-gestures.c`),
+  built against `libinput` + `libudev` + `wayland-scanner`.
+- `libinput` / `libudev` — runtime library deps.
+- `libinput-tools` — optional diagnostics (`libinput list-devices`, `libinput debug-events`).
+- **User must be in the `input` group** to read `/dev/input/event*` (`sudo usermod -aG input $USER`, re-login).
+- `wtype` — triggers labwc workspace activation from `LabwcService`.
+- `aequalyn-qs-ipc` + `qs` — shell IPC used by `aequalyn-labwc-workspace` to keep
+  the bar's active workspace pill in sync.
+- `AEQUALYN_GESTURES_INVERT=1` (optional) — flip swipe direction.
+- `AEQUALYN_GESTURES_DEBUG=1` (optional) — log swipe events.
