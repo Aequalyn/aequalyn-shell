@@ -21,7 +21,8 @@ Singleton {
 
     function layoutOf(ws) {
         const w = status.workspaces || {};
-        return w[String(ws)] || status.default || "scrolling";
+        // labwc has no scrollable columns; default to the Floating layout name.
+        return w[String(ws)] || status.default || "floating";
     }
     function inCycle(id) {
         const c = status.cycle || [];
