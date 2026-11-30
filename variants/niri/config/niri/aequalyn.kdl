@@ -18,6 +18,11 @@ environment {
 
 prefer-no-csd
 
+// Hide niri's "Important Hotkeys" pop-up at startup.
+hotkey-overlay {
+    skip-at-startup
+}
+
 // Start the Aequalyn session (shell, wallpaper, keyring, portals, polkit, idle).
 // aequalyn-session-start resolves the shell config dir through
 // aequalyn-compositor, so no absolute path is baked into this file.
