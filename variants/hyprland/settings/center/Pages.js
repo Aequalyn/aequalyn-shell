@@ -12,7 +12,7 @@
 // of the one chosen (two levels, so neither list ever grows long). Home stands apart.
 // (Apps -- default apps, web apps, packages, AI tools -- live in the Store, not here.)
 var categories = [
-    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "picker", "text", "cursor", "lockscreens"] },
+    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "picker", "text", "fastfetch", "cursor", "lockscreens"] },
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "media", "clipboard", "showcase"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
@@ -51,6 +51,9 @@ var pages = {
     picker:    { label: "Theme picker", icon: "\u{F08B5}", file: "Picker",
                  words: ["Picker type", "Slices", "Picker shape", "Picker position", "Picker size"],
                  also: "switcher showcase carousel grid slices super t super w atelier" },
+    fastfetch: { label: "Fastfetch", icon: "\u{F018D}", file: "Fastfetch",
+                 words: ["Fastfetch logo", "Terminal logo", "Logo colour", "Aequalyn wordmark", "Arch Linux logo", "Logo as a picture"],
+                 also: "fastfetch neofetch logo ascii art terminal system details wordmark mark lockup braille blocks arch kitty picture" },
     lockscreens: { label: "Login screen", icon: "\u{F0343}", file: "LockScreens",
                  words: ["SDDM theme", "Login screen theme", "Autologin", "Login screen preview"],
                  also: "sddm greeter login sign in autologin preview boot lock screens" },
