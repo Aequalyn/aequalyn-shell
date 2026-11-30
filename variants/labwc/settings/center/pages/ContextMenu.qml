@@ -32,7 +32,7 @@ CcPage {
         {"label":"Reconfigure labwc","command":"labwc --reconfigure","separator":false},
         {"label":"Log out","command":"aequalyn-logout","separator":false}
     ]
-    function items() { var c = page.labCfg().contextMenu; return (Array.isArray(c) && c.length) ? c : page._defaultItems }
+    readonly property var ctxItems: (AequalynSettings.labwcCfg && Array.isArray(AequalynSettings.labwcCfg.contextMenu) && AequalynSettings.labwcCfg.contextMenu.length) ? AequalynSettings.labwcCfg.contextMenu : page._defaultItems
     function setItems(arr) { AequalynSettings.setIn("labwc", "contextMenu", arr); page.regenerate() }
     function regenerate() {
         var cmd = 'sleep 0.2; aequalyn-labwc-apply >/dev/null 2>&1 || true; labwc --reconfigure >/dev/null 2>&1 || true'
@@ -42,28 +42,40 @@ CcPage {
 
     actions: [ CcButton { text: "Apply"; icon: "\u{F0459}"; primary: true; onClicked: page.regenerate() } ]
 
-    // current items
+    // current items: each editable (label + command) with reorder + remove
     Repeater {
-        model: page.items()
+        model: page.ctxItems
         delegate: CcSection {
             required property var modelData
             required property int index
-            title: modelData.separator ? "— separator —" : (modelData.label || "(item)")
+            title: (modelData.separator ? "— separator —" : (modelData.label || "(item)")) + "  (" + (index+1) + ")"
             hint: modelData.separator ? "" : (modelData.command || "")
+            // reorder + type toggles
             RowLayout { Layout.fillWidth: true
                 CcButton { text: "\u2191"; onClicked: {
-                    var a = page.items().slice(); if (index > 0) { var t = a[index-1]; a[index-1] = a[index]; a[index] = t; page.setItems(a) }
+                    var a = page.ctxItems.slice(); if (index > 0) { var t = a[index-1]; a[index-1] = a[index]; a[index] = t; page.setItems(a) }
                 } }
                 CcButton { text: "\u2193"; onClicked: {
-                    var a = page.items().slice(); if (index < a.length-1) { var t = a[index+1]; a[index+1] = a[index]; a[index] = t; page.setItems(a) }
+                    var a = page.ctxItems.slice(); if (index < a.length-1) { var t = a[index+1]; a[index+1] = a[index]; a[index] = t; page.setItems(a) }
                 } }
                 CcButton { text: modelData.separator ? "make item" : "make sep"; onClicked: {
-                    var a = page.items().slice(); a[index].separator = !modelData.separator; page.setItems(a)
+                    var a = page.ctxItems.slice(); a[index] = Object.assign({}, a[index], { separator: !modelData.separator }); page.setItems(a)
                 } }
                 CcButton { text: "remove"; danger: true; onClicked: {
-                    var a = page.items().slice(); a.splice(index,1); page.setItems(a)
+                    var a = page.ctxItems.slice(); a.splice(index,1); page.setItems(a)
                 } }
             }
+            // edit label
+            CcField { Layout.fillWidth: true; placeholder: "Label"; text: modelData.label || ""
+                onAccepted: {
+                    if (text.trim() === "") return
+                    var a = page.ctxItems.slice(); a[index] = Object.assign({}, a[index], { label: text.trim() }); page.setItems(a)
+                } }
+            // edit command
+            CcField { Layout.fillWidth: true; placeholder: "command"; text: modelData.command || ""
+                onAccepted: {
+                    var a = page.ctxItems.slice(); a[index] = Object.assign({}, a[index], { command: text.trim() }); page.setItems(a)
+                } }
         }
     }
 
@@ -74,12 +86,12 @@ CcPage {
             CcField { id: newCmd; Layout.fillWidth: true; placeholder: "command" }
             CcButton { text: "Add"; primary: true; onClicked: {
                 if (newLabel.text.trim() === "") return
-                var a = page.items().slice(); a.push({ label: newLabel.text.trim(), command: newCmd.text.trim(), separator: false }); page.setItems(a)
+                var a = page.ctxItems.slice(); a.unshift({ label: newLabel.text.trim(), command: newCmd.text.trim(), separator: false }); page.setItems(a)
                 newLabel.text = ""; newCmd.text = ""
             } }
         }
     }
     CcSection { title: "Add separator"
-        CcButton { text: "Add separator"; onClicked: { var a = page.items().slice(); a.push({ separator: true }); page.setItems(a) } }
+        CcButton { text: "Add separator"; onClicked: { var a = page.ctxItems.slice(); a.unshift({ separator: true }); page.setItems(a) } }
     }
 }
