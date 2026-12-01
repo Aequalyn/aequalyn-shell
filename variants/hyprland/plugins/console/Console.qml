@@ -39,6 +39,7 @@ Scope {
     // once, the way a theme's colours do. (Both files hold the path, not the picture.)
     property string wallpaperPath: ""
     property bool confWallpaper: false   // wallpaper.conf was read and named a picture
+    property string videoPath: ""        // a live wallpaper: the console plays it itself
     function takeFrame(p) { const t = String(p || "").trim(); if (t !== "") root.wallpaperPath = t }
     function isVideo(p) {
         const l = p.toLowerCase()
@@ -47,9 +48,10 @@ Scope {
     function takeWallpaper(t) {
         const p = String(t || "").trim()
         if (p === "") return
-        // a live wallpaper (a video) is played over the desktop by mpvpaper; the console
-        // shows the still frame of it, the same way the lock screen and the palette do
-        if (isVideo(p)) { frameProc.target = p; frameProc.running = true; return }
+        // a live wallpaper (a video): mpvpaper's layer is under the console, so the console
+        // plays it itself, over its still frame (shown until it plays, or if it cannot)
+        if (isVideo(p)) { root.videoPath = p; frameProc.target = p; frameProc.running = true; return }
+        root.videoPath = ""
         frameProc.target = ""
         root.takeFrame(p)
     }
@@ -366,6 +368,8 @@ Scope {
             message: root.message
             clock: root.clock
             wallpaper: root.wallpaperPath !== "" ? "file://" + root.wallpaperPath : ""
+            video: root.videoPath !== "" ? "file://" + root.videoPath : ""
+            live: root.shown
             iconFor: function (name) { return Quickshell.iconPath(name, true) }
             c_bg: root.c_bg
             c_surface: root.c_surface

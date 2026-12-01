@@ -3,6 +3,7 @@
 // types (arrows, Enter, Escape, x, Page Up / Down) and for a mouse.
 import QtQuick
 import QtQuick.Layouts
+import QtMultimedia
 
 FocusScope {
     id: view
@@ -14,6 +15,8 @@ FocusScope {
     property string message: ""
     property string clock: ""
     property url wallpaper: ""
+    property url video: ""            // a live wallpaper: played behind the console, muted
+    property bool live: false         // the console is on screen: play it (paused otherwise)
     property url mark: Qt.resolvedUrl("../../assets/ae-mark.svg")
     property var iconFor: function (name) { return "" }
 
@@ -69,7 +72,9 @@ FocusScope {
             if (moved) view.pointed()
         }
     }
-    // the wallpaper, dimmed
+    // the wallpaper, dimmed: a live one moves, with its still frame until (or if never) it plays
+    readonly property bool videoUp: view.video != "" && wallVideo.hasVideo
+                                    && wallVideo.playbackState !== MediaPlayer.StoppedState
     Image {
         anchors.fill: parent
         source: view.wallpaper
@@ -77,6 +82,30 @@ FocusScope {
         asynchronous: true
         cache: false
         opacity: 0.4
+        visible: !view.videoUp
+    }
+    MediaPlayer {
+        id: wallVideo
+        source: view.video
+        loops: MediaPlayer.Infinite
+        videoOutput: wallOut
+        // no audioOutput: a wallpaper makes no sound
+        function follow() {
+            if (view.video == "") stop()
+            else if (view.live) play()
+            else if (playbackState === MediaPlayer.PlayingState) pause()   // a game has the screen
+        }
+        onSourceChanged: follow()
+        onErrorOccurred: (error, errorString) => console.warn("gaming console: live wallpaper:", errorString)
+    }
+    Connections { target: view; function onLiveChanged() { wallVideo.follow() } }
+    Component.onCompleted: wallVideo.follow()
+    VideoOutput {
+        id: wallOut
+        anchors.fill: parent
+        fillMode: VideoOutput.PreserveAspectCrop
+        opacity: 0.4
+        visible: view.videoUp
     }
     Rectangle {
         anchors.fill: parent
