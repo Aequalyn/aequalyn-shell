@@ -44,7 +44,7 @@ Scope {
         { icon: "\u{F0379}", name: "Screens",        about: "Resolution, refresh rate, scale",  run: ["qs", "ipc", "call", "aequalyn", "page", "screens"] },
         { icon: "\u{F0110}", name: "Store",          about: "Games, apps, themes",              run: ["qs", "ipc", "call", "store", "open"] },
         { icon: "\u{F0493}", name: "Control center", about: "Every other setting",              run: ["qs", "ipc", "call", "aequalyn", "openSettings"] },
-        { icon: "\u{F030C}", name: "On-screen keyboard", about: "To type without a keyboard (Y on the controller)", run: ["qs", "ipc", "call", "osk", "toggle"], stay: true },
+        { icon: "\u{F030C}", name: "On-screen keyboard", about: "To type without a keyboard (Y on the controller)", run: ["qs", "ipc", "call", "osk", "toggle"] },
         { icon: "\u{F0343}", name: "Log out",        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
         { icon: "\u{F0709}", name: "Restart",        about: "",                                 run: ["systemctl", "reboot"] },
         { icon: "\u{F0425}", name: "Shut down",      about: "",                                 run: ["systemctl", "poweroff"] }
@@ -87,8 +87,10 @@ Scope {
         refreshLater.restart()
     }
     function openSetting(s) {
-        // what it opens comes over the console; Guide brings the console back
-        if (!s.stay) root.shown = false
+        // What it opens comes over the console, which stays mapped underneath: every one of
+        // them is an Overlay layer, above the console's Top one, so it takes the keyboard
+        // while it is up, and closing it gives the screen and the keyboard back to the
+        // console by itself. Hiding the console here left the session on the wallpaper.
         Quickshell.execDetached(s.run)
     }
 
