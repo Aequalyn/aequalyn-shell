@@ -43,7 +43,10 @@ Item {
     Process {
         running: true
         command: ["sh", "-c", 'test -e "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aequalyn/gaming"']
-        onExited: (code) => pm.gaming = code === 0
+        onExited: (code) => {
+            pm.gaming = code === 0
+            if (pm.gaming) console.info("gaming session: the console and what it opens are on, the desktop's plugins off")
+        }
     }
     // the console could not load: the desktop's own plugins instead of an empty screen
     property bool consoleFailed: false

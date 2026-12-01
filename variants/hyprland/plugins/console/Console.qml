@@ -138,7 +138,7 @@ Scope {
 
     // the controller types keys unless a game has the screen (aequalyn-pad reads this file)
     onOnGameChanged: marker()
-    Component.onCompleted: { marker(); refresh() }
+    Component.onCompleted: { console.info("gaming console: up"); marker(); refresh() }
     function marker() {
         Quickshell.execDetached(["sh", "-c", root.onGame ? 'rm -f "$1/console-open"' : 'mkdir -p "$1" && : > "$1/console-open"',
                                  "sh", root.runDir])
