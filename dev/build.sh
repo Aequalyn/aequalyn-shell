@@ -54,13 +54,13 @@ THEME_STATE="$CONF_ROOT/aequalyn/theme.conf"
 WALL_STATE="$CANONICAL_QUICKSHELL/wallpaper.conf"
 PALETTE_STATE="$CANONICAL_QUICKSHELL/theme-switcher/wallpaper-theme.json"
 mkdir -p "$CONF_ROOT/aequalyn" "$(dirname "$PALETTE_STATE")"
-[[ -e "$THEME_STATE" ]] || printf 'theme:basalt\n' > "$THEME_STATE"
-[[ -e "$WALL_STATE" ]] || : > "$WALL_STATE"
+[[ -O "$THEME_STATE" && -r "$THEME_STATE" ]] || { rm -f "$THEME_STATE"; printf 'theme:basalt\n' > "$THEME_STATE"; }
+[[ -O "$WALL_STATE" && -r "$WALL_STATE" ]] || { rm -f "$WALL_STATE"; : > "$WALL_STATE"; }
 if [[ -n "$WALL_BACKUP" ]]; then
     cp -p "$WALL_BACKUP" "$WALL_STATE"
     rm -f "$WALL_BACKUP"
 fi
-[[ -e "$PALETTE_STATE" ]] || printf '{}\n' > "$PALETTE_STATE"
+[[ -O "$PALETTE_STATE" && -r "$PALETTE_STATE" ]] || { rm -f "$PALETTE_STATE"; printf '{}\n' > "$PALETTE_STATE"; }
 
 # Relative links: they survive an install that stages files under a mount
 # point (e.g. /mnt/home/<user>) and keep working after the reboot, and they
