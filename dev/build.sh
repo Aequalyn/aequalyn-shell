@@ -72,7 +72,7 @@ ln -sfn "../aequalyn/theme.conf" "$DEST/theme.conf"
 if [[ "$CANONICAL_DEST" != "$CANONICAL_QUICKSHELL" ]]; then
     ln -sfn "../quickshell/wallpaper.conf" "$DEST/wallpaper.conf"
     mkdir -p "$DEST/theme-switcher"
-    ln -sfn "../quickshell/theme-switcher/wallpaper-theme.json" "$DEST/theme-switcher/wallpaper-theme.json"
+    ln -sfn "../../quickshell/theme-switcher/wallpaper-theme.json" "$DEST/theme-switcher/wallpaper-theme.json"
 fi
 
 echo "built $VARIANT shell at $DEST"
