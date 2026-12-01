@@ -34,6 +34,17 @@ if [[ "$CANONICAL_DEST" == "$CANONICAL_QUICKSHELL" && -f "$CANONICAL_QUICKSHELL/
     WALL_BACKUP=$(mktemp)
     cp -p "$CANONICAL_QUICKSHELL/wallpaper.conf" "$WALL_BACKUP"
 fi
+# Installs from before the shared theme file kept the theme in each shell's own
+# theme.conf. Read that choice before the old tree goes, so the shared file starts
+# from the theme the user picked rather than from the default: the Hyprland
+# shell's first (it was the one the others were seeded from), then this one's.
+THEME_SEED=""
+for _old in "$CANONICAL_QUICKSHELL/theme.conf" "$CANONICAL_DEST/theme.conf"; do
+    if [[ -f "$_old" && ! -L "$_old" && -s "$_old" ]]; then
+        THEME_SEED=$(head -c 4096 "$_old")
+        break
+    fi
+done
 rm -rf "$DEST"
 mkdir -p "$DEST"
 
@@ -54,7 +65,7 @@ THEME_STATE="$CONF_ROOT/aequalyn/theme.conf"
 WALL_STATE="$CANONICAL_QUICKSHELL/wallpaper.conf"
 PALETTE_STATE="$CANONICAL_QUICKSHELL/theme-switcher/wallpaper-theme.json"
 mkdir -p "$CONF_ROOT/aequalyn" "$(dirname "$PALETTE_STATE")"
-[[ -O "$THEME_STATE" && -r "$THEME_STATE" ]] || { rm -f "$THEME_STATE"; printf 'theme:basalt\n' > "$THEME_STATE"; }
+[[ -O "$THEME_STATE" && -r "$THEME_STATE" ]] || { rm -f "$THEME_STATE"; printf '%s\n' "${THEME_SEED:-theme:basalt}" > "$THEME_STATE"; }
 [[ -O "$WALL_STATE" && -r "$WALL_STATE" ]] || { rm -f "$WALL_STATE"; : > "$WALL_STATE"; }
 if [[ -n "$WALL_BACKUP" ]]; then
     cp -p "$WALL_BACKUP" "$WALL_STATE"
