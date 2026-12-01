@@ -138,6 +138,43 @@ Scope {
         Quickshell.execDetached(["python3", root.gameBin, "resume"])
     }
     function toggle() { if (root.shown) hide(); else show() }
+    // a game that starts while the console is up takes the screen: hide over it, the way a game
+    // picked from the list does; the console then comes back when the game ends
+    function hideForGame() {
+        if (!root.shown) return
+        root.shown = false
+        root.onGame = true
+        root.mark()
+    }
+
+    // ---- a game that takes the screen while the console is up ---------------------------
+    Process {
+        id: screenProc
+        running: false
+        command: ["hyprctl", "clients", "-j"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                let took = false
+                try {
+                    const cs = JSON.parse(text || "[]")
+                    for (let i = 0; i < cs.length; i++) {
+                        const c = cs[i] || {}
+                        const ns = String(c.namespace || c.class || "")
+                        // the console's own panel and the settings a game opens above it are not
+                        // the game taking the screen
+                        if (ns.indexOf("aequalyn_console") == 0 || ns.indexOf("aequalyn_panel") == 0) continue
+                        if (c.fullscreen) took = true
+                    }
+                } catch (e) { }
+                if (took && root.shown && !root.onGame) root.hideForGame()
+            }
+        }
+    }
+    Timer {
+        id: gameCheck
+        interval: 1000; repeat: true; running: root.shown; triggeredOnStart: true
+        onTriggered: { if (!screenProc.running) screenProc.running = true }
+    }
 
     function refresh() {
         if (!listProc.running) listProc.running = true
