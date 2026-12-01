@@ -332,6 +332,14 @@ Scope {
         root.open = false
     }
 
+    // Free: the windows stay where they are and no layout holds them any more, so a bar
+    // that moves later reflows them like any other free window instead of re-snapping them.
+    function free() {
+        root.lastSnap = null
+        root.selectedPreset = null
+        root.open = false
+    }
+
     // When the bar moves to another edge, Hyprland changes the monitor's
     // reserved sides. Re-run the last snap so the windows follow the new area.
     function reapplySnap() {
@@ -719,13 +727,37 @@ Scope {
                         height: root.selectedPreset === null ? 32 : 0
                         visible: root.selectedPreset === null
                         spacing: 4
+                        // the first choice: free the windows from the layout they were snapped to
+                        Rectangle {
+                            id: freeTile
+                            width: Math.max(36, freeLabel.implicitWidth + 14)
+                            height: 32
+                            radius: 7
+                            color: freeArea.containsMouse ? root.c_surface : "transparent"
+                            border.width: freeArea.containsMouse ? 1 : 0
+                            border.color: root.c_accent
+                            Text {
+                                id: freeLabel
+                                anchors.centerIn: parent
+                                text: "Free"
+                                color: root.lastSnap ? root.c_accent : root.c_text
+                                font.family: root.font
+                                font.pixelSize: 11
+                            }
+                            MouseArea {
+                                id: freeArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onClicked: root.free()
+                            }
+                        }
                         Repeater {
                             model: root.presets
                             delegate: Rectangle {
                                 required property var modelData
                                 required property int index
                                 width: Math.max(16,
-                                    (parent.width - (root.presets.length - 1) * 4) / root.presets.length)
+                                    (parent.width - freeTile.width - root.presets.length * 4) / root.presets.length)
                                 height: 32
                                 radius: 7
                                 color: hovered ? root.c_surface : "transparent"
