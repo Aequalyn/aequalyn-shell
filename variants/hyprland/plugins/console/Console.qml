@@ -39,9 +39,19 @@ Scope {
     // once, the way a theme's colours do. (Both files hold the path, not the picture.)
     property string wallpaperPath: ""
     property bool confWallpaper: false   // wallpaper.conf was read and named a picture
+    function takeFrame(p) { const t = String(p || "").trim(); if (t !== "") root.wallpaperPath = t }
+    function isVideo(p) {
+        const l = p.toLowerCase()
+        return l.endsWith(".mp4") || l.endsWith(".webm") || l.endsWith(".mkv") || l.endsWith(".mov")
+    }
     function takeWallpaper(t) {
         const p = String(t || "").trim()
-        if (p !== "") root.wallpaperPath = p
+        if (p === "") return
+        // a live wallpaper (a video) is played over the desktop by mpvpaper; the console
+        // shows the still frame of it, the same way the lock screen and the palette do
+        if (isVideo(p)) { frameProc.target = p; frameProc.running = true; return }
+        frameProc.target = ""
+        root.takeFrame(p)
     }
     function readWallpaperConf() {
         const p = String(wallpaperConf.text() || "").trim()
@@ -65,6 +75,20 @@ Scope {
         onFileChanged: reload()
         onLoaded: { if (!root.confWallpaper) root.takeWallpaper(text()) }
         onTextChanged: { if (!root.confWallpaper) root.takeWallpaper(text()) }
+    }
+    Process {
+        id: frameProc
+        property string target: ""
+        running: false
+        command: ["aequalyn-wallpaper", "thumb", frameProc.target]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const f = String(text || "").trim()
+                frameProc.running = false
+                frameProc.target = ""
+                if (f !== "") root.takeFrame(f)
+            }
+        }
     }
 
     // the settings, each opening what the desktop has for it
