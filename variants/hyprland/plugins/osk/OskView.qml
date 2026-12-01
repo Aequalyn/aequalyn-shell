@@ -6,7 +6,7 @@ import QtQuick.Layouts
 
 Item {
     id: view
-    property var state: ({ open: false, shift: false, symbols: false, row: 1, col: 0, rows: [] })
+    property var board: ({ open: false, shift: false, symbols: false, row: 1, col: 0, rows: [] })
     property bool pad: true            // the controller is in use: its buttons are shown
     property color c_bg: "#141f22"
     property color c_key: "#1c2a2d"
@@ -32,7 +32,7 @@ Item {
         anchors.centerIn: parent
         spacing: 8
         Repeater {
-            model: view.state.rows || []
+            model: view.board.rows || []
             delegate: Row {
                 id: keyRow
                 required property int index
@@ -45,9 +45,9 @@ Item {
                         id: key
                         required property int index
                         required property var modelData
-                        readonly property bool current: view.state.row === keyRow.index && view.state.col === key.index
-                        readonly property bool lit: (modelData.put === "[shift]" && view.state.shift)
-                                                    || (modelData.put === "[symbols]" && view.state.symbols)
+                        readonly property bool current: view.board.row === keyRow.index && view.board.col === key.index
+                        readonly property bool lit: (modelData.put === "[shift]" && view.board.shift)
+                                                    || (modelData.put === "[symbols]" && view.board.symbols)
                         width: view.unit * modelData.w + 8 * (modelData.w - 1)
                         height: view.unit * 0.82
                         radius: 10

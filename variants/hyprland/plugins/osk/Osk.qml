@@ -11,7 +11,7 @@ Scope {
     id: root
     property var theme: null
     readonly property string runDir: (Quickshell.env("XDG_RUNTIME_DIR") || ("/run/user/" + Quickshell.env("UID"))) + "/aequalyn"
-    property var state: ({ open: false, rows: [] })
+    property var board: ({ open: false, rows: [] })
     property bool pad: true
     property bool ready: false        // the files exist, so they can be watched
 
@@ -31,7 +31,7 @@ Scope {
         printErrors: false
         watchChanges: true
         onFileChanged: reload()
-        onLoaded: { try { const s = JSON.parse(text()); root.state = s && s.rows ? s : { open: false, rows: [] } } catch (e) {} }
+        onLoaded: { try { const s = JSON.parse(text()); root.board = s && s.rows ? s : { open: false, rows: [] } } catch (e) {} }
     }
     // the controller was used within the last minute and after the mouse: its buttons are shown
     FileView {
@@ -49,7 +49,7 @@ Scope {
     }
 
     PanelWindow {
-        visible: !!root.state.open
+        visible: !!root.board.open
         screen: Quickshell.screens.length ? Quickshell.screens[0] : null
         anchors.bottom: true
         margins.bottom: 24
@@ -63,7 +63,7 @@ Scope {
         OskView {
             id: view
             anchors.fill: parent
-            state: root.state
+            board: root.board
             pad: root.pad
             c_bg: root.theme ? root.theme.bgSurface : "#141f22"
             c_key: root.theme ? Qt.lighter(root.theme.bgSurface, 1.35) : "#1c2a2d"

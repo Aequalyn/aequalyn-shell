@@ -45,7 +45,9 @@ Item {
         command: ["sh", "-c", 'test -e "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aequalyn/gaming"']
         onExited: (code) => pm.gaming = code === 0
     }
-    readonly property var enabledIds: pm.gaming ? pm.gamingIds
+    // the console could not load: the desktop's own plugins instead of an empty screen
+    property bool consoleFailed: false
+    readonly property var enabledIds: pm.gaming && !pm.consoleFailed ? pm.gamingIds
         : (AequalynSettings.enabledPlugins && AequalynSettings.enabledPlugins.length)
         ? AequalynSettings.enabledPlugins : allPlugins.map(p => p.id)
 
@@ -208,6 +210,13 @@ Item {
     property var disableQueue: []     // ids whose grace clock is running
     function loadFailed(id, why) {
         if (enabledIds.indexOf(id) < 0) return
+        if (pm.gaming && id === "console") {
+            pm.consoleFailed = true
+            console.error("The gaming console could not load; showing the desktop instead.", why || "")
+            Quickshell.execDetached(["notify-send", "-a", "Aequalyn", "The gaming console could not load",
+                "The desktop is shown instead. Super + Shift + E logs out."])
+            return
+        }
         const now = Date.now()
         if (pm.configSwapActive) {
             pm.loadFailAt[id] = now

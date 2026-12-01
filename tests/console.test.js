@@ -11,7 +11,8 @@ const read = f => fs.readFileSync(path.join(base, f), "utf8");
 
 const pm = read("PluginManager.qml");
 ok(pm.includes('Quickshell.env("AEQUALYN_GAMING") === "1"') && pm.includes('aequalyn/gaming"'), "the session says so, and its marker has the last word");
-ok(/enabledIds: pm\.gaming \? pm\.gamingIds/.test(pm), "in that session only the console's set is on");
+ok(/enabledIds: pm\.gaming && !pm\.consoleFailed \? pm\.gamingIds/.test(pm), "in that session only the console's set is on");
+ok(/if \(pm\.gaming && id === "console"\) \{\s*pm\.consoleFailed = true/.test(pm), "a console that cannot load leaves the desktop, not an empty screen");
 ok(/wanted: !userLoader\.clash && !pm\.gaming/.test(pm), "no Store plugin runs there");
 const ids = /gamingIds: \[([^\]]+)\]/.exec(pm)[1];
 for (const id of ["console", "settings", "store", "atelier", "notifications"]) ok(ids.includes('"' + id + '"'), "on there: " + id);
