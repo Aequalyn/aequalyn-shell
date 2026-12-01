@@ -37,7 +37,9 @@ running shell (the watchdog tests create their own temporary sandbox).
 | `store-install.test.js` | Store's Apps list uses the install chooser's categories without embedding its pages. | Store/install chooser wiring drifted. |
 | `watchdog-gate.test.js` | A root request reaches the approval window and its answer, including during login, shell restart or a busy loop. | Privileged actions could hang or bypass consent. |
 | `watchdog-lock.test.js` | Only one supervisor at a time, even under contention. | Two supervisors could fight over the shell. |
+| `watchdog-niri-session.test.js` | A niri supervisor exits with its logind session, using the service environment and session wrapper state. | niri runs outside the session scope and would linger after logout. |
 | `watchdog-session.test.js` | The supervisor never outlives its Hyprland session. | Stale supervisors would linger after logout. |
+| `watchdog-switch.test.js` | A supervisor left by another compositor or login is replaced, never adopted. | A logout followed by a different desktop would keep the wrong shell. |
 | `wifi-details.test.js` | Clicking a Wi-Fi row opens its details: credentials, saved-password reveal through the root gate, Forget, and the two fast.com gauges. | Network detail actions are no-ops. |
 | `wifi-restricted.test.js` | Captive-portal detection/hand-off, enterprise (eduroam) joining, and the libnm helper that never puts a password in argv. | Restricted networks cannot be joined safely. |
 

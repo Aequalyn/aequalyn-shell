@@ -62,9 +62,34 @@ from pathlib import Path
 
 # ---------------------------------------------------------------- paths ----
 
+def desktop_runner() -> str:
+    """The compositor of this desktop, even when the caller has no Aequalyn env.
+
+    D-Bus activated helpers (Aequalyn FM's portal, for instance) start the
+    supervisor with a thin service environment: no AEQUALYN_QS_CONFIG and no
+    AEQUALYN_COMPOSITOR. Their XDG_CURRENT_DESKTOP / NIRI_SOCKET / Hyprland
+    signature still say which shell this session needs.
+    """
+    r = os.environ.get("AEQUALYN_COMPOSITOR", "").lower()
+    if r in ("hyprland", "niri", "labwc"):
+        return r
+    for key in ("XDG_CURRENT_DESKTOP", "XDG_SESSION_DESKTOP"):
+        value = os.environ.get(key, "").lower()
+        if value in ("hyprland", "niri", "labwc"):
+            return value
+    if os.environ.get("NIRI_SOCKET"):
+        return "niri"
+    if os.environ.get("HYPRLAND_INSTANCE_SIGNATURE"):
+        return "hyprland"
+    if os.environ.get("LABWC_PID"):
+        return "labwc"
+    return ""
+
+
+RUNNER = desktop_runner()
 CONFIG_DIR = Path(os.environ.get("AEQUALYN_QS_CONFIG")
                   or os.path.join(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config")),
-                                  "quickshell"))
+                                  {"niri": "quickshell-niri", "labwc": "quickshell-labwc"}.get(RUNNER, "quickshell")))
 SETTINGS_FILE = Path(os.environ.get("AEQUALYN_SETTINGS")
                      or os.path.join(os.environ.get("XDG_CONFIG_HOME", str(Path.home() / ".config")),
                                      "aequalyn", "settings.json"))
@@ -82,6 +107,41 @@ LOCK_FILE = RUNTIME / "aequalyn-watchdog.lock"
 # written by `stop`: a deliberate stop must stick (the shell's Watchdog.qml
 # would otherwise restart the supervisor two minutes later)
 STOP_MARKER = RUNTIME / "aequalyn-watchdog.stopped"
+# Written by aequalyn-session: "<wrapper pid> <compositor pid> <login session id>".
+# A supervisor started by a D-Bus service lives in the user manager, outside
+# the logind session scope, so log out cannot reap it. This file is how it
+# learns that the desktop it was started for is gone.
+SESSION_FILE = RUNTIME / "aequalyn-session.pid"
+
+
+def process_running(pid: int) -> bool:
+    """A live (not zombie) process, safe to call before proc_alive is defined."""
+    try:
+        with open(f"/proc/{pid}/stat", encoding="utf-8") as f:
+            return f.read().split(") ", 1)[1].split()[0] != "Z"
+    except (OSError, IndexError):
+        return False
+
+
+def read_session_state() -> tuple[int, int, str]:
+    try:
+        parts = SESSION_FILE.read_text().split()
+        if len(parts) >= 3:
+            return int(parts[0]), int(parts[1]), parts[2]
+    except (OSError, ValueError):
+        pass
+    return 0, 0, ""
+
+
+def observed_session() -> str:
+    """The session to serve: this login's wrapper wins over a shell's old env."""
+    wpid, _lpid, sid = read_session_state()
+    if sid and wpid and process_running(wpid):
+        return sid
+    return os.environ.get("XDG_SESSION_ID", "")
+
+
+SESSION_ID = observed_session()
 
 
 def ensure_display(env: dict) -> None:
@@ -195,6 +255,30 @@ def of_ended_session(pid: int) -> bool:
     """Was this process started in another Hyprland session, one that has ended?"""
     sig = session_of(pid)
     return bool(sig) and sig != HYPR_SIG and not hyprland_alive(sig)
+
+
+def session_alive() -> bool:
+    """Is the desktop session this supervisor belongs to still running?
+
+    Hyprland could be recognised by its socket; niri and labwc have no such
+    marker, and niri is not even in the logind scope. The session wrapper's
+    state file covers all three. Without a known session (terminal use, tests)
+    this stays true.
+    """
+    if HYPR_SIG and not hyprland_alive(HYPR_SIG):
+        return False
+    if not SESSION_ID:
+        return True
+    wpid, lpid, sid = read_session_state()
+    if not sid or sid != SESSION_ID or not wpid:
+        return False
+    if not process_running(wpid):
+        return False
+    # The compositor is gone: even a relogin is already replacing the desktop,
+    # and a supervisor left beside the old shell would adopt the next one.
+    if lpid and not process_running(lpid):
+        return False
+    return True
 
 # folders from the config root that a plugin may import with root:/
 HOST_LINKS = ["plugins", "settings", "style", "assets", "theme-switcher", "default"]
@@ -730,26 +814,112 @@ def qs_processes() -> list[tuple[int, list[str]]]:
     return out
 
 
+AEG_CONFIG_RUNNERS = {
+    "quickshell": "hyprland",
+    "quickshell-niri": "niri",
+    "quickshell-labwc": "labwc",
+}
+
+
+def owned_by_me(pid: int) -> bool:
+    """Never touch another user's shell while looking for ours."""
+    try:
+        with open(f"/proc/{pid}/status", encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("Uid:"):
+                    return int(line.split()[1]) == os.getuid()
+    except (OSError, ValueError, IndexError):
+        pass
+    return False
+
+
+def aequalyn_shell_config_path(pid: int, args: list[str]) -> Path | None:
+    """The Aequalyn config dir this shell runs, from its arguments or its env."""
+    values = list(args) + [_env_of(pid, k)
+                           for k in ("QS_CONFIG_PATH", "AEQUALYN_QS_CONFIG")]
+    for value in values:
+        if not value:
+            continue
+        path = Path(value)
+        if path.name in AEG_CONFIG_RUNNERS:
+            return path
+    return None
+
+
+def shell_uses_config(pid: int, args: list[str], config: Path | str) -> bool:
+    """Recognise this session's main shell, also when it learned its config
+    from QS_CONFIG_PATH instead of a `-p` argument."""
+    if any("watchdog/hosts" in a for a in args):
+        return False
+    target = str(config)
+    if any(target in a for a in args):
+        return True
+    return any(_env_of(pid, key) == target
+               for key in ("QS_CONFIG_PATH", "AEQUALYN_QS_CONFIG"))
+
+
+def shell_runner(pid: int) -> str:
+    for key in ("AEQUALYN_COMPOSITOR", "XDG_CURRENT_DESKTOP", "XDG_SESSION_DESKTOP"):
+        value = _env_of(pid, key).lower()
+        if value in AEG_CONFIG_RUNNERS.values():
+            return value
+    return ""
+
+
+def shell_is_stale(pid: int, check_session: bool = True) -> bool:
+    """A main shell that cannot serve this desktop: it belongs to an ended
+    session, a different Hyprland, or a compositor socket that is gone.
+
+    The login-session comparison only makes sense for our own config: another
+    Aequalyn shell under a different config may be a live desktop of its own.
+    """
+    if of_ended_session(pid):
+        return True
+    sig = _env_of(pid, "HYPRLAND_INSTANCE_SIGNATURE")
+    if sig and sig != HYPR_SIG and not hyprland_alive(sig):
+        return True
+    sid = _env_of(pid, "XDG_SESSION_ID")
+    if check_session and SESSION_ID and sid and sid != SESSION_ID:
+        return True
+    socket = _env_of(pid, "NIRI_SOCKET")
+    if socket and not Path(socket).exists():
+        return True
+    return False
+
+
 def find_shell_pid() -> int | None:
     """A quickshell already running the main config (to adopt, never kill)."""
     for pid, args in qs_processes():
-        # it must point at the main config dir, not at a sandbox host
-        if any(str(CONFIG_DIR) in a for a in args) and not any("watchdog/hosts" in a for a in args):
-            # never one of an ended session: it can no longer reach Hyprland
-            if not of_ended_session(pid):
-                return pid
+        if (owned_by_me(pid) and shell_uses_config(pid, args, CONFIG_DIR)
+                and not shell_is_stale(pid)):
+            return pid
     return None
 
 
 def end_stale_shells() -> None:
-    """Stop the main shells left from a Hyprland session that has ended: they cannot reach
-    Hyprland, and while one runs, `qs -n` refuses to start this session's own."""
-    stale = [pid for pid, args in qs_processes()
-             if any(str(CONFIG_DIR) in a for a in args)
-             and not any("watchdog/hosts" in a for a in args)
-             and of_ended_session(pid)]
+    """Stop Aequalyn shells left from another session or compositor: they draw a
+    second set of bars, and `qs -n` refuses to start this session's own."""
+    stale = []
+    for pid, args in qs_processes():
+        if not owned_by_me(pid) or any("watchdog/hosts" in a for a in args):
+            continue
+        cfg_path = aequalyn_shell_config_path(pid, args)
+        if not cfg_path:
+            continue                      # an unrelated QuickShell project
+        if cfg_path.parent != CONFIG_DIR.parent:
+            continue                      # another config home, not this desktop
+        cfg = cfg_path.name
+        same_cfg = cfg == CONFIG_DIR.name
+        if shell_is_stale(pid, check_session=same_cfg):
+            stale.append(pid)
+            continue
+        cfg_runner = AEG_CONFIG_RUNNERS.get(cfg, "")
+        env_runner = shell_runner(pid)
+        if RUNNER and ((cfg_runner and cfg_runner != RUNNER)
+                       or (env_runner and env_runner != RUNNER)):
+            stale.append(pid)
     for pid in stale:
-        log(f"stopping a shell of an ended Hyprland session (pid {pid})")
+        log(f"stopping a shell that does not belong to this desktop session (pid {pid})")
         try:
             os.kill(pid, signal.SIGTERM)
         except OSError:
@@ -1863,6 +2033,9 @@ class Supervisor:
             "running": True,
             "pid": os.getpid(),
             "hyprland": HYPR_SIG,
+            "runner": RUNNER,
+            "session": SESSION_ID,
+            "config": str(CONFIG_DIR),
             "shell": {"running": bool(shell and shell.alive),
                       "pid": shell.current_pid if shell else None,
                       "rssMiB": round(shell.ram_kb / 1024, 1) if shell else 0,
@@ -1927,14 +2100,14 @@ class Supervisor:
         gone = 0
         while not self.shutting_down:
             time.sleep(1.0)
-            # its Hyprland session ended (a logout): leave with what it started, so the next
+            # its desktop session ended (a logout): leave with what it started, so the next
             # session gets a supervisor of its own. Three seconds in a row, never one glance
-            gone = 0 if hyprland_alive(HYPR_SIG) else gone + 1
+            gone = 0 if session_alive() else gone + 1
             if gone >= 3:
-                log("its Hyprland session has ended: stopping, with what it started")
+                log("its desktop session has ended: stopping, with what it started")
                 self.shutting_down = True
                 for unit in list(self.units.values()):
-                    self.stop_unit(unit, "Hyprland session ended")
+                    self.stop_unit(unit, "desktop session ended")
                 break
             self.reap()
             self.start_due()
@@ -2042,18 +2215,22 @@ def supervisor_stale() -> bool:
     except (TypeError, ValueError):
         pid = 0
 
-    # Different config directory / compositor / session socket: not ours.
-    running_cfg = _env_of(pid, "AEQUALYN_QS_CONFIG")
-    current_cfg = os.environ.get("AEQUALYN_QS_CONFIG", str(CONFIG_DIR))
-    if running_cfg and running_cfg != current_cfg:
+    # Different config directory / compositor / login session: not ours. The
+    # status fields cover new daemons; /proc owns the environment of an older
+    # one started by a D-Bus service (no AEQUALYN_* variables at all).
+    running_cfg = st.get("config") or _env_of(pid, "AEQUALYN_QS_CONFIG")
+    if running_cfg and running_cfg != str(CONFIG_DIR):
         return True
-    running_comp = _env_of(pid, "AEQUALYN_COMPOSITOR")
-    current_comp = os.environ.get("AEQUALYN_COMPOSITOR", "")
-    if running_comp and current_comp and running_comp != current_comp:
+    running_comp = (st.get("runner") or _env_of(pid, "AEQUALYN_COMPOSITOR")
+                    or _env_of(pid, "XDG_CURRENT_DESKTOP") or "").lower()
+    if running_comp and RUNNER and running_comp != RUNNER:
         return True
     running_niri = _env_of(pid, "NIRI_SOCKET")
     current_niri = os.environ.get("NIRI_SOCKET", "")
     if running_niri and current_niri and running_niri != current_niri:
+        return True
+    running_sid = st.get("session") or _env_of(pid, "XDG_SESSION_ID")
+    if running_sid and SESSION_ID and running_sid != SESSION_ID:
         return True
 
     # Hyprland session that has ended (the original check).
@@ -2078,7 +2255,7 @@ def cmd_start(args) -> int:
             print("aequalyn-watchdog is already running")
             return 0
         # left from a session that was logged out of: replaced, never adopted
-        print("aequalyn-watchdog: the running one is of an ended Hyprland session; replacing it")
+        print("aequalyn-watchdog: the running one belongs to another desktop session; replacing it")
         try:
             send_to_daemon({"cmd": "stop-daemon", "args": [True]}, timeout=30)
         except (OSError, ValueError):
@@ -2094,6 +2271,14 @@ def cmd_start(args) -> int:
                 return 1
             time.sleep(0.25)
     conf = {**DEFAULTS, **read_json(WATCHDOG_CONF, {})}
+    # A D-Bus activated caller (Aequalyn FM's portal) has a thin service
+    # environment. Give the detached daemon the session-correct values, so it
+    # cannot adopt the default Hyprland config while niri or labwc is running.
+    if RUNNER:
+        os.environ["AEQUALYN_COMPOSITOR"] = RUNNER
+    os.environ["AEQUALYN_QS_CONFIG"] = str(CONFIG_DIR)
+    if SESSION_ID:
+        os.environ["XDG_SESSION_ID"] = SESSION_ID
     if not shutil.which(QS_BIN):
         print("aequalyn-watchdog: qs/quickshell not found", file=sys.stderr)
         return 127

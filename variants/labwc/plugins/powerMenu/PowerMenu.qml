@@ -22,7 +22,7 @@ Scope {
 
     readonly property var actions: [
         { label: "Lock screen", icon: "󰌾", cmd: ["aequalyn-lock", "lock"] },
-        { label: "Log out",     icon: "󰍃", cmd: ["sh", "-c", "/usr/bin/pkill -TERM -x labwc; /usr/bin/sleep 0.5; /usr/bin/pgrep -x labwc >/dev/null 2>&1 && /usr/bin/pkill -KILL -x labwc"] },
+        { label: "Log out",     icon: "󰍃", cmd: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
         { label: "Reboot",      icon: "󰜉", cmd: ["systemctl", "reboot"] },
         { label: "Shutdown",    icon: "󰐥", cmd: ["systemctl", "poweroff"] }
     ]

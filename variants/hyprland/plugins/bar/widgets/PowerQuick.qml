@@ -60,7 +60,7 @@ QuickPopup {
             glyph: "\u{F0343}"; title: "Log out"
             sub: q.armed === "logout" ? "Click again to log out" : "Close every app"
             on: q.armed === "logout"
-            onToggled: q.act("logout", ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; loginctl terminate-session \"$XDG_SESSION_ID\" 2>/dev/null || hyprctl dispatch 'hl.dsp.exit()'"], true)
+            onToggled: q.act("logout", ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"], true)
         }
         QuickTile {
             glyph: "\u{F0709}"; title: "Restart"
