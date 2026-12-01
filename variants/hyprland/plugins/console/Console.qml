@@ -165,8 +165,16 @@ Scope {
 
     // ---- a game that takes the screen while the console is up ---------------------------
     // what the check saw: the workspace shown, "@@", then the windows (hyprctl -j)
+    // hidden for a game (picked here, or one that took the screen): did a window of it show on
+    // the workspace on screen, and for how many looks in a row has that workspace been empty.
+    // A game that ends must bring the console back even when aequalyn-game's call does not
+    // come (Steam can keep saying the game runs): an empty workspace is the bare wallpaper.
+    property bool sawGame: false
+    property int emptyLooks: 0
+    onShownChanged: { root.sawGame = false; root.emptyLooks = 0 }
     function lookAt(text) {
         const full = []
+        const onScreen = []
         try {
             const parts = String(text || "").split("\n@@\n")
             const ws = JSON.parse(parts[0] || "{}")
@@ -176,6 +184,7 @@ Scope {
                 const cls = String(c.class || "").toLowerCase()
                 if (cls === "steam" || cls === "steamwebhelper") continue
                 if (!c.workspace || c.workspace.id !== ws.id) continue
+                if (c.mapped !== false && c.hidden !== true) onScreen.push(String(c.address))
                 if (c.fullscreen && c.mapped !== false && c.hidden !== true) full.push(String(c.address))
             }
         } catch (e) { return }
@@ -187,6 +196,17 @@ Scope {
             else if (full.some(a => root.underGames.indexOf(a) < 0)) root.hideForGame()
             else root.underGames = root.underGames.filter(a => full.indexOf(a) >= 0)
         } else if (root.hidForGame && full.length === 0) root.showForGame()
+        else if (!root.shown) {
+            if (onScreen.length > 0) { root.sawGame = true; root.emptyLooks = 0; return }
+            // the game's window came and went; or no game is in a slot any more (a start that
+            // failed, or one that never had a window): wait a few looks, then come back
+            if (!root.sawGame && root.playing > 0) { root.emptyLooks = 0; return }
+            root.emptyLooks++
+            if (root.emptyLooks >= (root.sawGame ? 3 : 5)) {
+                console.info("gaming console: the screen is empty with no game on it, coming back")
+                root.show()
+            }
+        }
     }
     Process {
         id: screenProc
@@ -203,7 +223,7 @@ Scope {
         id: gameCheck
         // while the console is up, and while a game it stepped aside for runs: that game's end
         // is what brings it back
-        interval: 1000; repeat: true; running: root.shown || root.hidForGame; triggeredOnStart: true
+        interval: 1000; repeat: true; running: root.shown || root.hidForGame || root.onGame; triggeredOnStart: true
         onTriggered: { if (!screenProc.running) screenProc.running = true }
     }
 
@@ -304,14 +324,18 @@ Scope {
         }
     }
     // the slots, while the console is up (a game may end on its own)
-    Timer { interval: 2000; repeat: true; running: root.shown; onTriggered: if (!stateProc.running) stateProc.running = true }
+    // (and while it is hidden, so it knows when no game is left to go back to)
+    Timer { interval: 2000; repeat: true; running: true; onTriggered: if (!stateProc.running) stateProc.running = true }
     Timer { id: refreshLater; interval: 1500; onTriggered: root.refresh() }
     Timer { id: messageTimer; interval: 4000; onTriggered: root.message = "" }
 
     IpcHandler {
         target: "console"
         function show(): void { root.show() }
-        function hide(): void { root.hide() }
+        // aequalyn-game calls this as it starts a game: the console steps aside at once. Its
+        // list of slots may not have the new game yet, and hide() would then stay up over it;
+        // the game's end (or no game ever showing) brings it back.
+        function hide(): void { if (root.shown) { root.shown = false; root.onGame = true } }
         function toggle(): void { root.toggle() }
         function refresh(): void { root.refresh() }
         // a word at the foot of the console (aequalyn-game: a game that did not start)
