@@ -25,6 +25,11 @@ FocusScope {
     property string font: "Inter"
 
     readonly property int playing: Object.keys(view.slots).length
+    property bool pad: true           // the controller is in use (else a keyboard and a mouse)
+
+    // a key pressed here (the host works out whether it came from the controller), the mouse moved
+    signal keyed()
+    signal pointed()
 
     signal play(var game)
     signal showSlot(string slot)
@@ -41,12 +46,28 @@ FocusScope {
 
     focus: true
     Keys.onPressed: (e) => {
+        view.keyed()
         if (e.key === Qt.Key_PageDown || e.key === Qt.Key_Tab) { view.tab = (view.tab + 1) % 3; e.accepted = true }
         else if (e.key === Qt.Key_PageUp || e.key === Qt.Key_Backtab) { view.tab = (view.tab + 2) % 3; e.accepted = true }
         else if (e.key === Qt.Key_Escape || e.key === Qt.Key_Backspace) { view.back(); e.accepted = true }
     }
 
     Rectangle { anchors.fill: parent; color: view.c_bg }
+    MouseArea {   // a mouse that moves: its user has one (clicks go through to what is under it)
+        anchors.fill: parent
+        z: 10
+        hoverEnabled: true
+        acceptedButtons: Qt.NoButton
+        // Qt Quick also sends a hover while things move under a mouse at rest: only a mouse
+        // that has really moved counts
+        property real lastX: -1
+        property real lastY: -1
+        onPositionChanged: (m) => {
+            const moved = lastX >= 0 && (Math.abs(m.x - lastX) > 3 || Math.abs(m.y - lastY) > 3)
+            lastX = m.x; lastY = m.y
+            if (moved) view.pointed()
+        }
+    }
     // the wallpaper, dimmed
     Image {
         anchors.fill: parent
@@ -128,6 +149,7 @@ FocusScope {
                 cellWidth: Math.floor(width / Math.max(3, Math.floor(width / 230)))
                 cellHeight: Math.floor((cellWidth - 24) * 1.5) + 52
                 highlightMoveDuration: 120
+                Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
                 Keys.onReturnPressed: view.play(view.games[currentIndex])
                 Keys.onEnterPressed: view.play(view.games[currentIndex])
                 delegate: Item {
@@ -219,6 +241,7 @@ FocusScope {
                 model: ["1", "2"]
                 Keys.onReturnPressed: if (view.slots[model[currentIndex]]) view.showSlot(model[currentIndex])
                 Keys.onPressed: (e) => {
+                    view.keyed()
                     if (e.key === Qt.Key_X && view.slots[model[currentIndex]]) { view.closeSlot(model[currentIndex]); e.accepted = true }
                 }
                 delegate: Rectangle {
@@ -260,6 +283,7 @@ FocusScope {
                 clip: true
                 spacing: 10
                 model: view.settings
+                Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
                 Keys.onReturnPressed: view.openSetting(view.settings[currentIndex])
                 delegate: Rectangle {
                     id: srow
@@ -292,13 +316,19 @@ FocusScope {
             }
         }
 
-        // what the buttons do here, and a word when something could not be done
+        // what the buttons do here, and a word when something could not be done. The hints sit
+        // in a plain Row: they change with what is in use, and a layout rebuilt mid-pass crashes Qt
         RowLayout {
             Layout.fillWidth: true
             spacing: 26
+            Row {
+            spacing: 26
             Repeater {
-                model: [["A", "Select"], ["B", view.playing ? "Back to the game" : "Back"], ["X", "Close a game"],
-                        ["LB  RB", "Tabs"], ["Guide", "Console"]]
+                model: view.pad
+                    ? [["A", "Select"], ["B", view.playing ? "Back to the game" : "Back"], ["X", "Close a game"],
+                       ["LB  RB", "Tabs"], ["Y", "Keyboard"], ["Guide", "Console"]]
+                    : [["Enter", "Select"], ["Esc", view.playing ? "Back to the game" : "Back"], ["X", "Close a game"],
+                       ["Tab", "Tabs"], ["Super + Tab", "Console"]]
                 delegate: Row {
                     required property var modelData
                     spacing: 8
@@ -311,6 +341,7 @@ FocusScope {
                     Text { anchors.verticalCenter: parent.verticalCenter; text: modelData[1]; color: view.c_muted
                            font.family: view.font; font.pixelSize: 15 }
                 }
+            }
             }
             Item { Layout.fillWidth: true }
             Text { text: view.message; color: view.c_accent; font.family: view.font; font.pixelSize: 15 }

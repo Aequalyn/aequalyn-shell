@@ -38,4 +38,23 @@ const view = read("plugins/console/ConsoleView.qml");
 ok(!/import Quickshell/.test(view), "what it shows is plain QtQuick (previews render it)");
 for (const k of ["Key_PageDown", "Key_PageUp", "Key_Escape", "Key_X", "onReturnPressed"]) ok(view.includes(k), "the controller's key " + k);
 ok(view.includes("signal play(") && view.includes("signal closeSlot(") && view.includes("signal back()"), "it asks; the host does");
+// what is in use: the controller, or a keyboard and a mouse
+ok(view.includes("property bool pad") && view.includes('["Y", "Keyboard"]') && view.includes('["Super + Tab", "Console"]'),
+   "the hints are the controller's buttons or the keyboard's keys, as the one in use");
+ok(/Row \{\s*spacing: 26\s*Repeater \{\s*model: view\.pad/.test(view), "hints that change sit in a plain Row (a layout rebuilt mid-pass crashes Qt)");
+ok(/onPositionChanged: \(m\) => \{[\s\S]*?Math\.abs\(m\.x - lastX\) > 3/.test(view), "only a mouse that really moves counts");
+ok(host.includes('/^(pad|keys) ([0-9.]+)/') && host.includes("Date.now() - root.padAt > 700"),
+   "a key with no press of the controller just before it came from a keyboard");
+ok(host.includes('"osk", "toggle"') && host.includes("stay: true"), "the keyboard can be opened without a controller, over the console");
+
+// the on-screen keyboard
+ok(ids.includes('"osk"') && read("Plugins.js").includes('{ id: "osk",'), "the on-screen keyboard is on in the gaming session");
+const osk = read("plugins/osk/Osk.qml");
+ok(osk.includes("WlrKeyboardFocus.None"), "it never takes the keyboard, so it types into what has it");
+ok(osk.includes('osk.json') && osk.includes("watchChanges: true"), "it shows what the pad says");
+ok(osk.includes('"osk press " + row + " " + col') && osk.includes('exec 3<>"$1"'), "a click goes back to the pad without ever waiting");
+ok(osk.includes('target: "osk"'), "it can be opened over IPC");
+const oskView = read("plugins/osk/OskView.qml");
+ok(!/import Quickshell/.test(oskView) && oskView.includes("signal pressed(int row, int col)"), "what it shows is plain QtQuick");
+ok(oskView.includes('"[shift]"') && oskView.includes('"[symbols]"'), "Shift and the symbols show when they are on");
 console.log("console: " + n + " ok");

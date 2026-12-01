@@ -34,7 +34,7 @@ Item {
     // dir: the shell is then a console for the controller, not a desktop. The console and
     // what it opens (control center, Store, themes) are on; the bar, docks and the rest of
     // the desktop are not, whatever the desktop's own list says (it is left as it is).
-    readonly property var gamingIds: ["console", "notifications", "osd", "settings", "store", "atelier",
+    readonly property var gamingIds: ["console", "osk", "notifications", "osd", "settings", "store", "atelier",
                                       "monitorManager", "media", "lock", "idleInhibitor"]
     // the session's environment says so at once (no desktop flashes up first); the marker,
     // read right after, has the last word (a shell restarted by a watchdog that outlived an

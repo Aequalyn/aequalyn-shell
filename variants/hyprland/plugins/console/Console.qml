@@ -44,6 +44,7 @@ Scope {
         { icon: "\u{F0379}", name: "Screens",        about: "Resolution, refresh rate, scale",  run: ["qs", "ipc", "call", "aequalyn", "page", "screens"] },
         { icon: "\u{F0110}", name: "Store",          about: "Games, apps, themes",              run: ["qs", "ipc", "call", "store", "open"] },
         { icon: "\u{F0493}", name: "Control center", about: "Every other setting",              run: ["qs", "ipc", "call", "aequalyn", "openSettings"] },
+        { icon: "\u{F030C}", name: "On-screen keyboard", about: "To type without a keyboard (Y on the controller)", run: ["qs", "ipc", "call", "osk", "toggle"], stay: true },
         { icon: "\u{F0343}", name: "Log out",        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
         { icon: "\u{F0709}", name: "Restart",        about: "",                                 run: ["systemctl", "reboot"] },
         { icon: "\u{F0425}", name: "Shut down",      about: "",                                 run: ["systemctl", "poweroff"] }
@@ -87,8 +88,46 @@ Scope {
     }
     function openSetting(s) {
         // what it opens comes over the console; Guide brings the console back
-        root.shown = false
+        if (!s.stay) root.shown = false
         Quickshell.execDetached(s.run)
+    }
+
+    // ---- what is in use: the controller, or a keyboard and a mouse --------------------------
+    // aequalyn-pad writes "pad <time>" to the runtime dir's input file on every press; a key
+    // that arrives here with no such press just before it came from a keyboard, and a mouse
+    // that moves is a mouse: "keys" is then written there, for the on-screen keyboard too.
+    property bool pad: true
+    property real padAt: 0
+    property real wroteAt: 0
+    function useKeys() {
+        if (!root.pad && Date.now() - root.wroteAt < 1000) return
+        root.pad = false
+        root.wroteAt = Date.now()
+        Quickshell.execDetached(["sh", "-c", 'printf "keys %s\n" "$2" > "$1/input.tmp" && mv -f "$1/input.tmp" "$1/input"',
+                                 "sh", root.runDir, String(Date.now() / 1000)])
+    }
+    Timer {   // the pad's word comes through a file: wait a moment for it before calling a key the keyboard's
+        id: keyCheck
+        interval: 250
+        onTriggered: if (Date.now() - root.padAt > 700) root.useKeys()
+    }
+    FileView {
+        path: root.inputReady ? root.runDir + "/input" : ""
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            const m = /^(pad|keys) ([0-9.]+)/.exec(text())
+            if (!m) return
+            if (m[1] === "pad") { root.padAt = Number(m[2]) * 1000; root.pad = true }
+            else root.pad = false
+        }
+    }
+    property bool inputReady: false
+    Process {
+        running: true
+        command: ["sh", "-c", 'mkdir -p "$1" && { [ -e "$1/input" ] || : > "$1/input"; }', "sh", root.runDir]
+        onExited: root.inputReady = true
     }
     function say(text) { root.message = text; messageTimer.restart() }
     property string clock: ""
@@ -165,6 +204,9 @@ Scope {
             onCloseSlot: (slot) => root.closeSlot(slot)
             onOpenSetting: (setting) => root.openSetting(setting)
             onBack: root.hide()
+            pad: root.pad
+            onKeyed: keyCheck.restart()
+            onPointed: root.useKeys()
         }
     }
 }

@@ -52,6 +52,7 @@ var list = [
                     "command": ["/usr/bin/id", "-u"] }] },
     // the gaming session's console (on only there: PluginManager.gamingIds)
     { id: "console",        label: "Gaming console", source: "plugins/console/Console.qml" },
+    { id: "osk",            label: "On-screen keyboard", source: "plugins/osk/Osk.qml" },
     { id: "screensaver",    label: "Screensaver",    source: "plugins/screensaver/Screensaver.qml" },
     { id: "lock",           label: "Lock screen",    source: "plugins/lock/Lock.qml" },
     { id: "store",          label: "Store",          source: "plugins/store/Store.qml",
