@@ -128,11 +128,18 @@ Scope {
     function show() {
         root.onGame = false
         root.shown = true
+        root.hidForGame = false
+        root.underGames = null                    // the next look notes the games it came up over
         refresh()
     }
     // close the console: the game shown last comes back, if one runs
     function hide() {
-        if (root.playing === 0) return            // nothing to go back to: the console stays
+        if (root.playing === 0) {
+            // a game started from Steam (not from here) is under it: back to that game, and the
+            // console comes back when it ends; with none, nothing to go back to: it stays
+            if (root.fullNow.length > 0) { root.shown = false; root.onGame = true; root.hidForGame = true }
+            return
+        }
         root.shown = false
         root.onGame = true
         Quickshell.execDetached(["python3", root.gameBin, "resume"])
@@ -141,12 +148,13 @@ Scope {
     // a game that starts while the console is up takes the screen: hide over it, the way a game
     // picked from the list does; the console then comes back when the game ends
     property bool hidForGame: false
+    property var fullNow: []          // the full-screen games on the workspace shown, at the last look
+    property var underGames: null     // those the console came up over (Guide over a game): not new
     function hideForGame() {
         if (!root.shown) return
         root.shown = false
         root.onGame = true
         root.hidForGame = true
-        root.mark()
     }
     // a game that was taking the screen is gone: the console comes back over the wallpaper
     function showForGame() {
@@ -156,32 +164,46 @@ Scope {
     }
 
     // ---- a game that takes the screen while the console is up ---------------------------
+    // what the check saw: the workspace shown, "@@", then the windows (hyprctl -j)
+    function lookAt(text) {
+        const full = []
+        try {
+            const parts = String(text || "").split("\n@@\n")
+            const ws = JSON.parse(parts[0] || "{}")
+            const cs = JSON.parse(parts[1] || "[]")
+            for (let i = 0; i < cs.length; i++) {
+                const c = cs[i] || {}
+                const cls = String(c.class || "").toLowerCase()
+                if (cls === "steam" || cls === "steamwebhelper") continue
+                if (!c.workspace || c.workspace.id !== ws.id) continue
+                if (c.fullscreen && c.mapped !== false && c.hidden !== true) full.push(String(c.address))
+            }
+        } catch (e) { return }
+        root.fullNow = full
+        if (root.shown && !root.onGame) {
+            // a game that came up after the console takes the screen; one it was called
+            // over with Guide does not (the console is over it on purpose)
+            if (root.underGames === null) root.underGames = full
+            else if (full.some(a => root.underGames.indexOf(a) < 0)) root.hideForGame()
+            else root.underGames = root.underGames.filter(a => full.indexOf(a) >= 0)
+        } else if (root.hidForGame && full.length === 0) root.showForGame()
+    }
     Process {
         id: screenProc
         running: false
-        command: ["hyprctl", "clients", "-j"]
+        // the workspace on screen, then the windows: a game takes the screen when one of them is
+        // full screen on the workspace shown. Steam's own window is not a game, and a game on
+        // another workspace (the other slot) does not cover this one.
+        command: ["sh", "-c", 'hyprctl -j activeworkspace; echo; echo "@@"; hyprctl -j clients']
         stdout: StdioCollector {
-            onStreamFinished: {
-                let took = false
-                try {
-                    const cs = JSON.parse(text || "[]")
-                    for (let i = 0; i < cs.length; i++) {
-                        const c = cs[i] || {}
-                        const ns = String(c.namespace || c.class || "")
-                        // the console's own panel and the settings a game opens above it are not
-                        // the game taking the screen
-                        if (ns.indexOf("aequalyn_console") == 0 || ns.indexOf("aequalyn_panel") == 0) continue
-                        if (c.fullscreen) took = true
-                    }
-                } catch (e) { }
-                if (took && root.shown && !root.onGame) root.hideForGame()
-                else if (!took && root.hidForGame) root.showForGame()
-            }
+            onStreamFinished: root.lookAt(text)
         }
     }
     Timer {
         id: gameCheck
-        interval: 1000; repeat: true; running: root.shown; triggeredOnStart: true
+        // while the console is up, and while a game it stepped aside for runs: that game's end
+        // is what brings it back
+        interval: 1000; repeat: true; running: root.shown || root.hidForGame; triggeredOnStart: true
         onTriggered: { if (!screenProc.running) screenProc.running = true }
     }
 
@@ -292,6 +314,8 @@ Scope {
         function hide(): void { root.hide() }
         function toggle(): void { root.toggle() }
         function refresh(): void { root.refresh() }
+        // a word at the foot of the console (aequalyn-game: a game that did not start)
+        function say(text: string): void { root.say(text) }
     }
 
     PanelWindow {
@@ -302,7 +326,10 @@ Scope {
         anchors { top: true; bottom: true; left: true; right: true }
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.namespace: "aequalyn-console"
-        WlrLayershell.layer: WlrLayer.Top
+        // Overlay: a full-screen game covers the Top layer, so only here can Guide bring the
+        // console up over one. What it opens (control center, Store, themes) is Overlay too and
+        // comes up after it, so above it.
+        WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: root.shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         onVisibleChanged: if (visible) view.forceActiveFocus()
 

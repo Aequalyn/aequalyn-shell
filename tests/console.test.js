@@ -24,8 +24,16 @@ for (const id of JSON.parse("[" + ids + "]")) ok(known.has(id), "a plugin of the
 const host = read("plugins/console/Console.qml");
 ok(host.includes('target: "console"') && /function show\(\)/.test(host) && /function hide\(\)/.test(host) && /function toggle\(\)/.test(host),
    "the Guide button can open and close it");
-ok(/function hide\(\) \{\s*if \(root\.playing === 0\) return/.test(host) && host.includes('"resume"'),
-   "closing it goes back to the game shown last, and with none it stays");
+ok(/function hide\(\) \{\s*if \(root\.playing === 0\) \{[\s\S]*?root\.fullNow\.length > 0[\s\S]*?return\s*\}/.test(host) && host.includes('"resume"'),
+   "closing it goes back to the game shown last (one started from Steam too), and with none it stays");
+// a game's end brings the console back, whoever started the game
+ok(host.includes("running: root.shown || root.hidForGame"), "the check goes on while a game it stepped aside for runs");
+ok(!/root\.mark\(\)/.test(host), "no call to a function that does not exist");
+ok(host.includes('cls === "steam"') && host.includes("c.workspace.id !== ws.id"),
+   "Steam's own window is no game, and only the workspace on screen counts");
+ok(/underGames === null\) root\.underGames = full/.test(host), "Guide over a running game keeps the console up");
+ok(host.includes("WlrLayer.Overlay"), "the console is on the layer that shows over a full-screen game");
+ok(host.includes("function say(text: string)"), "aequalyn-game can say a game did not start");
 ok(host.includes("console-open") && host.includes("root.onGame ?"), "the controller types keys unless a game has the screen");
 ok(host.includes("root.playing >= 2"), "a third game waits for a free slot");
 for (const page of ["bluetooth", "wifi", "sound", "screens"]) {
@@ -46,7 +54,8 @@ ok(/Row \{\s*spacing: 26\s*Repeater \{\s*model: view\.pad/.test(view), "hints th
 ok(/onPositionChanged: \(m\) => \{[\s\S]*?Math\.abs\(m\.x - lastX\) > 3/.test(view), "only a mouse that really moves counts");
 ok(host.includes('/^(pad|keys) ([0-9.]+)/') && host.includes("Date.now() - root.padAt > 700"),
    "a key with no press of the controller just before it came from a keyboard");
-ok(host.includes('"osk", "toggle"') && host.includes("stay: true"), "the keyboard can be opened without a controller, over the console");
+ok(host.includes('"osk", "toggle"') && !/root\.shown = false\s*\n\s*Quickshell\.execDetached\(s\.run\)/.test(host),
+   "the keyboard (and every setting) opens over the console, which stays underneath");
 
 // the on-screen keyboard
 ok(ids.includes('"osk"') && read("Plugins.js").includes('{ id: "osk",'), "the on-screen keyboard is on in the gaming session");
