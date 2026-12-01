@@ -238,8 +238,11 @@ Scope {
   Process { id: powerProc; running: false }
   Process { id: recorderProc; running: false }
   property bool recordingActive: false
-  function toggleRecording() {
-    recorderToggleProc.command = ["aequalyn-record", "toggle"];
+  function toggleRecording(monitor) {
+    if (root.recordingActive || !monitor)
+      recorderToggleProc.command = ["aequalyn-record", "toggle"];
+    else
+      recorderToggleProc.command = ["aequalyn-record", "toggle", "--output", String(monitor)];
     recorderToggleProc.running = true;
   }
   function takeScreenshot() {

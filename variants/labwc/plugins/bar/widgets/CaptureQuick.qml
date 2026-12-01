@@ -31,11 +31,25 @@ QuickPopup {
     }
     QuickLabel { text: "Recording" }
     QuickTile {
-        glyph: q.bar.recordingActive ? "\u{F04DB}" : "\u{F044A}"
-        title: q.bar.recordingActive ? "Stop recording" : "Record the screen"
-        sub: q.bar.recordingActive ? "Saved to Videos when it stops" : "To Videos, until you stop it"
-        on: q.bar.recordingActive
+        visible: q.bar.recordingActive
+        glyph: "\u{F04DB}"
+        title: "Stop recording"
+        sub: "Saved to Videos when it stops"
+        on: true
         onToggled: { q.dismissed(); q.bar.toggleRecording() }
+    }
+    Repeater {
+        model: q.bar.recordingActive ? [] : Quickshell.screens
+        delegate: QuickTile {
+            required property var modelData
+            readonly property bool currentScreen: !!q.QsWindow.window && q.QsWindow.window.screen === modelData
+            readonly property bool multi: Quickshell.screens.length > 1
+            glyph: "\u{F044A}"
+            title: multi ? ("Record " + (modelData.name || "screen")) : "Record the screen"
+            sub: multi ? (currentScreen ? "This screen · until you stop it" : "Until you stop it") : "To Videos, until you stop it"
+            on: false
+            onToggled: { q.dismissed(); q.bar.toggleRecording(modelData.name || "") }
+        }
     }
     QuickWide {
         glyph: "\u{F0FCE}"; label: "Open the Videos folder"
