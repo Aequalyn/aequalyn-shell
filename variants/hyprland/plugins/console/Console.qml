@@ -140,11 +140,19 @@ Scope {
     function toggle() { if (root.shown) hide(); else show() }
     // a game that starts while the console is up takes the screen: hide over it, the way a game
     // picked from the list does; the console then comes back when the game ends
+    property bool hidForGame: false
     function hideForGame() {
         if (!root.shown) return
         root.shown = false
         root.onGame = true
+        root.hidForGame = true
         root.mark()
+    }
+    // a game that was taking the screen is gone: the console comes back over the wallpaper
+    function showForGame() {
+        if (!root.hidForGame) return
+        root.hidForGame = false
+        root.show()
     }
 
     // ---- a game that takes the screen while the console is up ---------------------------
@@ -167,6 +175,7 @@ Scope {
                     }
                 } catch (e) { }
                 if (took && root.shown && !root.onGame) root.hideForGame()
+                else if (!took && root.hidForGame) root.showForGame()
             }
         }
     }
