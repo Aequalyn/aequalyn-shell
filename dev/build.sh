@@ -10,22 +10,29 @@ VARIANT=${1:?usage: build.sh <hyprland|niri> [destination]}
 [[ -f "$SRC/variants/$VARIANT/theme-contract.json" ]] || { echo "variant has no theme contract" >&2; exit 2; }
 
 CONF_ROOT="${XDG_CONFIG_HOME:-$HOME/.config}"
+CANONICAL_QUICKSHELL="$CONF_ROOT/quickshell"
 DEST=${2:-}
 if [[ -z $DEST ]]; then
     case $VARIANT in
-        hyprland) DEST="$CONF_ROOT/quickshell" ;;
+        hyprland) DEST="$CANONICAL_QUICKSHELL" ;;
         niri)     DEST="$CONF_ROOT/quickshell-niri" ;;
         labwc)    DEST="$CONF_ROOT/quickshell-labwc" ;;
     esac
 fi
+# Which real destination is this tree being built for? Callers that build into a
+# temporary staging dir and rename it (aequalyn's install.sh builds into
+# "$dest.new.$$") name the final dir here. Shared-state links are then created
+# for that final name, never for the staging path, so nothing dangles after the
+# swap. Defaults to $DEST for a direct build.
+CANONICAL_DEST="${AEQUALYN_CANONICAL_DEST:-$DEST}"
 
 echo "building $VARIANT shell -> $DEST"
 # hyprland's config dir is also where the shared wallpaper file lives: keep it
 # across a rebuild instead of wiping the one source of truth.
 WALL_BACKUP=""
-if [[ "$DEST" == "$CONF_ROOT/quickshell" && -f "$CONF_ROOT/quickshell/wallpaper.conf" ]]; then
+if [[ "$CANONICAL_DEST" == "$CANONICAL_QUICKSHELL" && -f "$CANONICAL_QUICKSHELL/wallpaper.conf" ]]; then
     WALL_BACKUP=$(mktemp)
-    cp -p "$CONF_ROOT/quickshell/wallpaper.conf" "$WALL_BACKUP"
+    cp -p "$CANONICAL_QUICKSHELL/wallpaper.conf" "$WALL_BACKUP"
 fi
 rm -rf "$DEST"
 mkdir -p "$DEST"
@@ -44,8 +51,8 @@ cp -a "$SRC/tools/." "$DEST/tools/"
 # those are symlinks to one source of truth: a change made in any session is
 # seen by the others immediately, and a rebuild keeps the link.
 THEME_STATE="$CONF_ROOT/aequalyn/theme.conf"
-WALL_STATE="$CONF_ROOT/quickshell/wallpaper.conf"
-PALETTE_STATE="$CONF_ROOT/quickshell/theme-switcher/wallpaper-theme.json"
+WALL_STATE="$CANONICAL_QUICKSHELL/wallpaper.conf"
+PALETTE_STATE="$CANONICAL_QUICKSHELL/theme-switcher/wallpaper-theme.json"
 mkdir -p "$CONF_ROOT/aequalyn" "$(dirname "$PALETTE_STATE")"
 [[ -e "$THEME_STATE" ]] || printf 'theme:basalt\n' > "$THEME_STATE"
 [[ -e "$WALL_STATE" ]] || : > "$WALL_STATE"
@@ -57,8 +64,9 @@ fi
 
 ln -sfn "$THEME_STATE" "$DEST/theme.conf"
 # hyprland's config dir is the canonical home of wallpaper.conf; the other
-# variants point at it instead of keeping their own stale copy.
-if [[ "$DEST" != "$CONF_ROOT/quickshell" ]]; then
+# variants point at it instead of keeping their own stale copy. The canonical
+# check uses the final destination, not a staging dir, so no self-link is left.
+if [[ "$CANONICAL_DEST" != "$CANONICAL_QUICKSHELL" ]]; then
     ln -sfn "$WALL_STATE" "$DEST/wallpaper.conf"
     mkdir -p "$DEST/theme-switcher"
     ln -sfn "$PALETTE_STATE" "$DEST/theme-switcher/wallpaper-theme.json"
