@@ -91,6 +91,24 @@ Scope {
         }
     }
 
+    // the controller in use, as the pad names it (ps, xbox, pc) for the button hints
+    property string joystick: "pc"
+    FileView {
+        id: padNameFile
+        path: root.runDir + "/padname"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: root.readPadName()
+        onTextChanged: root.readPadName()
+    }
+    function readPadName() {
+        const n = String(padNameFile.text() || "").trim()
+        const l = n.toLowerCase()
+        root.joystick = (l.indexOf("xbox") >= 0) ? "xbox"
+                      : ((l.indexOf("sony") >= 0) || (l.indexOf("playstation") >= 0) || (l.indexOf("dualsense") >= 0)
+                        || (l.indexOf("dualshock") >= 0) || (l.indexOf("dual") >= 0)) ? "ps" : "pc"
+    }
+
     // the settings, each opening what the desktop has for it
     readonly property var settings: [
         { icon: "\u{F03D8}", name: "Theme",          about: "The colours of everything",       run: ["qs", "ipc", "call", "atelier", "open", "themes"] },
@@ -264,6 +282,7 @@ Scope {
             onOpenSetting: (setting) => root.openSetting(setting)
             onBack: root.hide()
             pad: root.pad
+            joystick: root.joystick
             onKeyed: keyCheck.restart()
             onPointed: root.useKeys()
         }

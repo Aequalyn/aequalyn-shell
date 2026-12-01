@@ -26,6 +26,7 @@ FocusScope {
 
     readonly property int playing: Object.keys(view.slots).length
     property bool pad: true           // the controller is in use (else a keyboard and a mouse)
+    property string joystick: "pc"   // the controller in use, as the pad names it: ps, xbox, pc
 
     // a key pressed here (the host works out whether it came from the controller), the mouse moved
     signal keyed()
@@ -325,8 +326,11 @@ FocusScope {
             spacing: 26
             Repeater {
                 model: view.pad
-                    ? [["A", "Select"], ["B", view.playing ? "Back to the game" : "Back"], ["X", "Close a game"],
-                       ["LB  RB", "Tabs"], ["Y", "Keyboard"], ["Guide", "Console"]]
+                    ? (view.joystick === "ps"
+                        ? [["✕", "Select"], ["○", view.playing ? "Back to the game" : "Back"], ["▚", "Close a game"],
+                           ["L1  R1", "Tabs"], ["△", "Keyboard"], ["PS", "Console"]]
+                        : [["A", "Select"], ["B", view.playing ? "Back to the game" : "Back"], ["X", "Close a game"],
+                           ["LB  RB", "Tabs"], ["Y", "Keyboard"], ["Guide", "Console"]])
                     : [["Enter", "Select"], ["Esc", view.playing ? "Back to the game" : "Back"], ["X", "Close a game"],
                        ["Tab", "Tabs"], ["Super + Tab", "Console"]]
                 delegate: Row {
