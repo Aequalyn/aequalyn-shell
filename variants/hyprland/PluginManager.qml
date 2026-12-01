@@ -30,7 +30,23 @@ Item {
     // a plugin being reloaded is off for a moment
     property string reloading: ""
 
-    readonly property var enabledIds: (AequalynSettings.enabledPlugins && AequalynSettings.enabledPlugins.length)
+    // The gaming session (aequalyn-session --runner gaming) leaves a marker in the runtime
+    // dir: the shell is then a console for the controller, not a desktop. The console and
+    // what it opens (control center, Store, themes) are on; the bar, docks and the rest of
+    // the desktop are not, whatever the desktop's own list says (it is left as it is).
+    readonly property var gamingIds: ["console", "notifications", "osd", "settings", "store", "atelier",
+                                      "monitorManager", "media", "lock", "idleInhibitor"]
+    // the session's environment says so at once (no desktop flashes up first); the marker,
+    // read right after, has the last word (a shell restarted by a watchdog that outlived an
+    // earlier session may carry that session's environment)
+    property bool gaming: Quickshell.env("AEQUALYN_GAMING") === "1"
+    Process {
+        running: true
+        command: ["sh", "-c", 'test -e "${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/aequalyn/gaming"']
+        onExited: (code) => pm.gaming = code === 0
+    }
+    readonly property var enabledIds: pm.gaming ? pm.gamingIds
+        : (AequalynSettings.enabledPlugins && AequalynSettings.enabledPlugins.length)
         ? AequalynSettings.enabledPlugins : allPlugins.map(p => p.id)
 
     // ---- the sandbox ------------------------------------------------------
@@ -132,7 +148,7 @@ Item {
             // A Store plugin may never sit on a built-in's id (UserPlugins
             // refuses those; this is the second lock on the same door).
             readonly property bool clash: pm.allPlugins.some(p => p.id === modelData.id)
-            readonly property bool wanted: !userLoader.clash
+            readonly property bool wanted: !userLoader.clash && !pm.gaming
                                            && (AequalynSettings.enabledPlugins || []).indexOf(modelData.id) >= 0
                                            && pm.reloading !== modelData.id
                                            && !pm.isSandboxed(modelData)

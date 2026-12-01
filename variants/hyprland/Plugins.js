@@ -50,6 +50,8 @@ var list = [
     { id: "rootTest",      label: "Root gate self-test", source: "plugins/rootTest/RootTest.qml", sandbox: true,
       needsRoot: [{ "id": "who-am-i", "label": "Show the user id it runs as", "about": "Runs /usr/bin/id -u as root; the answer should be 0.",
                     "command": ["/usr/bin/id", "-u"] }] },
+    // the gaming session's console (on only there: PluginManager.gamingIds)
+    { id: "console",        label: "Gaming console", source: "plugins/console/Console.qml" },
     { id: "screensaver",    label: "Screensaver",    source: "plugins/screensaver/Screensaver.qml" },
     { id: "lock",           label: "Lock screen",    source: "plugins/lock/Lock.qml" },
     { id: "store",          label: "Store",          source: "plugins/store/Store.qml",

@@ -1,0 +1,170 @@
+// Console: the gaming session's screen (aequalyn-session --runner gaming). Full screen over
+// the wallpaper, in the theme's colours: the games installed (Steam's and every app filed as
+// a game), the two that may run at once, and the settings a couch needs. It is made for the
+// controller: aequalyn-pad types its buttons as the keys this reads (arrows, Enter, Escape,
+// x, Page Up / Down), and its Guide button opens and closes it over a game.
+//
+// A game starts on a free slot, 1 or 2, a workspace each (aequalyn-game). When it ends, the
+// console comes back; when the console is closed, the game shown last comes back.
+import QtQuick
+import QtQuick.Layouts
+import Quickshell
+import Quickshell.Io
+import Quickshell.Wayland
+import "root:/settings"
+
+Scope {
+    id: root
+    property var theme: null
+
+    property bool shown: true
+    property bool onGame: false       // a game has the screen: the controller is the game's
+    property var games: []
+    property var slots: ({})
+    property string message: ""
+    readonly property int playing: Object.keys(root.slots).length
+    readonly property string home: Quickshell.env("HOME")
+    readonly property string gameBin: home + "/.local/bin/aequalyn-game"
+    readonly property string runDir: (Quickshell.env("XDG_RUNTIME_DIR") || ("/run/user/" + Quickshell.env("UID"))) + "/aequalyn"
+
+    readonly property color c_bg: theme ? theme.bgBase : "#0e1718"
+    readonly property color c_surface: theme ? theme.bgSurface : "#141f22"
+    readonly property color c_text: theme ? theme.textPrimary : "#e0e1e5"
+    readonly property color c_muted: theme ? theme.textMuted : "#6c7274"
+    readonly property color c_accent: theme ? theme.accentPrimary : "#4fc1b0"
+    readonly property string font: AequalynSettings.uiFont || "Inter"
+
+    // the settings, each opening what the desktop has for it
+    readonly property var settings: [
+        { icon: "\u{F03D8}", name: "Theme",          about: "The colours of everything",       run: ["qs", "ipc", "call", "atelier", "open", "themes"] },
+        { icon: "\u{F0E09}", name: "Wallpaper",      about: "The picture behind the console",   run: ["qs", "ipc", "call", "atelier", "open", "wallpapers"] },
+        { icon: "\u{F00AF}", name: "Bluetooth",      about: "Controllers, headsets, speakers",  run: ["qs", "ipc", "call", "aequalyn", "page", "bluetooth"] },
+        { icon: "\u{F05A9}", name: "Wi-Fi",          about: "Networks",                         run: ["qs", "ipc", "call", "aequalyn", "page", "wifi"] },
+        { icon: "\u{F057E}", name: "Sound",          about: "Output, input, volume",            run: ["qs", "ipc", "call", "aequalyn", "page", "sound"] },
+        { icon: "\u{F0379}", name: "Screens",        about: "Resolution, refresh rate, scale",  run: ["qs", "ipc", "call", "aequalyn", "page", "screens"] },
+        { icon: "\u{F0110}", name: "Store",          about: "Games, apps, themes",              run: ["qs", "ipc", "call", "store", "open"] },
+        { icon: "\u{F0493}", name: "Control center", about: "Every other setting",              run: ["qs", "ipc", "call", "aequalyn", "openSettings"] },
+        { icon: "\u{F0343}", name: "Log out",        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
+        { icon: "\u{F0709}", name: "Restart",        about: "",                                 run: ["systemctl", "reboot"] },
+        { icon: "\u{F0425}", name: "Shut down",      about: "",                                 run: ["systemctl", "poweroff"] }
+    ]
+
+    function show() {
+        root.onGame = false
+        root.shown = true
+        refresh()
+    }
+    // close the console: the game shown last comes back, if one runs
+    function hide() {
+        if (root.playing === 0) return            // nothing to go back to: the console stays
+        root.shown = false
+        root.onGame = true
+        Quickshell.execDetached(["python3", root.gameBin, "resume"])
+    }
+    function toggle() { if (root.shown) hide(); else show() }
+
+    function refresh() {
+        if (!listProc.running) listProc.running = true
+        if (!stateProc.running) stateProc.running = true
+    }
+    function play(g) {
+        if (!g) return
+        if (root.playing >= 2) { say("Two games are running: close one first (Playing, then X)"); return }
+        root.shown = false
+        root.onGame = true
+        Quickshell.execDetached(["python3", root.gameBin, "run", g.id])
+        refreshLater.restart()
+    }
+    function showSlot(slot) {
+        root.shown = false
+        root.onGame = true
+        Quickshell.execDetached(["python3", root.gameBin, "focus", slot])
+    }
+    function closeSlot(slot) {
+        Quickshell.execDetached(["python3", root.gameBin, "close", slot])
+        say("Closing " + ((root.slots[slot] || {}).name || "the game"))
+        refreshLater.restart()
+    }
+    function openSetting(s) {
+        // what it opens comes over the console; Guide brings the console back
+        root.shown = false
+        Quickshell.execDetached(s.run)
+    }
+    function say(text) { root.message = text; messageTimer.restart() }
+    property string clock: ""
+    Timer {
+        interval: 1000; repeat: true; running: root.shown; triggeredOnStart: true
+        onTriggered: root.clock = Qt.formatTime(new Date(), AequalynSettings.use24h ? "HH:mm" : "h:mm AP")
+    }
+
+    // the controller types keys unless a game has the screen (aequalyn-pad reads this file)
+    onOnGameChanged: marker()
+    Component.onCompleted: { marker(); refresh() }
+    function marker() {
+        Quickshell.execDetached(["sh", "-c", root.onGame ? 'rm -f "$1/console-open"' : 'mkdir -p "$1" && : > "$1/console-open"',
+                                 "sh", root.runDir])
+    }
+
+    Process {
+        id: listProc
+        command: ["python3", root.gameBin, "list", "--json"]
+        stdout: StdioCollector {
+            onStreamFinished: { try { root.games = JSON.parse(text) } catch (e) { root.games = [] } }
+        }
+    }
+    Process {
+        id: stateProc
+        command: ["python3", root.gameBin, "state", "--json"]
+        stdout: StdioCollector {
+            onStreamFinished: { try { root.slots = JSON.parse(text).slots || {} } catch (e) { root.slots = {} } }
+        }
+    }
+    // the slots, while the console is up (a game may end on its own)
+    Timer { interval: 2000; repeat: true; running: root.shown; onTriggered: if (!stateProc.running) stateProc.running = true }
+    Timer { id: refreshLater; interval: 1500; onTriggered: root.refresh() }
+    Timer { id: messageTimer; interval: 4000; onTriggered: root.message = "" }
+
+    IpcHandler {
+        target: "console"
+        function show(): void { root.show() }
+        function hide(): void { root.hide() }
+        function toggle(): void { root.toggle() }
+        function refresh(): void { root.refresh() }
+    }
+
+    PanelWindow {
+        id: win
+        screen: Quickshell.screens.length ? Quickshell.screens[0] : null
+        visible: root.shown
+        color: root.c_bg
+        anchors { top: true; bottom: true; left: true; right: true }
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.namespace: "aequalyn-console"
+        WlrLayershell.layer: WlrLayer.Top
+        WlrLayershell.keyboardFocus: root.shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        onVisibleChanged: if (visible) view.forceActiveFocus()
+
+        ConsoleView {
+            id: view
+            anchors.fill: parent
+            games: root.games
+            slots: root.slots
+            settings: root.settings
+            message: root.message
+            clock: root.clock
+            wallpaper: "file://" + root.home + "/.cache/aequalyn/current-wallpaper"
+            iconFor: function (name) { return Quickshell.iconPath(name, true) }
+            c_bg: root.c_bg
+            c_surface: root.c_surface
+            c_text: root.c_text
+            c_muted: root.c_muted
+            c_accent: root.c_accent
+            font: root.font
+            onPlay: (game) => root.play(game)
+            onShowSlot: (slot) => root.showSlot(slot)
+            onCloseSlot: (slot) => root.closeSlot(slot)
+            onOpenSetting: (setting) => root.openSetting(setting)
+            onBack: root.hide()
+        }
+    }
+}
