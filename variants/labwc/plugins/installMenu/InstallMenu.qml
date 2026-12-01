@@ -46,9 +46,12 @@ Scope {
         const cmd = root.mode === "remove" ? Options.removal(o, root.installed) : o.cmd;
         if (!cmd || cmd.length === 0) return;
         panel.open = false;
-        KitHost.notify((root.mode === "remove" ? "Removing " : "Installing ") + o.label,
-            "The " + (root.mode === "remove" ? "removal" : "install") + " has been started.");
-        Quickshell.execDetached(cmd);
+        // everything shows what it does in the Store's live panel: a package goes through the
+        // Store already; any other command (an agent's install, its removal) is sent there
+        const label = (root.mode === "remove" ? "Removing " : "Installing ") + o.label;
+        const quote = w => "'" + String(w).replace(/'/g, "'\\''") + "'";
+        Quickshell.execDetached(cmd[0] === "qs" ? cmd
+            : ["qs", "ipc", "call", "store", "live", label, cmd.map(quote).join(" ")]);
     }
 
     Process {

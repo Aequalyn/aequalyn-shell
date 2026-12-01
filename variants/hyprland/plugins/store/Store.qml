@@ -26,6 +26,7 @@ import "root:/plugins/installMenu/InstallOptions.js" as InstallOptions
 import "root:/plugins/store/AppIcons.js" as AppIcons
 import "root:/plugins/store/PackageIds.js" as PackageIds
 import "root:/plugins/store/AppMeta.js" as AppMeta
+import "root:/plugins/store/LiveText.js" as LiveText
 import "root:/style/backdrop"
 import "../../style/AequalynLooks.js" as Looks
 import "../../Plugins.js" as PluginRegistry
@@ -1109,49 +1110,42 @@ Scope {
     // typed by the person looking at it. Only flows that need a person at a
     // keyboard use this (yay's build, snap's confinement questions);
     // pacman goes through the root gate instead (gatePkg below).
-    property bool terminalBusy: false
-    Timer { id: busyClear; interval: 60000; onTriggered: root.terminalBusy = false }
-    function anyBusy() { return root.terminalBusy || gatePkgProc.running }
-    function inTerminal(cmd) {
-        if (root.terminalBusy) return;
-        const tail = cmd + '; echo; read -rp "Done. Press Enter to close " _';
-        root.terminalBusy = true;
-        busyClear.restart();
-        Quickshell.execDetached(["sh", "-c",
-            'if command -v kitty >/dev/null; then exec kitty sh -c "$1"; '
-            + 'elif command -v foot >/dev/null; then exec foot sh -c "$1"; '
-            + 'elif command -v alacritty >/dev/null; then exec alacritty -e sh -c "$1"; '
-            + 'elif command -v ghostty >/dev/null; then exec ghostty -e sh -c "$1"; fi', "sh", tail]);
+    // every install and removal runs in the live panel: what it prints, as it prints it,
+    // and the field below it answers what it asks (a choice, a password)
+    LiveTask { id: liveTask; theme: root.theme }
+    function anyBusy() { return liveTask.running }
+    function inTerminal(cmd, label) {
+        if (liveTask.running) return;
+        liveTask.run(label || cmd, cmd, function (code) {
+            root.detectApps();
+            if (root.section === "ai") root.loadAi();
+        });
     }
 
     // A package through the root gate: the approval window decides (the page
     // names the command), pacman runs as root with the staged ids -- full
     // argv, --noconfirm, no shell -- and what it printed comes back here.
     // Only plain ids ever reach this (validated again on the root side).
-    property Process gatePkgProc: Process {
-        id: gatePkgProc
-        stdout: StdioCollector { id: gateOut }
-        stderr: StdioCollector { id: gateErr }
-        onExited: (code) => {
+    // (it runs in the live panel too: the approval window still decides, and what pacman
+    // prints is shown as it prints it)
+    function gatePkg(op, id) {
+        if (liveTask.running) return;
+        const req = JSON.stringify({ op: op, packages: [id] });
+        const action = op === "install" ? "pkg-install" : "pkg-remove";
+        const cmd = 'mkdir -p "$HOME/.local/state/aequalyn/gate" && printf \'%s\' ' + LiveText.quote(req)
+            + ' > "$HOME/.local/state/aequalyn/gate/pkg.json" && aequalyn-watchdog exec-root --as store ' + action
+            + '; r=$?; rm -f "$HOME/.local/state/aequalyn/gate/pkg.json"; exit $r';
+        liveTask.run((op === "install" ? "Installing " : "Removing ") + id, cmd, function (code) {
             root.detectApps();
             if (root.section === "ai") root.loadAi();
-            const denied = (gateOut.text || "").indexOf("denied") >= 0;
-            const tail = ((gateErr.text || "") + (gateOut.text || "")).trim().slice(-300);
+            const log = liveTask.lines.join("\n");
+            const denied = log.indexOf("denied") >= 0;
             Quickshell.execDetached(["notify-send", "-a", "Aequalyn",
                 code === 0 ? "Package ready" : denied ? "Package action denied" : "Package action failed",
                 code === 0 ? "pacman finished; the list on this page is refreshed."
                     : denied ? "The approval window was denied or timed out; nothing was installed."
-                    : (tail || "pacman exited " + code)]);
-        }
-    }
-    function gatePkg(op, id) {
-        if (gatePkgProc.running) return;
-        const req = JSON.stringify({ op: op, packages: [id] });
-        gatePkgProc.command = ["sh", "-c",
-            'mkdir -p "$HOME/.local/state/aequalyn/gate" && printf \'%s\' "$2" > "$HOME/.local/state/aequalyn/gate/pkg.json" '
-            + '&& aequalyn-watchdog exec-root --as store "$1"; r=$?; rm -f "$HOME/.local/state/aequalyn/gate/pkg.json"; exit $r',
-            "sh", op === "install" ? "pkg-install" : "pkg-remove", req];
-        gatePkgProc.running = true;
+                    : "See the install panel for what went wrong."]);
+        });
     }
     readonly property string flathub: "flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo"
     // every app from every backend: aequalyn-store search-apps (no words: Flathub's most
@@ -1572,6 +1566,12 @@ Scope {
             if (!root.kindWords[kind]) return "no kind " + kind;
             root.openSection(kind); root.open = true;
             root.runJob("Installing " + source, ["install", kind, source]);
+            return "ok";
+        }
+        // a setup step of the install chooser, in the live panel (it runs as you, like a terminal)
+        function live(label: string, script: string): string {
+            if (liveTask.running) return "busy";
+            root.inTerminal(script, label);
             return "ok";
         }
         // one package, by source name: the same validated path a Store card uses.

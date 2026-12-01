@@ -10,11 +10,11 @@ function pkg(source, name) {
 function agent(id) {
     return ["aequalyn-ai-tool", "install", id];
 }
-// A short, visible shell session for the handful of choices that are a setup
-// step rather than a package (database containers, web app creation).
+// The handful of choices that are a setup step rather than a package (database
+// containers, web app creation) run in the Store's live panel, as in a terminal.
+// (InstallMenu sends any other command there too, an agent's install included.)
 function term(script) {
-    return ["sh", "-c", 'exec xdg-terminal-exec sh -c "$1"', "sh",
-            script + '; echo; read -rp "Done. Press Enter to close " _'];
+    return ["qs", "ipc", "call", "store", "live", "Setting up", script];
 }
 // A package row is [id, category, label, icon, source, name, words]. The source
 // is the visible one; the Store path gets its lowercase package backend.
