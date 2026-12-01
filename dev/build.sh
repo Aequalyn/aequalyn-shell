@@ -62,14 +62,17 @@ if [[ -n "$WALL_BACKUP" ]]; then
 fi
 [[ -e "$PALETTE_STATE" ]] || printf '{}\n' > "$PALETTE_STATE"
 
-ln -sfn "$THEME_STATE" "$DEST/theme.conf"
+# Relative links: they survive an install that stages files under a mount
+# point (e.g. /mnt/home/<user>) and keep working after the reboot, and they
+# stay valid for every user whose home this tree is copied into.
+ln -sfn "../aequalyn/theme.conf" "$DEST/theme.conf"
 # hyprland's config dir is the canonical home of wallpaper.conf; the other
 # variants point at it instead of keeping their own stale copy. The canonical
 # check uses the final destination, not a staging dir, so no self-link is left.
 if [[ "$CANONICAL_DEST" != "$CANONICAL_QUICKSHELL" ]]; then
-    ln -sfn "$WALL_STATE" "$DEST/wallpaper.conf"
+    ln -sfn "../quickshell/wallpaper.conf" "$DEST/wallpaper.conf"
     mkdir -p "$DEST/theme-switcher"
-    ln -sfn "$PALETTE_STATE" "$DEST/theme-switcher/wallpaper-theme.json"
+    ln -sfn "../quickshell/theme-switcher/wallpaper-theme.json" "$DEST/theme-switcher/wallpaper-theme.json"
 fi
 
 echo "built $VARIANT shell at $DEST"
