@@ -12,9 +12,9 @@ CcPage {
     id: page
     title: "Fastfetch"
     sub: "The logo shown beside your system details when Fastfetch runs in a terminal."
-    tabs: ["Aequalyn", "Pictures", "Arch Linux"]
+    tabs: ["ae", "aequalyn", "Arch Linux"]
 
-    readonly property var groups: ["aequalyn", "picture", "builtin"]
+    readonly property var groups: ["ae", "aequalyn", "arch"]
     property var logos: []
     property string color: "blue"
     property var colors: []
@@ -84,20 +84,19 @@ CcPage {
 
     CcSection {
         title: "Layout"
-        hint: "Where the logo goes, always right next to the details and centred against them. Automatic puts the wide logos (wordmark, lockup) above the details and the others beside them. On the right, typing fastfetch in bash or zsh measures the window first so the logo stays beside the details. Fastfetch cannot put a logo below the details."
+        hint: "Where the logo goes, always right next to the details and centred against them. Automatic puts the wide logos (aequalyn, ae aequalyn) above the details and the others beside them. On the right and below, typing fastfetch in bash or zsh goes through Aequalyn's launcher, which keeps the logo beside or under the details."
         CcSegments {
             options: [{ key: "auto", label: "Automatic" }, { key: "left", label: "Logo left" },
-                      { key: "right", label: "Logo right" }, { key: "top", label: "Logo above" }]
+                      { key: "right", label: "Logo right" }, { key: "top", label: "Logo above" }, { key: "bottom", label: "Logo below" }]
             current: page.position
             onChosen: key => page.run(["position", key], key === "auto" ? "The logo goes where it fits best."
-                : "The logo is now " + (key === "top" ? "above the details." : "on the " + key + " of the details."))
+                : "The logo is now " + (key === "top" ? "above the details." : key === "bottom" ? "below the details." : "on the " + key + " of the details."))
         }
     }
 
     CcSection {
-        visible: page.tab === 0
         title: "Colour"
-        hint: "One colour for the Aequalyn text logos. Theme is the theme's own accent; the others are the terminal's colours, which change with the theme too."
+        hint: "One colour for every logo but Fastfetch's own Arch Linux ones, which keep theirs. Theme is the theme's own accent; the others are the terminal's colours, which change with the theme too."
         CcSegments {
             options: page.colors.map(c => ({ key: c, label: c === "default" ? "Text colour" : c.charAt(0).toUpperCase() + c.slice(1) }))
             current: page.gradient === "off" ? page.color : ""
@@ -106,7 +105,6 @@ CcPage {
     }
 
     CcSection {
-        visible: page.tab === 0
         title: "Gradient"
         hint: "Several colours flowing across the logo instead of one. Theme uses the theme's colours and changes with it."
         CcSegments {
@@ -143,10 +141,10 @@ CcPage {
     }
 
     CcSection {
-        title: page.tab === 0 ? "Aequalyn logos" : page.tab === 1 ? "Pictures" : "Arch Linux"
-        hint: page.tab === 1 ? "The logo as a picture. Pictures show in kitty; other terminals show no logo."
-            : page.tab === 2 ? "Fastfetch's own Arch Linux logos, in their own colours."
-            : "The mark, the wordmark and the lockup in different styles. Click one to use it."
+        title: page.tab === 0 ? "ae" : page.tab === 1 ? "aequalyn" : "Arch Linux"
+        hint: page.tab === 0 ? "The mark in three sizes, as dots (the finest), pixels or solid blocks, and as it always was. Click one to use it."
+            : page.tab === 1 ? "The name on its own, large, or beside the mark. Wide logos go above the details when the layout is automatic."
+            : "Arch Linux drawn the Aequalyn way, in your colours, and Fastfetch's own Arch Linux logos in theirs."
         GridLayout {
             Layout.fillWidth: true
             columns: Math.max(2, Math.floor(width / 190))
@@ -170,7 +168,7 @@ CcPage {
                     Accessible.name: modelData.name + ", " + modelData.style
                     Accessible.checked: on
 
-                    // the preview: the logo's own text, scaled down to the tile, or its picture
+                    // the preview: the logo's own text, scaled down to the tile
                     Item {
                         id: box
                         x: 8; y: 8
@@ -180,7 +178,6 @@ CcPage {
                         Rectangle { anchors.fill: parent; radius: 4; color: Cc.theme.bgBase; opacity: 0.6 }
                         Text {
                             id: art
-                            visible: tile.modelData.kind !== "picture"
                             anchors.centerIn: parent
                             text: tile.modelData.preview || ""
                             textFormat: Text.PlainText
@@ -189,15 +186,6 @@ CcPage {
                             lineHeight: 1.0
                             color: tile.modelData.kind === "builtin" ? Cc.theme.accentCyan : page.previewInk
                             scale: Math.min(1, (box.width - 8) / Math.max(1, implicitWidth), (box.height - 8) / Math.max(1, implicitHeight))
-                        }
-                        Image {
-                            visible: tile.modelData.kind === "picture"
-                            anchors.fill: parent
-                            anchors.margins: 6
-                            source: visible ? "file://" + tile.modelData.path : ""
-                            sourceSize: Qt.size(360, 200)
-                            fillMode: Image.PreserveAspectFit
-                            asynchronous: true
                         }
                     }
                     ColumnLayout {
