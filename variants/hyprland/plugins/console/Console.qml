@@ -34,6 +34,39 @@ Scope {
     readonly property color c_accent: theme ? theme.accentPrimary : "#4fc1b0"
     readonly property string font: AequalynSettings.uiFont || "Inter"
 
+    // The picture behind the console: the wallpaper the shell's config says is on -- the
+    // source of truth, with the cache copy as a fallback -- watched, so a new one shows at
+    // once, the way a theme's colours do. (Both files hold the path, not the picture.)
+    property string wallpaperPath: ""
+    property bool confWallpaper: false   // wallpaper.conf was read and named a picture
+    function takeWallpaper(t) {
+        const p = String(t || "").trim()
+        if (p !== "") root.wallpaperPath = p
+    }
+    function readWallpaperConf() {
+        const p = String(wallpaperConf.text() || "").trim()
+        root.confWallpaper = p !== ""
+        if (p !== "") root.takeWallpaper(p)
+        else wallpaperCache.reload()
+    }
+    FileView {
+        id: wallpaperConf
+        path: Quickshell.shellDir + "/wallpaper.conf"
+        watchChanges: true
+        onFileChanged: reload()      // watching only reports the change; it does not re-read
+        onLoaded: root.readWallpaperConf()
+        onTextChanged: root.readWallpaperConf()
+        onLoadFailed: { root.confWallpaper = false; wallpaperCache.reload() }
+    }
+    FileView {
+        id: wallpaperCache
+        path: root.home + "/.cache/aequalyn/current-wallpaper"
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: { if (!root.confWallpaper) root.takeWallpaper(text()) }
+        onTextChanged: { if (!root.confWallpaper) root.takeWallpaper(text()) }
+    }
+
     // the settings, each opening what the desktop has for it
     readonly property var settings: [
         { icon: "\u{F03D8}", name: "Theme",          about: "The colours of everything",       run: ["qs", "ipc", "call", "atelier", "open", "themes"] },
@@ -193,7 +226,7 @@ Scope {
             settings: root.settings
             message: root.message
             clock: root.clock
-            wallpaper: "file://" + root.home + "/.cache/aequalyn/current-wallpaper"
+            wallpaper: root.wallpaperPath !== "" ? "file://" + root.wallpaperPath : ""
             iconFor: function (name) { return Quickshell.iconPath(name, true) }
             c_bg: root.c_bg
             c_surface: root.c_surface
