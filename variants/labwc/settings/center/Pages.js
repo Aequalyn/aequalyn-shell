@@ -12,7 +12,7 @@
 // of the one chosen (two levels, so neither list ever grows long). Home stands apart.
 // (Apps -- default apps, web apps, packages, AI tools -- live in the Store, not here.)
 var categories = [
-    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "picker", "text", "fastfetch", "cursor", "lockscreens"] },
+    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens"] },
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "media", "clipboard", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher", "windowdecorations"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
@@ -57,6 +57,9 @@ var pages = {
     fastfetch: { label: "Fastfetch", icon: "\u{F018D}", file: "Fastfetch",
                  words: ["Fastfetch logo", "Terminal logo", "Logo colour", "Aequalyn wordmark", "Arch Linux logo", "Logo as a picture"],
                  also: "fastfetch neofetch logo ascii art terminal system details wordmark mark lockup braille blocks arch kitty picture" },
+    screensaver: { label: "Screensaver", icon: "\u{F0E7A}", file: "Screensaver",
+                 words: ["Screensaver", "Idle animation", "Screensaver scene", "Random scene", "Screensaver colours", "Screensaver clock", "Preview the screensaver"],
+                 also: "screensaver idle animation scene random ae aequalyn mark loop away blank screen saver" },
     lockscreens: { label: "Login screen", icon: "\u{F0343}", file: "LockScreens",
                  words: ["SDDM theme", "Login screen theme", "Autologin", "Login screen preview"],
                  also: "sddm greeter login sign in autologin preview boot lock screens" },

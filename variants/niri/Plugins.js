@@ -19,6 +19,7 @@ var list = [
     { id: "docks",          label: "Docks",          source: "plugins/docks/DocksService.qml" },
     { id: "media",          label: "Media",          source: "plugins/media/qml/Service.qml" },
     { id: "fm",             label: "Aequalyn FM (file manager)", source: "plugins/aequalynfm/Fm.qml" },
+    { id: "screensaver",    label: "Screensaver",    source: "plugins/screensaver/Screensaver.qml" },
     { id: "lock",           label: "Lock screen",    source: "plugins/lock/Lock.qml" },
     { id: "calculator",    label: "Calculator",        source: "plugins/calculator/Calculator.qml" },
     { id: "colorPicker",   label: "Color picker",      source: "plugins/colorPicker/ColorPicker.qml" },
