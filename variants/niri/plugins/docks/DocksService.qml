@@ -645,13 +645,23 @@ Scope {
   }
 
 
+  // A generation of the screens. A dock is one window moved between screens in place, so
+  // when its output goes away (a suspend, a monitor unplugged) its layer surface is put on
+  // a screen that is no real output, and is not shown again when the output comes back.
+  // Like the bar, which is made per screen, every dock is made again when the screens change.
+  property int screenGen: 0
+  Connections {
+    target: Quickshell
+    function onScreensChanged() { root.screenGen++ }
+  }
+
   // one window per dock
   Variants {
-    model: root.enabled ? Array.from({ length: root.docks.length }, (_, i) => i) : []
+    model: root.enabled ? Array.from({ length: root.docks.length }, (_, i) => i + ":" + root.screenGen) : []
 
     DockWindow {
-      required property int modelData
-      idx: modelData
+      required property string modelData
+      idx: parseInt(modelData)
       svc: root
     }
   }
