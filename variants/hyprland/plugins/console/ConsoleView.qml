@@ -1,5 +1,5 @@
 // What the console shows (Console.qml puts it on the screen and does what it asks). Plain
-// QtQuick: the games, the two slots and the settings, in tabs, for the keys aequalyn-pad
+// QtQuick: the games, the launchers, the two slots and the settings, in tabs, for the keys aequalyn-pad
 // types (arrows, Enter, Escape, x, Page Up / Down) and for a mouse.
 import QtQuick
 import QtQuick.Layouts
@@ -8,8 +8,12 @@ import QtMultimedia
 FocusScope {
     id: view
 
-    property int tab: 0               // 0 games, 1 playing, 2 settings
+    property int tab: 0               // 0 games, 1 launchers, 2 playing, 3 settings
     property var games: []            // { id, name, source, art, icon }
+    // the games apart from the launchers (Sober, Minecraft's, Lutris, ...): each has its tab
+    readonly property var gamesOnly: view.games.filter(g => g.source !== "Launcher")
+    readonly property var launchers: view.games.filter(g => g.source === "Launcher")
+    readonly property var covers: view.tab === 1 ? view.launchers : view.gamesOnly   // what the grid shows
     property var slots: ({})          // "1" / "2" -> { name, ... }
     property var settings: []         // { icon, name, about }
     property string message: ""
@@ -43,7 +47,7 @@ FocusScope {
 
     // the list of the tab shown, its item at `index` chosen
     function choose(index) {
-        const list = [grid, slotList, settingsList][view.tab]
+        const list = [grid, grid, slotList, settingsList][view.tab]
         list.forceActiveFocus()
         list.currentIndex = index
     }
@@ -51,8 +55,8 @@ FocusScope {
     focus: true
     Keys.onPressed: (e) => {
         view.keyed()
-        if (e.key === Qt.Key_PageDown || e.key === Qt.Key_Tab) { view.tab = (view.tab + 1) % 3; e.accepted = true }
-        else if (e.key === Qt.Key_PageUp || e.key === Qt.Key_Backtab) { view.tab = (view.tab + 2) % 3; e.accepted = true }
+        if (e.key === Qt.Key_PageDown || e.key === Qt.Key_Tab) { view.tab = (view.tab + 1) % 4; e.accepted = true }
+        else if (e.key === Qt.Key_PageUp || e.key === Qt.Key_Backtab) { view.tab = (view.tab + 3) % 4; e.accepted = true }
         else if (e.key === Qt.Key_Escape || e.key === Qt.Key_Backspace) { view.back(); e.accepted = true }
     }
 
@@ -132,7 +136,7 @@ FocusScope {
                 fillMode: Image.PreserveAspectFit
             }
             Repeater {
-                model: ["Games", "Playing", "Settings"]
+                model: ["Games", "Launchers", "Playing", "Settings"]
                 delegate: Item {
                     id: tabItem
                     required property int index
@@ -143,7 +147,7 @@ FocusScope {
                         id: tabCol
                         spacing: 6
                         Text {
-                            text: tabItem.modelData + (tabItem.index === 1 && view.playing ? "  " + view.playing : "")
+                            text: tabItem.modelData + (tabItem.index === 2 && view.playing ? "  " + view.playing : "")
                             color: view.tab === tabItem.index ? view.c_text : view.c_muted
                             font.family: view.font
                             font.pixelSize: 24
@@ -168,20 +172,20 @@ FocusScope {
             Layout.fillWidth: true
             Layout.fillHeight: true
 
-            // games: a grid of covers
+            // games, or launchers: a grid of covers
             GridView {
                 id: grid
                 anchors.fill: parent
-                visible: view.tab === 0
-                focus: view.tab === 0
+                visible: view.tab <= 1
+                focus: view.tab <= 1
                 clip: true
-                model: view.games
+                model: view.covers
                 cellWidth: Math.floor(width / Math.max(3, Math.floor(width / 230)))
                 cellHeight: Math.floor((cellWidth - 24) * 1.5) + 52
                 highlightMoveDuration: 120
                 Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
-                Keys.onReturnPressed: view.play(view.games[currentIndex])
-                Keys.onEnterPressed: view.play(view.games[currentIndex])
+                Keys.onReturnPressed: view.play(view.covers[currentIndex])
+                Keys.onEnterPressed: view.play(view.covers[currentIndex])
                 delegate: Item {
                     id: tile
                     required property int index
@@ -254,7 +258,9 @@ FocusScope {
                     width: parent.width * 0.6
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "No games yet. The games of Steam, Lutris, Heroic and Prism Launcher, launchers like Sober (Roblox) and Minecraft's, and every app filed as a game show here: install one, or games from the Store (Settings, then Store)."
+                    text: view.tab === 1
+                          ? "No launchers yet. Launchers like Sober (Roblox), Minecraft's, Lutris and Heroic show here: install one from the Store (Settings, then Store)."
+                          : "No games yet. The games of Steam, Lutris, Heroic and Prism Launcher, Minecraft's instances, and every app filed as a game show here: install one, or games from the Store (Settings, then Store). Launchers have their own tab."
                     color: view.c_muted
                     font.family: view.font
                     font.pixelSize: 18
@@ -265,8 +271,8 @@ FocusScope {
             ListView {
                 id: slotList
                 anchors.fill: parent
-                visible: view.tab === 1
-                focus: view.tab === 1
+                visible: view.tab === 2
+                focus: view.tab === 2
                 spacing: 14
                 model: ["1", "2"]
                 Keys.onReturnPressed: if (view.slots[model[currentIndex]]) view.showSlot(model[currentIndex])
@@ -296,7 +302,7 @@ FocusScope {
                             spacing: 4
                             Text { text: row.game ? row.game.name : "Free"; color: row.game ? view.c_text : view.c_muted
                                    font.family: view.font; font.pixelSize: 22 }
-                            Text { text: row.game ? "A  show it      X  close it" : "Start a game from Games: it plays here"
+                            Text { text: row.game ? "A  show it      X  close it" : "Start a game from Games or Launchers: it plays here"
                                    color: view.c_muted; font.family: view.font; font.pixelSize: 14 }
                         }
                     }
@@ -308,8 +314,8 @@ FocusScope {
             ListView {
                 id: settingsList
                 anchors.fill: parent
-                visible: view.tab === 2
-                focus: view.tab === 2
+                visible: view.tab === 3
+                focus: view.tab === 3
                 clip: true
                 spacing: 10
                 model: view.settings

@@ -1,6 +1,7 @@
 // Console: the gaming session's screen (aequalyn-session --runner gaming). Full screen over
 // the wallpaper, in the theme's colours: the games installed (Steam's, Lutris's, Heroic's,
-// Minecraft instances, launchers like Sober and every app filed as a game), the two that may
+// Minecraft instances and every app filed as a game), the launchers (Sober, Minecraft's, Lutris,
+// ...) on a tab of their own, the two that may
 // run at once, and the settings a couch needs. It is made for the
 // controller: aequalyn-pad types its buttons as the keys this reads (arrows, Enter, Escape,
 // x, Page Up / Down), and its Guide button opens and closes it over a game.
