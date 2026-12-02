@@ -123,6 +123,11 @@ Scope {
         { icon: "\u{F0379}", name: "Screens",        about: "Resolution, refresh rate, scale",  run: ["qs", "ipc", "call", "aequalyn", "page", "screens"] },
         { icon: "\u{F0110}", name: "Store",          about: "Games, apps, themes",              run: ["qs", "ipc", "call", "store", "open"] },
         { icon: "\u{F0493}", name: "Control center", about: "Every other setting",              run: ["qs", "ipc", "call", "aequalyn", "openSettings"] },
+        // a window, not an Overlay layer: the console steps aside for it and comes back when it closes
+        { icon: "\u{F018D}", name: "Terminal",       about: "Commands, scripts, anything a terminal is for", window: true,
+          run: ["sh", "-c", "if command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec; " +
+                "elif command -v kitty >/dev/null 2>&1; then exec kitty; elif command -v foot >/dev/null 2>&1; then exec foot; " +
+                "elif command -v alacritty >/dev/null 2>&1; then exec alacritty; fi"] },
         { icon: "\u{F030C}", name: "On-screen keyboard", about: "To type without a keyboard (Y on the controller)", run: ["qs", "ipc", "call", "osk", "toggle"] },
         { icon: "\u{F0343}", name: "Log out",        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
         { icon: "\u{F0709}", name: "Restart",        about: "",                                 run: ["systemctl", "reboot"] },
@@ -130,6 +135,7 @@ Scope {
     ]
 
     function show() {
+        root.windowWait = 0
         root.onGame = false
         root.shown = true
         root.hidForGame = false
@@ -175,13 +181,15 @@ Scope {
     // come (Steam can keep saying the game runs): an empty workspace is the bare wallpaper.
     property bool sawGame: false
     property int emptyLooks: 0
+    property int windowWait: 0        // looks left to wait for a window opened from the settings
     onShownChanged: { root.sawGame = false; root.emptyLooks = 0 }
     function lookAt(text) {
         const full = []
         const onScreen = []
+        let ws = {}
         try {
             const parts = String(text || "").split("\n@@\n")
-            const ws = JSON.parse(parts[0] || "{}")
+            ws = JSON.parse(parts[0] || "{}")
             const cs = JSON.parse(parts[1] || "[]")
             for (let i = 0; i < cs.length; i++) {
                 const c = cs[i] || {}
@@ -201,7 +209,12 @@ Scope {
             else root.underGames = root.underGames.filter(a => full.indexOf(a) >= 0)
         } else if (root.hidForGame && full.length === 0) root.showForGame()
         else if (!root.shown) {
-            if (onScreen.length > 0) { root.sawGame = true; root.emptyLooks = 0; return }
+            if (onScreen.length > 0) { root.sawGame = true; root.emptyLooks = 0; root.windowWait = 0; return }
+            if (!root.sawGame && root.windowWait > 0) { root.windowWait--; root.emptyLooks = 0; return }
+            // a launcher that hands itself over (its loader, then itself, then the game) leaves
+            // the screen bare in between: its slot, while it holds it, keeps the console away
+            const slot = root.slots[String(ws.id)] || root.slots[String(ws.name)]
+            if (slot && slot.handsOver) { root.emptyLooks = 0; return }
             // the game's window came and went; or no game is in a slot any more (a start that
             // failed, or one that never had a window): wait a few looks, then come back
             if (!root.sawGame && root.playing > 0) { root.emptyLooks = 0; return }
@@ -254,6 +267,16 @@ Scope {
         refreshLater.restart()
     }
     function openSetting(s) {
+        // A window (the terminal) is under the console's layer: the console steps aside for it,
+        // the way it does for a game, and comes back when the screen is bare again. It waits a
+        // while for the window to come up first.
+        if (s.window) {
+            root.shown = false
+            root.onGame = true
+            root.windowWait = 20
+            Quickshell.execDetached(s.run)
+            return
+        }
         // What it opens comes over the console, which stays mapped underneath: every one of
         // them is an Overlay layer, above the console's Top one, so it takes the keyboard
         // while it is up, and closing it gives the screen and the keyboard back to the
