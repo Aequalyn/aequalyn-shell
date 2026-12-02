@@ -28,10 +28,26 @@ Singleton {
   property real lockFieldX: -1
   property real lockFieldY: -1
   property string lockCustomLayout: ""
-  readonly property string effectiveWallpaperPath: {
+  readonly property string chosenWallpaperPath: {
     if (root.lockWallpaperSource === "solid") return ""
     if (root.lockWallpaperSource === "theme") return root.appliedWallpaperPath || root.wallpaperPath
     return root.wallpaperPath || root.appliedWallpaperPath
+  }
+  // a live wallpaper (a video) is no image: the lock shows its still frame, as the
+  // console and the palette do, made (and cached) by aequalyn-wallpaper thumb
+  readonly property string effectiveWallpaperPath: root.isVideo(root.chosenWallpaperPath)
+    ? (root.stillOf === root.chosenWallpaperPath ? root.stillPath : "")
+    : root.chosenWallpaperPath
+  property string stillOf: ""
+  property string stillPath: ""
+  function isVideo(p) { return /\.(mp4|webm|mkv|mov)$/i.test(String(p || "")) }
+  onChosenWallpaperPathChanged: root.findStill()
+  function findStill() {
+    const p = root.chosenWallpaperPath
+    if (!root.isVideo(p) || p === root.stillOf) return
+    stillProc.running = false
+    stillProc.target = p
+    stillProc.running = true
   }
 
   readonly property string home: Quickshell.env("HOME") || ""
@@ -436,7 +452,7 @@ Singleton {
     }
   }
 
-  Component.onCompleted: startupTimer.start()
+  Component.onCompleted: { startupTimer.start(); root.findStill() }
 
   Process {
     id: layoutProc
@@ -446,6 +462,20 @@ Singleton {
   Process {
     id: blankProc
     command: []
+  }
+
+  Process {
+    id: stillProc
+    property string target: ""
+    command: [root.home + "/.local/bin/aequalyn-wallpaper", "thumb", stillProc.target]
+    stdout: StdioCollector {
+      onStreamFinished: {
+        // only for the wallpaper still chosen: a newer one may have come meanwhile
+        if (stillProc.target !== root.chosenWallpaperPath) return
+        root.stillPath = String(text || "").trim()
+        root.stillOf = stillProc.target
+      }
+    }
   }
 
   Process {
