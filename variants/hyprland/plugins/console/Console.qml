@@ -1,11 +1,13 @@
 // Console: the gaming session's screen (aequalyn-session --runner gaming). Full screen over
-// the wallpaper, in the theme's colours: the games installed (Steam's and every app filed as
-// a game), the two that may run at once, and the settings a couch needs. It is made for the
+// the wallpaper, in the theme's colours: the games installed (Steam's, Lutris's, Heroic's,
+// Minecraft instances, launchers like Sober and every app filed as a game), the two that may
+// run at once, and the settings a couch needs. It is made for the
 // controller: aequalyn-pad types its buttons as the keys this reads (arrows, Enter, Escape,
 // x, Page Up / Down), and its Guide button opens and closes it over a game.
 //
 // A game starts on a free slot, 1 or 2, a workspace each (aequalyn-game). When it ends, the
 // console comes back; when the console is closed, the game shown last comes back.
+// X on a game that has not shown yet gives it up: its slot is free at once.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell

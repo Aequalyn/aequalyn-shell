@@ -254,7 +254,7 @@ FocusScope {
                     width: parent.width * 0.6
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
-                    text: "No games yet. Steam's games and every app filed as a game show here: install Steam, or games from the Store (Settings, then Store)."
+                    text: "No games yet. The games of Steam, Lutris, Heroic and Prism Launcher, launchers like Sober (Roblox) and Minecraft's, and every app filed as a game show here: install one, or games from the Store (Settings, then Store)."
                     color: view.c_muted
                     font.family: view.font
                     font.pixelSize: 18
