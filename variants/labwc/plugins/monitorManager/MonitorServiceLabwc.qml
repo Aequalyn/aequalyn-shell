@@ -16,7 +16,7 @@ Singleton {
 
     Process {
         id: lister
-        command: ["/usr/local/bin/aequalyn-labwc-monitors", "list"]
+        command: [Quickshell.env("HOME") + "/.local/bin/aequalyn-labwc-monitors", "list"]
         onExited: (code, status) => console.warn("monitor lister exited", code, status)
         stdout: StdioCollector {
             onStreamFinished: {
@@ -33,7 +33,7 @@ Singleton {
     function refresh() { lister.running = true }
     function apply(edits) {
         const json = JSON.stringify(edits || [])
-        applier.command = ["/usr/local/bin/aequalyn-labwc-monitors", "apply", json]
+        applier.command = [Quickshell.env("HOME") + "/.local/bin/aequalyn-labwc-monitors", "apply", json]
         applier.running = true
         return "ok"
     }
