@@ -18,6 +18,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../style/BarLooks.js" as BarLooks
+import "center/LockDesigns.js" as LockDesigns
 import "../plugins/bar/widgets/Widgets.js" as Widgets
 
 QtObject {
@@ -555,8 +556,11 @@ QtObject {
     property real lockFieldY: -1
     property string lockCustomLayout: ""
 
+    // one of the designs (String(undefined) passes a name pattern, and was saved so)
+    function knownLockStyle(name) { return LockDesigns.list.some(d => d.key === String(name)) }
+
     function setLockStyle(name) {
-        if (!/^[a-z0-9-]+$/.test(String(name))) return
+        if (!root.knownLockStyle(name)) return
         root.lockStyle = name
         root.save()
         root.lockStyleProc.command = [Quickshell.env("HOME") + "/.local/bin/aequalyn-lockscreen", "apply", name]
@@ -992,7 +996,7 @@ QtObject {
 
         root.lockEnabled = pick(p.lockEnabled, root.lockEnabled)
         root.lockMinutes = pick(p.lockMinutes, root.lockMinutes)
-        root.lockStyle = /^[a-z0-9-]+$/.test(String(p.lockStyle)) ? String(p.lockStyle) : root.lockStyle
+        root.lockStyle = root.knownLockStyle(p.lockStyle) ? String(p.lockStyle) : "classic"
         root.lockWallpaperSource = ["wallpaper","theme","solid"].indexOf(p.lockWallpaperSource) >= 0 ? p.lockWallpaperSource : root.lockWallpaperSource
         root.lockFieldPosition = ["center","bottom","left"].indexOf(p.lockFieldPosition) >= 0 ? p.lockFieldPosition : root.lockFieldPosition
         root.lockShowUser = pick(p.lockShowUser, root.lockShowUser)
