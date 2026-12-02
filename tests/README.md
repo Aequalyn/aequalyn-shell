@@ -40,6 +40,7 @@ running shell (the watchdog tests create their own temporary sandbox).
 | `watchdog-niri-session.test.js` | A niri supervisor exits with its logind session, using the service environment and session wrapper state. | niri runs outside the session scope and would linger after logout. |
 | `watchdog-session.test.js` | The supervisor never outlives its Hyprland session. | Stale supervisors would linger after logout. |
 | `watchdog-switch.test.js` | A supervisor left by another compositor or login is replaced, never adopted. | A logout followed by a different desktop would keep the wrong shell. |
+| `watchdog-video.test.js` | On hybrid graphics the shell's videos decode and encode on VA-API, never through CUDA on the NVIDIA card; elsewhere nothing changes. | A CUDA client would be alive at suspend, where nvidia_uvm can oops and the suspend fail. |
 | `wifi-details.test.js` | Clicking a Wi-Fi row opens its details: credentials, saved-password reveal through the root gate, Forget, and the two fast.com gauges. | Network detail actions are no-ops. |
 | `wifi-restricted.test.js` | Captive-portal detection/hand-off, enterprise (eduroam) joining, and the libnm helper that never puts a password in argv. | Restricted networks cannot be joined safely. |
 

@@ -179,6 +179,35 @@ def quiet_wayland_logs(env: dict) -> None:
         env["QT_LOGGING_RULES"] = ",".join([*rules, WAYLAND_LOG_RULE])
 
 
+DRM_SYSFS = Path("/sys/class/drm")
+
+
+def nvidia_beside_another_gpu(drm: Path = DRM_SYSFS) -> bool:
+    """Hybrid graphics: an NVIDIA card next to the Intel or AMD one."""
+    vendors = set()
+    for vendor in drm.glob("card[0-9]*/device/vendor"):
+        if "-" in vendor.parent.parent.name:  # card1-eDP-1: a connector
+            continue
+        try:
+            vendors.add(vendor.read_text().strip().lower())
+        except OSError:
+            pass
+    return "0x10de" in vendors and len(vendors) > 1
+
+
+def keep_video_off_nvidia(env: dict, drm: Path = DRM_SYSFS) -> None:
+    # On hybrid graphics Qt's FFmpeg backend opens a CUDA context on the NVIDIA
+    # card for any video the shell plays (the console's live wallpaper), even
+    # when it decodes on VA-API: it probes CUDA for its encoders. With a CUDA
+    # client alive, nvidia_uvm can oops in nvidia-suspend.service and the
+    # suspend fails on the text console. VA-API on the other GPU decodes those
+    # videos as well and lets the NVIDIA card sleep. A value already set wins.
+    if not nvidia_beside_another_gpu(drm):
+        return
+    env.setdefault("QT_FFMPEG_DECODING_HW_DEVICE_TYPES", "vaapi")
+    env.setdefault("QT_FFMPEG_ENCODING_HW_DEVICE_TYPES", "vaapi")
+
+
 def enable_qt_screen_fix(env: dict) -> None:
     # Qt 6.12 can segfault in QWaylandWindow::handleScreensChanged() when niri
     # reconfigures an output (theme/wallpaper changes rewrite an included KDL
@@ -1187,6 +1216,7 @@ class Supervisor:
             ensure_display(env)
             enable_qt_screen_fix(env)
             quiet_wayland_logs(env)
+            keep_video_off_nvidia(env)
             # This supervisor restarts a crashed shell. Quickshell's own crash
             # handler would relaunch it too, as a process outside our watch that
             # keeps the instance lock, so every later `qs -n` exits at once.
