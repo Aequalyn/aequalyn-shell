@@ -1,5 +1,5 @@
-// The on-screen keyboard of the gaming session: Y on the controller opens it, and a text field
-// of an app does as it takes the keyboard (aequalyn-pad, which also moves on it and types). It
+// The on-screen keyboard of the gaming session: Y on the controller opens it, and so does A
+// pressed on an app's text field; B closes it (aequalyn-pad, which also moves on it and types). It
 // never takes the keyboard, so what it types goes to what has it (a Wi-Fi password, the Store's
 // search, a browser's address bar). It shows at the foot of the screen that has the keyboard:
 // the app's, where the apps are on a screen of their own. A click on a key types it too.

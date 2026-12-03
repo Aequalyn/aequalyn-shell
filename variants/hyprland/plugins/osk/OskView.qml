@@ -80,7 +80,7 @@ Item {
             spacing: 22
             topPadding: 6
             Repeater {
-                model: [["A", "Type"], ["B", "Erase"], ["X", "Space"], ["LB", "Shift"], ["RB", "Symbols"], ["Start", "Send"], ["Y", "Close"]]
+                model: [["A", "Type"], ["B", "Close"], ["X", "Space"], ["Select", "Erase"], ["LB", "Shift"], ["RB", "Symbols"], ["Start", "Send"]]
                 delegate: Row {
                     required property var modelData
                     spacing: 7
