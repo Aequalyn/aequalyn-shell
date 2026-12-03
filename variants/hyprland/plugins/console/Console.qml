@@ -524,6 +524,9 @@ Scope {
             root.openApp({ id: g.id.slice(8) }, 90)
             return
         }
+        // in a slot already (a launcher, a game): that slot is shown, not a second copy started
+        const have = Object.keys(root.slots).find(k => (root.slots[k] || {}).id === g.id)
+        if (have) { root.showSlot(have); return }
         if (root.playing >= root.maxPlaying) { say("Five games are running: close one first (Playing, then X)"); return }
         root.shown = false
         root.onGame = true
