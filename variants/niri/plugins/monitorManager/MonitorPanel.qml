@@ -12,6 +12,7 @@ Item {
   // Not required — intentionally null when no monitor is selected
   property var monitor:     null
   property var allMonitors: []
+  property bool canMirror:  true      // niri and labwc cannot mirror a screen
   required property var theme
   required property string font
 
@@ -356,10 +357,11 @@ Item {
       }
 
       // Divider
-      Divider { color: panel.theme.bgBorder }
+      Divider { color: panel.theme.bgBorder; visible: panel.canMirror }
 
       // Mirror section
       Text {
+        visible: panel.canMirror
         text: "Mirror of"
         color: panel.theme.textSecondary
         font { pixelSize: 11; family: panel.font }
@@ -368,6 +370,7 @@ Item {
       // Mirror collapsed pill
       Rectangle {
         id: mirrorPill
+        visible: panel.canMirror
         Layout.fillWidth: true
         height: 32
         radius: 8

@@ -1,5 +1,5 @@
-// Screens on niri: brightness, scale and the outputs there are. Arranging happens
-// in the single Super+O panel, opened from the button below.
+// Screens on niri: brightness, scale and the outputs there are. Arranging
+// happens in the single Super+O panel, opened from the button below.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -13,38 +13,21 @@ CcPage {
     plugin: "monitorManager"
     sub: "Brightness, scale, and where each screen sits."
 
-    Component.onCompleted: MonitorServiceNiri.refresh()
+    Component.onCompleted: MonitorService.refresh()
 
     function applyScale(name, scale) {
-        const out = [];
-        for (const m of (MonitorServiceNiri.monitors || [])) {
-            out.push({ name: m.name,
-                       x: Number(m.x) || 0,
-                       y: Number(m.y) || 0,
-                       scale: (m.name === name) ? Number(scale) : (Number(m.scale) || 1),
-                       transform: Number(m.transform) || 0 });
-        }
-        MonitorServiceNiri.apply(out);
-        refreshTimer.restart();
-    }
-
-    function applyTransform(name, transform) {
-        const out = [];
-        for (const m of (MonitorServiceNiri.monitors || [])) {
-            out.push({ name: m.name,
-                       x: Number(m.x) || 0,
-                       y: Number(m.y) || 0,
-                       scale: Number(m.scale) || 1,
-                       transform: (m.name === name) ? Number(transform) : (Number(m.transform) || 0) });
-        }
-        MonitorServiceNiri.apply(out);
+        const edits = (MonitorService.monitors || []).map(m => Object.assign({}, m, {
+            scale: (m.name === name) ? Number(scale) : (Number(m.scale) || 1)
+        }));
+        MonitorService.apply(edits);
+        MonitorService.persistToFile(edits);
         refreshTimer.restart();
     }
 
     Timer {
         id: refreshTimer
         interval: 400
-        onTriggered: MonitorServiceNiri.refresh()
+        onTriggered: MonitorService.refresh()
     }
 
     actions: [
@@ -68,10 +51,10 @@ CcPage {
         }
     }
     CcSection {
-        title: (MonitorServiceNiri.monitors.length === 1 ? "Your screen" : "Your screens")
-        hint: "Scale and rotation apply right away; positions and mirroring are set in the Arrange screens panel (Super + Shift + O)."
+        title: (MonitorService.monitors.length === 1 ? "Your screen" : "Your screens")
+        hint: "Scale applies right away; positions, resolution and rotation are set in the Arrange screens panel (Super + O)."
         Repeater {
-            model: MonitorServiceNiri.monitors
+            model: MonitorService.monitors
             delegate: ColumnLayout {
                 id: monCol
                 required property var modelData
@@ -82,7 +65,7 @@ CcPage {
                 CcRow {
                     Layout.fillWidth: true
                     icon: "\u{F0379}"
-                    title: (monCol.monitor.model || monCol.monitor.description || monCol.monitor.name)
+                    title: (monCol.monitor.description || monCol.monitor.model || monCol.monitor.name)
                     sub: monCol.monitor.name + "  ·  " + monCol.monitor.width + " × " + monCol.monitor.height
                         + "  ·  " + Number(monCol.monitor.scale).toFixed(2).replace(/\.00$/, "") + "×"
                 }
@@ -113,42 +96,6 @@ CcPage {
                                 anchors.fill: parent
                                 cursorShape: Qt.PointingHandCursor
                                 onClicked: page.applyScale(scaleBtn.mon.name, scaleBtn.modelData)
-                            }
-                        }
-                    }
-                }
-
-                Flow {
-                    Layout.fillWidth: true
-                    Layout.leftMargin: 12
-                    Layout.rightMargin: 12
-                    Layout.bottomMargin: 8
-                    spacing: 4
-                    Repeater {
-                        model: [
-                            { t: 0, label: "0°" },
-                            { t: 1, label: "90°" },
-                            { t: 2, label: "180°" },
-                            { t: 3, label: "270°" }
-                        ]
-                        delegate: Rectangle {
-                            id: rotBtn
-                            required property var modelData
-                            readonly property var mon: monCol.monitor
-                            width: 46; height: 24; radius: 6
-                            color: Number(mon.transform) === modelData.t ? Cc.theme.accentPrimary : Cc.theme.bgSurface
-                            border.color: Cc.theme.bgBorder
-                            border.width: 1
-                            Text {
-                                anchors.centerIn: parent
-                                text: modelData.label
-                                color: Number(rotBtn.mon.transform) === rotBtn.modelData.t ? Cc.theme.bgBase : Cc.theme.textPrimary
-                                font { pixelSize: 10; family: Cc.mono }
-                            }
-                            MouseArea {
-                                anchors.fill: parent
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: page.applyTransform(rotBtn.mon.name, rotBtn.modelData.t)
                             }
                         }
                     }
