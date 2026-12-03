@@ -46,7 +46,6 @@ Scope {
         interval: 400
         onTriggered: root.warm = true
     }
-    readonly property string version: "0.1.0"
 
     // Lock Screens page is only shown when the user opted into the (optional)
     // SDDM theme pack during install/update. The marker is created by

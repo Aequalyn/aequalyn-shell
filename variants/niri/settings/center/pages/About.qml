@@ -9,6 +9,14 @@ import ".."
 
 CcPage {
     id: page
+    property string release: ""
+    FileView {
+        path: Quickshell.env("HOME") + "/.local/share/aequalyn/VERSION"
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: page.release = String(text() || "").trim()
+    }
     title: "About"
     readonly property var u: Cc.updates
 
@@ -39,7 +47,8 @@ CcPage {
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "0.1 preview  ·  Arch Linux, niri and Quickshell"
+            // the version installed (aequalyn's VERSION: 0.0.<day> until 0.1.0 is released)
+            text: (page.release !== "" ? page.release : "0.0") + " preview  ·  Arch Linux, niri and Quickshell"
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 13
