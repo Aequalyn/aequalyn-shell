@@ -8,6 +8,8 @@ include optional=true "aequalyn/look.kdl"
 include optional=true "aequalyn/colors.kdl"
 include optional=true "aequalyn/keys.kdl"
 include optional=true "aequalyn/user-keys.kdl"
+// The window switcher keys, written by the shell: after the other keys, so they win (as on Hyprland).
+include optional=true "aequalyn/altscape.kdl"
 include optional=true "aequalyn/outputs.kdl"
 include optional=true "aequalyn/cursor.kdl"
 

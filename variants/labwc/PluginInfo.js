@@ -41,7 +41,7 @@ var info = {
     atelier:        { icon: "\u{F03D8}", group: "key",        keys: "Super + T · Super + W", page: "picker",
                       about: "The theme and wallpaper pickers, and the look pages here." },
     altscape:       { icon: "\u{F05B1}", group: "key",        keys: "Alt + Tab",            page: "switcher",
-                      about: "Every window in one list, opened with Alt + Tab." },
+                      about: "Every window, in one of twelve layouts, opened with Alt + Tab." },
     fm:             { icon: "\u{F024B}", group: "key",        keys: "",                     page: "",
                       about: "Aequalyn FM: tabs, bookmarks, preview, network drives and every app's Open/Save dialog." },
     keybinds:       { icon: "\u{F030C}", group: "background", keys: "Super + Alt + K",      page: "keybinds",

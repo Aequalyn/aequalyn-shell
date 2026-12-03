@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+# sets the alt+tab binds (and super+alt+shift+s for the settings) for labwc.
+# Run by the Altscape plugin of the Aequalyn shell (plugins/altscape/Service.qml).
+#
+#   altscape-binds sync alt|super|off
+#   altscape-binds status
+#
+# labwc's rc.xml is written whole by aequalyn-labwc-apply, which takes the shortcut
+# from the switcher's settings (~/.local/state/aequalyn-altscape/settings.json), or
+# from AEQUALYN_ALTSCAPE_SHORTCUT. This only runs it, and has labwc reload, when
+# rc.xml does not bind the wanted keys yet. Off gives labwc's own window switcher
+# back. Prints one json line.
+set -uo pipefail
+
+RC="${XDG_CONFIG_HOME:-$HOME/.config}/labwc/rc.xml"
+ACTIVE="unknown"
+
+json_str() { printf '%s' "$1" | tr -d '\000-\037' | sed 's/\\/\\\\/g; s/"/\\"/g'; }
+
+report() { # ok shortcut changed error
+  printf '{"ok":%s,"format":"labwc","file":"%s","shortcut":"%s","changed":%s,"active":"%s","error":"%s"}\n' \
+    "$1" "$(json_str "$RC")" "$2" "$3" "$ACTIVE" "$(json_str "$4")"
+}
+
+# what rc.xml binds now: alt | super | off | other
+current() {
+  [[ -f "$RC" ]] || { echo other; return; }
+  python3 -I - "$RC" <<'PY' 2>/dev/null || echo other
+import sys
+import xml.etree.ElementTree as ET
+try:
+    root = ET.parse(sys.argv[1]).getroot()
+except Exception:
+    print("other"); sys.exit(0)
+binds = {}
+for kb in root.iter("keybind"):
+    acts = [(a.get("name") or "", a.get("command") or "") for a in kb.findall("action")]
+    binds[kb.get("key") or ""] = acts
+def runs(key, what):
+    return any(n == "Execute" and c.strip() == "aequalyn-qs-ipc call altscape " + what for n, c in binds.get(key, []))
+def native(key, what):
+    return any(n == what for n, _ in binds.get(key, []))
+if runs("A-Tab", "next") and runs("A-S-Tab", "prev"):
+    print("alt")
+elif runs("W-Tab", "next") and runs("W-S-Tab", "prev"):
+    print("super")
+elif native("A-Tab", "NextWindow") and native("A-S-Tab", "PreviousWindow"):
+    print("off")
+else:
+    print("other")
+PY
+}
+
+cmd="${1:-status}"
+case "$cmd" in
+  sync)
+    shortcut="${2:-alt}"
+    case "$shortcut" in alt|super|off) ;; *) shortcut="alt" ;; esac
+    now="$(current)"
+    if [[ "$now" == "$shortcut" ]]; then
+      ACTIVE="true"
+      report true "$shortcut" false ""
+      exit 0
+    fi
+    if ! command -v aequalyn-labwc-apply >/dev/null 2>&1; then
+      report false "$shortcut" false "aequalyn-labwc-apply is not installed"
+      exit 0
+    fi
+    if ! AEQUALYN_ALTSCAPE_SHORTCUT="$shortcut" aequalyn-labwc-apply >/dev/null 2>&1; then
+      report false "$shortcut" false "aequalyn-labwc-apply could not write rc.xml"
+      exit 0
+    fi
+    if [[ "$(current)" != "$shortcut" ]]; then
+      report false "$shortcut" true "rc.xml binds these keys to something else (an edit on the Keyboard shortcuts page?)"
+      exit 0
+    fi
+    if [[ -n "${LABWC_PID:-}" ]] && command -v labwc >/dev/null 2>&1; then
+      labwc --reconfigure >/dev/null 2>&1 && ACTIVE="true"
+    fi
+    report true "$shortcut" true ""
+    ;;
+  status)
+    now="$(current)"
+    if [[ "$now" == other ]]; then report false off false "rc.xml binds Alt + Tab to something else"
+    else report true "$now" false ""; fi
+    ;;
+  *)
+    echo "usage: altscape-binds sync alt|super|off | status" >&2
+    exit 2
+    ;;
+esac
