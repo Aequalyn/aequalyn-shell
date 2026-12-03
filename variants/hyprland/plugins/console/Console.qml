@@ -192,9 +192,14 @@ Scope {
         saveApps(root.appIds.concat([id]))
     }
     function removeApp(id) { saveApps(root.appIds.filter(a => a !== id)) }
+    // an app (not Steam, which has LB and RB for itself) has the screen: LB and RB go through
+    // the apps open (aequalyn-pad reads console-apps)
+    property bool appMode: false
+    onAppModeChanged: marker()
     function openApp(a, wait) {
         if (!a) return
         root.leaveBeside(true)
+        root.appMode = !/steam/i.test(String(a.id))
         // a window, under the console's layer: the console steps aside for it, the way it does
         // for the terminal, and comes back when the screen is bare again
         root.shown = false
@@ -238,6 +243,7 @@ Scope {
 
     function show() {
         root.leaveBeside(true)
+        root.appMode = false
         root.windowWait = 0
         root.onGame = false
         root.shown = true
@@ -459,6 +465,7 @@ Scope {
     function play(g) {
         if (!g) return
         root.leaveBeside(true)
+        root.appMode = false
         // Steam, from the Launchers tab: its window, the way an app opens (it may update first)
         if (g.id === "desktop:steam.desktop" || g.id === "desktop:com.valvesoftware.Steam.desktop") {
             root.openApp({ id: g.id.slice(8) }, 90)
@@ -472,6 +479,7 @@ Scope {
     }
     function showSlot(slot) {
         root.leaveBeside(true)
+        root.appMode = false
         root.shown = false
         root.onGame = true
         Quickshell.execDetached(["python3", root.gameBin, "focus", slot])
@@ -572,10 +580,12 @@ Scope {
     function writeMarker() {
         const open = !root.onGame && root.hasKeys
         const up = root.shown && !root.onGame && !root.besideWindow && !root.hasKeys
+        const apps = root.appMode && root.onGame && !root.shown
         Quickshell.execDetached(["sh", "-c", 'mkdir -p "$1" && cd "$1" && '
                                  + (open ? ': > console-open' : 'rm -f console-open')
                                  + (up ? ' && : > console-up' : ' && rm -f console-up')
-                                 + (root.besideWindow ? ' && : > console-window' : ' && rm -f console-window'),
+                                 + (root.besideWindow ? ' && : > console-window' : ' && rm -f console-window')
+                                 + (apps ? ' && : > console-apps' : ' && rm -f console-apps'),
                                  "sh", root.runDir])
     }
 
