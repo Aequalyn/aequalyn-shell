@@ -67,6 +67,15 @@ Scope {
     }
   }
 
+
+  // an app started through aequalyn-launch, which scales it back up on a screen below 1
+  // (0.75, 0.5) so it is the size it was made for; run as it is when the helper is not there
+  function launchEntry(e) {
+    if (!e) return;
+    const args = (e.workingDirectory ? ["--cwd", e.workingDirectory] : []).concat(e.runInTerminal ? ["--terminal"] : []);
+    Quickshell.execDetached(["sh", "-c", 'L="$HOME/.local/bin/aequalyn-launch"; if [ -x "$L" ]; then exec "$L" "$@"; fi; while [ "$#" -gt 0 ] && [ "$1" != "--" ]; do shift; done; shift; exec "$@"',
+                             "sh"].concat(args).concat(["--"]).concat(e.command || []));
+  }
   function categoryFor(entry) {
     const id = String(entry.id || "").toLowerCase();
     const name = String(entry.name || "").toLowerCase();
@@ -146,7 +155,7 @@ Scope {
 
   function launchApp(entry) {
     if (entry.isCli) Quickshell.execDetached(["sh", "-c", "if command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec " + entry.name + "; elif command -v kitty >/dev/null 2>&1; then exec kitty -e " + entry.name + "; elif command -v foot >/dev/null 2>&1; then exec foot " + entry.name + "; elif command -v alacritty >/dev/null 2>&1; then exec alacritty -e " + entry.name + "; elif command -v ghostty >/dev/null 2>&1; then exec ghostty -e " + entry.name + "; fi"]);
-    else entry.execute();
+    else root.launchEntry(entry);
     root.open = false;
   }
 

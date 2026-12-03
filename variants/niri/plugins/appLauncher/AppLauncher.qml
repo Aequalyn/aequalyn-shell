@@ -72,6 +72,15 @@ Scope {
     + 'IFS=$oldifs\n'
     + 'scan /var/lib/flatpak/exports/share/applications\n'
     + 'scan "$HOME/.local/share/flatpak/exports/share/applications"\n'
+
+  // an app started through aequalyn-launch, which scales it back up on a screen below 1
+  // (0.75, 0.5) so it is the size it was made for; run as it is when the helper is not there
+  function launchEntry(e) {
+    if (!e) return;
+    const args = (e.workingDirectory ? ["--cwd", e.workingDirectory] : []).concat(e.runInTerminal ? ["--terminal"] : []);
+    Quickshell.execDetached(["sh", "-c", 'L="$HOME/.local/bin/aequalyn-launch"; if [ -x "$L" ]; then exec "$L" "$@"; fi; while [ "$#" -gt 0 ] && [ "$1" != "--" ]; do shift; done; shift; exec "$@"',
+                             "sh"].concat(args).concat(["--"]).concat(e.command || []));
+  }
   function scanLaunch(e) {
     // a desktop Exec with its field codes left out, in a terminal when it asks for one
     const cmd = String(e.exec).replace(/%[a-zA-Z]/g, "").trim();
@@ -149,7 +158,7 @@ Scope {
   }
 
   function launchApp(entry) {
-    entry.execute();
+    root.launchEntry(entry);
     root.open = false;
   }
 

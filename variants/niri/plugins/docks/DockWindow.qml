@@ -44,6 +44,15 @@ PanelWindow {
   readonly property string uiFont: AequalynSettings.uiFont
 
   // by category: a steady hue per app from its first category (dot + hover). other modes use the accent
+
+  // an app started through aequalyn-launch, which scales it back up on a screen below 1
+  // (0.75, 0.5) so it is the size it was made for; run as it is when the helper is not there
+  function launchEntry(e) {
+    if (!e) return;
+    const args = (e.workingDirectory ? ["--cwd", e.workingDirectory] : []).concat(e.runInTerminal ? ["--terminal"] : []);
+    Quickshell.execDetached(["sh", "-c", 'L="$HOME/.local/bin/aequalyn-launch"; if [ -x "$L" ]; then exec "$L" "$@"; fi; while [ "$#" -gt 0 ] && [ "$1" != "--" ]; do shift; done; shift; exec "$@"',
+                             "sh"].concat(args).concat(["--"]).concat(e.command || []));
+  }
   function toneFor(e) {
     if (cfg.style !== "category") return pal.ac;
     const cats = (e && e.categories) ? e.categories : [];
@@ -219,7 +228,7 @@ PanelWindow {
 
   function activate(e, ws) {
     if (!e) return;
-    if (ws.length === 0) { e.execute(); return; }
+    if (ws.length === 0) { win.launchEntry(e); return; }
     // the one asking for attention first, then normal cycling
     const u = ws.find(t => isUrgent(t));
     if (u && cfg.attention !== "off") { u.activate(); return; }
@@ -726,8 +735,8 @@ PanelWindow {
       const s = win.menuSlot;
       const out = [];
       if (s && s.entry) {
-        out.push({ t: "New window", f: () => s.entry.execute() });
-        (s.entry.actions || []).forEach(a => { out.push({ t: a.name, f: () => a.execute() }); });
+        out.push({ t: "New window", f: () => win.launchEntry(s.entry) });
+        (s.entry.actions || []).forEach(a => { out.push({ t: a.name, f: () => win.launchEntry(a) }); });
         s.wins.forEach(t => { out.push({ t: "Focus: " + t.title.slice(0, 32), f: () => t.activate() }); });
         if (s.wins.length > 0) out.push({ t: "Close window(s)", f: () => s.wins.forEach(t => t.close()) });
       }
