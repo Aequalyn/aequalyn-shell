@@ -166,7 +166,11 @@ Item {
                         id: pic
                         anchors.fill: parent
                         visible: false
-                        source: slice.modelData && slice.modelData.image ? "file://" + slice.modelData.image : ""
+                        // only the slices that can be seen load their picture: a folder of
+                        // hundreds of wallpapers decoded at once froze the picker and ran the
+                        // shell out of memory
+                        source: Math.abs(slice.rel) <= 16 && slice.modelData && slice.modelData.image
+                                ? "file://" + slice.modelData.image : ""
                         sourceSize: Qt.size(root.expandedWidth, root.expandedHeight)
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true
