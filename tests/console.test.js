@@ -55,9 +55,9 @@ ok(!/import Quickshell/.test(view), "what it shows is plain QtQuick (previews re
 for (const k of ["Key_PageDown", "Key_PageUp", "Key_Escape", "Key_X", "onReturnPressed"]) ok(view.includes(k), "the controller's key " + k);
 ok(view.includes("signal play(") && view.includes("signal closeSlot(") && view.includes("signal back()"), "it asks; the host does");
 // what is in use: the controller, or a keyboard and a mouse
-ok(view.includes("property bool pad") && view.includes('["Y", "Keyboard"]') && view.includes('["Super + Tab", "Console"]'),
+ok(view.includes("property bool pad") && view.includes('[view.btn("keyboard"), "Keyboard"]') && view.includes('["Super + Tab", "Console"]'),
    "the hints are the controller's buttons or the keyboard's keys, as the one in use");
-ok(/Row \{\s*spacing: 26\s*Repeater \{\s*model: view\.pad/.test(view), "hints that change sit in a plain Row (a layout rebuilt mid-pass crashes Qt)");
+ok(/Row \{\s*spacing: 26\s*Repeater \{\s*model: \{[\s\S]*?if \(!view\.pad\)/.test(view), "hints that change sit in a plain Row (a layout rebuilt mid-pass crashes Qt)");
 ok(/onPositionChanged: \(m\) => \{[\s\S]*?Math\.abs\(m\.x - lastX\) > 3/.test(view), "only a mouse that really moves counts");
 ok(host.includes('/^(pad|keys) ([0-9.]+)/') && host.includes("Date.now() - root.padAt > 700"),
    "a key with no press of the controller just before it came from a keyboard");
