@@ -350,6 +350,8 @@ Scope {
         const onScreen = []
         let term = ""
         let termBox = null
+        let focusedHere = false           // the window focused last is on the console's screen
+        let focusedNow = ""
         let ws = {}
         try {
             const parts = String(text || "").split("\n@@\n")
@@ -359,10 +361,12 @@ Scope {
             const name = root.consoleScreen ? root.consoleScreen.name : ""
             const mon = mons.find(m => m.name === name) || mons.find(m => m.focused) || mons[0] || {}
             ws = mon.activeWorkspace || {}
+            const monId = mon.id
             const cs = JSON.parse(parts[1] || "[]")
             for (let i = 0; i < cs.length; i++) {
                 const c = cs[i] || {}
                 const cls = String(c.class || "").toLowerCase()
+                if (c.focusHistoryID === 0) { focusedNow = String(c.address); focusedHere = root.mirror || c.monitor === monId }
                 if (cls === root.termClass) {
                     if (c.mapped !== false && term === "") { term = String(c.address); termBox = { at: c.at, size: c.size } }
                     continue
@@ -393,6 +397,14 @@ Scope {
             if (root.shown) view.focusTab()
             return
         }
+        // A window that came up on the console's screen (Steam starting, a launcher) took the
+        // keyboard from under it: the keys go back to the console, or Enter and the arrows would
+        // go to a window no one can see. A window on another screen keeps it (a click there).
+        // Once, as such a window comes: not while one of the console's own panels (the control
+        // center, the Store, themes) has the keyboard.
+        if (root.shown && !root.onGame && !root.besideWindow && !root.hasKeys && focusedHere
+                && focusedNow !== root.lastFocused) root.takeKeys()
+        root.lastFocused = focusedNow
         if (root.shown && !root.onGame) {
             // a game that came up after the console takes the screen; one it was called
             // over with Guide does not (the console is over it on purpose)
@@ -540,6 +552,7 @@ Scope {
     // the keyboard back -- maps it again, for a moment: `remapping`.
     readonly property bool hasKeys: root.shown && view.activeFocus
     property bool remapping: false
+    property string lastFocused: ""       // the window focused last, at the last look
     Timer { id: remapBack; interval: 30; onTriggered: root.remapping = false }
     function remap() {
         if (!root.shown) return
