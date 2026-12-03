@@ -34,18 +34,21 @@ ok(host.includes('cls === "steam"') && host.includes("c.workspace.id !== ws.id")
 ok(/underGames === null\) root\.underGames = full/.test(host), "Guide over a running game keeps the console up");
 ok(host.includes("WlrLayer.Overlay"), "the console is on the layer that shows over a full-screen game");
 ok(host.includes("function say(text: string)"), "aequalyn-game can say a game did not start");
-ok(host.includes("console-open") && host.includes("root.onGame ?"), "the controller types keys unless a game has the screen");
+ok(host.includes("console-open") && host.includes("const open = !root.onGame && root.hasKeys"), "the controller types keys only while the console has the keyboard, never when a game has the screen");
+ok(host.includes("console-up") && host.includes("function focus(): void { root.takeKeys() }"), "a window on another screen keeps the keyboard; the controller takes it back");
 ok(host.includes("root.playing >= 2"), "a third game waits for a free slot");
 for (const page of ["bluetooth", "wifi", "sound", "screens"]) {
     ok(host.includes('"page", "' + page + '"'), "settings open the control center's " + page + " page");
     ok(read("settings/center/Pages.js").includes('"' + page + '"'), "that page exists: " + page);
 }
 ok(/name: "Terminal",[\s\S]*?window: true,[\s\S]*?xdg-terminal-exec/.test(host), "settings open a terminal, a window");
-ok(/if \(s\.window\) \{\s*root\.shown = false[\s\S]*?root\.windowWait = /.test(host), "the console steps aside for it and waits for it to come up");
+ok(/if \(s\.window\) \{ root\.openBeside\(s\); return \}/.test(host) && host.includes("WlrLayer.Bottom") && host.includes("aequalyn-console-terminal"), "the terminal floats in the Settings tab, over the console a layer down");
+ok(host.includes("function placeTerminal") && read("plugins/console/ConsoleView.qml").includes("function terminalArea()"), "it is put exactly over the panel drawn for it");
 ok(/slot && slot\.handsOver\) \{ root\.emptyLooks = 0; return \}/.test(host) && /let ws = \{\}/.test(host),
    "a launcher that hands itself over keeps the console away while its screen is bare");
 ok(host.includes('"atelier", "open", "themes"') && host.includes('"atelier", "open", "wallpapers"'), "themes and wallpapers from the atelier");
-ok(host.includes("WlrKeyboardFocus.Exclusive") && host.includes("ExclusionMode.Ignore"), "full screen, with the keyboard");
+ok(host.includes("WlrKeyboardFocus.OnDemand") && !host.includes("WlrKeyboardFocus.Exclusive") && host.includes("ExclusionMode.Ignore"), "full screen, with the keyboard on demand (shared with the other screens' windows)");
+ok(/id: slotList[\s\S]*?clip: true/.test(read("plugins/console/ConsoleView.qml")) && read("plugins/console/ConsoleView.qml").includes("function focusTab()"), "the slots scroll inside the page, and the tab shown's list has the keys");
 
 const view = read("plugins/console/ConsoleView.qml");
 ok(!/import Quickshell/.test(view), "what it shows is plain QtQuick (previews render it)");

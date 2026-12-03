@@ -194,6 +194,7 @@ Scope {
     function removeApp(id) { saveApps(root.appIds.filter(a => a !== id)) }
     function openApp(a, wait) {
         if (!a) return
+        root.leaveBeside(true)
         // a window, under the console's layer: the console steps aside for it, the way it does
         // for the terminal, and comes back when the screen is bare again
         root.shown = false
@@ -221,11 +222,14 @@ Scope {
         { icon: "\u{F1483}", name: "Every screen shows the console", about: "", action: "mirror" },
         { icon: "\u{F0110}", name: "Store",          about: "Games, apps, themes",              run: ["qs", "ipc", "call", "store", "open"] },
         { icon: "\u{F0493}", name: "Control center", about: "Every other setting",              run: ["qs", "ipc", "call", "aequalyn", "openSettings"] },
-        // a window, not an Overlay layer: the console steps aside for it and comes back when it closes
+        // a window, not an Overlay layer: it floats in the right part of this tab, over the
+        // console, which steps down a layer for it (its class is how Hyprland and the console
+        // know it: aequalyn-console-terminal)
         { icon: "\u{F018D}", name: "Terminal",       about: "Commands, scripts, anything a terminal is for", window: true,
-          run: ["sh", "-c", "if command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec; " +
-                "elif command -v kitty >/dev/null 2>&1; then exec kitty; elif command -v foot >/dev/null 2>&1; then exec foot; " +
-                "elif command -v alacritty >/dev/null 2>&1; then exec alacritty; fi"] },
+          run: ["sh", "-c", "if command -v kitty >/dev/null 2>&1; then exec kitty --class aequalyn-console-terminal; " +
+                "elif command -v foot >/dev/null 2>&1; then exec foot --app-id=aequalyn-console-terminal; " +
+                "elif command -v alacritty >/dev/null 2>&1; then exec alacritty --class aequalyn-console-terminal; " +
+                "elif command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec; fi"] },
         { icon: "\u{F030C}", name: "On-screen keyboard", about: "To type without a keyboard (Y on the controller)", run: ["qs", "ipc", "call", "osk", "toggle"] },
         { icon: "\u{F0343}", name: "Log out",        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
         { icon: "\u{F0709}", name: "Restart",        about: "",                                 run: ["systemctl", "reboot"] },
@@ -233,6 +237,7 @@ Scope {
     ]
 
     function show() {
+        root.leaveBeside(true)
         root.windowWait = 0
         root.onGame = false
         root.shown = true
@@ -252,7 +257,66 @@ Scope {
         root.onGame = true
         Quickshell.execDetached(["python3", root.gameBin, "resume"])
     }
-    function toggle() { if (root.shown) hide(); else show() }
+    // Guide (Super + Tab) while the terminal is up: it closes, and the console has the keys again
+    function toggle() { if (root.shown && !root.besideWindow) hide(); else show() }
+
+    // ---- the terminal, in the right part of the Settings tab --------------------------------
+    // While it is up the console stays on screen a layer down (Bottom: under windows), gives
+    // the keyboard to it, and the controller's Y still brings the on-screen keyboard over it
+    // (aequalyn-pad reads $XDG_RUNTIME_DIR/aequalyn/console-window). It is put exactly over
+    // the panel the Settings tab draws for it, once it shows; when it closes, or Guide is
+    // pressed, the console has the screen and the keys again.
+    readonly property string termClass: "aequalyn-console-terminal"
+    property bool besideWindow: false
+    property string termPlaced: ""
+    property bool termSettled: false      // seen in its place: looked at once a second from then
+    function openBeside(s) {
+        if (root.besideWindow) { say("The terminal is open"); return }
+        root.sawGame = false
+        root.emptyLooks = 0
+        root.windowWait = 40
+        root.termPlaced = ""
+        root.termSettled = false
+        root.besideWindow = true
+        root.onGame = true
+        Quickshell.execDetached(s.run)
+    }
+    function leaveBeside(closeIt) {
+        if (!root.besideWindow) return
+        if (closeIt)
+            Quickshell.execDetached(["hyprctl", "dispatch", 'hl.dsp.window.close({ window = "class:^' + root.termClass + '$" })'])
+        root.besideWindow = false
+        root.termPlaced = ""
+        root.onGame = false
+    }
+    // where the terminal should be, in Hyprland's coordinates
+    function termTarget() {
+        const a = view.terminalArea()
+        if (!a || a.w < 120 || a.h < 80) return null
+        const scr = root.consoleScreen
+        return { x: Math.round(a.x + (scr ? scr.x : 0)), y: Math.round(a.y + (scr ? scr.y : 0)), w: Math.round(a.w), h: Math.round(a.h) }
+    }
+    // is it there (as the last look saw it)? Placed again until it is: a move right as it
+    // maps can be undone by the rule's own placement
+    function termInPlace(box) {
+        const t = root.termTarget()
+        if (!t || !box || !Array.isArray(box.at) || !Array.isArray(box.size)) return false
+        return Math.abs(box.at[0] - t.x) <= 2 && Math.abs(box.at[1] - t.y) <= 2
+            && Math.abs(box.size[0] - t.w) <= 2 && Math.abs(box.size[1] - t.h) <= 2
+    }
+    // resized first (Hyprland keeps a window's centre as it resizes), then moved: exactly the panel
+    function placeTerminal(address) {
+        const t = root.termTarget()
+        if (!t || !/^0x[0-9a-fA-F]+$/.test(address)) return
+        const sel = 'window = "address:' + address + '"'
+        const focus = root.termPlaced !== address     // focused once, not on every correction
+        Quickshell.execDetached(["sh", "-c", 'hyprctl dispatch "$1" >/dev/null; hyprctl dispatch "$2" >/dev/null; [ -z "$3" ] || hyprctl dispatch "$3" >/dev/null', "sh",
+            "hl.dsp.window.resize({ " + sel + ", x = " + t.w + ", y = " + t.h + " })",
+            "hl.dsp.window.move({ " + sel + ", x = " + t.x + ", y = " + t.y + " })",
+            focus ? "hl.dsp.focus({ " + sel + " })" : ""])
+        root.termPlaced = address
+    }
+    onBesideWindowChanged: { marker(); root.remap(); if (!root.besideWindow && root.shown) view.focusTab() }
     // a game that starts while the console is up takes the screen: hide over it, the way a game
     // picked from the list does; the console then comes back when the game ends
     property bool hidForGame: false
@@ -272,7 +336,7 @@ Scope {
     }
 
     // ---- a game that takes the screen while the console is up ---------------------------
-    // what the check saw: the workspace shown, "@@", then the windows (hyprctl -j)
+    // what the check saw: the screens, "@@", then the windows (hyprctl -j)
     // hidden for a game (picked here, or one that took the screen): did a window of it show on
     // the workspace on screen, and for how many looks in a row has that workspace been empty.
     // A game that ends must bring the console back even when aequalyn-game's call does not
@@ -280,26 +344,55 @@ Scope {
     property bool sawGame: false
     property int emptyLooks: 0
     property int windowWait: 0        // looks left to wait for a window opened from the settings
-    onShownChanged: { root.sawGame = false; root.emptyLooks = 0 }
+    onShownChanged: { root.sawGame = false; root.emptyLooks = 0; marker() }
     function lookAt(text) {
         const full = []
         const onScreen = []
+        let term = ""
+        let termBox = null
         let ws = {}
         try {
             const parts = String(text || "").split("\n@@\n")
-            ws = JSON.parse(parts[0] || "{}")
+            // the workspace shown on the console's own screen (not the focused one: a click on a
+            // window on another screen must not make the console look there)
+            const mons = JSON.parse(parts[0] || "[]")
+            const name = root.consoleScreen ? root.consoleScreen.name : ""
+            const mon = mons.find(m => m.name === name) || mons.find(m => m.focused) || mons[0] || {}
+            ws = mon.activeWorkspace || {}
             const cs = JSON.parse(parts[1] || "[]")
             for (let i = 0; i < cs.length; i++) {
                 const c = cs[i] || {}
                 const cls = String(c.class || "").toLowerCase()
+                if (cls === root.termClass) {
+                    if (c.mapped !== false && term === "") { term = String(c.address); termBox = { at: c.at, size: c.size } }
+                    continue
+                }
                 if (!c.workspace || c.workspace.id !== ws.id) continue
                 if (c.mapped !== false && c.hidden !== true) onScreen.push(String(c.address))
                 // Steam's own windows are on screen (opened from Launchers), but never a game
                 if (cls === "steam" || cls === "steamwebhelper") continue
-                if (c.fullscreen && c.mapped !== false && c.hidden !== true) full.push(String(c.address))
+                // full screen (2), or true from an older Hyprland; not maximized (1)
+                if ((c.fullscreen === true || Number(c.fullscreen) >= 2) && c.mapped !== false && c.hidden !== true) full.push(String(c.address))
             }
         } catch (e) { return }
         root.fullNow = full
+        // the console's terminal outside its place (it came up after Guide closed it): closed
+        if (!root.besideWindow && term !== "")
+            Quickshell.execDetached(["hyprctl", "dispatch", 'hl.dsp.window.close({ window = "address:' + term + '" })'])
+        if (root.besideWindow) {
+            // the terminal: placed once it shows; gone (closed, or it never came), the console
+            // has the screen and the keys again
+            if (term !== "") {
+                root.sawGame = true; root.windowWait = 0
+                if (term !== "" && !root.termInPlace(termBox)) root.placeTerminal(term)
+                else if (term !== "") { root.termPlaced = term; root.termSettled = true }
+                return
+            }
+            if (!root.sawGame && root.windowWait > 0) { root.windowWait--; return }
+            root.leaveBeside(false)
+            if (root.shown) view.focusTab()
+            return
+        }
         if (root.shown && !root.onGame) {
             // a game that came up after the console takes the screen; one it was called
             // over with Guide does not (the console is over it on purpose)
@@ -327,10 +420,10 @@ Scope {
     Process {
         id: screenProc
         running: false
-        // the workspace on screen, then the windows: a game takes the screen when one of them is
+        // the screens (with the workspace each shows), then the windows: a game takes the screen when one of them is
         // full screen on the workspace shown. Steam's own window is not a game, and a game on
         // another workspace (the other slot) does not cover this one.
-        command: ["sh", "-c", 'hyprctl -j activeworkspace; echo; echo "@@"; hyprctl -j clients']
+        command: ["sh", "-c", 'hyprctl -j monitors; echo; echo "@@"; hyprctl -j clients']
         stdout: StdioCollector {
             onStreamFinished: root.lookAt(text)
         }
@@ -339,7 +432,9 @@ Scope {
         id: gameCheck
         // while the console is up, and while a game it stepped aside for runs: that game's end
         // is what brings it back
-        interval: 1000; repeat: true; running: root.shown || root.hidForGame || root.onGame; triggeredOnStart: true
+        // (often while a terminal is coming up, so it is put in place as it shows)
+        interval: root.besideWindow && !root.termSettled ? 250 : 1000
+        repeat: true; running: root.shown || root.hidForGame || root.onGame; triggeredOnStart: true
         onTriggered: { if (!screenProc.running) screenProc.running = true }
     }
 
@@ -351,6 +446,7 @@ Scope {
     }
     function play(g) {
         if (!g) return
+        root.leaveBeside(true)
         // Steam, from the Launchers tab: its window, the way an app opens (it may update first)
         if (g.id === "desktop:steam.desktop" || g.id === "desktop:com.valvesoftware.Steam.desktop") {
             root.openApp({ id: g.id.slice(8) }, 90)
@@ -363,6 +459,7 @@ Scope {
         refreshLater.restart()
     }
     function showSlot(slot) {
+        root.leaveBeside(true)
         root.shown = false
         root.onGame = true
         Quickshell.execDetached(["python3", root.gameBin, "focus", slot])
@@ -375,16 +472,8 @@ Scope {
     function openSetting(s) {
         if (s.action === "screen") { root.nextScreen(); return }
         if (s.action === "mirror") { root.toggleMirror(); return }
-        // A window (the terminal) is under the console's layer: the console steps aside for it,
-        // the way it does for a game, and comes back when the screen is bare again. It waits a
-        // while for the window to come up first.
-        if (s.window) {
-            root.shown = false
-            root.onGame = true
-            root.windowWait = 20
-            Quickshell.execDetached(s.run)
-            return
-        }
+        // A window (the terminal): in the right part of this tab, over the console
+        if (s.window) { root.openBeside(s); return }
         // What it opens comes over the console, which stays mapped underneath: every one of
         // them is an Overlay layer, above the console's Top one, so it takes the keyboard
         // while it is up, and closing it gives the screen and the keyboard back to the
@@ -439,9 +528,41 @@ Scope {
 
     // the controller types keys unless a game has the screen (aequalyn-pad reads this file)
     onOnGameChanged: marker()
+    onHasKeysChanged: marker()
+
+    // ---- the keyboard: the console's as it comes up, and shared ----------------------------
+    // On demand, not exclusive: Hyprland gives it the keyboard as it comes up, and a click on a
+    // window on another screen (a chat, a video) gives that window the keyboard; a click on the
+    // console takes it back. Held exclusive, no other window could ever be typed in while the
+    // console was up, keyboard or controller.
+    // A mapped layer keeps the layer and keyboard mode it was made with (Quickshell sends no
+    // change after that), so a change of either -- the terminal beside it, the controller taking
+    // the keyboard back -- maps it again, for a moment: `remapping`.
+    readonly property bool hasKeys: root.shown && view.activeFocus
+    property bool remapping: false
+    Timer { id: remapBack; interval: 30; onTriggered: root.remapping = false }
+    function remap() {
+        if (!root.shown) return
+        root.remapping = true
+        remapBack.restart()
+    }
+    function takeKeys() {
+        if (!root.shown || root.besideWindow || root.hasKeys) return
+        root.remap()
+    }
     Component.onCompleted: { console.info("gaming console: up"); marker(); refresh() }
-    function marker() {
-        Quickshell.execDetached(["sh", "-c", root.onGame ? 'rm -f "$1/console-open"' : 'mkdir -p "$1" && : > "$1/console-open"',
+    // only while the console has the keyboard (a window on another screen may have it);
+    // console-up while it is on screen without it: the controller's next press takes it back;
+    // and console-window while the terminal is up: Y then brings the on-screen keyboard over it
+    // (once for changes that come together, so two writes can never land out of order)
+    function marker() { Qt.callLater(root.writeMarker) }
+    function writeMarker() {
+        const open = !root.onGame && root.hasKeys
+        const up = root.shown && !root.onGame && !root.besideWindow && !root.hasKeys
+        Quickshell.execDetached(["sh", "-c", 'mkdir -p "$1" && cd "$1" && '
+                                 + (open ? ': > console-open' : 'rm -f console-open')
+                                 + (up ? ' && : > console-up' : ' && rm -f console-up')
+                                 + (root.besideWindow ? ' && : > console-window' : ' && rm -f console-window'),
                                  "sh", root.runDir])
     }
 
@@ -468,6 +589,8 @@ Scope {
     IpcHandler {
         target: "console"
         function show(): void { root.show() }
+        // the controller, while the console is on screen and another window has the keyboard
+        function focus(): void { root.takeKeys() }
         // aequalyn-game calls this as it starts a game: the console steps aside at once. Its
         // list of slots may not have the new game yet, and hide() would then stay up over it;
         // the game's end (or no game ever showing) brings it back.
@@ -481,7 +604,7 @@ Scope {
     PanelWindow {
         id: win
         screen: root.consoleScreen
-        visible: root.shown
+        visible: root.shown && !root.remapping
         color: root.c_bg
         anchors { top: true; bottom: true; left: true; right: true }
         exclusionMode: ExclusionMode.Ignore
@@ -489,9 +612,11 @@ Scope {
         // Overlay: a full-screen game covers the Top layer, so only here can Guide bring the
         // console up over one. What it opens (control center, Store, themes) is Overlay too and
         // comes up after it, so above it.
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.keyboardFocus: root.shown ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-        onVisibleChanged: if (visible) view.forceActiveFocus()
+        // While the terminal is up: Bottom, under windows, so it floats over the console, and
+        // without the keyboard. (Both are taken as it maps: see remap.)
+        WlrLayershell.layer: root.besideWindow ? WlrLayer.Bottom : WlrLayer.Overlay
+        WlrLayershell.keyboardFocus: root.besideWindow ? WlrKeyboardFocus.None : WlrKeyboardFocus.OnDemand
+        onVisibleChanged: if (visible) view.focusTab()
 
         ConsoleView {
             id: view
@@ -505,6 +630,7 @@ Scope {
             maxApps: root.maxApps
             screenName: root.consoleScreen ? root.consoleScreen.name : ""
             mirror: root.mirror
+            besideWindow: root.besideWindow
             batteryLevel: root.batteryLevel
             batteryCharging: root.batteryCharging
             message: root.message

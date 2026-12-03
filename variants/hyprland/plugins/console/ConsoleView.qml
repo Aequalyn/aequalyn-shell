@@ -25,6 +25,7 @@ FocusScope {
     readonly property var appTiles: view.apps.concat(view.apps.length < view.maxApps ? [{ add: true, id: "", name: "Add an app", icon: "" }] : [])
     property string screenName: ""    // the screen the console is on
     property bool mirror: false       // every screen shows it
+    property bool besideWindow: false // the terminal is up, in the right part of the Settings tab
     property int batteryLevel: -1     // -1: no battery
     property bool batteryCharging: false
     property string message: ""
@@ -83,6 +84,12 @@ FocusScope {
         if (picker.visible) { pickList.forceActiveFocus(); return }
         const list = [grid, grid, appGrid, slotList, settingsList][view.tab]
         if (list) list.forceActiveFocus()
+    }
+    // where the terminal goes, in the window's coordinates: the panel drawn for it
+    function terminalArea() {
+        if (!termPanel.visible) return null
+        const p = termPanel.mapToItem(null, 0, 0)
+        return { x: p.x, y: p.y, w: termPanel.width, h: termPanel.height }
     }
     function choose(index) {
         const list = [grid, grid, appGrid, slotList, settingsList][view.tab]
@@ -200,7 +207,8 @@ FocusScope {
                             Behavior on opacity { NumberAnimation { duration: 160 } }
                         }
                     }
-                    MouseArea { anchors.fill: parent; onClicked: view.tab = tabItem.index }
+                    // (not while the terminal is up: it sits on the Settings tab)
+                    MouseArea { anchors.fill: parent; onClicked: if (!view.besideWindow) view.tab = tabItem.index }
                 }
             }
             Item { Layout.fillWidth: true }
@@ -529,6 +537,33 @@ FocusScope {
                         }
                     }
                     MouseArea { anchors.fill: parent; onClicked: { slotList.currentIndex = row.index; if (row.game) view.showSlot(row.modelData) } }
+                }
+            }
+
+            // the terminal's place, right of the settings: the terminal (a window) is put exactly
+            // over it, so it shows inside the tab; the frame around it is the console's own
+            Rectangle {
+                id: termFrame
+                visible: view.tab === 4 && view.besideWindow
+                x: Math.min(parent.width, 760) + 30
+                width: Math.max(0, parent.width - x)
+                height: parent.height
+                radius: 14
+                color: Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.88)
+                border.width: 2
+                border.color: view.c_accent
+                Text {
+                    id: termTitle
+                    x: 18; y: 12
+                    text: "Terminal  ·  exit, or " + (view.pad ? view.btn("console") : "Super + Tab") + ", to close it"
+                    color: view.c_muted; font.family: view.font; font.pixelSize: 14
+                }
+                Item {
+                    id: termPanel
+                    visible: termFrame.visible
+                    anchors.fill: parent
+                    anchors.topMargin: termTitle.y + termTitle.height + 10
+                    anchors.leftMargin: 6; anchors.rightMargin: 6; anchors.bottomMargin: 6
                 }
             }
 
