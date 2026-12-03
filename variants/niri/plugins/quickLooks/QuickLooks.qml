@@ -27,7 +27,7 @@ Scope {
     property var loginThemes: []
     property string loginNow: ""
 
-    readonly property var modes: ["bar", "dock", "lock", "login", "showcase", "all"]
+    readonly property var modes: ["bar", "dock", "lock", "login", "cursor", "showcase", "all"]
     readonly property var titles: ({ bar: "Bar", dock: "Docks", lock: "Lock screen", login: "Login screen", cursor: "Cursor", showcase: "Showcase", all: "One look everywhere" })
     readonly property var icons: ({ bar: "\u{F10AB}", dock: "\u{F10A9}", lock: "\u{F033E}", login: "\u{F0343}", cursor: "\u{F01C0}", showcase: "\u{F0E6B}", all: "\u{F03D8}" })
     readonly property var svc: AtelierHost.docks

@@ -19,6 +19,7 @@ import QtQuick.Effects
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import "root:/plugins/plume"
 import "root:/settings"
 import "../../settings/center"
 import "root:/settings/center/Pages.js" as Pages
@@ -1534,8 +1535,15 @@ Scope {
     }
     Process { id: side }
     function runSide(cmd) { side.command = cmd; side.running = true; }
+    // through Plume when it runs (the Cursor page then shows it, and the way the pointer
+    // hides stays), else straight to the compositor's config
     function wearCursor(id) {
-        root.runSide(["sh", "-c", 'aequalyn-labwc-cursor apply "$1" 24 && gsettings set org.gnome.desktop.interface cursor-theme "$1"', "sh", id]);
+        if (PlumeHost.svc && PlumeHost.svc.setSetting) {
+            PlumeHost.svc.setSetting("pointerTheme", id);
+            root.runSide(["gsettings", "set", "org.gnome.desktop.interface", "cursor-theme", id]);
+        } else {
+            root.runSide(["sh", "-c", 'aequalyn-labwc-cursor apply --theme "$1" --size 24 && gsettings set org.gnome.desktop.interface cursor-theme "$1"', "sh", id]);
+        }
     }
 
     // ---- IPC ----------------------------------------------------------------------------

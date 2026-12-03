@@ -1,220 +1,247 @@
-// Cursor on labwc: no pointer-position effects (no trails, halos or shake).
-// The XCursor theme and size live in cursor.kdl, applied by
-// aequalyn-labwc-cursor and usable by every X11 and Wayland app.
+// Cursor: Plume (plugins/plume). The cursor you design (arrow, surface, fill, lines,
+// ornaments, shadow, and every other cursor drawn to match), the trail and the halo that
+// follow the pointer, their colours, shake to find, hiding, and looks to wear in a click.
+// The tabs, rows and pictures are Plume's own (plugins/plume/panel), drawn in the
+// control center's colours; every change goes through Plume's service, which applies
+// and saves it at once.
 import QtQuick
 import QtQuick.Layouts
-import QtQuick.Controls
 import Quickshell
-import Quickshell.Io
 import "root:/settings"
+import "root:/plugins/kit"
+import "root:/plugins/plume"
+import "root:/plugins/plume/panel"
+import "root:/plugins/plume/core"
+import "root:/plugins/plume/js/Schema.js" as Schema
 import ".."
 
 CcPage {
     id: page
     title: "Cursor"
     plugin: "plume"
-    sub: "labwc has no cursor-position protocol: the theme and size apply to every app."
+    sub: "Design your own cursor, and give the pointer trails and halos that follow it."
 
-    readonly property string cfgDir: Quickshell.env("XDG_CONFIG_HOME")
-        ? Quickshell.env("XDG_CONFIG_HOME") + "/labwc/aequalyn"
-        : Quickshell.env("HOME") + "/.config/labwc/aequalyn"
-    property string theme: "Bibata-Modern-Ice"
-    property int size: 24
-    property var themes: []
+    readonly property var svc: PlumeHost.svc
+    readonly property var cfg: svc ? svc.cfg : Schema.resolve({}, null)
 
-    FileView {
-        path: page.cfgDir + "/cursor.kdl"
-        printErrors: false
-        onLoaded: {
-            const m = /xcursor-theme\s+"([^"]+)"/.exec(text());
-            if (m) page.theme = m[1];
-            const s = /xcursor-size\s+(\d+)/.exec(text());
-            if (s) page.size = parseInt(s[1], 10);
+    // Plume's tabs, without its About and the colours of its own popup (this page has
+    // the control center's)
+    readonly property var ptabs: Schema.tabs.filter(t => t.kind !== "about").map(t => Object.assign({}, t, {
+        // labwc cannot hide the pointer by itself (no idle or typing timeout to set)
+        groups: t.groups.filter(g => !g.items.some(it => String(it.key).indexOf("panel") === 0)
+                                     && !g.items.some(it => it.key === "hideAfter" || it.key === "hideTyping"))
+    }))
+    tabs: ptabs.map(t => t.title)
+    readonly property var cur: ptabs[Math.max(0, Math.min(page.tab, ptabs.length - 1))]
+
+    // the effects as the settings draw them, and your own cursor when it is worn
+    stageHeight: 150
+    stage: Rectangle {
+        anchors.fill: parent
+        radius: 14
+        color: Cc.theme.bgSurface
+        clip: true
+        FxArt {
+            anchors.fill: parent
+            anchors.margins: 4
+            visible: !!page.svc
+            values: page.svc ? page.svc.worn : page.cfg
+            colors: page.svc ? page.svc.wornColors : ({})
+            scale: 0.8
+            live: page.visible && !!page.svc
+            cursorSvg: page.svc && page.svc.ownCursor ? page.svc.cursorArrow : ""
+            cursorHot: page.svc ? page.svc.cursorHot : [0.2, 0.15]
         }
-    }
-    Process { id: applyProc; command: [] }
-
-    Process {
-        id: scanProc
-        running: false
-        command: ["sh", "-c", "find \"$HOME/.local/share/icons\" \"$HOME/.icons\" /usr/local/share/icons /usr/share/icons -mindepth 2 -maxdepth 2 \\( -name cursors -o -name manifest.hl -o -name manifest.toml \\) -printf '%h\\n' 2>/dev/null"]
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const seen = {}
-                const out = []
-                for (const raw of text.split("\n")) {
-                    const line = raw.trim().replace(/\/+$/, "")
-                    if (line === "") continue
-                    const name = line.split("/").pop()
-                    if (name === "" || name === "default") continue
-                    if (/^plume-[a-z]$/.test(name)) continue
-                    if (!/^[A-Za-z0-9][A-Za-z0-9._+ -]{0,63}$/.test(name)) continue
-                    if (seen[name]) continue
-                    seen[name] = true
-                    out.push(name)
-                }
-                out.sort((a, b) => a.toLowerCase() < b.toLowerCase() ? -1 : 1)
-                page.themes = out
-            }
+        Text {
+            anchors.centerIn: parent
+            visible: !page.svc
+            text: "Plume is turned off"
+            color: Cc.theme.textMuted
+            font.family: Cc.sans
+            font.pixelSize: 13
         }
     }
 
-    Component.onCompleted: scanProc.running = true
-
-    function apply(): void {
-        applyProc.command = ["aequalyn-labwc-cursor", "apply", page.theme, String(page.size)];
-        applyProc.running = true;
-    }
-
-    CcNote {
-        text: "Trails, halos and pointer finding need a cursor-position protocol labwc does not expose."
-    }
-    property bool themeOpen: false
-    function filterThemes(q) {
-        const query = String(q || "").trim().toLowerCase()
-        const out = []
-        for (const t of page.themes) {
-            if (query === "" || String(t).toLowerCase().indexOf(query) >= 0) out.push(t)
-        }
-        return out
-    }
-
-    CcSection {
-        title: "XCursor"
-        hint: "Written to ~/.config/labwc/aequalyn/cursor.kdl; labwc reloads it on change."
-        // dropdown theme selector
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 6
-            Rectangle {
-                Layout.fillWidth: true
-                implicitHeight: 34
-                radius: 6
-                color: Cc.alpha(Cc.theme.textPrimary, 0.05)
-                border.width: 1
-                border.color: Cc.alpha(Cc.theme.textPrimary, page.themeOpen ? 0.28 : 0.08)
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.leftMargin: 10
-                    anchors.rightMargin: 10
-                    spacing: 8
-                    Text {
-                        Layout.fillWidth: true
-                        text: page.theme
-                        color: Cc.theme.textPrimary
-                        font.family: Cc.sans
-                        font.pixelSize: 12
-                        elide: Text.ElideRight
-                    }
-                    Text {
-                        text: page.themeOpen ? "\u25B2" : "\u25BC"
-                        color: Cc.theme.textSecondary
-                        font.family: Cc.sans
-                        font.pixelSize: 10
-                    }
-                }
-                MouseArea {
-                    anchors.fill: parent
-                    cursorShape: Qt.PointingHandCursor
-                    onClicked: page.themeOpen = !page.themeOpen
-                }
-            }
-            Rectangle {
-                visible: page.themeOpen
-                Layout.fillWidth: true
-                implicitHeight: Math.min(260, themeList.contentHeight + themeFilter.implicitHeight + 16)
-                radius: 8
-                color: Cc.alpha(Cc.theme.textPrimary, 0.03)
-                border.width: 1
-                border.color: Cc.alpha(Cc.theme.textPrimary, 0.08)
-                clip: true
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 6
-                    spacing: 6
-                    CcField {
-                        id: themeFilter
-                        Layout.fillWidth: true
-                        placeholder: "Search installed cursor themes..."
-                    }
-                    ListView {
-                        id: themeList
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        clip: true
-                        model: page.filterThemes(themeFilter.text)
-                        delegate: Rectangle {
-                            required property var modelData
-                            width: ListView.view.width
-                            height: 30
-                            radius: 4
-                            color: String(modelData) === page.theme
-                                ? Cc.alpha(Cc.theme.accentPrimary, 0.16)
-                                : (ma.containsMouse ? Cc.theme.bgHover : "transparent")
-                            border.width: String(modelData) === page.theme ? 1 : 0
-                            border.color: Cc.theme.accentPrimary
-                            Text {
-                                anchors.left: parent.left
-                                anchors.leftMargin: 10
-                                anchors.right: parent.right
-                                anchors.rightMargin: 10
-                                anchors.verticalCenter: parent.verticalCenter
-                                text: modelData
-                                color: String(modelData) === page.theme ? Cc.theme.textPrimary : Cc.theme.textSecondary
-                                font.family: Cc.sans
-                                font.pixelSize: 12
-                                elide: Text.ElideRight
-                            }
-                            MouseArea {
-                                id: ma
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: {
-                                    page.theme = modelData
-                                    page.themeOpen = false
-                                }
-                            }
-                        }
-                        ScrollBar.vertical: ScrollBar { }
-                    }
-                }
-            }
-        }
-        CcRow {
-            icon: "\u{F0B35}"
-            title: "Size"
-            sub: String(page.size)
-            CcField {
-                Layout.preferredWidth: 100
-                placeholder: "24"
-                text: String(page.size)
-                onTextChanged: { const n = parseInt(text, 10); if (n > 0) page.size = n }
-            }
-        }
-        CcRow {
-            icon: "\u{F01C0}"
-            title: "Custom theme name"
-            sub: page.theme
-            CcField {
-                Layout.fillWidth: true
-                placeholder: "Cursor theme"
-                text: page.theme
-                onTextChanged: page.theme = text
-            }
-        }
-    }
     actions: [
         CcButton {
-            text: "Apply cursor"
-            icon: "\u{F0E09}"
-            primary: true
-            onClicked: page.apply()
+            visible: !!page.svc
+            text: page.cfg.enabled ? "Effects on" : "Effects off"
+            icon: "\u{F01C0}"
+            primary: page.cfg.enabled === true
+            onClicked: page.svc.setSetting("enabled", !page.cfg.enabled)
         },
         CcButton {
-            text: "Rescan themes"
-            icon: "\u{F02E6}"
-            onClicked: scanProc.running = true
+            visible: !!page.svc
+            text: "Find the pointer"; icon: "\u{F0349}"
+            onClicked: page.svc.find()
         }
     ]
+
+    CcNote {
+        visible: !!page.svc && KitFollow.ledBy("cursor") !== ""
+        text: "One look everywhere is on: the look here comes from " + KitFollow.ledBy("cursor") + " (Theme page). What you set is kept."
+    }
+    CcNote {
+        visible: !page.svc
+        text: "Plume draws your cursor and the trails and halos around it. Turn it on above, and it starts at once."
+    }
+
+    // ---- colours: the control center's ----------------------------------------------------
+    function luma(c) { return 0.299 * c.r + 0.587 * c.g + 0.114 * c.b }
+    readonly property color ink: Cc.theme.textPrimary
+    readonly property color accent: Cc.theme.accentPrimary
+    readonly property color inkOnFg: luma(accent) > 0.55 ? Qt.rgba(0.07, 0.07, 0.09, 1) : Qt.rgba(0.97, 0.97, 0.98, 1)
+    function tint(a) { return Qt.rgba(ink.r, ink.g, ink.b, a) }
+
+    // the rows of this tab: its groups' headings and settings, in one list
+    readonly property var rows: {
+        const out = [];
+        for (const g of (page.cur.groups || [])) {
+            out.push({ header: g.title });
+            for (const it of g.items) out.push({ item: it });
+        }
+        return out;
+    }
+
+    // ---- pasting into a text field (a hex colour): at most 1 KB of the clipboard -------------
+    property var pasteRow: null
+    property var pasteTarget: null
+    function requestPaste(row, target) {
+        if (pasteRun.running) return;
+        pasteRow = row; pasteTarget = target;
+        pasteRun.start(["wl-paste", "--no-newline"]);
+    }
+    Run {
+        id: pasteRun
+        seconds: 2
+        maxOut: 1024
+        onDone: function(code, out, err) {
+            const row = page.pasteRow, target = page.pasteTarget;
+            page.pasteRow = null; page.pasteTarget = null;
+            if (row && target) { try { row.insertPasted(target, code === 0 ? out : "") } catch (e) { } }
+        }
+    }
+
+    // ---- the tab -------------------------------------------------------------------------
+    // Plume's pieces are drawn for a small panel: shown at the size every plugin's
+    // settings have here (CcPluginRows)
+    CcPluginRows {
+        id: rows
+        visible: !!page.svc
+
+            LooksPage {
+                visible: page.cur.kind === "looks"
+                Layout.fillWidth: true
+                Layout.preferredWidth: rows.rowWidth
+                Layout.maximumWidth: rows.rowWidth
+                svc: page.svc
+                cfg: page.cfg
+                ink: page.ink
+                accent: page.accent
+                inkOnFg: page.inkOnFg
+                fontFamily: Cc.sans
+                colors: page.svc ? page.svc.colorCtx : ({})
+            }
+
+            CursorShowcase {
+                visible: page.cur.key === "cursor"
+                Layout.fillWidth: true
+                Layout.bottomMargin: 2
+                design: page.svc ? page.svc.cursorDesign : null
+                worn: page.svc ? page.svc.ownCursor : false
+                ink: page.ink
+                accent: page.accent
+                fontFamily: Cc.sans
+            }
+
+            Repeater {
+                model: page.cur.kind === "looks" ? [] : page.rows
+
+                delegate: ColumnLayout {
+                    id: entry
+                    required property var modelData
+                    required property int index
+                    Layout.fillWidth: true
+                    spacing: 0
+
+                    Text {
+                        visible: !!entry.modelData.header
+                        Layout.fillWidth: true
+                        Layout.topMargin: entry.index > 0 ? 16 : 4
+                        Layout.bottomMargin: 2
+                        text: entry.modelData.header || ""
+                        textFormat: Text.PlainText
+                        color: page.ink
+                        opacity: 0.55
+                        font.family: Cc.sans
+                        font.pixelSize: 8
+                        font.weight: Font.DemiBold
+                        font.letterSpacing: 1.2
+                        font.capitalization: Font.AllUppercase
+                    }
+                    Rectangle {
+                        visible: !!entry.modelData.item && entry.index > 0 && !page.rows[entry.index - 1].header
+                        Layout.fillWidth: true
+                        implicitHeight: 1
+                        color: page.tint(0.07)
+                    }
+
+                    SettingRow {
+                        id: settingRow
+                        readonly property var it: entry.modelData.item || ({ key: "", label: "", kind: "", fallback: null })
+                        visible: !!entry.modelData.item
+                        Layout.fillWidth: true
+                        Layout.topMargin: 12
+                        Layout.bottomMargin: 12
+
+                        label: it.label
+                        hint: it.hint || ""
+                        kind: it.kind
+                        options: it.options || []
+                        labels: it.labels || ({})
+                        abouts: it.abouts || ({})
+                        presets: it.presets || []
+                        maxLength: it.maxLength !== undefined ? it.maxLength : 256
+                        min: it.min !== undefined ? it.min : 0
+                        max: it.max !== undefined ? it.max : 100
+                        step: it.step !== undefined ? it.step : 1
+                        divisor: it.divisor !== undefined ? it.divisor : 1
+                        decimals: it.decimals !== undefined ? it.decimals : 0
+                        defaultValue: it.fallback
+                        dimmed: entry.modelData.item ? !Schema.active(it, page.cfg) : false
+                        value: page.cfg[it.key]
+
+                        fg: page.ink
+                        accent: page.accent
+                        bg: page.inkOnFg
+                        panel: Cc.theme.bgBase
+                        barFg: page.ink
+                        fontFamily: Cc.sans
+                        schemeMap: ({})
+                        schemeMono: page.ink
+
+                        settingKey: it.key
+                        allValues: (it.kind === "trail" || it.kind === "halo" || it.kind === "colors"
+                                    || it.kind === "glyph" || it.kind === "paint") ? page.cfg : ({})
+                        glyph: it.glyph || ""
+                        customKey: it.custom || ""
+                        cursorNote: it.kind === "cursor" && page.svc ? page.svc.cursorStatus : ""
+                        fxColors: page.svc ? page.svc.colorCtx : ({})
+                        cursorThemes: it.kind === "cursor" && page.svc ? page.svc.cursorThemes : []
+                        onEdited: function(v) { if (page.svc) page.svc.setSetting(settingRow.it.key, v) }
+                        onClipboardPaste: function(target, maxBytes) { page.requestPaste(settingRow, target) }
+                    }
+                }
+            }
+            }
+
+    CcMore {
+        visible: !!page.svc
+        title: "Start over"
+        CcNote { text: "Every Plume setting back to how it came. Your saved looks stay." }
+        CcButton {
+            text: "Reset Plume"; icon: "\u{F0450}"; danger: true
+            onClicked: page.svc.store.resetAll(Schema.defaults())
+        }
+    }
 }
