@@ -236,9 +236,9 @@ Scope {
                 "elif command -v alacritty >/dev/null 2>&1; then exec alacritty --class aequalyn-console-terminal; " +
                 "elif command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec; fi"] },
         { icon: "\u{F030C}", name: "On-screen keyboard", about: "To type without a keyboard (Y on the controller)", run: ["qs", "ipc", "call", "osk", "toggle"] },
-        { icon: "\u{F0343}", name: "Log out",        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
-        { icon: "\u{F0709}", name: "Restart",        about: "",                                 run: ["systemctl", "reboot"] },
-        { icon: "\u{F0425}", name: "Shut down",      about: "",                                 run: ["systemctl", "poweroff"] }
+        { icon: "\u{F0343}", name: "Log out", confirm: true,        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
+        { icon: "\u{F0709}", name: "Restart", confirm: true,        about: "",                                 run: ["systemctl", "reboot"] },
+        { icon: "\u{F0425}", name: "Shut down", confirm: true,      about: "",                                 run: ["systemctl", "poweroff"] }
     ]
 
     function show() {
@@ -358,6 +358,7 @@ Scope {
         let termBox = null
         let focusedHere = false           // the window focused last is on the console's screen
         let focusedNow = ""
+        let bigPicture = false            // Steam's Big Picture on some screen
         let ws = {}
         try {
             const parts = String(text || "").split("\n@@\n")
@@ -368,6 +369,7 @@ Scope {
             const mon = mons.find(m => m.name === name) || mons.find(m => m.focused) || mons[0] || {}
             ws = mon.activeWorkspace || {}
             const monId = mon.id
+            const shownWs = mons.map(m => (m.activeWorkspace || {}).id)
             const cs = JSON.parse(parts[1] || "[]")
             for (let i = 0; i < cs.length; i++) {
                 const c = cs[i] || {}
@@ -377,8 +379,12 @@ Scope {
                     if (c.mapped !== false && term === "") { term = String(c.address); termBox = { at: c.at, size: c.size } }
                     continue
                 }
+                const big = cls === "steam" && /big picture/i.test(String(c.title || "")) && c.mapped !== false && c.hidden !== true
+                if (big && c.workspace && shownWs.indexOf(c.workspace.id) >= 0) bigPicture = true
                 if (!c.workspace || c.workspace.id !== ws.id) continue
                 if (c.mapped !== false && c.hidden !== true) onScreen.push(String(c.address))
+                // Big Picture on the console's screen: it steps aside, as for a game, until it closes
+                if (big) { full.push(String(c.address)); continue }
                 // Steam's own windows are on screen (opened from Launchers), but never a game
                 if (cls === "steam" || cls === "steamwebhelper") continue
                 // full screen (2), or true from an older Hyprland; not maximized (1)
@@ -386,6 +392,7 @@ Scope {
             }
         } catch (e) { return }
         root.fullNow = full
+        root.bigPicture = bigPicture
         // the console's terminal outside its place (it came up after Guide closed it): closed
         if (!root.besideWindow && term !== "")
             Quickshell.execDetached(["hyprctl", "dispatch", 'hl.dsp.window.close({ window = "address:' + term + '" })'])
@@ -489,7 +496,20 @@ Scope {
         say("Closing " + ((root.slots[slot] || {}).name || "the game"))
         refreshLater.restart()
     }
+    // Log out, Restart and Shut down: asked again first. A press that was not meant for the
+    // console (Steam's own Big Picture reading the same controller, a stray Enter) can then
+    // never end the session.
+    property string confirming: ""
+    Timer { id: confirmTimer; interval: 4000; onTriggered: root.confirming = "" }
     function openSetting(s) {
+        if (s.confirm && root.confirming !== s.name) {
+            root.confirming = s.name
+            confirmTimer.restart()
+            say(s.name + "? " + (root.pad ? "A" : "Enter") + " again within a few seconds to " + s.name.toLowerCase())
+            return
+        }
+        root.confirming = ""
+        confirmTimer.stop()
         if (s.action === "screen") { root.nextScreen(); return }
         if (s.action === "mirror") { root.toggleMirror(); return }
         // A window (the terminal): in the right part of this tab, over the console
@@ -560,7 +580,11 @@ Scope {
     // the keyboard back -- maps it again, for a moment: `remapping`.
     readonly property bool hasKeys: root.shown && view.activeFocus
     property bool remapping: false
-    property string lastFocused: ""       // the window focused last, at the last look
+    property string lastFocused: ""
+    // Steam's Big Picture is up (on any screen): it reads the controller itself, so the console
+    // takes nothing from it meanwhile (the same press went to both: Steam's Exit could Shut down)
+    property bool bigPicture: false
+    onBigPictureChanged: marker()       // the window focused last, at the last look
     Timer { id: remapBack; interval: 30; onTriggered: root.remapping = false }
     function remap() {
         if (!root.shown) return
@@ -578,8 +602,8 @@ Scope {
     // (once for changes that come together, so two writes can never land out of order)
     function marker() { Qt.callLater(root.writeMarker) }
     function writeMarker() {
-        const open = !root.onGame && root.hasKeys
-        const up = root.shown && !root.onGame && !root.besideWindow && !root.hasKeys
+        const open = !root.onGame && root.hasKeys && !root.bigPicture
+        const up = root.shown && !root.onGame && !root.besideWindow && !root.hasKeys && !root.bigPicture
         const apps = root.appMode && root.onGame && !root.shown
         Quickshell.execDetached(["sh", "-c", 'mkdir -p "$1" && cd "$1" && '
                                  + (open ? ': > console-open' : 'rm -f console-open')
@@ -656,7 +680,7 @@ Scope {
             besideWindow: root.besideWindow
             batteryLevel: root.batteryLevel
             batteryCharging: root.batteryCharging
-            message: root.message
+            message: root.bigPicture && root.shown ? "Steam Big Picture has the controller: close it to use the console with it" : root.message
             clock: root.clock
             wallpaper: root.wallpaperPath !== "" ? "file://" + root.wallpaperPath : ""
             video: root.videoPath !== "" ? "file://" + root.videoPath : ""
