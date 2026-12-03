@@ -43,28 +43,53 @@ Singleton {
             root.focusedMonitor = Quickshell.screens[0].name
     }
 
+    // Every toplevel keeps the id it got when first seen, so an id still means the
+    // same window after others close (the window switcher focuses and closes by id).
+    property var known: []          // [{ toplevel, id }]
+    property int nextId: 1
+    property string windowSignature: ""
+
+    function idFor(t) {
+        for (const k of root.known) if (k.toplevel === t) return k.id
+        const id = root.nextId++
+        root.known = root.known.concat([{ toplevel: t, id: id }])
+        return id
+    }
+
     function refreshWindows() {
+        let list = []
         try {
             const tops = Array.from(ToplevelManager.toplevels.values || [])
-            root.windows = tops.map((t, i) => ({
-                id: i + 1,
+            root.known = root.known.filter(k => tops.indexOf(k.toplevel) >= 0)
+            list = tops.map(t => ({
+                id: root.idFor(t),
                 toplevel: t,
                 title: t.title || "",
                 app_id: t.appId || "",
                 is_urgent: false,
                 workspace_id: 0
             }))
-        } catch (e) { root.windows = [] }
+        } catch (e) { list = [] }
+        // Only hand out a new list when something changed, so the bar, the docks and
+        // the window switcher are not rebuilt on every tick.
+        const signature = list.map(w => w.id + "\u0001" + w.app_id + "\u0001" + w.title).join("\u0002")
+        if (signature !== root.windowSignature) {
+            root.windowSignature = signature
+            root.windows = list
+        }
         root.refreshFocus()
     }
 
     function refreshFocus() {
         const active = ToplevelManager.activeToplevel || null
-        root.focusedWindow = (root.windows || []).find(w => w.toplevel === active) || null
+        const fw = (root.windows || []).find(w => w.toplevel === active) || null
+        if (fw !== root.focusedWindow) root.focusedWindow = fw
         if (!root.focusedWorkspace && root.workspaces.length)
             root.focusedWorkspace = root.workspaces.find(w => w.is_active) || root.workspaces[0]
-        if (root.focusedWindow && root.focusedWindow.screens && root.focusedWindow.screens.length)
-            root.focusedMonitor = root.focusedWindow.screens[0].name
+        try {
+            const scr = fw && fw.toplevel ? fw.toplevel.screens : null
+            if (scr && scr.length && scr[0] && scr[0].name) root.focusedMonitor = scr[0].name
+        } catch (e) { }
     }
 
     // Fallback workspace set until the ext-workspace watch process reports the
@@ -211,6 +236,12 @@ Singleton {
     Connections {
         target: ToplevelManager
         function onActiveToplevelChanged() { root.refreshWindows() }
+    }
+    // Windows opening and closing show up at once, not on the next tick.
+    Connections {
+        target: ToplevelManager.toplevels
+        ignoreUnknownSignals: true
+        function onValuesChanged() { root.refreshWindows() }
     }
     Timer {
         interval: 1000
