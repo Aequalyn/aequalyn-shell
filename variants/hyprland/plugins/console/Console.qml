@@ -2,12 +2,14 @@
 // the wallpaper, in the theme's colours: the games installed (Steam's, Lutris's, Heroic's,
 // Minecraft instances and every app filed as a game), the launchers (Sober, Minecraft's, Lutris,
 // the emulators, ...) on a tab of their own, the apps picked for it (up to 30: music, a password
-// manager, a browser), the two games that may run at once, and the settings a couch needs. It is made for the
+// manager, a browser), the five games and five apps that may run at once, and the settings a couch needs. It is made for the
 // controller: aequalyn-pad types its buttons as the keys this reads (arrows, Enter, Escape,
 // x, Page Up / Down), and its Guide button opens and closes it over a game.
 //
-// A game starts on a free slot, 1 or 2, a workspace each (aequalyn-game). When it ends, the
-// console comes back; when the console is closed, the game shown last comes back.
+// A game starts on a free slot, 1 to 5, a workspace each (aequalyn-game). When it ends, the
+// console comes back; when the console is closed, the game shown last comes back. The apps
+// open on the console's workspace (6), or on their own (7) on another screen when the
+// settings put them there; five at once.
 // X on a game that has not shown yet gives it up: its slot is free at once.
 import QtQuick
 import QtQuick.Layouts
@@ -25,8 +27,10 @@ Scope {
     property bool onGame: false       // a game has the screen: the controller is the game's
     property var games: []
     property var slots: ({})
+    property var openApps: []         // the apps open: { address, class, name, workspace } (aequalyn-game state)
     property string message: ""
     readonly property int playing: Object.keys(root.slots).length
+    readonly property int maxPlaying: 5
     readonly property string home: Quickshell.env("HOME")
     readonly property string gameBin: home + "/.local/bin/aequalyn-game"
     readonly property string runDir: (Quickshell.env("XDG_RUNTIME_DIR") || ("/run/user/" + Quickshell.env("UID"))) + "/aequalyn"
@@ -126,14 +130,17 @@ Scope {
     // showing the same picture (mirrored by Hyprland, so one screen to Quickshell) ----------
     property string screenName: ""
     property bool mirror: false
+    property bool split: false            // the apps on another screen than the games
+    // they are: asked for, two screens or more, not mirrored
+    readonly property bool appsApart: root.split && !root.mirror && Quickshell.screens.length > 1
     FileView {
         path: Quickshell.env("HOME") + "/.config/aequalyn/gaming.json"
         printErrors: false
         watchChanges: true
         onFileChanged: reload()
         onLoaded: {
-            try { const c = JSON.parse(text() || "{}"); root.screenName = String(c.screen || ""); root.mirror = !!c.mirror }
-            catch (e) { root.screenName = ""; root.mirror = false }
+            try { const c = JSON.parse(text() || "{}"); root.screenName = String(c.screen || ""); root.mirror = !!c.mirror; root.split = !!c.split }
+            catch (e) { root.screenName = ""; root.mirror = false; root.split = false }
         }
     }
     readonly property var consoleScreen: {
@@ -156,6 +163,14 @@ Scope {
         root.mirror = !root.mirror
         Quickshell.execDetached(["python3", root.gameBin, "screen", "--mirror", root.mirror ? "on" : "off"])
         say(root.mirror ? "Every screen shows the console" : "Each screen shows its own again")
+    }
+    function toggleSplit() {
+        if (Quickshell.screens.length < 2 && !root.split) { say("Only one screen is connected: the apps show where the games do"); return }
+        root.split = !root.split
+        Quickshell.execDetached(["python3", root.gameBin, "screen", "--split", root.split ? "on" : "off"])
+        say(!root.split ? "The apps show on the games' screen again"
+            : root.mirror ? "The apps go to another screen once every screen stops showing the console"
+            : "The apps show on the other screen, the games on this one")
     }
 
     // ---- the apps of the Applications tab: picked from every app, up to 30, kept in
@@ -206,6 +221,23 @@ Scope {
         root.onGame = true
         root.windowWait = wait || 20
         Quickshell.execDetached(["python3", root.gameBin, "app", a.id])
+        refreshLater.restart()
+    }
+    // an app open (the Playing tab): its window shown, the way it opened
+    function showApp(a) {
+        if (!a || !/^0x[0-9a-fA-F]+$/.test(String(a.address))) return
+        root.leaveBeside(true)
+        root.appMode = true
+        root.shown = false
+        root.onGame = true
+        root.windowWait = 20
+        Quickshell.execDetached(["python3", root.gameBin, "window", "focus", String(a.address)])
+    }
+    function closeApp(a) {
+        if (!a || !/^0x[0-9a-fA-F]+$/.test(String(a.address))) return
+        Quickshell.execDetached(["python3", root.gameBin, "window", "close", String(a.address)])
+        say("Closing " + (a.name || "the app"))
+        refreshLater.restart()
     }
     Process {
         id: appsProc
@@ -225,6 +257,7 @@ Scope {
         { icon: "\u{F0379}", name: "Screens",        about: "Resolution, refresh rate, scale",  run: ["qs", "ipc", "call", "aequalyn", "page", "screens"] },
         { icon: "\u{F037A}", name: "Screen for the games", about: "", action: "screen" },
         { icon: "\u{F1483}", name: "Every screen shows the console", about: "", action: "mirror" },
+        { icon: "\u{F0BCC}", name: "Apps on the other screen", about: "", action: "split" },
         { icon: "\u{F0110}", name: "Store",          about: "Games, apps, themes",              run: ["qs", "ipc", "call", "store", "open"] },
         { icon: "\u{F0493}", name: "Control center", about: "Every other setting",              run: ["qs", "ipc", "call", "aequalyn", "openSettings"] },
         // a window, not an Overlay layer: it floats in the right part of this tab, over the
@@ -359,6 +392,7 @@ Scope {
         let focusedHere = false           // the window focused last is on the console's screen
         let focusedNow = ""
         let bigPicture = false            // Steam's Big Picture on some screen
+        let appWins = 0                   // windows on the apps' own workspace (7), on the other screen
         let ws = {}
         try {
             const parts = String(text || "").split("\n@@\n")
@@ -379,6 +413,7 @@ Scope {
                     if (c.mapped !== false && term === "") { term = String(c.address); termBox = { at: c.at, size: c.size } }
                     continue
                 }
+                if (c.workspace && String(c.workspace.name) === "7" && c.mapped !== false && c.hidden !== true) appWins++
                 const big = cls === "steam" && /big picture/i.test(String(c.title || "")) && c.mapped !== false && c.hidden !== true
                 if (big && c.workspace && shownWs.indexOf(c.workspace.id) >= 0) bigPicture = true
                 if (!c.workspace || c.workspace.id !== ws.id) continue
@@ -425,6 +460,17 @@ Scope {
             else if (full.some(a => root.underGames.indexOf(a) < 0)) root.hideForGame()
             else root.underGames = root.underGames.filter(a => full.indexOf(a) >= 0)
         } else if (root.hidForGame && full.length === 0) root.showForGame()
+        else if (!root.shown && root.appMode && root.appsApart) {
+            // the apps on their own screen: stepped aside while one is open there. When the last
+            // closes, the controller goes back to the game on the console's screen, or to the console
+            if (appWins > 0) { root.sawGame = true; root.emptyLooks = 0; root.windowWait = 0; return }
+            if (!root.sawGame && root.windowWait > 0) { root.windowWait--; return }
+            if (++root.emptyLooks < 2) return
+            root.appMode = false
+            root.emptyLooks = 0
+            if (root.playing > 0 && onScreen.length > 0) Quickshell.execDetached(["python3", root.gameBin, "resume"])
+            else root.show()
+        }
         else if (!root.shown) {
             if (onScreen.length > 0) { root.sawGame = true; root.emptyLooks = 0; root.windowWait = 0; return }
             if (!root.sawGame && root.windowWait > 0) { root.windowWait--; root.emptyLooks = 0; return }
@@ -478,7 +524,7 @@ Scope {
             root.openApp({ id: g.id.slice(8) }, 90)
             return
         }
-        if (root.playing >= 2) { say("Two games are running: close one first (Playing, then X)"); return }
+        if (root.playing >= root.maxPlaying) { say("Five games are running: close one first (Playing, then X)"); return }
         root.shown = false
         root.onGame = true
         Quickshell.execDetached(["python3", root.gameBin, "run", g.id])
@@ -512,6 +558,7 @@ Scope {
         confirmTimer.stop()
         if (s.action === "screen") { root.nextScreen(); return }
         if (s.action === "mirror") { root.toggleMirror(); return }
+        if (s.action === "split") { root.toggleSplit(); return }
         // A window (the terminal): in the right part of this tab, over the console
         if (s.window) { root.openBeside(s); return }
         // What it opens comes over the console, which stays mapped underneath: every one of
@@ -624,7 +671,10 @@ Scope {
         id: stateProc
         command: ["python3", root.gameBin, "state", "--json"]
         stdout: StdioCollector {
-            onStreamFinished: { try { root.slots = JSON.parse(text).slots || {} } catch (e) { root.slots = {} } }
+            onStreamFinished: {
+                try { const st = JSON.parse(text); root.slots = st.slots || {}; root.openApps = Array.isArray(st.apps) ? st.apps : [] }
+                catch (e) { root.slots = {}; root.openApps = [] }
+            }
         }
     }
     // the slots, while the console is up (a game may end on its own)
@@ -670,6 +720,7 @@ Scope {
             anchors.fill: parent
             games: root.games
             slots: root.slots
+            openApps: root.openApps
             settings: root.settings
             apps: root.apps
             allApps: root.allApps
@@ -677,6 +728,7 @@ Scope {
             maxApps: root.maxApps
             screenName: root.consoleScreen ? root.consoleScreen.name : ""
             mirror: root.mirror
+            split: root.split
             besideWindow: root.besideWindow
             batteryLevel: root.batteryLevel
             batteryCharging: root.batteryCharging
@@ -695,6 +747,8 @@ Scope {
             onPlay: (game) => root.play(game)
             onShowSlot: (slot) => root.showSlot(slot)
             onCloseSlot: (slot) => root.closeSlot(slot)
+            onShowOpenApp: (app) => root.showApp(app)
+            onCloseOpenApp: (app) => root.closeApp(app)
             onOpenSetting: (setting) => root.openSetting(setting)
             onOpenApp: (app) => root.openApp(app)
             onToggleApp: (id) => root.toggleApp(id)

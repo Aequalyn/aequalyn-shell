@@ -1,5 +1,5 @@
 // What the console shows (Console.qml puts it on the screen and does what it asks). Plain
-// QtQuick: the games, the launchers, the apps, the two slots and the settings, in tabs, for the keys aequalyn-pad
+// QtQuick: the games, the launchers, the apps, the five slots and the apps open, and the settings, in tabs, for the keys aequalyn-pad
 // types (arrows, Enter, Escape, x, Page Up / Down) and for a mouse.
 import QtQuick
 import QtQuick.Layouts
@@ -15,7 +15,11 @@ FocusScope {
     readonly property var gamesOnly: view.games.filter(g => g.source !== "Launcher")
     readonly property var launchers: view.games.filter(g => g.source === "Launcher")
     readonly property var covers: view.tab === 1 ? view.launchers : view.gamesOnly   // what the grid shows
-    property var slots: ({})          // "1" / "2" -> { name, ... }
+    property var slots: ({})          // "1" to "5" -> { name, ... }
+    property var openApps: []         // the apps open: { address, class, name, workspace }
+    // the Playing tab: the five slots, then the apps open
+    readonly property var playRows: ["1", "2", "3", "4", "5"].map(n => ({ slot: n }))
+                                    .concat(view.openApps.slice(0, 5).map(a => ({ app: a })))
     property var settings: []         // { icon, name, about, action? }
     property var apps: []             // the apps picked for the Applications tab: { id, name, icon }
     property var allApps: []          // every app, to pick from
@@ -25,6 +29,7 @@ FocusScope {
     readonly property var appTiles: view.apps.concat(view.apps.length < view.maxApps ? [{ add: true, id: "", name: "Add an app", icon: "" }] : [])
     property string screenName: ""    // the screen the console is on
     property bool mirror: false       // every screen shows it
+    property bool split: false        // the apps on another screen
     property bool besideWindow: false // the terminal is up, in the right part of the Settings tab
     property int batteryLevel: -1     // -1: no battery
     property bool batteryCharging: false
@@ -69,6 +74,8 @@ FocusScope {
     signal play(var game)
     signal showSlot(string slot)
     signal closeSlot(string slot)
+    signal showOpenApp(var app)
+    signal closeOpenApp(var app)
     signal openSetting(var setting)
     signal openApp(var app)
     signal toggleApp(string id)
@@ -194,7 +201,7 @@ FocusScope {
                         id: tabCol
                         spacing: 6
                         Text {
-                            text: tabItem.modelData + (tabItem.index === 3 && view.playing ? "  " + view.playing : "")
+                            text: tabItem.modelData + (tabItem.index === 3 && view.playing + view.openApps.length ? "  " + (view.playing + view.openApps.length) : "")
                             color: view.tab === tabItem.index ? view.c_text : view.c_muted
                             font.family: view.font
                             font.pixelSize: 24
@@ -494,7 +501,7 @@ FocusScope {
                 }
             }
 
-            // playing: the two slots
+            // playing: the five slots, then the apps open (five at most)
             ListView {
                 id: slotList
                 anchors.fill: parent
@@ -502,18 +509,27 @@ FocusScope {
                 focus: view.tab === 3
                 clip: true                    // scrolls inside the page, never over the tabs
                 spacing: 14
-                model: ["1", "2"]
-                Keys.onReturnPressed: if (view.slots[model[currentIndex]]) view.showSlot(model[currentIndex])
-                Keys.onEnterPressed: if (view.slots[model[currentIndex]]) view.showSlot(model[currentIndex])
+                model: view.playRows
+                function pick(r) {
+                    if (!r) return
+                    if (r.app) view.showOpenApp(r.app)
+                    else if (view.slots[r.slot]) view.showSlot(r.slot)
+                }
+                Keys.onReturnPressed: pick(model[currentIndex])
+                Keys.onEnterPressed: pick(model[currentIndex])
                 Keys.onPressed: (e) => {
                     view.keyed()
-                    if (e.key === Qt.Key_X && view.slots[model[currentIndex]]) { view.closeSlot(model[currentIndex]); e.accepted = true }
+                    const r = model[currentIndex]
+                    if (e.key !== Qt.Key_X || !r) return
+                    if (r.app) { view.closeOpenApp(r.app); e.accepted = true }
+                    else if (view.slots[r.slot]) { view.closeSlot(r.slot); e.accepted = true }
                 }
                 delegate: Rectangle {
                     id: row
                     required property int index
-                    required property string modelData
-                    readonly property var game: view.slots[modelData] || null
+                    required property var modelData
+                    readonly property var app: modelData.app || null
+                    readonly property var game: row.app ? null : (view.slots[modelData.slot] || null)
                     readonly property bool current: ListView.isCurrentItem && slotList.activeFocus
                     width: Math.min(slotList.width, 900)
                     height: 104
@@ -525,18 +541,21 @@ FocusScope {
                         anchors.fill: parent
                         anchors.margins: 24
                         spacing: 24
-                        Text { text: row.modelData; color: view.c_accent; font.family: view.font; font.pixelSize: 36; font.weight: Font.DemiBold }
+                        Text { text: row.app ? "\u{F0614}" : row.modelData.slot; color: view.c_accent
+                               font.family: row.app ? "Symbols Nerd Font" : view.font; font.pixelSize: 36; font.weight: Font.DemiBold
+                               Layout.preferredWidth: 40; horizontalAlignment: Text.AlignHCenter }
                         Column {
                             Layout.fillWidth: true
                             spacing: 4
-                            Text { text: row.game ? row.game.name : "Free"; color: row.game ? view.c_text : view.c_muted
+                            Text { text: row.app ? (row.app.name || row.app.class) : row.game ? row.game.name : "Free"
+                                   color: row.app || row.game ? view.c_text : view.c_muted
                                    font.family: view.font; font.pixelSize: 22 }
-                            Text { text: row.game ? view.btn("select") + "  show it      " + view.btn("close") + "  close it"
+                            Text { text: row.app || row.game ? view.btn("select") + "  show it      " + view.btn("close") + "  close it"
                                                   : "Start a game from Games or Launchers: it plays here"
                                    color: view.c_muted; font.family: view.font; font.pixelSize: 14 }
                         }
                     }
-                    MouseArea { anchors.fill: parent; onClicked: { slotList.currentIndex = row.index; if (row.game) view.showSlot(row.modelData) } }
+                    MouseArea { anchors.fill: parent; onClicked: { slotList.currentIndex = row.index; slotList.pick(row.modelData) } }
                 }
             }
 
@@ -604,6 +623,8 @@ FocusScope {
                             Text { readonly property string about: srow.modelData.action === "screen"
                                        ? (view.screenName ? "Now on " + view.screenName + ": A for the next one" : "The first screen")
                                        : srow.modelData.action === "mirror" ? (view.mirror ? "On: A turns it off" : "Off: A turns it on")
+                                       : srow.modelData.action === "split" ? (view.split ? "On: the games here, the apps on the other screen (two screens)"
+                                                                                         : "Off: the apps show where the games do")
                                        : (srow.modelData.about || "")
                                    visible: about !== ""; text: about; color: view.c_muted
                                    font.family: view.font; font.pixelSize: 13 }
@@ -623,7 +644,7 @@ FocusScope {
             spacing: 26
             Repeater {
                 model: {
-                    const close = view.tab === 2 ? "Remove an app" : "Close a game"
+                    const close = view.tab === 2 ? "Remove an app" : view.tab === 3 ? "Close it" : "Close a game"
                     const back = view.playing ? "Back to the game" : "Back"
                     if (!view.pad)
                         return [["Enter", "Select"], ["Esc", back], ["X", close], ["Tab", "Tabs"], ["Super + Tab", "Console"]]

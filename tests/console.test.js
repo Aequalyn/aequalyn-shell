@@ -1,5 +1,5 @@
 // The gaming session's console: on only in that session, alone there with what it opens,
-// driven by the keys the controller types, and the games it starts kept to two slots.
+// driven by the keys the controller types, and the games it starts kept to five slots.
 const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
@@ -36,7 +36,12 @@ ok(host.includes("WlrLayer.Overlay"), "the console is on the layer that shows ov
 ok(host.includes("function say(text: string)"), "aequalyn-game can say a game did not start");
 ok(host.includes("console-open") && host.includes("const open = !root.onGame && root.hasKeys"), "the controller types keys only while the console has the keyboard, never when a game has the screen");
 ok(host.includes("console-up") && host.includes("function focus(): void { root.takeKeys() }"), "a window on another screen keeps the keyboard; the controller takes it back");
-ok(host.includes("root.playing >= 2"), "a third game waits for a free slot");
+ok(host.includes("root.playing >= root.maxPlaying") && host.includes("readonly property int maxPlaying: 5"), "a sixth game waits for a free slot");
+ok(host.includes('action: "split"') && host.includes('"screen", "--split", root.split ? "on" : "off"'), "the apps can go to the other screen");
+ok(host.includes("readonly property bool appsApart: root.split && !root.mirror && Quickshell.screens.length > 1"), "only with two screens or more, not mirrored");
+ok(/root\.appMode && root\.appsApart\) \{[\s\S]*?appWins > 0[\s\S]*?"resume"\][\s\S]*?root\.show\(\)/.test(host),
+   "apart, the console stays aside while an app is open there, then goes back to the game or comes back");
+ok(host.includes('"window", "focus", String(a.address)') && host.includes('"window", "close", String(a.address)'), "the apps open are shown and closed from the Playing tab");
 for (const page of ["bluetooth", "wifi", "sound", "screens"]) {
     ok(host.includes('"page", "' + page + '"'), "settings open the control center's " + page + " page");
     ok(read("settings/center/Pages.js").includes('"' + page + '"'), "that page exists: " + page);
@@ -74,4 +79,6 @@ ok(osk.includes('target: "osk"'), "it can be opened over IPC");
 const oskView = read("plugins/osk/OskView.qml");
 ok(!/import Quickshell/.test(oskView) && oskView.includes("signal pressed(int row, int col)"), "what it shows is plain QtQuick");
 ok(oskView.includes('"[shift]"') && oskView.includes('"[symbols]"'), "Shift and the symbols show when they are on");
+ok(osk.includes("Hyprland.focusedMonitor") && !osk.includes("screen: Quickshell.screens.length ? Quickshell.screens[0]"), "it shows on the screen with the keyboard, the app's");
+ok(view.includes('["1", "2", "3", "4", "5"].map(n => ({ slot: n }))') && view.includes("view.openApps.slice(0, 5)"), "the Playing tab: five slots, then the apps open");
 console.log("console: " + n + " ok");
