@@ -76,6 +76,14 @@ FocusScope {
     signal back()
 
     // the list of the tab shown, its item at `index` chosen
+    // The tab shown's list has the keys. Given here on every tab change and whenever the
+    // console comes up, not by `focus:` bindings: a click (choose) sets focus by hand, which
+    // undoes those, and Enter then went to a list of another tab, hidden.
+    function focusTab() {
+        if (picker.visible) { pickList.forceActiveFocus(); return }
+        const list = [grid, grid, appGrid, slotList, settingsList][view.tab]
+        if (list) list.forceActiveFocus()
+    }
     function choose(index) {
         const list = [grid, grid, appGrid, slotList, settingsList][view.tab]
         list.forceActiveFocus()
@@ -135,7 +143,7 @@ FocusScope {
     }
     Connections { target: view; function onLiveChanged() { wallVideo.follow() } }
     Component.onCompleted: wallVideo.follow()
-    onTabChanged: if (picker.visible) picker.visible = false
+    onTabChanged: { if (picker.visible) picker.visible = false; view.focusTab() }
     VideoOutput {
         id: wallOut
         anchors.fill: parent
@@ -484,9 +492,11 @@ FocusScope {
                 anchors.fill: parent
                 visible: view.tab === 3
                 focus: view.tab === 3
+                clip: true                    // scrolls inside the page, never over the tabs
                 spacing: 14
                 model: ["1", "2"]
                 Keys.onReturnPressed: if (view.slots[model[currentIndex]]) view.showSlot(model[currentIndex])
+                Keys.onEnterPressed: if (view.slots[model[currentIndex]]) view.showSlot(model[currentIndex])
                 Keys.onPressed: (e) => {
                     view.keyed()
                     if (e.key === Qt.Key_X && view.slots[model[currentIndex]]) { view.closeSlot(model[currentIndex]); e.accepted = true }
@@ -533,6 +543,7 @@ FocusScope {
                 model: view.settings
                 Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
                 Keys.onReturnPressed: view.openSetting(view.settings[currentIndex])
+                Keys.onEnterPressed: view.openSetting(view.settings[currentIndex])
                 delegate: Rectangle {
                     id: srow
                     required property int index
