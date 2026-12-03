@@ -900,12 +900,19 @@ Scope {
         const user = UserPlugins.byId(item.id);
         return user && user.info ? user.info : { icon: "\u{F0431}", keys: "", page: "", about: item.source || "" };
     }
+    property string installedText: ""     // aequalyn-store list's answer last time
+    property string marketText: ""        // and the catalog's
     function refresh() { if (!listProc.running) listProc.running = true; }
     Process {
         id: listProc
         command: ["aequalyn-store", "list", "--json"]
         stdout: StdioCollector {
-            onStreamFinished: { try { root.installed = JSON.parse(text); } catch (e) { root.installed = []; } }
+            // the same list as last time (most opens): kept, so nothing showing it is rebuilt
+            onStreamFinished: {
+                if (text === root.installedText) return;
+                root.installedText = text;
+                try { root.installed = JSON.parse(text); } catch (e) { root.installed = []; }
+            }
         }
     }
 
@@ -947,8 +954,10 @@ Scope {
         command: ["aequalyn-store", "market", "--json"]
         stdout: StdioCollector {
             onStreamFinished: {
+                if (root.marketLoaded && text === root.marketText) return;   // unchanged: nothing rebuilt
+                root.marketText = text;
                 try { root.market = JSON.parse(text); root.marketLoaded = true; }
-                catch (e) { root.market = []; root.marketLoaded = false; }
+                catch (e) { root.market = []; root.marketLoaded = false; root.marketText = ""; }
             }
         }
     }
