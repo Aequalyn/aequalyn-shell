@@ -31,6 +31,7 @@ var list = [
     { id: "notes",         label: "Quick notes",       source: "plugins/notes/Notes.qml" },
     { id: "keyHints",      label: "Key hints",         source: "plugins/keyHints/KeyHints.qml" },
     { id: "manual",        label: "Manual",            source: "plugins/manual/Manual.qml" },
+    { id: "welcome",       label: "Welcome",           source: "plugins/welcome/Welcome.qml" },
     { id: "fonts",         label: "Fonts",             source: "plugins/fonts/Fonts.qml" },
     { id: "quickLooks",    label: "Quick looks",       source: "plugins/quickLooks/QuickLooks.qml" },
     { id: "palette",       label: "Command palette",   source: "plugins/palette/Palette.qml" },
