@@ -55,7 +55,7 @@ var info = {
                       about: "Desktop widgets behind your windows: clocks, dates, system readings, media and notes." },
     powerMenu:      { icon: "\u{F0425}", group: "key",        keys: "Super + Shift + M",    page: "sleep",
                       about: "Lock, log out, restart, shut down." },
-    monitorManager: { icon: "\u{F0379}", group: "key",        keys: "Super + Shift + O",    page: "screens",
+    monitorManager: { icon: "\u{F0379}", group: "key",        keys: "Super + O",            page: "screens",
                       about: "The screen map: arrange, scale and turn screens on and off." },
     idleInhibitor:  { icon: "\u{F0176}", group: "background", keys: "Super + Shift + C",    page: "sleep",
                       about: "Keeps the screen awake while it is on." },
