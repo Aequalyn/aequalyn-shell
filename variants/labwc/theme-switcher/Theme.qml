@@ -387,7 +387,7 @@ Singleton {
             accentGreen: String(t.accentGreen || t.accentPrimary || "#a6e3a1"),
             accentOrange: String(t.accentOrange || t.accentPrimary || "#fab387")
         };
-        labwcThemeProc.command = ["/usr/local/bin/aequalyn-labwc-theme", JSON.stringify(pal)];
+        labwcThemeProc.command = [Quickshell.env("HOME") + "/.local/bin/aequalyn-labwc-theme", JSON.stringify(pal)];
         labwcThemeProc.running = true;
     }
     Process { id: labwcThemeProc; running: false }
