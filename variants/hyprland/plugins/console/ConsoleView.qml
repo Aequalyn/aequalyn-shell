@@ -1,5 +1,5 @@
 // What the console shows (Console.qml puts it on the screen and does what it asks). Plain
-// QtQuick: the games, the launchers, the two slots and the settings, in tabs, for the keys aequalyn-pad
+// QtQuick: the games, the launchers, the apps, the two slots and the settings, in tabs, for the keys aequalyn-pad
 // types (arrows, Enter, Escape, x, Page Up / Down) and for a mouse.
 import QtQuick
 import QtQuick.Layouts
@@ -8,14 +8,25 @@ import QtMultimedia
 FocusScope {
     id: view
 
-    property int tab: 0               // 0 games, 1 launchers, 2 playing, 3 settings
+    property int tab: 0               // 0 games, 1 launchers, 2 applications, 3 playing, 4 settings
+    readonly property int tabs: 5
     property var games: []            // { id, name, source, art, icon }
     // the games apart from the launchers (Sober, Minecraft's, Lutris, ...): each has its tab
     readonly property var gamesOnly: view.games.filter(g => g.source !== "Launcher")
     readonly property var launchers: view.games.filter(g => g.source === "Launcher")
     readonly property var covers: view.tab === 1 ? view.launchers : view.gamesOnly   // what the grid shows
     property var slots: ({})          // "1" / "2" -> { name, ... }
-    property var settings: []         // { icon, name, about }
+    property var settings: []         // { icon, name, about, action? }
+    property var apps: []             // the apps picked for the Applications tab: { id, name, icon }
+    property var allApps: []          // every app, to pick from
+    property var appIds: []
+    property int maxApps: 30
+    // what the Applications tab shows: the apps, then the tile that adds one (while there is room)
+    readonly property var appTiles: view.apps.concat(view.apps.length < view.maxApps ? [{ add: true, id: "", name: "Add an app", icon: "" }] : [])
+    property string screenName: ""    // the screen the console is on
+    property bool mirror: false       // every screen shows it
+    property int batteryLevel: -1     // -1: no battery
+    property bool batteryCharging: false
     property string message: ""
     property string clock: ""
     property url wallpaper: ""
@@ -23,6 +34,12 @@ FocusScope {
     property bool live: false         // the console is on screen: play it (paused otherwise)
     property url mark: Qt.resolvedUrl("../../assets/ae-mark.svg")
     property var iconFor: function (name) { return "" }
+    // an app's or a game's own icon: the file aequalyn-game found for it, else the theme's
+    function iconOf(item) {
+        if (!item || item.add) return ""
+        if (item.iconPath) return "file://" + item.iconPath
+        return item.icon ? view.iconFor(item.icon) : ""
+    }
 
     property color c_bg: "#0e1718"
     property color c_surface: "#141f22"
@@ -35,6 +52,15 @@ FocusScope {
     property bool pad: true           // the controller is in use (else a keyboard and a mouse)
     property string joystick: "pc"   // the controller in use, as the pad names it: ps, xbox, pc
 
+    // the button that does it, as printed on the controller in use: a PlayStation's shapes, an
+    // Xbox's letters, and on any other the letters by where they are (as most PC pads print them)
+    function btn(what) {
+        const ps = { select: "\u2715", back: "\u25CB", close: "\u25A1", keyboard: "\u25B3", tabs: "L1  R1", console: "PS" }
+        const xbox = { select: "A", back: "B", close: "X", keyboard: "Y", tabs: "LB  RB", console: "Xbox" }
+        const pc = { select: "A", back: "B", close: "X", keyboard: "Y", tabs: "L  R", console: "Home" }
+        return (view.joystick === "ps" ? ps : (view.joystick === "xbox" ? xbox : pc))[what]
+    }
+
     // a key pressed here (the host works out whether it came from the controller), the mouse moved
     signal keyed()
     signal pointed()
@@ -43,11 +69,15 @@ FocusScope {
     signal showSlot(string slot)
     signal closeSlot(string slot)
     signal openSetting(var setting)
+    signal openApp(var app)
+    signal toggleApp(string id)
+    signal removeApp(string id)
+    signal wantApps()                 // the picker opens: the apps there are now
     signal back()
 
     // the list of the tab shown, its item at `index` chosen
     function choose(index) {
-        const list = [grid, grid, slotList, settingsList][view.tab]
+        const list = [grid, grid, appGrid, slotList, settingsList][view.tab]
         list.forceActiveFocus()
         list.currentIndex = index
     }
@@ -55,8 +85,9 @@ FocusScope {
     focus: true
     Keys.onPressed: (e) => {
         view.keyed()
-        if (e.key === Qt.Key_PageDown || e.key === Qt.Key_Tab) { view.tab = (view.tab + 1) % 4; e.accepted = true }
-        else if (e.key === Qt.Key_PageUp || e.key === Qt.Key_Backtab) { view.tab = (view.tab + 3) % 4; e.accepted = true }
+        if (picker.visible) return
+        if (e.key === Qt.Key_PageDown || e.key === Qt.Key_Tab) { view.tab = (view.tab + 1) % view.tabs; e.accepted = true }
+        else if (e.key === Qt.Key_PageUp || e.key === Qt.Key_Backtab) { view.tab = (view.tab + view.tabs - 1) % view.tabs; e.accepted = true }
         else if (e.key === Qt.Key_Escape || e.key === Qt.Key_Backspace) { view.back(); e.accepted = true }
     }
 
@@ -104,6 +135,7 @@ FocusScope {
     }
     Connections { target: view; function onLiveChanged() { wallVideo.follow() } }
     Component.onCompleted: wallVideo.follow()
+    onTabChanged: if (picker.visible) picker.visible = false
     VideoOutput {
         id: wallOut
         anchors.fill: parent
@@ -136,7 +168,7 @@ FocusScope {
                 fillMode: Image.PreserveAspectFit
             }
             Repeater {
-                model: ["Games", "Launchers", "Playing", "Settings"]
+                model: ["Games", "Launchers", "Applications", "Playing", "Settings"]
                 delegate: Item {
                     id: tabItem
                     required property int index
@@ -147,7 +179,7 @@ FocusScope {
                         id: tabCol
                         spacing: 6
                         Text {
-                            text: tabItem.modelData + (tabItem.index === 2 && view.playing ? "  " + view.playing : "")
+                            text: tabItem.modelData + (tabItem.index === 3 && view.playing ? "  " + view.playing : "")
                             color: view.tab === tabItem.index ? view.c_text : view.c_muted
                             font.family: view.font
                             font.pixelSize: 24
@@ -164,6 +196,27 @@ FocusScope {
                 }
             }
             Item { Layout.fillWidth: true }
+            // the battery, on a laptop: its icon by level (a bolt while it charges) and its level
+            Row {
+                visible: view.batteryLevel >= 0
+                spacing: 8
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    readonly property var steps: ["\u{F008E}", "\u{F007A}", "\u{F007B}", "\u{F007C}", "\u{F007D}", "\u{F007E}",
+                                                  "\u{F007F}", "\u{F0080}", "\u{F0081}", "\u{F0082}", "\u{F0079}"]
+                    text: view.batteryCharging ? "\u{F0084}" : steps[Math.max(0, Math.min(10, Math.round(view.batteryLevel / 10)))]
+                    color: !view.batteryCharging && view.batteryLevel <= 15 ? "#e06c75" : view.c_text
+                    font.family: "Symbols Nerd Font"
+                    font.pixelSize: 26
+                }
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    text: view.batteryLevel + "%"
+                    color: view.c_text
+                    font.family: view.font
+                    font.pixelSize: 22
+                }
+            }
             Text { text: view.clock; color: view.c_text; font.family: view.font; font.pixelSize: 24 }
         }
 
@@ -210,17 +263,18 @@ FocusScope {
                             asynchronous: true
                         }
                         Image {
+                            id: coverIcon
                             anchors.centerIn: parent
                             visible: !tile.modelData.art
                             width: parent.width * 0.45; height: width
-                            source: tile.modelData.icon ? view.iconFor(tile.modelData.icon) : ""
+                            source: view.iconOf(tile.modelData)
                             sourceSize.width: 256; sourceSize.height: 256
                             fillMode: Image.PreserveAspectFit
                         }
                         Text {   // no cover and no icon: the name, large
                             anchors.fill: parent
                             anchors.margins: 14
-                            visible: !tile.modelData.art && !tile.modelData.icon
+                            visible: !tile.modelData.art && coverIcon.status !== Image.Ready
                             text: tile.modelData.name
                             color: view.c_muted
                             font.family: view.font
@@ -267,12 +321,169 @@ FocusScope {
                 }
             }
 
+            // applications: the apps picked (up to 30), then the tile that adds one
+            GridView {
+                id: appGrid
+                anchors.fill: parent
+                visible: view.tab === 2
+                focus: view.tab === 2 && !picker.visible
+                clip: true
+                model: view.appTiles
+                // the same cards as the games' and the launchers'
+                cellWidth: Math.floor(width / Math.max(3, Math.floor(width / 230)))
+                cellHeight: Math.floor((cellWidth - 24) * 1.5) + 52
+                highlightMoveDuration: 120
+                function activate(i) {
+                    const a = view.appTiles[i]
+                    if (!a) return
+                    if (a.add) picker.open()
+                    else view.openApp(a)
+                }
+                Keys.onReturnPressed: activate(currentIndex)
+                Keys.onEnterPressed: activate(currentIndex)
+                Keys.onPressed: (e) => {
+                    view.keyed()
+                    const a = view.appTiles[currentIndex]
+                    if (e.key === Qt.Key_X && a && !a.add) { view.removeApp(a.id); e.accepted = true }
+                    else e.accepted = false
+                }
+                delegate: Item {
+                    id: atile
+                    required property int index
+                    required property var modelData
+                    readonly property bool current: GridView.isCurrentItem && appGrid.activeFocus
+                    width: appGrid.cellWidth
+                    height: appGrid.cellHeight
+                    Rectangle {
+                        id: abox
+                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
+                        height: Math.floor((appGrid.cellWidth - 24) * 1.5)
+                        radius: 12
+                        color: Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.88)
+                        scale: atile.current ? 1.05 : 1
+                        Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                        border.width: atile.current ? 3 : (atile.modelData.add ? 2 : 0)
+                        border.color: atile.current ? view.c_accent : Qt.rgba(view.c_muted.r, view.c_muted.g, view.c_muted.b, 0.5)
+                        Image {
+                            id: appIcon
+                            anchors.centerIn: parent
+                            visible: !atile.modelData.add
+                            width: parent.width * 0.45; height: width
+                            source: view.iconOf(atile.modelData)
+                            sourceSize.width: 256; sourceSize.height: 256
+                            fillMode: Image.PreserveAspectFit
+                            asynchronous: true
+                        }
+                        Text {
+                            anchors.centerIn: parent
+                            visible: !!atile.modelData.add || appIcon.status !== Image.Ready
+                            text: atile.modelData.add ? "+" : (atile.modelData.name || "?").charAt(0).toUpperCase()
+                            color: atile.modelData.add ? view.c_accent : view.c_muted
+                            font.family: view.font
+                            font.pixelSize: abox.width * 0.35
+                            font.weight: Font.Light
+                        }
+                    }
+                    Text {
+                        anchors { left: abox.left; right: abox.right; top: abox.bottom; topMargin: 10 }
+                        text: atile.modelData.name
+                        color: atile.current ? view.c_text : view.c_muted
+                        font.family: view.font
+                        font.pixelSize: 15
+                        font.weight: atile.current ? Font.DemiBold : Font.Normal
+                        elide: Text.ElideRight
+                        horizontalAlignment: Text.AlignHCenter
+                    }
+                    MouseArea {
+                        anchors.fill: parent
+                        acceptedButtons: Qt.LeftButton | Qt.RightButton
+                        onClicked: (m) => {
+                            appGrid.currentIndex = atile.index
+                            if (m.button === Qt.RightButton) { if (!atile.modelData.add) view.removeApp(atile.modelData.id) }
+                            else appGrid.activate(atile.index)
+                        }
+                    }
+                }
+            }
+
+            // the apps to pick from: A (Enter) adds or takes away the one chosen, B (Esc) is done
+            Rectangle {
+                id: picker
+                anchors.fill: parent
+                visible: false
+                z: 5
+                radius: 18
+                color: Qt.rgba(view.c_bg.r, view.c_bg.g, view.c_bg.b, 0.96)
+                border.width: 1
+                border.color: Qt.rgba(view.c_muted.r, view.c_muted.g, view.c_muted.b, 0.4)
+                function open() { view.wantApps(); visible = true; pickList.currentIndex = 0; pickList.forceActiveFocus() }
+                function close() { visible = false; appGrid.forceActiveFocus() }
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 28
+                    spacing: 16
+                    Text {
+                        text: "Pick apps for the Applications tab  ·  " + view.appIds.length + " / " + view.maxApps
+                        color: view.c_text; font.family: view.font; font.pixelSize: 22
+                    }
+                    ListView {
+                        id: pickList
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        clip: true
+                        spacing: 6
+                        model: view.allApps
+                        highlightMoveDuration: 80
+                        Keys.onReturnPressed: { if (view.allApps[currentIndex]) view.toggleApp(view.allApps[currentIndex].id) }
+                        Keys.onEnterPressed: { if (view.allApps[currentIndex]) view.toggleApp(view.allApps[currentIndex].id) }
+                        Keys.onPressed: (e) => {
+                            view.keyed()
+                            if (e.key === Qt.Key_Escape || e.key === Qt.Key_Backspace) { picker.close(); e.accepted = true }
+                            else if (e.key === Qt.Key_PageDown) { currentIndex = Math.min(count - 1, currentIndex + 10); e.accepted = true }
+                            else if (e.key === Qt.Key_PageUp) { currentIndex = Math.max(0, currentIndex - 10); e.accepted = true }
+                            else if (e.key === Qt.Key_Tab || e.key === Qt.Key_Backtab) e.accepted = true
+                        }
+                        delegate: Rectangle {
+                            id: prow
+                            required property int index
+                            required property var modelData
+                            readonly property bool picked: view.appIds.indexOf(modelData.id) >= 0
+                            readonly property bool current: ListView.isCurrentItem
+                            width: Math.min(pickList.width, 760)
+                            height: 56
+                            radius: 10
+                            color: current ? Qt.rgba(view.c_accent.r, view.c_accent.g, view.c_accent.b, 0.18)
+                                           : Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.7)
+                            border.width: current ? 2 : 0
+                            border.color: view.c_accent
+                            RowLayout {
+                                anchors.fill: parent
+                                anchors.leftMargin: 16; anchors.rightMargin: 16
+                                spacing: 14
+                                Image {
+                                    Layout.preferredWidth: 32; Layout.preferredHeight: 32
+                                    source: view.iconOf(prow.modelData)
+                                    sourceSize.width: 64; sourceSize.height: 64
+                                    fillMode: Image.PreserveAspectFit
+                                    asynchronous: true
+                                }
+                                Text { Layout.fillWidth: true; text: prow.modelData.name; color: view.c_text
+                                       font.family: view.font; font.pixelSize: 17; elide: Text.ElideRight }
+                                Text { text: prow.picked ? "\u{F012C}" : ""; color: view.c_accent
+                                       font.family: "Symbols Nerd Font"; font.pixelSize: 22 }
+                            }
+                            MouseArea { anchors.fill: parent; onClicked: { pickList.currentIndex = prow.index; view.toggleApp(prow.modelData.id) } }
+                        }
+                    }
+                }
+            }
+
             // playing: the two slots
             ListView {
                 id: slotList
                 anchors.fill: parent
-                visible: view.tab === 2
-                focus: view.tab === 2
+                visible: view.tab === 3
+                focus: view.tab === 3
                 spacing: 14
                 model: ["1", "2"]
                 Keys.onReturnPressed: if (view.slots[model[currentIndex]]) view.showSlot(model[currentIndex])
@@ -302,7 +513,8 @@ FocusScope {
                             spacing: 4
                             Text { text: row.game ? row.game.name : "Free"; color: row.game ? view.c_text : view.c_muted
                                    font.family: view.font; font.pixelSize: 22 }
-                            Text { text: row.game ? "A  show it      X  close it" : "Start a game from Games or Launchers: it plays here"
+                            Text { text: row.game ? view.btn("select") + "  show it      " + view.btn("close") + "  close it"
+                                                  : "Start a game from Games or Launchers: it plays here"
                                    color: view.c_muted; font.family: view.font; font.pixelSize: 14 }
                         }
                     }
@@ -314,8 +526,8 @@ FocusScope {
             ListView {
                 id: settingsList
                 anchors.fill: parent
-                visible: view.tab === 3
-                focus: view.tab === 3
+                visible: view.tab === 4
+                focus: view.tab === 4
                 clip: true
                 spacing: 10
                 model: view.settings
@@ -343,7 +555,11 @@ FocusScope {
                             Layout.fillWidth: true
                             spacing: 2
                             Text { text: srow.modelData.name; color: view.c_text; font.family: view.font; font.pixelSize: 19 }
-                            Text { visible: !!srow.modelData.about; text: srow.modelData.about || ""; color: view.c_muted
+                            Text { readonly property string about: srow.modelData.action === "screen"
+                                       ? (view.screenName ? "Now on " + view.screenName + ": A for the next one" : "The first screen")
+                                       : srow.modelData.action === "mirror" ? (view.mirror ? "On: A turns it off" : "Off: A turns it on")
+                                       : (srow.modelData.about || "")
+                                   visible: about !== ""; text: about; color: view.c_muted
                                    font.family: view.font; font.pixelSize: 13 }
                         }
                     }
@@ -360,14 +576,14 @@ FocusScope {
             Row {
             spacing: 26
             Repeater {
-                model: view.pad
-                    ? (view.joystick === "ps"
-                        ? [["✕", "Select"], ["○", view.playing ? "Back to the game" : "Back"], ["▚", "Close a game"],
-                           ["L1  R1", "Tabs"], ["△", "Keyboard"], ["PS", "Console"]]
-                        : [["A", "Select"], ["B", view.playing ? "Back to the game" : "Back"], ["X", "Close a game"],
-                           ["LB  RB", "Tabs"], ["Y", "Keyboard"], ["Guide", "Console"]])
-                    : [["Enter", "Select"], ["Esc", view.playing ? "Back to the game" : "Back"], ["X", "Close a game"],
-                       ["Tab", "Tabs"], ["Super + Tab", "Console"]]
+                model: {
+                    const close = view.tab === 2 ? "Remove an app" : "Close a game"
+                    const back = view.playing ? "Back to the game" : "Back"
+                    if (!view.pad)
+                        return [["Enter", "Select"], ["Esc", back], ["X", close], ["Tab", "Tabs"], ["Super + Tab", "Console"]]
+                    return [[view.btn("select"), "Select"], [view.btn("back"), back], [view.btn("close"), close],
+                            [view.btn("tabs"), "Tabs"], [view.btn("keyboard"), "Keyboard"], [view.btn("console"), "Console"]]
+                }
                 delegate: Row {
                     required property var modelData
                     spacing: 8
@@ -375,7 +591,9 @@ FocusScope {
                         width: Math.max(30, hint.implicitWidth + 16); height: 30; radius: 15
                         color: Qt.rgba(view.c_text.r, view.c_text.g, view.c_text.b, 0.12)
                         Text { id: hint; anchors.centerIn: parent; text: modelData[0]; color: view.c_text
-                               font.family: view.font; font.pixelSize: 13; font.weight: Font.DemiBold }
+                               // a PlayStation's shapes read at the size of a letter only when larger
+                               font.family: view.font; font.pixelSize: /^[\u2715\u25CB\u25A1\u25B3]$/.test(modelData[0]) ? 17 : 13
+                               font.weight: Font.DemiBold }
                     }
                     Text { anchors.verticalCenter: parent.verticalCenter; text: modelData[1]; color: view.c_muted
                            font.family: view.font; font.pixelSize: 15 }

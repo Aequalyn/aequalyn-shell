@@ -1,8 +1,8 @@
 // Console: the gaming session's screen (aequalyn-session --runner gaming). Full screen over
 // the wallpaper, in the theme's colours: the games installed (Steam's, Lutris's, Heroic's,
 // Minecraft instances and every app filed as a game), the launchers (Sober, Minecraft's, Lutris,
-// ...) on a tab of their own, the two that may
-// run at once, and the settings a couch needs. It is made for the
+// the emulators, ...) on a tab of their own, the apps picked for it (up to 30: music, a password
+// manager, a browser), the two games that may run at once, and the settings a couch needs. It is made for the
 // controller: aequalyn-pad types its buttons as the keys this reads (arrows, Enter, Escape,
 // x, Page Up / Down), and its Guide button opens and closes it over a game.
 //
@@ -14,6 +14,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import Quickshell.Services.UPower
 import "root:/settings"
 
 Scope {
@@ -96,22 +97,116 @@ Scope {
         }
     }
 
-    // the controller in use, as the pad names it (ps, xbox, pc) for the button hints
+    // the controller in use, as the pad names it (ps5, ps4, xbox, pc: the one pressed last)
+    // for the button hints
     property string joystick: "pc"
     FileView {
         id: padNameFile
-        path: root.runDir + "/padname"
+        path: root.inputReady ? root.runDir + "/padname" : ""
+        printErrors: false
         watchChanges: true
         onFileChanged: reload()
         onLoaded: root.readPadName()
         onTextChanged: root.readPadName()
     }
     function readPadName() {
-        const n = String(padNameFile.text() || "").trim()
-        const l = n.toLowerCase()
-        root.joystick = (l.indexOf("xbox") >= 0) ? "xbox"
-                      : ((l.indexOf("sony") >= 0) || (l.indexOf("playstation") >= 0) || (l.indexOf("dualsense") >= 0)
-                        || (l.indexOf("dualshock") >= 0) || (l.indexOf("dual") >= 0)) ? "ps" : "pc"
+        const k = String(padNameFile.text() || "").split("\t")[0].trim().toLowerCase()
+        root.joystick = k.startsWith("ps") ? "ps" : (k === "xbox" ? "xbox" : "pc")
+    }
+
+    // the battery, on a laptop: its level and whether it charges, as UPower says when they change
+    readonly property var battery: UPower.displayDevice
+    readonly property bool hasBattery: !!root.battery && root.battery.ready !== false
+                                       && root.battery.isLaptopBattery && root.battery.isPresent
+    readonly property int batteryLevel: root.hasBattery ? Math.round((root.battery.percentage || 0) * 100) : -1
+    readonly property bool batteryCharging: root.hasBattery
+        && (root.battery.state === UPowerDeviceState.Charging || root.battery.state === UPowerDeviceState.FullyCharged)
+
+    // ---- the screen: the one picked in the settings (aequalyn-game screen), or every one
+    // showing the same picture (mirrored by Hyprland, so one screen to Quickshell) ----------
+    property string screenName: ""
+    property bool mirror: false
+    FileView {
+        path: Quickshell.env("HOME") + "/.config/aequalyn/gaming.json"
+        printErrors: false
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            try { const c = JSON.parse(text() || "{}"); root.screenName = String(c.screen || ""); root.mirror = !!c.mirror }
+            catch (e) { root.screenName = ""; root.mirror = false }
+        }
+    }
+    readonly property var consoleScreen: {
+        const all = Quickshell.screens
+        for (let i = 0; i < all.length; i++) if (all[i].name === root.screenName) return all[i]
+        return all.length ? all[0] : null
+    }
+    function nextScreen() {
+        const names = Quickshell.screens.map(s => s.name)
+        if (names.length < 2) { say("Only one screen is connected"); return }
+        const at = names.indexOf(root.screenName)
+        // the first (as it comes), then each other screen by its name, then the first again
+        const next = root.screenName === "" ? names[1] : (at < 0 || at + 1 >= names.length ? "" : names[at + 1])
+        root.screenName = next
+        Quickshell.execDetached(["python3", root.gameBin, "screen", next === "" ? "auto" : next])
+        say("The console and the games: on " + (next === "" ? names[0] : next))
+    }
+    function toggleMirror() {
+        if (Quickshell.screens.length < 2 && !root.mirror) { say("Only one screen is connected"); return }
+        root.mirror = !root.mirror
+        Quickshell.execDetached(["python3", root.gameBin, "screen", "--mirror", root.mirror ? "on" : "off"])
+        say(root.mirror ? "Every screen shows the console" : "Each screen shows its own again")
+    }
+
+    // ---- the apps of the Applications tab: picked from every app, up to 30, kept in
+    // ~/.config/aequalyn/gaming-apps.json --------------------------------------------------
+    readonly property int maxApps: 30
+    property var allApps: []          // { id, name, icon }: every app (aequalyn-game apps)
+    property var appIds: []           // the ones picked, in the order they were
+    readonly property var apps: {
+        const by = {}
+        for (let i = 0; i < root.allApps.length; i++) by[root.allApps[i].id] = root.allApps[i]
+        return root.appIds.filter(id => !!by[id]).map(id => by[id])
+    }
+    FileView {
+        id: appsFile
+        path: Quickshell.env("HOME") + "/.config/aequalyn/gaming-apps.json"
+        printErrors: false
+        atomicWrites: true
+        watchChanges: true
+        onFileChanged: reload()
+        onLoaded: {
+            try {
+                const a = JSON.parse(text() || "{}").apps
+                root.appIds = Array.isArray(a) ? a.map(String).slice(0, root.maxApps) : []
+            } catch (e) { root.appIds = [] }
+        }
+    }
+    function saveApps(ids) {
+        root.appIds = ids.slice(0, root.maxApps)
+        appsFile.setText(JSON.stringify({ apps: root.appIds }, null, 2) + "\n")
+    }
+    function toggleApp(id) {
+        if (root.appIds.indexOf(id) >= 0) { removeApp(id); return }
+        if (root.appIds.length >= root.maxApps) { say("Thirty apps are there: take one away first (X on it)"); return }
+        saveApps(root.appIds.concat([id]))
+    }
+    function removeApp(id) { saveApps(root.appIds.filter(a => a !== id)) }
+    function openApp(a, wait) {
+        if (!a) return
+        // a window, under the console's layer: the console steps aside for it, the way it does
+        // for the terminal, and comes back when the screen is bare again
+        root.shown = false
+        root.onGame = true
+        root.windowWait = wait || 20
+        Quickshell.execDetached(["python3", root.gameBin, "app", a.id])
+    }
+    Process {
+        id: appsProc
+        command: ["python3", root.gameBin, "apps", "--json"]
+        stdout: StdioCollector {
+            onStreamFinished: { try { root.allApps = JSON.parse(text) } catch (e) { root.allApps = [] } }
+        }
     }
 
     // the settings, each opening what the desktop has for it
@@ -122,6 +217,8 @@ Scope {
         { icon: "\u{F05A9}", name: "Wi-Fi",          about: "Networks",                         run: ["qs", "ipc", "call", "aequalyn", "page", "wifi"] },
         { icon: "\u{F057E}", name: "Sound",          about: "Output, input, volume",            run: ["qs", "ipc", "call", "aequalyn", "page", "sound"] },
         { icon: "\u{F0379}", name: "Screens",        about: "Resolution, refresh rate, scale",  run: ["qs", "ipc", "call", "aequalyn", "page", "screens"] },
+        { icon: "\u{F037A}", name: "Screen for the games", about: "", action: "screen" },
+        { icon: "\u{F1483}", name: "Every screen shows the console", about: "", action: "mirror" },
         { icon: "\u{F0110}", name: "Store",          about: "Games, apps, themes",              run: ["qs", "ipc", "call", "store", "open"] },
         { icon: "\u{F0493}", name: "Control center", about: "Every other setting",              run: ["qs", "ipc", "call", "aequalyn", "openSettings"] },
         // a window, not an Overlay layer: the console steps aside for it and comes back when it closes
@@ -195,9 +292,10 @@ Scope {
             for (let i = 0; i < cs.length; i++) {
                 const c = cs[i] || {}
                 const cls = String(c.class || "").toLowerCase()
-                if (cls === "steam" || cls === "steamwebhelper") continue
                 if (!c.workspace || c.workspace.id !== ws.id) continue
                 if (c.mapped !== false && c.hidden !== true) onScreen.push(String(c.address))
+                // Steam's own windows are on screen (opened from Launchers), but never a game
+                if (cls === "steam" || cls === "steamwebhelper") continue
                 if (c.fullscreen && c.mapped !== false && c.hidden !== true) full.push(String(c.address))
             }
         } catch (e) { return }
@@ -247,10 +345,17 @@ Scope {
 
     function refresh() {
         if (!listProc.running) listProc.running = true
+        // every app is looked up once (it takes a moment), and again when the picker opens
+        if (root.allApps.length === 0 && !appsProc.running) appsProc.running = true
         if (!stateProc.running) stateProc.running = true
     }
     function play(g) {
         if (!g) return
+        // Steam, from the Launchers tab: its window, the way an app opens (it may update first)
+        if (g.id === "desktop:steam.desktop" || g.id === "desktop:com.valvesoftware.Steam.desktop") {
+            root.openApp({ id: g.id.slice(8) }, 90)
+            return
+        }
         if (root.playing >= 2) { say("Two games are running: close one first (Playing, then X)"); return }
         root.shown = false
         root.onGame = true
@@ -268,6 +373,8 @@ Scope {
         refreshLater.restart()
     }
     function openSetting(s) {
+        if (s.action === "screen") { root.nextScreen(); return }
+        if (s.action === "mirror") { root.toggleMirror(); return }
         // A window (the terminal) is under the console's layer: the console steps aside for it,
         // the way it does for a game, and comes back when the screen is bare again. It waits a
         // while for the window to come up first.
@@ -319,7 +426,8 @@ Scope {
     property bool inputReady: false
     Process {
         running: true
-        command: ["sh", "-c", 'mkdir -p "$1" && { [ -e "$1/input" ] || : > "$1/input"; }', "sh", root.runDir]
+        command: ["sh", "-c", 'mkdir -p "$1" && { [ -e "$1/input" ] || : > "$1/input"; } && { [ -e "$1/padname" ] || : > "$1/padname"; }',
+                  "sh", root.runDir]
         onExited: root.inputReady = true
     }
     function say(text) { root.message = text; messageTimer.restart() }
@@ -372,7 +480,7 @@ Scope {
 
     PanelWindow {
         id: win
-        screen: Quickshell.screens.length ? Quickshell.screens[0] : null
+        screen: root.consoleScreen
         visible: root.shown
         color: root.c_bg
         anchors { top: true; bottom: true; left: true; right: true }
@@ -391,6 +499,14 @@ Scope {
             games: root.games
             slots: root.slots
             settings: root.settings
+            apps: root.apps
+            allApps: root.allApps
+            appIds: root.appIds
+            maxApps: root.maxApps
+            screenName: root.consoleScreen ? root.consoleScreen.name : ""
+            mirror: root.mirror
+            batteryLevel: root.batteryLevel
+            batteryCharging: root.batteryCharging
             message: root.message
             clock: root.clock
             wallpaper: root.wallpaperPath !== "" ? "file://" + root.wallpaperPath : ""
@@ -407,6 +523,10 @@ Scope {
             onShowSlot: (slot) => root.showSlot(slot)
             onCloseSlot: (slot) => root.closeSlot(slot)
             onOpenSetting: (setting) => root.openSetting(setting)
+            onOpenApp: (app) => root.openApp(app)
+            onToggleApp: (id) => root.toggleApp(id)
+            onRemoveApp: (id) => root.removeApp(id)
+            onWantApps: { if (!appsProc.running) appsProc.running = true }
             onBack: root.hide()
             pad: root.pad
             joystick: root.joystick
