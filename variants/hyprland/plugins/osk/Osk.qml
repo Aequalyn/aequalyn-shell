@@ -1,10 +1,13 @@
-// The on-screen keyboard of the gaming session: Y on the controller opens it (aequalyn-pad,
-// which also moves on it and types). It never takes the keyboard, so what it types goes to
-// what has it (a Wi-Fi password, the Store's search). A click on a key types it too.
+// The on-screen keyboard of the gaming session: Y on the controller opens it, and a text field
+// of an app does as it takes the keyboard (aequalyn-pad, which also moves on it and types). It
+// never takes the keyboard, so what it types goes to what has it (a Wi-Fi password, the Store's
+// search, a browser's address bar). It shows at the foot of the screen that has the keyboard:
+// the app's, where the apps are on a screen of their own. A click on a key types it too.
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import Quickshell.Hyprland
 import "root:/settings"
 
 Scope {
@@ -50,7 +53,13 @@ Scope {
 
     PanelWindow {
         visible: !!root.board.open
-        screen: Quickshell.screens.length ? Quickshell.screens[0] : null
+        // the screen with the keyboard (what it types into is there), else the first
+        screen: {
+            const all = Quickshell.screens
+            const name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""
+            for (let i = 0; i < all.length; i++) if (all[i].name === name) return all[i]
+            return all.length ? all[0] : null
+        }
         anchors.bottom: true
         margins.bottom: 24
         implicitWidth: Math.min(1100, (screen ? screen.width : 1280) - 48)
