@@ -57,7 +57,7 @@ Consequences for the shell:
 |---|---|---|---|
 | Bar / docks / launcher / notifications / lock / settings / store | yes | yes | yes |
 | Workspaces | per-monitor, r~N | per-output, persistent | global, numbered |
-| Window switcher (altscape) | yes | yes | yes (foreign toplevel) |
+| Window switcher (altscape) | 12 layouts, live previews | the same, icons for previews | the same, icons for previews, one "All windows" group |
 | Snap / tiling layouts | 38 layouts | scrollable columns | labwc native snap only |
 | Monitor config (Super + O) | live apply | live apply, kept in outputs.kdl | live apply (wlr-randr), set again at login |
 | Idle / lock | hypridle/hyprlock | swayidle/swaylock | swayidle/swaylock |
@@ -135,7 +135,7 @@ names; equivalents may differ on other distributions.
 
 - Keybinds are generated into `~/.config/labwc/rc.xml` by `aequalyn-labwc-apply`. The Keyboard shortcuts page lists every bind and can edit its keys, description and command through `plugins/keybinds/bin/keybinds-sync`; edits are kept in `~/.config/labwc/aequalyn/keybinds.json` and marked in `rc.xml` with `<!-- aequalyn: id="…" label="…" -->`.
 - Snap layouts plugin disabled (labwc has no column-width model).
-- Window switcher (altscape) uses `LabwcService` + `ToplevelManager`.
+- Window switcher (altscape) is the Hyprland one over `LabwcService` (foreign toplevel): its Shortcut setting picks the rc.xml keys (`aequalyn-labwc-apply`), Shift goes back and letting go of Alt picks (`bin/altscape-held` covers a quick tap). Quickshell captures single windows only through Hyprland, and labwc does not tell a window's workspace or place.
 - Monitor manager retargeted to `aequalyn-labwc-monitors` (`wlr-randr`).
 - Power menu logout falls back to `pkill labwc`.
 - Manual and settings compositor page updated for labwc.
