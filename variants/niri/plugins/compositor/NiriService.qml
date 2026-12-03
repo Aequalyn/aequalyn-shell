@@ -117,8 +117,54 @@ Singleton {
                 root.refreshWorkspaces()
             }
             break
+        // niri sends the full window list once (WindowsChanged) and then only
+        // what changed: keep the list and its focus flags current from those.
+        case "WindowOpenedOrChanged":
+            if (value && value.window && value.window.id !== undefined) {
+                const win = value.window
+                const list = (root.windows || []).filter(w => w.id !== win.id)
+                    .map(w => win.is_focused && w.is_focused ? Object.assign({}, w, { is_focused: false }) : w)
+                list.push(win)
+                root.windows = list
+                root.refreshFocus()
+            }
+            break
+        case "WindowClosed":
+            if (value && value.id !== undefined) {
+                root.windows = (root.windows || []).filter(w => w.id !== value.id)
+                root.refreshFocus()
+            }
+            break
         case "WindowFocusChanged":
+            if (value) {
+                const fid = value.id === null || value.id === undefined ? null : value.id
+                root.windows = (root.windows || []).map(w => (w.id === fid) !== !!w.is_focused
+                    ? Object.assign({}, w, { is_focused: w.id === fid }) : w)
+            }
             root.refreshFocus()
+            break
+        case "WindowFocusTimestampChanged":
+            if (value && value.id !== undefined)
+                root.windows = (root.windows || []).map(w => w.id === value.id
+                    ? Object.assign({}, w, { focus_timestamp: value.focus_timestamp }) : w)
+            break
+        case "WindowUrgencyChanged":
+            if (value && value.id !== undefined)
+                root.windows = (root.windows || []).map(w => w.id === value.id
+                    ? Object.assign({}, w, { is_urgent: !!value.urgent }) : w)
+            break
+        case "WindowLayoutsChanged":
+            if (value && Array.isArray(value.changes)) {
+                const lay = {}
+                for (const c of value.changes) if (Array.isArray(c) && c.length >= 2) lay[c[0]] = c[1]
+                root.windows = (root.windows || []).map(w => lay[w.id] !== undefined
+                    ? Object.assign({}, w, { layout: lay[w.id] }) : w)
+            }
+            break
+        case "WorkspaceActiveWindowChanged":
+            if (value && value.workspace_id !== undefined)
+                root.workspaces = (root.workspaces || []).map(w => w.id === value.workspace_id
+                    ? Object.assign({}, w, { active_window_id: value.active_window_id }) : w)
             break
         case "FocusedWindowChanged":
             root.refreshFocus()
