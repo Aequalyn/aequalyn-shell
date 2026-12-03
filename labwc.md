@@ -59,10 +59,10 @@ Consequences for the shell:
 | Workspaces | per-monitor, r~N | per-output, persistent | global, numbered |
 | Window switcher (altscape) | yes | yes | yes (foreign toplevel) |
 | Snap / tiling layouts | 38 layouts | scrollable columns | labwc native snap only |
-| Monitor config | live apply | static KDL + reload | wlr-randr + reload |
+| Monitor config (Super + O) | live apply | live apply, kept in outputs.kdl | live apply (wlr-randr), set again at login |
 | Idle / lock | hypridle/hyprlock | swayidle/swaylock | swayidle/swaylock |
 | Blur / opacity / rounding | compositor | painted fallback | painted fallback |
-| Cursor | hyprcursor | XCursor | XCursor |
+| Cursor (Plume) | hyprcursor, effects from the Hyprland socket | XCursor, effects from aequalyn-pointer (libinput + screencopy) | XCursor, effects from aequalyn-pointer (cursor capture); no auto-hide |
 | Keybinds | Lua | KDL | rc.xml |
 
 ## Required new glue (not yet implemented)
@@ -79,8 +79,8 @@ Consequences for the shell:
 
 ## Known gaps in the scaffold
 
-- `plugins/snap/Snap.qml`, `clipscape` and `plume` still call niri-specific
-  commands and are non-functional on labwc; they should be disabled or rewritten.
+- `plugins/snap/Snap.qml` and `clipscape` still call niri-specific commands and
+  are non-functional on labwc; they should be disabled or rewritten.
 - Workspace changes are watched through ext-workspace-v1; per-window workspace
   membership is still unknown (labwc's foreign-toplevel protocol has no
   workspace field), so `windows[].workspace_id` stays 0.

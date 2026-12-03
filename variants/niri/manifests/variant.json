@@ -9,7 +9,7 @@
   "packages": ["niri", "xwayland-satellite", "swaylock", "swayidle", "xdg-desktop-portal-gtk", "xdg-desktop-portal-gnome"],
   "capabilities": [
     "bar", "dock", "launcher", "notifications", "lock", "settings", "store",
-    "niri-workspaces", "column-arrangement", "keybinds", "monitor-config"
+    "niri-workspaces", "column-arrangement", "keybinds", "monitor-config", "monitor-live-apply", "plume-cursor"
   ],
   "themeContract": "theme-contract.json"
 }

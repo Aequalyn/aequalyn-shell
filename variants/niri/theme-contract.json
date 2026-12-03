@@ -27,7 +27,8 @@
     "version": true,
     "lock.plugin": true,
     "docks.urgency": true,
-    "keybinds": true
+    "keybinds": true,
+    "monitors.liveApply": true
   },
   "rejects": {
     "hyprland": "compositor-specific settings belong to the Hyprland variant only",
@@ -42,8 +43,7 @@
     "cursor.hyprcursor": "niri uses XCursor",
     "lock.designs": "hyprlock designs have no niri equivalent; the shell lock plugin is used",
     "lock.face": "hyprlock face unlock has no niri equivalent",
-    "power.hypridle": "hypridle is Hyprland-specific; swayidle is used",
-    "monitors.liveApply": "niri outputs are static KDL; a config reload is required"
+    "power.hypridle": "hypridle is Hyprland-specific; swayidle is used"
   },
   "fallbacks": {
     "barStyle.shape": "pill",

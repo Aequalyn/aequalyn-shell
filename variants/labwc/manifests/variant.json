@@ -9,7 +9,7 @@
   "packages": ["labwc", "swaylock", "swayidle", "xdg-desktop-portal-gtk", "xdg-desktop-portal-wlr", "wlr-randr", "libinput", "wtype"],
   "capabilities": [
     "bar", "dock", "launcher", "notifications", "lock", "settings", "store",
-    "workspaces", "window-snapping", "keybinds", "monitor-config"
+    "workspaces", "window-snapping", "keybinds", "monitor-config", "monitor-live-apply", "plume-cursor"
   ],
   "themeContract": "theme-contract.json"
 }

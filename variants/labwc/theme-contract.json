@@ -27,7 +27,8 @@
     "version": true,
     "lock.plugin": true,
     "docks.urgency": true,
-    "keybinds": true
+    "keybinds": true,
+    "monitors.liveApply": true
   },
   "rejects": {
     "hyprland": "compositor-specific settings belong to the Hyprland variant only",
@@ -41,8 +42,7 @@
     "cursor.hyprcursor": "labwc uses XCursor",
     "lock.designs": "hyprlock designs have no labwc equivalent; the shell lock plugin is used",
     "lock.face": "hyprlock face unlock has no labwc equivalent",
-    "power.hypridle": "hypridle is Hyprland-specific; swayidle is used",
-    "monitors.liveApply": "labwc outputs require a compositor reload"
+    "power.hypridle": "hypridle is Hyprland-specific; swayidle is used"
   },
   "fallbacks": {
     "barStyle.shape": "pill",
