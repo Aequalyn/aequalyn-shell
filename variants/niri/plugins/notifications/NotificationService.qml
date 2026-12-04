@@ -34,6 +34,14 @@ Singleton {
     property bool historyVisible: false
     property string historyMonitor: ""
     property string selectedId: ""
+    // the bar's bell: what arrived since the history or the bell's panel was last looked at
+    property real seenAt: 0
+    readonly property int unread: History.unread(root.history, root.seenAt)
+    function markSeen() {
+        if (root.unread === 0) return
+        root.seenAt = Date.now()
+        saveTimer.restart()
+    }
 
     function _historyText() {
         try {
@@ -43,6 +51,7 @@ Singleton {
 
     function _loadHistory(raw) {
         root.history = History.parseStore(raw)
+        root.seenAt = History.parseSeen(raw)
         root.historyReady = true
     }
 
@@ -52,6 +61,7 @@ Singleton {
                               && !notification.appName && !notification.image)) return
         const e = History.entry(notification, root._seqCounter++, suppressed === true)
         root.history = History.add(root.history, e)
+        if (root.historyVisible) root.seenAt = e.at
         saveTimer.restart()
     }
 
@@ -59,6 +69,7 @@ Singleton {
     function clearHistory() {
         root.history = []
         root.selectedId = ""
+        root.seenAt = Date.now()
         saveTimer.restart()
     }
     function removeHistoryEntry(id) {
@@ -75,6 +86,7 @@ Singleton {
     function openHistory(monitor) {
         root.historyMonitor = String(monitor || "")
         root.historyVisible = true
+        root.markSeen()
     }
     function closeHistory() { root.historyVisible = false; root.selectedId = "" }
     function toggleHistory() { if (root.historyVisible) root.closeHistory(); else root.openHistory() }
@@ -82,7 +94,7 @@ Singleton {
     Timer {
         id: saveTimer
         interval: 300
-        onTriggered: if (root.historyReady) historyFile.setText(History.serialize(root.history))
+        onTriggered: if (root.historyReady) historyFile.setText(History.serialize(root.history, root.seenAt))
     }
     Process {
         id: mkdir

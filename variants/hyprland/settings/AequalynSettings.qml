@@ -79,6 +79,7 @@ QtObject {
     property bool showScreenshot: true
     property bool showTitle: true
     property bool showCaffeine: true
+    property bool showNotifications: true
     property bool showAtelier: true
     property bool showLayouts: true
     property bool clockSeconds: false
@@ -359,7 +360,7 @@ QtObject {
     // regions and reorder them in Settings -> Top bar.
     property var barLeft: ["appsmenu", "workspaces", "layouts"]
     property var barCenter: ["clock", "media", "title"]
-    property var barRight: ["volume", "brightness", "cpu", "network", "bluetooth", "battery", "temperature", "caffeine", "tray", "power", "screenrecorder", "screenshot", "atelier", "plume", "altscape", "clipscape", "showcase", "glance", "barbutton", "settingsbutton"]
+    property var barRight: ["volume", "brightness", "cpu", "network", "bluetooth", "battery", "temperature", "caffeine", "notifications", "tray", "power", "screenrecorder", "screenshot", "atelier", "plume", "altscape", "clipscape", "showcase", "glance", "barbutton", "settingsbutton"]
 
     // Back-compat derived order (all regions concatenated).
     readonly property var pluginOrder: (barLeft || []).concat(barCenter || [], barRight || [])
@@ -379,6 +380,7 @@ QtObject {
         clipscape: "Clipscape (clipboard history)",
         showcase: "Showcase (desktop widgets)",
         caffeine: "Caffeine (idle inhibit)",
+        notifications: "Notifications",
         plume: "Cursor effects (Plume)",
         timer: "Timer", focus: "Focus", weather: "Weather", netspeed: "Network speed",
         altscape: "Window switcher",
@@ -403,6 +405,7 @@ QtObject {
         appsmenu: "showAppsMenu", settingsbutton: "showSettingsButton",
         clipscape: "showClipscape",
         caffeine: "showCaffeine",
+        notifications: "showNotifications",
         atelier: "showAtelier", layouts: "showLayouts"
     })
 
@@ -428,7 +431,7 @@ QtObject {
     function normalizeBarRegions() {
         const defaults = ["appsmenu", "clock", "workspaces", "media", "title", "volume",
             "brightness", "cpu", "network", "bluetooth", "battery",
-            "temperature", "caffeine", "tray", "power", "screenrecorder", "screenshot", "layouts", "atelier", "plume", "altscape", "clipscape", "showcase", "glance", "barbutton", "settingsbutton"]
+            "temperature", "caffeine", "notifications", "tray", "power", "screenrecorder", "screenshot", "layouts", "atelier", "plume", "altscape", "clipscape", "showcase", "glance", "barbutton", "settingsbutton"]
         // Keep every plugin visible in the settings arranger: regions grow to fit
         // instead of silently dropping extras. The bar sections scroll when a
         // region has more plugins than fits on screen.
@@ -630,6 +633,7 @@ QtObject {
                 showScreenshot: root.showScreenshot,
                 showTitle: root.showTitle,
                 showCaffeine: root.showCaffeine,
+                showNotifications: root.showNotifications,
                 showAtelier: root.showAtelier,
                 showLayouts: root.showLayouts,
                 clockSeconds: root.clockSeconds,
@@ -877,6 +881,7 @@ QtObject {
         root.showScreenshot = pick(a.showScreenshot, root.showScreenshot)
         root.showTitle = pick(a.showTitle, root.showTitle)
         root.showCaffeine = pick(a.showCaffeine, root.showCaffeine)
+        root.showNotifications = pick(a.showNotifications, root.showNotifications)
         root.showAtelier = pick(a.showAtelier, root.showAtelier)
         root.showLayouts = pick(a.showLayouts, root.showLayouts)
         // Bar layout: prefer region arrays; migrate legacy single pluginOrder.

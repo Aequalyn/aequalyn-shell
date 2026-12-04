@@ -34,6 +34,14 @@ ok(H.parseStore("not json").length === 0, "a bad file is treated as empty");
 ok(H.parseStore(JSON.stringify([{ body: "legacy array" }])).length === 1, "a bare array is accepted too");
 ok(/^\d\d:\d\d$/.test(H.timeLabel(Date.now())), "times are shown as HH:MM");
 
+// -- the bar's bell: what came since it was last looked at ------------------
+const old = [{ summary: "a", at: 1000 }, { summary: "b", at: 2000 }];
+ok(H.unread(old, 1500) === 1 && H.unread(old, 0) === 2 && H.unread([], 0) === 0, "unread counts what came after seenAt");
+ok(H.parseSeen(H.serialize(old, 1500)) === 1500, "seenAt round-trips through the file");
+ok(H.parseSeen(JSON.stringify({ version: 1, entries: old })) === 2000, "a log from before the bell starts as seen");
+ok(H.parseSeen("not json") === 0, "a bad file has nothing seen");
+ok(!("seenAt" in JSON.parse(H.serialize(old))), "no seenAt is written until there is one");
+
 // -- capture before dismissal, including DND -------------------------------
 const svc = read("plugins/notifications/NotificationService.qml");
 for (const marker of [
@@ -110,5 +118,24 @@ ok(quick.includes('glyph: "\\u{F009B}"; title: "Notifications"')
    && quick.includes("hasMore: true")
    && quick.includes("NotificationService.openHistory(name)"),
     "the quick panel's Notifications › opens the history panel");
+
+// -- the bell on the bar, with its own quick panel, in every session --------
+for (const v of ["hyprland", "niri", "labwc"]) {
+    const vr = f => fs.readFileSync(path.join(root, "variants", v, f), "utf8");
+    const W = load(path.join(root, "variants", v, "plugins/bar/widgets/Widgets.js"));
+    ok(W.fileFor("notifications") === "Notifications.qml" && W.pluginFor("notifications") === "notifications"
+       && W.quickDefault("notifications") === "left", v + ": the bell is a bar widget of the notifications plugin");
+    const bell = vr("plugins/bar/widgets/Notifications.qml");
+    ok(bell.includes("NotificationService.unread") && bell.includes("NotificationsQuick {")
+       && bell.includes('clickRole("notifications"'), v + ": the bell counts and opens its quick panel");
+    const bq = vr("plugins/bar/widgets/NotificationsQuick.qml");
+    ok(bq.includes("QuickPopup {") && bq.includes("NotificationService.markSeen()")
+       && bq.includes("NotificationService.openHistory(q.screenName)"), v + ": the bell's panel marks seen and opens the history");
+    ok(vr("plugins/notifications/NotificationService.qml").includes("History.serialize(root.history, root.seenAt)"),
+       v + ": seenAt is saved with the log");
+    const st = vr("settings/AequalynSettings.qml");
+    ok(st.includes('notifications: "showNotifications"') && st.includes('notifications: "Notifications"'),
+       v + ": the bell can be named and hidden on the Bar page");
+}
 
 console.log("notification-history: " + n + " checks passed");

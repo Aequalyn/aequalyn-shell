@@ -51,8 +51,29 @@ function parseStore(raw) {
     return normalize(d);
 }
 
-function serialize(list) {
-    return JSON.stringify({ version: VERSION, entries: list || [] }) + "\n";
+// seenAt: epoch ms up to which the person has looked (the bar's bell counts what came after)
+function serialize(list, seenAt) {
+    var out = { version: VERSION, entries: list || [] };
+    if (Number(seenAt) > 0) out.seenAt = Number(seenAt);
+    return JSON.stringify(out) + "\n";
+}
+
+function parseSeen(raw) {
+    var d = null;
+    try { d = JSON.parse(String(raw || "")); } catch (e) { return 0; }
+    if (d && !Array.isArray(d) && Number(d.seenAt) > 0) return Number(d.seenAt);
+    // a log saved before the bell counted: what is in it was there before, so it is seen
+    var all = normalize(d), last = 0;
+    for (var i = 0; i < all.length; i++) if (all[i].at > last) last = all[i].at;
+    return last;
+}
+
+// how many entries arrived after seenAt
+function unread(list, seenAt) {
+    var t = Number(seenAt) || 0, n = 0;
+    var all = Array.isArray(list) ? list : [];
+    for (var i = 0; i < all.length; i++) if (all[i] && Number(all[i].at) > t) n++;
+    return n;
 }
 
 function makeId(at, seq) {

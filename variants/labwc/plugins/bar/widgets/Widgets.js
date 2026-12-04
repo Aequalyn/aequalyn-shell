@@ -39,7 +39,8 @@ var files = {
     barbutton:      "BarButton.qml",
     clipscape:      "ClipscapeButton.qml",
     showcase:       "ShowcaseButton.qml",
-    glance:         "Glance.qml"
+    glance:         "Glance.qml",
+    notifications:  "Notifications.qml"
 };
 
 // the file for a widget id, or "" for an id the bar doesn't know (a hand-edited settings.json)
@@ -52,7 +53,8 @@ function fileFor(id) {
 var plugins = {
     media: "media", timer: "timer", focus: "focus", weather: "weather", netspeed: "netSpeed",
     plume: "plume", altscape: "altscape", atelier: "atelier", layouts: "atelier",
-    caffeine: "idleInhibitor", appsmenu: "appLauncher", power: "powerMenu", clipscape: "clipscape", showcase: "showcase"
+    caffeine: "idleInhibitor", appsmenu: "appLauncher", power: "powerMenu", clipscape: "clipscape", showcase: "showcase",
+    notifications: "notifications"
 };
 function pluginFor(id) { return Object.prototype.hasOwnProperty.call(plugins, id) ? plugins[id] : ""; }
 // the widgets of plugin `pid`, first the one put on the bar when it is turned on
@@ -68,6 +70,7 @@ var quick = {
     cpu: "left", temperature: "left", calendar: "left", screenshot: "right", screenrecorder: "right",
     clipscape: "right",
     showcase: "right",
-    glance: "left"
+    glance: "left",
+    notifications: "left"
 };
 function quickDefault(id) { return Object.prototype.hasOwnProperty.call(quick, id) ? quick[id] : "none"; }
