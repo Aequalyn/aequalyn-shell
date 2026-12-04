@@ -18,8 +18,8 @@ Row {
     // Tooltips are shown/hidden here so a click always dismisses them.
     function tip(item, on, text) {
         if (!bar) return
-        if (on) bar.showTooltip(item, text)
-        else bar.hideTooltip(item)
+        if (on && typeof bar.showTooltip === "function") bar.showTooltip(item, text)
+        else if (!on && typeof bar.hideTooltip === "function") bar.hideTooltip(item)
     }
 
     function can(action) {
