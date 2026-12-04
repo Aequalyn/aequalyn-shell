@@ -209,6 +209,12 @@ FloatingWindow {
     property bool drawer: false
     readonly property real dockWidth: win.narrow ? 0 : sidebarHost.width
     readonly property string sidebarSide: (win.app.prefs.sidebarSide || "left")
+    // the whole app mirrors: what sat on the left sits on the right and back,
+    // menus, options and entries included. the center column is untouched.
+    // sidebarSide "right" is the mirrored layout. Qt mirrors anchors, ordering
+    // and text for everything that does not place itself by raw x; those are
+    // handled by hand below and in the parts
+    readonly property bool mirrored: win.sidebarSide === "right"
 
     // swapping sides animates the sidebar; reload the listing once it settles so
     // the grid's cells re-flow instead of drifting
@@ -2181,7 +2187,7 @@ FloatingWindow {
             "hint": "Ctrl+B"
         }, {
             "id": "sidebarSide",
-            "label": p.sidebarSide === "right" ? "Move sidebar to left" : "Move sidebar to right",
+            "label": p.sidebarSide === "right" ? "Move sidebar to the right" : "Move sidebar to the left",
             "icon": "menu"
         }, {
             "id": "preview",
@@ -2682,8 +2688,10 @@ FloatingWindow {
             anchors.top: parent.top
             anchors.bottom: parent.bottom
             anchors.topMargin: Theme.dp(48)
-            anchors.left: win.sidebarSide === "right" ? undefined : parent.left
-            anchors.right: win.sidebarSide === "right" ? parent.right : undefined
+            // the left column; mirrored it moves to the right, its contents too
+            LayoutMirroring.enabled: win.mirrored
+            LayoutMirroring.childrenInherit: true
+            anchors.left: parent.left
             width: (win.narrow ? win.drawer : win.app.prefs.sidebar) ? Theme.dp(200) : 0
             visible: width > 0
             clip: true
@@ -2727,10 +2735,15 @@ FloatingWindow {
             anchors.top: parent.top
             height: Theme.dp(48)
 
+            // the bar's options mirror too
+            LayoutMirroring.enabled: win.mirrored
+            LayoutMirroring.childrenInherit: true
+
             Row {
                 id: navs
 
-                x: Theme.dp(12)
+                anchors.left: parent.left
+                anchors.leftMargin: Theme.dp(12)
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.dp(2)
 
@@ -2957,8 +2970,8 @@ FloatingWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: bar.bottom
-            anchors.leftMargin: Math.max(Theme.dp(12), win.dockWidth)
-            anchors.rightMargin: Theme.dp(12)
+            anchors.leftMargin: (win.mirrored ? Theme.dp(12) : Math.max(Theme.dp(12), win.dockWidth))
+            anchors.rightMargin: (win.mirrored ? Math.max(Theme.dp(12), win.dockWidth) : Theme.dp(12))
             height: !win.choosing || win.tabs.length > 1 ? Theme.dp(32) : 0
             visible: height > 0
             clip: true
@@ -3527,6 +3540,8 @@ FloatingWindow {
             property string slot: "folder"
             property string tint: ""
 
+            LayoutMirroring.enabled: win.mirrored
+            LayoutMirroring.childrenInherit: true
             x: -10000
             width: Math.min(Theme.dp(240), Math.ceil(cardMetrics.advanceWidth) + Theme.dp(60))
             height: Theme.dp(40)
@@ -3573,24 +3588,29 @@ FloatingWindow {
             win: win
             anchors.top: tabStrip.bottom
             anchors.bottom: parent.bottom
+            // the right column; mirrored it moves to the left, its contents too
+            LayoutMirroring.enabled: win.mirrored
+            LayoutMirroring.childrenInherit: true
             anchors.right: parent.right
-            anchors.rightMargin: win.sidebarSide === "right" ? Math.max(Theme.dp(12), win.dockWidth + Theme.dp(12)) : Theme.dp(12)
+            anchors.rightMargin: Theme.dp(12)
             anchors.bottomMargin: Theme.dp(12) + (win.choosing ? chooserBar.height : 0)
             width: Math.max(0, win.previewW - Theme.dp(12))
             visible: width > 0.5
             clip: true
         }
 
-        // the folder, in aequalyn's floating pane
+        // the folder, in aequalyn's floating pane. the center column: it stays
+        // exactly where it is, mirrored or not, its contents untouched
         Rectangle {
             id: content
 
+            // the center column is never mirrored; its margins are worked out by hand
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: tabStrip.bottom
             anchors.bottom: parent.bottom
-            anchors.leftMargin: win.sidebarSide === "right" ? Theme.dp(12) : Math.max(Theme.dp(12), win.dockWidth)
-            anchors.rightMargin: win.sidebarSide === "right" ? Math.max(Theme.dp(12), win.dockWidth) + win.previewW : Theme.dp(12) + win.previewW
+            anchors.leftMargin: (win.mirrored ? win.previewW + Theme.dp(12) : Math.max(Theme.dp(12), win.dockWidth))
+            anchors.rightMargin: (win.mirrored ? Math.max(Theme.dp(12), win.dockWidth) : win.previewW + Theme.dp(12))
             anchors.bottomMargin: Theme.dp(12) + (win.choosing ? chooserBar.height : 0)
             color: Theme.bg
             radius: 10
@@ -3636,6 +3656,10 @@ FloatingWindow {
             anchors.rightMargin: Theme.dp(12)
             height: win.choosing ? Theme.dp(48) : 0
             visible: win.choosing
+
+            // the dialog bar's options mirror too; Qt swaps the margins with them
+            LayoutMirroring.enabled: win.mirrored
+            LayoutMirroring.childrenInherit: true
 
             Row {
                 anchors.left: parent.left
@@ -3748,6 +3772,7 @@ FloatingWindow {
         Snackbar {
             id: snack
 
+            mirrored: win.mirrored
             onActed: (payload) => {
                 if (payload)
                     win.app.undoEntry(payload);
@@ -3758,6 +3783,9 @@ FloatingWindow {
         FmMenu {
             id: menu
 
+            // every menu mirrors too
+            LayoutMirroring.enabled: win.mirrored
+            LayoutMirroring.childrenInherit: true
             z: 1000
             onShownChanged: {
                 if (!menu.shown && !dialog.shown && !server.shown)
@@ -3769,6 +3797,8 @@ FloatingWindow {
         FmDialog {
             id: dialog
 
+            LayoutMirroring.enabled: win.mirrored
+            LayoutMirroring.childrenInherit: true
             z: 500
             onShownChanged: {
                 if (!dialog.shown && !server.shown)
@@ -3780,6 +3810,8 @@ FloatingWindow {
         ServerDialog {
             id: server
 
+            LayoutMirroring.enabled: win.mirrored
+            LayoutMirroring.childrenInherit: true
             z: 510
             app: win.app
             win: win
@@ -3855,5 +3887,4 @@ FloatingWindow {
             Qt.quit();
         })
     }
-
 }

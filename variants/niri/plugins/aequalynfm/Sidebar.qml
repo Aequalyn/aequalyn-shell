@@ -382,7 +382,8 @@ Item {
             PlaceGlyph {
                 id: rowIcon
 
-                x: Theme.dp(14)
+                anchors.left: parent.left
+                anchors.leftMargin: Theme.dp(14)
                 anchors.verticalCenter: parent.verticalCenter
                 size: Theme.dp(22)
                 slot: place.slot

@@ -9,6 +9,8 @@ Rectangle {
     property string action: ""
     property var payload: null
     property bool shown: false
+    // mirror contents when the app is mirrored
+    property bool mirrored: false
 
     signal acted(var payload)
 
@@ -21,6 +23,8 @@ Rectangle {
     }
 
     anchors.horizontalCenter: parent.horizontalCenter
+    LayoutMirroring.enabled: snack.mirrored
+    LayoutMirroring.childrenInherit: true
     y: snack.shown ? parent.height - height - Theme.dp(20) : parent.height + Theme.dp(8)
     width: Math.min(parent.width - Theme.dp(48), row.implicitWidth + Theme.dp(36))
     height: Theme.dp(36)
