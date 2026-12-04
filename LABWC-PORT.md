@@ -1,7 +1,8 @@
 # Porting the Aequalyn shell to labwc
 
-This document is the design for a third variant, `variants/labwc/`, alongside
-`variants/hyprland/` and `variants/niri/`. It follows the rules in `PORTING.md`:
+This document records the third variant, `variants/labwc/`, alongside
+`variants/hyprland/` and `variants/niri/`: why it differs, what it can and cannot show, and
+what it needs. It began as the port's design; the sections below describe it as it ships. It follows the rules in `PORTING.md`:
 a variant is a full, standalone tree; no patch generator, no compositor
 branches inside shared files, no imports from another variant.
 
@@ -65,34 +66,37 @@ Consequences for the shell:
 | Cursor (Plume) | hyprcursor, effects from the Hyprland socket | XCursor, effects from aequalyn-pointer (libinput + screencopy) | XCursor, effects from aequalyn-pointer (cursor capture); no auto-hide |
 | Keybinds | Lua | KDL | rc.xml |
 
-## Required new glue (not yet implemented)
+## Status
 
-1. `aequalyn-labwc-apply` — generate `~/.config/labwc/rc.xml` fragments
-   (keybinds, margins, theme) and `~/.config/labwc/aequalyn/colors` from the
-   resolved theme; validate with `labwc --reconfigure`.
-2. `aequalyn-idle-labwc` — write `swayidle` config from power settings.
-3. `aequalyn-labwc-keys` — generate the `<keybind>` block from Aequalyn's
-   keybind catalogue into `rc.xml`.
-4. An ext-workspace-v1 bridge (`aequalyn-labwc-workspaces`) so the shell can
-   read and activate labwc workspaces without simulated keys.
-5. Monitor page using `wlr-randr` instead of compositor IPC.
+The variant ships in every install, with its own login entry, **Aequalyn (labwc)**
+(`/usr/share/wayland-sessions/aequalyn-labwc.desktop`), and its own shell in
+`~/.config/quickshell-labwc`, started by `aequalyn-shell-labwc` under the one watchdog. The
+glue it needed is in aequalyn's `variants/labwc/bin/`:
 
-## Known gaps in the scaffold
+| Helper | What it does |
+|---|---|
+| `aequalyn-labwc-apply` | writes `~/.config/labwc/rc.xml` from `settings.json`: keys, snapping, margins, the window switcher's shortcut |
+| `aequalyn-labwc-binds` | lists and edits the keybinds (the Keyboard shortcuts page) |
+| `aequalyn-labwc-theme` | window decorations from the palette (`themerc-override`), and the control center's editor |
+| `aequalyn-labwc-workspaces` | reads and switches labwc's workspaces over ext-workspace-v1 (no simulated keys) |
+| `aequalyn-labwc-workspace` | next / previous, for scrolling, the keys and the gestures |
+| `aequalyn-labwc-monitors` | the screens through `wlr-randr`, for Screens (`Super + O`), set again at login |
+| `aequalyn-labwc-cursor` | the pointer theme and size (Plume) |
+| `aequalyn-idle-labwc` | swayidle from Lock and sleep's timeouts |
+| `aequalyn-gestures` | three-finger swipes between workspaces (libinput) |
+| `aequalyn-pointer` | the pointer's position for Plume's effects, through cursor capture |
 
-- `plugins/snap/Snap.qml` and `clipscape` still call niri-specific commands and
-  are non-functional on labwc; they should be disabled or rewritten.
-- Workspace changes are watched through ext-workspace-v1; per-window workspace
-  membership is still unknown (labwc's foreign-toplevel protocol has no
-  workspace field), so `windows[].workspace_id` stays 0.
-- No labwc session entry / wrapper / autostart yet (`aequalyn-labwc.desktop`,
-  `aequalyn-shell-labwc`).
+What labwc does not offer, and so the variant does without:
 
-## Next steps
-
-1. Build the apply/idle/keys helpers.
-2. Add a labwc session entry and autostart.
-3. Wire `dev/build.sh` (done) and test `dev/check.sh labwc`.
-4. Decide which of the 38 layouts and snap features are in scope for labwc.
+- **Tiling layouts**: labwc snaps windows to edges and corners; Aequalyn's layouts and the Snap
+  plugin (which needs a column model) are off. `plugins/snap/` still holds niri calls and is
+  never loaded here.
+- **A window's workspace and place**: labwc's foreign-toplevel protocol has neither, so the
+  window switcher groups every window together and `windows[].workspace_id` stays 0.
+- **Pictures of windows**: Quickshell captures single windows only through Hyprland, so the
+  window switcher shows the apps' icons.
+- **Compositor blur and per-window opacity**: the shell paints its own surfaces instead.
+- **Hiding the pointer** when it is still: Plume's auto-hide is not available.
 
 ## Requirements
 
@@ -131,7 +135,7 @@ names; equivalents may differ on other distributions.
 - `QS_CONFIG_PATH=$AEQUALYN_QS_CONFIG`
 - `XDG_CURRENT_DESKTOP=labwc`
 
-## Porting progress (continued)
+## Notes on the details
 
 - Keybinds are generated into `~/.config/labwc/rc.xml` by `aequalyn-labwc-apply`. The Keyboard shortcuts page lists every bind and can edit its keys, description and command through `plugins/keybinds/bin/keybinds-sync`; edits are kept in `~/.config/labwc/aequalyn/keybinds.json` and marked in `rc.xml` with `<!-- aequalyn: id="…" label="…" -->`.
 - Snap layouts plugin disabled (labwc has no column-width model).

@@ -1,6 +1,7 @@
 # aequalyn-shell
 
-The Aequalyn desktop, written in QML for [Quickshell](https://quickshell.org) on Hyprland:
+The Aequalyn desktop, written in QML for [Quickshell](https://quickshell.org) on Hyprland, niri
+and labwc:
 the bar, up to 16 docks, the control center, the Store, the lock screen, launchers,
 notifications, Aequalyn FM, Showcase desktop widgets and more than forty plugins, each on or
 off at once.
@@ -10,13 +11,14 @@ off at once.
 Installed to `~/.config/quickshell` by [aequalyn](https://github.com/Aequalyn/aequalyn)'s
 `install.sh`, which also provides the `aequalyn-*` commands the shell calls.
 
-## Two compositor variants
+## Three compositor variants
 
-The shell ships two standalone trees: `variants/hyprland/` and `variants/niri/`.
-They are authored separately — there is no patch step and no runtime `if compositor`
-branching inside a variant. Both are installed side by side at
-`~/.config/quickshell` and `~/.config/quickshell-niri`; the SDDM session entry
-chooses which one QuickShell loads.
+The shell ships three standalone trees: `variants/hyprland/`, `variants/niri/` and
+`variants/labwc/`. They are authored separately — there is no patch step and no runtime
+`if compositor` branching inside a variant. All three are installed side by side at
+`~/.config/quickshell`, `~/.config/quickshell-niri` and `~/.config/quickshell-labwc`; the
+login screen's session entry (Aequalyn, Aequalyn (niri), Aequalyn (labwc)) chooses which one
+QuickShell loads. Aequalyn Gaming runs the Hyprland tree, showing only its console.
 
 User preferences (theme, wallpaper, bar style, dock, plugins) are shared in
 `~/.config/aequalyn/settings.json`. Before a session starts,
@@ -25,7 +27,9 @@ User preferences (theme, wallpaper, bar style, dock, plugins) are shared in
 and validates the generated compositor config (rolling back to the last good set
 on failure). A read-only shared view is written to `~/.config/aequalyn/user.json`.
 
-See `PORTING.md` before changing a compositor-facing file.
+See `PORTING.md` before changing a compositor-facing file, and `LABWC-PORT.md` for what labwc
+can and cannot do. What each session is like to use is in aequalyn's
+[docs/sessions.md](https://github.com/Aequalyn/aequalyn/blob/main/docs/sessions.md).
 
 ## Control center
 
@@ -67,6 +71,8 @@ The bar is painted behind its widgets and the docks are painted by the same engi
 (`style/`), so they can wear one look or each their own. The bar has 58 looks and a dock 32,
 in five families (Calm, Isles, Pebbles, Glow, Crafted); 8 ensembles dress the bar and every
 dock in one click. Most widgets open a quick panel under them, on the click you choose.
+The bell counts the notifications that came since you last looked and opens the latest in
+its own quick panel, with Do not disturb and the whole history.
 Right-click any dock for its settings.
 
 | Battery | Clipboard |
@@ -238,8 +244,12 @@ during the run; see [tests/live/README.md](tests/live/README.md).
 ## Run from a checkout
 
 ```sh
-qs -p .            # or: ln -s "$PWD" ~/.config/quickshell && qs -n -d
+dev/run.sh hyprland        # or niri, labwc: runs that variant's tree straight from the checkout
+dev/build.sh hyprland      # builds it into ~/.config/quickshell (niri: -niri, labwc: -labwc)
 ```
+
+On a running Aequalyn desktop, restart the installed shell with `aequalyn-watchdog restart shell`
+rather than starting a second one.
 
 ## Credits
 
@@ -255,5 +265,6 @@ See [LICENSE](LICENSE) for the full text.
 - `SECURITY.md` — security model and concerns.
 - `SKILL.md` — development/install skill reference.
 - `PLUGINS.md` — how a plugin is made; `plugins.md` — how they are loaded.
+- `PORTING.md` — keeping the three variants in step; `LABWC-PORT.md` — the labwc variant.
 - `THEMES.md` — how the shell takes a theme.
 - `tools/watchdog/README.md` — the supervisor and the sandbox.
