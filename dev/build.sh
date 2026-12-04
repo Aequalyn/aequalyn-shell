@@ -2,10 +2,10 @@
 # Build an installed shell config from a variant tree. Copy only — no patching,
 # no generated overlays, no path rewriting. The variant tree is the source.
 #
-# Usage: dev/build.sh <hyprland|niri> [destination]
+# Usage: dev/build.sh <hyprland|niri|labwc> [destination]
 set -euo pipefail
 SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
-VARIANT=${1:?usage: build.sh <hyprland|niri> [destination]}
+VARIANT=${1:?usage: build.sh <hyprland|niri|labwc> [destination]}
 [[ $VARIANT == hyprland || $VARIANT == niri || $VARIANT == labwc ]] || { echo "unknown variant: $VARIANT" >&2; exit 2; }
 [[ -f "$SRC/variants/$VARIANT/theme-contract.json" ]] || { echo "variant has no theme contract" >&2; exit 2; }
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Load a variant for a few seconds to catch QML/config errors without leaving a
-# shell running. Usage: dev/check.sh [hyprland|niri] [seconds]
+# shell running. Usage: dev/check.sh [hyprland|niri|labwc] [seconds]
 set -euo pipefail
 SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 VARIANT=${1:-hyprland}

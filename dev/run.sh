@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run a variant shell directly. Usage: dev/run.sh [hyprland|niri]
+# Run a variant shell directly. Usage: dev/run.sh [hyprland|niri|labwc]
 set -euo pipefail
 SRC=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 VARIANT=${1:-hyprland}
