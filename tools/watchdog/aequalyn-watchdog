@@ -1626,9 +1626,12 @@ class Supervisor:
                 # the shell unit is one process: an in-process built-in names
                 # itself, and that is trusted the same way all shell code is
                 plugin_id = claim
-                if not plugin_id or not builtin_root_actions().get(plugin_id):
+                # a built-in names itself; an in-process Store plugin may too:
+                # root_actions_of() reads the Store manifest first, then Plugins.js.
+                # Trusted like all shell code; the command stays pinned by the manifest.
+                if not plugin_id or not root_actions_of(plugin_id):
                     self.esc_reply(conn, {"ok": False,
-                        "error": "no built-in declares root actions"})
+                        "error": "no plugin declares root actions"})
                     return
             actions = root_actions_of(plugin_id)
             act = next((a for a in actions if a["id"] == action_id), None)

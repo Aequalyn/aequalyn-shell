@@ -138,6 +138,14 @@ The gate is the only door, and it has three locks on it, in this order:
    window; the installer and Store packages always ask. The run and its exit
    code are logged.
 
+An in-process plugin is part of the shell unit, so the kernel cannot name
+it: it says who it is with `--as <plugin-id>` (a sandboxed plugin is pinned
+by its process instead and never needs it). That claim is trusted the same
+way all shell code is, and the pinned command still comes from the manifest:
+the supervisor resolves `<plugin-id>` against the Store's `plugin.json`
+first and against `Plugins.js` second, so a Store plugin installed under
+`~/.local/share/aequalyn/plugins/<id>` can ride the same gate as a built-in.
+
 A request belongs to whoever made it, not to one window. A shell that is starting
 is waited for, one that is restarted is asked again, and a request whose asker is
 gone, or that nobody answered, is taken back with its window. A plugin has one
