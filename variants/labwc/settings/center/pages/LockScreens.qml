@@ -324,7 +324,7 @@ CcPage {
     // ---- the theme's colours ---------------------------------------------
     CcToggle {
         title: "Use my theme's colours"
-        sub: "The Aequalyn login screens take the colours of the theme you pick, and change with it. Aequalyn Dawn, the light one, follows light themes only. One login screen serves everyone on this computer."
+        sub: "The Aequalyn login screens take the colours of the theme you pick, and change with it. One login screen serves everyone on this computer."
         checked: page.themeColors
         onToggled: v => page.setThemeColors(v)
     }
