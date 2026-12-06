@@ -226,13 +226,15 @@ the others) as it is, with no patching; the installer and `aequalyn-update` buil
 The Store's **Web apps** page turns a website into a window of its own: it appears in the
 launcher, gets an icon, and has a `Super + Shift + <letter>` shortcut.
 
-- The chosen browser opens them. Chromium-based browsers use `--app=URL`, so each
-  one is a clean window with the site's own title bar. Firefox-based browsers use
-  a separate profile per app with the navigation and tab bars hidden, so the
-  window reads as an app too. Pick the browser in the same page; it can be
-  changed at any time and the shortcuts keep working.
+- Each web app opens in the browser you pick for it (any installed one), or in the
+  default browser chosen on the same page. Chromium-based browsers use `--app=URL`
+  in the browser's own profile, so each one is a clean window with the site's own
+  title bar, signed in like the browser, and still its own dock icon. Firefox-based
+  browsers use a separate profile per app with the navigation and tab bars hidden,
+  so the window reads as an app too. Either browser can be changed at any time and
+  the shortcuts keep working.
 - Add or remove apps from the same page, or with the `aequalyn-webapp` command
-  (`list`, `add`, `remove`, `set-browser`, `seed`). State lives in
+  (`list`, `add`, `remove`, `set-browser`, `set-app-browser`, `seed`). State lives in
   `~/.config/aequalyn/webapps.json`; launchers are written to
   `~/.local/share/applications/aequalyn-webapp-<slug>.desktop` and the shortcuts
   to `~/.config/hypr/webapps.lua`.

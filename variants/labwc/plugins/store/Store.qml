@@ -1272,6 +1272,19 @@ Scope {
     // the web app whose category is being changed, and the category being renamed
     property var categoryTarget: null
     property string renamingCategory: ""
+    // the web app whose browser is being changed, the browser a new one gets ("" is the
+    // default browser) and the default's name
+    property var browserTarget: null
+    property string webAddBrowser: ""
+    property string webDefaultLabel: ""
+    readonly property var webInstalledBrowsers: root.webBrowsers.filter(b => b.id !== "auto" && b.available)
+    function setAppBrowser(bid) {
+        const app = root.browserTarget;
+        if (!app) return;
+        root.browserTarget = null;
+        root.runCmd("Changing the browser of " + app.name,
+                    ["aequalyn-webapp", "set-app-browser", app.slug, bid || "default"]);
+    }
     function setWebCategory(cat) {
         const app = root.categoryTarget;
         if (!app) return;
@@ -1320,6 +1333,7 @@ Scope {
                     root.webapps = j.apps || [];
                     root.webBrowsers = j.browsers || [];
                     root.webBrowser = j.browser || "auto";
+                    root.webDefaultLabel = j.resolvedLabel || "";
                 } catch (e) { root.webapps = []; }
             }
         }
@@ -2174,6 +2188,7 @@ Scope {
         signal openRequested()
         signal removeRequested()
         signal categoryRequested()
+        signal browserRequested()
         radius: 6
         color: root.theme.bgBase
         border.width: 1
@@ -2219,6 +2234,24 @@ Scope {
                 font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
                 horizontalAlignment: Text.AlignHCenter
                 elide: Text.ElideMiddle
+            }
+            // a web app's browser: click to pick another
+            Text {
+                visible: card.isWeb
+                Layout.fillWidth: true
+                text: "in " + (modelData.resolvedBrowserLabel || "browser")
+                color: cardBrowserMouse.containsMouse ? root.theme.accentPrimary : root.theme.textMuted
+                font.family: root.sans; font.pixelSize: 11
+                horizontalAlignment: Text.AlignHCenter
+                elide: Text.ElideRight
+                MouseArea {
+                    id: cardBrowserMouse
+                    anchors.fill: parent
+                    hoverEnabled: true
+                    enabled: !root.busy
+                    cursorShape: Qt.PointingHandCursor
+                    onClicked: card.browserRequested()
+                }
             }
             Item { Layout.fillHeight: true }
             RowLayout {
@@ -3718,6 +3751,11 @@ Scope {
                                                     onClicked: root.categoryTarget = wrow.modelData
                                                 }
                                                 Btn {
+                                                    text: wrow.modelData.resolvedBrowserLabel || "Browser"
+                                                    enabled: !root.busy
+                                                    onClicked: root.browserTarget = wrow.modelData
+                                                }
+                                                Btn {
                                                     text: "Open"
                                                     primary: true
                                                     onClicked: Quickshell.execDetached(["aequalyn-webapp", "launch", wrow.modelData.slug])
@@ -3752,6 +3790,7 @@ Scope {
                                                     onOpenRequested: Quickshell.execDetached(["aequalyn-webapp", "launch", modelData.slug])
                                                     onRemoveRequested: root.runCmd("Removing " + modelData.name, ["aequalyn-webapp", "remove", "--slug", modelData.slug])
                                                     onCategoryRequested: root.categoryTarget = modelData
+                                                    onBrowserRequested: root.browserTarget = modelData
                                                 }
                                             }
                                             Repeater {
@@ -3810,6 +3849,32 @@ Scope {
                                         }
                                     }
                                     Btn { text: "Close"; onClicked: root.categoryTarget = null }
+                                }
+                                Box {
+                                    visible: root.section === "web" && root.browserTarget !== null
+                                    title: "Browser for " + (root.browserTarget ? root.browserTarget.name : "")
+                                    hint: "Any installed browser. A Chromium-based one shares its sign-ins with the web app, which still keeps its own window and dock icon."
+                                    Flow {
+                                        Layout.fillWidth: true
+                                        spacing: 6
+                                        Btn {
+                                            text: "Default" + (root.webDefaultLabel ? " (" + root.webDefaultLabel + ")" : "")
+                                            primary: root.browserTarget && !root.browserTarget.browser
+                                            enabled: !root.busy
+                                            onClicked: root.setAppBrowser("")
+                                        }
+                                        Repeater {
+                                            model: root.webInstalledBrowsers
+                                            delegate: Btn {
+                                                required property var modelData
+                                                text: modelData.label
+                                                primary: root.browserTarget && root.browserTarget.browser === modelData.id
+                                                enabled: !root.busy
+                                                onClicked: root.setAppBrowser(modelData.id)
+                                            }
+                                        }
+                                    }
+                                    Btn { text: "Close"; onClicked: root.browserTarget = null }
                                 }
                                 Box {
                                     visible: root.section === "web"
@@ -3919,12 +3984,32 @@ Scope {
                                 Box {
                                     visible: root.section === "web"
                                     title: "Add a web app"
-                                    hint: "Name it as it should appear in the launcher, then the address, and a category if you like. Use one of the names in Categories below, or leave it empty. The icon comes from the site when it can."
+                                    hint: "Name it as it should appear in the launcher, then the address, and a category if you like. Use one of the names in Categories below, or leave it empty. Then the browser it opens in. The icon comes from the site when it can."
                                     RowLayout {
                                         spacing: 8
                                         Field { id: webName; placeholder: "Reddit" }
                                         Field { id: webUrl; placeholder: "https://www.reddit.com/" }
                                         Field { id: webCat; Layout.preferredWidth: 170; Layout.fillWidth: false; placeholder: "category (optional)" }
+                                    }
+                                    Flow {
+                                        Layout.fillWidth: true
+                                        spacing: 6
+                                        Btn {
+                                            text: "Default browser" + (root.webDefaultLabel ? " (" + root.webDefaultLabel + ")" : "")
+                                            primary: root.webAddBrowser === ""
+                                            implicitHeight: 26
+                                            onClicked: root.webAddBrowser = ""
+                                        }
+                                        Repeater {
+                                            model: root.section === "web" ? root.webInstalledBrowsers : []
+                                            delegate: Btn {
+                                                required property var modelData
+                                                text: modelData.label
+                                                primary: root.webAddBrowser === modelData.id
+                                                implicitHeight: 26
+                                                onClicked: root.webAddBrowser = modelData.id
+                                            }
+                                        }
                                     }
                                     Btn {
                                         text: "Add"
@@ -3934,15 +4019,16 @@ Scope {
                                             const cat = webCat.text.trim();
                                             root.runCmd("Adding " + webName.text.trim(),
                                                         ["aequalyn-webapp", "add", "--name", webName.text.trim(),
-                                                         "--url", webUrl.text.trim()].concat(cat !== "" ? ["--category", cat] : []));
-                                            webName.text = ""; webUrl.text = ""; webCat.text = "";
+                                                         "--url", webUrl.text.trim()].concat(cat !== "" ? ["--category", cat] : [])
+                                                            .concat(root.webAddBrowser !== "" ? ["--browser", root.webAddBrowser] : []));
+                                            webName.text = ""; webUrl.text = ""; webCat.text = ""; root.webAddBrowser = "";
                                         }
                                     }
                                 }
                                 Box {
                                     visible: root.section === "web"
-                                    title: "Browser"
-                                    hint: "Chromium-based browsers open a web app as its own app window. Firefox-based browsers use a separate profile with the browser chrome hidden, so the window reads as an app too."
+                                    title: "Default browser"
+                                    hint: "For every web app without a browser of its own. Chromium-based browsers open a web app as its own app window, signed in like the browser itself. Firefox-based browsers use a separate profile per web app with the browser chrome hidden, so the window reads as an app too."
                                     Flow {
                                         Layout.fillWidth: true
                                         spacing: 8
