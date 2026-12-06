@@ -3842,7 +3842,7 @@ Scope {
                                 Box {
                                     visible: root.section === "web" && root.browserTarget !== null
                                     title: "Browser for " + (root.browserTarget ? root.browserTarget.name : "")
-                                    hint: "Any installed browser. A Chromium-based one shares its sign-ins with the web app, which still keeps its own window and dock icon."
+                                    hint: "Any installed browser. The web app shares that browser's sessions and cookies. A Chromium-based one gives it its own window and dock icon; a Firefox-based one opens it as one of its own windows."
                                     Flow {
                                         Layout.fillWidth: true
                                         spacing: 6
@@ -4017,7 +4017,7 @@ Scope {
                                 Box {
                                     visible: root.section === "web"
                                     title: "Default browser"
-                                    hint: "For every web app without a browser of its own. Chromium-based browsers open a web app as its own app window, signed in like the browser itself. Firefox-based browsers use a separate profile per web app with the browser chrome hidden, so the window reads as an app too."
+                                    hint: "For every web app without a browser of its own. Every browser opens a web app signed in like the browser itself, with its sessions and cookies. Chromium-based browsers give it its own app window and dock icon; Firefox-based browsers, which have no app mode on Linux, open it as one of their own windows."
                                     Flow {
                                         Layout.fillWidth: true
                                         spacing: 8
