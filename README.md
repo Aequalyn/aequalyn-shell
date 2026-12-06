@@ -199,17 +199,27 @@ expect out of process — is in [`tools/watchdog/README.md`](tools/watchdog/READ
 ## Layout
 
 ```
-shell.qml          entry point, shares the palette as ts.theme
-Plugins.js         every plugin; PluginInfo.js what its card says; PluginManager.qml loads them
-plugins/           one folder a plugin: bar/ (Bar.qml, BarSlot.qml, widgets/, quick/), docks/,
-                   atelier/, store/, lock/, aequalynfm/, showcase/, media/, kit/ (shared parts) ...
-settings/          AequalynSettings.qml (settings.json), UserPlugins.qml (the Store's plugins),
-                   ControlCenter.qml and center/ (its parts Cc*.qml and pages/)
-style/             the painter shared by bar and docks, AequalynLooks.js (looks, ensembles)
-theme-switcher/    Theme.qml: the colours of the current theme
-tools/             the watchdog, and generators
-tests/             node tests
+variants/          one complete shell a session, written separately (see PORTING.md):
+  hyprland/          the Hyprland shell; niri/ and labwc/ are laid out the same (niri adds config/)
+    shell.qml          entry point, shares the palette as ts.theme
+    Plugins.js         every plugin; PluginInfo.js what its card says; PluginManager.qml loads them
+    plugins/           one folder a plugin: bar/ (Bar.qml, BarSlot.qml, widgets/, quick/), docks/,
+                       atelier/, store/, lock/, aequalynfm/, showcase/, media/, kit/ (shared parts) ...
+    settings/          AequalynSettings.qml (settings.json), UserPlugins.qml (the Store's plugins),
+                       ControlCenter.qml and center/ (its parts Cc*.qml and pages/)
+    style/             the painter shared by bar and docks, AequalynLooks.js (looks, ensembles)
+    theme-switcher/    Theme.qml: the colours of the current theme
+    manifests/         variant.json: what this session's shell can do
+    theme-contract.json  the shared settings this session accepts or rejects
+common/            assets and screenshots every variant shares
+default/           the aequalyn-shell skill given to the user's AI coding agents
+dev/               run.sh, build.sh and check.sh for a checkout
+tools/             the watchdog, Wi-Fi helpers and generators, copied into every variant
+tests/             node tests, run against every variant
 ```
+
+`dev/build.sh <variant>` copies a variant into `~/.config/quickshell` (`-niri`, `-labwc` for
+the others) as it is, with no patching; the installer and `aequalyn-update` build all three.
 
 ## Web apps
 

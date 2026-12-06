@@ -14,6 +14,8 @@ components. Run `aequalyn-shell-restart` (or restart `qs`) after editing QML.
 
 ## Layout
 
+Paths below are inside a variant tree: `variants/hyprland/`, `variants/niri/` or `variants/labwc/` (see `PORTING.md`).
+
 - First-party plugins live under `plugins/` (bar widgets, docks, themes-and-wallpapers picker, settings, app launcher, store, etc.).
 - Bar widgets: `plugins/bar/widgets/`. The bar is per-screen (`Variants` over `Quickshell.screens`); widgets receive `bar` (the shared root Scope) and, where needed, `screen`.
 - Settings pages: `settings/center/pages/`. Persistent state: `~/.config/aequalyn/settings.json` via `AequalynSettings`.
@@ -76,7 +78,7 @@ components. Run `aequalyn-shell-restart` (or restart `qs`) after editing QML.
 
 ## Testing
 
-- Quickshell config load check: `timeout 8 quickshell -p ./shell.qml`.
+- Quickshell config load check: `for v in hyprland niri labwc; do timeout 8 quickshell -p "variants/$v/shell.qml"; done`.
 - Layout tests in `aequalyn` repo (`tests/`).
 - Shell tests: `for t in tests/*.test.js; do node "$t"; done`; a fault on purpose: `aequalyn-watchdog test <id> leak|hang|crash`.
 
