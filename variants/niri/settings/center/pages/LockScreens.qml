@@ -23,6 +23,7 @@ CcPage {
         listProc.running = true
         currentProc.running = true
         autoProc.running = true
+        colorsProc.running = true
     }
 
     // ---- installed SDDM themes --------------------------------------------
@@ -45,6 +46,33 @@ CcPage {
         stdout: StdioCollector {
             onStreamFinished: { page.currentTheme = text.trim() }
         }
+    }
+
+    // the Aequalyn login screens in the desktop theme's colours (aequalyn-sddm palette)
+    property bool themeColors: true
+    property Process colorsProc: Process {
+        running: false
+        command: ["aequalyn-sddm", "palette", "status"]
+        stdout: StdioCollector {
+            onStreamFinished: { page.themeColors = (text.trim() !== "off") }
+        }
+    }
+    property Process colorsToggleProc: Process {
+        running: false
+        stdout: StdioCollector { id: colorsOut }
+        stderr: StdioCollector { id: colorsErr }
+        onExited: (code, st) => {
+            page.status = code === 0
+                ? (page.themeColors ? "The Aequalyn login screens now use your theme's colours." : "The Aequalyn login screens are back to their own colours.")
+                : "Could not change the login screen's colours: " + (colorsErr.text || colorsOut.text).trim().slice(0, 200)
+            colorsProc.running = true
+        }
+    }
+    function setThemeColors(on) {
+        page.themeColors = on
+        page.status = on ? "Giving the login screens your theme's colours\u2026" : "Giving the login screens their own colours back\u2026"
+        colorsToggleProc.command = ["setsid", "aequalyn-sddm", "palette", on ? "on" : "off"]
+        colorsToggleProc.running = true
     }
 
     property Process autoProc: Process {
@@ -291,6 +319,14 @@ CcPage {
             visible: page.status !== ""
             text: page.status
         }
+    }
+
+    // ---- the theme's colours ---------------------------------------------
+    CcToggle {
+        title: "Use my theme's colours"
+        sub: "The Aequalyn login screens take the colours of the theme you pick, and change with it. Aequalyn Dawn, the light one, follows light themes only. One login screen serves everyone on this computer."
+        checked: page.themeColors
+        onToggled: v => page.setThemeColors(v)
     }
 
     // ---- autologin --------------------------------------------------------

@@ -332,7 +332,9 @@ Singleton {
         for (const k of keys) pal[k] = String(t[k]);
         lockProc.command = ["sh", "-c",
             'mkdir -p "$HOME/.config/aequalyn" && printf \'%s\' "$1" > "$HOME/.config/aequalyn/lock-palette.json" '
-            + '&& { [ ! -x "$HOME/.local/bin/aequalyn-lockscreen" ] || "$HOME/.local/bin/aequalyn-lockscreen" apply; } || true',
+            + '&& { [ ! -x "$HOME/.local/bin/aequalyn-lockscreen" ] || "$HOME/.local/bin/aequalyn-lockscreen" apply; } '
+            // the login screens in the same colours, when that is on (it asks the gate only on a change)
+            + '; { ! command -v aequalyn-sddm >/dev/null 2>&1 || aequalyn-sddm palette sync >/dev/null 2>&1; } || true',
             "sh", JSON.stringify(pal)];
         lockProc.running = true;
     }
