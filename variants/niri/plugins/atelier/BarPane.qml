@@ -992,14 +992,14 @@ Flickable {
                         }
                     }
                 }
-                Text {
-                    Layout.fillWidth: true
-                    text: "Click an empty place to save, a filled one to load, right click to clear."
-                    color: pane.theme.textMuted
-                    font.family: AequalynSettings.uiFont
-                    font.pixelSize: 11
-                    wrapMode: Text.WordWrap
-                }
+            }
+            Text {
+                Layout.fillWidth: true
+                text: "Click an empty place to save, a filled one to load, right click to clear."
+                color: pane.theme.textMuted
+                font.family: AequalynSettings.uiFont
+                font.pixelSize: 11
+                wrapMode: Text.WordWrap
             }
         }
 
