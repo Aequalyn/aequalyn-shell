@@ -22,6 +22,7 @@ Scope {
     id: kp
     property var theme: null
     property string name: "kit"                 // its layer: aequalyn_panel_<name>
+    property var screen: null                   // the screen to open on; null: the focused one
     property string title: ""
     property string icon: ""
     property string placeholder: "Type to search"
@@ -122,6 +123,7 @@ Scope {
     PanelWindow {
         id: win
         visible: veil.shown
+        Binding on screen { when: kp.screen !== null; value: kp.screen }
         color: "transparent"
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: veil.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
@@ -132,7 +134,7 @@ Scope {
         MouseArea {
             anchors.fill: parent
             onClicked: kp.open = false
-            Backdrop { id: veil; open: kp.open; theme: kp.theme; tintAlpha: kp.theme ? kp.theme.bgOverlay.a : 0.35 }
+            Backdrop { id: veil; open: kp.open; screen: kp.screen; theme: kp.theme; tintAlpha: kp.theme ? kp.theme.bgOverlay.a : 0.35 }
         }
 
         Rectangle {
@@ -212,43 +214,16 @@ Scope {
                     }
                 }
 
-                // the chips: a part of the items to show, as the Applications menu's categories
-                Flow {
+                // the chips: a part of the items to show, as tabs (the same row every
+                // central panel uses: Notification history, the Applications menu)
+                KitTabs {
                     visible: kp.chips.length > 0
                     Layout.fillWidth: true
-                    spacing: 6
-                    Repeater {
-                        model: kp.chips
-                        delegate: Rectangle {
-                            id: chipItem
-                            required property var modelData
-                            readonly property bool on: kp.chip === modelData.key
-                            width: chipLabel.implicitWidth + 20
-                            height: 28
-                            radius: 8
-                            color: on ? kp.c_selected : (chipArea.containsMouse ? kp.c_hover : kp.c_surface)
-                            border.width: 1
-                            border.color: on ? kp.c_accent : kp.c_border
-                            Accessible.role: Accessible.RadioButton
-                            Accessible.name: modelData.label
-                            Accessible.checked: on
-                            Text {
-                                id: chipLabel
-                                anchors.centerIn: parent
-                                text: chipItem.modelData.label
-                                color: chipItem.on ? kp.c_accent : kp.c_text2
-                                font.family: kp.font
-                                font.pixelSize: 11
-                            }
-                            MouseArea {
-                                id: chipArea
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                cursorShape: Qt.PointingHandCursor
-                                onClicked: { kp.chipChosen(chipItem.modelData.key); field.forceActiveFocus() }
-                            }
-                        }
-                    }
+                    theme: kp.theme
+                    font: kp.font
+                    options: kp.chips
+                    current: kp.chip
+                    onChosen: key => { kp.chipChosen(key); field.forceActiveFocus() }
                 }
 
                 // how many there are

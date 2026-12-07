@@ -8,6 +8,7 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import "root:/plugins/docks"
+import "root:/plugins/kit"
 import "root:/style/backdrop"
 import "root:/settings"
 
@@ -301,44 +302,18 @@ Scope {
           }
         }
 
-        // Browse every application category without leaving the launcher.
-        Flickable {
+        // Browse every application category without leaving the launcher, as tabs
+        // (the same row as Notification history and the other central panels).
+        KitTabs {
           Layout.fillWidth: true
-          height: 34
-          contentWidth: categoryRow.implicitWidth
-          clip: true
-          boundsBehavior: Flickable.StopAtBounds
-          Row {
-            id: categoryRow
-            spacing: 6
-            Repeater {
-              model: root.categoriesFor(root.allEntries())
-              delegate: Rectangle {
-                id: categoryChip
-                required property string modelData
-                width: categoryLabel.implicitWidth + 20
-                height: 28
-                radius: 8
-                color: root.activeCategory === modelData ? root.theme.bgSelected : root.theme.bgSurface
-                border.color: root.activeCategory === modelData ? root.theme.accentPrimary : root.theme.bgBorder
-                Text {
-                  id: categoryLabel
-                  anchors.centerIn: parent
-                  text: categoryChip.modelData
-                  color: root.activeCategory === categoryChip.modelData ? root.theme.accentPrimary : root.theme.textSecondary
-                  font.pixelSize: 11
-                  font.family: root.font
-                }
-                MouseArea {
-                  anchors.fill: parent
-                  cursorShape: Qt.PointingHandCursor
-                  onClicked: {
-                    root.activeCategory = categoryChip.modelData
-                    root.selectedIndex = -1
-                  }
-                }
-              }
-            }
+          theme: root.theme
+          font: root.font
+          options: root.categoriesFor(root.allEntries())
+          current: root.activeCategory
+          onChosen: key => {
+            root.activeCategory = key
+            root.selectedIndex = -1
+            searchInput.forceActiveFocus()
           }
         }
 
