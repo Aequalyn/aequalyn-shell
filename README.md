@@ -43,6 +43,12 @@ can and cannot do. What each session is like to use is in aequalyn's
 | **Devices** | Screens, sound, keyboard and mouse, keyboard shortcuts, Bluetooth, Wi-Fi |
 | **System** | Lock and sleep, clock, updates, backup, about |
 
+Backup keeps your setup in one file, and also lists the system snapshots Limine can
+start: take one, pick several and delete them, or restore the one this session booted
+from. The snapshot list and changes go through the watchdog's approval window
+(`aequalyn-snapshot-manager`, in the `aequalyn` repo); the list is only read when you
+press Show or Refresh.
+
 | Home | Bar | Dock |
 | --- | --- | --- |
 | ![](common/docs/screenshots/control-center.jpg) | ![](common/docs/screenshots/control-center-bar.jpg) | ![](common/docs/screenshots/control-center-dock.jpg) |

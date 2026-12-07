@@ -122,8 +122,9 @@ var pages = {
                  words: ["Check for updates", "Update now"],
                  also: "upgrade version new" },
     backup:    { label: "Backup", icon: "\u{F0193}", file: "Backup",
-                 words: ["Save my setup", "Bring a setup back"],
-                 also: "export import restore move" },
+                 words: ["Save my setup", "Bring a setup back", "System snapshots", "Take a snapshot",
+                         "Delete snapshots", "Restore snapshot"],
+                 also: "export import restore move snapshot snapshots rollback btrfs snapper limine" },
     about:     { label: "About", icon: "\u{F02FC}", file: "About",
                  words: ["Version"],
                  also: "info system aequalyn" }

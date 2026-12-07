@@ -426,9 +426,9 @@ def clean_root_actions(raw, where: str, builtin: bool = False) -> list[dict]:
             continue
         seen.add(a["id"])
         clean.append(a)
-    if len(clean) > 8:
-        log(f"{where}: more than 8 root actions declared, keeping the first 8")
-        clean = clean[:8]
+    if len(clean) > 16:
+        log(f"{where}: more than 16 root actions declared, keeping the first 16")
+        clean = clean[:16]
     return clean
 
 

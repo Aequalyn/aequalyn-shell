@@ -18,7 +18,7 @@ Paths below are inside a variant tree: `variants/hyprland/`, `variants/niri/` or
 
 - First-party plugins live under `plugins/` (bar widgets, docks, themes-and-wallpapers picker, settings, app launcher, store, etc.).
 - Bar widgets: `plugins/bar/widgets/`. The bar is per-screen (`Variants` over `Quickshell.screens`); widgets receive `bar` (the shared root Scope) and, where needed, `screen`.
-- Settings pages: `settings/center/pages/`. Persistent state: `~/.config/aequalyn/settings.json` via `AequalynSettings`.
+- Settings pages: `settings/center/pages/`. Persistent state: `~/.config/aequalyn/settings.json` via `AequalynSettings`. The Backup page also fronts Snapper's system snapshots through `aequalyn-snapshot-manager` (the `aequalyn` repo) and the watchdog's root gate.
 - Web apps: managed by `aequalyn-webapp` (in the `aequalyn` repo, `bin/aequalyn-webapp`); state in `~/.config/aequalyn/webapps.json`.
 - Plugin registry: `Plugins.js` + metadata `PluginInfo.js`; manager `PluginManager.qml`.
 - Theme provider: `theme-switcher/ThemeSwitcher.qml` exposes `ts.theme` and IPC `theme`.

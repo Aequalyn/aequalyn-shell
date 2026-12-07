@@ -41,7 +41,7 @@ needs privileges.
   at the next approved run.
 - Tripwire scans process trees for `sudo/pkexec/su/doas` (direct, shell args, env/
   timeout pass-throughs), kills the attempt, counts it as a failure.
-- First-party flows (browser theme, SDDM, store packages, installer) use the same gate.
+- First-party flows (browser theme, SDDM, system snapshots, store packages, installer) use the same gate.
 
 ## Risk hotspots
 

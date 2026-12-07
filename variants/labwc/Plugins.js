@@ -81,6 +81,18 @@ var list = [
           "command": ["/usr/local/bin/aequalyn-install", "--gate"], "interactive": true },
         { "id": "wifi-reveal-password", "label": "Show a saved Wi-Fi password",
           "about": "Reads the saved password of the selected network from NetworkManager so Settings can display it.",
-          "command": ["/usr/local/bin/aequalyn-wifi-secrets"] }
+          "command": ["/usr/local/bin/aequalyn-wifi-secrets"] },
+        { "id": "snapshot-list", "label": "List the system snapshots",
+          "about": "Reads Snapper's snapshot list, the Limine boot entries and the boot partition usage for the Backup page.",
+          "command": ["/usr/local/bin/aequalyn-snapshot-manager", "gate-list"] },
+        { "id": "snapshot-create", "label": "Take a system snapshot",
+          "about": "Creates a Snapper snapshot of the system with the description staged by the Backup page.",
+          "command": ["/usr/local/bin/aequalyn-snapshot-manager", "gate-create"] },
+        { "id": "snapshot-delete", "label": "Delete system snapshots",
+          "about": "Deletes the Snapper snapshots selected in the Backup page and their Limine boot entries.",
+          "command": ["/usr/local/bin/aequalyn-snapshot-manager", "gate-delete"] },
+        { "id": "snapshot-restore", "label": "Restore the running snapshot",
+          "about": "Restores the snapshot this session was booted from, replacing the system with its contents.",
+          "command": ["/usr/local/bin/aequalyn-snapshot-manager", "gate-restore"] }
       ] }
 ];
