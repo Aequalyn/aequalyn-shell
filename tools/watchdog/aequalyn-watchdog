@@ -48,6 +48,7 @@ import os
 import queue
 import re
 import secrets
+import select
 import shutil
 import signal
 import socket
@@ -1671,7 +1672,7 @@ class Supervisor:
                     "error": "another root request from this plugin is already waiting"})
                 return
             try:
-                self.escalate(conn, rid, pend, plugin_id, act)
+                self.escalate(conn, rid, pend, plugin_id, act, stream=req.get("stream") is True)
             finally:
                 with self.esc_lock:
                     self.pending.pop(rid, None)
@@ -1701,7 +1702,8 @@ class Supervisor:
         return (act["command"] + ["--expect", hashlib.sha256(raw).hexdigest()],
                 pacman + " -- " + " ".join(names))
 
-    def escalate(self, conn: socket.socket, rid: str, pend: dict, plugin_id: str, act: dict) -> None:
+    def escalate(self, conn: socket.socket, rid: str, pend: dict, plugin_id: str, act: dict,
+                 stream: bool = False) -> None:
         action_id = act["id"]
         cmd_text = " ".join(act["command"])
         if plugin_id == "store" and action_id in self.STORE_PKG:
@@ -1756,6 +1758,9 @@ class Supervisor:
             log(f"escalation {rid}: allowed once")
         if act["interactive"]:
             out = self.run_interactive(act["command"], pend["password"], rid)
+        elif stream and plugin_id == "store" and action_id in self.STORE_PKG:
+            # the Store's packages: what pacman prints goes back to the Store as it prints it
+            out = self.run_streamed(act["command"], pend["password"], conn)
         else:
             out = self.run_sanctioned(act["command"], pend["password"])
         log(f"escalation {rid}: ran '{cmd_text}', "
@@ -1891,6 +1896,68 @@ class Supervisor:
                     "again. On the live ISO the lecture is off by design."}
         return {"code": proc.returncode,
                 "out": (out or "")[:4096], "err": (err or "")[:4096]}
+
+    def run_streamed(self, argv: list[str], password: str, conn: socket.socket) -> dict:
+        """run_sanctioned, with what the command prints sent to the caller as it comes, one
+        {"log": text} line at a time, before the reply. It may run as long as it keeps
+        printing: only a command silent for the whole command timeout is stopped."""
+        try:
+            proc = subprocess.Popen(
+                ["sudo", "-S", "-p", "", "--"] + argv,
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                start_new_session=True, umask=CHILD_UMASK)
+        except OSError as e:
+            return {"code": 127, "out": "", "err": f"could not run sudo: {e}"}
+        try:
+            proc.stdin.write(((password or "") + "\n").encode("utf-8"))
+            proc.stdin.flush()
+        except (OSError, ValueError):
+            pass                         # sudo may not even need a password
+        try:
+            proc.stdin.close()
+        except OSError:
+            pass
+        quiet = int(self.conf["escalationCommandTimeoutSeconds"])
+        fd = proc.stdout.fileno()
+        head = b""                       # the start, to tell sudo's lecture apart
+        until = time.monotonic() + quiet
+        timed_out = False
+        listening = True
+        while True:
+            left = until - time.monotonic()
+            if left <= 0:
+                timed_out = True
+                break
+            ready, _, _ = select.select([fd], [], [], min(left, 1.0))
+            if not ready:
+                continue
+            try:
+                chunk = os.read(fd, 8192)
+            except OSError:
+                chunk = b""
+            if not chunk:
+                break
+            until = time.monotonic() + quiet
+            if len(head) < 4096:
+                head += chunk[:4096 - len(head)]
+            if listening:
+                try:
+                    conn.settimeout(10)
+                    conn.sendall((json.dumps({"log": chunk.decode("utf-8", "replace")}) + "\n").encode("utf-8"))
+                except OSError:
+                    listening = False    # whoever asked is gone: the command still finishes
+        if timed_out:
+            kill_tree(proc.pid)
+        proc.wait()
+        proc.stdout.close()
+        if timed_out:
+            return {"code": 124, "out": "", "err": "the root command printed nothing for too long and was stopped"}
+        if proc.returncode == 1 and b"usual lecture" in head:
+            return {"code": 1, "out": "", "err":
+                    "this is the account's first sudo, and its lecture "
+                    "breaks the password pipe -- run any command with sudo "
+                    "once in a terminal (it shows the lecture), then ask again."}
+        return {"code": proc.returncode, "out": "", "err": "", "streamed": True}
 
     def check_escalations(self) -> None:
         """Level 2: anything under a supervised unit that looks like a run
@@ -2166,19 +2233,27 @@ class Supervisor:
 
 # ------------------------------------------------------------------ cli ----
 
-def send_to_daemon(req: dict, timeout: float = 20) -> dict:
+def send_to_daemon(req: dict, timeout: float = 20, on_log=None) -> dict:
+    """One request, one reply line. With `on_log`, {"log": text} lines that come before the
+    reply (a streamed root command's output) are handed to it as they arrive."""
     s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
     s.settimeout(timeout)
     s.connect(str(SOCK_PATH))
     try:
         s.sendall((json.dumps(req) + "\n").encode("utf-8"))
         buf = b""
-        while b"\n" not in buf:
-            chunk = s.recv(4096)
-            if not chunk:
-                break
-            buf += chunk
-        return json.loads(buf.decode("utf-8", "replace").strip() or "{}")
+        while True:
+            while b"\n" not in buf:
+                chunk = s.recv(65536)
+                if not chunk:
+                    break
+                buf += chunk
+            line, _, buf = buf.partition(b"\n")
+            msg = json.loads(line.decode("utf-8", "replace").strip() or "{}")
+            if on_log is not None and isinstance(msg, dict) and set(msg) == {"log"}:
+                on_log(str(msg["log"]))
+                continue
+            return msg
     finally:
         s.close()
 
@@ -2501,10 +2576,12 @@ def cmd_exec_root(args) -> int:
     # a supervisor that is just starting (a login) is waited for; one that is there but
     # busy takes the request in and answers when it can
     until = time.monotonic() + 30
+    req = {"cmd": "exec-root", "args": [args.as_id, args.action]}
+    if args.stream:
+        req["stream"] = True
     while True:
         try:
-            out = send_to_daemon({"cmd": "exec-root", "args": [args.as_id, args.action]},
-                                 timeout=wait)
+            out = send_to_daemon(req, timeout=wait, on_log=stream_log if args.stream else None)
             break
         except socket.timeout:
             print("aequalyn-watchdog did not answer", file=sys.stderr)
@@ -2514,10 +2591,25 @@ def cmd_exec_root(args) -> int:
                 print("aequalyn-watchdog is not running", file=sys.stderr)
                 return 127
             time.sleep(0.5)
-    print(json.dumps(out, indent=2))
+    if args.stream:
+        # as a terminal would show it: what ran printed, then only why it did not, if it did not
+        for key in ("out", "err"):
+            text = str(out.get(key) or "")
+            if text.strip():
+                (sys.stdout if key == "out" else sys.stderr).write(text if text.endswith("\n") else text + "\n")
+        if not out.get("ok") and out.get("error"):
+            print(f"aequalyn-watchdog: {out['error']}", file=sys.stderr)
+        sys.stdout.flush()
+    else:
+        print(json.dumps(out, indent=2))
     if not out.get("ok"):
         return out.get("code", 126) if isinstance(out.get("code"), int) else 126
     return int(out.get("code", 1))
+
+
+def stream_log(text: str) -> None:
+    sys.stdout.write(text)
+    sys.stdout.flush()
 
 
 def cmd_decide(args) -> int:
@@ -2624,6 +2716,9 @@ def main() -> int:
     p = sub.add_parser("exec-root",
                        help="run one of this plugin's DECLARED root actions (an approval window asks first)")
     p.add_argument("action", help="the action id, as declared in the manifest's needsRoot")
+    p.add_argument("--stream", action="store_true",
+                   help="print what the command prints as it prints it (the Store's packages), "
+                        "instead of the outcome as JSON at the end")
     p.add_argument("--as", dest="as_id", default="",
                    help="the built-in asking for it, when it runs in-process "
                         "(sandboxed plugins are pinned by their process instead)")
