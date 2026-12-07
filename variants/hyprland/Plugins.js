@@ -1,7 +1,7 @@
 .pragma library
 
 // Single source of truth for the shell's plugins. PluginManager loads from
-// this list and Settings -> Plugins renders toggles from it, so adding a
+// this list and the Store's plugin section renders toggles from it, so adding a
 // plugin here keeps both in sync.
 var list = [
     { id: "bar",            label: "Top bar",        source: "plugins/bar/Bar.qml" },

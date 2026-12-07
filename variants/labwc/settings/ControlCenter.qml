@@ -28,9 +28,7 @@ import "root:/settings"
 import "center"
 import "center/Pages.js" as Pages
 import "../Plugins.js" as PluginRegistry
-import "../PluginInfo.js" as PluginInfo
 import "../style/BarLooks.js" as BarLooks
-import "root:/plugins/kit"
 import "root:/style/backdrop"
 
 Scope {
@@ -207,12 +205,11 @@ Scope {
     IpcHandler {
         target: "aequalyn"
         function settings(): void { root.panelVisible = !root.panelVisible }
-        // a plugin's settings: its own page, or Plugins › Name (`qs ipc call aequalyn pluginPage weather`)
+        // a plugin's settings: its own page, or its card in the Store's plugin section
+        // (`qs ipc call aequalyn pluginPage weather`)
         function pluginPage(id: string): string {
             if (!PluginRegistry.list.some(p => p.id === id)) return "no plugin " + id;
-            const pg = PluginInfo.of(id).page;
-            if (pg !== "") root.open(pg);
-            else KitHost.openSettings(id);
+            Cc.ipc(["store", "plugin", id], true);
             return "ok";
         }
         // a plugin on or off, at once: `qs ipc call aequalyn plugin docks off`

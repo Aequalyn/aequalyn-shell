@@ -2,7 +2,7 @@
 // output (Arch extra: sudo pacman -S wlsunset). Kept sandboxed like the shared
 // plugin; mode/on/off and the temperature/location settings live in the same
 // KitStore file (~/.local/state/aequalyn/nightLight/settings.json), so the
-// control-center Plugins page and brightness quick panel keep working.
+// Store's plugin section and brightness quick panel keep working.
 // No Hyprland shader, no Hyprland imports.
 import QtQuick
 import Quickshell
@@ -20,7 +20,7 @@ Scope {
         defaults: ({ from: 20, to: 7, warmth: 50, mode: "schedule",
                      dayK: 6500, nightK: 0, lat: 0, lon: 0 })
     }
-    readonly property var settingsStore: store      // for its settings on the Plugins page
+    readonly property var settingsStore: store      // for its settings in the Store's plugin section
     property bool applied: false
     property string activeKey: ""
     // schedule | on | off

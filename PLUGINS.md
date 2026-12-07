@@ -29,7 +29,7 @@ plugins/<id>/
 Two lines, and it shows everywhere:
 
 1. `Plugins.js`: `{ id: "<id>", label: "Short name", source: "plugins/<id>/<Name>.qml" }`.
-   The plugin manager loads it, and the control center's Plugins page shows it.
+   The plugin manager loads it, and the Store's plugin section shows it.
 2. `PluginInfo.js`: `<id>: { icon, group, keys, page, about }`.
    - `icon`: a Nerd Font glyph.
    - `group`: `"screen"` (always on the desktop), `"key"` (called up by a key or a
@@ -94,7 +94,7 @@ In `plugin.json` (a Store plugin):
   shell, no arguments you make up at run time, no `sudo` inside it (the gate
   adds sudo). At most 8 actions, 64 words, and 512 characters a word.
 - The Store says all of this out loud while it checks your plugin, before
-  anything is installed; the Plugins page badges the card with
+  anything is installed; the Store's plugin section badges the card with
   `runs as root`.
 - A built-in declares the same shape on its line in `Plugins.js`, as plain
   JSON (quoted keys) so the supervisor can read it straight out of the file:
@@ -105,7 +105,7 @@ In `plugin.json` (a Store plugin):
     "command": ["/usr/bin/id", "-u"] }] }
   ```
 
-  That one is real: **Root gate self-test** (Control center → Plugins) is the gate's
+  That one is real: **Root gate self-test** (Store → Get → Plugins) is the gate's
   own demo, the worked example. Turned on, it asks for its one action at
   once -- the window names it, you answer, and a notification narrates what
   became of the request: allowed and it really ran as root, denied or timed

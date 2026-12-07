@@ -9,7 +9,7 @@
 //   keys   the shortcuts that call it up, as shown on its card ("" for none)
 //   page   its control center page (Pages.js), "" for none
 //   pack   one of the built-in pack (plugins/kit), off until turned on
-//   settings  a pack plugin's settings show on the Plugins page when it is opened
+//   settings  a pack plugin's settings show in the Store's plugin section when it is opened
 //          (settings/center/PluginSettings.qml)
 // A plugin missing here still shows, with its label and a plain icon; adding a plugin
 // is a line in Plugins.js and, for a proper card, one here. See PLUGINS.md.

@@ -1,5 +1,5 @@
-// The settings of a built-in pack plugin that has some, shown on the Plugins page when
-// you open that plugin (Plugins › Weather). `plugin` is its id. Each writes to the
+// The settings of a built-in pack plugin that has some, shown in the Store's plugin
+// section when you open that plugin. `plugin` is its id. Each writes to the
 // plugin's own file (KitStore) while it runs; while it is off, they wait.
 import QtQuick
 import QtQuick.Layouts

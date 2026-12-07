@@ -34,7 +34,7 @@ for (const marker of [
     "function focusSections()",
     "function stepCategory(delta)",
     "function stepSection(delta)",
-    "root.queryActive || root.pickOpen || root.appPage || titleSearch.activeFocus",
+    "root.queryActive || root.pickOpen || root.appPage || root.pluginPage !== \"\" || titleSearch.activeFocus",
     "} else if (event.key === Qt.Key_Left) {",
     "} else if (event.key === Qt.Key_Right) {",
     'if (root.navSide === "rail") root.stepCategory(-1); else root.stepSection(-1);',

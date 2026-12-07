@@ -10,7 +10,7 @@ Scope {
     id: root
     property var theme: null
     KitStore { id: store; pluginId: "weather"; defaults: ({ place: "", units: "c" }) }
-    readonly property var settingsStore: store      // for its settings on the Plugins page
+    readonly property var settingsStore: store      // for its settings in the Store's plugin section
     property var now: null              // { temp, feels, text, icon, place }
     property var days: []
     property string error: ""

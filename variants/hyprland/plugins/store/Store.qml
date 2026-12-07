@@ -369,6 +369,7 @@ Scope {
     }
     function openApp(g) {
         if (!g) return;
+        root.pluginPage = "";
         if (appInfoProc.running) appInfoProc.running = false;
         if (!root.appPage) root.appReturn = { query: root.query, querySource: root.querySource,
             settingCat: root.settingCat, section: root.section, category: root.category,
@@ -622,6 +623,28 @@ Scope {
     function builtInInfo(id) {
         // the registry's clipscape id and PluginInfo's clipboard key are one plugin
         return PluginInfo.of(id === "clipscape" ? "clipboard" : id);
+    }
+    // ---- one of the shell's plugins, opened -----------------------------------------
+    // Its card opens a page of its own here: its switch, what it may run as root, and
+    // its settings (PluginSettings, the control center's own settings rows)
+    property string pluginPage: ""
+    readonly property var pluginEntry: root.pluginPage !== ""
+        ? (root.builtInPlugins.find(p => p.id === root.pluginPage) || null) : null
+    function openPlugin(id) {
+        const entry = root.builtInPlugins.find(p => p.id === id);
+        if (!entry) return;
+        root.pluginPage = "";
+        const info = root.builtInInfo(id);
+        // a plugin with a control center page is set there
+        if (info.page !== "") { root.runSide(["qs", "ipc", "call", "aequalyn", "page", info.page]); return; }
+        root.openSection("plugin");
+        root.open = true;
+        root.pluginPage = id;
+    }
+    function closePlugin() { root.pluginPage = ""; }
+    function pluginRootActions(id) {
+        const entry = root.builtInPlugins.find(p => p.id === id) || {};
+        return (root.builtInInfo(id).needsRoot || []).concat(entry.needsRoot || []);
     }
     readonly property string wallpaperDir: Quickshell.env("HOME") + "/.local/share/aequalyn/wallpapers"
     readonly property var builtInCursors: [
@@ -1274,6 +1297,7 @@ Scope {
         else if (name === "snap") root.inTerminal("yay -S --needed snapd && sudo systemctl enable --now snapd.socket && sudo ln -sfn /var/lib/snapd/snap /snap");
     }
     onOpenChanged: {
+        if (!open) root.pluginPage = "";
         if (open) { root.refresh(); root.freshMarket(); }
         if (open && section === "apps") detectApps();
         if (open && section === "web") loadWebapps();
@@ -1593,6 +1617,11 @@ Scope {
             const section = name;
             if (!root.sections.some(s => s.key === section)) return "no section " + section;
             root.openSection(section); root.open = true; root.refresh(); return "ok";
+        }
+        // one of the shell's plugins, opened on its card: `qs ipc call store plugin weather`
+        function plugin(id: string): string {
+            if (!root.builtInPlugins.some(p => p.id === id)) return "no plugin " + id;
+            root.openPlugin(id); return "ok";
         }
         // look through apps and settings, as the title bar does
         function search(words: string): void {
@@ -2709,7 +2738,7 @@ Scope {
                         Layout.fillWidth: true
                         implicitHeight: 24
                         text: "Details"
-                        onClicked: root.runSide(["qs", "ipc", "call", "aequalyn", "pluginPage", card.modelData.id])
+                        onClicked: root.openPlugin(card.modelData.id)
                     }
                     // one row, as the built-in cards: Remove in words, or both as glyphs
                     // beside the first button when there is an Update too
@@ -3087,7 +3116,7 @@ Scope {
                 if (event.key === Qt.Key_K && (event.modifiers & Qt.ControlModifier)) {
                     titleSearch.forceActiveFocus();
                     event.accepted = true;
-                } else if (root.queryActive || root.pickOpen || root.appPage || titleSearch.activeFocus) {
+                } else if (root.queryActive || root.pickOpen || root.appPage || root.pluginPage !== "" || titleSearch.activeFocus) {
                     // the search, the file picker and an app page own their keys;
                     // the chooser down the left is only for the plain page view
                     return;
@@ -3109,6 +3138,7 @@ Scope {
                 // the picker over the page closes first, then an app page goes
                 // back to where it was opened from, then the window.
                 if (root.pickOpen) { root.pickOpen = false; return; }
+                if (root.pluginPage !== "") { root.closePlugin(); return; }
                 if (root.appPage) { root.backFromApp(); return; }
                 root.open = false;
             }
@@ -3454,7 +3484,7 @@ Scope {
 
                                 PluginGrid {
                                     entriesTitle: "Built-in"
-                                    entriesHint: "These ship with Aequalyn. Turn them on or open their page here; nothing to download."
+                                    entriesHint: "These ship with Aequalyn. Turn them on here, or open one for its settings; nothing to download."
                                     entries: root.builtInPlugins
                                     builtIn: true
                                 }
@@ -4471,7 +4501,7 @@ Scope {
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.queryActive
                             ? "↑ ↓  move     ⏎  open or change     tab  filter     esc  clear"
-                            : root.appPage ? "esc  back to the previous page" : "↑ ↓  move     ← →  rail / list     esc  close"
+                            : root.appPage || root.pluginPage !== "" ? "esc  back to the previous page" : "↑ ↓  move     ← →  rail / list     esc  close"
                         color: root.theme.textMuted
                         font.family: root.mono
                         font.pixelSize: 10
@@ -5093,6 +5123,114 @@ Scope {
                                 font.family: root.mono
                                 font.pixelSize: 10
                                 elide: Text.ElideRight
+                            }
+                        }
+                    }
+                }
+            }
+
+            // ---- one of the shell's plugins, opened -------------------------------------
+            // Its card opens this, not a page of the control center: its switch, what it
+            // may run as root, and its settings when it has any (the control center's own
+            // Cc rows, so there is one settings UI, not two).
+            Rectangle {
+                id: pluginView
+                visible: root.pluginPage !== "" && !root.queryActive && root.appPage === null
+                anchors.left: parent.left
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.topMargin: 69
+                anchors.bottom: parent.bottom
+                color: root.theme.bgBase
+                z: 30
+                MouseArea { anchors.fill: parent }
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.leftMargin: 28
+                    anchors.rightMargin: 28
+                    anchors.topMargin: 18
+                    anchors.bottomMargin: 18
+                    spacing: 14
+
+                    RowLayout {
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 66
+                        spacing: 14
+                        Btn { text: "‹ Plugins"; onClicked: root.closePlugin() }
+                        Item {
+                            Layout.preferredWidth: 50; Layout.preferredHeight: 50
+                            Rectangle {
+                                anchors.fill: parent
+                                radius: 10
+                                color: Cc.alpha(root.theme.accentPrimary, 0.14)
+                                Text {
+                                    anchors.centerIn: parent
+                                    text: root.pluginPage ? root.builtInInfo(root.pluginPage).icon : "\u{F0431}"
+                                    color: root.theme.accentPrimary
+                                    font.family: root.mono
+                                    font.pixelSize: 22
+                                }
+                            }
+                        }
+                        ColumnLayout {
+                            Layout.fillWidth: true
+                            spacing: 2
+                            Text {
+                                Layout.fillWidth: true
+                                text: root.pluginEntry ? root.pluginEntry.label : root.pluginPage
+                                color: root.theme.textPrimary
+                                font.family: root.sans
+                                font.pixelSize: 20
+                                font.weight: Font.DemiBold
+                                elide: Text.ElideRight
+                            }
+                            Text {
+                                Layout.fillWidth: true
+                                text: root.pluginPage ? root.builtInInfo(root.pluginPage).about : ""
+                                color: root.theme.textMuted
+                                font.family: root.sans
+                                font.pixelSize: 12
+                                wrapMode: Text.WordWrap
+                                maximumLineCount: 2
+                                elide: Text.ElideRight
+                            }
+                        }
+                        Btn {
+                            enabled: root.pluginPage !== ""
+                            text: root.pluginPage !== ""
+                                  && (AequalynSettings.enabledPlugins || []).indexOf(root.pluginPage) >= 0 ? "Turn off" : "Turn on"
+                            primary: true
+                            onClicked: AequalynSettings.togglePlugin(root.pluginPage,
+                                (AequalynSettings.enabledPlugins || []).indexOf(root.pluginPage) < 0)
+                        }
+                    }
+                    Rectangle { Layout.fillWidth: true; Layout.preferredHeight: 1; color: root.theme.bgBorder }
+
+                    Flickable {
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        clip: true
+                        contentHeight: pluginCol.implicitHeight + 8
+                        boundsBehavior: Flickable.StopAtBounds
+                        ColumnLayout {
+                            id: pluginCol
+                            width: parent.width
+                            spacing: 12
+                            PluginSettings { plugin: root.pluginPage }
+                            CcNote {
+                                visible: root.pluginPage !== "" && !root.builtInInfo(root.pluginPage).settings
+                                text: root.builtInInfo(root.pluginPage).keys !== ""
+                                    ? "Nothing to set here. " + root.builtInInfo(root.pluginPage).keys + " calls it up while it is on."
+                                    : "Nothing to set here: it works by itself while it is on."
+                            }
+                            CcNote {
+                                visible: root.pluginRootActions(root.pluginPage).length > 0
+                                text: "This part of the desktop asks to run as root, for this and only this (each run opens the approval window first, with the exact command):\n"
+                                    + root.pluginRootActions(root.pluginPage).map(a => "  \u{F033E} " + a.label + " \u2014 " + a.command.join(" ")).join("\n")
+                                    + (AequalynSettings.rootAllowed[root.pluginPage]
+                                       ? "\nAllowed without asking again: " + Object.keys(AequalynSettings.rootAllowed[root.pluginPage]).join(", ")
+                                       : "")
                             }
                         }
                     }

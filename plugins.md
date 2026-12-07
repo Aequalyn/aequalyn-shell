@@ -62,8 +62,8 @@ to its palette.
 ## Enabling / disabling
 
 Enabled plugins are stored in `AequalynSettings.enabledPlugins` (persisted to
-`~/.config/aequalyn/settings.json` under `plugins`). The control center's Plugins page
-toggles them, at once and without a restart.
+`~/.config/aequalyn/settings.json` under `plugins`). The Store's plugin section
+(Get → Plugins) toggles them, at once and without a restart.
 
 A dock is treated as a plugin too: `AequalynSettings.dockEnabled` is derived from
 whether `"docks"` is in `enabledPlugins`.

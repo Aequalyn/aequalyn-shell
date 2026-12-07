@@ -33,7 +33,7 @@ QuickPopup {
     onSettingsClicked: {
         q.dismissed();
         if (q.sysmonOn) Quickshell.execDetached(["qs", "ipc", "call", "sysmon", "toggle"]);
-        else Quickshell.execDetached(["qs", "ipc", "call", "aequalyn", "pluginPage", "sysmon"]);
+        else Quickshell.execDetached(["qs", "ipc", "call", "store", "plugin", "sysmon"]);
     }
 
     RowLayout {

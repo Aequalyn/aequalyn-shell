@@ -16,7 +16,7 @@ var categories = [
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "media", "clipboard", "showcase"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
-    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["sleep", "clock", "plugins", "updates", "backup", "about"] }
+    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["sleep", "clock", "updates", "backup", "about"] }
 ];
 // the same, as the flat groups other parts of the shell read
 var groups = [{ title: "", pages: ["home"] }].concat(categories.map(function (c) { return { title: c.title, pages: c.pages }; }));
@@ -115,9 +115,6 @@ var pages = {
     backup:    { label: "Backup", icon: "\u{F0193}", file: "Backup",
                  words: ["Save my setup", "Bring a setup back"],
                  also: "export import restore move" },
-    plugins:   { label: "Plugins", icon: "\u{F0431}", file: "Plugins",
-                 words: ["Turn a part of the desktop on or off"],
-                 also: "extensions modules addons" },
     about:     { label: "About", icon: "\u{F02FC}", file: "About",
                  words: ["Version"],
                  also: "info system aequalyn" }

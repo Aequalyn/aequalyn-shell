@@ -33,7 +33,7 @@ aequalyn-session-start ── aequalyn-watchdog (this repo's tool, in PATH)
 
 The in-shell side of all this is `plugins/watchdog/Watchdog.qml`
 (instantiated by `shell.qml`), which also turns plugins on and off the
-same way the Plugins page does, so the running state, the settings file
+same way the Store's plugin section does, so the running state, the settings file
 and the sandboxed processes always agree. `PluginManager.qml` skips
 sandboxed plugins when loading in-process ones, and turns a plugin off
 when it fails to even load.
@@ -54,7 +54,7 @@ A plugin is only supervised while it is enabled: `enabledPlugins` in
 `~/.config/aequalyn/settings.json` is the single source of truth, and
 the watchdog follows the file wherever it was changed (the Settings
 page, its own CLI, or an automatic turn-off). Toggling a sandboxed
-plugin in Control center → Plugins starts or stops its process within a
+plugin in Store → Get → Plugins starts or stops its process within a
 second, no restart needed.
 
 Not everything *can* be sandboxed: a bar widget, a dock, an embedded
@@ -117,7 +117,7 @@ The gate is the only door, and it has three locks on it, in this order:
    has an id, a label and a **fixed command** -- an argv pinned in the
    manifest, never something the plugin passes in at run time. The Store
    prints every declared action and its exact command while it checks the
-   plugin; the Plugins page badges the card with `runs as root`.
+   plugin; the Store's plugin section badges the card with `runs as root`.
 2. **Pinned.** `aequalyn-watchdog exec-root <actionId>` connects to the
    supervisor's socket, and the kernel says who is on the other end
    (`SO_PEERCRED`): the caller is matched to the supervised unit its process
@@ -286,12 +286,12 @@ Two reload facts worth knowing when testing plugins:
 
 Two ways to watch the protection work:
 
-* **Watchdog self-test** (Control center → Plugins): a built-in plugin that stages
+* **Watchdog self-test** (Store → Get → Plugins): a built-in plugin that stages
   the whole policy on itself when turned on -- crash, leak, crash, each step
   narrated in a notification, ending turned off by the watchdog. The demo
   runs only inside its sandbox: it refuses to do anything in-process, so it
   can never hurt the shell it is demonstrating the protection of.
-* **Root gate self-test** (Control center → Plugins): the gate's own demo, a
+* **Root gate self-test** (Store → Get → Plugins): the gate's own demo, a
   built-in whose one root action is pinned on its `Plugins.js` line. Turned
   on, it asks through the gate immediately -- the approval window names the
   plugin and the exact command, the password goes to sudo on a pipe, and a
@@ -333,6 +333,6 @@ respawned), concurrent CLI calls, and a corrupted settings file
   being in one process and is exactly why the risky ones are marked
   `sandbox: true`.
 * A sandboxed plugin with `settings: true` shows its toggle in the
-  Plugins page, but its detailed settings rows (which read the running
+  Store's plugin section, but its detailed settings rows (which read the running
   plugin through `KitHost`) only appear while it runs in-process;
   sandboxed, its file-based settings are still there and unchanged.

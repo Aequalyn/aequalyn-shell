@@ -33,7 +33,7 @@ shell config sets `GTK_USE_PORTAL=1` and floats dialog windows by their
 ` — Aequalyn FM` title suffix.
 
 Register the plugin in `Plugins.js` and restart the shell; it can be toggled
-under Control center → Plugins.
+under Store → Get → Plugins.
 
 ## Use
 

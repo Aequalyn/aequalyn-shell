@@ -22,8 +22,8 @@ QuickPopup {
     sub: dnd ? "Do not disturb: they wait in the history"
        : total === 0 ? "Nothing yet"
        : total === 1 ? "1 saved" : total + " saved"
-    settingsLabel: "Notifications in Plugins"
-    onSettingsClicked: { q.dismissed(); q.bar.openPage("plugins") }
+    settingsLabel: "Notifications in the Store"
+    onSettingsClicked: { q.dismissed(); Quickshell.execDetached(["qs", "ipc", "call", "store", "plugin", "notifications"]) }
     onOpenChanged: if (open) NotificationService.markSeen()
 
     function openHistory(id) {

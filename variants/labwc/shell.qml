@@ -41,7 +41,7 @@ Scope {
   }
 
   // All shell elements are loaded as plugins (see PluginManager.qml), so each
-  // can be enabled/disabled independently from Settings -> Plugins.
+  // can be enabled/disabled independently from the Store's plugin section.
   PluginManager {
     id: pm
     theme: ts.theme

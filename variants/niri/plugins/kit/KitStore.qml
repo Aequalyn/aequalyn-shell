@@ -34,7 +34,7 @@ Item {
         id: file
         path: store.pluginId !== "" ? store.path : ""
         printErrors: false
-        // another part of the shell may write it too (the Plugins page)
+        // another part of the shell may write it too (the Store's plugin section)
         watchChanges: true
         onFileChanged: reload()
         onLoaded: {

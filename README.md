@@ -41,15 +41,15 @@ can and cannot do. What each session is like to use is in aequalyn's
 | **Desktop** | Bar, dock, media, clipboard, showcase |
 | **Windows** | 38 layouts for any workspace, window look, window switcher |
 | **Devices** | Screens, sound, keyboard and mouse, keyboard shortcuts, Bluetooth, Wi-Fi |
-| **System** | Lock and sleep, clock, plugins, updates, backup, about |
+| **System** | Lock and sleep, clock, updates, backup, about |
 
 | Home | Bar | Dock |
 | --- | --- | --- |
 | ![](common/docs/screenshots/control-center.jpg) | ![](common/docs/screenshots/control-center-bar.jpg) | ![](common/docs/screenshots/control-center-dock.jpg) |
 | **Theme** | **Arranging windows** | **Window look** |
 | ![](common/docs/screenshots/control-center-theme.jpg) | ![](common/docs/screenshots/control-center-layouts.jpg) | ![](common/docs/screenshots/control-center-windows.jpg) |
-| **Plugins** | **Login screen** | |
-| ![](common/docs/screenshots/control-center-plugins.jpg) | ![](common/docs/screenshots/control-center-login.jpg) | |
+| **Login screen** | |
+| ![](common/docs/screenshots/control-center-login.jpg) | |
 
 ## Themes and wallpapers
 

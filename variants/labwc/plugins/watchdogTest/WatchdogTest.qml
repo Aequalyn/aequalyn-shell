@@ -14,7 +14,7 @@
 // Nothing here can run in-process: without the sandbox's AEQUALYN_PLUGIN_ID it
 // refuses, so even a misconfigured copy can never touch the real shell.
 //
-//   Settings -> Plugins -> Watchdog self-test      the demo, on a switch
+//   Store -> Get -> Plugins -> Watchdog self-test  the demo, on a switch
 //   aequalyn-watchdog status                       its lives, live
 //   aequalyn-watchdog test watchdogTest hang       the one failure it does
 //                                                  not stage by itself

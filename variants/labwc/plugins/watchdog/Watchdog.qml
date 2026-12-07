@@ -46,7 +46,7 @@ Item {
             return LabwcService.resync()
         }
 
-        // turn a plugin off the same way the Plugins page does: the loader
+        // turn a plugin off the same way the Store's plugin section does: the loader
         // drops it, the settings file is saved, and the supervisor notices
         // and stops its sandboxed process, if it has one.
         function disablePlugin(id: string, reason: string): string {
@@ -54,7 +54,7 @@ Item {
             AequalynSettings.togglePlugin(id, false)
             wd.notify("Plugin turned off", wd.pluginManager.labelOf(id)
                 + (reason ? " was turned off: " + reason : " was turned off.")
-                + "\nTurn it back on in Settings \u2192 Plugins.")
+                + "\nTurn it back on in Store \u2192 Get \u2192 Plugins.")
             return "ok"
         }
 
@@ -152,7 +152,7 @@ Item {
         }
         if (wd.escCurrent && wd.escCurrent.requestId === requestId
             && decision === "always") {
-            // remembered consent, saved where the Plugins page can show it
+            // remembered consent, saved where the Store's plugin section can show it
             try {
                 AequalynSettings.allowRoot(wd.escCurrent.plugin, wd.escCurrent.action, true)
             } catch (e) { console.warn("could not remember the root allowance:", e) }

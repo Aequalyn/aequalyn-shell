@@ -258,7 +258,7 @@ Item {
         try { AequalynSettings.togglePlugin(id, false) } catch (e) { console.warn("could not turn off", id, e) }
         Quickshell.execDetached(["notify-send", "-a", "Aequalyn", "Plugin turned off",
             labelOf(id) + " kept failing to load and was turned off; the rest of the shell is unaffected."
-            + "\nFix it and turn it back on in Settings \u2192 Plugins."])
+            + "\nFix it and turn it back on in Store \u2192 Get \u2192 Plugins."])
     }
     // one clock for every struggling plugin: acts only on ids past their grace
     Timer {

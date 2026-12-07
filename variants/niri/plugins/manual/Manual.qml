@@ -122,7 +122,7 @@ Scope {
                     ["Control Center", [
                         "Open with Super + , or the settings button.",
                         "Use it for Appearance, Top bar, Docks, Displays, Power, Bluetooth, Plugins, and desktop behavior.",
-                        "Plugins can be enabled/disabled from Settings > Plugins."
+                        "Plugins can be enabled/disabled from Store > Get > Plugins."
                     ]]
                 ]
             },
@@ -168,7 +168,7 @@ Scope {
                 body: [
                     ["What it is", [
                         "Quickshell draws the whole Aequalyn desktop: the bar, docks, launchers, control center, notifications, lock screen and these panels.",
-                        "It is one long-running process (qs), started by the Aequalyn session script under niri; each part is a plugin you can turn on or off in Settings > Plugins."
+                        "It is one long-running process (qs), started by the Aequalyn session script under niri; each part is a plugin you can turn on or off in Store > Get > Plugins."
                     ]],
                     ["Useful commands", [
                         "aequalyn-shell-restart — Restart the shell after a change",
