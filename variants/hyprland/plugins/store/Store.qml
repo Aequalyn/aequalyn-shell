@@ -881,6 +881,29 @@ Scope {
     // what can update from git: an AppImage is one file with no source to fetch,
     // so the Updates page leaves it to its own page
     readonly property var updatable: root.installed.filter(i => i.kind !== "appimage" && i.kind !== "app")
+    // what each of them has upstream (aequalyn-store outdated): "update available", "up to
+    // date", "local" (a folder) or "unknown", by "kind:id"; Updates lists only the first
+    property var updateStates: ({})
+    property bool updatesChecked: false
+    property bool updatesFailed: false     // the check could not run: every item is offered, as before
+    function updateOf(i) { return root.updateStates[i.kind + ":" + i.id] || ""; }
+    readonly property var outdated: root.updatesFailed ? root.updatable
+        : root.updatable.filter(i => root.updateOf(i) === "update available")
+    function checkUpdates() { if (!outdatedProc.running) outdatedProc.running = true; }
+    Process {
+        id: outdatedProc
+        command: ["aequalyn-store", "outdated", "--json"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                const m = {};
+                let failed = false;
+                try { JSON.parse(text).forEach(i => m[i.kind + ":" + i.id] = i.update); } catch (e) { failed = true; }
+                root.updateStates = m;
+                root.updatesFailed = failed;
+                root.updatesChecked = true;
+            }
+        }
+    }
     // the plugin grids hold fifteen tiles per page, in rows of five
     function pluginAt(count, page) {
         return Math.min(page, Math.max(0, Math.ceil(count / 15) - 1)) * 15;
@@ -1511,6 +1534,7 @@ Scope {
         if (section === "web") loadWebapps();
         if (section === "ai") { detectApps(); loadAi(); }
         if (section === "appimage") checkHandler();
+        if (section === "updates") checkUpdates();
         if (section === "theme" || section === "wallpaper") root.syncThemeRepo();
         pageIn.restart();
     }
@@ -1549,6 +1573,7 @@ Scope {
             if (root.section === "web") root.loadWebapps();
             if (root.section === "ai") root.loadAi();
             if (root.section === "appimage") root.checkHandler();
+            if (root.section === "updates") root.checkUpdates();
             if (root.section === "theme" && !themeCatalogProc.running) themeCatalogProc.running = true;
             if (root.section === "wallpaper" && !wallpaperCatalogProc.running) wallpaperCatalogProc.running = true;
             // a fresh import lands on the last page: show it where it arrives
@@ -2486,6 +2511,7 @@ Scope {
                     Pill { visible: row.kind === "plugin"; text: row.pluginOn ? "Active" : "Inactive"; tone: row.pluginOn ? root.theme.accentGreen : root.theme.textMuted }
                     Pill { visible: row.kind === "appimage"; text: "AppImage"; tone: root.theme.accentPrimary }
                     Pill { visible: row.modelData.present === false; text: "Missing"; tone: root.theme.accentRed }
+                    Pill { visible: root.updateOf(row.modelData) === "update available"; text: "Update available"; tone: root.theme.accentOrange }
                     Item { Layout.fillWidth: true }
                 }
                 Text {
@@ -4327,16 +4353,47 @@ Scope {
                                     visible: root.section === "updates"
                                     title: "Updates"
                                     hint: root.updatable.length === 0 ? "Nothing that updates from git yet."
+                                        : outdatedProc.running ? "Asking each source whether it has a newer commit…"
+                                        : !root.updatesChecked ? ""
+                                        : root.updatesFailed ? "Could not ask the sources for newer commits (aequalyn-store outdated failed), so everything is listed."
+                                        : root.outdated.length === 0 ? "Everything is up to date: no source has a newer commit than the one you have."
                                         : "Update fetches the newest commit of each source and runs every check again; a source that fails keeps what you have."
-                                    Btn {
+                                    RowLayout {
                                         visible: root.updatable.length > 0
-                                        text: "Update all " + root.updatable.length
-                                        primary: true
-                                        enabled: !root.busy
-                                        onClicked: root.runJob("Updating everything", ["update-all"])
+                                        Layout.fillWidth: true
+                                        Layout.margins: 8
+                                        spacing: 8
+                                        Btn {
+                                            visible: root.outdated.length > 0
+                                            text: "Update all " + root.outdated.length
+                                            primary: true
+                                            enabled: !root.busy && !outdatedProc.running
+                                            onClicked: root.runJob("Updating everything", ["update-all"])
+                                        }
+                                        Text {
+                                            Layout.fillWidth: true
+                                            text: {
+                                                const n = s => root.updatable.filter(i => root.updateOf(i) === s).length;
+                                                const parts = [];
+                                                if (n("up to date")) parts.push(n("up to date") + " up to date");
+                                                if (n("local")) parts.push(n("local") + " from a folder, kept as they are");
+                                                if (n("unknown")) parts.push(n("unknown") + " whose source could not be reached");
+                                                return parts.join("  ·  ");
+                                            }
+                                            color: root.theme.textMuted
+                                            font.family: root.sans
+                                            font.pixelSize: 11
+                                            elide: Text.ElideRight
+                                            verticalAlignment: Text.AlignVCenter
+                                        }
+                                        Btn {
+                                            text: outdatedProc.running ? "Checking…" : "Check again"
+                                            enabled: !outdatedProc.running && !root.busy
+                                            onClicked: root.checkUpdates()
+                                        }
                                     }
                                     Repeater {
-                                        model: root.section === "updates" ? root.updatable : []
+                                        model: root.section === "updates" ? root.outdated : []
                                         delegate: ItemRow {}
                                     }
                                 }
