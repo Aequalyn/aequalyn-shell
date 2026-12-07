@@ -959,7 +959,7 @@ Flickable {
             }
             GridLayout {
                 Layout.fillWidth: true
-                columns: Math.max(4, Math.floor(pane.width / 120))
+                columns: 4
                 rowSpacing: 6
                 columnSpacing: 6
                 Repeater {
