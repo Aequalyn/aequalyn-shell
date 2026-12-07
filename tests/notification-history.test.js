@@ -62,29 +62,29 @@ ok(svc.indexOf("root._record(notification, root.doNotDisturb);")
 // -- the reader panel and its controls --------------------------------------
 const panel = read("plugins/notifications/NotificationHistory.qml");
 for (const marker of [
-    "PanelWindow {",
-    'import "root:/settings/center"',
-    "CcChoice {",
-    "CcRow {",
-    "CcButton { text: \"Clear all\"",
-    'action: "Copy"',
-    'action2: "Delete"',
-    "History.search(list, root.query)"
-]) ok(panel.includes(marker), "history panel uses Aequalyn controls: " + marker);
+    'import "root:/plugins/kit"',
+    "KitPanel {",
+    'key: "copy", label: "Copy"',
+    'key: "delete", label: "Delete"',
+    'key: "clear", label: "Clear all"',
+    "event.key === Qt.Key_Delete",
+    "History.search(list, panel.query)"
+]) ok(panel.includes(marker), "history panel is a central KitPanel over the blurred desktop: " + marker);
 
-// grouped views, one monitor, and an app selector
+// its views as tabs, on the monitor that asked
 for (const marker of [
-    'property string mode: "app"',
-    'root.mode === "dnd"',
-    '{ key: "app", label: "By application" }',
-    '{ key: "dnd", label: "While in DND" }',
-    'property string appFilter: ""',
+    'property string view: "all"',
+    'root.view === "dnd"',
+    '{ key: "all", label: "All" }, { key: "dnd", label: "While in DND" }',
+    '({ key: "app:" + name, label: name })',
     "readonly property var appNames:",
-    'visible: root.mode !== "dnd" && root.appNames.length > 0',
-    'section.property: "group"',
+    "chips: root.views",
     'readonly property string monitor: NotificationService.historyMonitor',
-    'visible: root.open && modelData.name === root.monitor'
-]) ok(panel.includes(marker), "grouping / monitor wiring: " + marker);
+    "screen: Quickshell.screens.find(s => s.name === root.monitor) || null"
+]) ok(panel.includes(marker), "tabs / monitor wiring: " + marker);
+const kit = read("plugins/kit/KitPanel.qml");
+ok(kit.includes("KitTabs {") && kit.includes("Backdrop { id: veil"), "the KitPanel draws its chips as tabs over the backdrop");
+ok(read("plugins/programsMenu/ProgramsMenu.qml").includes("KitTabs {"), "the Applications menu's categories are the same tabs");
 
 const popup = read("plugins/notifications/NotificationPopup.qml");
 for (const marker of [

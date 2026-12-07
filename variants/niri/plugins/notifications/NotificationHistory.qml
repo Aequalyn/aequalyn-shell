@@ -1,260 +1,106 @@
-// A keyboard-first re-reader for the notification log, drawn with the Control
-// Center's own controls. It does not restore a live notification (its actions
-// and timeout are gone); it shows the saved text again so a message you could
-// not screenshot can still be read, copied or deleted. Opened from the quick
-// panel's Notifications ›, Super + Ctrl + N, the command palette or IPC.
+// A keyboard-first re-reader for the notification log, in the same panel as the other
+// central tools (KitPanel: over the blurred desktop, its views as tabs). It does not
+// restore a live notification (its actions and timeout are gone); it shows the saved text
+// again so a message you could not screenshot can still be read, copied or deleted.
+// Opened from the quick panel's Notifications ›, Super + Ctrl + N, the command palette or IPC.
+//   type    search          Tab / Shift + Tab   All, While in DND, then each app
+//   Enter   copy the text   Delete              delete it            Esc   close
 import QtQuick
-import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/compositor"
-import Quickshell.Wayland
-import "root:/settings"
-import "root:/settings/center"
+import "root:/plugins/kit"
 import "js/History.js" as History
 
 Scope {
     id: root
+    property var theme: null
     property bool open: false
-    readonly property bool panelOpen: open
+    readonly property bool panelOpen: panel.open
 
     // the monitor that asked for the panel: it never follows the focus later.
     // The quick panel passes its own screen; otherwise Hyprland's focus (or the
     // first screen) is used as a fallback.
     readonly property string monitor: NotificationService.historyMonitor !== "" ? NotificationService.historyMonitor
         : (NiriService.focusedMonitor || (Quickshell.screens.length ? Quickshell.screens[0].name : ""))
-    property string mode: "app"        // app | dnd | all
-    property string appFilter: ""      // "" = every app
-    property string selectedId: ""
-    property string query: ""
+    property string view: "all"        // all | dnd | app:<name>
 
     function close() { NotificationService.closeHistory() }
-    function step(delta) {
-        const total = root.rows.length
-        if (total === 0) return
-        root.selectedId = root.rows[(root.rows.findIndex(r => r.entryId === root.selectedId)
-            + delta + total) % total].entryId
-    }
     function copy(id) { if (id) NotificationService.copyHistoryEntry(id) }
-    function remove(id) {
-        if (!id) return
-        NotificationService.removeHistoryEntry(id)
-        if (root.selectedId === id) root.selectedId = ""
-    }
+    function remove(id) { if (id) NotificationService.removeHistoryEntry(id) }
 
     readonly property var appNames: {
         const seen = {}
-        NotificationService.history.forEach(function(e) {
-            const name = e.appName || "Other apps"
-            seen[name] = true
-        })
-        return Object.keys(seen).sort(function(a, b) { return a.localeCompare(b) })
+        NotificationService.history.forEach(e => seen[e.appName || "Other apps"] = true)
+        return Object.keys(seen).sort((a, b) => a.localeCompare(b))
     }
+    readonly property var views: [{ key: "all", label: "All" }, { key: "dnd", label: "While in DND" }]
+        .concat(root.appNames.map(name => ({ key: "app:" + name, label: name })))
+
     readonly property var rows: {
         let list = NotificationService.history
-        if (root.mode === "dnd") list = list.filter(function(e) { return e.suppressed === true })
-        if (root.appFilter !== "")
-            list = list.filter(function(e) { return (e.appName || "Other apps") === root.appFilter })
-        list = History.search(list, root.query)
-        const rowOf = function(e) {
-            return {
-                entryId: e.id,
-                group: root.mode === "app" ? (e.appName || "Other apps") : "While in DND",
-                icon: e.suppressed ? "\u{F00D5}" : (e.urgency === 2 ? "\u{F0211}" : "\u{F009A}"),
-                title: e.summary || e.body.slice(0, 60) || "Notification",
-                sub: (e.appName || "An app") + "  ·  " + History.timeLabel(e.at)
-                     + (e.suppressed ? "  ·  received during Do not disturb" : "")
-                     + (e.body ? "  ·  " + e.body.replace(/\n/g, " ").slice(0, 70) : "")
-            };
-        };
-        return list.map(rowOf).sort(function(a, b) {
-            const g = a.group.localeCompare(b.group)
-            const ea = NotificationService.historyEntry(a.entryId)
-            const eb = NotificationService.historyEntry(b.entryId)
-            return g !== 0 ? g : ((eb && eb.at) - (ea && ea.at))
-        });
+        if (root.view === "dnd") list = list.filter(e => e.suppressed === true)
+        else if (root.view.indexOf("app:") === 0) list = list.filter(e => (e.appName || "Other apps") === root.view.slice(4))
+        list = History.search(list, panel.query)
+        return list.slice().sort((a, b) => (b.at || 0) - (a.at || 0)).map(e => ({
+            entryId: e.id,
+            icon: e.suppressed ? "\u{F00D5}" : (e.urgency === 2 ? "\u{F0211}" : "\u{F009A}"),
+            title: e.summary || (e.body || "").slice(0, 60) || "Notification",
+            sub: (e.appName || "An app")
+                 + (e.suppressed ? "  ·  during Do not disturb" : "")
+                 + (e.body ? "  ·  " + e.body.replace(/\n/g, " ").slice(0, 90) : ""),
+            hint: History.timeLabel(e.at)
+        }))
     }
 
+    // the service opens and closes it; Esc or a click outside closes it through the service
     onOpenChanged: {
         if (open) {
-            root.selectedId = root.rows.length ? root.rows[0].entryId : ""
+            root.view = "all"
+            panel.query = ""
+            panel.open = true
+            const want = NotificationService.selectedId
+            Qt.callLater(() => { const i = root.rows.findIndex(r => r.entryId === want); if (i >= 0) panel.current = i })
         } else {
-            root.query = ""
-            root.appFilter = ""
-            root.mode = "app"
-            root.selectedId = ""
+            panel.open = false
         }
     }
-    onRowsChanged: {
-        if (root.selectedId === "" && root.rows.length) root.selectedId = root.rows[0].entryId
+    Connections {
+        target: panel
+        function onOpenChanged() { if (!panel.open && NotificationService.historyVisible) root.close() }
     }
+    // a view left empty (its last message deleted) falls back to All
+    onViewsChanged: if (!root.views.some(v => v.key === root.view)) root.view = "all"
 
-    Variants {
-        model: Quickshell.screens
-
-        PanelWindow {
-            id: win
-            required property var modelData
-            screen: modelData
-            visible: root.open && modelData.name === root.monitor
-            focusable: visible
-            color: "transparent"
-
-            WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-            WlrLayershell.namespace: "aequalyn-notification-history"
-            exclusionMode: ExclusionMode.Ignore
-            anchors { top: true; bottom: true; left: true; right: true }
-
-            Keys.onPressed: function(event) {
-                if (event.key === Qt.Key_Escape) { root.close(); event.accepted = true }
-                else if (event.key === Qt.Key_Up) { root.step(-1); event.accepted = true }
-                else if (event.key === Qt.Key_Down) { root.step(1); event.accepted = true }
-            }
-            onVisibleChanged: if (visible) Qt.callLater(function() { field.forceActiveFocus() })
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: root.close()
-            }
-
-            Rectangle {
-                id: card
-                anchors.centerIn: parent
-                width: Math.min(700, parent.width - 48)
-                height: Math.min(580, parent.height - 48)
-                radius: 14
-                color: Cc.theme.bgBase
-                border.width: 1
-                border.color: Cc.theme.bgBorder
-                MouseArea { anchors.fill: parent; onClicked: field.forceActiveFocus() }
-
-                ColumnLayout {
-                    anchors.fill: parent
-                    anchors.margins: 16
-                    spacing: 10
-
-                    Text {
-                        text: "NOTIFICATION HISTORY"
-                        color: Cc.theme.textSecondary
-                        font.family: Cc.sans
-                        font.pixelSize: 9
-                        font.weight: Font.DemiBold
-                        font.letterSpacing: 1
-                        Layout.fillWidth: true
-                    }
-
-                    CcChoice {
-                        options: [
-                            { key: "app", label: "By application" },
-                            { key: "dnd", label: "While in DND" },
-                            { key: "all", label: "All" }
-                        ]
-                        current: root.mode
-                        onChosen: key => { root.mode = key; root.selectedId = root.rows.length ? root.rows[0].entryId : "" }
-                    }
-
-                    CcChoice {
-                        visible: root.mode !== "dnd" && root.appNames.length > 0
-                        options: [{ key: "", label: "All apps" }].concat(root.appNames.map(function(name) {
-                            return { key: name, label: name }
-                        }))
-                        current: root.appFilter
-                        onChosen: key => { root.appFilter = key; root.selectedId = root.rows.length ? root.rows[0].entryId : "" }
-                    }
-
-                    Rectangle {
-                        Layout.fillWidth: true
-                        implicitHeight: 38
-                        radius: 8
-                        color: Cc.alpha(Cc.theme.textPrimary, 0.05)
-                        border.width: 1
-                        border.color: Cc.alpha(Cc.theme.textPrimary, field.activeFocus ? 0.28 : 0.08)
-                        TextInput {
-                            id: field
-                            anchors.fill: parent
-                            anchors.leftMargin: 10
-                            anchors.rightMargin: 10
-                            verticalAlignment: TextInput.AlignVCenter
-                            color: Cc.theme.textPrimary
-                            font.family: Cc.sans
-                            font.pixelSize: 12
-                            Keys.onEscapePressed: root.close()
-                            Text {
-                                anchors.verticalCenter: parent.verticalCenter
-                                visible: field.text === "" && !field.activeFocus
-                                text: "Search notifications"
-                                color: Cc.alpha(Cc.theme.textPrimary, 0.4)
-                                font: field.font
-                            }
-                        }
-                        Connections {
-                            target: field
-                            function onTextChanged() { root.query = field.text }
-                        }
-                    }
-
-                    CcNote {
-                        text: root.rows.length + (root.rows.length === 1 ? " message" : " messages")
-                              + "  ·  " + NotificationService.history.length + " saved until you clear them"
-                    }
-
-                    ListView {
-                        Layout.fillWidth: true
-                        Layout.fillHeight: true
-                        clip: true
-                        model: root.rows
-                        section.property: "group"
-                        section.criteria: ViewSection.FullString
-                        section.delegate: Text {
-                            width: ListView.view.width
-                            height: 26
-                            verticalAlignment: Text.AlignVCenter
-                            leftPadding: 4
-                            text: section.toUpperCase()
-                            color: Cc.theme.textSecondary
-                            font.family: Cc.sans
-                            font.pixelSize: 9
-                            font.weight: Font.DemiBold
-                            font.letterSpacing: 1
-                            opacity: 0.45
-                        }
-                        delegate: CcRow {
-                            required property var modelData
-                            required property int index
-                            width: ListView.view.width
-                            icon: modelData.icon
-                            title: modelData.title
-                            sub: modelData.sub
-                            highlight: modelData.entryId === root.selectedId
-                            clickable: true
-                            action: "Copy"
-                            action2: "Delete"
-                            danger2: true
-                            onClicked: root.selectedId = modelData.entryId
-                            onActivated: root.copy(modelData.entryId)
-                            onActivated2: root.remove(modelData.entryId)
-                        }
-                    }
-
-                    CcNote {
-                        visible: root.rows.length === 0
-                        text: "No notifications match this view."
-                    }
-
-                    RowLayout {
-                        Layout.fillWidth: true
-                        spacing: 8
-                        Text {
-                            text: "↑ ↓ select    ⏎ read the saved text"
-                            color: Cc.theme.textMuted
-                            font.family: Cc.sans
-                            font.pixelSize: 9
-                            Layout.fillWidth: true
-                        }
-                        CcButton { text: "Clear all"; danger: true; onClicked: NotificationService.clearHistory() }
-                        CcButton { text: "Close"; onClicked: root.close() }
-                    }
-                }
+    KitPanel {
+        id: panel
+        theme: root.theme
+        name: "notificationHistory"
+        icon: "\u{F009A}"
+        title: "Notification history"
+        placeholder: "Search notifications"
+        panelWidth: 700
+        panelHeight: 580
+        screen: Quickshell.screens.find(s => s.name === root.monitor) || null
+        chips: root.views
+        chip: root.view
+        onChipChosen: key => { root.view = key; panel.current = 0 }
+        items: root.rows
+        emptyText: NotificationService.history.length === 0 ? "No notifications saved" : "No notifications match this view"
+        countText: root.rows.length + (root.rows.length === 1 ? " message" : " messages")
+                   + "  ·  " + NotificationService.history.length + " saved until you clear them"
+        hints: [["↑ ↓", "move"], ["Tab", "view"], ["Enter", "copy"], ["Del", "delete"], ["Esc", "close"]]
+        actions: [{ key: "copy", label: "Copy" }, { key: "delete", label: "Delete" }, { key: "clear", label: "Clear all" }]
+        onActivated: item => { if (item) root.copy(item.entryId) }
+        onAction: key => {
+            const it = panel.items[panel.current]
+            if (key === "copy" && it) root.copy(it.entryId)
+            else if (key === "delete" && it) root.remove(it.entryId)
+            else if (key === "clear") NotificationService.clearHistory()
+        }
+        onKeyPressed: event => {
+            if (event.key === Qt.Key_Delete && panel.items[panel.current]) {
+                root.remove(panel.items[panel.current].entryId)
+                event.accepted = true
             }
         }
     }

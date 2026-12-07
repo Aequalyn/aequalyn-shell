@@ -21,6 +21,7 @@ Scope {
     // The saved-log reader: same panel style as the other keyboard-first tools.
     NotificationHistory {
         id: historyPanel
+        theme: root.theme
         open: NotificationService.historyVisible
     }
 
