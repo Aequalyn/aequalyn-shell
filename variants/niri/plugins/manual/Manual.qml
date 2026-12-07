@@ -66,7 +66,8 @@ Scope {
                         "Super + Shift + 1..9 / 0 — Move the column to that workspace",
                         "Super + Page Up / Down — Previous/next workspace",
                         "Super + mouse wheel up/down — Previous/next workspace",
-                        "Super + Shift + Page Up / Down — Move the column to the workspace above/below"
+                        "Super + Shift + Page Up / Down — Move the column to the workspace above/below",
+                        "The bar keeps numbered workspaces 1..N (Bar → Workspaces on the bar): empty ones stay, so a number is always the same place"
                     ]],
                     ["Screenshots and recording", [
                         "Print — Region screenshot, saved and copied (niri's own UI)",

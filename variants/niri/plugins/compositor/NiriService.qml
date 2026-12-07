@@ -37,6 +37,10 @@ Singleton {
         function activate(id: string, output: string): string {
             root.activateWorkspace(Number(id), output); return "ok"
         }
+        // the bar's numbered slot: go to it, making the fixed slots up to it
+        function slot(output: string, n: int): string {
+            root.ensureSlots(output, Math.max(1, Math.min(10, Number(n) || 1)), true); return "ok"
+        }
     }
 
     property int events: 0
@@ -208,6 +212,155 @@ Singleton {
         if (keep)
             root.rawRequest({ Action: { FocusMonitor: { output: String(root.focusedMonitor) } } })
     }
+
+    // ---- fixed numbered workspaces ---------------------------------------------------
+    // niri's workspaces are dynamic: empty ones are pruned and only one empty one
+    // follows the last, so the bar could not offer the fixed 1..N slots Hyprland has.
+    // A named workspace is kept, so a slot is a workspace named "N": missing ones are
+    // made by focusing the last workspace, scrolling one down and naming it. Requests
+    // go over the one socket in order; the workspace the work began on is focused
+    // again at the end, unless a pill was clicked (then that slot is).
+    property var slotQueue: []
+    property var slotThenFocus: null
+    property string slotOrigin: ""
+    property string slotOriginMonitor: ""
+    Timer {
+        id: slotPump
+        interval: 180
+        repeat: true
+        onTriggered: root.stepSlots()
+    }
+    function slotList(output) {
+        return (root.workspaces || []).filter(w => !output || w.output === output)
+            .sort((a, b) => Number(a.idx) - Number(b.idx));
+    }
+    // a workspace's slot: a name that starts with 1..10, else 0
+    function slotNumber(w) {
+        const m = /^([0-9]{1,2})(?:\s|$)/.exec(String(w && w.name || ""));
+        const n = m ? Number(m[1]) : 0;
+        return n >= 1 && n <= 10 ? n : 0;
+    }
+    function slotWorkspace(output, slot) {
+        return root.slotList(output).find(w => root.slotNumber(w) === Number(slot)) || null;
+    }
+    // a slot's name; the second try says which output, in case names are global
+    function slotName(output, slot, qualified) {
+        return qualified && output ? slot + " " + output : String(slot);
+    }
+    function slotQueued(op, output, slot) {
+        return root.slotQueue.some(i => i.op === op && i.output === output && Number(i.slot) === Number(slot));
+    }
+    function slotOccupied(w) {
+        if (!w) return false;
+        return !!w.active_window_id || !!w.is_urgent || !!w.is_active
+            || (root.windows || []).some(win => win.workspace_id === w.id);
+    }
+    function slotStart() {
+        if (slotPump.running) return;
+        root.slotOrigin = root.focusedWorkspace ? String(root.focusedWorkspace.id) : "";
+        root.slotOriginMonitor = String(root.focusedMonitor || "");
+        slotPump.start();
+    }
+    // keep slots 1..upto on one output; `focus` ends on `upto` (a pill was clicked)
+    function ensureSlots(output, upto, focus) {
+        output = String(output || "");
+        const n = Math.max(1, Math.min(10, Number(upto) || 1));
+        const queue = root.slotQueue.slice();
+        for (let s = 1; s <= n; s++) {
+            if (root.slotWorkspace(output, s) || root.slotQueued("make", output, s)) continue;
+            queue.push({ op: "make", output: output, slot: s, tries: 0 });
+        }
+        if (focus) {
+            // a pill was clicked: end on it, not back where the work began
+            if (queue.length === 0) {
+                const target = root.slotWorkspace(output, n);
+                if (target) { root.activateWorkspace(target.id, output); return; }
+            }
+            root.slotThenFocus = { output: output, slot: n };
+        }
+        root.slotQueue = queue;
+        if (queue.length > 0) root.slotStart();    }
+    // let go of numbered slots above the count once they are empty
+    function trimSlots(output, upto) {
+        output = String(output || "");
+        const n = Math.max(1, Math.min(10, Number(upto) || 1));
+        const queue = root.slotQueue.slice();
+        for (const w of root.slotList(output)) {
+            const s = root.slotNumber(w);
+            if (s <= n || root.slotOccupied(w)) continue;
+            if (!root.slotQueued("trim", output, s)) queue.push({ op: "trim", output: output, slot: s, tries: 0 });
+        }
+        root.slotQueue = queue;
+        if (queue.length > 0) root.slotStart();
+    }
+    function slotShift() {
+        const queue = root.slotQueue.slice();
+        queue.shift();
+        root.slotQueue = queue;
+    }
+    function slotFinish() {
+        slotPump.stop();
+        if (root.slotThenFocus) {
+            const t = root.slotThenFocus;
+            root.slotThenFocus = null;
+            const w = root.slotWorkspace(t.output, t.slot);
+            if (w) { root.activateWorkspace(w.id, t.output); return; }
+        }
+        const back = (root.workspaces || []).find(w => String(w.id) === root.slotOrigin);
+        if (back) root.focusWorkspace(back.id);
+        if (root.slotOriginMonitor !== "" && String(root.focusedMonitor || "") !== root.slotOriginMonitor)
+            root.focusMonitor(root.slotOriginMonitor);
+        root.slotOrigin = "";
+        root.slotOriginMonitor = "";
+    }
+    function stepSlots() {
+        if (root.slotQueue.length === 0) { root.slotFinish(); return; }
+        const item = root.slotQueue[0];
+        if (item.op === "make") {
+            if (root.slotWorkspace(item.output, item.slot)) { root.slotShift(); return; }
+            if (item.tries >= 3) {
+                console.warn("aequalyn workspaces: could not make slot", item.slot, "on", item.output);
+                root.slotShift();
+                return;
+            }
+            item.tries++;
+            const list = root.slotList(item.output);
+            if (list.length === 0) return;
+            // an unnamed workspace already at this position just takes the name
+            const at = list.find(w => !w.name && Number(w.idx) === Number(item.slot));
+            if (at) {
+                root.focusWorkspace(at.id);
+                root.setWorkspaceName(root.slotName(item.output, item.slot, item.tries >= 2));
+                return;
+            }
+            const last = list[list.length - 1];
+            root.focusWorkspace(last.id);
+            root.focusWorkspaceDown();
+            root.setWorkspaceName(root.slotName(item.output, item.slot, item.tries >= 2));
+            return;
+        }
+        if (item.op === "trim") {
+            const w = root.slotWorkspace(item.output, item.slot);
+            if (!w || root.slotOccupied(w)) { root.slotShift(); return; }
+            root.focusWorkspace(w.id);
+            root.unsetWorkspaceName();
+            root.slotShift();
+            return;
+        }
+        root.slotShift();
+    }
+
+    function focusWorkspace(id) {
+        root.rawRequest({ Action: { FocusWorkspace: { reference: { Id: Number(id) } } } })
+    }
+    function focusMonitor(output) {
+        if (!output) return
+        root.rawRequest({ Action: { FocusMonitor: { output: String(output) } } })
+    }
+    function focusWorkspaceDown() { root.rawRequest({ Action: { FocusWorkspaceDown: {} } }) }
+    function setWorkspaceName(name) { root.rawRequest({ Action: { SetWorkspaceName: { name: String(name) } } }) }
+    function unsetWorkspaceName() { root.rawRequest({ Action: { UnsetWorkspaceName: {} } }) }
+
     function focusWindow(id) {
         root.rawRequest({ Action: { FocusWindow: { id: Number(id) } } })
     }
