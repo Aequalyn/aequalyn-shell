@@ -36,6 +36,7 @@ var list = [
     { id: "snap",          label: "Snap layouts",      source: "plugins/snap/Snap.qml" },
     { id: "altscape",      label: "Window switcher",   source: "plugins/altscape/Altscape.qml" },
     { id: "manual",        label: "Manual",            source: "plugins/manual/Manual.qml" },
+    { id: "welcome",       label: "Welcome",           source: "plugins/welcome/Welcome.qml" },
     // In-process on niri so its IPC target is reachable like every other plugin.
     { id: "nightLight",    label: "Night light",       source: "plugins/nightLight/NightLight.qml" },
     { id: "batteryGuard",  label: "Battery guard",     source: "plugins/batteryGuard/BatteryGuard.qml" },

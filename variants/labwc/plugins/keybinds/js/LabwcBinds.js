@@ -123,7 +123,7 @@ function callLabel(args) {
             store: "Store", installMenu: "Install apps", removeMenu: "Remove apps", notifications: "Notifications",
             palette: "Palette", calculator: "Calculator", emoji: "Emoji picker",
             notes: "Notes", sysmon: "System monitor", timer: "Timer", keyHints: "Key hints",
-            manual: "Manual", power: "Power menu", idle: "Idle inhibitor",
+            manual: "Manual", welcome: "Welcome", power: "Power menu", idle: "Idle inhibitor",
             quickLooks: "Quick looks", atelier: "Themes and wallpapers",
             altscape: "Window switcher", snap: "Snap layouts", monitors: "Screens",
             clipscape: "Clipboard history",
