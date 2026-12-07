@@ -26,19 +26,23 @@ for (const v of ["hyprland", "niri", "labwc"]) {
     ok(L.quote("it's") === "'it'\\''s'", v + ": words are quoted for sh");
 
     const task = read("store/LiveTask.qml");
-    ok(task.includes('["script", "-qefc", cmd, "/dev/null"]'), v + ": the command runs in a pseudo-terminal");
+    ok(task.includes('["script", "-qefc", tr.command, "/dev/null"]'), v + ": the command runs in a pseudo-terminal");
     ok(task.includes("stdinEnabled: true") && task.includes("proc.write(text"), v + ": what is typed goes to the command");
     ok(task.includes('splitMarker: ""'), v + ": output is shown as it comes, not line by line");
     ok(task.includes('"Try again"') && task.includes('"Open in a terminal"') && task.includes('"Copy the log"'),
        v + ": a failure can be tried again, opened in a terminal or copied");
     ok(task.includes("WlrKeyboardFocus.OnDemand"), v + ": the panel never takes the keyboard unasked");
+    ok(task.includes("model: task.tasks") && task.includes("Accessible.PageTab"), v + ": every run has its own tab");
+    ok(task.includes('function laneOf(cmd)') && task.includes("function pump()"), v + ": runs of one package manager take turns");
+    ok(task.includes('task.size === "small"') && task.includes('task.size === "large"'), v + ": the panel can be made small and large again");
 
     const store = read("store/Store.qml");
     ok(store.includes("LiveTask { id: liveTask"), v + ": the Store has the panel");
-    ok(/function inTerminal\(cmd, label\) \{\s*if \(liveTask\.running\) return;\s*liveTask\.run\(/.test(store),
-       v + ": what used to open a terminal runs in the panel");
-    ok(/function gatePkg\(op, id\) \{[\s\S]*?liveTask\.run\(/.test(store) && store.includes("exec-root --as store"),
-       v + ": a package through the root gate shows in the panel too");
+    ok(/function inTerminal\(cmd, label\) \{\s*liveTask\.run\(/.test(store),
+       v + ": what used to open a terminal runs in the panel, beside whatever else runs");
+    ok(/function gatePkg\(op, id\) \{[\s\S]*?liveTask\.run\(/.test(store) && store.includes("exec-root --stream --as store"),
+       v + ": a package through the root gate shows in the panel too, as pacman prints it");
+    ok(!store.includes("anyBusy"), v + ": one install never greys out the others");
     ok(store.includes("function live(label: string, script: string)"), v + ": the choosers can send a step to the panel");
     ok(!/kitty sh -c/.test(store), v + ": nothing installs in a separate terminal any more");
 

@@ -1144,10 +1144,9 @@ Scope {
     // pacman goes through the root gate instead (gatePkg below).
     // every install and removal runs in the live panel: what it prints, as it prints it,
     // and the field below it answers what it asks (a choice, a password)
+    // Several can run at once, each in its own tab; those of one package manager take turns.
     LiveTask { id: liveTask; theme: root.theme }
-    function anyBusy() { return liveTask.running }
     function inTerminal(cmd, label) {
-        if (liveTask.running) return;
         liveTask.run(label || cmd, cmd, function (code) {
             root.detectApps();
             if (root.section === "ai") root.loadAi();
@@ -1161,16 +1160,15 @@ Scope {
     // (it runs in the live panel too: the approval window still decides, and what pacman
     // prints is shown as it prints it)
     function gatePkg(op, id) {
-        if (liveTask.running) return;
         const req = JSON.stringify({ op: op, packages: [id] });
         const action = op === "install" ? "pkg-install" : "pkg-remove";
         const cmd = 'mkdir -p "$HOME/.local/state/aequalyn/gate" && printf \'%s\' ' + LiveText.quote(req)
-            + ' > "$HOME/.local/state/aequalyn/gate/pkg.json" && aequalyn-watchdog exec-root --as store ' + action
+            + ' > "$HOME/.local/state/aequalyn/gate/pkg.json" && aequalyn-watchdog exec-root --stream --as store ' + action
             + '; r=$?; rm -f "$HOME/.local/state/aequalyn/gate/pkg.json"; exit $r';
-        liveTask.run((op === "install" ? "Installing " : "Removing ") + id, cmd, function (code) {
+        liveTask.run((op === "install" ? "Installing " : "Removing ") + id, cmd, function (code, lines) {
             root.detectApps();
             if (root.section === "ai") root.loadAi();
-            const log = liveTask.lines.join("\n");
+            const log = lines.join("\n");
             const denied = log.indexOf("denied") >= 0;
             Quickshell.execDetached(["notify-send", "-a", "Aequalyn",
                 code === 0 ? "Package ready" : denied ? "Package action denied" : "Package action failed",
@@ -1618,7 +1616,6 @@ Scope {
         }
         // a setup step of the install chooser, in the live panel (it runs as you, like a terminal)
         function live(label: string, script: string): string {
-            if (liveTask.running) return "busy";
             root.inTerminal(script, label);
             return "ok";
         }
@@ -1898,7 +1895,6 @@ Scope {
                         implicitHeight: 26
                         text: "Update"
                         primary: true
-                        enabled: !root.anyBusy()
                         onClicked: root.appAction(bcard.modelData, "update")
                     }
                     Btn {
@@ -1906,7 +1902,6 @@ Scope {
                         implicitHeight: 26
                         text: "Remove"
                         danger: true
-                        enabled: !root.anyBusy()
                         onClicked: root.appAction(bcard.modelData, "remove")
                     }
                 }
@@ -1922,7 +1917,7 @@ Scope {
                     implicitHeight: 26
                     text: bcard.ready ? "Install" : "Needs " + (bcard.modelData.source === "AUR" ? "the AUR" : bcard.modelData.source === "Flatpak" ? "Flathub" : "Snap")
                     primary: bcard.ready
-                    enabled: bcard.ready && !root.anyBusy()
+                    enabled: bcard.ready
                     onClicked: root.installFound(bcard.modelData)
                 }
             }
@@ -2099,7 +2094,7 @@ Scope {
                         Layout.minimumWidth: 0
                         Layout.preferredHeight: 24
                         primary: modelData.has && modelData.ready && tile.via === ""
-                        enabled: modelData.has && modelData.ready && !root.anyBusy()
+                        enabled: modelData.has && modelData.ready
                         onClicked: root.installFound({
                             source: modelData.via,
                             id: modelData.via === "Arch" ? tile.modelData.pacman
@@ -3496,7 +3491,7 @@ Scope {
                                             Btn {
                                                 visible: !parent.ready
                                                 text: "Install " + modelData.label
-                                                enabled: !root.anyBusy() && (modelData.needs === "" || root.backends[modelData.needs] === true)
+                                                enabled: (modelData.needs === "" || root.backends[modelData.needs] === true)
                                                 onClicked: root.installBackend(modelData.key)
                                             }
                                         }
@@ -3544,8 +3539,7 @@ Scope {
                                                 visible: capp.modelData.state !== "installed"
                                                 text: capp.modelData.state === "update available" ? "Update" : "Install"
                                                 primary: true
-                                                enabled: !root.anyBusy()
-                                                onClicked: root.installFromMarket("app", capp.modelData)
+                                                                        onClicked: root.installFromMarket("app", capp.modelData)
                                             }
                                         }
                                     }
