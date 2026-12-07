@@ -1689,34 +1689,38 @@ Scope {
         signal accepted()
         function forceInput() { input.forceActiveFocus() }
         Layout.fillWidth: true
-        implicitHeight: 34
-        radius: 6
-        color: Cc.alpha(root.theme.textPrimary, 0.05)
+        implicitHeight: 38
+        radius: 8
+        color: input.activeFocus ? root.theme.bgSurface : Cc.alpha(root.theme.textPrimary, 0.05)
         border.width: 1
-        border.color: Cc.alpha(root.theme.textPrimary, input.activeFocus ? 0.28 : 0.08)
-        Behavior on border.color { ColorAnimation { duration: 90 } }
-        MouseArea { anchors.fill: parent; onClicked: input.forceActiveFocus() }
+        border.color: input.activeFocus ? root.theme.accentPrimary : Cc.alpha(root.theme.textPrimary, 0.10)
+        Behavior on border.color { ColorAnimation { duration: 120 } }
+        Behavior on color { ColorAnimation { duration: 120 } }
+        MouseArea { anchors.fill: parent; cursorShape: Qt.IBeamCursor; onClicked: input.forceActiveFocus() }
+        // the text and its placeholder in the middle of the field, never at its top
         TextInput {
             id: input
-            anchors.left: parent.left
-            anchors.leftMargin: 10
-            anchors.right: parent.right
-            anchors.rightMargin: 10
+            anchors.fill: parent
+            anchors.leftMargin: 12
+            anchors.rightMargin: 12
             verticalAlignment: TextInput.AlignVCenter
             color: root.theme.textPrimary
             selectionColor: root.theme.accentPrimary
             selectedTextColor: root.theme.bgBase
             font.family: root.sans
-            font.pixelSize: 12
+            font.pixelSize: 13
             clip: true
             selectByMouse: true
             onAccepted: fld.accepted()
             Text {
-                anchors.verticalCenter: parent.verticalCenter
-                visible: input.text === "" && !input.activeFocus
+                anchors.fill: parent
+                verticalAlignment: Text.AlignVCenter
+                visible: input.text === ""
+                opacity: input.activeFocus ? 0.55 : 1
                 text: fld.placeholder
                 color: root.theme.textMuted
                 font: input.font
+                elide: Text.ElideRight
             }
         }
     }
