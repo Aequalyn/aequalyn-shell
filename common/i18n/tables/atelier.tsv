@@ -1,0 +1,215 @@
+# Atelier: themes, wallpapers, the bar and docks
+Wallpaper colours	Culorile fundalului	Achtergrondkleuren	Couleurs du fond d'écran	Colores del fondo
+Made from whatever wallpaper is on	Făcute din fundalul pus	Gemaakt van de huidige achtergrond	Tirées du fond d'écran actuel	Sacados del fondo que esté puesto
+One wallpaper until you pick another.	Un singur fundal până alegi altul.	Eén achtergrond tot je een andere kiest.	Un seul fond d'écran jusqu'à ce que vous en choisissiez un autre.	Un fondo hasta que elijas otro.
+The active theme's backgrounds. Super+Ctrl+Space steps through them.	Fundalurile temei active. Super+Ctrl+Space trece prin ele.	De achtergronden van het actieve thema. Super+Ctrl+Spatie loopt erdoor.	Les fonds du thème actif. Super+Ctrl+Espace les fait défiler.	Los fondos del tema activo. Super+Ctrl+Espacio los recorre.
+A new wallpaper from your folder on a timer.	Un fundal nou din dosarul tău, la intervale.	Een nieuwe achtergrond uit je map op een timer.	Un nouveau fond d'écran de votre dossier à intervalles.	Un fondo nuevo de tu carpeta cada cierto tiempo.
+Dawn, day, dusk and night sets that follow the clock.	Seturi de zori, zi, amurg și noapte care urmează ceasul.	Sets voor dageraad, dag, schemering en nacht die de klok volgen.	Des séries aube, jour, crépuscule et nuit qui suivent l'horloge.	Conjuntos de amanecer, día, atardecer y noche que siguen al reloj.
+Every workspace keeps its own wallpaper.	Fiecare spațiu de lucru își păstrează fundalul.	Elke werkruimte houdt zijn eigen achtergrond.	Chaque espace de travail garde son fond d'écran.	Cada espacio de trabajo conserva su fondo.
+Looping videos behind your windows (mpvpaper).	Videoclipuri în buclă în spatele ferestrelor (mpvpaper).	Video's in een lus achter je vensters (mpvpaper).	Des vidéos en boucle derrière vos fenêtres (mpvpaper).	Vídeos en bucle detrás de tus ventanas (mpvpaper).
+Your own look	Aspectul tău	Je eigen look	Votre propre style	Tu propio estilo
+Bar and docks together	Bara și dock-urile împreună	Balk en docks samen	Barre et docks ensemble	Barra y docks juntos
+An ensemble dresses the bar and every dock at once. Fine tune either afterwards; your colors stay yours.	Un ansamblu îmbracă bara și toate dock-urile deodată. Reglează oricare după; culorile tale rămân ale tale.	Een ensemble kleedt de balk en elk dock tegelijk. Stel daarna bij wat je wilt; je kleuren blijven van jou.	Un ensemble habille la barre et chaque dock d'un coup. Ajustez ensuite l'un ou l'autre ; vos couleurs restent les vôtres.	Un conjunto viste la barra y todos los docks a la vez. Ajusta cualquiera después; tus colores siguen siendo tuyos.
+Where the bar is painted. Off leaves the plain bar.	Unde e pictată bara. Oprit lasă bara simplă.	Waar de balk beschilderd is. Uit laat de gewone balk.	Où la barre est peinte. Désactivé laisse la barre simple.	Dónde se pinta la barra. Desactivado deja la barra simple.
+Shaped bar	Bară cu formă	Gevormde balk	Barre façonnée	Barra con forma
+Edge to edge	Margine la margine	Van rand tot rand	Bord à bord	De borde a borde
+One floating shape	O singură formă plutitoare	Eén zwevende vorm	Une forme flottante	Una forma flotante
+Isles	Insule	Eilanden	Îlots	Islas
+One per group	Una pe grup	Eén per groep	Un par groupe	Una por grupo
+Pebbles	Pietricele	Kiezels	Galets	Guijarros
+One per widget	Una pe widget	Eén per widget	Un par widget	Una por widget
+How far it floats and how it meets the edge	Cât de departe plutește și cum întâlnește marginea	Hoe ver het zweeft en hoe het de rand raakt	Jusqu'où il flotte et comment il rejoint le bord	Cuánto flota y cómo toca el borde
+Padding	Spațiere interioară	Opvulling	Marge intérieure	Relleno
+Corners	Colțuri	Hoeken	Coins	Esquinas
+Edge gap	Spațiu față de margine	Ruimte tot de rand	Écart au bord	Separación del borde
+Side gap	Spațiu lateral	Zijruimte	Écart latéral	Separación lateral
+Thicker	Mai gros	Dikker	Plus épais	Más grueso
+Merge	Unește	Samenvoegen	Fusionner	Fusionar
+Hang from the edge	Atârnă de margine	Aan de rand hangen	Suspendu au bord	Colgar del borde
+Curve into the edge	Se curbează în margine	In de rand overlopen	Se courber dans le bord	Curvarse hacia el borde
+Only as long as the widgets	Doar cât widgeturile	Alleen zo lang als de widgets	Aussi long que les widgets seulement	Solo tan largo como los widgets
+Sides the same width	Laturi de aceeași lățime	Zijkanten even breed	Côtés de même largeur	Lados del mismo ancho
+Painted	Pictat	Beschilderd	Peint	Pintado
+Everywhere	Peste tot	Overal	Partout	En todas partes
+Sides	Laturi	Zijkanten	Côtés	Lados
+Outward	Spre exterior	Naar buiten	Vers l'extérieur	Hacia fuera
+Inward	Spre interior	Naar binnen	Vers l'intérieur	Hacia dentro
+Hover marks and what sits between them	Marcaje la trecerea mouse-ului și ce stă între ele	Markeringen bij aanwijzen en wat ertussen staat	Marques au survol et ce qui les sépare	Marcas al pasar el ratón y lo que hay entre ellas
+Hover	La trecere	Aanwijzen	Survol	Al pasar
+Underline	Subliniere	Onderstreping	Soulignement	Subrayado
+Between	Între	Ertussen	Entre	Entre
+Slash	Bară oblică	Schuine streep	Barre oblique	Barra
+Dividers between groups	Despărțitoare între grupuri	Scheidingen tussen groepen	Séparateurs entre groupes	Separadores entre grupos
+Accent line underneath	Linie de accent dedesubt	Accentlijn eronder	Ligne d'accent dessous	Línea de acento debajo
+Widget backgrounds	Fundalurile widgeturilor	Widgetachtergronden	Fonds des widgets	Fondos de los widgets
+Theme follows your colours	Temă urmează culorile tale	Thema volgt je kleuren	Thème suit vos couleurs	Tema sigue tus colores
+Every shape its own	Fiecare formă cu a ei	Elke vorm zijn eigen	Chaque forme la sienne	Cada forma la suya
+Same	La fel	Hetzelfde	Identique	Igual
+Tinted	Nuanțat	Getint	Teinté	Teñido
+Accent edge	Margine de accent	Accentrand	Bord d'accent	Borde de acento
+Widget text	Textul widgeturilor	Widgettekst	Texte des widgets	Texto de los widgets
+On the outlines	Pe contururi	Op de omlijningen	Sur les contours	En los contornos
+In the fill	În umplere	In de vulling	Dans le remplissage	En el relleno
+One color per side	O culoare pe latură	Eén kleur per kant	Une couleur par côté	Un color por lado
+Tint	Nuanță	Tint	Teinte	Tinte
+Every part	Fiecare parte	Elk deel	Chaque partie	Cada parte
+Ends, surface, lines and ornaments: the same parts the docks are made of.	Capete, suprafață, linii și ornamente: aceleași părți din care sunt făcute dock-urile.	Uiteinden, oppervlak, lijnen en versieringen: dezelfde onderdelen als de docks.	Extrémités, surface, lignes et ornements : les mêmes pièces que les docks.	Extremos, superficie, líneas y adornos: las mismas piezas de los docks.
+The little things, the same parts the docks use.	Detaliile, aceleași părți pe care le folosesc dock-urile.	De kleine dingen, dezelfde onderdelen als de docks.	Les petits détails, les mêmes pièces que les docks.	Los detalles, las mismas piezas que usan los docks.
+Line fade	Estomparea liniei	Lijnovergang	Fondu de ligne	Desvanecido de línea
+Along	De-a lungul	In de lengte	Dans la longueur	A lo largo
+Theme's border	Marginea temei	Rand van het thema	Bordure du thème	Borde del tema
+Bracket	Paranteză	Haak	Crochet	Corchete
+End cap	Capăt	Eindkap	Embout	Remate
+End	Capăt	Uiteinde	Extrémité	Extremo
+How the shapes move and settle when things change.	Cum se mișcă și se așază formele când se schimbă ceva.	Hoe de vormen bewegen en tot rust komen als er iets verandert.	Comment les formes bougent et se posent quand les choses changent.	Cómo se mueven y asientan las formas cuando algo cambia.
+Easing	Accelerare	Versnelling	Accélération	Suavizado
+Smooth	Lin	Vloeiend	Fluide	Suave
+Springy	Elastic	Verend	Élastique	Elástico
+Linear	Liniar	Lineair	Linéaire	Lineal
+Resting fade	Estompare în repaus	Vervagen in rust	Fondu au repos	Desvanecido en reposo
+Fade time	Durata estompării	Vervaagtijd	Durée du fondu	Tiempo de desvanecido
+Screen edges	Marginile ecranului	Schermranden	Bords de l'écran	Bordes de la pantalla
+Rounded corners and a frame, drawn over the desktop.	Colțuri rotunjite și o ramă, desenate peste desktop.	Afgeronde hoeken en een lijst, over het bureaublad getekend.	Coins arrondis et un cadre, dessinés sur le bureau.	Esquinas redondeadas y un marco, dibujados sobre el escritorio.
+Which	Care	Welke	Lesquels	Cuáles
+All four	Toate patru	Alle vier	Les quatre	Las cuatro
+Top two	Cele două de sus	De bovenste twee	Les deux du haut	Las dos de arriba
+Bottom two	Cele două de jos	De onderste twee	Les deux du bas	Las dos de abajo
+Bar's	Ale barei	Van de balk	Ceux de la barre	Los de la barra
+Screen frame	Rama ecranului	Schermlijst	Cadre de l'écran	Marco de la pantalla
+The button on the bar that opens these settings. The Atelier button stays as it is.	Butonul din bară care deschide aceste setări. Butonul Atelier rămâne cum e.	De knop op de balk die deze instellingen opent. De Atelier-knop blijft zoals hij is.	Le bouton de la barre qui ouvre ces réglages. Le bouton Atelier reste tel quel.	El botón de la barra que abre estos ajustes. El botón Atelier se queda como está.
+Next shape	Forma următoare	Volgende vorm	Forme suivante	Siguiente forma
+On / off	Pornit / oprit	Aan / uit	Activé / désactivé	Activado / desactivado
+Colored outline	Contur colorat	Gekleurde omlijning	Contour coloré	Contorno de color
+Outline follows window border	Conturul urmează marginea ferestrei	Omlijning volgt vensterrand	Le contour suit la bordure de fenêtre	El contorno sigue el borde de ventana
+First	Prima	Eerste	Première	Primero
+Last	Ultima	Laatste	Dernière	Último
+Twenty places to keep a look you made. Colors stay yours.	Douăzeci de locuri pentru un aspect făcut de tine. Culorile rămân ale tale.	Twintig plekken om een look te bewaren die je maakte. Kleuren blijven van jou.	Vingt places pour garder un style que vous avez créé. Les couleurs restent les vôtres.	Veinte huecos para guardar un estilo que hiciste. Los colores siguen siendo tuyos.
+Click an empty place to save, a filled one to load, right click to clear.	Apasă pe un loc gol ca să salvezi, pe unul plin ca să încarci, clic dreapta ca să golești.	Klik op een lege plek om te bewaren, op een volle om te laden, rechtsklik om te wissen.	Cliquez une place vide pour enregistrer, une pleine pour charger, clic droit pour vider.	Haz clic en un hueco vacío para guardar, en uno lleno para cargar, clic derecho para vaciar.
+Docks follow the bar	Dock-urile urmează bara	Docks volgen de balk	Les docks suivent la barre	Los docks siguen a la barra
+Back to Horizon	Înapoi la Horizon	Terug naar Horizon	Retour à Horizon	Volver a Horizon
+Bar's look	Aspectul barei	Look van de balk	Style de la barre	Estilo de la barra
+Own look	Aspect propriu	Eigen look	Style propre	Estilo propio
+Up to 16, 4 on each edge of each screen. Right-click a dock to come back here.	Până la 16, câte 4 pe fiecare margine a fiecărui ecran. Clic dreapta pe un dock ca să revii aici.	Tot 16, 4 aan elke rand van elk scherm. Rechtsklik op een dock om hier terug te komen.	Jusqu'à 16, 4 sur chaque bord de chaque écran. Clic droit sur un dock pour revenir ici.	Hasta 16, 4 en cada borde de cada pantalla. Clic derecho en un dock para volver aquí.
+Turn the docks on to set them up.	Pornește dock-urile ca să le configurezi.	Zet de docks aan om ze in te stellen.	Activez les docks pour les configurer.	Activa los docks para configurarlos.
+Screen	Ecran	Scherm	Écran	Pantalla
+Main	Principal	Hoofd	Principal	Principal
+Along it	De-a lungul ei	Erlangs	Le long	A lo largo
+Icons	Pictograme	Pictogrammen	Icônes	Iconos
+Margin	Margine	Marge	Marge	Margen
+Full length	Pe toată lungimea	Volledige lengte	Pleine longueur	Longitud completa
+Keep windows clear	Ține ferestrele la distanță	Vensters vrijhouden	Garder les fenêtres à l'écart	Mantener libres las ventanas
+Shared by every dock on this edge	Comun tuturor dock-urilor de pe această margine	Gedeeld door elk dock aan deze rand	Partagé par chaque dock de ce bord	Compartido por todos los docks de este borde
+Remove this dock	Elimină acest dock	Dit dock verwijderen	Retirer ce dock	Quitar este dock
+Out of the way until the pointer reaches the edge	Ascuns până când indicatorul ajunge la margine	Uit de weg tot de aanwijzer de rand bereikt	Écarté jusqu'à ce que le pointeur atteigne le bord	Apartado hasta que el puntero llega al borde
+Auto-hide	Ascundere automată	Automatisch verbergen	Masquage automatique	Ocultar automáticamente
+Effect	Efect	Effect	Effet	Efecto
+Show after	Arată după	Tonen na	Afficher après	Mostrar tras
+Hide after	Ascunde după	Verbergen na	Masquer après	Ocultar tras
+Edge strip	Bandă la margine	Randstrook	Bande de bord	Franja del borde
+A line where it waits	O linie unde așteaptă	Een lijn waar het wacht	Une ligne là où il attend	Una línea donde espera
+Wear the bar's look and change with it, or a look of the dock's own.	Poartă aspectul barei și schimbă-te odată cu ea, sau un aspect propriu dock-ului.	Draag de look van de balk en verander mee, of een eigen look van het dock.	Porter le style de la barre et changer avec elle, ou un style propre au dock.	Lleva el estilo de la barra y cambia con ella, o un estilo propio del dock.
+Look from	Aspect de la	Look van	Style de	Estilo de
+Its own look	Aspectul propriu	Zijn eigen look	Son propre style	Su propio estilo
+Apply to	Aplică la	Toepassen op	Appliquer à	Aplicar a
+Its edge	Marginea lui	Zijn rand	Son bord	Su borde
+Dress the bar like this dock	Îmbracă bara ca acest dock	Kleed de balk zoals dit dock	Habiller la barre comme ce dock	Vestir la barra como este dock
+Reset dock	Resetează dock-ul	Dock herstellen	Réinitialiser le dock	Restablecer el dock
+From the bar; a change here gives the dock its own look	De la bară; o schimbare aici îi dă dock-ului aspect propriu	Van de balk; een wijziging hier geeft het dock een eigen look	De la barre ; un changement ici donne au dock son propre style	De la barra; un cambio aquí da al dock su propio estilo
+Per app kind	După tipul aplicației	Per soort app	Par type d'application	Por tipo de aplicación
+Ends, surface, lines and ornaments, shared with the bar	Capete, suprafață, linii și ornamente, comune cu bara	Uiteinden, oppervlak, lijnen en versieringen, gedeeld met de balk	Extrémités, surface, lignes et ornements, partagés avec la barre	Extremos, superficie, líneas y adornos, compartidos con la barra
+Panes	Panouri	Panelen	Volets	Paneles
+Grids	Grile	Rasters	Grilles	Cuadrículas
+Flow	Flux	Stroom	Flux	Flujo
+Main pane	Panoul principal	Hoofdpaneel	Volet principal	Panel principal
+Gap	Spațiu	Tussenruimte	Espace	Separación
+Resize step	Pas de redimensionare	Stap bij vergroten	Pas de redimensionnement	Paso de redimensión
+Show the layout's name when it changes	Arată numele aranjamentului când se schimbă	De naam van de indeling tonen als die verandert	Afficher le nom de la disposition quand elle change	Mostrar el nombre de la disposición al cambiar
+As set	Cum e setat	Zoals ingesteld	Comme réglé	Como esté ajustado
+Theme's inactive	Inactivul temei	Inactief van het thema	Inactive du thème	Inactivo del tema
+Same as focused	La fel ca cel activ	Zoals het actieve	Comme l'actif	Igual que el activo
+No outline	Fără contur	Geen omlijning	Sans contour	Sin contorno
+Light up both windows of a swap	Luminează ambele ferestre la un schimb	Beide vensters van een wissel oplichten	Allumer les deux fenêtres d'un échange	Iluminar las dos ventanas de un intercambio
+Calm accents from the image's main hue. The default.	Accente calme din nuanța principală a imaginii. Implicit.	Rustige accenten uit de hoofdtint van de afbeelding. De standaard.	Des accents calmes tirés de la teinte principale de l'image. Par défaut.	Acentos tranquilos del tono principal de la imagen. El predeterminado.
+Faithful	Fidel	Getrouw	Fidèle	Fiel
+Follows the image's own colours closely.	Urmează îndeaproape culorile imaginii.	Volgt de eigen kleuren van de afbeelding nauwkeurig.	Suit de près les couleurs de l'image.	Sigue de cerca los colores de la imagen.
+Exact	Exact	Exact	Exact	Exacto
+Keeps the source colour as the accent, as-is.	Păstrează culoarea sursă ca accent, așa cum e.	Houdt de bronkleur als accent, zoals hij is.	Garde la couleur source comme accent, telle quelle.	Mantiene el color de origen como acento, tal cual.
+Playful	Jucăuș	Speels	Ludique	Juguetón
+Shifts hues for unexpected combinations.	Schimbă nuanțele pentru combinații neașteptate.	Verschuift tinten voor onverwachte combinaties.	Décale les teintes pour des combinaisons inattendues.	Desplaza los tonos para combinaciones inesperadas.
+Bold	Îndrăzneț	Krachtig	Audacieux	Audaz
+Several strong hues at once.	Mai multe nuanțe puternice deodată.	Meerdere sterke tinten tegelijk.	Plusieurs teintes fortes à la fois.	Varios tonos fuertes a la vez.
+Colourful accents on neutral surfaces.	Accente colorate pe suprafețe neutre.	Kleurrijke accenten op neutrale vlakken.	Des accents colorés sur des surfaces neutres.	Acentos de color sobre superficies neutras.
+Low saturation, close to grey.	Saturație scăzută, aproape de gri.	Lage verzadiging, bijna grijs.	Faible saturation, proche du gris.	Saturación baja, cerca del gris.
+Greyscale only.	Doar nuanțe de gri.	Alleen grijstinten.	Niveaux de gris seulement.	Solo escala de grises.
+Every new wallpaper repaints the shell, Hyprland, GTK, Qt and terminals.	Fiecare fundal nou recolorează shell-ul, Hyprland, GTK, Qt și terminalele.	Elke nieuwe achtergrond kleurt de shell, Hyprland, GTK, Qt en terminals opnieuw.	Chaque nouveau fond d'écran repeint le shell, Hyprland, GTK, Qt et les terminaux.	Cada fondo nuevo vuelve a pintar el shell, Hyprland, GTK, Qt y las terminales.
+A fixed theme	O temă fixă	Een vast thema	Un thème fixe	Un tema fijo
+Your theme's colours, whatever the wallpaper. Super + T picks another theme.	Culorile temei, oricare ar fi fundalul. Super + T alege altă temă.	De kleuren van je thema, wat de achtergrond ook is. Super + T kiest een ander thema.	Les couleurs de votre thème, quel que soit le fond d'écran. Super + T choisit un autre thème.	Los colores de tu tema, sea cual sea el fondo. Super + T elige otro tema.
+Lock the palette	Blochează paleta	Palet vastzetten	Verrouiller la palette	Bloquear la paleta
+Keep the current colours while wallpapers keep changing, for example during a slideshow.	Păstrează culorile actuale cât fundalurile se schimbă, de exemplu într-o prezentare.	Houd de huidige kleuren terwijl achtergronden blijven wisselen, bijvoorbeeld tijdens een diavoorstelling.	Garder les couleurs actuelles pendant que les fonds changent, par exemple en diaporama.	Mantener los colores actuales mientras cambian los fondos, por ejemplo en una presentación.
+Applies to wallpaper colours. Auto switches by the clock.	Se aplică culorilor din fundal. Automat schimbă după ceas.	Geldt voor achtergrondkleuren. Automatisch wisselt volgens de klok.	S'applique aux couleurs du fond d'écran. Auto bascule selon l'horloge.	Se aplica a los colores del fondo. Automático cambia según el reloj.
+Light at	Deschis la	Licht om	Clair à	Claro a las
+Dark at	Închis la	Donker om	Sombre à	Oscuro a las
+Character	Caracter	Karakter	Caractère	Carácter
+How matugen turns the wallpaper into a palette.	Cum transformă matugen fundalul într-o paletă.	Hoe matugen de achtergrond in een palet omzet.	Comment matugen transforme le fond d'écran en palette.	Cómo convierte matugen el fondo en una paleta.
+Contrast	Contrast	Contrast	Contraste	Contraste
+High	Ridicat	Hoog	Élevé	Alto
+Theme third-party apps	Colorează aplicațiile terțe	Apps van derden kleuren	Colorer les applications tierces	Colorear aplicaciones de terceros
+GTK 3 and GTK 4 colours generated with the palette. Off leaves GTK apps stock.	Culori GTK 3 și GTK 4 generate cu paleta. Oprit lasă aplicațiile GTK neschimbate.	GTK 3- en GTK 4-kleuren gemaakt met het palet. Uit laat GTK-apps standaard.	Couleurs GTK 3 et GTK 4 générées avec la palette. Désactivé laisse les applications GTK d'origine.	Colores GTK 3 y GTK 4 generados con la paleta. Desactivado deja las aplicaciones GTK de serie.
+Current palette	Paleta actuală	Huidig palet	Palette actuelle	Paleta actual
+Base	Bază	Basis	Base	Base
+Selected	Selectat	Geselecteerd	Sélectionné	Seleccionado
+Secondary	Secundar	Secundair	Secondaire	Secundario
+Primary	Principal	Primair	Principal	Principal
+Cyan	Cyan	Cyaan	Cyan	Cian
+Slices	Felii	Plakken	Tranches	Porciones
+Radial	Radial	Radiaal	Radial	Radial
+How Super + W lays out wallpapers.	Cum așază Super + W fundalurile.	Hoe Super + W achtergronden schikt.	Comment Super + W dispose les fonds d'écran.	Cómo organiza Super + W los fondos.
+Shape of the preview windows	Forma ferestrelor de previzualizare	Vorm van de voorbeeldvensters	Forme des fenêtres d'aperçu	Forma de las ventanas de vista previa
+Default for this layout	Implicit pentru acest aranjament	Standaard voor deze indeling	Par défaut pour cette disposition	Predeterminado para esta disposición
+Where on the screen	Unde pe ecran	Waar op het scherm	Où sur l'écran	Dónde en la pantalla
+Left and right make it run top to bottom.	Stânga și dreapta îl fac să meargă de sus în jos.	Links en rechts laten het van boven naar onder lopen.	Gauche et droite le font aller de haut en bas.	Izquierda y derecha lo hacen ir de arriba abajo.
+Theme colours on the large card	Culorile temei pe cardul mare	Themakleuren op de grote kaart	Couleurs du thème sur la grande carte	Colores del tema en la tarjeta grande
+The theme's wallpapers in a second row, to pick one with it	Fundalurile temei pe un al doilea rând, ca să alegi unul cu ea	De achtergronden van het thema in een tweede rij, om er een bij te kiezen	Les fonds d'écran du thème sur une seconde rangée, pour en choisir un avec	Los fondos del tema en una segunda fila, para elegir uno con él
+Neighbours as cards, not slices	Vecinii ca carduri, nu felii	Buren als kaarten, niet als plakken	Voisins en cartes, pas en tranches	Vecinos como tarjetas, no porciones
+A small desktop drawn in the theme's colours	Un desktop mic desenat în culorile temei	Een klein bureaublad in de kleuren van het thema	Un petit bureau dessiné aux couleurs du thème	Un pequeño escritorio dibujado con los colores del tema
+Badges: favourite, video, light or dark	Insigne: favorit, video, deschis sau închis	Badges: favoriet, video, licht of donker	Badges : favori, vidéo, clair ou sombre	Insignias: favorito, vídeo, claro u oscuro
+Shuffle, favourite, folder and add buttons	Butoane de amestecare, favorit, dosar și adăugare	Knoppen voor willekeurig, favoriet, map en toevoegen	Boutons aléatoire, favori, dossier et ajout	Botones de aleatorio, favorito, carpeta y añadir
+Preview themes on the whole desktop	Previzualizează temele pe tot desktopul	Thema's op het hele bureaublad bekijken	Prévisualiser les thèmes sur tout le bureau	Ver los temas en todo el escritorio
+The bar, dock and every panel take the colours of the theme you are on, until you pick one or close the picker.	Bara, dock-ul și fiecare panou iau culorile temei pe care ești până alegi una sau închizi selectorul.	De balk, het dock en elk paneel nemen de kleuren van het thema waarop je staat, tot je er een kiest of de kiezer sluit.	La barre, le dock et chaque panneau prennent les couleurs du thème survolé, jusqu'au choix ou à la fermeture du sélecteur.	La barra, el dock y cada panel toman los colores del tema en el que estás, hasta que eliges uno o cierras el selector.
+Mode	Mod	Modus	Mode	Modo
+Put images in dawn/, day/, dusk/ and night/ subfolders, or put the phase in the file name.	Pune imagini în subdosarele dawn/, day/, dusk/ și night/, sau pune faza în numele fișierului.	Zet afbeeldingen in de submappen dawn/, day/, dusk/ en night/, of zet de fase in de bestandsnaam.	Mettez les images dans les sous-dossiers dawn/, day/, dusk/ et night/, ou la phase dans le nom du fichier.	Pon las imágenes en las subcarpetas dawn/, day/, dusk/ y night/, o la fase en el nombre del archivo.
+Images in this folder and up to two levels below it.	Imagini din acest dosar și până la două niveluri mai jos.	Afbeeldingen in deze map en tot twee niveaus eronder.	Images de ce dossier et jusqu'à deux niveaux en dessous.	Imágenes de esta carpeta y hasta dos niveles por debajo.
+In order	În ordine	Op volgorde	Dans l'ordre	En orden
+Phases	Faze	Fasen	Phases	Fases
+Dawn	Zori	Dageraad	Aube	Amanecer
+Dusk	Amurg	Schemering	Crépuscule	Atardecer
+Night	Noapte	Nacht	Nuit	Noche
+Recolour on every switch	Recolorează la fiecare schimbare	Bij elke wissel opnieuw kleuren	Recolorer à chaque changement	Recolorear en cada cambio
+Regenerate the palette for each workspace's wallpaper. Off keeps one palette and switches faster.	Regenerează paleta pentru fundalul fiecărui spațiu de lucru. Oprit păstrează o paletă și comută mai repede.	Maak het palet opnieuw voor de achtergrond van elke werkruimte. Uit houdt één palet en wisselt sneller.	Régénérer la palette pour le fond de chaque espace de travail. Désactivé garde une palette et bascule plus vite.	Regenera la paleta para el fondo de cada espacio de trabajo. Desactivado mantiene una paleta y cambia más rápido.
+Playback	Redare	Afspelen	Lecture	Reproducción
+Colours come from a still frame of the video. Needs mpvpaper and ffmpeg.	Culorile vin dintr-un cadru fix al videoclipului. Necesită mpvpaper și ffmpeg.	Kleuren komen uit een stilstaand beeld van de video. Vereist mpvpaper en ffmpeg.	Les couleurs viennent d'une image fixe de la vidéo. Nécessite mpvpaper et ffmpeg.	Los colores salen de un fotograma fijo del vídeo. Necesita mpvpaper y ffmpeg.
+Fit	Potrivire	Passend	Ajustement	Ajuste
+Monitors	Monitoare	Schermen	Écrans	Monitores
+Same everywhere	La fel peste tot	Overal hetzelfde	Identique partout	Igual en todas partes
+Different per monitor	Diferit pe fiecare monitor	Anders per scherm	Différent par écran	Distinto por monitor
+Transition	Tranziție	Overgang	Transition	Transición
+Wipe	Ștergere	Vegen	Balayage	Barrido
+Shrink	Micșorare	Krimpen	Rétrécissement	Encoger
+Centre	Centru	Midden	Centre	Centro
+Duration	Durată	Duur	Durée	Duración
+Paint one from the palette	Pictează unul din paletă	Er een maken uit het palet	En peindre un depuis la palette	Pintar uno con la paleta
+A wallpaper made from the current colours, sized to your largest monitor. Needs ImageMagick.	Un fundal făcut din culorile actuale, la mărimea celui mai mare monitor. Necesită ImageMagick.	Een achtergrond gemaakt van de huidige kleuren, op maat van je grootste scherm. Vereist ImageMagick.	Un fond d'écran fait des couleurs actuelles, à la taille de votre plus grand écran. Nécessite ImageMagick.	Un fondo hecho con los colores actuales, al tamaño de tu monitor más grande. Necesita ImageMagick.
+Border & shadow	Margine și umbră	Rand en schaduw	Bordure et ombre	Borde y sombra
+Flat side	Latura dreaptă	Platte kant	Côté plat	Lado plano
+Screen edge	Marginea ecranului	Schermrand	Bord de l'écran	Borde de la pantalla
+Line side	Latura liniei	Lijnkant	Côté de la ligne	Lado de la línea
+Gradient to	Gradient spre	Verloop naar	Dégradé vers	Degradado hacia
+Spectrum	Spectru	Spectrum	Spectre	Espectro
+From the edge to the windows instead of end to end	De la margine spre ferestre în loc de la un capăt la altul	Van de rand naar de vensters in plaats van van eind tot eind	Du bord vers les fenêtres au lieu de bout en bout	Del borde a las ventanas en lugar de extremo a extremo
+Pattern	Model	Patroon	Motif	Patrón
+Border gradient	Gradientul marginii	Randverloop	Dégradé de bordure	Degradado del borde
+Border to	Margine spre	Rand naar	Bordure vers	Borde hacia
+Hex	Hex	Hex	Hex	Hex
+Favourite	Favorit	Favoriet	Favori	Favorito
+Add a theme	Adaugă o temă	Een thema toevoegen	Ajouter un thème	Añadir un tema
+Add wallpapers	Adaugă fundaluri	Achtergronden toevoegen	Ajouter des fonds d'écran	Añadir fondos
