@@ -17,6 +17,8 @@ CcSection {
 
     property var info: ({})
     property string status: ""
+    // "Fixed" picked for IPv4 but no address applied yet: the reads keep it picked
+    property bool fixedDraft: false
     readonly property bool ready: box.info.saved === true
     readonly property var live: box.info.live || null
     readonly property string tool: Quickshell.env("HOME") + "/.config/quickshell/tools/wifi/aequalyn-wifi-profile"
@@ -29,7 +31,7 @@ CcSection {
         box.status = "Saving…"
         writer.exec({ command: ["python3", box.tool, "set", box.ssid, key].concat(values) })
     }
-    onSsidChanged: { box.info = ({}); box.status = ""; box.load() }
+    onSsidChanged: { box.info = ({}); box.status = ""; box.fixedDraft = false; box.load() }
     Component.onCompleted: box.load()
     // the live part (signal, rate) moves: read it again now and then while it shows
     Timer { interval: 8000; repeat: true; running: box.visible && !!box.live; onTriggered: box.load() }
@@ -40,11 +42,12 @@ CcSection {
             onStreamFinished: {
                 try { box.info = JSON.parse(text) } catch (e) { box.info = ({}) }
                 // the fields show what is saved, unless something is being typed there
-                if (!address.activeFocus) address.text = box.info.address || ""
-                if (!gateway.activeFocus) gateway.text = box.info.gateway || ""
-                if (!dns.activeFocus) dns.text = box.info.dns || ""
-                if (!priority.activeFocus) priority.text = box.info.priority !== undefined ? String(box.info.priority) : ""
-                if (!mtu.activeFocus) mtu.text = box.info.mtu && box.info.mtu !== "auto" && box.info.mtu !== "0" ? box.info.mtu : ""
+                if (box.info.ipv4 === "manual") box.fixedDraft = false
+                if (!address.editing) address.text = box.info.address || ""
+                if (!gateway.editing) gateway.text = box.info.gateway || ""
+                if (!dns.editing) dns.text = box.info.dns || ""
+                if (!priority.editing) priority.text = box.info.priority !== undefined ? String(box.info.priority) : ""
+                if (!mtu.editing) mtu.text = box.info.mtu && box.info.mtu !== "auto" && box.info.mtu !== "0" ? box.info.mtu : ""
             }
         }
     }
@@ -135,12 +138,12 @@ CcSection {
         CcChoice {
             Layout.fillWidth: true
             options: [{ key: "auto", label: "Automatic (DHCP)" }, { key: "manual", label: "Fixed" }]
-            current: box.info.ipv4 || "auto"
-            onChosen: k => { if (k === "auto") box.put("ipv4", ["auto"]); else box.info = Object.assign({}, box.info, { ipv4: "manual" }) }
+            current: box.fixedDraft ? "manual" : (box.info.ipv4 || "auto")
+            onChosen: k => { box.fixedDraft = k === "manual" && box.info.ipv4 !== "manual"; if (k === "auto") box.put("ipv4", ["auto"]) }
         }
     }
     Line {
-        visible: box.ready && box.info.ipv4 === "manual"
+        visible: box.ready && (box.info.ipv4 === "manual" || box.fixedDraft)
         CcField { id: address; Layout.fillWidth: true; placeholder: "Address, like 192.168.1.20/24" }
         CcField { id: gateway; Layout.fillWidth: true; placeholder: "Gateway, like 192.168.1.1" }
         CcButton { text: "Apply"; primary: true; onClicked: box.put("ipv4", [address.text.trim(), gateway.text.trim()]) }

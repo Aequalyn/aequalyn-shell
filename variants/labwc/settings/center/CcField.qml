@@ -10,6 +10,8 @@ Rectangle {
     property int inputWidth: 0
     property int echoMode: TextInput.Normal
     signal accepted()
+    // something is being typed here (the focus is on the input inside, never on the frame)
+    readonly property bool editing: input.activeFocus
 
     function forceInput() { input.forceActiveFocus(); }
     implicitHeight: 34
