@@ -589,6 +589,18 @@ Scope {
         { key: "manage", title: "Manage", icon: "\u{F0110}", sections: ["market", "updates"] }
     ]
     readonly property var categoryNow: root.categories.find(c => c.key === root.category) || null
+    // The sections list is as wide as the longest section name in the desktop's language,
+    // in every category alike (never under 214), so a name keeps its size and is never cut.
+    readonly property real navWidth: Math.max(214, Math.ceil(navMeasure.implicitWidth) + 52)
+    Text {
+        id: navMeasure
+        visible: false
+        text: root.sections.filter(s => s.key !== "home").map(s => Tr.maybe(s.label))
+            .concat(root.appCategories.map(c => Tr.maybe(c.label))).join("\n")
+        font.family: root.sans
+        font.pixelSize: 13
+        font.weight: Font.DemiBold
+    }
     // The Apps rail shows All Apps, Web apps and AI tools, then the Super + I
     // categories, then AppImages. Picking a category opens just that category's
     // page; All Apps keeps its own search, source and category filters.
@@ -1696,7 +1708,9 @@ Scope {
         property bool danger: false
         signal clicked()
         implicitHeight: 24
-        implicitWidth: row.implicitWidth + 16
+        // from the words' own width, so a button the layout makes narrower shrinks them instead
+        readonly property real iconRoom: btnIcon.visible ? btnIcon.implicitWidth + row.spacing : 0
+        implicitWidth: iconRoom + btnLabel.implicitWidth + 16
         radius: 6
         color: primary ? root.theme.accentPrimary
              : danger && ma.containsMouse ? Cc.alpha(root.theme.accentRed, 0.10)
@@ -1714,8 +1728,8 @@ Scope {
             id: row
             anchors.centerIn: parent
             spacing: 5
-            Text { visible: btn.icon !== ""; text: Tr.maybe(btn.icon); color: btn.ink; font.family: root.mono; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
-            Text { visible: btn.text !== ""; text: Tr.maybe(btn.text); color: btn.ink; opacity: btn.primary ? 1 : 0.85; font.family: root.sans; font.pixelSize: 11; font.weight: btn.primary ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
+            Text { id: btnIcon; visible: btn.icon !== ""; text: Tr.maybe(btn.icon); color: btn.ink; font.family: root.mono; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
+            Text { id: btnLabel; visible: btn.text !== ""; width: Math.min(implicitWidth, Math.max(0, btn.width - 16 - btn.iconRoom)); elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); text: Tr.maybe(btn.text); color: btn.ink; opacity: btn.primary ? 1 : 0.85; font.family: root.sans; font.pixelSize: 11; font.weight: btn.primary ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: btn.clicked() }
     }
@@ -2013,7 +2027,7 @@ Scope {
             spacing: 6
             Item { Layout.fillWidth: true }
             Text {
-                text: Tr.maybe(grid.count + (grid.count === 1 ? " app" : " apps"))
+                text: Tr.t(grid.count === 1 ? "%1 app" : "%1 apps", [grid.count])
                 color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
             }
             StepBtn {
@@ -2022,7 +2036,7 @@ Scope {
                 onClicked: grid.goToPage(grid.at / grid.step - 1)
             }
             Text {
-                text: Tr.maybe((grid.at + 1) + "–" + Math.min(grid.at + grid.step, grid.count) + " of " + grid.count)
+                text: Tr.t("%1–%2 of %3", [grid.at + 1, Math.min(grid.at + grid.step, grid.count), grid.count])
                 color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
             }
             StepBtn {
@@ -2202,7 +2216,7 @@ Scope {
             spacing: 6
             Item { Layout.fillWidth: true }
             Text {
-                text: Tr.maybe(sourceGrid.count + (sourceGrid.count === 1 ? " app" : " apps"))
+                text: Tr.t(sourceGrid.count === 1 ? "%1 app" : "%1 apps", [sourceGrid.count])
                 color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
             }
             StepBtn {
@@ -2211,7 +2225,7 @@ Scope {
                 onClicked: sourceGrid.goToPage(sourceGrid.at / sourceGrid.step - 1)
             }
             Text {
-                text: Tr.maybe((sourceGrid.at + 1) + "–" + Math.min(sourceGrid.at + sourceGrid.step, sourceGrid.count) + " of " + sourceGrid.count)
+                text: Tr.t("%1–%2 of %3", [sourceGrid.at + 1, Math.min(sourceGrid.at + sourceGrid.step, sourceGrid.count), sourceGrid.count])
                 color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
             }
             StepBtn {
@@ -2832,7 +2846,7 @@ Scope {
                 spacing: 6
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: Tr.maybe(grid.count + " plugins")
+                    text: Tr.t("%1 plugins", [grid.count])
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                 }
                 StepBtn {
@@ -2841,7 +2855,7 @@ Scope {
                     onClicked: grid.page = grid.at / 15 - 1
                 }
                 Text {
-                    text: Tr.maybe((grid.at + 1) + "–" + Math.min(grid.at + 15, grid.count) + " of " + grid.count)
+                    text: Tr.t("%1–%2 of %3", [grid.at + 1, Math.min(grid.at + 15, grid.count), grid.count])
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                 }
                 StepBtn {
@@ -3043,7 +3057,7 @@ Scope {
                 spacing: 6
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: Tr.maybe(getGrid.count + " items")
+                    text: Tr.t("%1 items", [getGrid.count])
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                 }
                 StepBtn {
@@ -3052,7 +3066,7 @@ Scope {
                     onClicked: getGrid.page = getGrid.at / 15 - 1
                 }
                 Text {
-                    text: Tr.maybe((getGrid.at + 1) + "–" + Math.min(getGrid.at + 15, getGrid.count) + " of " + getGrid.count)
+                    text: Tr.t("%1–%2 of %3", [getGrid.at + 1, Math.min(getGrid.at + 15, getGrid.count), getGrid.count])
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                 }
                 StepBtn {
@@ -3353,8 +3367,8 @@ Scope {
                     // the sections of the category, like the control center's page list
                     ColumnLayout {
                         id: sectionNav
-                        Layout.preferredWidth: root.categoryNow ? 214 : 0
-                        Layout.maximumWidth: root.categoryNow ? 214 : 0
+                        Layout.preferredWidth: root.categoryNow ? root.navWidth : 0
+                        Layout.maximumWidth: root.categoryNow ? root.navWidth : 0
                         Layout.leftMargin: root.categoryNow ? 12 : 0
                         Layout.topMargin: 12
                         Layout.bottomMargin: 8
@@ -3417,7 +3431,7 @@ Scope {
                                         anchors.verticalCenter: parent.verticalCenter
                                         // what is left of the item after the glyph: shrink, then elide
                                         width: navItem.width - 12 - 18 - 10 - 8
-                                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                                        elide: Text.ElideRight
                                         text: Tr.maybe(navItem.info.label || "")
                                         color: navItem.on ? root.theme.textPrimary : root.theme.textSecondary
                                         font.family: root.sans
@@ -3862,7 +3876,7 @@ Scope {
                                         spacing: 6
                                         Item { Layout.fillWidth: true }
                                         Text {
-                                            text: Tr.maybe(root.webShown.length + (root.webShown.length === 1 ? " app" : " apps"))
+                                            text: Tr.t(root.webShown.length === 1 ? "%1 app" : "%1 apps", [root.webShown.length])
                                             color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                                         }
                                         StepBtn {
@@ -4171,7 +4185,7 @@ Scope {
                                         spacing: 6
                                         Item { Layout.fillWidth: true }
                                         Text {
-                                            text: Tr.maybe(root.aiTools.length + (root.aiTools.length === 1 ? " tool" : " tools"))
+                                            text: Tr.t(root.aiTools.length === 1 ? "%1 tool" : "%1 tools", [root.aiTools.length])
                                             color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                                         }
                                         StepBtn {
@@ -4256,7 +4270,7 @@ Scope {
                                         spacing: 6
                                         Item { Layout.fillWidth: true }
                                         Text {
-                                            text: Tr.maybe(root.importedApps.length + (root.importedApps.length === 1 ? " app" : " apps"))
+                                            text: Tr.t(root.importedApps.length === 1 ? "%1 app" : "%1 apps", [root.importedApps.length])
                                             color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                                         }
                                         StepBtn {
@@ -4984,7 +4998,7 @@ Scope {
                                     font.weight: Font.DemiBold
                                 }
                                 Text {
-                                    text: Tr.maybe(root.detailSources().length + " available")
+                                    text: Tr.t("%1 available", [root.detailSources().length])
                                     color: root.theme.textMuted
                                     font.family: root.mono
                                     font.pixelSize: 10

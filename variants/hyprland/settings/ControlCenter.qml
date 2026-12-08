@@ -52,6 +52,9 @@ Scope {
     readonly property bool lockscreensInstalled: AequalynSettings.lockscreensInstalled
     readonly property var filteredOrder: root.lockscreensInstalled ? Pages.order : Pages.order.filter(p => p !== "lockscreens")
     // the categories as shown (Login screen only when its themes are installed), and the one the page is in
+    // The pages list is as wide as the longest page name in the desktop's language, in
+    // every category alike (never under 214), so a name keeps its size and is never cut.
+    readonly property real sideWidth: Math.max(214, Math.ceil(navMeasure.implicitWidth) + 76)
     readonly property var categories: Pages.categories.map(c => Object.assign({}, c, {
         pages: c.pages.filter(p => root.filteredOrder.indexOf(p) >= 0) }))
     readonly property string category: Pages.categoryOf(root.page)
@@ -598,7 +601,7 @@ Scope {
                     anchors.top: titleBar.bottom
                     anchors.bottom: footer.top
                     // Home has no pages of its own: the page takes the room
-                    width: root.categoryNow && !root.searching ? 214 : 0
+                    width: root.categoryNow && !root.searching ? root.sideWidth : 0
                     visible: width > 0
                     clip: true
                     // It takes its room at once, never by animating its width: the page area is
@@ -606,11 +609,22 @@ Scope {
                     // frame of the animation. Its list slides in instead, which only moves pixels.
                     onVisibleChanged: if (visible) navIn.restart()
 
+                    // every page name at once, one per line: its width is the widest one
+                    Text {
+                        id: navMeasure
+                        visible: false
+                        text: Pages.categories.reduce((all, c) => all.concat(c.pages), [])
+                            .map(k => Pages.pages[k] ? Tr.t(Pages.pages[k].label) : "").join("\n")
+                        font.family: Cc.sans
+                        font.pixelSize: 13
+                        font.weight: Font.DemiBold
+                    }
+
                     Column {
                         id: nav
                         x: 12
                         y: 16
-                        width: 214 - 24
+                        width: root.sideWidth - 24
                         spacing: 2
                         transform: Translate { id: navShift }
                         ParallelAnimation {
@@ -674,6 +688,9 @@ Scope {
                                     }
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
+                                        // what is left of the item after the glyph: shrink, then elide
+                                        width: navItem.width - 12 - 18 - 10 - 8
+                                        elide: Text.ElideRight
                                         text: Tr.t(navItem.info.label)
                                         color: navItem.on ? Cc.theme.textPrimary : Cc.theme.textSecondary
                                         font.family: Cc.sans
@@ -715,7 +732,7 @@ Scope {
                     // the room a page has when it is shown: all of it for Home, the room beside
                     // the pages list for a page in a category
                     readonly property real wideRoom: width + (side.visible ? side.width + side.anchors.leftMargin : 0)
-                    readonly property real narrowRoom: wideRoom - 214 - side.anchors.leftMargin
+                    readonly property real narrowRoom: wideRoom - root.sideWidth - side.anchors.leftMargin
 
                     Repeater {
                         id: pageLoaders
