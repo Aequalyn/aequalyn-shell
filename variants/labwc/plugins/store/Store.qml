@@ -589,14 +589,16 @@ Scope {
         { key: "manage", title: "Manage", icon: "\u{F0110}", sections: ["market", "updates"] }
     ]
     readonly property var categoryNow: root.categories.find(c => c.key === root.category) || null
-    // The sections list is as wide as the longest section name in the desktop's language,
-    // in every category alike (never under 214), so a name keeps its size and is never cut.
-    readonly property real navWidth: Math.max(214, Math.ceil(navMeasure.implicitWidth) + 52)
+    // The sections list is as wide as the longest section name in any of the five
+    // languages, so it is the same in every category and every language (never under 214),
+    // and a name keeps its size and is never cut.
+    readonly property real navWidth: Math.max(214, Math.ceil(navMeasure.implicitWidth) + 28)
     Text {
         id: navMeasure
         visible: false
-        text: root.sections.filter(s => s.key !== "home").map(s => Tr.maybe(s.label))
-            .concat(root.appCategories.map(c => Tr.maybe(c.label))).join("\n")
+        text: root.sections.filter(s => s.key !== "home").map(s => s.label)
+            .concat(root.appCategories.map(c => c.label))
+            .reduce((all, l) => all.concat(Tr.every(l)), []).join("\n")
         font.family: root.sans
         font.pixelSize: 13
         font.weight: Font.DemiBold
@@ -3377,15 +3379,17 @@ Scope {
                         visible: root.categoryNow !== null
                         clip: true
                         Text {
-                            leftPadding: 8
-                            text: root.categoryNow ? root.categoryNow.icon + "  " + Tr.maybe(root.categoryNow.title) : ""
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            text: root.categoryNow ? Tr.maybe(root.categoryNow.title) : ""
                             color: root.theme.accentPrimary
                             font.family: root.mono
                             font.pixelSize: 14
                             font.bold: true
                         }
                         Text {
-                            leftPadding: 8
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
                             bottomPadding: 10
                             text: Tr.t("%1 sections", [root.sectionNavItems.length])
                             color: root.theme.textMuted
@@ -3413,31 +3417,16 @@ Scope {
                                     anchors.verticalCenter: parent.verticalCenter
                                     color: root.theme.accentPrimary
                                 }
-                                Row {
-                                    anchors.left: parent.left
-                                    anchors.leftMargin: 12
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    spacing: 10
-                                    Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 18
-                                        horizontalAlignment: Text.AlignHCenter
-                                        text: Tr.maybe(navItem.info.glyph || "")
-                                        color: root.theme.accentPrimary
-                                        font.family: root.mono
-                                        font.pixelSize: 14
-                                    }
-                                    Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        // what is left of the item after the glyph: shrink, then elide
-                                        width: navItem.width - 12 - 18 - 10 - 8
-                                        elide: Text.ElideRight
-                                        text: Tr.maybe(navItem.info.label || "")
-                                        color: navItem.on ? root.theme.textPrimary : root.theme.textSecondary
-                                        font.family: root.sans
-                                        font.pixelSize: 13
-                                        font.weight: navItem.on ? Font.DemiBold : Font.Normal
-                                    }
+                                Text {
+                                    // the name alone, centered; the list is wide enough for every language
+                                    anchors.centerIn: parent
+                                    width: Math.min(implicitWidth, navItem.width - 24)
+                                    elide: Text.ElideRight
+                                    text: Tr.maybe(navItem.info.label || "")
+                                    color: navItem.on ? root.theme.textPrimary : root.theme.textSecondary
+                                    font.family: root.sans
+                                    font.pixelSize: 13
+                                    font.weight: navItem.on ? Font.DemiBold : Font.Normal
                                 }
                                 MouseArea { id: navMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openNav(modelData) }
                             }

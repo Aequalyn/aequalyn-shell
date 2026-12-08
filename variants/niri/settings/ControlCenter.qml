@@ -52,9 +52,10 @@ Scope {
     readonly property bool lockscreensInstalled: AequalynSettings.lockscreensInstalled
     readonly property var filteredOrder: root.lockscreensInstalled ? Pages.order : Pages.order.filter(p => p !== "lockscreens")
     // the categories as shown (Login screen only when its themes are installed), and the one the page is in
-    // The pages list is as wide as the longest page name in the desktop's language, in
-    // every category alike (never under 214), so a name keeps its size and is never cut.
-    readonly property real sideWidth: Math.max(214, Math.ceil(navMeasure.implicitWidth) + 76)
+    // The pages list is as wide as the longest page name in any of the five languages, so
+    // it is the same in every category and every language (never under 214), and a name
+    // keeps its size and is never cut.
+    readonly property real sideWidth: Math.max(214, Math.ceil(navMeasure.implicitWidth) + 52)
     readonly property var categories: Pages.categories.map(c => Object.assign({}, c, {
         pages: c.pages.filter(p => root.filteredOrder.indexOf(p) >= 0) }))
     readonly property string category: Pages.categoryOf(root.page)
@@ -610,12 +611,12 @@ Scope {
                     // frame of the animation. Its list slides in instead, which only moves pixels.
                     onVisibleChanged: if (visible) navIn.restart()
 
-                    // every page name at once, one per line: its width is the widest one
+                    // every page name in every language, one per line: its width is the widest
                     Text {
                         id: navMeasure
                         visible: false
                         text: Pages.categories.reduce((all, c) => all.concat(c.pages), [])
-                            .map(k => Pages.pages[k] ? Tr.t(Pages.pages[k].label) : "").join("\n")
+                            .reduce((all, k) => Pages.pages[k] ? all.concat(Tr.every(Pages.pages[k].label)) : all, []).join("\n")
                         font.family: Cc.sans
                         font.pixelSize: 13
                         font.weight: Font.DemiBold
@@ -634,15 +635,17 @@ Scope {
                             NumberAnimation { target: navShift; property: "x"; from: -14; to: 0; duration: 180; easing.type: Easing.OutCubic }
                         }
                         Text {
-                            leftPadding: 8
-                            text: root.categoryNow ? root.categoryNow.icon + "  " + Tr.t(root.categoryNow.title) : ""
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
+                            text: root.categoryNow ? Tr.t(root.categoryNow.title) : ""
                             color: Cc.theme.accentPrimary
                             font.family: Cc.mono
                             font.pixelSize: 14
                             font.bold: true
                         }
                         Text {
-                            leftPadding: 8
+                            width: parent.width
+                            horizontalAlignment: Text.AlignHCenter
                             bottomPadding: 10
                             text: root.categoryNow ? Tr.t(root.categoryNow.pages.length === 1 ? "%1 page" : "%1 pages", [root.categoryNow.pages.length]) : ""
                             color: Cc.theme.textMuted
@@ -673,31 +676,16 @@ Scope {
                                     anchors.verticalCenter: parent.verticalCenter
                                     color: Cc.theme.accentPrimary
                                 }
-                                Row {
-                                    anchors.left: parent.left
-                                    anchors.leftMargin: 12
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    spacing: 10
-                                    Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        width: 18
-                                        horizontalAlignment: Text.AlignHCenter
-                                        text: navItem.info.icon
-                                        color: Cc.theme.accentPrimary
-                                        font.family: Cc.mono
-                                        font.pixelSize: 14
-                                    }
-                                    Text {
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        // what is left of the item after the glyph: shrink, then elide
-                                        width: navItem.width - 12 - 18 - 10 - 8
-                                        elide: Text.ElideRight
-                                        text: Tr.t(navItem.info.label)
-                                        color: navItem.on ? Cc.theme.textPrimary : Cc.theme.textSecondary
-                                        font.family: Cc.sans
-                                        font.pixelSize: 13
-                                        font.weight: navItem.on ? Font.DemiBold : Font.Normal
-                                    }
+                                Text {
+                                    // the name alone, centered; the list is wide enough for every language
+                                    anchors.centerIn: parent
+                                    width: Math.min(implicitWidth, navItem.width - 24)
+                                    elide: Text.ElideRight
+                                    text: Tr.t(navItem.info.label)
+                                    color: navItem.on ? Cc.theme.textPrimary : Cc.theme.textSecondary
+                                    font.family: Cc.sans
+                                    font.pixelSize: 13
+                                    font.weight: navItem.on ? Font.DemiBold : Font.Normal
                                 }
                                 MouseArea {
                                     id: navArea
