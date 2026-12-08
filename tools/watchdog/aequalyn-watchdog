@@ -311,7 +311,7 @@ def session_alive() -> bool:
     return True
 
 # folders from the config root that a plugin may import with root:/
-HOST_LINKS = ["plugins", "settings", "style", "assets", "theme-switcher", "default"]
+HOST_LINKS = ["plugins", "settings", "style", "assets", "theme-switcher", "default", "i18n"]
 # root-level JS modules reach into the linked folders with relative imports
 # (settings/UserPlugins.qml imports ../Plugins.js), so the hosts need them too
 HOST_ROOT_FILES = sorted(p.name for p in (CONFIG_DIR).glob("*.js"))
