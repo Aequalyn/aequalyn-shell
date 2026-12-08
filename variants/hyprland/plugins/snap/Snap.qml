@@ -698,6 +698,9 @@ Scope {
 
                         Text {
                             anchors.left: parent.left
+                            // up to the ‹ Back on the right
+                            width: parent.width - (root.selectedPreset !== null ? backLink.implicitWidth + 8 : 0)
+                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             text: Tr.maybe(root.selectedPreset ? root.selectedPreset.name : "Snap layouts")
                             color: root.c_accent
                             font.family: root.font
@@ -706,6 +709,7 @@ Scope {
                         }
 
                         Text {
+                            id: backLink
                             anchors.right: parent.right
                             visible: root.selectedPreset !== null
                             text: Tr.maybe("‹ Back")

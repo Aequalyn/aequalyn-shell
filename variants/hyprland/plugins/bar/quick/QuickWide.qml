@@ -14,7 +14,9 @@ Rectangle {
     signal clicked()
     Layout.fillWidth: true
     implicitHeight: 40
-    implicitWidth: row.implicitWidth + 24
+    // from the words' own width, so a narrower button shrinks them instead of spilling over
+    readonly property real glyphRoom: glyphText.visible ? glyphText.implicitWidth + row.spacing : 0
+    implicitWidth: glyphRoom + labelText.implicitWidth + 24
     radius: 10
     readonly property bool filled: accent || on
     color: filled ? (wbArea.containsMouse && enabled ? Quick.theme.bgHover : Quick.theme.bgSelected)
@@ -29,6 +31,7 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 8
         Text {
+            id: glyphText
             visible: wb.glyph !== ""
             text: Tr.maybe(wb.glyph)
             color: Quick.theme.accentPrimary
@@ -37,7 +40,10 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
         }
         Text {
+            id: labelText
             visible: wb.label !== ""
+            width: Math.min(implicitWidth, Math.max(0, wb.width - 24 - wb.glyphRoom))
+            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             text: Tr.maybe(wb.label)
             color: wb.filled ? Quick.theme.accentPrimary : Quick.theme.textSecondary
             font.family: Quick.sans

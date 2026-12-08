@@ -13,7 +13,9 @@ Rectangle {
     property bool warning: false
     signal clicked()
 
-    implicitWidth: row.implicitWidth + 16
+    // from the words' own width, so a button the layout makes narrower shrinks them instead
+    readonly property real iconRoom: iconText.visible ? iconText.implicitWidth + row.spacing : 0
+    implicitWidth: iconRoom + label.implicitWidth + 16
     implicitHeight: 24
     radius: 6
     color: primary ? Cc.theme.accentPrimary
@@ -43,6 +45,7 @@ Rectangle {
         anchors.centerIn: parent
         spacing: 5
         Text {
+            id: iconText
             visible: b.icon !== ""
             text: b.icon
             color: b.ink
@@ -51,7 +54,10 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
         }
         Text {
+            id: label
             visible: b.text !== ""
+            width: Math.min(implicitWidth, Math.max(0, b.width - 16 - b.iconRoom))
+            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             text: Tr.maybe(b.text)
             color: b.ink
             opacity: b.primary ? 1 : 0.85

@@ -47,7 +47,9 @@ CcPage {
                 Text {
                     anchors.left: parent.left
                     anchors.top: parent.top
+                    anchors.right: parent.right
                     anchors.margins: 12 + AequalynSettings.borderSize
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     text: Tr.maybe(index === 0 ? "❯ the window you use" : "another window")
                     color: index === 0 ? Cc.theme.accentPrimary : Cc.theme.textMuted
                     font.family: Cc.mono

@@ -17,6 +17,7 @@ ColumnLayout {
 
     Rectangle { Layout.fillWidth: true; implicitHeight: 1; color: Cc.alpha(Cc.theme.textPrimary, 0.07) }
     Item {
+        id: moreHead
         Layout.fillWidth: true
         implicitHeight: 24
         Row {
@@ -31,6 +32,8 @@ ColumnLayout {
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
+                width: Math.min(implicitWidth, Math.max(0, moreHead.width - 20))
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 text: Tr.maybe(m.title)
                 color: area.containsMouse ? Cc.theme.textPrimary : Cc.theme.textSecondary
                 font.family: Cc.sans

@@ -132,6 +132,8 @@ Scope {
                         }
                         Text {
                             text: Tr.maybe("Choose what opens each category")
+                            Layout.fillWidth: true
+                            wrapMode: Text.Wrap
                             color: root.theme.textMuted
                             font.pixelSize: 11
                             font.family: root.font
