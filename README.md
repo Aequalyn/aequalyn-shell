@@ -279,7 +279,11 @@ there); apps keep following the system's language themselves.
 - Text must fit in every language: a single line that elides first shrinks by up to a
   fifth (`fontSizeMode: Text.HorizontalFit` with a `minimumPixelSize`), titles and
   descriptions in rows, cards and quick panels wrap to two lines, and a label in a `Row`
-  gets a `width` so it can shrink or elide instead of running past its box.
+  gets a `width` so it can shrink or elide instead of running past its box. A button's
+  natural width comes from its label's `implicitWidth` (not its `Row`'s), so a narrower
+  button shrinks the label without a binding loop. The Control Center's pages list and the
+  Store's sections list keep their font size: they are as wide as their longest name in the
+  chosen language, measured over every category so the width never changes between them.
 - Package descriptions in the Store, app and product names, and the two developer self-test plugins stay in English.
 
 ## Tests
