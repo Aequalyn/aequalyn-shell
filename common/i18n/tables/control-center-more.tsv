@@ -1,0 +1,240 @@
+# Control Center: texts the pages compute or draw themselves
+Couldn't read the snapshots.	Nu s-au putut citi snapshot-urile.	Kon de snapshots niet lezen.	Impossible de lire les instantanés.	No se pudieron leer las instantáneas.
+Done.	Gata.	Klaar.	Terminé.	Hecho.
+The snapshot command failed.	Comanda de snapshot a eșuat.	De snapshot-opdracht is mislukt.	La commande d'instantané a échoué.	Falló el comando de instantánea.
+This session is a temporary copy. Open Settings → Backup and restore it before rebooting, or changes made now will be lost.	Această sesiune e o copie temporară. Deschide Setări → Backup și restaureaz-o înainte să repornești, altfel schimbările făcute acum se pierd.	Deze sessie is een tijdelijke kopie. Open Instellingen → Back-up en zet ze terug voor je herstart, anders gaan de wijzigingen van nu verloren.	Cette session est une copie temporaire. Ouvrez Réglages → Sauvegarde et restaurez-la avant de redémarrer, sinon les changements faits maintenant seront perdus.	Esta sesión es una copia temporal. Abre Ajustes → Copia de seguridad y restáurala antes de reiniciar, o los cambios hechos ahora se perderán.
+The restore failed.	Restaurarea a eșuat.	Terugzetten is mislukt.	La restauration a échoué.	La restauración falló.
+More options	Mai multe opțiuni	Meer opties	Plus d'options	Más opciones
+Turned off: nothing of it runs, and the settings below wait until it is back on.	Oprit: nimic din el nu rulează, iar setările de mai jos așteaptă să fie repornit.	Uitgezet: er draait niets van, en de instellingen hieronder wachten tot het weer aan staat.	Désactivé : rien ne tourne, et les réglages ci-dessous attendent qu'il soit réactivé.	Desactivado: no se ejecuta nada, y los ajustes de abajo esperan a que vuelva a activarse.
+Search...	Caută...	Zoeken...	Chercher...	Buscar...
+Classic	Clasic	Klassiek	Classique	Clásico
+The time, your name and the password over the blurred wallpaper.	Ora, numele tău și parola peste fundalul estompat.	De tijd, je naam en het wachtwoord over de vervaagde achtergrond.	L'heure, votre nom et le mot de passe sur le fond d'écran flouté.	La hora, tu nombre y la contraseña sobre el fondo desenfocado.
+Clean	Curat	Strak	Épuré	Limpio
+A big clock and the date over a soft blur, a round password line under them.	Un ceas mare și data peste o estompare fină, cu o linie rotundă pentru parolă dedesubt.	Een grote klok en de datum over een zachte vervaging, een ronde wachtwoordregel eronder.	Une grande horloge et la date sur un flou doux, une ligne de mot de passe arrondie en dessous.	Un reloj grande y la fecha sobre un desenfoque suave, con una línea de contraseña redondeada debajo.
+Mono	Mono	Mono	Mono	Mono
+Only your theme's colour: a large clock, the date, the password line at the bottom.	Doar culoarea temei: un ceas mare, data, linia de parolă jos.	Alleen de kleur van je thema: een grote klok, de datum, de wachtwoordregel onderaan.	Seulement la couleur de votre thème : une grande horloge, la date, la ligne de mot de passe en bas.	Solo el color de tu tema: un reloj grande, la fecha y la línea de contraseña abajo.
+Corner	Colț	Hoek	Coin	Esquina
+The wallpaper as it is; the time in the lower left, the password in the lower right.	Fundalul așa cum e; ora în stânga jos, parola în dreapta jos.	De achtergrond zoals hij is; de tijd linksonder, het wachtwoord rechtsonder.	Le fond d'écran tel quel ; l'heure en bas à gauche, le mot de passe en bas à droite.	El fondo tal cual; la hora abajo a la izquierda, la contraseña abajo a la derecha.
+Pill	Pastilă	Pil	Pilule	Píldora
+One pill in the middle holding the time and the password.	O pastilă în mijloc cu ora și parola.	Eén pil in het midden met de tijd en het wachtwoord.	Une pilule au milieu avec l'heure et le mot de passe.	Una píldora en el centro con la hora y la contraseña.
+Split	Împărțit	Gesplitst	Partagé	Dividido
+A panel down the left with the time, the date and your name; the wallpaper beside it.	Un panou pe stânga cu ora, data și numele tău; fundalul lângă el.	Een paneel links met de tijd, de datum en je naam; de achtergrond ernaast.	Un panneau à gauche avec l'heure, la date et votre nom ; le fond d'écran à côté.	Un panel a la izquierda con la hora, la fecha y tu nombre; el fondo al lado.
+Stack	Stivă	Stapel	Pile	Pila
+Hours over minutes, large, the minutes in the accent colour.	Orele peste minute, mari, minutele în culoarea de accent.	Uren boven minuten, groot, de minuten in de accentkleur.	Les heures au-dessus des minutes, en grand, les minutes en couleur d'accent.	Las horas sobre los minutos, en grande, los minutos en el color de acento.
+Dot	Punct	Stip	Point	Punto
+Nothing but a greeting and the dots you type, on your theme's colour.	Doar un salut și punctele pe care le scrii, pe culoarea temei.	Alleen een begroeting en de stippen die je typt, op de kleur van je thema.	Rien qu'un salut et les points que vous tapez, sur la couleur de votre thème.	Solo un saludo y los puntos que escribes, sobre el color de tu tema.
+Frame	Ramă	Lijst	Cadre	Marco
+The wallpaper inside a thin accent frame, the time at the top.	Fundalul într-o ramă subțire de accent, ora sus.	De achtergrond in een dunne accentlijst, de tijd bovenaan.	Le fond d'écran dans un fin cadre d'accent, l'heure en haut.	El fondo dentro de un marco fino de acento, la hora arriba.
+Glass	Sticlă	Glas	Verre	Cristal
+A see-through card on a deep blur, with the time, the date and the password.	Un card transparent pe o estompare adâncă, cu ora, data și parola.	Een doorzichtige kaart op een diepe vervaging, met de tijd, de datum en het wachtwoord.	Une carte transparente sur un flou profond, avec l'heure, la date et le mot de passe.	Una tarjeta transparente sobre un desenfoque profundo, con la hora, la fecha y la contraseña.
+Line	Linie	Lijn	Ligne	Línea
+A single accent line to type on, and the time small at the top.	O singură linie de accent pe care scrii, și ora mică sus.	Eén accentlijn om op te typen, en de tijd klein bovenaan.	Une seule ligne d'accent où taper, et l'heure en petit en haut.	Una sola línea de acento donde escribir, y la hora pequeña arriba.
+Terminal	Terminal	Terminal	Terminal	Terminal
+A prompt in the corner: the seconds ticking, your name, and a password: line to type after.	Un prompt în colț: secundele care trec, numele tău și o linie password: după care scrii.	Een prompt in de hoek: de tikkende seconden, je naam en een regel password: om achter te typen.	Une invite dans le coin : les secondes qui défilent, votre nom, et une ligne password: où taper.	Un prompt en la esquina: los segundos corriendo, tu nombre y una línea password: donde escribir.
+Neon	Neon	Neon	Néon	Neón
+A glowing clock, date and password ring in your accent colours on the dark.	Un ceas, o dată și un inel de parolă luminoase, în culorile de accent, pe întuneric.	Een gloeiende klok, datum en wachtwoordring in je accentkleuren op het donker.	Une horloge, une date et un anneau de mot de passe lumineux dans vos couleurs d'accent, sur fond sombre.	Un reloj, una fecha y un anillo de contraseña brillantes en tus colores de acento sobre fondo oscuro.
+Poster	Afiș	Poster	Affiche	Póster
+Today's name across the whole screen, faint, with the time small over it.	Numele zilei de azi pe tot ecranul, estompat, cu ora mică deasupra.	De naam van vandaag over het hele scherm, vaag, met de tijd klein erover.	Le nom du jour sur tout l'écran, en filigrane, avec l'heure en petit par-dessus.	El nombre de hoy en toda la pantalla, tenue, con la hora pequeña encima.
+Orbit	Orbită	Baan	Orbite	Órbita
+A ring in your two accents around the time and the date.	Un inel în cele două culori de accent în jurul orei și datei.	Een ring in je twee accenten rond de tijd en de datum.	Un anneau de vos deux accents autour de l'heure et de la date.	Un anillo en tus dos acentos alrededor de la hora y la fecha.
+Dashboard	Tablou de bord	Dashboard	Tableau de bord	Panel
+The time, then the battery, how long it has been on, and what is playing.	Ora, apoi bateria, de cât timp e pornit și ce se redă.	De tijd, dan de batterij, hoe lang hij aan staat en wat er speelt.	L'heure, puis la batterie, depuis combien de temps il est allumé et ce qui est en lecture.	La hora, luego la batería, cuánto tiempo lleva encendido y lo que suena.
+Zen	Zen	Zen	Zen	Zen
+No clock to watch: a greeting for the time of day over a deep blur.	Niciun ceas de urmărit: un salut potrivit momentului zilei peste o estompare adâncă.	Geen klok om naar te kijken: een begroeting voor het moment van de dag over een diepe vervaging.	Pas d'horloge à surveiller : un salut selon le moment de la journée sur un flou profond.	Ningún reloj que mirar: un saludo según la hora del día sobre un desenfoque profundo.
+Vertical	Vertical	Verticaal	Vertical	Vertical
+The time turned on its side down a dark strip on the left.	Ora întoarsă pe o parte, pe o bandă întunecată în stânga.	De tijd op zijn kant langs een donkere strook links.	L'heure couchée le long d'une bande sombre à gauche.	La hora de lado en una franja oscura a la izquierda.
+Duo	Duo	Duo	Duo	Dúo
+Hours and minutes side by side, the minutes in the accent colour, split by a line.	Ore și minute alăturate, minutele în culoarea de accent, despărțite de o linie.	Uren en minuten naast elkaar, de minuten in de accentkleur, gescheiden door een lijn.	Heures et minutes côte à côte, les minutes en couleur d'accent, séparées par une ligne.	Horas y minutos uno junto al otro, los minutos en color de acento, separados por una línea.
+Card	Card	Kaart	Carte	Tarjeta
+Your picture (~/.face), your name and the password on one card at the bottom.	Poza ta (~/.face), numele tău și parola pe un singur card jos.	Je foto (~/.face), je naam en het wachtwoord op één kaart onderaan.	Votre photo (~/.face), votre nom et le mot de passe sur une carte en bas.	Tu foto (~/.face), tu nombre y la contraseña en una tarjeta abajo.
+Now playing	Se redă acum	Nu aan het spelen	En lecture	Reproduciendo
+The song's cover, large, with its title and artist, and whether it plays.	Coperta piesei, mare, cu titlul și artistul, și dacă se redă.	De hoes van het nummer, groot, met titel en artiest, en of het speelt.	La pochette du morceau, en grand, avec titre et artiste, et s'il est en lecture.	La portada de la canción, grande, con título y artista, y si está sonando.
+Binary	Binar	Binair	Binaire	Binario
+The time in dots, hours over minutes, for those who read them.	Ora în puncte, orele peste minute, pentru cei care le citesc.	De tijd in stippen, uren boven minuten, voor wie ze kan lezen.	L'heure en points, les heures sur les minutes, pour qui sait les lire.	La hora en puntos, horas sobre minutos, para quien sepa leerlos.
+Words	Cuvinte	Woorden	Mots	Palabras
+The time as you'd say it, "twenty past eleven", large on the left.	Ora așa cum ai spune-o, „unsprezece și douăzeci”, mare în stânga.	De tijd zoals je hem zou zeggen, “twintig over elf”, groot links.	L'heure comme vous la diriez, « onze heures vingt », en grand à gauche.	La hora como la dirías, «las once y veinte», grande a la izquierda.
+Day	Zi	Dag	Jour	Día
+The time, and a bar of how much of today has already gone.	Ora și o bară cu cât a trecut din ziua de azi.	De tijd, en een balk die toont hoeveel van vandaag al voorbij is.	L'heure, et une barre de la part de la journée déjà écoulée.	La hora, y una barra de cuánto del día ya ha pasado.
+Calendar	Calendar	Kalender	Calendrier	Calendario
+The time beside this month's calendar, on one card.	Ora lângă calendarul lunii, pe un singur card.	De tijd naast de kalender van deze maand, op één kaart.	L'heure à côté du calendrier du mois, sur une carte.	La hora junto al calendario de este mes, en una tarjeta.
+Weather	Vreme	Weer	Météo	Tiempo
+The time and the sky where you are, looked up every half hour.	Ora și cerul de unde ești, verificate la fiecare jumătate de oră.	De tijd en de lucht waar je bent, elk halfuur opgezocht.	L'heure et le ciel là où vous êtes, consultés toutes les demi-heures.	La hora y el cielo donde estás, consultados cada media hora.
+Quote	Citat	Citaat	Citation	Cita
+A short line to read, a different one each day, over a deep blur.	Un rând scurt de citit, altul în fiecare zi, peste o estompare adâncă.	Een korte regel om te lezen, elke dag een andere, over een diepe vervaging.	Une courte phrase à lire, différente chaque jour, sur un flou profond.	Una frase corta para leer, distinta cada día, sobre un desenfoque profundo.
+Avatar	Avatar	Avatar	Avatar	Avatar
+Your picture (~/.face) large in a ring of your two accents, your name under it.	Poza ta (~/.face) mare, într-un inel în cele două culori de accent, cu numele dedesubt.	Je foto (~/.face) groot in een ring van je twee accenten, je naam eronder.	Votre photo (~/.face) en grand dans un anneau de vos deux accents, votre nom en dessous.	Tu foto (~/.face) grande en un anillo de tus dos acentos, tu nombre debajo.
+Battery	Baterie	Batterij	Batterie	Batería
+The time, the battery as a bar of blocks, and how long it has been on.	Ora, bateria ca o bară de blocuri și de cât timp e pornit.	De tijd, de batterij als een balk van blokjes, en hoe lang hij aan staat.	L'heure, la batterie en barre de blocs, et depuis combien de temps il est allumé.	La hora, la batería como una barra de bloques y cuánto tiempo lleva encendido.
+Custom	Personalizat	Eigen	Personnalisé	Personalizado
+Your own layout: place elements where you want them and save.	Propriul tău aranjament: pune elementele unde vrei și salvează.	Je eigen indeling: zet elementen waar je wilt en bewaar.	Votre propre disposition : placez les éléments où vous voulez et enregistrez.	Tu propia disposición: coloca los elementos donde quieras y guarda.
+Drawn by Hyprland itself; needs nothing extra.	Desenat chiar de Hyprland; nu are nevoie de nimic în plus.	Getekend door Hyprland zelf; heeft niets extra nodig.	Dessiné par Hyprland lui-même ; rien de plus n'est nécessaire.	Lo dibuja el propio Hyprland; no necesita nada más.
+Not checked yet	Neverificat încă	Nog niet gecontroleerd	Pas encore vérifié	Aún no comprobado
+Aequalyn update	Actualizare Aequalyn	Aequalyn-update	Mise à jour d'Aequalyn	Actualización de Aequalyn
+Aequalyn is up to date.	Aequalyn este la zi.	Aequalyn is up-to-date.	Aequalyn est à jour.	Aequalyn está al día.
+Joined.	Conectat.	Verbonden.	Connecté.	Conectado.
+Could not join it.	Nu s-a putut conecta.	Kon niet verbinden.	Impossible de le rejoindre.	No se pudo conectar.
+Saving…	Se salvează…	Bezig met bewaren…	Enregistrement…	Guardando…
+Saved.	Salvat.	Bewaard.	Enregistré.	Guardado.
+Not saved.	Nesalvat.	Niet bewaard.	Non enregistré.	No guardado.
+Connected now	Conectat acum	Nu verbonden	Connecté maintenant	Conectado ahora
+A network that does not announce itself; it is looked for by name.	O rețea care nu se anunță; e căutată după nume.	Een netwerk dat zichzelf niet aankondigt; er wordt op naam naar gezocht.	Un réseau qui ne s'annonce pas ; on le cherche par son nom.	Una red que no se anuncia; se busca por su nombre.
+Metered	Contorizată	Met datalimiet	Facturé à l'usage	Medida
+Priority	Prioritate	Prioriteit	Priorité	Prioridad
+IPv4 address	Adresă IPv4	IPv4-adres	Adresse IPv4	Dirección IPv4
+DNS servers	Servere DNS	DNS-servers	Serveurs DNS	Servidores DNS
+Band	Bandă	Band	Bande	Banda
+MAC address	Adresă MAC	MAC-adres	Adresse MAC	Dirección MAC
+Login screens installed. Choose one in Look › Login screen.	Ecranele de autentificare sunt instalate. Alege unul în Aspect › Ecran de autentificare.	Inlogschermen geïnstalleerd. Kies er een in Uiterlijk › Inlogscherm.	Écrans de connexion installés. Choisissez-en un dans Apparence › Écran de connexion.	Pantallas de inicio de sesión instaladas. Elige una en Aspecto › Pantalla de inicio de sesión.
+Installing…	Se instalează…	Bezig met installeren…	Installation…	Instalando…
+Without a layout	Fără aranjament	Zonder indeling	Sans disposition	Sin disposición
+Read the snapshots and their boot entries.	Citește snapshot-urile și intrările lor de pornire.	Lees de snapshots en hun opstartregels.	Lire les instantanés et leurs entrées de démarrage.	Leer las instantáneas y sus entradas de arranque.
+Your system is replaced with this snapshot's files; a backup entry is kept so you can undo it. Reboot afterwards.	Sistemul tău e înlocuit cu fișierele acestui snapshot; se păstrează o intrare de rezervă ca să poți anula. Repornește după aceea.	Je systeem wordt vervangen door de bestanden van deze snapshot; er blijft een back-up zodat je het kunt terugdraaien. Herstart daarna.	Votre système est remplacé par les fichiers de cet instantané ; une entrée de secours est gardée pour annuler. Redémarrez ensuite.	Tu sistema se sustituye por los archivos de esta instantánea; se guarda una entrada de respaldo para deshacerlo. Reinicia después.
+Changes made in this session are temporary and are lost at reboot unless you restore.	Schimbările făcute în această sesiune sunt temporare și se pierd la repornire dacă nu restaurezi.	Wijzigingen in deze sessie zijn tijdelijk en gaan verloren bij herstarten, tenzij je terugzet.	Les changements faits dans cette session sont temporaires et perdus au redémarrage, sauf si vous restaurez.	Los cambios hechos en esta sesión son temporales y se pierden al reiniciar salvo que restaures.
+This cannot be undone. Their Limine boot entries go too.	Nu se poate anula. Intrările lor din Limine dispar și ele.	Dit kan niet ongedaan worden. Hun Limine-opstartregels verdwijnen ook.	C'est irréversible. Leurs entrées de démarrage Limine disparaissent aussi.	No se puede deshacer. Sus entradas de arranque de Limine también se van.
+Click a snapshot above to pick it; a pre and its post go together.	Apasă pe un snapshot de mai sus ca să-l alegi; un pre și post-ul lui merg împreună.	Klik hierboven op een snapshot om hem te kiezen; een pre en zijn post horen bij elkaar.	Cliquez sur un instantané ci-dessus pour le choisir ; un pre et son post vont ensemble.	Haz clic en una instantánea de arriba para elegirla; un pre y su post van juntos.
+Shape and colours	Formă și culori	Vorm en kleuren	Forme et couleurs	Forma y colores
+Size and place	Mărime și loc	Grootte en plaats	Taille et place	Tamaño y lugar
+What it shows	Ce arată	Wat het toont	Ce qu'elle affiche	Qué muestra
+Middle	Mijloc	Midden	Milieu	Centro
+Down	Jos	Omlaag	Bas	Abajo
+To the part on the left	Spre partea din stânga	Naar het deel links	Vers la partie de gauche	Hacia la parte izquierda
+To the part on the right	Spre partea din dreapta	Naar het deel rechts	Vers la partie de droite	Hacia la parte derecha
+Notifications	Notificări	Meldingen	Notifications	Notificaciones
+Keep awake	Ține treaz	Wakker houden	Garder éveillé	Mantener despierto
+Night light	Lumină de noapte	Nachtlicht	Lumière nocturne	Luz nocturna
+Power mode	Mod de alimentare	Energiemodus	Mode d'alimentation	Modo de energía
+Airplane mode	Mod avion	Vliegtuigmodus	Mode avion	Modo avión
+Themes button	Butonul Teme	Knop Thema's	Bouton Thèmes	Botón Temas
+A click opens the theme picker.	Un clic deschide selectorul de teme.	Een klik opent de themakiezer.	Un clic ouvre le sélecteur de thème.	Un clic abre el selector de temas.
+Layouts button	Butonul Aranjamente	Knop Indelingen	Bouton Dispositions	Botón Disposiciones
+A click opens Arranging windows.	Un clic deschide Aranjarea ferestrelor.	Een klik opent Vensters schikken.	Un clic ouvre Disposition des fenêtres.	Un clic abre Organizar ventanas.
+A right click	Un clic dreapta	Een rechtsklik	Un clic droit	Un clic derecho
+A middle click	Un clic mijloc	Een middelklik	Un clic du milieu	Un clic central
+Click	Clic	Klik	Clic	Clic
+Next layout	Aranjamentul următor	Volgende indeling	Disposition suivante	Siguiente disposición
+Previous layout	Aranjamentul anterior	Vorige indeling	Disposition précédente	Disposición anterior
+Next wallpaper	Fundalul următor	Volgende achtergrond	Fond d'écran suivant	Siguiente fondo
+Random wallpaper	Fundal aleatoriu	Willekeurige achtergrond	Fond d'écran aléatoire	Fondo aleatorio
+Themes	Teme	Thema's	Thèmes	Temas
+Its quick panel	Panoul lui rapid	Zijn snelpaneel	Son panneau rapide	Su panel rápido
+Nothing	Nimic	Niets	Rien	Nada
+Nothing here	Nimic aici	Hier staat niets	Rien ici	Nada aquí
+Bluetooth is off.	Bluetooth este oprit.	Bluetooth staat uit.	Le Bluetooth est désactivé.	El Bluetooth está desactivado.
+Pair something new, or connect what it remembers.	Asociază ceva nou sau conectează ce ține minte.	Koppel iets nieuws, of verbind wat het onthoudt.	Associez quelque chose de nouveau, ou connectez ce qu'il a mémorisé.	Empareja algo nuevo o conecta lo que recuerda.
+Pairing…	Se asociază…	Bezig met koppelen…	Association…	Emparejando…
+Not connected	Neconectat	Niet verbonden	Non connecté	Sin conectar
+Ready to pair	Gata de asociere	Klaar om te koppelen	Prêt à associer	Listo para emparejar
+Not used here: your window manager sizes the panel.	Nefolosit aici: managerul de ferestre dimensionează panoul.	Hier niet gebruikt: je vensterbeheerder bepaalt de grootte van het paneel.	Non utilisé ici : votre gestionnaire de fenêtres dimensionne le panneau.	No se usa aquí: tu gestor de ventanas da tamaño al panel.
+Plume is turned off	Plume este oprit	Plume staat uit	Plume est désactivé	Plume está desactivado
+The apps you keep at hand. Up to 4 docks on each edge of each screen; right-click a dock to come here.	Aplicațiile pe care le ții la îndemână. Până la 4 dock-uri pe fiecare margine a fiecărui ecran; clic dreapta pe un dock ca să ajungi aici.	De apps die je bij de hand houdt. Tot 4 docks aan elke rand van elk scherm; rechtsklik op een dock om hier te komen.	Les applications que vous gardez à portée. Jusqu'à 4 docks sur chaque bord de chaque écran ; clic droit sur un dock pour venir ici.	Las aplicaciones que tienes a mano. Hasta 4 docks en cada borde de cada pantalla; haz clic derecho en un dock para venir aquí.
+Hiding	Ascundere	Verbergen	Masquage	Ocultación
+Docks are off	Dock-urile sunt oprite	Docks staan uit	Les docks sont désactivés	Los docks están desactivados
+They show on the primary dock, Dock 1, after its pinned apps, while they are open. Delete Dock 1 and the next dock becomes primary.	Apar pe dock-ul principal, Dock 1, după aplicațiile fixate, cât timp sunt deschise. Șterge Dock 1 și următorul devine principal.	Ze verschijnen op het hoofddock, Dock 1, na de vastgezette apps, zolang ze open zijn. Verwijder Dock 1 en het volgende dock wordt het hoofddock.	Elles apparaissent sur le dock principal, Dock 1, après ses applications épinglées, tant qu'elles sont ouvertes. Supprimez Dock 1 et le suivant devient principal.	Aparecen en el dock principal, Dock 1, tras sus aplicaciones fijadas, mientras están abiertas. Elimina Dock 1 y el siguiente pasa a ser el principal.
+Docks show only the apps pinned to them.	Dock-urile arată doar aplicațiile fixate pe ele.	Docks tonen alleen de apps die erop vastgezet zijn.	Les docks n'affichent que les applications qui y sont épinglées.	Los docks solo muestran las aplicaciones fijadas en ellos.
+The logos could not be read (is aequalyn-fastfetch installed?).	Logourile nu s-au putut citi (e instalat aequalyn-fastfetch?).	De logo's konden niet gelezen worden (is aequalyn-fastfetch geïnstalleerd?).	Impossible de lire les logos (aequalyn-fastfetch est-il installé ?).	No se pudieron leer los logos (¿está instalado aequalyn-fastfetch?).
+Your own	Ale tale	Je eigen	Les vôtres	Los tuyos
+The logo now runs in your own colours.	Logoul folosește acum culorile tale.	Het logo gebruikt nu je eigen kleuren.	Le logo utilise maintenant vos propres couleurs.	El logo usa ahora tus propios colores.
+Arch Linux drawn the Aequalyn way, in your colours, and Fastfetch's own Arch Linux logos in theirs.	Arch Linux desenat în stilul Aequalyn, în culorile tale, și logourile Arch Linux proprii Fastfetch în ale lor.	Arch Linux getekend op de Aequalyn-manier, in jouw kleuren, en de eigen Arch Linux-logo's van Fastfetch in die van hen.	Arch Linux dessiné à la manière d'Aequalyn, à vos couleurs, et les logos Arch Linux de Fastfetch dans les leurs.	Arch Linux dibujado al estilo Aequalyn, en tus colores, y los logos de Arch Linux propios de Fastfetch en los suyos.
+Your windows	Ferestrele tale	Je vensters	Vos fenêtres	Tus ventanas
+Choose a new wallpaper	Alege un fundal nou	Kies een nieuwe achtergrond	Choisir un nouveau fond d'écran	Elegir un fondo nuevo
+Try another theme	Încearcă altă temă	Probeer een ander thema	Essayer un autre thème	Probar otro tema
+Change how the bar looks	Schimbă aspectul barei	Het uiterlijk van de balk wijzigen	Changer l'apparence de la barre	Cambiar el aspecto de la barra
+Arrange my windows	Aranjează-mi ferestrele	Mijn vensters schikken	Disposer mes fenêtres	Organizar mis ventanas
+Connect headphones	Conectează căști	Koptelefoon verbinden	Connecter un casque	Conectar auriculares
+Make the screen dimmer	Fă ecranul mai întunecat	Het scherm dimmen	Assombrir l'écran	Bajar el brillo de la pantalla
+Stop the screen locking	Oprește blocarea ecranului	Stoppen met vergrendelen van het scherm	Empêcher le verrouillage de l'écran	Evitar que se bloquee la pantalla
+The keys of the whole desktop, made yours.	Tastele întregului desktop, făcute ale tale.	De toetsen van het hele bureaublad, helemaal van jou.	Les touches de tout le bureau, à votre façon.	Las teclas de todo el escritorio, a tu manera.
+Aequalyn's Hyprland config is not here, so there is nothing to change.	Configurația Hyprland a Aequalyn nu e aici, deci nu e nimic de schimbat.	De Hyprland-configuratie van Aequalyn staat hier niet, dus er valt niets te wijzigen.	La configuration Hyprland d'Aequalyn n'est pas là, il n'y a donc rien à changer.	La configuración de Hyprland de Aequalyn no está aquí, así que no hay nada que cambiar.
+Every key as Aequalyn ships it	Toate tastele așa cum le livrează Aequalyn	Elke toets zoals Aequalyn hem levert	Toutes les touches telles qu'Aequalyn les livre	Todas las teclas como las trae Aequalyn
+Add Super, Ctrl, Alt or Shift: a key alone would be taken from every app.	Adaugă Super, Ctrl, Alt sau Shift: o tastă singură ar fi luată de la toate aplicațiile.	Voeg Super, Ctrl, Alt of Shift toe: een losse toets zou van elke app worden afgepakt.	Ajoutez Super, Ctrl, Alt ou Maj : une touche seule serait retirée à toutes les applications.	Añade Super, Ctrl, Alt o Shift: una tecla sola se le quitaría a todas las aplicaciones.
+Keyboard shortcuts is turned off. Turn it on above to change keys; the ones already written stay as they are.	Scurtăturile de tastatură sunt oprite. Pornește-le mai sus ca să schimbi taste; cele deja scrise rămân cum sunt.	Sneltoetsen staat uit. Zet het hierboven aan om toetsen te wijzigen; de al geschreven toetsen blijven zoals ze zijn.	Raccourcis clavier est désactivé. Activez-le ci-dessus pour changer des touches ; celles déjà écrites restent telles quelles.	Atajos de teclado está desactivado. Actívalo arriba para cambiar teclas; las ya escritas se quedan como están.
+Press the keys for it. Esc cancels.	Apasă tastele pentru ea. Esc anulează.	Druk de toetsen ervoor in. Esc annuleert.	Appuyez sur les touches voulues. Échap annule.	Pulsa las teclas para ello. Esc cancela.
+Remove this key? The command is gone with it.	Elimini această tastă? Comanda dispare odată cu ea.	Deze toets verwijderen? De opdracht verdwijnt mee.	Retirer cette touche ? La commande disparaît avec elle.	¿Quitar esta tecla? El comando se va con ella.
+Now press the keys for it. Esc cancels.	Acum apasă tastele pentru ea. Esc anulează.	Druk nu de toetsen ervoor in. Esc annuleert.	Appuyez maintenant sur les touches voulues. Échap annule.	Ahora pulsa las teclas para ello. Esc cancela.
+Press the keys for your keybind. Esc cancels.	Apasă tastele pentru scurtătura ta. Esc anulează.	Druk de toetsen voor je sneltoets in. Esc annuleert.	Appuyez sur les touches de votre raccourci. Échap annule.	Pulsa las teclas de tu atajo. Esc cancela.
+A key on the keyboard itself; press it to change	O tastă de pe tastatura însăși; apas-o ca s-o schimbi	Een toets op het toetsenbord zelf; druk erop om te wijzigen	Une touche du clavier lui-même ; appuyez dessus pour la changer	Una tecla del propio teclado; púlsala para cambiarla
+Deleted: the key does nothing. The button brings it back.	Ștearsă: tasta nu face nimic. Butonul o readuce.	Verwijderd: de toets doet niets. De knop brengt hem terug.	Supprimée : la touche ne fait rien. Le bouton la rétablit.	Eliminada: la tecla no hace nada. El botón la recupera.
+Press the keys for it. Esc cancels; Backspace resets.	Apasă tastele pentru ea. Esc anulează; Backspace resetează.	Druk de toetsen ervoor in. Esc annuleert; Backspace herstelt.	Appuyez sur les touches voulues. Échap annule ; Retour arrière réinitialise.	Pulsa las teclas para ello. Esc cancela; Retroceso restablece.
+The Aequalyn login screens now use your theme's colours.	Ecranele de autentificare Aequalyn folosesc acum culorile temei tale.	De inlogschermen van Aequalyn gebruiken nu de kleuren van je thema.	Les écrans de connexion Aequalyn utilisent maintenant les couleurs de votre thème.	Las pantallas de inicio de sesión de Aequalyn usan ahora los colores de tu tema.
+The Aequalyn login screens are back to their own colours.	Ecranele de autentificare Aequalyn au revenit la culorile lor.	De inlogschermen van Aequalyn hebben weer hun eigen kleuren.	Les écrans de connexion Aequalyn ont retrouvé leurs propres couleurs.	Las pantallas de inicio de sesión de Aequalyn vuelven a sus propios colores.
+Giving the login screens your theme's colours…	Ecranele de autentificare primesc culorile temei tale…	De inlogschermen krijgen de kleuren van je thema…	Application des couleurs de votre thème aux écrans de connexion…	Dando a las pantallas de inicio de sesión los colores de tu tema…
+Giving the login screens their own colours back…	Ecranele de autentificare își primesc înapoi culorile…	De inlogschermen krijgen hun eigen kleuren terug…	Rétablissement des couleurs propres des écrans de connexion…	Devolviendo a las pantallas de inicio de sesión sus propios colores…
+Autologin enabled.	Autentificarea automată e pornită.	Automatisch inloggen ingeschakeld.	Connexion automatique activée.	Inicio de sesión automático activado.
+Autologin disabled.	Autentificarea automată e oprită.	Automatisch inloggen uitgeschakeld.	Connexion automatique désactivée.	Inicio de sesión automático desactivado.
+Enabling autologin…	Se pornește autentificarea automată…	Automatisch inloggen wordt ingeschakeld…	Activation de la connexion automatique…	Activando el inicio de sesión automático…
+Disabling autologin…	Se oprește autentificarea automată…	Automatisch inloggen wordt uitgeschakeld…	Désactivation de la connexion automatique…	Desactivando el inicio de sesión automático…
+No theme set	Nicio temă setată	Geen thema ingesteld	Aucun thème défini	Ningún tema definido
+Place and size	Loc și mărime	Plaats en grootte	Place et taille	Lugar y tamaño
+Scale applies right away; positions, resolution, rotation and mirroring are set in the Arrange screens panel (Super + O).	Scara se aplică imediat; pozițiile, rezoluția, rotirea și oglindirea se setează în panoul Aranjează ecranele (Super + O).	Schaal geldt meteen; posities, resolutie, draaiing en spiegelen stel je in het paneel Schermen schikken in (Super + O).	L'échelle s'applique aussitôt ; positions, résolution, rotation et recopie se règlent dans le panneau Disposer les écrans (Super + O).	La escala se aplica al momento; las posiciones, la resolución, la rotación y el espejo se ajustan en el panel Organizar las pantallas (Super + O).
+Scale applies right away; positions, resolution and rotation are set in the Arrange screens panel (Super + O).	Scara se aplică imediat; pozițiile, rezoluția și rotirea se setează în panoul Aranjează ecranele (Super + O).	Schaal geldt meteen; posities, resolutie en draaiing stel je in het paneel Schermen schikken in (Super + O).	L'échelle s'applique aussitôt ; positions, résolution et rotation se règlent dans le panneau Disposer les écrans (Super + O).	La escala se aplica al momento; las posiciones, la resolución y la rotación se ajustan en el panel Organizar las pantallas (Super + O).
+Screen off	Ecran stins	Scherm uit	Écran éteint	Pantalla apagada
+Locked	Blocat	Vergrendeld	Verrouillé	Bloqueado
+Asleep	În repaus	Slapend	En veille	Suspendido
+Kept awake: nothing happens	Ținut treaz: nu se întâmplă nimic	Wakker gehouden: er gebeurt niets	Gardé éveillé : rien ne se passe	Mantenido despierto: no pasa nada
+You step away	Pleci de la calculator	Je loopt weg	Vous vous éloignez	Te alejas
+Only the screen; nothing locks or sleeps.	Doar ecranul; nimic nu se blochează și nu intră în repaus.	Alleen het scherm; niets vergrendelt of slaapt.	Seulement l'écran ; rien ne se verrouille ni ne se met en veille.	Solo la pantalla; nada se bloquea ni se suspende.
+Date	Dată	Datum	Date	Fecha
+User name	Nume de utilizator	Gebruikersnaam	Nom d'utilisateur	Nombre de usuario
+Day progress	Progresul zilei	Dagvoortgang	Progression du jour	Progreso del día
+Binary clock	Ceas binar	Binaire klok	Horloge binaire	Reloj binario
+Words time	Ora în cuvinte	Tijd in woorden	L'heure en mots	Hora en palabras
+Elements	Elemente	Elementen	Éléments	Elementos
+More	Mai mult	Meer	Plus	Más
+Used everywhere: shell, panels, terminals, and supported apps.	Folosit peste tot: shell, panouri, terminale și aplicații compatibile.	Overal gebruikt: shell, panelen, terminals en ondersteunde apps.	Utilisée partout : shell, panneaux, terminaux et applications compatibles.	Se usa en todas partes: shell, paneles, terminales y aplicaciones compatibles.
+Pick interface and monospace fonts separately.	Alege separat fonturile pentru interfață și monospațiat.	Kies de lettertypen voor interface en monospace apart.	Choisissez séparément les polices de l'interface et à chasse fixe.	Elige por separado las fuentes de la interfaz y monoespaciada.
+Hinting	Hinting	Hinting	Hinting	Hinting
+Subpixel order	Ordinea subpixelilor	Subpixelvolgorde	Ordre des sous-pixels	Orden de subpíxeles
+How colours are made	Cum se fac culorile	Hoe kleuren worden gemaakt	Comment les couleurs sont créées	Cómo se crean los colores
+The theme's own colours, whatever the wallpaper.	Culorile proprii ale temei, oricare ar fi fundalul.	De eigen kleuren van het thema, wat de achtergrond ook is.	Les couleurs propres du thème, quel que soit le fond d'écran.	Los colores propios del tema, sea cual sea el fondo.
+On: picking a theme also puts on its first wallpaper. Off: only its colours; your wallpaper stays.	Pornit: alegerea unei teme pune și primul ei fundal. Oprit: doar culorile; fundalul tău rămâne.	Aan: een thema kiezen zet ook de eerste achtergrond ervan. Uit: alleen de kleuren; je achtergrond blijft.	Activé : choisir un thème met aussi son premier fond d'écran. Désactivé : seulement ses couleurs ; votre fond d'écran reste.	Activado: elegir un tema también pone su primer fondo. Desactivado: solo sus colores; tu fondo se queda.
+The bar, docks, Showcase, cursor and text can all have the same look. Super + Ctrl + M.	Bara, dock-urile, Vitrina, cursorul și textul pot avea toate același aspect. Super + Ctrl + M.	De balk, docks, Etalage, cursor en tekst kunnen allemaal hetzelfde uiterlijk hebben. Super + Ctrl + M.	La barre, les docks, Vitrine, le curseur et le texte peuvent tous avoir le même style. Super + Ctrl + M.	La barra, los docks, Escaparate, el cursor y el texto pueden tener el mismo aspecto. Super + Ctrl + M.
+The bar joins	Bara se alătură	De balk doet mee	La barre suit	La barra se une
+The docks join	Dock-urile se alătură	De docks doen mee	Les docks suivent	Los docks se unen
+Showcase joins	Vitrina se alătură	Etalage doet mee	Vitrine suit	Escaparate se une
+The cursor joins	Cursorul se alătură	De cursor doet mee	Le curseur suit	El cursor se une
+The one made in Plume.	Cel făcut în Plume.	Die in Plume gemaakt is.	Celui créé dans Plume.	El creado en Plume.
+The text joins	Textul se alătură	De tekst doet mee	Le texte suit	El texto se une
+One font: Showcase is in the UI font, or the UI font is Showcase's while Showcase leads.	Un singur font: Vitrina folosește fontul interfeței, sau fontul interfeței e al Vitrinei cât timp Vitrina conduce.	Eén lettertype: Etalage gebruikt het interfacelettertype, of het interfacelettertype is dat van Etalage zolang Etalage leidt.	Une seule police : Vitrine prend la police de l'interface, ou l'interface prend celle de Vitrine quand Vitrine mène.	Una sola fuente: Escaparate usa la fuente de la interfaz, o la interfaz usa la de Escaparate mientras Escaparate manda.
+Their colours too	Și culorile lor	Ook hun kleuren	Leurs couleurs aussi	También sus colores
+Off: only the look; each keeps its own colours.	Oprit: doar aspectul; fiecare își păstrează culorile.	Uit: alleen het uiterlijk; elk houdt zijn eigen kleuren.	Désactivé : seulement le style ; chacun garde ses couleurs.	Desactivado: solo el aspecto; cada uno conserva sus colores.
+A theme brings back the bar, docks, Showcase, cursor and fonts you last wore with it	O temă readuce bara, dock-urile, Vitrina, cursorul și fonturile pe care le-ai folosit ultima dată cu ea	Een thema brengt de balk, docks, Etalage, cursor en lettertypen terug die je er het laatst mee droeg	Un thème rétablit la barre, les docks, Vitrine, le curseur et les polices que vous aviez la dernière fois avec lui	Un tema recupera la barra, los docks, Escaparate, el cursor y las fuentes que usaste la última vez con él
+The picture behind everything. Changing it keeps your theme's colours.	Imaginea din spatele tuturor. Schimbarea ei păstrează culorile temei.	De afbeelding achter alles. Wijzigen houdt de kleuren van je thema.	L'image derrière tout. La changer garde les couleurs de votre thème.	La imagen detrás de todo. Cambiarla conserva los colores de tu tema.
+Change it over time	Schimb-o în timp	Wissel ze in de loop van de tijd	La changer au fil du temps	Cambiarla con el tiempo
+Super + W shows the theme's wallpapers first, then the ones in your wallpaper folder. Other themes bring their own.	Super + W arată întâi fundalurile temei, apoi pe cele din dosarul tău de fundaluri. Alte teme le aduc pe ale lor.	Super + W toont eerst de achtergronden van het thema, dan die in je achtergrondmap. Andere thema's brengen hun eigen mee.	Super + W montre d'abord les fonds d'écran du thème, puis ceux de votre dossier. Les autres thèmes apportent les leurs.	Super + W muestra primero los fondos del tema y luego los de tu carpeta de fondos. Otros temas traen los suyos.
+Wi-Fi is off.	Wi-Fi este oprit.	Wifi staat uit.	Le Wi-Fi est désactivé.	El Wi-Fi está desactivado.
+Not connected.	Neconectat.	Niet verbonden.	Non connecté.	Sin conectar.
+More settings: the method, an anonymous identity, the server's domain and certificates	Mai multe setări: metoda, o identitate anonimă, domeniul serverului și certificatele	Meer instellingen: de methode, een anonieme identiteit, het serverdomein en certificaten	Plus de réglages : la méthode, une identité anonyme, le domaine du serveur et les certificats	Más ajustes: el método, una identidad anónima, el dominio del servidor y los certificados
+CA certificate file (optional; without one, the system's certificates are used)	Fișier certificat CA (opțional; fără el, se folosesc certificatele sistemului)	CA-certificaatbestand (optioneel; zonder wordt dat van het systeem gebruikt)	Fichier de certificat CA (facultatif ; sans lui, ceux du système sont utilisés)	Archivo de certificado CA (opcional; sin él se usan los del sistema)
+Show the password	Arată parola	Het wachtwoord tonen	Afficher le mot de passe	Mostrar la contraseña
+Needs a sign-in	Necesită autentificare	Aanmelden nodig	Connexion nécessaire	Requiere iniciar sesión
+Needs a password	Necesită parolă	Wachtwoord nodig	Mot de passe nécessaire	Requiere contraseña
+Alt + Tab: every window in one of twelve layouts, with live previews.	Alt + Tab: toate ferestrele într-unul din douăsprezece aranjamente, cu previzualizări live.	Alt + Tab: elk venster in een van twaalf indelingen, met live voorbeelden.	Alt + Tab : toutes les fenêtres dans l'une de douze dispositions, avec aperçus en direct.	Alt + Tab: todas las ventanas en una de doce disposiciones, con vistas previas en vivo.
+Alt + Tab: every window in one of twelve layouts.	Alt + Tab: toate ferestrele într-unul din douăsprezece aranjamente.	Alt + Tab: elk venster in een van twaalf indelingen.	Alt + Tab : toutes les fenêtres dans l'une de douze dispositions.	Alt + Tab: todas las ventanas en una de doce disposiciones.
+Square	Pătrat	Vierkant	Carré	Cuadrado
+On by itself, for this machine: no blur, shadows or pointer effects.	Pornit de la sine, pentru acest calculator: fără estompare, umbre sau efecte de indicator.	Vanzelf aan, voor deze computer: geen vervaging, schaduwen of aanwijzereffecten.	Activé de lui-même pour cet ordinateur : ni flou, ni ombres, ni effets de pointeur.	Activado solo, para este equipo: sin desenfoque, sombras ni efectos de puntero.
+Off by itself: this machine does well without. For old hardware: no blur, shadows or pointer effects.	Oprit de la sine: acest calculator se descurcă bine fără. Pentru hardware vechi: fără estompare, umbre sau efecte de indicator.	Vanzelf uit: deze computer kan het zonder. Voor oude hardware: geen vervaging, schaduwen of aanwijzereffecten.	Désactivé de lui-même : cet ordinateur s'en passe bien. Pour le vieux matériel : ni flou, ni ombres, ni effets de pointeur.	Desactivado solo: este equipo va bien sin ello. Para hardware antiguo: sin desenfoque, sombras ni efectos de puntero.
+No blur, shadows or pointer effects: faster on old hardware.	Fără estompare, umbre sau efecte de indicator: mai rapid pe hardware vechi.	Geen vervaging, schaduwen of aanwijzereffecten: sneller op oude hardware.	Ni flou, ni ombres, ni effets de pointeur : plus rapide sur du vieux matériel.	Sin desenfoque, sombras ni efectos de puntero: más rápido en hardware antiguo.
+The theme's background as the shade, with a touch of its accent in the blur.	Fundalul temei ca umbră, cu o tentă de accent în estompare.	De achtergrond van het thema als schaduw, met een vleugje accent in de vervaging.	Le fond du thème comme ombre, avec une touche de son accent dans le flou.	El fondo del tema como sombra, con un toque de su acento en el desenfoque.
+Light	Ușoară	Licht	Léger	Ligero
+Strong	Puternică	Sterk	Fort	Fuerte
+Window title	Titlul ferestrei	Venstertitel	Titre de la fenêtre	Título de la ventana
+Drag buttons to reorder / move Left & Right. 'icon' = window icon.	Trage butoanele ca să le reordonezi / muți Stânga și Dreapta. 'icon' = pictograma ferestrei.	Sleep knoppen om ze te herschikken / naar Links en Rechts te verplaatsen. 'icon' = vensterpictogram.	Faites glisser les boutons pour les réordonner / déplacer à gauche et à droite. 'icon' = icône de la fenêtre.	Arrastra los botones para reordenarlos / moverlos a Izquierda y Derecha. 'icon' = icono de la ventana.
+Window layout is configured in ~/.config/labwc/rc.xml; run labwc --reconfigure to apply.	Aranjarea ferestrelor se configurează în ~/.config/labwc/rc.xml; rulează labwc --reconfigure ca să aplici.	De vensterindeling stel je in ~/.config/labwc/rc.xml in; voer labwc --reconfigure uit om toe te passen.	La disposition des fenêtres se configure dans ~/.config/labwc/rc.xml ; lancez labwc --reconfigure pour appliquer.	La disposición de ventanas se configura en ~/.config/labwc/rc.xml; ejecuta labwc --reconfigure para aplicar.
+Files	Fișiere	Bestanden	Fichiers	Archivos
+Browser	Browser	Browser	Navigateur	Navegador
+App launcher	Lansator de aplicații	App-starter	Lanceur d'applications	Lanzador de aplicaciones
+Control center	Centru de control	Configuratiecentrum	Centre de contrôle	Centro de control
+Screenshot region	Captură de regiune	Schermafbeelding van gebied	Capture d'une zone	Captura de una región
+Reconfigure labwc	Reconfigurează labwc	labwc herconfigureren	Reconfigurer labwc	Reconfigurar labwc
+Log out	Deconectare	Afmelden	Se déconnecter	Cerrar sesión
+This key runs a labwc action. Giving it a command turns it into an Execute keybind.	Această tastă rulează o acțiune labwc. Dându-i o comandă, devine o scurtătură Execute.	Deze toets voert een labwc-actie uit. Geef je hem een opdracht, dan wordt het een Execute-sneltoets.	Cette touche lance une action labwc. Lui donner une commande en fait un raccourci Execute.	Esta tecla ejecuta una acción de labwc. Darle un comando la convierte en un atajo Execute.
+Saved. Labwc is reloading its keys.	Salvat. Labwc își reîncarcă tastele.	Bewaard. Labwc herlaadt zijn toetsen.	Enregistré. Labwc recharge ses touches.	Guardado. Labwc está recargando sus teclas.
+Your edits are written into rc.xml; reload after editing it by hand.	Modificările tale se scriu în rc.xml; reîncarcă după ce îl editezi de mână.	Je wijzigingen worden in rc.xml geschreven; herlaad na handmatig bewerken.	Vos modifications sont écrites dans rc.xml ; rechargez après l'avoir modifié à la main.	Tus cambios se escriben en rc.xml; recarga después de editarlo a mano.
+Atelier drives wallpapers; colours are written to the labwc theme.	Atelier se ocupă de fundaluri; culorile sunt scrise în tema labwc.	Atelier regelt de achtergronden; kleuren worden naar het labwc-thema geschreven.	Atelier gère les fonds d'écran ; les couleurs sont écrites dans le thème labwc.	Atelier gestiona los fondos; los colores se escriben en el tema de labwc.
+Choose a colour	Alege o culoare	Kies een kleur	Choisir une couleur	Elegir un color
+Theme colours and recent picks	Culorile temei și alegerile recente	Themakleuren en recente keuzes	Couleurs du thème et choix récents	Colores del tema y elecciones recientes
+Edit the layout string; drag not available in this QML environment.	Editează șirul aranjamentului; tragerea nu e disponibilă în acest mediu QML.	Bewerk de indelingstekst; slepen is niet beschikbaar in deze QML-omgeving.	Modifiez la chaîne de disposition ; le glisser n'est pas disponible dans cet environnement QML.	Edita la cadena de disposición; arrastrar no está disponible en este entorno QML.
+Generated keys live in keys.kdl; aequalyn-niri-binds keeps your own in user-keys.kdl.	Tastele generate stau în keys.kdl; aequalyn-niri-binds le ține pe ale tale în user-keys.kdl.	Gegenereerde toetsen staan in keys.kdl; aequalyn-niri-binds bewaart je eigen in user-keys.kdl.	Les touches générées sont dans keys.kdl ; aequalyn-niri-binds garde les vôtres dans user-keys.kdl.	Las teclas generadas están en keys.kdl; aequalyn-niri-binds guarda las tuyas en user-keys.kdl.
+Atelier follows niri workspaces; colours are written to colors.kdl.	Atelier urmează spațiile de lucru niri; culorile sunt scrise în colors.kdl.	Atelier volgt de werkruimtes van niri; kleuren worden naar colors.kdl geschreven.	Atelier suit les espaces de travail de niri ; les couleurs sont écrites dans colors.kdl.	Atelier sigue los espacios de trabajo de niri; los colores se escriben en colors.kdl.
+Needs translucent windows; niri blurs the wallpaper behind them.	Necesită ferestre translucide; niri estompează fundalul din spatele lor.	Vereist doorschijnende vensters; niri vervaagt de achtergrond erachter.	Nécessite des fenêtres translucides ; niri floute le fond d'écran derrière elles.	Necesita ventanas translúcidas; niri desenfoca el fondo detrás de ellas.
+Measured with <a href="https://fast.com">fast.com</a>	Măsurat cu <a href="https://fast.com">fast.com</a>	Gemeten met <a href="https://fast.com">fast.com</a>	Mesuré avec <a href="https://fast.com">fast.com</a>	Medido con <a href="https://fast.com">fast.com</a>

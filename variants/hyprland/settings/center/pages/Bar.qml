@@ -8,6 +8,7 @@ import "../../../style/BarLooks.js" as BarLooks
 import "../../../style/Colors.js" as Colors
 import "../../../plugins/bar/widgets/Widgets.js" as Widgets
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -117,7 +118,7 @@ CcPage {
                     border.color: Cc.theme.bgBorder
                     Text {
                         anchors.centerIn: parent
-                        text: "\u{F111}"
+                        text: Tr.maybe("\u{F111}")
                         color: Colors.inkAt(page.inkColors, AequalynSettings.barInkPattern, parent.index) || Cc.theme.textMuted
                         font.family: Cc.mono
                         font.pixelSize: 11
@@ -233,7 +234,7 @@ CcPage {
                     width: parent.width - 24
                     spacing: 6
                     Text {
-                        text: region.modelData.label
+                        text: Tr.maybe(region.modelData.label)
                         color: Cc.theme.textSecondary
                         font.family: Cc.sans
                         font.pixelSize: 13
@@ -260,7 +261,7 @@ CcPage {
                                 anchors.rightMargin: 6
                                 spacing: 4
                                 Text {
-                                    text: AequalynSettings.pluginLabels[w.modelData] || w.modelData
+                                    text: Tr.maybe(AequalynSettings.pluginLabels[w.modelData] || w.modelData)
                                     color: Cc.theme.textPrimary
                                     font.family: Cc.sans
                                     font.pixelSize: 12
@@ -304,7 +305,7 @@ CcPage {
                 spacing: 10
                 Text {
                     Layout.preferredWidth: 150
-                    text: AequalynSettings.pluginLabels[qrow.modelData] || qrow.modelData
+                    text: Tr.maybe(AequalynSettings.pluginLabels[qrow.modelData] || qrow.modelData)
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
                     font.pixelSize: 12
@@ -436,7 +437,7 @@ CcPage {
         Accessible.name: tip
         Text {
             anchors.centerIn: parent
-            text: mini.glyph
+            text: Tr.maybe(mini.glyph)
             color: Cc.theme.textSecondary
             font.family: Cc.mono
             font.pixelSize: 14
@@ -485,7 +486,7 @@ CcPage {
                         width: parent.width - 16
                         spacing: 6
                         Text {
-                            text: part.modelData[0] + "  ·  " + part.ids.length
+                            text: Tr.maybe(part.modelData[0] + "  ·  " + part.ids.length)
                             color: Cc.theme.textMuted
                             font.family: Cc.sans
                             font.pixelSize: 11
@@ -500,7 +501,7 @@ CcPage {
                         }
                         Text {
                             visible: part.ids.length === 0
-                            text: "Nothing here"
+                            text: Tr.maybe("Nothing here")
                             color: Cc.theme.textMuted
                             font.family: Cc.sans
                             font.pixelSize: 11
@@ -519,7 +520,7 @@ CcPage {
         Text {
             id: pillText
             anchors.centerIn: parent
-            text: parent.label
+            text: Tr.maybe(parent.label)
             color: Cc.theme.textPrimary
             font.family: Cc.sans
             font.pixelSize: 11

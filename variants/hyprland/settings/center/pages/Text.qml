@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import "root:/settings"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -102,13 +103,13 @@ CcPage {
             checked: AequalynSettings.fontAntialiasing !== false
             onToggled: v => AequalynSettings.setFontOption("fontAntialiasing", v)
         }
-        Text { text: "Hinting"; color: Cc.theme.textPrimary; font.family: Cc.sans; font.pixelSize: 12; font.weight: Font.DemiBold; Layout.leftMargin: 12; Layout.topMargin: 4 }
+        Text { text: Tr.maybe("Hinting"); color: Cc.theme.textPrimary; font.family: Cc.sans; font.pixelSize: 12; font.weight: Font.DemiBold; Layout.leftMargin: 12; Layout.topMargin: 4 }
         CcChoice {
             options: [{ key: "none", label: "None" }, { key: "slight", label: "Slight" }, { key: "medium", label: "Medium" }, { key: "full", label: "Full" }]
             current: AequalynSettings.fontHinting || "slight"
             onChosen: v => AequalynSettings.setFontOption("fontHinting", v)
         }
-        Text { text: "Subpixel order"; color: Cc.theme.textPrimary; font.family: Cc.sans; font.pixelSize: 12; font.weight: Font.DemiBold; Layout.leftMargin: 12; Layout.topMargin: 4 }
+        Text { text: Tr.maybe("Subpixel order"); color: Cc.theme.textPrimary; font.family: Cc.sans; font.pixelSize: 12; font.weight: Font.DemiBold; Layout.leftMargin: 12; Layout.topMargin: 4 }
         CcChoice {
             options: [{ key: "rgb", label: "RGB" }, { key: "bgr", label: "BGR" }, { key: "vrgb", label: "Vertical RGB" }, { key: "vbgr", label: "Vertical BGR" }, { key: "none", label: "None" }]
             current: AequalynSettings.fontSubpixel || "rgb"

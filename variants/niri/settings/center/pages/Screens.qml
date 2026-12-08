@@ -6,6 +6,7 @@ import Quickshell
 import "root:/settings"
 import "../../../plugins/monitorManager"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -88,7 +89,7 @@ CcPage {
                             border.width: 1
                             Text {
                                 anchors.centerIn: parent
-                                text: modelData + "×"
+                                text: Tr.maybe(modelData + "×")
                                 color: Math.abs(Number(scaleBtn.mon.scale) - scaleBtn.modelData) < 0.01 ? Cc.theme.bgBase : Cc.theme.textPrimary
                                 font { pixelSize: 10; family: Cc.mono }
                             }

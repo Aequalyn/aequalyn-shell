@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/settings"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -27,7 +28,7 @@ CcPage {
             spacing: 4
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: Qt.formatDateTime(page.now, page.format(AequalynSettings.use24h, AequalynSettings.clockSeconds))
+                text: Tr.maybe(Qt.formatDateTime(page.now, page.format(AequalynSettings.use24h, AequalynSettings.clockSeconds)))
                 color: Cc.theme.textPrimary
                 font.family: Cc.mono
                 font.pixelSize: 44
@@ -35,7 +36,7 @@ CcPage {
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: Qt.formatDateTime(page.now, "dddd d MMMM")
+                text: Tr.maybe(Qt.formatDateTime(page.now, "dddd d MMMM"))
                 color: Cc.theme.textMuted
                 font.family: Cc.sans
                 font.pixelSize: 13

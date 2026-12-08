@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import "root:/settings"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -48,7 +49,7 @@ CcPage {
         Text {
             Layout.alignment: Qt.AlignHCenter
             // the version installed (aequalyn's VERSION: 0.0.<day> until 0.1.0 is released)
-            text: (page.release !== "" ? page.release : "0.0") + " preview  ·  Arch Linux, niri and Quickshell"
+            text: Tr.maybe((page.release !== "" ? page.release : "0.0") + " preview  ·  Arch Linux, niri and Quickshell")
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 13

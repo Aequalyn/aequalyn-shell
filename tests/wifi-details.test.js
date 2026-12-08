@@ -66,7 +66,8 @@ for (const marker of [
     'd.phase === "download"',
     'd.phase === "upload"',
     "aequalyn-wifi-speed",
-    'text: \'Measured with <a href="https://fast.com">fast.com</a>\''
+    // shown in the desktop's language when it has a translation (i18n/Tr.qml)
+    'text: Tr.maybe(\'Measured with <a href="https://fast.com">fast.com</a>\')'
 ]) ok(service.includes(marker) || page.includes(marker), "speed test wires " + marker);
 
 for (const marker of [

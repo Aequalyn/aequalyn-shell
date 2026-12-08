@@ -11,6 +11,7 @@ import Quickshell.Io
 import "root:/settings"
 import "root:/plugins/kit"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -92,7 +93,7 @@ CcPage {
         contentItem: ColumnLayout {
             spacing: 10
             Text {
-                text: "Choose a colour"
+                text: Tr.maybe("Choose a colour")
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 14
@@ -113,7 +114,7 @@ CcPage {
                 onAccepted: page.applyColor()
             }
             Text {
-                text: "Theme colours and recent picks"
+                text: Tr.maybe("Theme colours and recent picks")
                 color: Cc.theme.textMuted
                 font.family: Cc.sans
                 font.pixelSize: 10
@@ -165,11 +166,11 @@ CcPage {
             color: page.pick("window.active.title.bg.color","bgBase","#f0f7f4"); border.width: Number(page.dval("border.width", page.labVal("borderSize",2)))||2; border.color: page.pick("window.active.border.color","accentPrimary","#1c7d71")
             Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: 30; color: "transparent"
                 RowLayout { anchors.fill: parent; anchors.margins: 4; spacing: 4
-                    Text { text: "icon"; color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 10 }
-                    Text { Layout.fillWidth: true; text: page.labVal("showTitle",true) ? "Window title" : ""; color: page.pick("window.active.label.text.color","textPrimary","#1a232d"); font.pixelSize: 11; elide: Text.ElideRight }
-                    Text { text: "\u{2014}"; color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 11 }
-                    Text { text: "\u{25A1}"; color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 11 }
-                    Text { text: "\u{2715}"; color: page.pick("window.active.button.close.unpressed.image.color","accentRed","#c8323e"); font.pixelSize: 11 }
+                    Text { text: Tr.maybe("icon"); color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 10 }
+                    Text { Layout.fillWidth: true; text: Tr.maybe(page.labVal("showTitle",true) ? "Window title" : ""); color: page.pick("window.active.label.text.color","textPrimary","#1a232d"); font.pixelSize: 11; elide: Text.ElideRight }
+                    Text { text: Tr.maybe("\u{2014}"); color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 11 }
+                    Text { text: Tr.maybe("\u{25A1}"); color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 11 }
+                    Text { text: Tr.maybe("\u{2715}"); color: page.pick("window.active.button.close.unpressed.image.color","accentRed","#c8323e"); font.pixelSize: 11 }
                 }
             }
         }

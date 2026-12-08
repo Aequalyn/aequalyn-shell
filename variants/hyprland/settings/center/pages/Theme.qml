@@ -10,6 +10,7 @@ import "../../../plugins/atelier"
 import "root:/plugins/kit"
 import "../../../style/BarLooks.js" as BarLooks
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -187,7 +188,7 @@ CcPage {
                         anchors.right: count.left
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 12
-                        text: tile.modelData.name
+                        text: Tr.maybe(tile.modelData.name)
                         elide: Text.ElideRight
                         color: Cc.theme.textPrimary
                         font.family: Cc.sans
@@ -200,7 +201,7 @@ CcPage {
                         anchors.rightMargin: 12
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 13
-                        text: tile.modelData.backgrounds.length + " \u{F0E09}"
+                        text: Tr.maybe(tile.modelData.backgrounds.length + " \u{F0E09}")
                         color: Cc.theme.textMuted
                         font.family: Cc.mono
                         font.pixelSize: 11

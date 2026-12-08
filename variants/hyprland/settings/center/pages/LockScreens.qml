@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import "root:/settings"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -165,7 +166,7 @@ CcPage {
         color: Cc.theme.bgSurface
         Text {
             anchors.centerIn: parent
-            text: page.currentTheme ? ("Current: " + page.currentTheme) : "No theme set"
+            text: Tr.maybe(page.currentTheme ? ("Current: " + page.currentTheme) : "No theme set")
             color: Cc.theme.textPrimary
             font.family: Cc.sans
             font.pixelSize: 14
@@ -230,7 +231,7 @@ CcPage {
                         visible: shotImg.status !== Image.Ready
                         Text {
                             anchors.centerIn: parent
-                            text: tile.modelData
+                            text: Tr.maybe(tile.modelData)
                             color: Cc.theme.textMuted
                             font.family: Cc.mono
                             font.pixelSize: 11
@@ -243,7 +244,7 @@ CcPage {
                         anchors.rightMargin: 10
                         anchors.bottom: applyBtn.top
                         anchors.bottomMargin: 6
-                        text: tile.modelData + (tile.on ? "  (current)" : "")
+                        text: Tr.maybe(tile.modelData + (tile.on ? "  (current)" : ""))
                         elide: Text.ElideRight
                         color: Cc.theme.textPrimary
                         font.family: Cc.sans

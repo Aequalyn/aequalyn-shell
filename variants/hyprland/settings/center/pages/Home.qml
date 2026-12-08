@@ -9,6 +9,7 @@ import "root:/plugins/wifi"
 import "root:/plugins/bluetooth"
 import "../../../style/BarLooks.js" as BarLooks
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -87,7 +88,7 @@ CcPage {
                 Text {
                     id: chipText
                     anchors.centerIn: parent
-                    text: modelData.t
+                    text: Tr.maybe(modelData.t)
                     color: chipArea.containsMouse ? Cc.theme.accentPrimary : Cc.theme.textSecondary
                     font.family: Cc.sans
                     font.pixelSize: 12
@@ -174,7 +175,7 @@ CcPage {
             Text {
                 id: tip
                 anchors.centerIn: parent
-                text: hot.label
+                text: Tr.maybe(hot.label)
                 color: Cc.theme.bgBase
                 font.family: Cc.sans
                 font.pixelSize: 12

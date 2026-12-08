@@ -7,6 +7,7 @@ import Quickshell.Io
 import "root:/settings"
 import "root:/plugins/bluetooth"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -138,7 +139,7 @@ CcPage {
                 Layout.fillWidth: true
                 spacing: 6
                 Text {
-                    text: card.modelData.description
+                    text: Tr.maybe(card.modelData.description)
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
                     font.pixelSize: 13

@@ -10,6 +10,7 @@ import "root:/plugins/showcase/qml/core"
 import "root:/plugins/showcase/qml/js/Schema.js" as Schema
 import "root:/plugins/showcase/qml/panel" as ShowPanel
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -149,7 +150,7 @@ CcPage {
                         Layout.fillWidth: true
                         Layout.topMargin: index > 0 ? 18 : 4
                         Layout.bottomMargin: 4
-                        text: row.head.toUpperCase()
+                        text: Tr.maybe(row.head.toUpperCase())
                         color: Cc.theme.textSecondary
                         font.family: Cc.sans
                         font.pixelSize: 9

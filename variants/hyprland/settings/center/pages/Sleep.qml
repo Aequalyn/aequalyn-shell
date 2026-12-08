@@ -8,6 +8,7 @@ import "root:/plugins/idleInhibitor"
 import "root:/plugins/lock"
 import ".."
 import "../LockDesigns.js" as LockDesigns
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -71,7 +72,7 @@ CcPage {
                     readonly property real m: index * tl.every
                     x: index === 0 ? 0 : m >= tl.max ? tl.width - width : tl.at(m) - width / 2
                     y: tl.lineY + 14
-                    text: m + " min"
+                    text: Tr.maybe(m + " min")
                     color: Cc.theme.textMuted
                     font.family: Cc.mono
                     font.pixelSize: 11
@@ -86,7 +87,7 @@ CcPage {
             Text {
                 x: -6
                 y: tl.lineY - 36
-                text: CaffeineService.active ? "Kept awake: nothing happens" : "You step away"
+                text: Tr.maybe(CaffeineService.active ? "Kept awake: nothing happens" : "You step away")
                 color: CaffeineService.active ? Cc.theme.accentPrimary : Cc.theme.textSecondary
                 font.family: Cc.sans
                 font.pixelSize: 12
@@ -111,7 +112,7 @@ CcPage {
                         id: stepName
                         x: Math.max(0, Math.min(tl.width - width, stepItem.cx - width / 2))
                         y: tl.lineY - 36 - (tl.rows[stepItem.index] || 0) * 18
-                        text: stepItem.modelData.label + "  " + stepItem.modelData.at + " min"
+                        text: Tr.maybe(stepItem.modelData.label + "  " + stepItem.modelData.at + " min")
                         color: stepItem.tone
                         font.family: Cc.sans
                         font.pixelSize: 12
@@ -259,7 +260,7 @@ CcPage {
         title: "Lock screen editor"
         hint: "Drag elements from the palette onto the wallpaper preview. Drag placed elements to reposition. Save when ready."
 
-        Text { text: "Wallpaper"; color: Cc.theme.textMuted; font.pixelSize: 12; Layout.fillWidth: true; Layout.leftMargin: 12; Layout.topMargin: 4 }
+        Text { text: Tr.maybe("Wallpaper"); color: Cc.theme.textMuted; font.pixelSize: 12; Layout.fillWidth: true; Layout.leftMargin: 12; Layout.topMargin: 4 }
         CcChoice {
             options: [
                 { key: "wallpaper", label: "Current wallpaper" },
@@ -295,7 +296,7 @@ CcPage {
                     border.color: Cc.theme.bgBorder
                     ColumnLayout {
                         anchors.fill: parent; anchors.margins: 8; spacing: 6
-                        Text { text: "Elements"; color: Cc.theme.textMuted; font.pixelSize: 11; font.bold: true; Layout.leftMargin: 4 }
+                        Text { text: Tr.maybe("Elements"); color: Cc.theme.textMuted; font.pixelSize: 11; font.bold: true; Layout.leftMargin: 4 }
                         Repeater {
                             model: page.lockPalette.slice(0, 6)
                             delegate: Rectangle {
@@ -304,7 +305,7 @@ CcPage {
                                 readonly property bool placed: { const e = page.readCustomLayout().find(x => x.type === modelData.type); return !!e && e.visible !== false }
                                 color: placed ? Qt.rgba(Cc.theme.accentPrimary.r, Cc.theme.accentPrimary.g, Cc.theme.accentPrimary.b, 0.18) : Qt.rgba(Cc.theme.textPrimary.r, Cc.theme.textPrimary.g, Cc.theme.textPrimary.b, 0.05)
                                 border.color: placed ? Cc.theme.accentPrimary : Cc.theme.bgBorder
-                                Text { anchors.centerIn: parent; text: modelData.label; color: placed ? Cc.theme.accentPrimary : Cc.theme.textSecondary; font.pixelSize: 11; font.family: Cc.mono }
+                                Text { anchors.centerIn: parent; text: Tr.maybe(modelData.label); color: placed ? Cc.theme.accentPrimary : Cc.theme.textSecondary; font.pixelSize: 11; font.family: Cc.mono }
                                 MouseArea {
                                     anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                                     onClicked: placed ? page.removeCustomElement(modelData.type) : page.addCustomElement(modelData.type)
@@ -386,7 +387,7 @@ CcPage {
                                     Text {
                                         visible: dragArea.containsMouse || dragArea.drag.active
                                         anchors.left: parent.left; anchors.top: parent.top; anchors.margins: 4
-                                        text: kind
+                                        text: Tr.maybe(kind)
                                         color: Cc.theme.accentPrimary
                                         font.pixelSize: 10; font.family: Cc.mono
                                     }
@@ -410,7 +411,7 @@ CcPage {
                                         anchors.top: parent.top; anchors.right: parent.right; anchors.margins: 4
                                         color: Qt.rgba(Cc.theme.accentRed.r, Cc.theme.accentRed.g, Cc.theme.accentRed.b, 0.9)
                                         visible: kind !== "field"
-                                        Text { anchors.centerIn: parent; text: "×"; color: "white"; font.pixelSize: 12; font.bold: true }
+                                        Text { anchors.centerIn: parent; text: Tr.maybe("×"); color: "white"; font.pixelSize: 12; font.bold: true }
                                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.removeCustomElement(kind) }
                                     }
                                 }
@@ -428,7 +429,7 @@ CcPage {
                     border.color: Cc.theme.bgBorder
                     ColumnLayout {
                         anchors.fill: parent; anchors.margins: 8; spacing: 6
-                        Text { text: "More"; color: Cc.theme.textMuted; font.pixelSize: 11; font.bold: true; Layout.leftMargin: 4 }
+                        Text { text: Tr.maybe("More"); color: Cc.theme.textMuted; font.pixelSize: 11; font.bold: true; Layout.leftMargin: 4 }
                         Repeater {
                             model: page.lockPalette.slice(6)
                             delegate: Rectangle {
@@ -437,7 +438,7 @@ CcPage {
                                 readonly property bool placed: { const e = page.readCustomLayout().find(x => x.type === modelData.type); return !!e && e.visible !== false }
                                 color: placed ? Qt.rgba(Cc.theme.accentPrimary.r, Cc.theme.accentPrimary.g, Cc.theme.accentPrimary.b, 0.18) : Qt.rgba(Cc.theme.textPrimary.r, Cc.theme.textPrimary.g, Cc.theme.textPrimary.b, 0.05)
                                 border.color: placed ? Cc.theme.accentPrimary : Cc.theme.bgBorder
-                                Text { anchors.centerIn: parent; text: modelData.label; color: placed ? Cc.theme.accentPrimary : Cc.theme.textSecondary; font.pixelSize: 11; font.family: Cc.mono }
+                                Text { anchors.centerIn: parent; text: Tr.maybe(modelData.label); color: placed ? Cc.theme.accentPrimary : Cc.theme.textSecondary; font.pixelSize: 11; font.family: Cc.mono }
                                 MouseArea {
                                     anchors.fill: parent; cursorShape: Qt.PointingHandCursor
                                     onClicked: placed ? page.removeCustomElement(modelData.type) : page.addCustomElement(modelData.type)

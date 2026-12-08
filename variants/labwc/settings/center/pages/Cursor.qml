@@ -14,6 +14,7 @@ import "root:/plugins/plume/panel"
 import "root:/plugins/plume/core"
 import "root:/plugins/plume/js/Schema.js" as Schema
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -55,7 +56,7 @@ CcPage {
         Text {
             anchors.centerIn: parent
             visible: !page.svc
-            text: "Plume is turned off"
+            text: Tr.maybe("Plume is turned off")
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 13
@@ -169,7 +170,7 @@ CcPage {
                         Layout.fillWidth: true
                         Layout.topMargin: entry.index > 0 ? 16 : 4
                         Layout.bottomMargin: 2
-                        text: entry.modelData.header || ""
+                        text: Tr.maybe(entry.modelData.header || "")
                         textFormat: Text.PlainText
                         color: page.ink
                         opacity: 0.55

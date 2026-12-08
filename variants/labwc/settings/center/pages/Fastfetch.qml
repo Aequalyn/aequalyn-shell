@@ -7,6 +7,7 @@ import Quickshell
 import Quickshell.Io
 import "root:/settings"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -179,7 +180,7 @@ CcPage {
                         Text {
                             id: art
                             anchors.centerIn: parent
-                            text: tile.modelData.preview || ""
+                            text: Tr.maybe(tile.modelData.preview || "")
                             textFormat: Text.PlainText
                             font.family: Cc.mono
                             font.pixelSize: 11
@@ -193,13 +194,13 @@ CcPage {
                         anchors.margins: 8
                         spacing: 0
                         Text {
-                            text: tile.modelData.name
+                            text: Tr.maybe(tile.modelData.name)
                             color: Cc.theme.textPrimary
                             font.family: Cc.sans; font.pixelSize: 11; font.weight: Font.DemiBold
                             elide: Text.ElideRight; Layout.fillWidth: true
                         }
                         Text {
-                            text: tile.on ? "In use · " + tile.modelData.style : tile.modelData.style
+                            text: Tr.maybe(tile.on ? "In use · " + tile.modelData.style : tile.modelData.style)
                             color: tile.on ? Cc.theme.accentPrimary : Cc.theme.textMuted
                             font.family: Cc.sans; font.pixelSize: 9
                             elide: Text.ElideRight; Layout.fillWidth: true

@@ -6,6 +6,7 @@ import Quickshell.Io
 import "root:/settings"
 import "root:/plugins/wifi"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -130,7 +131,7 @@ CcPage {
         RowLayout {
             Layout.fillWidth: true
             Text {
-                text: page.selectedSsid
+                text: Tr.maybe(page.selectedSsid)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 13
@@ -215,7 +216,7 @@ CcPage {
                 onClicked: WifiService.speedRunning ? WifiService.stopSpeedTest() : WifiService.runSpeedTest()
             }
             Text {
-                text: WifiService.speedPhase === "download" ? "Downloading…"
+                text: Tr.maybe(WifiService.speedPhase === "download" ? "Downloading…")
                     : WifiService.speedPhase === "upload" ? "Uploading…"
                     : WifiService.speedPhase === "done" ? "Done"
                     : WifiService.speedPhase.indexOf("error") === 0 ? WifiService.speedPhase : ""
@@ -242,7 +243,7 @@ CcPage {
             }
         }
         Text {
-            text: 'Measured with <a href="https://fast.com">fast.com</a>'
+            text: Tr.maybe('Measured with <a href="https://fast.com">fast.com</a>')
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 9
@@ -270,7 +271,7 @@ CcPage {
             width: parent.width - 32
             spacing: 10
             Text {
-                text: (page.askingEnterprise ? "Sign in to “" : "The password for “") + page.askingFor + "”"
+                text: Tr.maybe((page.askingEnterprise ? "Sign in to “" : "The password for “") + page.askingFor + "”")
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 14
@@ -289,7 +290,7 @@ CcPage {
                 spacing: 8
                 CcSwitch { scale: 0.8; checked: page.eapMore; onToggled: v => page.eapMore = v }
                 Text {
-                    text: "More settings: the method, an anonymous identity, the server's domain and certificates"
+                    text: Tr.maybe("More settings: the method, an anonymous identity, the server's domain and certificates")
                     color: Cc.theme.textSecondary; font.family: Cc.sans; font.pixelSize: 12
                     wrapMode: Text.WordWrap; Layout.fillWidth: true
                 }
@@ -369,7 +370,7 @@ CcPage {
                 spacing: 8
                 CcSwitch { id: show; scale: 0.8; onToggled: v => checked = v }
                 Text {
-                    text: page.askingEnterprise && page.eapMore && page.eapMethod === "tls" ? "Show the key's password (if it has one)" : "Show the password"
+                    text: Tr.maybe(page.askingEnterprise && page.eapMore && page.eapMethod === "tls" ? "Show the key's password (if it has one)" : "Show the password")
                     color: Cc.theme.textSecondary; font.family: Cc.sans; font.pixelSize: 12; Layout.fillWidth: true
                 }
                 CcButton { text: "Cancel"; onClicked: page.cancel() }

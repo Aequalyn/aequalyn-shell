@@ -10,6 +10,7 @@ import "root:/plugins/clipscape/qml/core"
 import "root:/plugins/clipscape/qml/js/Schema.js" as Schema
 import "root:/plugins/clipscape/qml/panel" as ClipPanel
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -140,7 +141,7 @@ CcPage {
                         Layout.fillWidth: true
                         Layout.topMargin: index > 0 ? 18 : 4
                         Layout.bottomMargin: 4
-                        text: modelData.head.toUpperCase()
+                        text: Tr.maybe(modelData.head.toUpperCase())
                         color: Cc.theme.textSecondary
                         font.family: Cc.sans
                         font.pixelSize: 9

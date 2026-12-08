@@ -7,6 +7,7 @@ import Quickshell
 import "root:/settings"
 import "root:/plugins/keybinds"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -59,7 +60,7 @@ CcPage {
         }
         Text {
             visible: page.query.trim() !== ""
-            text: page.shownCount + (page.shownCount === 1 ? " match" : " matches")
+            text: Tr.maybe(page.shownCount + (page.shownCount === 1 ? " match" : " matches"))
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 12

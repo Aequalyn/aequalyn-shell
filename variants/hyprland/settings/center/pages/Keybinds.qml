@@ -11,6 +11,7 @@ import QtQuick.Layouts
 import "root:/settings"
 import "root:/plugins/keybinds"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -131,7 +132,7 @@ CcPage {
         }
         Text {
             visible: page.query.trim() !== ""
-            text: page.shownCount + (page.shownCount === 1 ? " match" : " matches")
+            text: Tr.maybe(page.shownCount + (page.shownCount === 1 ? " match" : " matches"))
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 12
@@ -186,7 +187,7 @@ CcPage {
                             Layout.fillWidth: true
                             spacing: 1
                             Text {
-                                text: page.svc.customLabel(crow.bind)
+                                text: Tr.maybe(page.svc.customLabel(crow.bind))
                                 color: crow.editing ? Cc.theme.accentPrimary : Cc.theme.textPrimary
                                 font.family: Cc.sans
                                 font.pixelSize: 13
@@ -194,7 +195,7 @@ CcPage {
                                 Layout.fillWidth: true
                             }
                             Text {
-                                text: crow.editing ? "Press the keys for it. Esc cancels."
+                                text: Tr.maybe(crow.editing ? "Press the keys for it. Esc cancels.")
                                     : crow.confirming ? "Remove this key? The command is gone with it."
                                     : crow.bind.command
                                 color: crow.confirming ? Cc.theme.accentRed : Cc.theme.textMuted
@@ -205,7 +206,7 @@ CcPage {
                             }
                             Text {
                                 visible: crow.err !== "" && !crow.confirming
-                                text: crow.err
+                                text: Tr.maybe(crow.err)
                                 color: Cc.theme.accentRed
                                 font.family: Cc.sans
                                 font.pixelSize: 11
@@ -224,7 +225,7 @@ CcPage {
                             Text {
                                 id: cchip
                                 anchors.centerIn: parent
-                                text: page.svc.chordText(crow.bind.keys)
+                                text: Tr.maybe(page.svc.chordText(crow.bind.keys))
                                 color: Cc.theme.accentPrimary
                                 font.family: Cc.mono
                                 font.pixelSize: 11
@@ -309,7 +310,7 @@ CcPage {
             }
             Text {
                 visible: page.formNote !== "" && !page.formPicking
-                text: page.formNote
+                text: Tr.maybe(page.formNote)
                 color: Cc.theme.accentRed
                 font.family: Cc.sans
                 font.pixelSize: 11
@@ -328,7 +329,7 @@ CcPage {
             border.color: Cc.theme.accentPrimary
             Text {
                 anchors.centerIn: parent
-                text: page.formNote !== "" && page.formPicking ? page.formNote : "Press the keys for your keybind. Esc cancels."
+                text: Tr.maybe(page.formNote !== "" && page.formPicking ? page.formNote : "Press the keys for your keybind. Esc cancels.")
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 12
@@ -418,7 +419,7 @@ CcPage {
                 Layout.fillWidth: true
                 spacing: 1
                 Text {
-                    text: row.bind ? row.bind.label : ""
+                    text: Tr.maybe(row.bind ? row.bind.label : "")
                     color: row.editing ? Cc.theme.accentPrimary
                         : row.deleted ? Cc.theme.textMuted : Cc.theme.textPrimary
                     font.family: Cc.sans
@@ -428,7 +429,7 @@ CcPage {
                 }
                 Text {
                     visible: !row.editing && !row.deleted && (row.mine || (row.bind && row.bind.hardware))
-                    text: row.mine ? "Aequalyn's own: " + (page.svc ? page.svc.chordText(row.bind.id) : "")
+                    text: Tr.maybe(row.mine ? "Aequalyn's own: " + (page.svc ? page.svc.chordText(row.bind.id) : ""))
                         : "A key on the keyboard itself; press it to change"
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
@@ -438,7 +439,7 @@ CcPage {
                 }
                 Text {
                     visible: row.deleted
-                    text: "Deleted: the key does nothing. The button brings it back."
+                    text: Tr.maybe("Deleted: the key does nothing. The button brings it back.")
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
                     font.pixelSize: 11
@@ -446,7 +447,7 @@ CcPage {
                 }
                 Text {
                     visible: row.editing
-                    text: "Press the keys for it. Esc cancels; Backspace resets."
+                    text: Tr.maybe("Press the keys for it. Esc cancels; Backspace resets.")
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
                     font.pixelSize: 11
@@ -454,7 +455,7 @@ CcPage {
                 }
                 Text {
                     visible: (row.editing || row.deleted) && row.err !== ""
-                    text: row.err
+                    text: Tr.maybe(row.err)
                     color: Cc.theme.accentRed
                     font.family: Cc.sans
                     font.pixelSize: 11
@@ -477,7 +478,7 @@ CcPage {
                 Text {
                     id: chipText
                     anchors.centerIn: parent
-                    text: row.deleted ? "deleted" : row.keys
+                    text: Tr.maybe(row.deleted ? "deleted" : row.keys)
                     color: row.deleted ? Cc.theme.textMuted
                         : row.mine ? Cc.theme.accentPrimary : Cc.theme.textSecondary
                     font.family: Cc.mono
@@ -573,7 +574,7 @@ CcPage {
                 Layout.fillWidth: true
                 spacing: 12
                 Text {
-                    text: held.modelData.keys
+                    text: Tr.maybe(held.modelData.keys)
                     color: Cc.theme.textSecondary
                     font.family: Cc.mono
                     font.pixelSize: 11
@@ -581,7 +582,7 @@ CcPage {
                     elide: Text.ElideRight
                 }
                 Text {
-                    text: held.modelData.what
+                    text: Tr.maybe(held.modelData.what)
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
                     font.pixelSize: 12

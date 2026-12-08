@@ -9,6 +9,7 @@ import "../../../plugins/atelier"
 import "root:/style/backdrop"
 import "root:/style/backdrop/Styles.js" as Styles
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -47,7 +48,7 @@ CcPage {
                     anchors.left: parent.left
                     anchors.top: parent.top
                     anchors.margins: 12 + AequalynSettings.borderSize
-                    text: index === 0 ? "❯ the window you use" : "another window"
+                    text: Tr.maybe(index === 0 ? "❯ the window you use" : "another window")
                     color: index === 0 ? Cc.theme.accentPrimary : Cc.theme.textMuted
                     font.family: Cc.mono
                     font.pixelSize: 11
@@ -160,7 +161,7 @@ CcPage {
                         anchors.right: parent.right
                         anchors.rightMargin: 12
                         y: pic.y + pic.height + 10
-                        text: tile.modelData.label
+                        text: Tr.maybe(tile.modelData.label)
                         elide: Text.ElideRight
                         color: Cc.theme.textPrimary
                         font.family: Cc.sans
@@ -173,7 +174,7 @@ CcPage {
                         anchors.right: parent.right
                         anchors.rightMargin: 12
                         y: pic.y + pic.height + 30
-                        text: tile.modelData.sub
+                        text: Tr.maybe(tile.modelData.sub)
                         elide: Text.ElideRight
                         color: Cc.theme.textMuted
                         font.family: Cc.sans

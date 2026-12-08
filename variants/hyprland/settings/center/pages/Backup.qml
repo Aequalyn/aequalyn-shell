@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/settings"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -147,7 +148,7 @@ CcPage {
                     Text {
                         anchors.centerIn: parent
                         visible: picked
-                        text: "✓"
+                        text: Tr.maybe("✓")
                         color: Cc.theme.bgBase
                         font.family: Cc.sans
                         font.pixelSize: 11
