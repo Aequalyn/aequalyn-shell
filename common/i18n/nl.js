@@ -4137,6 +4137,7 @@ var strings = {
 "↑ ↓  move     ← →  rail / list     pg up pg dn  categories     ctrl k  search     esc  close": "↑ ↓  verplaatsen     ← →  balk / lijst     pg up pg dn  categorieën     ctrl k  zoeken     esc  sluiten",
 "↑ ↓  move     ⏎  change or open     ← →  adjust     tab  category     esc  clear": "↑ ↓  verplaatsen     ⏎  wijzigen of openen     ← →  aanpassen     tab  categorie     esc  wissen",
 "↑ ↓  move     ⏎  open or change     tab  filter     esc  clear": "↑ ↓  bewegen     ⏎  openen of wijzigen     tab  filter     esc  wissen",
+"↑↓ navigate · ⏎ select · esc close": "↑↓ navigeren · ⏎ kiezen · esc sluiten",
 "●  ◆  ▲  ■  ★ — Symbols": "●  ◆  ▲  ■  ★ — Symbolen",
 "一  二  三  四  五 — Japanese": "一  二  三  四  五 — Japans"
 };

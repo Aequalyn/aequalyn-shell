@@ -4137,6 +4137,7 @@ var strings = {
 "↑ ↓  move     ← →  rail / list     pg up pg dn  categories     ctrl k  search     esc  close": "↑ ↓  mută     ← →  bară / listă     pg up pg dn  categorii     ctrl k  caută     esc  închide",
 "↑ ↓  move     ⏎  change or open     ← →  adjust     tab  category     esc  clear": "↑ ↓  mută     ⏎  schimbă sau deschide     ← →  ajustează     tab  categorie     esc  golește",
 "↑ ↓  move     ⏎  open or change     tab  filter     esc  clear": "↑ ↓  mută     ⏎  deschide sau schimbă     tab  filtru     esc  golește",
+"↑↓ navigate · ⏎ select · esc close": "↑↓ navighează · ⏎ alege · esc închide",
 "●  ◆  ▲  ■  ★ — Symbols": "●  ◆  ▲  ■  ★ — Simboluri",
 "一  二  三  四  五 — Japanese": "一  二  三  四  五 — Japoneză"
 };

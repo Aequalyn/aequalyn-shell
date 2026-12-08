@@ -100,7 +100,7 @@ Scope {
                     spacing: 8
 
                     Text {
-                        text: Tr.maybe("󰐥  Power")
+                        text: "󰐥  " + Tr.t("Power")
                         color: root.theme.accentPrimary
                         font.pixelSize: 14
                         font.bold: true
