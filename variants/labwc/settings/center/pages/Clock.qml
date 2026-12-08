@@ -28,7 +28,7 @@ CcPage {
             spacing: 4
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: Tr.maybe(Qt.formatDateTime(page.now, page.format(AequalynSettings.use24h, AequalynSettings.clockSeconds)))
+                text: Tr.maybe(Tr.date(page.now, page.format(AequalynSettings.use24h, AequalynSettings.clockSeconds)))
                 color: Cc.theme.textPrimary
                 font.family: Cc.mono
                 font.pixelSize: 44
@@ -36,7 +36,7 @@ CcPage {
             }
             Text {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: Tr.maybe(Qt.formatDateTime(page.now, "dddd d MMMM"))
+                text: Tr.maybe(Tr.date(page.now, "dddd d MMMM"))
                 color: Cc.theme.textMuted
                 font.family: Cc.sans
                 font.pixelSize: 13
@@ -48,8 +48,8 @@ CcPage {
         CcChoice {
             setting: "use24h"
             options: [
-                { key: true, label: Qt.formatDateTime(page.now, "HH:mm") + "  (24 hours)" },
-                { key: false, label: Qt.formatDateTime(page.now, "h:mm AP") + "  (12 hours)" }
+                { key: true, label: Tr.date(page.now, "HH:mm") + "  (24 hours)" },
+                { key: false, label: Tr.date(page.now, "h:mm AP") + "  (12 hours)" }
             ]
         }
     }

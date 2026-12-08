@@ -6,6 +6,7 @@ pragma Singleton
 import Quickshell
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 // Singleton providing formatted clock strings for the bar.
 // Reads user preferences from AequalynSettings (24h/seconds) and updates via
@@ -22,12 +23,12 @@ Singleton {
     const fmt = use24
       ? (secs ? "HH:mm:ss" : "HH:mm")
       : (secs ? "h:mm:ss ap" : "h:mm ap")
-    Qt.formatDateTime(clock.date, fmt)
+    Tr.date(clock.date, fmt)
   }
 
   readonly property string dateString: {
     if (!clock.date) return ""
-    Qt.formatDateTime(clock.date, AequalynSettings.clockDateFormat || "ddd MMM d")
+    Tr.date(clock.date, AequalynSettings.clockDateFormat || "ddd MMM d")
   }
 
   // Ticks every second; format strings above decide what is shown.

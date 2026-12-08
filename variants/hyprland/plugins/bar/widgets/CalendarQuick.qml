@@ -17,8 +17,8 @@ QuickPopup {
     readonly property bool onToday: q.shown.getFullYear() === q.now.getFullYear() && q.shown.getMonth() === q.now.getMonth()
 
     glyph: "\u{F00ED}"
-    title: Qt.formatDate(q.now, "dddd d MMMM")
-    sub: "Week " + weekOf(q.now)
+    title: Tr.date(q.now, "dddd d MMMM")
+    sub: Tr.t("Week %1", [weekOf(q.now)])
     settingsLabel: "Clock settings"
     onSettingsClicked: { q.dismissed(); q.bar.openPage("clock") }
     function weekOf(d) {
@@ -35,7 +35,7 @@ QuickPopup {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: Tr.maybe(Qt.formatDate(q.shown, "MMMM yyyy"))
+            text: Tr.maybe(Tr.date(q.shown, "MMMM yyyy"))
             color: Quick.theme.textPrimary
             font.family: Quick.mono
             font.pixelSize: 13
@@ -49,12 +49,13 @@ QuickPopup {
         columnSpacing: 2
         rowSpacing: 2
         Repeater {
-            model: ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"]
+            // Monday first, each day's short name in the desktop's language
+            model: [1, 2, 3, 4, 5, 6, 0]
             delegate: Text {
-                required property string modelData
+                required property int modelData
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: Tr.maybe(modelData)
+                text: { const n = Tr.locale.dayName(modelData, Locale.ShortFormat).replace(/\.$/, ""); return n.charAt(0).toUpperCase() + n.slice(1, 2); }
                 color: Quick.theme.textMuted
                 font.family: Quick.mono
                 font.pixelSize: 10

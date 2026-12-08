@@ -117,7 +117,7 @@ Scope {
                     anchors { right: parent.right; bottom: parent.bottom; margins: 40 }
                     property date now: new Date()
                     Timer { interval: 10000; running: parent.visible; repeat: true; triggeredOnStart: true; onTriggered: parent.now = new Date() }
-                    text: Tr.maybe(Qt.formatTime(now, "hh:mm"))
+                    text: Tr.maybe(Tr.date(now, "hh:mm"))
                     color: root.pal.ink; opacity: 0.6
                     font.family: "Aequalyn"; font.pixelSize: 36
                 }

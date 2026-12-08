@@ -21,7 +21,7 @@ Scene {
     Mark { anchors.horizontalCenter: parent.horizontalCenter; y: s.height / 2 - s.side * 0.16; width: s.side * 0.16; color: s.col(1) }
     Text {
         anchors.horizontalCenter: parent.horizontalCenter; y: s.height / 2 + s.side * 0.02
-        text: Tr.maybe(Qt.formatTime(s.now, "hh:mm")); color: s.ink
+        text: Tr.maybe(Tr.date(s.now, "hh:mm")); color: s.ink
         font.family: "Aequalyn"; font.pixelSize: s.side * 0.11
     }
 }

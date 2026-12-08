@@ -18,6 +18,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Services.UPower
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -613,7 +614,7 @@ Scope {
     property string clock: ""
     Timer {
         interval: 1000; repeat: true; running: root.shown; triggeredOnStart: true
-        onTriggered: root.clock = Qt.formatTime(new Date(), AequalynSettings.use24h ? "HH:mm" : "h:mm AP")
+        onTriggered: root.clock = Tr.date(new Date(), AequalynSettings.use24h ? "HH:mm" : "h:mm AP")
     }
 
     // the controller types keys unless a game has the screen (aequalyn-pad reads this file)

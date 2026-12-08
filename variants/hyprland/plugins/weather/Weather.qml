@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "root:/plugins/kit"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -66,7 +67,7 @@ Scope {
         panelHeight: 380
         status: root.error
         items: (root.now ? [{ icon: root.now.icon, title: root.now.temp + "  " + root.now.text, sub: "Feels like " + root.now.feels }] : [])
-            .concat(root.days.map(d => ({ icon: d.icon, title: Qt.formatDate(new Date(d.date + "T12:00:00"), "dddd"), sub: d.text, hint: d.min + " – " + d.max })))
+            .concat(root.days.map(d => ({ icon: d.icon, title: Tr.date(new Date(d.date + "T12:00:00"), "dddd"), sub: d.text, hint: d.min + " – " + d.max })))
             .concat([{ icon: "\u{F0493}", title: "Change the place or units", sub: "Plugins › Weather, in the control center", act: "settings" }])
         hints: [["Enter", "on its row: settings"], ["Esc", "close"]]
         onActivated: (item) => { if (item && item.act === "settings") { panel.open = false; KitHost.openSettings("weather") } }

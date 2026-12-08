@@ -21,6 +21,9 @@ Singleton {
     readonly property string lang: setting === "auto" || !Catalogs.has(setting) ? system : setting
 
     function t(text, args) { return Catalogs.tr(tr.lang, text, args); }
+    // dates and times in the desktop's language: day and month names, AM/PM
+    readonly property var locale: Qt.locale(({ en: "en_US", ro: "ro_RO", nl: "nl_NL", fr: "fr_FR", es: "es_ES" })[tr.lang] || "en_US")
+    function date(d, format) { return (d instanceof Date ? d : new Date(d)).toLocaleString(tr.locale, format); }
     // a text already shown somewhere in English, or empty: translated when it can be
     function maybe(text) { return text ? Catalogs.tr(tr.lang, String(text)) : text; }
 }

@@ -97,9 +97,9 @@ Item {
     return 0.18
   }
   readonly property string timeFormat: root.use24h ? "HH:mm" : "h:mm AP"
-  readonly property string timeText: Qt.formatTime(new Date(), root.timeFormat)
-  readonly property string dateText: Qt.formatDate(new Date(), "dddd, d MMMM")
-  readonly property string shortDateText: Qt.formatDate(new Date(), "ddd d")
+  readonly property string timeText: Tr.date(new Date(), root.timeFormat)
+  readonly property string dateText: Tr.date(new Date(), "dddd, d MMMM")
+  readonly property string shortDateText: Tr.date(new Date(), "ddd d")
   property string infoText: ""
   property string infoText2: ""
   property string mediaText: ""
@@ -152,7 +152,7 @@ Item {
     command: ["bash", "-c", "b=$(cat /sys/class/power_supply/BAT*/capacity 2>/dev/null | head -1); [ -n \"$b\" ] && echo \"󰁹 ${b}%\""]
     stdout: StdioCollector { onStreamFinished: root.batteryText = String(text || "").trim() }
   }
-  Timer { interval: 1000; repeat: true; running: true; onTriggered: { clockText.text = Qt.formatTime(new Date(), root.timeFormat); if (root.style === "binary" || (root.style === "custom" && root.customItems.some(e => e.type === "binary" && e.visible !== false))) root.refreshInfo() } }
+  Timer { interval: 1000; repeat: true; running: true; onTriggered: { clockText.text = Tr.date(new Date(), root.timeFormat); if (root.style === "binary" || (root.style === "custom" && root.customItems.some(e => e.type === "binary" && e.visible !== false))) root.refreshInfo() } }
   Timer { interval: 60000; repeat: true; running: root.style === "custom" || ["weather","words","quote","day","battery","dashboard","calendar","nowplaying"].indexOf(root.style) >= 0; onTriggered: root.refreshInfo() }
   Timer { interval: 10000; repeat: true; running: root.settingShowMedia || (root.style === "custom" && root.customItems.some(e => e.type === "media" && e.visible !== false)); triggeredOnStart: true; onTriggered: { mediaProc.running = false; mediaProc.running = true } }
   Timer { interval: 30000; repeat: true; running: root.settingShowBattery || (root.style === "custom" && root.customItems.some(e => e.type === "battery" && e.visible !== false)); triggeredOnStart: true; onTriggered: { batteryProc.running = false; batteryProc.running = true } }
@@ -295,7 +295,7 @@ Item {
   // stack/duo split clocks
   Text {
     visible: root.style === "stack" || root.style === "duo"
-    text: Tr.maybe(Qt.formatTime(new Date(), "HH"))
+    text: Tr.maybe(Tr.date(new Date(), "HH"))
     color: root.fg
     font.family: root.font; font.pixelSize: 96; font.bold: true
     anchors.horizontalCenter: parent.horizontalCenter
@@ -305,7 +305,7 @@ Item {
   }
   Text {
     visible: root.style === "stack" || root.style === "duo"
-    text: Tr.maybe(Qt.formatTime(new Date(), "mm"))
+    text: Tr.maybe(Tr.date(new Date(), "mm"))
     color: root.accent
     font.family: root.font; font.pixelSize: 96; font.bold: true
     anchors.horizontalCenter: parent.horizontalCenter
@@ -383,14 +383,14 @@ Item {
     id: dateLabel
     visible: ["classic","clean","corner","frame","glass","orbit","dashboard","zen","split","calendar","weather","neon","day","poster","battery","avatar","card","nowplaying","vertical","duo","stack","mono","line","terminal","words","quote"].indexOf(root.style) >= 0 && root.style !== "dot" && root.style !== "binary" && root.style !== "pill"
     text: {
-      if (root.style === "terminal") return "last seen " + Qt.formatDateTime(new Date(), "ddd d MMM, HH:mm")
+      if (root.style === "terminal") return "last seen " + Tr.date(new Date(), "ddd d MMM, HH:mm")
       if (root.style === "calendar" || root.style === "split" || root.style === "clean" || root.style === "corner" || root.style === "frame" || root.style === "glass" || root.style === "orbit" || root.style === "dashboard" || root.style === "duo" || root.style === "day" || root.style === "weather" || root.style === "words") return root.dateText
-      if (root.style === "zen") return root.timeText + "  ·  " + Qt.formatDate(new Date(), "dddd")
-      if (root.style === "quote") return root.timeText + "  ·  " + Qt.formatDate(new Date(), "dddd")
+      if (root.style === "zen") return root.timeText + "  ·  " + Tr.date(new Date(), "dddd")
+      if (root.style === "quote") return root.timeText + "  ·  " + Tr.date(new Date(), "dddd")
       if (root.style === "mono") return root.dateText
       if (root.style === "line") return root.timeText + "  ·  " + root.dateText
-      if (root.style === "poster") return Qt.formatDate(new Date(), "d MMMM yyyy")
-      if (root.style === "avatar") return root.timeText + "  ·  " + Qt.formatDate(new Date(), "ddd d MMM")
+      if (root.style === "poster") return Tr.date(new Date(), "d MMMM yyyy")
+      if (root.style === "avatar") return root.timeText + "  ·  " + Tr.date(new Date(), "ddd d MMM")
       if (root.style === "card") return root.timeText
       if (root.style === "nowplaying") return root.dateText
       if (root.style === "vertical") return root.shortDateText
@@ -714,7 +714,7 @@ Item {
         id: calendarText
         visible: customItem.kind === "calendar"
         anchors.centerIn: parent
-        text: Tr.maybe(root.infoText || Qt.formatDate(new Date(), "MMMM yyyy"))
+        text: Tr.maybe(root.infoText || Tr.date(new Date(), "MMMM yyyy"))
         color: root.fg; font.family: root.font; font.pixelSize: 14
         horizontalAlignment: Text.AlignHCenter
       }
