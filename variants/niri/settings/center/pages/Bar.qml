@@ -265,7 +265,7 @@ CcPage {
                                     color: Cc.theme.textPrimary
                                     font.family: Cc.sans
                                     font.pixelSize: 12
-                                    elide: Text.ElideRight
+                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                     Layout.fillWidth: true
                                 }
                                 Mini { glyph: "\u{F0143}"; tip: "Up"; enabled: w.index > 0
@@ -309,7 +309,7 @@ CcPage {
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
                     font.pixelSize: 12
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 CcChoice {
                     Layout.fillWidth: true

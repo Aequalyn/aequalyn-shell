@@ -1758,7 +1758,7 @@ Scope {
                 text: Tr.maybe(fld.placeholder)
                 color: root.theme.textMuted
                 font: input.font
-                elide: Text.ElideRight
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             }
         }
     }
@@ -1907,12 +1907,12 @@ Scope {
                     Text {
                         text: Tr.maybe(bcard.modelData.name)
                         color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
-                        elide: Text.ElideRight; Layout.fillWidth: true
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                     }
                     Text {
                         text: Tr.maybe(bcard.modelData.source === "Flatpak" ? "Flathub" : bcard.modelData.source)
                         color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 10
-                        elide: Text.ElideRight; Layout.fillWidth: true
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                     }
                 }
             }
@@ -2101,7 +2101,7 @@ Scope {
                         text: Tr.maybe(tile.modelData.name)
                         color: root.theme.textPrimary; font.family: root.sans
                         font.pixelSize: 13; font.weight: Font.DemiBold
-                        elide: Text.ElideRight; Layout.fillWidth: true
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                     }
                     Pill { visible: tile.via !== ""; text: "Installed · " + tile.via; tone: root.theme.accentGreen }
                 }
@@ -2287,7 +2287,7 @@ Scope {
                 color: root.theme.textPrimary
                 font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
                 horizontalAlignment: Text.AlignHCenter
-                elide: Text.ElideMiddle
+                elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             }
             // a web app's browser: click to pick another
             Text {
@@ -2297,7 +2297,7 @@ Scope {
                 color: cardBrowserMouse.containsMouse ? root.theme.accentPrimary : root.theme.textMuted
                 font.family: root.sans; font.pixelSize: 11
                 horizontalAlignment: Text.AlignHCenter
-                elide: Text.ElideRight
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 MouseArea {
                     id: cardBrowserMouse
                     anchors.fill: parent
@@ -2422,14 +2422,14 @@ Scope {
                         color: root.theme.textPrimary
                         font.family: root.sans
                         font.pixelSize: 12; font.weight: Font.DemiBold
-                        elide: Text.ElideRight; Layout.fillWidth: true
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                     }
                     Text {
                         text: Tr.maybe(card.stateText)
                         color: card.stateTone
                         font.family: root.mono
                         font.pixelSize: 10
-                        elide: Text.ElideRight; Layout.fillWidth: true
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                     }
                 }
             }
@@ -2547,7 +2547,7 @@ Scope {
                 RowLayout {
                     spacing: 8
                     Layout.fillWidth: true
-                    Text { text: Tr.maybe(row.modelData.label || row.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: Tr.maybe(row.modelData.label || row.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true }
                     Pill { visible: row.kind === "plugin"; text: row.pluginOn ? "Active" : "Inactive"; tone: row.pluginOn ? root.theme.accentGreen : root.theme.textMuted }
                     Pill { visible: row.kind === "appimage"; text: "AppImage"; tone: root.theme.accentPrimary }
                     Pill { visible: row.modelData.present === false; text: "Missing"; tone: root.theme.accentRed }
@@ -2559,7 +2559,7 @@ Scope {
                         + (row.modelData.commit ? row.modelData.commit.slice(0, 12) + "  ·  " : "")
                         + (row.modelData.source || "")
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
-                    elide: Text.ElideMiddle; Layout.fillWidth: true
+                    elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                 }
                 // a look: wear one piece of it
                 Flow {
@@ -2702,7 +2702,7 @@ Scope {
                     font.family: root.sans
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 Rectangle {
                     Layout.preferredWidth: 6
@@ -2907,7 +2907,7 @@ Scope {
                     font.family: root.sans
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 Rectangle {
                     Layout.preferredWidth: 6
@@ -3195,7 +3195,7 @@ Scope {
                         anchors.leftMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
                         width: Math.min(implicitWidth, 220)
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         text: Tr.maybe(root.currentTitle())
                         color: root.theme.textMuted
                         font.family: root.sans
@@ -3336,7 +3336,7 @@ Scope {
                                     anchors.topMargin: 4
                                     width: parent.width - 4
                                     text: Tr.maybe(catItem.modelData.title)
-                                    elide: Text.ElideRight
+                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                     horizontalAlignment: Text.AlignHCenter
                                     color: catItem.on ? root.theme.textPrimary : root.theme.textMuted
                                     font.family: root.mono
@@ -3573,7 +3573,7 @@ Scope {
                                                 Text {
                                                     Layout.fillWidth: true
                                                     text: Tr.maybe((capp.modelData.by ? "by " + capp.modelData.by + " · " : "") + (capp.modelData.about || ""))
-                                                    color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; elide: Text.ElideRight
+                                                    color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                 }
                                             }
                                             Pill { visible: capp.modelData.state === "installed"; text: "Installed"; tone: root.theme.accentGreen }
@@ -3789,7 +3789,7 @@ Scope {
                                                     RowLayout {
                                                         spacing: 8
                                                         Layout.fillWidth: true
-                                                        Text { text: Tr.maybe(wrow.modelData.name); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                        Text { text: Tr.maybe(wrow.modelData.name); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true }
                                                         Pill { visible: !!wrow.modelData.categoryLabel; text: wrow.modelData.categoryLabel; tone: root.theme.accentPrimary }
                                                         Pill { visible: !!wrow.modelData.shortcut; text: wrow.modelData.shortcut; tone: root.theme.textMuted }
                                                         Item { Layout.fillWidth: true }
@@ -3797,7 +3797,7 @@ Scope {
                                                     Text {
                                                         text: Tr.maybe(wrow.modelData.url)
                                                         color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
-                                                        elide: Text.ElideMiddle; Layout.fillWidth: true
+                                                        elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                                                     }
                                                 }
                                                 Btn {
@@ -3985,7 +3985,7 @@ Scope {
                                                         Text {
                                                             text: Tr.maybe(modelData.label)
                                                             color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold
-                                                            elide: Text.ElideRight; Layout.fillWidth: true
+                                                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                                                         }
                                                         Pill { text: (modelData.count || 0) + " apps"; tone: root.theme.textMuted }
                                                     }
@@ -4371,7 +4371,7 @@ Scope {
                                                     Text {
                                                         text: (mrow.modelData.by ? "by " + mrow.modelData.by + "  ·  " : "") + String(mrow.modelData.commit || "").slice(0, 12)
                                                               + (mrow.modelData.license ? "  ·  " + mrow.modelData.license : "") + "  ·  " + (mrow.modelData.repo || "")
-                                                        color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 10; elide: Text.ElideMiddle; Layout.fillWidth: true
+                                                        color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 10; elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                                                     }
                                                 }
                                                 Btn {
@@ -4423,7 +4423,7 @@ Scope {
                                             color: root.theme.textMuted
                                             font.family: root.sans
                                             font.pixelSize: 11
-                                            elide: Text.ElideRight
+                                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                             verticalAlignment: Text.AlignVCenter
                                         }
                                         Btn {
@@ -4456,7 +4456,7 @@ Scope {
                                     Text {
                                         text: Tr.maybe(root.jobTitle)
                                         color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
-                                        elide: Text.ElideMiddle; Layout.fillWidth: true
+                                        elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                                     }
                                     Pill {
                                         visible: root.busy
@@ -4685,7 +4685,7 @@ Scope {
                                         font.family: root.sans
                                         font.pixelSize: 13
                                         font.weight: res.on ? Font.DemiBold : Font.Normal
-                                        elide: Text.ElideRight
+                                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                         Layout.fillWidth: true
                                     }
                                     Text {
@@ -4698,7 +4698,7 @@ Scope {
                                         color: root.theme.textMuted
                                         font.family: root.mono
                                         font.pixelSize: 10
-                                        elide: Text.ElideRight
+                                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                         Layout.fillWidth: true
                                     }
                                 }
@@ -4745,7 +4745,7 @@ Scope {
                                         color: root.theme.accentPrimary
                                         font.family: root.mono
                                         font.pixelSize: 11
-                                        elide: Text.ElideRight
+                                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                     }
                                     StepBtn { glyph: "›"; onClicked: { if (res.e) root.adjustSetting(res.e, 1); } }
                                 }
@@ -4832,7 +4832,7 @@ Scope {
                                 font.family: root.sans
                                 font.pixelSize: 20
                                 font.weight: Font.DemiBold
-                                elide: Text.ElideRight
+                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             }
                             Text {
                                 Layout.fillWidth: true
@@ -4840,7 +4840,7 @@ Scope {
                                 color: root.theme.textMuted
                                 font.family: root.sans
                                 font.pixelSize: 12
-                                elide: Text.ElideRight
+                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             }
                         }
                         Pill {
@@ -4950,7 +4950,7 @@ Scope {
                                             color: root.theme.textMuted
                                             font.family: root.mono
                                             font.pixelSize: 10
-                                            elide: Text.ElideRight
+                                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                         }
                                         Text {
                                             Layout.fillWidth: true
@@ -4958,7 +4958,7 @@ Scope {
                                             color: root.theme.textSecondary
                                             font.family: root.mono
                                             font.pixelSize: 10
-                                            elide: Text.ElideRight
+                                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                         }
                                     }
                                 }
@@ -5018,7 +5018,7 @@ Scope {
                                                     font.family: root.mono
                                                     font.pixelSize: 14
                                                     font.weight: Font.DemiBold
-                                                    elide: Text.ElideRight
+                                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                 }
                                                 Rectangle {
                                                     Layout.preferredWidth: 44
@@ -5081,7 +5081,7 @@ Scope {
                                                                 color: root.theme.textMuted
                                                                 font.family: root.mono
                                                                 font.pixelSize: 9
-                                                                elide: Text.ElideRight
+                                                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                             }
                                                             Text {
                                                                 Layout.fillWidth: true
@@ -5089,7 +5089,7 @@ Scope {
                                                                 color: root.theme.textSecondary
                                                                 font.family: root.mono
                                                                 font.pixelSize: 10
-                                                                elide: Text.ElideRight
+                                                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                             }
                                                         }
                                                     }
@@ -5134,7 +5134,7 @@ Scope {
                                 color: root.theme.accentRed
                                 font.family: root.mono
                                 font.pixelSize: 10
-                                elide: Text.ElideRight
+                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             }
                         }
                     }
@@ -5195,7 +5195,7 @@ Scope {
                                 font.family: root.sans
                                 font.pixelSize: 20
                                 font.weight: Font.DemiBold
-                                elide: Text.ElideRight
+                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             }
                             Text {
                                 Layout.fillWidth: true
@@ -5291,7 +5291,7 @@ Scope {
                             text: Tr.maybe(root.pickDir)
                             color: root.theme.textSecondary
                             font.family: root.mono; font.pixelSize: 11
-                            elide: Text.ElideMiddle
+                            elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             Layout.fillWidth: true
                         }
                     }
@@ -5327,7 +5327,7 @@ Scope {
                                     text: Tr.maybe(entry.modelData.name)
                                     color: root.theme.textPrimary
                                     font.family: root.sans; font.pixelSize: 13
-                                    elide: Text.ElideMiddle
+                                    elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                     Layout.fillWidth: true
                                 }
                                 Pill { visible: !entry.modelData.dir; text: "AppImage"; tone: root.theme.accentPrimary }

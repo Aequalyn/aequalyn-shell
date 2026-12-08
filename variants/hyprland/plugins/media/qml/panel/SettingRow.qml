@@ -164,7 +164,7 @@ Item {
                     font.family: root.fontFamily
                     font.pixelSize: 10
                     font.weight: Font.DemiBold
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 Text {
                     textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
@@ -264,7 +264,7 @@ Item {
                             anchors.centerIn: parent
                             width: parent.width - 8
                             horizontalAlignment: Text.AlignHCenter
-                            elide: Text.ElideRight
+                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             text: Tr.maybe(root.labelFor(modelData))
                             color: parent.on ? root.bg : root.fg
                             font.family: root.fontFamily
@@ -473,7 +473,7 @@ Item {
                         anchors.bottomMargin: 5
                         width: parent.width - 6
                         horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         text: Tr.maybe(root.labelFor(stile.modelData))
                         color: root.fg
                         opacity: stile.on ? 1.0 : 0.7

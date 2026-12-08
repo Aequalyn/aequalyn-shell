@@ -64,7 +64,7 @@ QuickPopup {
                 required property var modelData
                 Layout.fillWidth: true
                 spacing: 10
-                Text { Layout.fillWidth: true; text: Tr.maybe(modelData.name); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight }
+                Text { Layout.fillWidth: true; text: Tr.maybe(modelData.name); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8) }
                 Text { text: Tr.maybe(modelData.cpu + "%"); color: Quick.theme.textPrimary; font.family: Quick.mono; font.pixelSize: 11 }
                 Text { Layout.preferredWidth: 52; horizontalAlignment: Text.AlignRight; text: Tr.maybe(modelData.mem + "% mem"); color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
             }

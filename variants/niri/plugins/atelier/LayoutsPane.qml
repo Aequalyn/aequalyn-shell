@@ -404,7 +404,7 @@ Item {
                     color: pane.theme.textSecondary
                     font.family: AequalynSettings.uiFont
                     font.pixelSize: 12
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 Stepper {
                     theme: pane.theme; font: pane.font

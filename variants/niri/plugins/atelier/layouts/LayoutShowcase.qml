@@ -262,7 +262,7 @@ Item {
             color: root.theme.textPrimary
             font.family: root.font
             font.pixelSize: 13
-            elide: Text.ElideRight
+            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
         }
         Row {
             visible: root.part("actions")

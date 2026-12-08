@@ -168,22 +168,22 @@ Item {
                     spacing: 1
                     Text {
                         Layout.fillWidth: true
-                        text: Tr.maybe(page.pluginEntry ? page.pluginEntry.label : page.title) + (page.pluginOn ? "  ·  on" : "  ·  off")
+                        text: Tr.maybe(page.pluginEntry ? page.pluginEntry.label : page.title) + "  ·  " + (page.pluginOn ? Tr.t("on") : Tr.t("off"))
                         color: Cc.theme.textPrimary
                         font.family: Cc.sans
                         font.pixelSize: 11
                         font.weight: Font.DemiBold
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: page.pluginOn ? page.pluginInfo.about
-                            : "Turned off: nothing of it runs, and the settings below wait until it is back on."
+                        text: Tr.maybe(page.pluginOn ? page.pluginInfo.about
+                            : "Turned off: nothing of it runs, and the settings below wait until it is back on.")
                         color: Cc.theme.textMuted
                         font.family: Cc.sans
                         font.pixelSize: 9
                         opacity: 0.55
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     }
                 }
                 Rectangle {

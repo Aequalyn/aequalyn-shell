@@ -122,7 +122,7 @@ ColumnLayout {
             anchors.bottomMargin: 5
             width: parent.width - 6
             horizontalAlignment: Text.AlignHCenter
-            elide: Text.ElideRight
+            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             text: Tr.maybe(tile.title)
             color: root.ink
             opacity: tile.on ? 1.0 : (tile.empty ? 0.4 : 0.7)

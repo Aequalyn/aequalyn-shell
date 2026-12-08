@@ -47,7 +47,7 @@ Rectangle {
                 font.family: AequalynSettings.uiFont
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
-                elide: Text.ElideRight
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             }
             Rectangle {
                 visible: card.badge !== ""
@@ -73,7 +73,7 @@ Rectangle {
             color: card.theme.textMuted
             font.family: AequalynSettings.uiFont
             font.pixelSize: 11
-            elide: Text.ElideRight
+            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
         }
     }
     MouseArea {

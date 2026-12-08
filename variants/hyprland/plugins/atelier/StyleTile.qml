@@ -53,7 +53,7 @@ Rectangle {
         anchors.horizontalCenter: parent.horizontalCenter
         width: parent.width - 12
         horizontalAlignment: Text.AlignHCenter
-        elide: Text.ElideRight
+        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
         text: Tr.maybe(tile.label)
         color: tile.theme ? (tile.selected ? tile.theme.textPrimary : tile.theme.textSecondary) : "white"
         font.family: AequalynSettings.uiFont

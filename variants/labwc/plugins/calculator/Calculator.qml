@@ -343,7 +343,7 @@ Scope {
                                                 color: panel.c_muted
                                                 font.family: panel.font
                                                 font.pixelSize: 13
-                                                elide: Text.ElideRight
+                                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                             }
                                             RowLayout {
                                                 Layout.fillWidth: true
@@ -365,7 +365,7 @@ Scope {
                                                     font.family: panel.font
                                                     font.pixelSize: 19
                                                     font.bold: true
-                                                    elide: Text.ElideLeft
+                                                    elide: Text.ElideLeft; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                 }
                                             }
                                         }
@@ -483,7 +483,7 @@ Scope {
                                                     color: fnRow.fn.on ? panel.c_text : panel.c_muted
                                                     font.family: panel.font
                                                     font.pixelSize: 12
-                                                    elide: Text.ElideRight
+                                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                 }
                                             }
                                             MouseArea {
@@ -626,7 +626,7 @@ Scope {
                                                     color: panel.c_text
                                                     font.family: panel.font
                                                     font.pixelSize: 13
-                                                    elide: Text.ElideRight
+                                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                 }
                                             }
                                         }
@@ -882,7 +882,7 @@ Scope {
                                 font.family: panel.font
                                 font.pixelSize: parent.p && !parent.p.error && root.error === "" ? 22 : 13
                                 font.bold: !!parent.p && !parent.p.error && root.error === ""
-                                elide: Text.ElideRight
+                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             }
                             Text {
                                 visible: !!parent.p && !parent.p.error && !!parent.p.exact && root.error === ""
@@ -899,7 +899,7 @@ Scope {
                                 color: panel.c_muted
                                 font.family: panel.font
                                 font.pixelSize: 11
-                                elide: Text.ElideLeft
+                                elide: Text.ElideLeft; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 Layout.maximumWidth: 260
                             }
                         }

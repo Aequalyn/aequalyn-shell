@@ -197,13 +197,13 @@ CcPage {
                             text: Tr.maybe(tile.modelData.name)
                             color: Cc.theme.textPrimary
                             font.family: Cc.sans; font.pixelSize: 11; font.weight: Font.DemiBold
-                            elide: Text.ElideRight; Layout.fillWidth: true
+                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                         }
                         Text {
                             text: Tr.maybe(tile.on ? "In use · " + tile.modelData.style : tile.modelData.style)
                             color: tile.on ? Cc.theme.accentPrimary : Cc.theme.textMuted
                             font.family: Cc.sans; font.pixelSize: 9
-                            elide: Text.ElideRight; Layout.fillWidth: true
+                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                         }
                     }
                     MouseArea {

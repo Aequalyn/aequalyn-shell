@@ -167,7 +167,7 @@ CcPage {
             Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: 30; color: "transparent"
                 RowLayout { anchors.fill: parent; anchors.margins: 4; spacing: 4
                     Text { text: Tr.maybe("icon"); color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 10 }
-                    Text { Layout.fillWidth: true; text: Tr.maybe(page.labVal("showTitle",true) ? "Window title" : ""); color: page.pick("window.active.label.text.color","textPrimary","#1a232d"); font.pixelSize: 11; elide: Text.ElideRight }
+                    Text { Layout.fillWidth: true; text: Tr.maybe(page.labVal("showTitle",true) ? "Window title" : ""); color: page.pick("window.active.label.text.color","textPrimary","#1a232d"); font.pixelSize: 11; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8) }
                     Text { text: Tr.maybe("\u{2014}"); color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 11 }
                     Text { text: Tr.maybe("\u{25A1}"); color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 11 }
                     Text { text: Tr.maybe("\u{2715}"); color: page.pick("window.active.button.close.unpressed.image.color","accentRed","#c8323e"); font.pixelSize: 11 }

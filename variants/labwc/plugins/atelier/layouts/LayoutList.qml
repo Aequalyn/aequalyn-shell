@@ -94,7 +94,7 @@ Item {
                             font.family: root.font
                             font.pixelSize: 12
                             font.bold: row.index === root.currentIndex
-                            elide: Text.ElideRight
+                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         }
                         Text {
                             Layout.fillWidth: true
@@ -103,7 +103,7 @@ Item {
                             color: root.theme.textMuted
                             font.family: root.font
                             font.pixelSize: 9
-                            elide: Text.ElideMiddle
+                            elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         }
                     }
                     Text {

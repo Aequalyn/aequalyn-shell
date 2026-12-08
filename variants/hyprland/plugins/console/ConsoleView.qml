@@ -322,7 +322,7 @@ FocusScope {
                         font.family: view.font
                         font.pixelSize: 15
                         font.weight: tile.current ? Font.DemiBold : Font.Normal
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         horizontalAlignment: Text.AlignHCenter
                     }
                     MouseArea {
@@ -415,7 +415,7 @@ FocusScope {
                         font.family: view.font
                         font.pixelSize: 15
                         font.weight: atile.current ? Font.DemiBold : Font.Normal
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         horizontalAlignment: Text.AlignHCenter
                     }
                     MouseArea {
@@ -492,7 +492,7 @@ FocusScope {
                                     asynchronous: true
                                 }
                                 Text { Layout.fillWidth: true; text: Tr.maybe(prow.modelData.name); color: view.c_text
-                                       font.family: view.font; font.pixelSize: 17; elide: Text.ElideRight }
+                                       font.family: view.font; font.pixelSize: 17; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8) }
                                 Text { text: Tr.maybe(prow.picked ? "\u{F012C}" : ""); color: view.c_accent
                                        font.family: "Symbols Nerd Font"; font.pixelSize: 22 }
                             }

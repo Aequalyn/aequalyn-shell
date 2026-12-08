@@ -310,7 +310,7 @@ Scope {
                                                         id: keyText
                                                         anchors.centerIn: parent
                                                         width: Math.min(implicitWidth, parent.width - 12)
-                                                        elide: Text.ElideRight
+                                                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                         text: Tr.maybe(kv.modelData[0]); color: root.c_text
                                                         font.family: root.mono; font.pixelSize: 12
                                                     }
@@ -390,7 +390,7 @@ Scope {
                                     ColumnLayout {
                                         Layout.fillWidth: true
                                         spacing: 0
-                                        Text { Layout.fillWidth: true; text: Tr.maybe(stepItem.modelData.title); elide: Text.ElideRight
+                                        Text { Layout.fillWidth: true; text: Tr.maybe(stepItem.modelData.title); elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                color: stepItem.on ? root.c_text : root.c_sub; font.family: root.mono; font.pixelSize: 13 }
                                         Text { Layout.fillWidth: true; visible: !frame.short
                                                text: Tr.maybe(stepItem.modelData.about); wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight

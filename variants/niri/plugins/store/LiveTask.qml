@@ -279,7 +279,7 @@ PanelWindow {
                                     color: tab.on ? task.c_text : task.c_muted
                                     font.pixelSize: 12
                                     font.weight: tab.on ? Font.DemiBold : Font.Normal
-                                    elide: Text.ElideRight
+                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 }
                                 Text {
                                     id: tabClose
@@ -388,7 +388,7 @@ PanelWindow {
                             visible: !field.text && !field.activeFocus
                             text: Tr.maybe(task.front && task.front.secret ? "Type the password and press Enter" : "Answer here and press Enter (y, n, a number…)")
                             color: task.c_muted; font.pixelSize: 12
-                            elide: Text.ElideRight
+                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         }
                     }
                 }

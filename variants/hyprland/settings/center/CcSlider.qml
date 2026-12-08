@@ -82,7 +82,7 @@ Rectangle {
                 font.family: Cc.sans
                 font.pixelSize: 11
                 font.weight: Font.DemiBold
-                elide: Text.ElideRight
+                wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight
                 Layout.fillWidth: true
             }
             Text {

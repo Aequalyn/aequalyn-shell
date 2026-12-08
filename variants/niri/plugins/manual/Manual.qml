@@ -442,7 +442,7 @@ Scope {
                             anchors.rightMargin: 10
                             spacing: 10
                             Text { text: Tr.maybe(modelData.icon); color: panel.c_accent; font.family: panel.font; font.pixelSize: 14 }
-                            Text { Layout.fillWidth: true; text: Tr.maybe(modelData.title); color: root.section === modelData.id ? panel.c_text : panel.c_text2; font.family: panel.font; font.pixelSize: 12; font.bold: root.section === modelData.id; elide: Text.ElideRight }
+                            Text { Layout.fillWidth: true; text: Tr.maybe(modelData.title); color: root.section === modelData.id ? panel.c_text : panel.c_text2; font.family: panel.font; font.pixelSize: 12; font.bold: root.section === modelData.id; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8) }
                         }
                         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.section = modelData.id }
                     }

@@ -55,7 +55,7 @@ QuickPopup {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
-                Text { Layout.fillWidth: true; text: Tr.maybe(q.timeLeft !== "" ? q.timeLeft : (SystemInfo.batteryCharging ? "Charging" : "Working it out…")); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight }
+                Text { Layout.fillWidth: true; text: Tr.maybe(q.timeLeft !== "" ? q.timeLeft : (SystemInfo.batteryCharging ? "Charging" : "Working it out…")); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8) }
                 Text { Layout.fillWidth: true; visible: q.rate !== ""; text: Tr.maybe("Using " + q.rate); color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
             }
         }

@@ -304,7 +304,7 @@ QuickPopup {
                     color: panel.theme.textPrimary
                     font.family: panel.sans
                     font.pixelSize: 12
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     Layout.fillWidth: true
                 }
                 Text {
@@ -312,7 +312,7 @@ QuickPopup {
                     color: panel.theme.textMuted
                     font.family: panel.sans
                     font.pixelSize: 11
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     Layout.fillWidth: true
                 }
             }

@@ -713,7 +713,7 @@ PanelWindow {
               width: 204
               text: Tr.maybe(card.modelData.title)
               color: win.ui.textPrimary
-              elide: Text.ElideRight
+              elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
               font.pixelSize: 11; font.family: win.uiFont
             }
             MouseArea {
@@ -782,7 +782,7 @@ PanelWindow {
               anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 10 }
               text: Tr.maybe(row.modelData.t)
               color: win.ui.textPrimary
-              elide: Text.ElideRight
+              elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
               font.pixelSize: 12; font.family: win.uiFont
             }
             MouseArea {
@@ -875,7 +875,7 @@ PanelWindow {
             anchors { left: choiceIcon.right; leftMargin: 10; right: parent.right; verticalCenter: parent.verticalCenter }
             text: Tr.maybe(choice.modelData.name)
             color: win.ui.textPrimary
-            elide: Text.ElideRight
+            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             font.pixelSize: 12; font.family: win.uiFont
           }
           MouseArea {

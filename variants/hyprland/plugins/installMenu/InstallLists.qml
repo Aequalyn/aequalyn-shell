@@ -241,7 +241,7 @@ Item {
                                     font.family: lists.sans
                                     font.pixelSize: 12
                                     font.weight: catRow.active ? Font.DemiBold : Font.Normal
-                                    elide: Text.ElideRight
+                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 }
                                 Text {
                                     text: Tr.maybe(String(catRow.modelData.count))
@@ -291,7 +291,7 @@ Item {
                     color: lists.cMuted
                     font.family: lists.mono
                     font.pixelSize: 10
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 ListView {
                     Layout.fillWidth: true
@@ -367,7 +367,7 @@ Item {
                                         font.family: lists.sans
                                         font.pixelSize: 12
                                         font.weight: optRow.active ? Font.DemiBold : Font.Normal
-                                        elide: Text.ElideRight
+                                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                     }
                                     Text {
                                         Layout.fillWidth: true
@@ -375,7 +375,7 @@ Item {
                                         color: lists.cMuted
                                         font.family: lists.mono
                                         font.pixelSize: 10
-                                        elide: Text.ElideRight
+                                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                     }
                                 }
                                 Text {
@@ -385,7 +385,7 @@ Item {
                                     color: lists.cMuted
                                     font.family: lists.sans
                                     font.pixelSize: 10
-                                    elide: Text.ElideRight
+                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 }
                                 Text {
                                     text: optRow.modelData.installed && lists.mode === "install"

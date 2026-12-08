@@ -27,7 +27,7 @@ RowLayout {
         Layout.preferredWidth: 110
         Layout.alignment: Qt.AlignTop
         Layout.topMargin: 7
-        elide: Text.ElideRight
+        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
     }
     Flow {
         Layout.fillWidth: true

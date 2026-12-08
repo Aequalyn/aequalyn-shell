@@ -164,7 +164,7 @@ Scope {
                     font.pixelSize: 14
                     font.family: kp.font
                     font.bold: true
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
 
                 // the search line
@@ -316,7 +316,7 @@ Scope {
                     color: kp.c_text2
                     font.family: kp.font
                     font.pixelSize: 12
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
 
                 // the list
@@ -390,7 +390,7 @@ Scope {
                                     font.family: kp.font
                                     font.pixelSize: 13
                                     font.bold: row.on
-                                    elide: Text.ElideRight
+                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 }
                                 Text {
                                     visible: !!row.modelData.sub
@@ -400,7 +400,7 @@ Scope {
                                     color: kp.c_muted
                                     font.family: kp.font
                                     font.pixelSize: 11
-                                    elide: Text.ElideRight
+                                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 }
                             }
                             Text {

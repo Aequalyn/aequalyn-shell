@@ -29,7 +29,7 @@ Item {
     color: bar.inked(ink, bar.theme.textPrimary)
     font.pixelSize: 12
     font.family: bar.font
-    elide: Text.ElideRight
+    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
     horizontalAlignment: Text.AlignHCenter
     verticalAlignment: Text.AlignVCenter
   }

@@ -90,7 +90,7 @@ PopupWindow {
                         font.family: Quick.mono
                         font.pixelSize: 14
                         font.bold: true
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     }
                     Text {
                         visible: pop.sub !== ""
@@ -99,7 +99,7 @@ PopupWindow {
                         color: Quick.theme.textMuted
                         font.family: Quick.sans
                         font.pixelSize: 11
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     }
                 }
                 RowLayout {

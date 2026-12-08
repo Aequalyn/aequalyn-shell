@@ -104,7 +104,7 @@ QuickPopup {
                     font.family: Quick.sans
                     font.pixelSize: 13
                     font.weight: Font.DemiBold
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 Text {
                     Layout.fillWidth: true
@@ -113,7 +113,7 @@ QuickPopup {
                     color: Quick.theme.textSecondary
                     font.family: Quick.sans
                     font.pixelSize: 11
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 Text {
                     Layout.fillWidth: true
@@ -122,7 +122,7 @@ QuickPopup {
                     color: Quick.theme.textMuted
                     font.family: Quick.sans
                     font.pixelSize: 11
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
             }
         }
@@ -365,7 +365,7 @@ QuickPopup {
                         anchors.bottomMargin: 6
                         width: parent.width - 8
                         horizontalAlignment: Text.AlignHCenter
-                        elide: Text.ElideRight
+                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         text: Tr.maybe(pr.labelOf(tile.modelData))
                         color: tile.on ? Quick.theme.accentPrimary : Quick.theme.textSecondary
                         font.family: Quick.mono

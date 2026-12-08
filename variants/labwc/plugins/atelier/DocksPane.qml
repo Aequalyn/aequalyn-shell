@@ -128,7 +128,7 @@ Flickable {
                                 font.family: pane.font
                                 font.pixelSize: 11
                                 font.bold: true
-                                elide: Text.ElideRight
+                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             }
                             Text {
                                 Layout.fillWidth: true
@@ -136,7 +136,7 @@ Flickable {
                                 color: pane.theme.textMuted
                                 font.family: AequalynSettings.uiFont
                                 font.pixelSize: 11
-                                elide: Text.ElideRight
+                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                             }
                         }
                     }
@@ -409,7 +409,7 @@ Flickable {
                         previewHeight: 52
                         title: modelData.label
                         subtitle: modelData.about
-                        badge: Looks.byKey(Looks.families, modelData.family).label.toUpperCase()
+                        badge: Tr.t(Looks.byKey(Looks.families, modelData.family).label).toUpperCase()
                         selected: pane.ownLook === modelData.key
                         onClicked: pane.svc.applyLook(pane.sel, modelData.key, pane.scope)
                         Desk {

@@ -191,7 +191,7 @@ CcPage {
                                 color: crow.editing ? Cc.theme.accentPrimary : Cc.theme.textPrimary
                                 font.family: Cc.sans
                                 font.pixelSize: 13
-                                elide: Text.ElideRight
+                                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 Layout.fillWidth: true
                             }
                             Text {
@@ -201,7 +201,7 @@ CcPage {
                                 color: crow.confirming ? Cc.theme.accentRed : Cc.theme.textMuted
                                 font.family: Cc.sans
                                 font.pixelSize: 11
-                                elide: Text.ElideMiddle
+                                elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 Layout.fillWidth: true
                             }
                             Text {
@@ -424,7 +424,7 @@ CcPage {
                         : row.deleted ? Cc.theme.textMuted : Cc.theme.textPrimary
                     font.family: Cc.sans
                     font.pixelSize: 13
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     Layout.fillWidth: true
                 }
                 Text {
@@ -434,7 +434,7 @@ CcPage {
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
                     font.pixelSize: 11
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     Layout.fillWidth: true
                 }
                 Text {
@@ -579,7 +579,7 @@ CcPage {
                     font.family: Cc.mono
                     font.pixelSize: 11
                     Layout.preferredWidth: 190
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 Text {
                     text: Tr.maybe(held.modelData.what)

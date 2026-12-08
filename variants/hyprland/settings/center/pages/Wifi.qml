@@ -137,7 +137,7 @@ CcPage {
                 font.pixelSize: 13
                 font.weight: Font.DemiBold
                 Layout.fillWidth: true
-                elide: Text.ElideRight
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             }
             CcButton { text: "Close"; onClicked: page.selectedSsid = "" }
         }

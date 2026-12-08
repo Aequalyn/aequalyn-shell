@@ -182,7 +182,7 @@ Item {
                     font.family: card.font
                     font.pixelSize: 12
                     font.bold: true
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 Row {
                     id: swatches
@@ -208,7 +208,7 @@ Item {
                 color: Qt.rgba(1, 1, 1, 0.72)
                 font.family: card.font
                 font.pixelSize: 10
-                elide: Text.ElideMiddle
+                elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             }
         }
 

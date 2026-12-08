@@ -608,7 +608,7 @@ Item {
     text: Tr.maybe("󰎆  " + root.mediaText)
     color: root.muted
     font.family: root.font; font.pixelSize: 11
-    elide: Text.ElideRight
+    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
     width: Math.min(parent.width - 80, 600)
     horizontalAlignment: Text.AlignHCenter
   }
@@ -677,7 +677,7 @@ Item {
         anchors.centerIn: parent
         text: Tr.maybe(root.mediaText ? "󰎆  " + root.mediaText : "󰎆  Not playing")
         color: root.muted; font.family: root.font; font.pixelSize: 14
-        elide: Text.ElideRight; width: Math.min(implicitWidth, 500)
+        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); width: Math.min(implicitWidth, 500)
       }
       Text {
         id: batteryTextItem

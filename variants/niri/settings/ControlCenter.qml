@@ -941,7 +941,7 @@ Scope {
                                             font.family: Cc.sans
                                             font.pixelSize: 13
                                             font.weight: res.on ? Font.DemiBold : Font.Normal
-                                            elide: Text.ElideRight
+                                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                         }
                                         Text {
                                             Layout.fillWidth: true
@@ -949,7 +949,7 @@ Scope {
                                             color: Cc.theme.textMuted
                                             font.family: Cc.mono
                                             font.pixelSize: 11
-                                            elide: Text.ElideRight
+                                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                         }
                                     }
                                     // a switch: flips here
@@ -970,7 +970,7 @@ Scope {
                                             color: Cc.theme.accentPrimary
                                             font.family: Cc.mono
                                             font.pixelSize: 12
-                                            elide: Text.ElideRight
+                                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                         }
                                         StepButton { glyph: "›"; onClicked: root.adjust(res.e, 1) }
                                     }

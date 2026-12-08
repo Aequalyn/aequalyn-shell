@@ -169,7 +169,7 @@ QuickPopup {
                     Layout.fillWidth: true
                     text: Tr.maybe(GlanceLogic.identityLine(modelData))
                     color: modelData.enabled === false ? Quick.theme.textMuted : Quick.theme.textPrimary
-                    elide: Text.ElideRight
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     font.family: Quick.sans
                     font.pixelSize: 12
                 }
@@ -184,7 +184,7 @@ QuickPopup {
                     return parts.join(" · ")
                 }
                 color: Quick.theme.textMuted
-                elide: Text.ElideRight
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 font.family: Quick.sans
                 font.pixelSize: 10
             }
