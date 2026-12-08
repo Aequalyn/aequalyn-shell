@@ -250,6 +250,32 @@ launcher, gets an icon, and has a `Super + Shift + <letter>` shortcut.
   (shortcuts D, G, T, Y, H and E) when the *Seed web apps* option is on, using the
   browser chosen at install time.
 
+## Languages
+
+The desktop speaks English, Romanian, Dutch, French and Spanish: Control Center → System →
+Language. "Auto" follows the system's `LANG` (the installer sets it from the language picked
+there); apps keep following the system's language themselves.
+
+- `common/i18n/` (each session's `i18n/` links to it): `Tr.qml` is the singleton,
+  `Tr.t("Some text", [args])` the text in the desktop's language, `%1`, `%2` filled from
+  `args`; `Tr.maybe(x)` translates `x` when it is a text with a translation and passes
+  anything else through. Reading `Tr.lang` in a binding makes it follow a change at once.
+- The translations are `common/i18n/tables/*.tsv`, one row per English text: English, then
+  Romanian, Dutch, French and Spanish, separated by tabs. `python3 common/i18n/build.py`
+  checks them (five cells, no English twice, the same `%` marks in every language) and
+  writes `ro.js`, `nl.js`, `fr.js` and `es.js`. A text with no row shows in English.
+- The Control Center's controls (`CcPage`, `CcSection`, `CcToggle`, `CcChoice`, `CcNote`,
+  `CcButton`, `CcField`, `CcSlider`, `CcRow`, `CcCard`, `CcMore`) translate what they are
+  given, so a page keeps writing plain English; its search matches the translated words too.
+  Plain `Text` items in the pages and plugins show `Tr.maybe(...)` of their text.
+- A new text: write it in English as before, then add its row to a table and run
+  `build.py`. Join sentences with `%1` (`Tr.t("Found on %1", [disk])`) rather than with
+  `+`, so each language can order its words.
+- Package descriptions in the Store stay as their projects wrote them. The Media,
+  Showcase, Atelier, Plume, file manager, clipboard, window switcher, install menu, console
+  and manual plugins are not translated yet: their texts show in English until their rows
+  are added.
+
 ## Tests
 
 ```sh

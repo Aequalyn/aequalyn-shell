@@ -32,6 +32,12 @@ Paths below are inside a variant tree: `variants/hyprland/`, `variants/niri/` or
 - Restart the shell after changes: `aequalyn-watchdog restart shell`.
 - Sandbox: trusted first-party plugins run in-process; Store/background plugins run under `tools/watchdog/aequalyn-watchdog`. See `SECURITY.md`.
 
+## Languages
+
+- Every visible text is English in the source and translated through `Tr` (`import "root:/i18n"`): `Tr.t("text", [args])` for a new text, `Tr.maybe(expr)` around an existing `Text` binding. The Control Center's `Cc*` controls translate their own `title`, `sub`, `hint`, `text`, `label` and `placeholder`.
+- Add the English text and its four translations as one tab-separated row to `common/i18n/tables/*.tsv`, then run `python3 common/i18n/build.py`. Use `%1` in place of string concatenation.
+- The watchdog links `i18n` into every plugin sandbox, so sandboxed plugins can import it too.
+
 ## Hyprland integration
 
 - Config is Lua (`config/hypr/hyprland.lua` in the `aequalyn` repo, installed to `~/.config/hypr/hyprland.lua`).
