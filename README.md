@@ -271,10 +271,7 @@ there); apps keep following the system's language themselves.
 - A new text: write it in English as before, then add its row to a table and run
   `build.py`. Join sentences with `%1` (`Tr.t("Found on %1", [disk])`) rather than with
   `+`, so each language can order its words.
-- Package descriptions in the Store stay as their projects wrote them. The Media,
-  Showcase, Atelier, Plume, file manager, clipboard, window switcher, install menu, console
-  and manual plugins are not translated yet: their texts show in English until their rows
-  are added.
+- Package descriptions in the Store, app and product names, and the two developer self-test plugins stay in English.
 
 ## Tests
 
