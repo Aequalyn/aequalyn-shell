@@ -26,6 +26,8 @@ QtObject {
 
     // ---- Appearance -------------------------------------------------------
     property string themeMode: "wallpaper"   // "wallpaper" | "theme" | "light"
+    // the desktop's language: "auto" (the system's LANG) or en, ro, nl, fr, es (i18n/Tr.qml)
+    property string language: "auto"
     property bool themeApps: true
     // Publish the active accent to Chromium-based browsers via a managed policy.
     property bool themeBrowser: true
@@ -590,6 +592,7 @@ QtObject {
     function _data() {
         const data = Object.assign({}, root.rawSettings || {})
         data.version = 1
+        data.language = root.language
         Object.assign(data, {
             appearance: {
                 themeMode: root.themeMode,
@@ -856,6 +859,7 @@ QtObject {
         const dk = d.dock || {}
         const w = d.wifi || {}
         const pick = (v, fallback) => (v === undefined || v === null) ? fallback : v
+        root.language = ["auto", "en", "ro", "nl", "fr", "es"].indexOf(d.language) >= 0 ? d.language : "auto"
 
         root.wifiAllowRestricted = pick(w.allowRestricted, false) === true
 

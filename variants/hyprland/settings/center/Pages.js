@@ -16,7 +16,7 @@ var categories = [
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "media", "clipboard", "showcase"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
-    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["sleep", "clock", "updates", "backup", "about"] }
+    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["sleep", "clock", "language", "updates", "backup", "about"] }
 ];
 // the same, as the flat groups other parts of the shell read
 var groups = [{ title: "", pages: ["home"] }].concat(categories.map(function (c) { return { title: c.title, pages: c.pages }; }));
@@ -103,6 +103,9 @@ var pages = {
     media:     { label: "Media", icon: "\u{F075A}", file: "Media",
                  words: ["Now playing", "Music visualizer", "Music controls", "Album cover", "Follow a player", "Media looks"],
                  also: "mpris player spotify music song album cover art visualizer spectrum bars audio playback pause next previous" },
+    language:  { label: "Language", icon: "\u{F05CA}", file: "Language",
+                 words: ["Desktop language", "Language"],
+                 also: "language locale translate translation english romana română nederlands dutch francais français french espanol español spanish limba taal langue idioma" },
     clock:     { label: "Clock", icon: "\u{F0954}", file: "Clock",
                  words: ["24-hour clock", "Show seconds"],
                  also: "time date am pm" },
@@ -145,8 +148,10 @@ function resolve(name) {
 // read from the pages), then the pages and the words they are known by. `cat` keeps one
 // category ("" for all). Each result: { page, tab, label, group, where, icon, cat, entry,
 // score }; `entry` is the indexed control (with `setting` when it can be changed right
-// there), null for a page.
-function search(query, cat) {
+// there), null for a page. `tr` gives a text in the desktop's language (Tr.t): what
+// you type is matched in English and in that language, and `where` is said in it.
+function search(query, cat, tr) {
+    tr = tr || function (s) { return s; };
     var q = (query || "").toLowerCase().trim();
     if (q === "") return [];
     var words = q.split(/\s+/);
@@ -169,33 +174,34 @@ function search(query, cat) {
     for (var e = 0; e < Index.entries.length; e++) {
         var en = Index.entries[e], pg = pages[en.page];
         if (!pg || order.indexOf(en.page) < 0) continue;
-        var hay = (en.title + " " + (en.group || "") + " " + (en.sub || "") + " " + pg.label + " " + pg.also).toLowerCase();
+        var hay = (en.title + " " + (en.group || "") + " " + (en.sub || "") + " " + pg.label + " " + pg.also + " "
+                   + tr(en.title) + " " + (en.group ? tr(en.group) : "") + " " + (en.sub ? tr(en.sub) : "") + " " + tr(pg.label)).toLowerCase();
         if (!hits(hay)) continue;
         push({ page: en.page, tab: en.tab || 0, label: en.title, group: en.group || "", icon: pg.icon,
                cat: categoryOf(en.page), entry: en,
-               score: rank(en.title.toLowerCase()) * 2 + (en.setting ? 1 : 0) + 4 });
+               score: Math.max(rank(en.title.toLowerCase()), rank(tr(en.title).toLowerCase())) * 2 + (en.setting ? 1 : 0) + 4 });
     }
     // the pages, and the words they are known by
     for (var i = 0; i < order.length; i++) {
         var key = order[i], p = pages[key];
         var names = [p.label].concat(p.words);
         for (var j = 0; j < names.length; j++) {
-            if (!hits((names[j] + " " + p.label + " " + p.also).toLowerCase())) continue;
+            if (!hits((names[j] + " " + p.label + " " + p.also + " " + tr(names[j]) + " " + tr(p.label)).toLowerCase())) continue;
             push({ page: key, tab: 0, label: names[j], group: "", icon: p.icon, cat: categoryOf(key), entry: null,
-                   score: rank(names[j].toLowerCase()) * 2 + (j === 0 ? 5 : 2) });
+                   score: Math.max(rank(names[j].toLowerCase()), rank(tr(names[j]).toLowerCase())) * 2 + (j === 0 ? 5 : 2) });
         }
     }
     for (var k = 0; k < out.length; k++) {
         var c = category(out[k].cat);
-        out[k].where = (c ? c.title + " › " : "") + pages[out[k].page].label + (out[k].group ? " › " + out[k].group : "");
+        out[k].where = (c ? tr(c.title) + " › " : "") + tr(pages[out[k].page].label) + (out[k].group ? " › " + tr(out[k].group) : "");
     }
     out.sort(function (a, b) { return b.score - a.score || a.label.length - b.label.length; });
     return out.slice(0, 80);
 }
 
 // how many results each category has, for the chips over the results
-function counts(query) {
-    var all = search(query, ""), n = { "": all.length };
+function counts(query, tr) {
+    var all = search(query, "", tr), n = { "": all.length };
     for (var i = 0; i < categories.length; i++) n[categories[i].key] = 0;
     for (var j = 0; j < all.length; j++) if (all[j].cat) n[all[j].cat]++;
     return n;
