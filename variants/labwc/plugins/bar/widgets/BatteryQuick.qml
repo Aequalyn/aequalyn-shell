@@ -14,6 +14,9 @@ QuickPopup {
     property string profile: ""
     property string timeLeft: ""
     property string rate: ""
+    // false until the first reading comes back: the rate line and the power
+    // profile keep their room until then, so the menu does not jump as they fill in
+    property bool infoReady: false
     Process {
         id: info
         command: ["sh", "-c", "powerprofilesctl get 2>/dev/null || echo; b=$(upower -e 2>/dev/null | grep -m1 BAT); [ -n \"$b\" ] && upower -i \"$b\" | grep -E 'time to (empty|full)|energy-rate' | sed 's/^ *//'"]
@@ -28,10 +31,13 @@ QuickPopup {
                     if (m[1] === "energy-rate") q.rate = m[2];
                     else q.timeLeft = (m[1] === "time to full" ? "Full in " : "Lasts ") + m[2];
                 }
+                q.infoReady = true;
             }
         }
     }
     Timer { interval: 15000; repeat: true; running: q.visible; triggeredOnStart: true; onTriggered: info.running = true }
+    // read once at startup too, so the first open already shows the values
+    Component.onCompleted: info.running = true
     function setProfile(p) { q.profile = p; Quickshell.execDetached(["powerprofilesctl", "set", p]) }
 
     glyph: SystemInfo.batteryIcon
@@ -55,7 +61,7 @@ QuickPopup {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { Layout.fillWidth: true; text: q.timeLeft !== "" ? q.timeLeft : (SystemInfo.batteryCharging ? "Charging" : "Working it out…"); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight }
-                Text { Layout.fillWidth: true; visible: q.rate !== ""; text: "Using " + q.rate; color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
+                Text { Layout.fillWidth: true; text: q.rate !== "" ? "Using " + q.rate : " "; opacity: q.rate !== "" ? 1 : 0; color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
             }
         }
         Rectangle {
@@ -72,9 +78,10 @@ QuickPopup {
         }
     }
 
-    QuickLabel { visible: q.profile !== ""; text: "Power profile" }
+    QuickLabel { visible: !q.infoReady || q.profile !== ""; text: "Power profile" }
     RowLayout {
-        visible: q.profile !== ""
+        visible: !q.infoReady || q.profile !== ""
+        enabled: q.profile !== ""
         Layout.fillWidth: true
         spacing: 8
         Repeater {
