@@ -1,0 +1,161 @@
+# Aequalyn FM: the file manager
+Red	Roșu	Rood	Rouge	Rojo
+Orange	Portocaliu	Oranje	Orange	Naranja
+Yellow	Galben	Geel	Jaune	Amarillo
+Green	Verde	Groen	Vert	Verde
+Teal	Turcoaz	Blauwgroen	Sarcelle	Verde azulado
+Blue	Albastru	Blauw	Bleu	Azul
+Purple	Mov	Paars	Violet	Morado
+Grey	Gri	Grijs	Gris	Gris
+Trash	Coș de gunoi	Prullenbak	Corbeille	Papelera
+Recent	Recente	Recent	Récents	Recientes
+Stopping…	Se oprește…	Bezig met stoppen…	Arrêt…	Deteniendo…
+Nothing to undo	Nimic de anulat	Niets om ongedaan te maken	Rien à annuler	Nada que deshacer
+Could not restore	Nu s-a putut restaura	Kon niet terugzetten	Impossible de restaurer	No se pudo restaurar
+A name can't contain “/”	Un nume nu poate conține „/”	Een naam mag geen “/” bevatten	Un nom ne peut pas contenir « / »	Un nombre no puede contener «/»
+That name is reserved	Acest nume e rezervat	Die naam is gereserveerd	Ce nom est réservé	Ese nombre está reservado
+Something here already has that name	Ceva de aici are deja acest nume	Iets hier heeft die naam al	Quelque chose ici porte déjà ce nom	Algo aquí ya tiene ese nombre
+Always use it for this kind of file	Folosește-o mereu pentru acest tip de fișier	Altijd gebruiken voor dit soort bestand	Toujours l'utiliser pour ce type de fichier	Usarla siempre para este tipo de archivo
+Choose a folder	Alege un dosar	Kies een map	Choisir un dossier	Elegir una carpeta
+Open a file	Deschide un fișier	Een bestand openen	Ouvrir un fichier	Abrir un archivo
+Save a file	Salvează un fișier	Een bestand bewaren	Enregistrer un fichier	Guardar un archivo
+Select	Selectează	Selecteren	Sélectionner	Seleccionar
+Replace	Înlocuiește	Vervangen	Remplacer	Reemplazar
+Every file	Orice fișier	Elk bestand	Tous les fichiers	Todos los archivos
+Pinned tabs stay open. Unpin it to close it	Filele fixate rămân deschise. Desprinde-o ca s-o închizi	Vastgezette tabbladen blijven open. Maak het los om het te sluiten	Les onglets épinglés restent ouverts. Désépinglez-le pour le fermer	Las pestañas fijadas se quedan abiertas. Desfíjala para cerrarla
+No colour	Fără culoare	Geen kleur	Sans couleur	Sin color
+New tab	Filă nouă	Nieuw tabblad	Nouvel onglet	Pestaña nueva
+Duplicate tab	Duplică fila	Tabblad dupliceren	Dupliquer l'onglet	Duplicar la pestaña
+Unpin tab	Desprinde fila	Tabblad losmaken	Désépingler l'onglet	Desfijar la pestaña
+Pin tab	Fixează fila	Tabblad vastzetten	Épingler l'onglet	Fijar la pestaña
+Close tab	Închide fila	Tabblad sluiten	Fermer l'onglet	Cerrar la pestaña
+Close other tabs	Închide celelalte file	Andere tabbladen sluiten	Fermer les autres onglets	Cerrar las demás pestañas
+Close tabs to the right	Închide filele din dreapta	Tabbladen rechts sluiten	Fermer les onglets à droite	Cerrar las pestañas a la derecha
+Reopen closed tab	Redeschide fila închisă	Gesloten tabblad heropenen	Rouvrir l'onglet fermé	Reabrir la pestaña cerrada
+Restore it to open it	Restaurează-l ca să-l deschizi	Zet het terug om het te openen	Restaurez-le pour l'ouvrir	Restáuralo para abrirlo
+Delete permanently?	Ștergi definitiv?	Definitief verwijderen?	Supprimer définitivement ?	¿Eliminar para siempre?
+Recent only lists files; open their folder to remove them	Recente doar listează fișiere; deschide-le dosarul ca să le elimini	Recent toont alleen bestanden; open hun map om ze te verwijderen	Récents ne fait que lister les fichiers ; ouvrez leur dossier pour les retirer	Recientes solo lista archivos; abre su carpeta para quitarlos
+They won't go to the trash, and this can't be undone.	Nu vor ajunge în coș, iar asta nu se poate anula.	Ze gaan niet naar de prullenbak, en dit kan niet ongedaan worden.	Ils n'iront pas à la corbeille, et c'est irréversible.	No irán a la papelera, y esto no se puede deshacer.
+Empty the trash?	Golești coșul?	De prullenbak legen?	Vider la corbeille ?	¿Vaciar la papelera?
+Empty trash	Golește coșul	Prullenbak legen	Vider la corbeille	Vaciar la papelera
+Trash emptied	Coșul a fost golit	Prullenbak geleegd	Corbeille vidée	Papelera vaciada
+Nothing to paste	Nimic de lipit	Niets om te plakken	Rien à coller	Nada que pegar
+Could not rename	Nu s-a putut redenumi	Kon de naam niet wijzigen	Impossible de renommer	No se pudo renombrar
+New folder	Dosar nou	Nieuwe map	Nouveau dossier	Carpeta nueva
+New Folder	Dosar nou	Nieuwe map	Nouveau dossier	Carpeta nueva
+Create	Creează	Maken	Créer	Crear
+Could not make the folder	Dosarul nu s-a putut crea	Kon de map niet maken	Impossible de créer le dossier	No se pudo crear la carpeta
+New document	Document nou	Nieuw document	Nouveau document	Documento nuevo
+Could not make the file	Fișierul nu s-a putut crea	Kon het bestand niet maken	Impossible de créer le fichier	No se pudo crear el archivo
+No app opens this kind of file	Nicio aplicație nu deschide acest tip de fișier	Geen app opent dit soort bestand	Aucune application n'ouvre ce type de fichier	Ninguna aplicación abre este tipo de archivo
+Open with	Deschide cu	Openen met	Ouvrir avec	Abrir con
+Could not read it	Nu s-a putut citi	Kon het niet lezen	Impossible de le lire	No se pudo leer
+Counting…	Se numără…	Bezig met tellen…	Comptage…	Contando…
+Location	Locație	Locatie	Emplacement	Ubicación
+Modified	Modificat	Gewijzigd	Modifié	Modificado
+Opened	Deschis	Geopend	Ouvert	Abierto
+Links to	Duce la	Verwijst naar	Pointe vers	Enlaza a
+Permissions	Permisiuni	Rechten	Permissions	Permisos
+Owner	Proprietar	Eigenaar	Propriétaire	Propietario
+Free space	Spațiu liber	Vrije ruimte	Espace libre	Espacio libre
+Contains	Conține	Bevat	Contient	Contiene
+Folders only	Doar dosare	Alleen mappen	Dossiers seulement	Solo carpetas
+Could not disconnect	Nu s-a putut deconecta	Kon de verbinding niet verbreken	Impossible de se déconnecter	No se pudo desconectar
+Could not eject it	Nu s-a putut scoate	Kon het niet uitwerpen	Impossible de l'éjecter	No se pudo expulsar
+Could not connect	Nu s-a putut conecta	Kon geen verbinding maken	Impossible de se connecter	No se pudo conectar
+An administrator's password opens it.	Îl deschide parola unui administrator.	Het wachtwoord van een beheerder opent het.	Le mot de passe d'un administrateur l'ouvre.	Lo abre la contraseña de un administrador.
+Opened copies: they're someone else's files, so changes stay in the copies	S-au deschis copii: sunt fișierele altcuiva, deci schimbările rămân în copii	Kopieën geopend: het zijn bestanden van iemand anders, dus wijzigingen blijven in de kopieën	Copies ouvertes : ce sont les fichiers de quelqu'un d'autre, les changements restent dans les copies	Se abrieron copias: son archivos de otra persona, así que los cambios quedan en las copias
+Could not mount it	Nu s-a putut monta	Kon het niet koppelen	Impossible de le monter	No se pudo montar
+Restore	Restaurează	Terugzetten	Restaurer	Restaurar
+Delete for good	Șterge definitiv	Definitief verwijderen	Supprimer définitivement	Eliminar para siempre
+Open in new tab	Deschide în filă nouă	Openen in nieuw tabblad	Ouvrir dans un nouvel onglet	Abrir en pestaña nueva
+Open with…	Deschide cu…	Openen met…	Ouvrir avec…	Abrir con…
+Show in folder	Arată în dosar	Tonen in map	Afficher dans le dossier	Mostrar en la carpeta
+Cut	Taie	Knippen	Couper	Cortar
+Paste into folder	Lipește în dosar	Plakken in map	Coller dans le dossier	Pegar en la carpeta
+Rename…	Redenumește…	Naam wijzigen…	Renommer…	Renombrar…
+Make link	Creează legătură	Koppeling maken	Créer un lien	Crear enlace
+Compress	Comprimă	Comprimeren	Compresser	Comprimir
+Extract here	Extrage aici	Hier uitpakken	Extraire ici	Extraer aquí
+Extract to folder	Extrage în dosar	Uitpakken naar map	Extraire dans un dossier	Extraer en una carpeta
+Open in terminal	Deschide în terminal	Openen in terminal	Ouvrir dans un terminal	Abrir en una terminal
+Add to bookmarks	Adaugă la marcaje	Aan bladwijzers toevoegen	Ajouter aux signets	Añadir a marcadores
+Set as wallpaper	Pune ca fundal	Als achtergrond instellen	Définir comme fond d'écran	Poner como fondo
+Copy paths	Copiază căile	Paden kopiëren	Copier les chemins	Copiar las rutas
+Copy path	Copiază calea	Pad kopiëren	Copier le chemin	Copiar la ruta
+Properties	Proprietăți	Eigenschappen	Propriétés	Propiedades
+Move to trash	Mută în coș	Naar prullenbak verplaatsen	Mettre à la corbeille	Mover a la papelera
+Could not compress	Nu s-a putut comprima	Kon niet comprimeren	Impossible de compresser	No se pudo comprimir
+Could not extract it	Nu s-a putut extrage	Kon het niet uitpakken	Impossible de l'extraire	No se pudo extraer
+Name, Z to A	Nume, Z la A	Naam, Z tot A	Nom, de Z à A	Nombre, de la Z a la A
+Newest to oldest	Cele mai noi întâi	Nieuwste eerst	Du plus récent au plus ancien	De más nuevo a más antiguo
+Oldest to newest	Cele mai vechi întâi	Oudste eerst	Du plus ancien au plus récent	De más antiguo a más nuevo
+Largest to smallest	Cele mai mari întâi	Grootste eerst	Du plus grand au plus petit	De mayor a menor
+Smallest to largest	Cele mai mici întâi	Kleinste eerst	Du plus petit au plus grand	De menor a mayor
+Sort results	Sortează rezultatele	Resultaten sorteren	Trier les résultats	Ordenar los resultados
+Folders first	Dosarele întâi	Mappen eerst	Dossiers d'abord	Carpetas primero
+Use for all folders	Folosește pentru toate dosarele	Voor alle mappen gebruiken	Utiliser pour tous les dossiers	Usar para todas las carpetas
+Text document	Document text	Tekstdocument	Document texte	Documento de texto
+Empty file	Fișier gol	Leeg bestand	Fichier vide	Archivo vacío
+Select all	Selectează tot	Alles selecteren	Tout sélectionner	Seleccionar todo
+Paste	Lipește	Plakken	Coller	Pegar
+Show as list	Arată ca listă	Als lijst tonen	Afficher en liste	Mostrar como lista
+Show as grid	Arată ca grilă	Als raster tonen	Afficher en grille	Mostrar como cuadrícula
+Show hidden files	Arată fișierele ascunse	Verborgen bestanden tonen	Afficher les fichiers cachés	Mostrar archivos ocultos
+New File	Fișier nou	Nieuw bestand	Nouveau fichier	Archivo nuevo
+Open trash	Deschide coșul	Prullenbak openen	Ouvrir la corbeille	Abrir la papelera
+Remove bookmark	Elimină marcajul	Bladwijzer verwijderen	Retirer le signet	Quitar el marcador
+Rename bookmark	Redenumește marcajul	Bladwijzer hernoemen	Renommer le signet	Renombrar el marcador
+An empty name goes back to the folder's own.	Un nume gol revine la cel al dosarului.	Een lege naam gaat terug naar die van de map.	Un nom vide revient à celui du dossier.	Un nombre vacío vuelve al de la carpeta.
+Pick a picture first	Alege întâi o imagine	Kies eerst een afbeelding	Choisissez d'abord une image	Elige antes una imagen
+Mount	Montează	Koppelen	Monter	Montar
+Eject	Scoate	Uitwerpen	Éjecter	Expulsar
+Unmount	Demontează	Ontkoppelen	Démonter	Desmontar
+Copy address	Copiază adresa	Adres kopiëren	Copier l'adresse	Copiar la dirección
+Address copied	Adresa copiată	Adres gekopieerd	Adresse copiée	Dirección copiada
+Connect to server…	Conectare la server…	Verbinden met server…	Se connecter à un serveur…	Conectar a un servidor…
+Icon size	Mărimea pictogramelor	Pictogramgrootte	Taille des icônes	Tamaño de los iconos
+Show sidebar	Arată bara laterală	Zijbalk tonen	Afficher la barre latérale	Mostrar la barra lateral
+Move sidebar to the left	Mută bara laterală în stânga	Zijbalk naar links	Déplacer la barre latérale à gauche	Mover la barra lateral a la izquierda
+Show preview	Arată previzualizarea	Voorbeeld tonen	Afficher l'aperçu	Mostrar la vista previa
+Open with one click	Deschide cu un clic	Openen met één klik	Ouvrir en un clic	Abrir con un clic
+Forward	Înainte	Vooruit	Suivant	Adelante
+Sidebar	Bară laterală	Zijbalk	Barre latérale	Barra lateral
+Hide preview (Alt+P)	Ascunde previzualizarea (Alt+P)	Voorbeeld verbergen (Alt+P)	Masquer l'aperçu (Alt+P)	Ocultar la vista previa (Alt+P)
+Show preview (Alt+P)	Arată previzualizarea (Alt+P)	Voorbeeld tonen (Alt+P)	Afficher l'aperçu (Alt+P)	Mostrar la vista previa (Alt+P)
+Sort	Sortare	Sorteren	Trier	Ordenar
+Name	Nume	Naam	Nom	Nombre
+File type	Tip de fișier	Bestandstype	Type de fichier	Tipo de archivo
+Deleted	Șters	Verwijderd	Supprimé	Eliminado
+You can't open this folder	Nu poți deschide acest dosar	Je kunt deze map niet openen	Vous ne pouvez pas ouvrir ce dossier	No puedes abrir esta carpeta
+No computers found nearby	Niciun calculator găsit în apropiere	Geen computers in de buurt gevonden	Aucun ordinateur trouvé à proximité	No se encontraron equipos cerca
+Trash is empty	Coșul e gol	De prullenbak is leeg	La corbeille est vide	La papelera está vacía
+No recent files	Niciun fișier recent	Geen recente bestanden	Aucun fichier récent	No hay archivos recientes
+This folder is empty	Acest dosar e gol	Deze map is leeg	Ce dossier est vide	Esta carpeta está vacía
+Computers sharing folders show up here as they're found.	Calculatoarele care partajează dosare apar aici pe măsură ce sunt găsite.	Computers die mappen delen verschijnen hier zodra ze gevonden worden.	Les ordinateurs qui partagent des dossiers apparaissent ici à mesure qu'ils sont trouvés.	Los equipos que comparten carpetas aparecen aquí a medida que se encuentran.
+Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.	Pentru a le găsi e nevoie de gvfs-dnssd cu Avahi pornit, sau gvfs-wsdd pentru calculatoare Windows.	Om ze te vinden is gvfs-dnssd met draaiende Avahi nodig, of gvfs-wsdd voor Windows-computers.	Pour les trouver, il faut gvfs-dnssd avec Avahi actif, ou gvfs-wsdd pour les ordinateurs Windows.	Para encontrarlos hace falta gvfs-dnssd con Avahi en marcha, o gvfs-wsdd para equipos Windows.
+Unlock	Deblochează	Ontgrendelen	Déverrouiller	Desbloquear
+Waiting for the password…	Se așteaptă parola…	Wachten op het wachtwoord…	En attente du mot de passe…	Esperando la contraseña…
+End search	Încheie căutarea	Zoeken beëindigen	Terminer la recherche	Terminar la búsqueda
+Go to a folder, or search everything	Mergi la un dosar sau caută peste tot	Ga naar een map, of zoek overal	Aller à un dossier, ou tout chercher	Ve a una carpeta o busca en todo
+Items	Elemente	Items	Éléments	Elementos
+Kind	Tip	Soort	Type	Tipo
+Dimensions	Dimensiuni	Afmetingen	Dimensions	Dimensiones
+Created	Creat	Gemaakt	Créé	Creado
+Nothing to preview	Nimic de previzualizat	Niets om te bekijken	Rien à prévisualiser	Nada que previsualizar
+This folder	Acest dosar	Deze map	Ce dossier	Esta carpeta
+No PDF preview here: it needs qt6-webengine	Fără previzualizare PDF aici: necesită qt6-webengine	Hier geen pdf-voorbeeld: daarvoor is qt6-webengine nodig	Pas d'aperçu PDF ici : il faut qt6-webengine	No hay vista previa de PDF aquí: necesita qt6-webengine
+Unmute	Pornește sunetul	Dempen opheffen	Réactiver le son	Activar sonido
+Type the address of a server	Scrie adresa unui server	Typ het adres van een server	Tapez l'adresse d'un serveur	Escribe la dirección de un servidor
+Open a shared folder on another computer, a NAS or a server.	Deschide un dosar partajat de pe alt calculator, un NAS sau un server.	Open een gedeelde map op een andere computer, een NAS of een server.	Ouvrir un dossier partagé sur un autre ordinateur, un NAS ou un serveur.	Abre una carpeta compartida en otro equipo, un NAS o un servidor.
+That didn't work. Check the name and password, and try again.	N-a mers. Verifică numele și parola și încearcă din nou.	Dat lukte niet. Controleer de naam en het wachtwoord en probeer opnieuw.	Ça n'a pas marché. Vérifiez le nom et le mot de passe, puis réessayez.	No funcionó. Revisa el nombre y la contraseña e inténtalo de nuevo.
+Server address	Adresa serverului	Serveradres	Adresse du serveur	Dirección del servidor
+Windows shares and most NAS drives (smb://) need the gvfs-smb package.	Partajările Windows și majoritatea NAS-urilor (smb://) au nevoie de pachetul gvfs-smb.	Windows-shares en de meeste NAS-schijven (smb://) hebben het pakket gvfs-smb nodig.	Les partages Windows et la plupart des NAS (smb://) ont besoin du paquet gvfs-smb.	Los recursos compartidos de Windows y la mayoría de NAS (smb://) necesitan el paquete gvfs-smb.
+Registered user	Utilizator înregistrat	Geregistreerde gebruiker	Utilisateur enregistré	Usuario registrado
+Anonymous	Anonim	Anoniem	Anonyme	Anónimo
+Domain	Domeniu	Domein	Domaine	Dominio
+Hide the password	Ascunde parola	Wachtwoord verbergen	Masquer le mot de passe	Ocultar la contraseña
+Remember the password	Ține minte parola	Wachtwoord onthouden	Mémoriser le mot de passe	Recordar la contraseña
+Bookmarks	Marcaje	Bladwijzers	Signets	Marcadores
+Ctrl+D keeps the folder you're in here	Ctrl+D păstrează aici dosarul în care ești	Ctrl+D bewaart hier de map waarin je zit	Ctrl+D garde ici le dossier où vous êtes	Ctrl+D guarda aquí la carpeta en la que estás
+Connect to server	Conectare la server	Verbinden met server	Se connecter à un serveur	Conectar a un servidor
