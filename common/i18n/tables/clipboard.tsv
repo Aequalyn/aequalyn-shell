@@ -1,0 +1,150 @@
+# Clipscape and the clipboard history
+Pinned	Fixate	Vastgezet	Épinglés	Fijados
+Links	Linkuri	Links	Liens	Enlaces
+Images	Imagini	Afbeeldingen	Images	Imágenes
+Code	Cod	Code	Code	Código
+(hidden)	(ascuns)	(verborgen)	(masqué)	(oculto)
+Link	Link	Link	Lien	Enlace
+Email	E-mail	E-mail	Courriel	Correo
+Number	Număr	Getal	Nombre	Número
+Image	Imagine	Afbeelding	Image	Imagen
+Title Case	Majuscule La Fiecare Cuvânt	Hoofdletter Per Woord	Majuscule À Chaque Mot	Mayúscula En Cada Palabra
+Trim spaces	Elimină spațiile de la capete	Spaties bijknippen	Supprimer les espaces en trop	Recortar espacios
+Remove empty lines	Elimină rândurile goale	Lege regels verwijderen	Retirer les lignes vides	Quitar líneas vacías
+Sort lines	Sortează rândurile	Regels sorteren	Trier les lignes	Ordenar líneas
+Remove repeated lines	Elimină rândurile repetate	Dubbele regels verwijderen	Retirer les lignes répétées	Quitar líneas repetidas
+Format JSON	Formatează JSON	JSON opmaken	Formater le JSON	Formatear JSON
+Minify JSON	Comprimă JSON	JSON verkleinen	Compacter le JSON	Minificar JSON
+URL encode	Codifică URL	URL-coderen	Encoder en URL	Codificar URL
+URL decode	Decodifică URL	URL-decoderen	Décoder l'URL	Decodificar URL
+Base64 encode	Codifică Base64	Base64-coderen	Encoder en Base64	Codificar Base64
+Base64 decode	Decodifică Base64	Base64-decoderen	Décoder le Base64	Decodificar Base64
+Markdown link	Link Markdown	Markdown-link	Lien Markdown	Enlace Markdown
+Quote lines (>)	Citează rândurile (>)	Regels citeren (>)	Citer les lignes (>)	Citar líneas (>)
+Clips kept	Clipuri păstrate	Bewaarde knipsels	Extraits gardés	Recortes guardados
+Keeping	Păstrare	Bewaren	Conservation	Conservación
+The most clips kept. The oldest go first; pinned clips don't count and are never dropped.	Cele mai multe clipuri păstrate. Cele mai vechi pleacă primele; cele fixate nu se numără și nu se pierd niciodată.	Het maximum aantal bewaarde knipsels. De oudste gaan eerst; vastgezette tellen niet mee en vallen nooit weg.	Le maximum d'extraits gardés. Les plus anciens partent d'abord ; les épinglés ne comptent pas et ne sont jamais retirés.	El máximo de recortes guardados. Los más antiguos se van primero; los fijados no cuentan y nunca se descartan.
+Forget clips after	Uită clipurile după	Knipsels vergeten na	Oublier les extraits après	Olvidar recortes tras
+Clips not copied or used again in this time are forgotten. Pinned clips stay.	Clipurile necopiate sau nefolosite din nou în acest timp sunt uitate. Cele fixate rămân.	Knipsels die in deze tijd niet opnieuw gekopieerd of gebruikt zijn, worden vergeten. Vastgezette blijven.	Les extraits non recopiés ni réutilisés dans ce délai sont oubliés. Les épinglés restent.	Los recortes no copiados ni usados de nuevo en este tiempo se olvidan. Los fijados se quedan.
+Keep pictures	Păstrează imaginile	Afbeeldingen bewaren	Garder les images	Guardar imágenes
+What is kept	Ce se păstrează	Wat bewaard wordt	Ce qui est gardé	Qué se guarda
+Screenshots and copied images, kept in Clipscape's own folder.	Capturile și imaginile copiate, păstrate în dosarul propriu Clipscape.	Schermafbeeldingen en gekopieerde afbeeldingen, bewaard in de eigen map van Clipscape.	Captures et images copiées, gardées dans le dossier de Clipscape.	Capturas e imágenes copiadas, guardadas en la carpeta propia de Clipscape.
+Largest picture	Cea mai mare imagine	Grootste afbeelding	Plus grande image	Imagen más grande
+Pictures bigger than this many megabytes are not kept.	Imaginile mai mari de atâția megaocteți nu se păstrează.	Afbeeldingen groter dan zoveel megabyte worden niet bewaard.	Les images de plus de ce nombre de mégaoctets ne sont pas gardées.	Las imágenes de más de estos megabytes no se guardan.
+Longest text	Cel mai lung text	Langste tekst	Texte le plus long	Texto más largo
+Text longer than this many kilobytes is not kept.	Textul mai lung de atâția kiloocteți nu se păstrează.	Tekst langer dan zoveel kilobyte wordt niet bewaard.	Un texte de plus de ce nombre de kilooctets n'est pas gardé.	El texto de más de estos kilobytes no se guarda.
+Never keep copies from	Nu păstra niciodată copii din	Nooit kopieën bewaren van	Ne jamais garder les copies de	Nunca guardar copias de
+Privacy	Confidențialitate	Privacy	Confidentialité	Privacidad
+Apps, by window class and separated by commas, whose copies are never kept. Copies a password manager marks as secret are never kept anyway.	Aplicații, după clasa ferestrei și despărțite prin virgulă, ale căror copii nu se păstrează. Copiile marcate secrete de un manager de parole nu se păstrează oricum.	Apps, op vensterklasse en gescheiden door komma's, waarvan kopieën nooit bewaard worden. Wat een wachtwoordbeheerder als geheim markeert, wordt sowieso nooit bewaard.	Applications, par classe de fenêtre et séparées par des virgules, dont les copies ne sont jamais gardées. Ce qu'un gestionnaire de mots de passe marque comme secret n'est jamais gardé de toute façon.	Aplicaciones, por clase de ventana y separadas por comas, cuyas copias nunca se guardan. Lo que un gestor de contraseñas marca como secreto nunca se guarda de todos modos.
+Clips that look like secrets	Clipuri care par secrete	Knipsels die op geheimen lijken	Extraits qui ressemblent à des secrets	Recortes que parecen secretos
+Hide and forget	Ascunde și uită	Verbergen en vergeten	Masquer et oublier	Ocultar y olvidar
+Don't keep	Nu păstra	Niet bewaren	Ne pas garder	No guardar
+Keep as is	Păstrează așa	Zo bewaren	Garder tel quel	Guardar tal cual
+Passwords, tokens, keys and card numbers. Hide and forget shows them as dots, leaves them out of search and forgets them after a while.	Parole, tokenuri, chei și numere de card. Ascunde și uită le arată ca puncte, le scoate din căutare și le uită după o vreme.	Wachtwoorden, tokens, sleutels en kaartnummers. Verbergen en vergeten toont ze als stippen, laat ze buiten de zoekopdracht en vergeet ze na een tijdje.	Mots de passe, jetons, clés et numéros de carte. Masquer et oublier les montre en points, les exclut de la recherche et les oublie après un moment.	Contraseñas, tokens, claves y números de tarjeta. Ocultar y olvidar los muestra como puntos, los deja fuera de la búsqueda y los olvida al cabo de un rato.
+Forget secrets after	Uită secretele după	Geheimen vergeten na	Oublier les secrets après	Olvidar secretos tras
+Minutes before a hidden secret is forgotten, unless you pin it.	Minute până când un secret ascuns e uitat, dacă nu îl fixezi.	Minuten voordat een verborgen geheim vergeten wordt, tenzij je het vastzet.	Minutes avant qu'un secret masqué soit oublié, sauf si vous l'épinglez.	Minutos antes de olvidar un secreto oculto, salvo que lo fijes.
+Clear a pasted secret after	Golește un secret lipit după	Een geplakt geheim wissen na	Effacer un secret collé après	Borrar un secreto pegado tras
+Seconds before the clipboard is emptied after you paste a secret from Clipscape, if it still holds it. 0 leaves it.	Secunde până se golește clipboardul după ce lipești un secret din Clipscape, dacă încă îl conține. 0 îl lasă.	Seconden voordat het klembord geleegd wordt nadat je een geheim uit Clipscape plakt, als het er nog in zit. 0 laat het staan.	Secondes avant que le presse-papiers soit vidé après avoir collé un secret depuis Clipscape, s'il le contient encore. 0 le laisse.	Segundos antes de vaciar el portapapeles tras pegar un secreto desde Clipscape, si aún lo tiene. 0 lo deja.
+Pasting	Lipire	Plakken	Collage	Pegado
+Enter and click	Enter și clic	Enter en klik	Entrée et clic	Intro y clic
+Picking	Alegere	Kiezen	Sélection	Selección
+Paste it	Lipește-l	Plakken	Le coller	Pegarlo
+Copy it	Copiază-l	Kopiëren	Le copier	Copiarlo
+Paste it puts the clip in the window you came from. Copy it only puts it on the clipboard. Shift+Enter always does the other.	Lipește-l pune clipul în fereastra din care ai venit. Copiază-l doar îl pune în clipboard. Shift+Enter face mereu cealaltă.	Plakken zet het knipsel in het venster waar je vandaan kwam. Kopiëren zet het alleen op het klembord. Shift+Enter doet altijd het andere.	Le coller met l'extrait dans la fenêtre d'où vous venez. Le copier ne le met que dans le presse-papiers. Maj+Entrée fait toujours l'autre.	Pegarlo pone el recorte en la ventana de la que vienes. Copiarlo solo lo pone en el portapapeles. Shift+Intro hace siempre lo otro.
+Paste with	Lipește cu	Plakken met	Coller avec	Pegar con
+The keys pressed for you. Shift+Insert works in apps and terminals alike. Type it out types the text, for fields that block pasting.	Tastele apăsate pentru tine. Shift+Insert merge atât în aplicații, cât și în terminale. Scrie-l tastează textul, pentru câmpurile care blochează lipirea.	De toetsen die voor je ingedrukt worden. Shift+Insert werkt in apps en terminals. Uittypen typt de tekst, voor velden die plakken blokkeren.	Les touches pressées pour vous. Maj+Inser marche dans les applications comme dans les terminaux. Le taper tape le texte, pour les champs qui bloquent le collage.	Las teclas que se pulsan por ti. Shift+Insert funciona en aplicaciones y terminales. Escribirlo teclea el texto, para campos que bloquean pegar.
+Used clips move up	Clipurile folosite urcă	Gebruikte knipsels gaan omhoog	Les extraits utilisés remontent	Los recortes usados suben
+Order	Ordine	Volgorde	Ordre	Orden
+A clip you paste or copy from Clipscape goes back to the top of the history.	Un clip lipit sau copiat din Clipscape revine în capul istoricului.	Een knipsel dat je uit Clipscape plakt of kopieert gaat terug naar de top van de geschiedenis.	Un extrait collé ou copié depuis Clipscape revient en haut de l'historique.	Un recorte que pegas o copias desde Clipscape vuelve arriba del historial.
+Pinned clips first	Clipurile fixate întâi	Vastgezette knipsels eerst	Extraits épinglés d'abord	Recortes fijados primero
+Pinned clips sit above the history in All. Off keeps them where they were copied.	Clipurile fixate stau deasupra istoricului în Toate. Oprit le ține unde au fost copiate.	Vastgezette knipsels staan boven de geschiedenis in Alle. Uit houdt ze waar ze gekopieerd zijn.	Les épinglés se placent au-dessus de l'historique dans Tout. Désactivé les garde où ils ont été copiés.	Los fijados van sobre el historial en Todos. Desactivado los deja donde se copiaron.
+Join marked clips with	Unește clipurile marcate cu	Gemarkeerde knipsels verbinden met	Joindre les extraits marqués avec	Unir los recortes marcados con
+Several at once	Mai multe deodată	Meerdere tegelijk	Plusieurs à la fois	Varios a la vez
+New line	Rând nou	Nieuwe regel	Nouvelle ligne	Línea nueva
+Space	Spațiu	Spatie	Espace	Espacio
+Mark clips with Ctrl+Space, then Enter pastes them together, in the order you marked them.	Marchează clipuri cu Ctrl+Space, apoi Enter le lipește împreună, în ordinea marcării.	Markeer knipsels met Ctrl+Spatie, dan plakt Enter ze samen, in de volgorde waarin je ze markeerde.	Marquez des extraits avec Ctrl+Espace, puis Entrée les colle ensemble, dans l'ordre du marquage.	Marca recortes con Ctrl+Espacio y luego Intro los pega juntos, en el orden en que los marcaste.
+Picker	Selector	Kiezer	Sélecteur	Selector
+Opens	Se deschide	Opent	S'ouvre	Se abre
+In the middle	În mijloc	In het midden	Au milieu	En el centro
+At the mouse	La mouse	Bij de muis	À la souris	En el ratón
+Where Super+Ctrl+V opens the picker.	Unde deschide Super+Ctrl+V selectorul.	Waar Super+Ctrl+V de kiezer opent.	Où Super+Ctrl+V ouvre le sélecteur.	Dónde abre Super+Ctrl+V el selector.
+Picker width	Lățimea selectorului	Breedte van de kiezer	Largeur du sélecteur	Ancho del selector
+How wide the picker is.	Cât de lat e selectorul.	Hoe breed de kiezer is.	Largeur du sélecteur.	Qué tan ancho es el selector.
+Picker height	Înălțimea selectorului	Hoogte van de kiezer	Hauteur du sélecteur	Altura del selector
+How tall the picker is.	Cât de înalt e selectorul.	Hoe hoog de kiezer is.	Hauteur du sélecteur.	Qué tan alto es el selector.
+Darken behind	Întunecă în spate	Erachter verdonkeren	Assombrir derrière	Oscurecer detrás
+How much the desktop behind the picker is darkened. 0 leaves it.	Cât e întunecat desktopul din spatele selectorului. 0 îl lasă.	Hoeveel het bureaublad achter de kiezer verdonkerd wordt. 0 laat het.	À quel point le bureau derrière le sélecteur est assombri. 0 le laisse.	Cuánto se oscurece el escritorio tras el selector. 0 lo deja.
+The whole clip beside the list: all of the text, the picture, the color, the files.	Tot clipul lângă listă: tot textul, imaginea, culoarea, fișierele.	Het hele knipsel naast de lijst: alle tekst, de afbeelding, de kleur, de bestanden.	L'extrait entier à côté de la liste : tout le texte, l'image, la couleur, les fichiers.	El recorte entero junto a la lista: todo el texto, la imagen, el color, los archivos.
+Rows	Rânduri	Rijen	Lignes	Filas
+Two lines	Două rânduri	Twee regels	Deux lignes	Dos líneas
+Two lines adds what each clip is, its size, the app and when it was copied.	Două rânduri adaugă ce e fiecare clip, mărimea, aplicația și când a fost copiat.	Twee regels voegt toe wat elk knipsel is, de grootte, de app en wanneer het gekopieerd is.	Deux lignes ajoute la nature de chaque extrait, sa taille, l'application et quand il a été copié.	Dos líneas añade qué es cada recorte, su tamaño, la aplicación y cuándo se copió.
+App names	Numele aplicațiilor	Appnamen	Noms des applications	Nombres de aplicaciones
+The app each clip was copied from, on the second line.	Aplicația din care a fost copiat fiecare clip, pe al doilea rând.	De app waaruit elk knipsel gekopieerd is, op de tweede regel.	L'application d'où vient chaque extrait, sur la seconde ligne.	La aplicación de la que se copió cada recorte, en la segunda línea.
+Numbers 1 to 9	Numere de la 1 la 9	Cijfers 1 tot 9	Numéros 1 à 9	Números del 1 al 9
+The first nine rows show Alt+1 to Alt+9, which paste that row straight away.	Primele nouă rânduri arată Alt+1 până la Alt+9, care lipesc acel rând imediat.	De eerste negen rijen tonen Alt+1 tot Alt+9, die die rij meteen plakken.	Les neuf premières lignes affichent Alt+1 à Alt+9, qui collent cette ligne aussitôt.	Las nueve primeras filas muestran Alt+1 a Alt+9, que pegan esa fila al momento.
+Opens on	Se deschide pe	Opent op	S'ouvre sur	Se abre en
+The last filter	Ultimul filtru	Het laatste filter	Le dernier filtre	El último filtro
+The filter the picker opens with.	Filtrul cu care se deschide selectorul.	Het filter waarmee de kiezer opent.	Le filtre à l'ouverture du sélecteur.	El filtro con el que se abre el selector.
+Follow theme matches your Aequalyn theme live. Window borders takes the accent from your theme's window border. Custom lets you choose the background, text and accent. Monochrome removes every hue.	Urmează tema se potrivește pe loc cu tema Aequalyn. Marginile ferestrelor ia accentul din marginea ferestrei temei. Personalizat te lasă să alegi fundalul, textul și accentul. Monocrom elimină orice nuanță.	Thema volgen past live bij je Aequalyn-thema. Vensterranden neemt het accent van de vensterrand van je thema. Eigen laat je achtergrond, tekst en accent kiezen. Monochroom haalt alle tinten weg.	Suivre le thème s'accorde en direct à votre thème Aequalyn. Bordures des fenêtres prend l'accent de la bordure de fenêtre du thème. Personnalisé vous laisse choisir fond, texte et accent. Monochrome retire toute teinte.	Seguir el tema combina en vivo con tu tema Aequalyn. Bordes de ventana toma el acento del borde de ventana del tema. Personalizado te deja elegir fondo, texto y acento. Monocromo quita todo tono.
+Choose Background, Text or Accent, then pick a swatch or type a hex. Each is used exactly as you pick it.	Alege Fundal, Text sau Accent, apoi o mostră sau scrie un cod hex. Fiecare e folosit exact cum îl alegi.	Kies Achtergrond, Tekst of Accent, en dan een staal of typ een hexcode. Elk wordt precies gebruikt zoals je het kiest.	Choisissez Fond, Texte ou Accent, puis un échantillon ou tapez un hex. Chacun est utilisé tel que choisi.	Elige Fondo, Texto o Acento y luego una muestra o escribe un hex. Cada uno se usa tal cual lo eliges.
+Always readable keeps your theme's text color, and switches to black or white when the window is too light or too dark for it. My text color uses the Text color from Custom colors.	Mereu lizibil păstrează culoarea textului temei și trece pe negru sau alb când fereastra e prea deschisă sau prea închisă. Culoarea mea de text folosește culoarea Text din Culori personalizate.	Altijd leesbaar houdt de tekstkleur van je thema en schakelt naar zwart of wit als het venster te licht of te donker is. Mijn tekstkleur gebruikt de Tekstkleur uit Eigen kleuren.	Toujours lisible garde la couleur de texte du thème et passe au noir ou au blanc si la fenêtre est trop claire ou sombre. Ma couleur de texte utilise la couleur Texte des Couleurs personnalisées.	Siempre legible conserva el color de texto del tema y pasa a negro o blanco si la ventana es demasiado clara u oscura. Mi color de texto usa el color Texto de Colores personalizados.
+Appearance	Aspect	Weergave	Apparence	Apariencia
+Row style	Stilul rândurilor	Rijstijl	Style des lignes	Estilo de filas
+Outline	Contur	Omlijning	Contour	Contorno
+Soft fills the rows lightly, outline draws a border only, flat has neither.	Moale umple ușor rândurile, contur desenează doar o margine, plat nu are niciuna.	Zacht vult de rijen licht, omlijning tekent alleen een rand, vlak heeft geen van beide.	Doux remplit légèrement les lignes, contour ne trace qu'une bordure, plat n'a ni l'un ni l'autre.	Suave rellena las filas ligeramente, contorno solo dibuja un borde, plano no tiene ninguno.
+How much air there is between things.	Cât aer e între lucruri.	Hoeveel lucht er tussen de dingen zit.	L'espace entre les éléments.	Cuánto aire hay entre las cosas.
+How wide the bar panel opens.	Cât de lat se deschide panoul din bară.	Hoe breed het balkpaneel opent.	Largeur du panneau de barre à l'ouverture.	Qué tan ancho se abre el panel de la barra.
+How tall the bar panel opens.	Cât de înalt se deschide panoul din bară.	Hoe hoog het balkpaneel opent.	Hauteur du panneau de barre à l'ouverture.	Qué tan alto se abre el panel de la barra.
+Where the bar button opens Clipscape. You can always pop it out or dock it back from the header.	Unde deschide butonul din bară Clipscape. Îl poți mereu desprinde sau andoca din antet.	Waar de balkknop Clipscape opent. Je kunt het altijd losmaken of terugdocken via de kop.	Où le bouton de barre ouvre Clipscape. Vous pouvez toujours le détacher ou l'ancrer depuis l'en-tête.	Dónde abre el botón de la barra Clipscape. Siempre puedes separarlo o acoplarlo desde la cabecera.
+Draw the edge in your window border's colors instead of a plain neutral line. The picker gets it too.	Desenează marginea în culorile marginii ferestrei în loc de o linie neutră. Selectorul o primește și el.	Teken de rand in de kleuren van je vensterrand in plaats van een neutrale lijn. De kiezer krijgt het ook.	Dessiner le bord aux couleurs de la bordure de fenêtre au lieu d'une ligne neutre. Le sélecteur l'a aussi.	Dibuja el borde con los colores del borde de ventana en lugar de una línea neutra. El selector también.
+The one color the outline takes when it isn't a gradient.	Culoarea unică a conturului când nu e gradient.	De ene kleur van de omlijning als die geen verloop is.	La couleur unique du contour quand ce n'est pas un dégradé.	El color único del contorno cuando no es degradado.
+Window tint	Nuanța ferestrei	Venstertint	Teinte de la fenêtre	Tinte de la ventana
+How much of the accent washes over the background. 0 keeps it plain.	Cât din accent acoperă fundalul. 0 îl lasă simplu.	Hoeveel van het accent over de achtergrond ligt. 0 houdt het effen.	La part d'accent sur le fond. 0 le garde neutre.	Cuánto del acento cubre el fondo. 0 lo deja liso.
+Bar button shows	Butonul din bară arată	Balkknop toont	Le bouton de barre affiche	El botón de la barra muestra
+Icon and count	Pictogramă și număr	Pictogram en aantal	Icône et nombre	Icono y número
+Icon and last clip	Pictogramă și ultimul clip	Pictogram en laatste knipsel	Icône et dernier extrait	Icono y último recorte
+What sits on the bar. The last clip is cut short, and a secret is never shown.	Ce stă pe bară. Ultimul clip e scurtat, iar un secret nu e arătat niciodată.	Wat er op de balk staat. Het laatste knipsel wordt ingekort, en een geheim wordt nooit getoond.	Ce qui figure sur la barre. Le dernier extrait est raccourci, un secret n'est jamais affiché.	Lo que va en la barra. El último recorte se acorta y un secreto nunca se muestra.
+Open the picker	Deschide selectorul	De kiezer openen	Ouvrir le sélecteur	Abrir el selector
+Pause or resume	Pauză sau continuare	Pauzeren of hervatten	Pause ou reprise	Pausar o reanudar
+What a middle click on the bar button does.	Ce face un clic mijloc pe butonul din bară.	Wat een middelklik op de balkknop doet.	Ce que fait un clic du milieu sur le bouton de barre.	Qué hace un clic central en el botón de la barra.
+Resume	Continuă	Hervatten	Reprendre	Reanudar
+Clips	Clipuri	Knipsels	Extraits	Recortes
+Not used in a pop-out window: your window manager sizes it. Dock it to use this.	Nefolosit într-o fereastră desprinsă: managerul de ferestre o dimensionează. Andoc-o ca să folosești asta.	Niet gebruikt in een losgemaakt venster: je vensterbeheerder bepaalt de grootte. Dock het om dit te gebruiken.	Non utilisé dans une fenêtre détachée : votre gestionnaire de fenêtres la dimensionne. Ancrez-la pour l'utiliser.	No se usa en una ventana separada: tu gestor de ventanas le da tamaño. Acóplala para usarlo.
+No setting matches that.	Nicio setare nu se potrivește.	Geen instelling komt overeen.	Aucun réglage ne correspond.	Ningún ajuste coincide.
+Clear clipboard cache	Golește memoria clipboardului	Klembordcache wissen	Vider le cache du presse-papiers	Borrar la caché del portapapeles
+Click again to delete every saved clip, including pinned ones.	Apasă din nou ca să ștergi toate clipurile salvate, inclusiv cele fixate.	Klik nogmaals om alle bewaarde knipsels te verwijderen, ook de vastgezette.	Recliquez pour supprimer tous les extraits enregistrés, épinglés compris.	Haz clic otra vez para borrar todos los recortes guardados, incluidos los fijados.
+Deletes every saved clip, including pinned ones. The current clipboard is left alone.	Șterge toate clipurile salvate, inclusiv cele fixate. Clipboardul actual rămâne neatins.	Verwijdert alle bewaarde knipsels, ook de vastgezette. Het huidige klembord blijft ongemoeid.	Supprime tous les extraits enregistrés, épinglés compris. Le presse-papiers actuel n'est pas touché.	Borra todos los recortes guardados, incluidos los fijados. El portapapeles actual no se toca.
+Confirm clear	Confirmă golirea	Wissen bevestigen	Confirmer l'effacement	Confirmar el borrado
+Type it out	Scrie-l	Uittypen	Le taper	Escribirlo
+Unpin	Desprinde	Losmaken	Désépingler	Desfijar
+Pin	Fixează	Vastzetten	Épingler	Fijar
+Give it a name	Dă-i un nume	Geef het een naam	Lui donner un nom	Ponle un nombre
+Move up	Mută în sus	Omhoog	Monter	Subir
+Move down	Mută în jos	Omlaag	Descendre	Bajar
+Mark	Marchează	Markeren	Marquer	Marcar
+Transform ›	Transformă ›	Omzetten ›	Transformer ›	Transformar ›
+Open the link	Deschide linkul	De link openen	Ouvrir le lien	Abrir el enlace
+Show the folder	Arată dosarul	De map tonen	Afficher le dossier	Mostrar la carpeta
+Show secrets	Arată secretele	Geheimen tonen	Afficher les secrets	Mostrar secretos
+Hide secrets	Ascunde secretele	Geheimen verbergen	Masquer les secrets	Ocultar secretos
+Type to search · is:pinned  type:link  app:firefox	Scrie ca să cauți · is:pinned  type:link  app:firefox	Typ om te zoeken · is:pinned  type:link  app:firefox	Tapez pour chercher · is:pinned  type:link  app:firefox	Escribe para buscar · is:pinned  type:link  app:firefox
+Reading the history…	Se citește istoricul…	De geschiedenis wordt gelezen…	Lecture de l'historique…	Leyendo el historial…
+Recording is paused. Click Paused to start again.	Înregistrarea e pe pauză. Apasă Pe pauză ca s-o pornești din nou.	Opnemen is gepauzeerd. Klik op Gepauzeerd om opnieuw te beginnen.	L'enregistrement est en pause. Cliquez sur En pause pour reprendre.	La grabación está en pausa. Haz clic en En pausa para reanudar.
+Nothing copied yet. Copy something and it shows up here.	Nimic copiat încă. Copiază ceva și apare aici.	Nog niets gekopieerd. Kopieer iets en het verschijnt hier.	Rien de copié pour l'instant. Copiez quelque chose et il apparaîtra ici.	Aún no se ha copiado nada. Copia algo y aparecerá aquí.
+A name for this pinned clip (Enter keeps it, Esc cancels)	Un nume pentru acest clip fixat (Enter îl păstrează, Esc anulează)	Een naam voor dit vastgezette knipsel (Enter bewaart, Esc annuleert)	Un nom pour cet extrait épinglé (Entrée le garde, Échap annule)	Un nombre para este recorte fijado (Intro lo guarda, Esc cancela)
+Clear the history? Pinned clips stay.	Golești istoricul? Clipurile fixate rămân.	De geschiedenis wissen? Vastgezette knipsels blijven.	Effacer l'historique ? Les épinglés restent.	¿Borrar el historial? Los fijados se quedan.
+Cancel (Esc)	Anulează (Esc)	Annuleren (Esc)	Annuler (Échap)	Cancelar (Esc)
+Clear (Enter)	Golește (Enter)	Wissen (Enter)	Effacer (Entrée)	Borrar (Intro)
+Transform into a new clip	Transformă într-un clip nou	Omzetten naar een nieuw knipsel	Transformer en nouvel extrait	Transformar en un recorte nuevo
+Ctrl+Enter keep the edit · Esc cancel	Ctrl+Enter păstrează editarea · Esc anulează	Ctrl+Enter bewerking bewaren · Esc annuleren	Ctrl+Entrée garder la modification · Échap annuler	Ctrl+Intro guardar la edición · Esc cancelar
+Enter copy · Shift+Enter paste	Enter copiază · Shift+Enter lipește	Enter kopiëren · Shift+Enter plakken	Entrée copier · Maj+Entrée coller	Intro copiar · Shift+Intro pegar
+Ctrl+Enter keep · Esc cancel	Ctrl+Enter păstrează · Esc anulează	Ctrl+Enter bewaren · Esc annuleren	Ctrl+Entrée garder · Échap annuler	Ctrl+Intro guardar · Esc cancelar
+Picture	Imagine	Afbeelding	Image	Imagen
+File	Fișier	Bestand	Fichier	Archivo
+Copied	Copiat	Gekopieerd	Copié	Copiado
+Last used	Folosit ultima dată	Laatst gebruikt	Dernière utilisation	Último uso
+Used	Folosit	Gebruikt	Utilisé	Usado
+Ctrl+Enter keeps it as a new clip and puts it on the clipboard · Esc cancels	Ctrl+Enter îl păstrează ca clip nou și îl pune în clipboard · Esc anulează	Ctrl+Enter bewaart het als nieuw knipsel en zet het op het klembord · Esc annuleert	Ctrl+Entrée le garde comme nouvel extrait et le met dans le presse-papiers · Échap annule	Ctrl+Intro lo guarda como recorte nuevo y lo pone en el portapapeles · Esc cancela
+Nothing selected	Nimic selectat	Niets geselecteerd	Rien de sélectionné	Nada seleccionado
+Search history…	Caută în istoric…	Geschiedenis doorzoeken…	Chercher dans l'historique…	Buscar en el historial…
+No clipboard history yet. Copy something with SUPER+C.	Niciun istoric de clipboard încă. Copiază ceva cu SUPER+C.	Nog geen klembordgeschiedenis. Kopieer iets met SUPER+C.	Pas encore d'historique. Copiez quelque chose avec SUPER+C.	Aún no hay historial del portapapeles. Copia algo con SUPER+C.
