@@ -95,6 +95,11 @@ Singleton {
     if (applyProc.running) return;
     _lastEdits = edits;
     const parts = edits.map(buildMonitorArg);
+    // aequalyn/scale.lua draws XWayland at the screen's own pixels while a screen is
+    // scaled below 1, but only when the config loads: a scale changed here would leave
+    // X11 apps (Discord, Steam, ...) drawn at 1 and shrunk, which blurs them.
+    const low = edits.filter(m => !m.disabled).reduce((a, m) => Math.min(a, Number(m.scale) || 1), 1);
+    parts.push(`eval hl.config({ xwayland = { force_zero_scaling = ${low < 1 ? "true" : "false"} } })`);
     applyProc.command = ["hyprctl", "--batch", parts.join(" ; ")];
     applyProc.running = true;
   }
