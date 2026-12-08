@@ -282,8 +282,9 @@ there); apps keep following the system's language themselves.
   gets a `width` so it can shrink or elide instead of running past its box. A button's
   natural width comes from its label's `implicitWidth` (not its `Row`'s), so a narrower
   button shrinks the label without a binding loop. The Control Center's pages list and the
-  Store's sections list keep their font size: they are as wide as their longest name in the
-  chosen language, measured over every category so the width never changes between them.
+  Store's sections list keep their font size and show names only, centered: they are as wide
+  as their longest name in any of the five languages (`Tr.every(text)`), measured over every
+  category, so the width is the same in every category and every language.
 - Package descriptions in the Store, app and product names, and the two developer self-test plugins stay in English.
 
 ## Tests
