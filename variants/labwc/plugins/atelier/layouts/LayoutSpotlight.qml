@@ -2,6 +2,7 @@
 // bottom. The closest thing to trying a wallpaper before applying it.
 import QtQuick
 import ".."
+import "root:/i18n"
 
 Item {
     id: root
@@ -53,7 +54,7 @@ Item {
             anchors.left: parent.left
             anchors.top: parent.top
             anchors.margins: 12
-            text: (root.cur.title || "") + ((root.cur.subtitle || "") !== "" ? "   ·   " + root.cur.subtitle : "")
+            text: Tr.maybe((root.cur.title || "") + ((root.cur.subtitle || "") !== "" ? "   ·   " + root.cur.subtitle : ""))
             color: "#ffffff"
             font.family: root.font
             font.pixelSize: 12

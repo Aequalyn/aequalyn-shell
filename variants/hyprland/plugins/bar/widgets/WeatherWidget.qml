@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "root:/plugins/kit"
+import "root:/i18n"
 
 // Weather: the temperature and the sky where you are. A click shows the next days;
 // the click you choose on the Bar page (a right click unless you change it), its quick
@@ -26,7 +27,7 @@ Rectangle {
     color: bar.inked(ink, bar.theme.textPrimary)
     font.pixelSize: bar.vertical ? 9 : 12
     font.family: bar.font
-    text: bar.vertical ? full.replace(/ +/, "\n") : full
+    text: Tr.maybe(bar.vertical ? full.replace(/ +/, "\n") : full)
     width: bar.vertical ? bar.chipAcross - 4 : implicitWidth
     wrapMode: bar.vertical ? Text.WrapAnywhere : Text.NoWrap
     horizontalAlignment: Text.AlignHCenter

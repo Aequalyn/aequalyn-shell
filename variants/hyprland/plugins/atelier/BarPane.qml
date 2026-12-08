@@ -14,6 +14,7 @@ import  "../../style/BarLooks.js" as BarLooks
 import  "../../style/AequalynLooks.js" as Looks
 import  "../../style/Colors.js" as Colors
 import "root:/settings"
+import "root:/i18n"
 
 Flickable {
     id: pane
@@ -191,7 +192,7 @@ Flickable {
                                 color: shapeCard.on ? pane.theme.accentPrimary : pane.theme.bgBase
                                 Text {
                                     anchors.centerIn: parent
-                                    text: shapeCard.modelData[1]
+                                    text: Tr.maybe(shapeCard.modelData[1])
                                     color: shapeCard.on ? pane.theme.bgBase : pane.theme.accentPrimary
                                     font.family: pane.font
                                     font.pixelSize: 12
@@ -202,7 +203,7 @@ Flickable {
                                 spacing: 1
                                 Text {
                                     Layout.fillWidth: true
-                                    text: shapeCard.modelData[2]
+                                    text: Tr.maybe(shapeCard.modelData[2])
                                     color: pane.theme.textPrimary
                                     font.family: AequalynSettings.uiFont
                                     font.pixelSize: 13
@@ -210,7 +211,7 @@ Flickable {
                                 }
                                 Text {
                                     Layout.fillWidth: true
-                                    text: shapeCard.modelData[3]
+                                    text: Tr.maybe(shapeCard.modelData[3])
                                     color: pane.theme.textMuted
                                     font.family: AequalynSettings.uiFont
                                     font.pixelSize: 11
@@ -786,7 +787,7 @@ Flickable {
                 Layout.fillWidth: true
                 spacing: 6
                 Text {
-                    text: "Button text"
+                    text: Tr.maybe("Button text")
                     color: pane.theme.textSecondary
                     font.family: AequalynSettings.uiFont
                     font.pixelSize: 12
@@ -974,7 +975,7 @@ Flickable {
                         border.color: pane.theme.bgBorder
                         Text {
                             anchors.centerIn: parent
-                            text: String(index + 1)
+                            text: Tr.maybe(String(index + 1))
                             color: pane.theme.textPrimary
                             font.family: pane.font
                             font.pixelSize: 11
@@ -995,7 +996,7 @@ Flickable {
             }
             Text {
                 Layout.fillWidth: true
-                text: "Click an empty place to save, a filled one to load, right click to clear."
+                text: Tr.maybe("Click an empty place to save, a filled one to load, right click to clear.")
                 color: pane.theme.textMuted
                 font.family: AequalynSettings.uiFont
                 font.pixelSize: 11

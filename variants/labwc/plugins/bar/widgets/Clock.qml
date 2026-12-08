@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import "root:/settings"
 import ".."
+import "root:/i18n"
 
 Rectangle {
   // the bar this widget sits in: theme, font, shared state and actions (Bar.qml)
@@ -22,7 +23,7 @@ Rectangle {
     verticalItemAlignment: Grid.AlignVCenter
     horizontalItemAlignment: Grid.AlignHCenter
     Text {
-      text: bar.vertical ? Time.timeString.replace(/[: ]+/g, "\n") : Time.timeString
+      text: Tr.maybe(bar.vertical ? Time.timeString.replace(/[: ]+/g, "\n") : Time.timeString)
       horizontalAlignment: Text.AlignHCenter
       lineHeight: bar.vertical ? 0.9 : 1
       color: bar.inked(ink, bar.theme.textPrimary)
@@ -30,7 +31,7 @@ Rectangle {
       font.family: bar.iconFont
     }
     Text {
-      text: Time.dateString
+      text: Tr.maybe(Time.dateString)
       visible: AequalynSettings.showBarDate && !bar.vertical
       color: bar.theme.textSecondary
       font.pixelSize: 12

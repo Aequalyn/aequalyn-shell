@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import "root:/settings"
+import "root:/i18n"
 
 Item {
   required property var bar
@@ -115,7 +116,7 @@ Item {
         }
         Text {
           anchors.centerIn: parent
-          text: labelFor(Number(modelData.id))
+          text: Tr.maybe(labelFor(Number(modelData.id)))
           color: (wsPill.modelData.focused || wsPill.modelData.active || wsPill.isCurrent) ? bar.theme.bgBase : bar.theme.textPrimary
           font.pixelSize: 11
           font.family: bar.font

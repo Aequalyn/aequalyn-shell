@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/bluetooth"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -99,7 +100,7 @@ QuickPopup {
     Text {
         visible: BluetoothService.powered && BluetoothService.remembered.length === 0 && BluetoothService.nearby.length === 0
         Layout.fillWidth: true
-        text: BluetoothService.discovering ? "Looking for devices… put yours in pairing mode." : "No devices yet. Look for devices to pair one."
+        text: Tr.maybe(BluetoothService.discovering ? "Looking for devices… put yours in pairing mode." : "No devices yet. Look for devices to pair one.")
         color: Quick.theme.textMuted
         font.family: Quick.mono
         font.pixelSize: 11

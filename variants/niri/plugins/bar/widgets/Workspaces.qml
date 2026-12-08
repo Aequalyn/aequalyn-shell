@@ -3,6 +3,7 @@ import Quickshell
 import Quickshell.Io
 import "root:/settings"
 import "root:/plugins/compositor"
+import "root:/i18n"
 
 Item {
   id: page
@@ -140,7 +141,7 @@ Item {
         Behavior on color { ColorAnimation { duration: 150 } }
         Text {
           anchors.centerIn: parent
-          text: page.labelFor(Number(modelData.slot))
+          text: Tr.maybe(page.labelFor(Number(modelData.slot)))
           color: isCurrent ? bar.theme.bgBase : bar.theme.textPrimary
           font.pixelSize: 11
           font.family: bar.font

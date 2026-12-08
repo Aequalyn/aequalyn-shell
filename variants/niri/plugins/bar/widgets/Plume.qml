@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "root:/plugins/plume"
+import "root:/i18n"
 
 // Plume's button: a pointer, lit while its trails and halos are on.
 //   left click    effects on / off            right click   its quick panel (PlumeQuick.qml)
@@ -25,7 +26,7 @@ Rectangle {
   color: plumeArea.containsMouse || quick.visible ? bar.theme.bgSelected : bar.chipColor
   Text {
     anchors.centerIn: parent
-    text: "\u{F01C0}"
+    text: Tr.maybe("\u{F01C0}")
     color: plumeButton.on ? bar.inked(ink, bar.theme.accentPrimary) : bar.theme.textMuted
     font.pixelSize: 14
     font.family: bar.iconFont

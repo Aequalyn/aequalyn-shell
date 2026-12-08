@@ -2,6 +2,7 @@
 // one is lifted, its edge and words in the accent.
 import QtQuick
 import Quickshell
+import "root:/i18n"
 
 Rectangle {
     id: chip
@@ -21,7 +22,7 @@ Rectangle {
     Text {
         id: chipText
         anchors.centerIn: parent
-        text: chip.label
+        text: Tr.maybe(chip.label)
         color: chip.on ? Quick.theme.accentPrimary : Quick.theme.textSecondary
         font.family: Quick.mono
         font.pixelSize: 11

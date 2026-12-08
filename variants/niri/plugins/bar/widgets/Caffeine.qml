@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import QtQuick.Controls
 import "root:/plugins/idleInhibitor"
+import "root:/i18n"
 
 // Keep awake: a click turns it on or off; the click you choose (Bar page, a right click
 // unless you change it), its quick panel. Not on the bar while its plugin is off.
@@ -21,7 +22,7 @@ Rectangle {
   color: caffeineHover.containsMouse || quick.visible ? bar.theme.bgSelected : bar.chipColor
   Text {
     anchors.centerIn: parent
-    text: CaffeineService.active ? "" : "󰾪"
+    text: Tr.maybe(CaffeineService.active ? "" : "󰾪")
     color: CaffeineService.active ? bar.inked(ink, bar.theme.accentOrange) : bar.theme.textMuted
     font.pixelSize: 14
     font.family: bar.iconFont

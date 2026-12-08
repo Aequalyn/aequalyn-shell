@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 // Spartan button: flat rectangle, 10px corners, 120ms colour fade, no spring,
 // no ripple. Keeps the M3-ish variant/size API the dialogs expect.
@@ -70,7 +71,7 @@ Item {
 
             Text {
                 visible: btn.icon !== ""
-                text: btn.icon
+                text: Tr.maybe(btn.icon)
                 color: btn.content
                 font.family: AequalynSettings.monoFont
                 font.pixelSize: btn.iconPx
@@ -78,7 +79,7 @@ Item {
             }
             Text {
                 visible: btn.text !== ""
-                text: btn.text
+                text: Tr.maybe(btn.text)
                 color: btn.content
                 font.family: Theme.fontFamily
                 font.pixelSize: btn.size === "xs" ? 11 : 12

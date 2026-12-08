@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import "controls"
 import "root:/settings"
+import "root:/i18n"
 
 Flickable {
     id: pane
@@ -61,7 +62,7 @@ Flickable {
                         anchors.margins: 14
                         spacing: 12
                         Text {
-                            text: srcCard.modelData.icon
+                            text: Tr.maybe(srcCard.modelData.icon)
                             color: pane.theme.accentPrimary
                             font.family: pane.font
                             font.pixelSize: 22
@@ -70,7 +71,7 @@ Flickable {
                             Layout.fillWidth: true
                             spacing: 3
                             Text {
-                                text: srcCard.modelData.title
+                                text: Tr.maybe(srcCard.modelData.title)
                                 color: pane.theme.textPrimary
                                 font.family: AequalynSettings.uiFont
                                 font.pixelSize: 14
@@ -78,7 +79,7 @@ Flickable {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                text: srcCard.modelData.text
+                                text: Tr.maybe(srcCard.modelData.text)
                                 color: pane.theme.textMuted
                                 font.family: AequalynSettings.uiFont
                                 font.pixelSize: 11
@@ -170,7 +171,7 @@ Flickable {
                         anchors.margins: 10
                         spacing: 2
                         Text {
-                            text: sc.modelData[1]
+                            text: Tr.maybe(sc.modelData[1])
                             color: pane.theme.textPrimary
                             font.family: AequalynSettings.uiFont
                             font.pixelSize: 13
@@ -178,7 +179,7 @@ Flickable {
                         }
                         Text {
                             Layout.fillWidth: true
-                            text: sc.modelData[2]
+                            text: Tr.maybe(sc.modelData[2])
                             color: pane.theme.textMuted
                             font.family: AequalynSettings.uiFont
                             font.pixelSize: 11
@@ -256,14 +257,14 @@ Flickable {
                         Column {
                             anchors.verticalCenter: parent.verticalCenter
                             Text {
-                                text: modelData[1]
+                                text: Tr.maybe(modelData[1])
                                 color: pane.theme.textPrimary
                                 font.family: AequalynSettings.uiFont
                                 font.pixelSize: 12
                                 font.bold: true
                             }
                             Text {
-                                text: String(pane.theme[modelData[0]]).toUpperCase()
+                                text: Tr.maybe(String(pane.theme[modelData[0]]).toUpperCase())
                                 color: pane.theme.textMuted
                                 font.family: pane.font
                                 font.pixelSize: 10

@@ -2,6 +2,7 @@
 import QtQuick
 import ".."
 import "root:/style/Wheel.js" as Wheel
+import "root:/i18n"
 
 Item {
     id: root
@@ -108,7 +109,7 @@ Item {
             Text {
                 id: label
                 anchors.centerIn: parent
-                text: root.cur.title || ""
+                text: Tr.maybe(root.cur.title || "")
                 color: "#ffffff"
                 font.family: root.font
                 font.pixelSize: 12

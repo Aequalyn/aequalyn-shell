@@ -12,6 +12,7 @@ import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -196,7 +197,7 @@ Scope {
                                 }
 
                                 Text {
-                                    text: notifCard.modelData.appName || "Notification"
+                                    text: Tr.maybe(notifCard.modelData.appName || "Notification")
                                     color: root.theme.textMuted
                                     font.pixelSize: 11
                                     font.family: root.font
@@ -216,7 +217,7 @@ Scope {
 
                                     Text {
                                         anchors.centerIn: parent
-                                        text: "󰅖"
+                                        text: Tr.maybe("󰅖")
                                         color: closeHover.containsMouse ? root.theme.accentRed : root.theme.textMuted
                                         font.pixelSize: 12
                                         font.family: root.font
@@ -233,7 +234,7 @@ Scope {
                             }
 
                             Text {
-                                text: notifCard.modelData.summary
+                                text: Tr.maybe(notifCard.modelData.summary)
                                 color: root.theme.textPrimary
                                 font.pixelSize: 13
                                 font.family: root.font
@@ -249,7 +250,7 @@ Scope {
                                 visible: notifCard.modelData.body !== "" || notifCard.modelData.image !== ""
 
                                 Text {
-                                    text: notifCard.modelData.body
+                                    text: Tr.maybe(notifCard.modelData.body)
                                     color: root.theme.textSecondary
                                     font.pixelSize: 12
                                     font.family: root.font
@@ -306,7 +307,7 @@ Scope {
                                         Text {
                                             id: actionText
                                             anchors.centerIn: parent
-                                            text: actionBtn.modelData.text || ""
+                                            text: Tr.maybe(actionBtn.modelData.text || "")
                                             color: root.theme.accentPrimary
                                             font.pixelSize: 11
                                             font.family: root.font

@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtMultimedia
+import "root:/i18n"
 
 FocusScope {
     id: view
@@ -201,7 +202,7 @@ FocusScope {
                         id: tabCol
                         spacing: 6
                         Text {
-                            text: tabItem.modelData + (tabItem.index === 3 && view.playing + view.openApps.length ? "  " + (view.playing + view.openApps.length) : "")
+                            text: Tr.maybe(tabItem.modelData + (tabItem.index === 3 && view.playing + view.openApps.length ? "  " + (view.playing + view.openApps.length) : ""))
                             color: view.tab === tabItem.index ? view.c_text : view.c_muted
                             font.family: view.font
                             font.pixelSize: 24
@@ -227,20 +228,20 @@ FocusScope {
                     anchors.verticalCenter: parent.verticalCenter
                     readonly property var steps: ["\u{F008E}", "\u{F007A}", "\u{F007B}", "\u{F007C}", "\u{F007D}", "\u{F007E}",
                                                   "\u{F007F}", "\u{F0080}", "\u{F0081}", "\u{F0082}", "\u{F0079}"]
-                    text: view.batteryCharging ? "\u{F0084}" : steps[Math.max(0, Math.min(10, Math.round(view.batteryLevel / 10)))]
+                    text: Tr.maybe(view.batteryCharging ? "\u{F0084}" : steps[Math.max(0, Math.min(10, Math.round(view.batteryLevel / 10)))])
                     color: !view.batteryCharging && view.batteryLevel <= 15 ? "#e06c75" : view.c_text
                     font.family: "Symbols Nerd Font"
                     font.pixelSize: 26
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
-                    text: view.batteryLevel + "%"
+                    text: Tr.maybe(view.batteryLevel + "%")
                     color: view.c_text
                     font.family: view.font
                     font.pixelSize: 22
                 }
             }
-            Text { text: view.clock; color: view.c_text; font.family: view.font; font.pixelSize: 24 }
+            Text { text: Tr.maybe(view.clock); color: view.c_text; font.family: view.font; font.pixelSize: 24 }
         }
 
         // the page of the tab
@@ -298,7 +299,7 @@ FocusScope {
                             anchors.fill: parent
                             anchors.margins: 14
                             visible: !tile.modelData.art && coverIcon.status !== Image.Ready
-                            text: tile.modelData.name
+                            text: Tr.maybe(tile.modelData.name)
                             color: view.c_muted
                             font.family: view.font
                             font.pixelSize: 20
@@ -316,7 +317,7 @@ FocusScope {
                     }
                     Text {
                         anchors { left: cover.left; right: cover.right; top: cover.bottom; topMargin: 10 }
-                        text: tile.modelData.name
+                        text: Tr.maybe(tile.modelData.name)
                         color: tile.current ? view.c_text : view.c_muted
                         font.family: view.font
                         font.pixelSize: 15
@@ -400,7 +401,7 @@ FocusScope {
                         Text {
                             anchors.centerIn: parent
                             visible: !!atile.modelData.add || appIcon.status !== Image.Ready
-                            text: atile.modelData.add ? "+" : (atile.modelData.name || "?").charAt(0).toUpperCase()
+                            text: Tr.maybe(atile.modelData.add ? "+" : (atile.modelData.name || "?").charAt(0).toUpperCase())
                             color: atile.modelData.add ? view.c_accent : view.c_muted
                             font.family: view.font
                             font.pixelSize: abox.width * 0.35
@@ -409,7 +410,7 @@ FocusScope {
                     }
                     Text {
                         anchors { left: abox.left; right: abox.right; top: abox.bottom; topMargin: 10 }
-                        text: atile.modelData.name
+                        text: Tr.maybe(atile.modelData.name)
                         color: atile.current ? view.c_text : view.c_muted
                         font.family: view.font
                         font.pixelSize: 15
@@ -446,7 +447,7 @@ FocusScope {
                     anchors.margins: 28
                     spacing: 16
                     Text {
-                        text: "Pick apps for the Applications tab  ·  " + view.appIds.length + " / " + view.maxApps
+                        text: Tr.maybe("Pick apps for the Applications tab  ·  " + view.appIds.length + " / " + view.maxApps)
                         color: view.c_text; font.family: view.font; font.pixelSize: 22
                     }
                     ListView {
@@ -490,9 +491,9 @@ FocusScope {
                                     fillMode: Image.PreserveAspectFit
                                     asynchronous: true
                                 }
-                                Text { Layout.fillWidth: true; text: prow.modelData.name; color: view.c_text
+                                Text { Layout.fillWidth: true; text: Tr.maybe(prow.modelData.name); color: view.c_text
                                        font.family: view.font; font.pixelSize: 17; elide: Text.ElideRight }
-                                Text { text: prow.picked ? "\u{F012C}" : ""; color: view.c_accent
+                                Text { text: Tr.maybe(prow.picked ? "\u{F012C}" : ""); color: view.c_accent
                                        font.family: "Symbols Nerd Font"; font.pixelSize: 22 }
                             }
                             MouseArea { anchors.fill: parent; onClicked: { pickList.currentIndex = prow.index; view.toggleApp(prow.modelData.id) } }
@@ -541,13 +542,13 @@ FocusScope {
                         anchors.fill: parent
                         anchors.margins: 24
                         spacing: 24
-                        Text { text: row.app ? "\u{F0614}" : row.modelData.slot; color: view.c_accent
+                        Text { text: Tr.maybe(row.app ? "\u{F0614}" : row.modelData.slot); color: view.c_accent
                                font.family: row.app ? "Symbols Nerd Font" : view.font; font.pixelSize: 36; font.weight: Font.DemiBold
                                Layout.preferredWidth: 40; horizontalAlignment: Text.AlignHCenter }
                         Column {
                             Layout.fillWidth: true
                             spacing: 4
-                            Text { text: row.app ? (row.app.name || row.app.class) : row.game ? row.game.name : "Free"
+                            Text { text: Tr.maybe(row.app ? (row.app.name || row.app.class) : row.game ? row.game.name : "Free")
                                    color: row.app || row.game ? view.c_text : view.c_muted
                                    font.family: view.font; font.pixelSize: 22 }
                             Text { text: row.app || row.game ? view.btn("select") + "  show it      " + view.btn("close") + "  close it"
@@ -574,7 +575,7 @@ FocusScope {
                 Text {
                     id: termTitle
                     x: 18; y: 12
-                    text: "Terminal  ·  exit, or " + (view.pad ? view.btn("console") : "Super + Tab") + ", to close it"
+                    text: Tr.maybe("Terminal  ·  exit, or " + (view.pad ? view.btn("console") : "Super + Tab") + ", to close it")
                     color: view.c_muted; font.family: view.font; font.pixelSize: 14
                 }
                 Item {
@@ -614,19 +615,19 @@ FocusScope {
                         anchors.fill: parent
                         anchors.leftMargin: 22; anchors.rightMargin: 22
                         spacing: 18
-                        Text { text: srow.modelData.icon; color: view.c_accent; font.pixelSize: 26; font.family: "Symbols Nerd Font"
+                        Text { text: Tr.maybe(srow.modelData.icon); color: view.c_accent; font.pixelSize: 26; font.family: "Symbols Nerd Font"
                                Layout.preferredWidth: 32; horizontalAlignment: Text.AlignHCenter }
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: srow.modelData.name; color: view.c_text; font.family: view.font; font.pixelSize: 19 }
+                            Text { text: Tr.maybe(srow.modelData.name); color: view.c_text; font.family: view.font; font.pixelSize: 19 }
                             Text { readonly property string about: srow.modelData.action === "screen"
                                        ? (view.screenName ? "Now on " + view.screenName + ": A for the next one" : "The first screen")
                                        : srow.modelData.action === "mirror" ? (view.mirror ? "On: A turns it off" : "Off: A turns it on")
                                        : srow.modelData.action === "split" ? (view.split ? "On: the games here, the apps on the other screen (two screens)"
                                                                                          : "Off: the apps show where the games do")
                                        : (srow.modelData.about || "")
-                                   visible: about !== ""; text: about; color: view.c_muted
+                                   visible: about !== ""; text: Tr.maybe(about); color: view.c_muted
                                    font.family: view.font; font.pixelSize: 13 }
                         }
                     }
@@ -657,18 +658,18 @@ FocusScope {
                     Rectangle {
                         width: Math.max(30, hint.implicitWidth + 16); height: 30; radius: 15
                         color: Qt.rgba(view.c_text.r, view.c_text.g, view.c_text.b, 0.12)
-                        Text { id: hint; anchors.centerIn: parent; text: modelData[0]; color: view.c_text
+                        Text { id: hint; anchors.centerIn: parent; text: Tr.maybe(modelData[0]); color: view.c_text
                                // a PlayStation's shapes read at the size of a letter only when larger
                                font.family: view.font; font.pixelSize: /^[\u2715\u25CB\u25A1\u25B3]$/.test(modelData[0]) ? 17 : 13
                                font.weight: Font.DemiBold }
                     }
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: modelData[1]; color: view.c_muted
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: Tr.maybe(modelData[1]); color: view.c_muted
                            font.family: view.font; font.pixelSize: 15 }
                 }
             }
             }
             Item { Layout.fillWidth: true }
-            Text { text: view.message; color: view.c_accent; font.family: view.font; font.pixelSize: 15 }
+            Text { text: Tr.maybe(view.message); color: view.c_accent; font.family: view.font; font.pixelSize: 15 }
         }
     }
 }

@@ -7,6 +7,7 @@ import Quickshell.Wayland
 import "root:/plugins/appLauncher"
 import "root:/style/backdrop"
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -122,7 +123,7 @@ Scope {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: "\u{F0BE0}  Default apps"
+                            text: Tr.maybe("\u{F0BE0}  Default apps")
                             color: root.theme.accentPrimary
                             font.pixelSize: 14
                             font.bold: true
@@ -130,7 +131,7 @@ Scope {
                             Layout.fillWidth: true
                         }
                         Text {
-                            text: "Choose what opens each category"
+                            text: Tr.maybe("Choose what opens each category")
                             color: root.theme.textMuted
                             font.pixelSize: 11
                             font.family: root.font
@@ -173,7 +174,7 @@ Scope {
                                             anchors.fill: parent
                                             anchors.leftMargin: 12
                                             verticalAlignment: Text.AlignVCenter
-                                            text: modelData.label
+                                            text: Tr.maybe(modelData.label)
                                             color: modelData.key === root.activeCategory
                                                 ? root.theme.textPrimary : root.theme.textSecondary
                                             font.pixelSize: 12
@@ -205,7 +206,7 @@ Scope {
                                 spacing: 10
 
                                 Text {
-                                    text: root.activeMeta ? root.activeMeta.label : "Apps"
+                                    text: Tr.maybe(root.activeMeta ? root.activeMeta.label : "Apps")
                                     color: root.theme.textPrimary
                                     font.pixelSize: 16
                                     font.bold: true
@@ -213,14 +214,14 @@ Scope {
                                 }
                                 Text {
                                     Layout.fillWidth: true
-                                    text: root.activeMeta ? root.activeMeta.hint : ""
+                                    text: Tr.maybe(root.activeMeta ? root.activeMeta.hint : "")
                                     color: root.theme.textMuted
                                     font.pixelSize: 11
                                     font.family: root.font
                                     wrapMode: Text.WordWrap
                                 }
                                 Text {
-                                    text: "Current default: " + (root.activeChoices.find(a => a.key === (apps.current[root.activeCategory] || ""))?.label || "Not set")
+                                    text: Tr.maybe("Current default: " + (root.activeChoices.find(a => a.key === (apps.current[root.activeCategory] || ""))?.label || "Not set"))
                                     color: root.theme.textSecondary
                                     font.pixelSize: 11
                                     font.family: root.font
@@ -255,7 +256,7 @@ Scope {
                                                 Text {
                                                     id: optionLabel
                                                     anchors.centerIn: parent
-                                                    text: modelData.label
+                                                    text: Tr.maybe(modelData.label)
                                                     color: selected || keyboardSelected ? root.theme.textPrimary : root.theme.textSecondary
                                                     font.pixelSize: 11
                                                     font.family: root.font
@@ -274,7 +275,7 @@ Scope {
 
                                 Text {
                                     visible: root.activeCategory === "aiTool" && apps.choices("aiTool").length <= 1
-                                    text: "Install an agent in Settings → AI tools, then reopen this chooser."
+                                    text: Tr.maybe("Install an agent in Settings → AI tools, then reopen this chooser.")
                                     color: root.theme.textMuted
                                     font.pixelSize: 10
                                     font.family: root.font
@@ -286,7 +287,7 @@ Scope {
 
                     Text {
                         Layout.fillWidth: true
-                        text: "Esc closes · Super + B opens your default browser · Super + E opens your default file manager"
+                        text: Tr.maybe("Esc closes · Super + B opens your default browser · Super + E opens your default file manager")
                         color: root.theme.textMuted
                         font.pixelSize: 10
                         font.family: root.font

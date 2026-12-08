@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell.Io
+import "root:/i18n"
 
 // search field for the add-app popup.
 //
@@ -102,7 +103,7 @@ Item {
     textFormat: Text.PlainText
     x: -field.shift
     anchors.verticalCenter: parent.verticalCenter
-    text: field.text
+    text: Tr.maybe(field.text)
     color: field.color
     font.family: field.fontFamily
     font.pixelSize: field.fontPixelSize

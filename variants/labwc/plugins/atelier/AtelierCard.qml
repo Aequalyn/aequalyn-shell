@@ -6,6 +6,7 @@ import QtQuick.Effects
 import "../../style/Paint.js" as Paint
 import "../../style/BarLooks.js" as BarLooks
 import "root:/settings"
+import "root:/i18n"
 
 Item {
     id: card
@@ -111,7 +112,7 @@ Item {
             Text {
                 anchors.centerIn: parent
                 visible: !card.hasImage && !card.item.palette
-                text: "󰋩"
+                text: Tr.maybe("󰋩")
                 color: card.theme.textMuted
                 font.family: card.font
                 font.pixelSize: 26
@@ -176,7 +177,7 @@ Item {
                 spacing: 6
                 Text {
                     width: parent.width - swatches.width - 6
-                    text: card.item.title || ""
+                    text: Tr.maybe(card.item.title || "")
                     color: "#ffffff"
                     font.family: card.font
                     font.pixelSize: 12
@@ -203,7 +204,7 @@ Item {
             Text {
                 width: parent.width
                 visible: (card.item.subtitle || "") !== ""
-                text: card.item.subtitle || ""
+                text: Tr.maybe(card.item.subtitle || "")
                 color: Qt.rgba(1, 1, 1, 0.72)
                 font.family: card.font
                 font.pixelSize: 10
@@ -224,7 +225,7 @@ Item {
                 Text {
                     id: badgeText
                     anchors.centerIn: parent
-                    text: card.item.badge || ""
+                    text: Tr.maybe(card.item.badge || "")
                     color: "#ffffff"
                     font.family: card.font
                     font.pixelSize: 9
@@ -241,7 +242,7 @@ Item {
             color: card.theme.accentGreen
             Text {
                 anchors.centerIn: parent
-                text: "󰄬"
+                text: Tr.maybe("󰄬")
                 color: card.theme.bgBase
                 font.family: card.font
                 font.pixelSize: 12

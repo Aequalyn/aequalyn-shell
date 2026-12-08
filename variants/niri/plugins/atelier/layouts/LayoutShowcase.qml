@@ -22,6 +22,7 @@ import "root:/settings"
 import ".."
 import "../../../style/Paint.js" as Paint
 import "root:/style/Wheel.js" as Wheel
+import "root:/i18n"
 
 Item {
     id: root
@@ -293,8 +294,8 @@ Item {
             id: chipRow
             anchors.centerIn: parent
             spacing: 6
-            Text { text: chip.glyph; color: root.theme.accentPrimary; font.family: root.font; font.pixelSize: 12 }
-            Text { text: chip.label; color: root.theme.textSecondary; font.family: root.font; font.pixelSize: 11 }
+            Text { text: Tr.maybe(chip.glyph); color: root.theme.accentPrimary; font.family: root.font; font.pixelSize: 12 }
+            Text { text: Tr.maybe(chip.label); color: root.theme.textSecondary; font.family: root.font; font.pixelSize: 11 }
         }
         MouseArea { id: chipArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: chip.clicked() }
     }
@@ -352,8 +353,8 @@ Item {
                     border.width: 2; border.color: card.pal.accentPrimary || "#88c0d0"
                     Column {
                         x: 8; y: 6; spacing: 2
-                        Text { text: "❯ ls"; color: card.pal.accentPrimary || "#88c0d0"; font.family: root.font; font.pixelSize: Math.max(8, card.height / 26) }
-                        Text { text: "themes  walls"; color: card.pal.accentGreen || "#a3be8c"; font.family: root.font; font.pixelSize: Math.max(8, card.height / 26) }
+                        Text { text: Tr.maybe("❯ ls"); color: card.pal.accentPrimary || "#88c0d0"; font.family: root.font; font.pixelSize: Math.max(8, card.height / 26) }
+                        Text { text: Tr.maybe("themes  walls"); color: card.pal.accentGreen || "#a3be8c"; font.family: root.font; font.pixelSize: Math.max(8, card.height / 26) }
                     }
                 }
                 Rectangle {
@@ -453,7 +454,7 @@ Item {
                     required property var modelData
                     height: 18; width: badgeText.implicitWidth + 12; radius: 9
                     color: Qt.rgba(0, 0, 0, 0.6)
-                    Text { id: badgeText; anchors.centerIn: parent; text: parent.modelData; color: parent.modelData === "★" ? "#f9e2af" : "#ffffff"; font.family: root.font; font.pixelSize: 10 }
+                    Text { id: badgeText; anchors.centerIn: parent; text: Tr.maybe(parent.modelData); color: parent.modelData === "★" ? "#f9e2af" : "#ffffff"; font.family: root.font; font.pixelSize: 10 }
                 }
             }
         }

@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import "root:/plugins/clipscape"
 import "root:/plugins/clipscape/qml/js/Clips.js" as Clips
+import "root:/i18n"
 
 Rectangle {
     required property var bar
@@ -40,7 +41,7 @@ Rectangle {
 
     Text {
         anchors.centerIn: parent
-        text: button.label
+        text: Tr.maybe(button.label)
         color: bar.inked(ink, bar.theme.accentPrimary)
         font.pixelSize: 13
         font.family: bar.iconFont

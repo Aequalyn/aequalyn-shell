@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import "controls"
 import  "../../style/Style.js" as Style
 import "root:/settings"
+import "root:/i18n"
 
 ColumnLayout {
     id: ed
@@ -73,7 +74,7 @@ ColumnLayout {
         visible: ed.current && ed.current[2] !== null
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
-        text: ed.current && ed.current[2] ? (ed.current[2].abouts[ed.look[ed.part]] || "") : ""
+        text: Tr.maybe(ed.current && ed.current[2] ? (ed.current[2].abouts[ed.look[ed.part]] || "") : "")
         color: ed.theme.textMuted
         font.family: AequalynSettings.uiFont
         font.pixelSize: 11

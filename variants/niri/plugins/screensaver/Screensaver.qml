@@ -9,6 +9,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import "root:/plugins/kit"
 import "Scenes.js" as Scenes
+import "root:/i18n"
 
 Scope {
     id: root
@@ -116,7 +117,7 @@ Scope {
                     anchors { right: parent.right; bottom: parent.bottom; margins: 40 }
                     property date now: new Date()
                     Timer { interval: 10000; running: parent.visible; repeat: true; triggeredOnStart: true; onTriggered: parent.now = new Date() }
-                    text: Qt.formatTime(now, "hh:mm")
+                    text: Tr.maybe(Qt.formatTime(now, "hh:mm"))
                     color: root.pal.ink; opacity: 0.6
                     font.family: "Aequalyn"; font.pixelSize: 36
                 }

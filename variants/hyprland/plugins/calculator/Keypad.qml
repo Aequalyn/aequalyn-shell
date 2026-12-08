@@ -5,6 +5,7 @@
 // or does something (`act`), which the calculator answers through `acted`.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
 Item {
     id: pad
@@ -113,7 +114,7 @@ Item {
                     anchors.top: parent.top
                     anchors.topMargin: 3
                     anchors.horizontalCenter: parent.horizontalCenter
-                    text: key.k.s ? key.k.s.l : ""
+                    text: Tr.maybe(key.k.s ? key.k.s.l : "")
                     textFormat: Text.PlainText
                     color: pad.second ? pad.kp.c_accent : pad.kp.tint(pad.kp.c_accent, 0.6)
                     font.family: pad.kp.font
@@ -123,7 +124,7 @@ Item {
                 Text {
                     anchors.centerIn: parent
                     anchors.verticalCenterOffset: key.k.s ? 5 : 0
-                    text: key.k.l
+                    text: Tr.maybe(key.k.l)
                     textFormat: Text.PlainText
                     opacity: pad.second && key.k.s ? 0.45 : 1
                     color: key.k.kind === "go" ? pad.kp.c_bg

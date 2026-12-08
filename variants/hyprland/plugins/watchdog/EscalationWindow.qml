@@ -17,6 +17,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
 import "root:/style/backdrop"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -52,7 +53,7 @@ Scope {
             anchors.centerIn: parent
             spacing: 6
             Text {
-                text: btn.text
+                text: Tr.maybe(btn.text)
                 color: primary ? root.theme.accentPrimary : root.theme.textPrimary
                 font.pixelSize: 12
                 font.bold: primary
@@ -176,7 +177,7 @@ Scope {
                     Text {
                         visible: root.request !== null && root.request.about !== ""
                         Layout.fillWidth: true
-                        text: root.request ? root.request.about : ""
+                        text: Tr.maybe(root.request ? root.request.about : "")
                         color: root.theme.textMuted
                         font.pixelSize: 11
                         font.family: root.font
@@ -203,7 +204,7 @@ Scope {
                             Text {
                                 id: cmdText
                                 width: parent.width
-                                text: root.request ? root.request.command : ""
+                                text: Tr.maybe(root.request ? root.request.command : "")
                                 color: root.theme.textPrimary
                                 font.pixelSize: 12
                                 font.family: root.font
@@ -215,7 +216,7 @@ Scope {
                     Text {
                         visible: root.request !== null && root.request.actionLabel !== ""
                         Layout.fillWidth: true
-                        text: root.request ? "for: " + root.request.actionLabel : ""
+                        text: Tr.maybe(root.request ? "for: " + root.request.actionLabel : "")
                         color: root.theme.textMuted
                         font.pixelSize: 11
                         font.family: root.font
@@ -225,7 +226,7 @@ Scope {
                     Text {
                         visible: root.request !== null && root.request.allowed
                         Layout.fillWidth: true
-                        text: "You allowed this action before. Only the password is asked for again."
+                        text: Tr.maybe("You allowed this action before. Only the password is asked for again.")
                         color: root.theme.textMuted
                         font.pixelSize: 11
                         font.family: root.font

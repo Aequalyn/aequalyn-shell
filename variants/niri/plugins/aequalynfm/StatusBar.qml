@@ -1,6 +1,7 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
 import "root:/settings"
+import "root:/i18n"
 
 // the pane's foot: how many things, what is selected, room left on the drive,
 // and every copy or move still running, each with a way to stop it
@@ -117,7 +118,7 @@ Item {
 
                     Text {
                         anchors.centerIn: parent
-                        text: "\u{F0156}"
+                        text: Tr.maybe("\u{F0156}")
                         color: Theme.text
                         font.family: AequalynSettings.monoFont
                         font.pixelSize: Theme.dp(14)

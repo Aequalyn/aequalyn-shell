@@ -1,4 +1,5 @@
 import QtQuick
+import "root:/i18n"
 
 // one line text field. typing only, not a TextInput, so no clipboard at all.
 // enter or clicking away = done
@@ -35,7 +36,7 @@ Item {
         anchors.verticalCenter: parent.verticalCenter
         // keep the caret visible when the text is long
         x: Math.min(0, field.width - 6 - before.advanceWidth)
-        text: field.text
+        text: Tr.maybe(field.text)
         color: field.color
         font.family: field.ui ? field.ui.fontName : ""
         font.pixelSize: field.ui ? field.ui.fs(12) : 12

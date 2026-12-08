@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import "root:/settings"
 import "../../../style/BarLooks.js" as BarLooks
+import "root:/i18n"
 
 // The button on the bar that opens these settings. Its look and its two other
 // clicks come from the Bar -> Bar button group: icon or text, next shape, next
@@ -40,7 +41,7 @@ Rectangle {
   Text {
     id: row
     anchors.centerIn: parent
-    text: btn.label
+    text: Tr.maybe(btn.label)
     color: bar.inked(btn.ink, bar.theme.accentPrimary)
     font.pixelSize: 14
     font.family: bar.iconFont

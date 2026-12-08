@@ -10,6 +10,7 @@ import "root:/settings"
 import  "../../style/Style.js" as Style
 import  "../../style/BarLooks.js" as BarLooks
 import  "../../style/Colors.js" as Colors
+import "root:/i18n"
 
 Flickable {
     id: pane
@@ -282,7 +283,7 @@ Flickable {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: 7
             anchors.horizontalCenter: parent.horizontalCenter
-            text: tile.label
+            text: Tr.maybe(tile.label)
             color: tile.selected ? pane.theme.textPrimary : pane.theme.textSecondary
             font.family: AequalynSettings.uiFont
             font.pixelSize: 11

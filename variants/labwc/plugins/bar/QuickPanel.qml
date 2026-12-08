@@ -24,6 +24,7 @@ import "root:/plugins/idleInhibitor"
 import "root:/plugins/notifications"
 import "root:/plugins/bar/quick"
 import "root:/plugins/kit"
+import "root:/i18n"
 
 QuickPopup {
     id: panel
@@ -123,14 +124,14 @@ QuickPopup {
             Layout.fillWidth: true
             spacing: 0
             Text {
-                text: Qt.formatDateTime(panel.now, AequalynSettings.use24h ? "HH:mm" : "h:mm AP")
+                text: Tr.maybe(Qt.formatDateTime(panel.now, AequalynSettings.use24h ? "HH:mm" : "h:mm AP"))
                 color: panel.theme.textPrimary
                 font.family: panel.mono
                 font.pixelSize: 24
                 font.weight: Font.Medium
             }
             Text {
-                text: Qt.formatDateTime(panel.now, "dddd d MMMM")
+                text: Tr.maybe(Qt.formatDateTime(panel.now, "dddd d MMMM"))
                 color: panel.theme.textMuted
                 font.family: panel.sans
                 font.pixelSize: 11
@@ -282,7 +283,7 @@ QuickPopup {
                 clip: true
                 Text {
                     anchors.centerIn: parent
-                    text: "\u{F075A}"
+                    text: Tr.maybe("\u{F075A}")
                     color: panel.theme.accentPrimary
                     font.family: panel.mono
                     font.pixelSize: 18
@@ -299,7 +300,7 @@ QuickPopup {
                 Layout.fillWidth: true
                 spacing: 0
                 Text {
-                    text: panel.player ? (panel.player.trackTitle || "Playing") : ""
+                    text: Tr.maybe(panel.player ? (panel.player.trackTitle || "Playing") : "")
                     color: panel.theme.textPrimary
                     font.family: panel.sans
                     font.pixelSize: 12
@@ -307,7 +308,7 @@ QuickPopup {
                     Layout.fillWidth: true
                 }
                 Text {
-                    text: panel.player ? (panel.player.trackArtist || panel.player.identity || "") : ""
+                    text: Tr.maybe(panel.player ? (panel.player.trackArtist || panel.player.identity || "") : "")
                     color: panel.theme.textMuted
                     font.family: panel.sans
                     font.pixelSize: 11

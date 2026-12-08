@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import QtQuick.Controls
+import "root:/i18n"
 
 // Power: a click opens the power menu; the click you choose (Bar page, a right click
 // unless you change it), its quick panel. Not on the bar while the power menu is off.
@@ -20,7 +21,7 @@ Rectangle {
   color: powerHover.containsMouse || quick.visible ? bar.theme.bgSelected : bar.chipColor
   Text {
     anchors.centerIn: parent
-    text: "󰐥"
+    text: Tr.maybe("󰐥")
     color: powerHover.containsMouse ? bar.theme.accentRed : bar.inked(ink, bar.theme.textPrimary)
     font.pixelSize: 14
     font.family: bar.iconFont

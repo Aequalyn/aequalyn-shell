@@ -3,6 +3,7 @@
 // rendering monitor tiles and handling drag/layout interactions before apply.
 
 import QtQuick
+import "root:/i18n"
 
 Item {
   id: canvas
@@ -154,7 +155,7 @@ Item {
 
     Text {
       anchors { top: parent.top; left: parent.left; topMargin: 6; leftMargin: 10 }
-      text: "Not in arrangement"
+      text: Tr.maybe("Not in arrangement")
       color: canvas.theme.textMuted
       font { pixelSize: 10; family: canvas.font }
     }

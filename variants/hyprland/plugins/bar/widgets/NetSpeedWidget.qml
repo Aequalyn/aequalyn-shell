@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "root:/plugins/kit"
+import "root:/i18n"
 
 // Network speed: what comes in and goes out right now. Any click but the middle one
 // opens its quick panel. Not on the bar while its plugin is off.
@@ -25,7 +26,7 @@ Rectangle {
     color: bar.inked(ink, bar.theme.textPrimary)
     font.pixelSize: bar.vertical ? 9 : 12
     font.family: bar.font
-    text: bar.vertical ? full.replace(/ +/, "\n") : full
+    text: Tr.maybe(bar.vertical ? full.replace(/ +/, "\n") : full)
     width: bar.vertical ? bar.chipAcross - 4 : implicitWidth
     wrapMode: bar.vertical ? Text.WrapAnywhere : Text.NoWrap
     horizontalAlignment: Text.AlignHCenter

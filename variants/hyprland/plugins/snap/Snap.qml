@@ -11,6 +11,7 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import "root:/settings"
 import "root:/plugins/atelier"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -697,7 +698,7 @@ Scope {
 
                         Text {
                             anchors.left: parent.left
-                            text: root.selectedPreset ? root.selectedPreset.name : "Snap layouts"
+                            text: Tr.maybe(root.selectedPreset ? root.selectedPreset.name : "Snap layouts")
                             color: root.c_accent
                             font.family: root.font
                             font.pixelSize: 12
@@ -707,7 +708,7 @@ Scope {
                         Text {
                             anchors.right: parent.right
                             visible: root.selectedPreset !== null
-                            text: "‹ Back"
+                            text: Tr.maybe("‹ Back")
                             color: root.c_muted
                             font.family: root.font
                             font.pixelSize: 10
@@ -739,7 +740,7 @@ Scope {
                             Text {
                                 id: freeLabel
                                 anchors.centerIn: parent
-                                text: "Free"
+                                text: Tr.maybe("Free")
                                 color: root.lastSnap ? root.c_accent : root.c_text
                                 font.family: root.font
                                 font.pixelSize: 11
@@ -827,7 +828,7 @@ Scope {
 
                                 Text {
                                     anchors.centerIn: parent
-                                    text: String(index + 1)
+                                    text: Tr.maybe(String(index + 1))
                                     color: root.c_text
                                     font.family: root.font
                                     font.pixelSize: 18
@@ -846,7 +847,7 @@ Scope {
 
                     Text {
                         width: parent.width
-                        text: root.selectedPreset ? "Click the area you want." : "Choose a layout, then an area."
+                        text: Tr.maybe(root.selectedPreset ? "Click the area you want." : "Choose a layout, then an area.")
                         color: root.c_muted
                         font.family: root.font
                         font.pixelSize: 10

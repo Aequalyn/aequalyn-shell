@@ -3,6 +3,7 @@ import Quickshell
 import QtQuick.Layouts
 import QtQuick.Controls
 import "root:/plugins/bluetooth"
+import "root:/i18n"
 
 // Bluetooth pill: icon only, plus a dot when a device is connected. A left click opens
 // the Bluetooth popup (like the Wi-Fi one): on / off, a scan, the devices it remembers
@@ -24,7 +25,7 @@ Rectangle {
 
   Text {
     anchors.centerIn: parent
-    text: "󰂯"
+    text: Tr.maybe("󰂯")
     color: BluetoothService.powered ? bar.inked(ink, bar.theme.accentCyan) : bar.theme.textMuted
     font.pixelSize: 14
     font.family: bar.iconFont

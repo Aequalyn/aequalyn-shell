@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 ColumnLayout {
     id: row
@@ -19,7 +20,7 @@ ColumnLayout {
 
     Text {
         visible: row.label !== ""
-        text: row.label
+        text: Tr.maybe(row.label)
         color: row.theme ? row.theme.textSecondary : "white"
         font.family: AequalynSettings.uiFont
         font.pixelSize: 12

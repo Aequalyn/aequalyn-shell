@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import QtQuick.Controls
+import "root:/i18n"
 
 Rectangle {
   // the bar this widget sits in: theme, font, shared state and actions (Bar.qml)
@@ -17,7 +18,7 @@ Rectangle {
   color: shotHover.containsMouse || quick.visible ? bar.theme.bgSelected : bar.chipColor
   Text {
     anchors.centerIn: parent
-    text: "󰹑"
+    text: Tr.maybe("󰹑")
     color: bar.inked(ink, bar.theme.textPrimary)
     font.pixelSize: 14
     font.family: bar.iconFont

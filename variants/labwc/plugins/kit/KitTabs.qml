@@ -5,6 +5,7 @@
 // than the panel scrolls sideways and keeps the chosen tab in sight.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
 Rectangle {
     id: tabs
@@ -78,7 +79,7 @@ Rectangle {
                     Text {
                         id: label
                         anchors.centerIn: parent
-                        text: tabs.labelAt(opt.index)
+                        text: Tr.maybe(tabs.labelAt(opt.index))
                         color: opt.on ? tabs.c_ink : tabs.c_text
                         opacity: opt.on ? 1 : 0.8
                         font.family: tabs.font

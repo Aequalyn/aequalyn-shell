@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/kit"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -31,13 +32,13 @@ QuickPopup {
                 required property var modelData
                 spacing: 2
                 Text {
-                    text: modelData.glyph + "  " + modelData.name
+                    text: Tr.maybe(modelData.glyph + "  " + modelData.name)
                     color: modelData.key === "down" ? Quick.theme.accentPrimary : Quick.theme.accentGreen
                     font.family: Quick.mono
                     font.pixelSize: 11
                 }
                 Text {
-                    text: q.svc ? q.svc.human(q.svc[modelData.key]) : ""
+                    text: Tr.maybe(q.svc ? q.svc.human(q.svc[modelData.key]) : "")
                     color: Quick.theme.textPrimary
                     font.family: Quick.mono
                     font.pixelSize: 20
@@ -82,7 +83,7 @@ QuickPopup {
         }
         Text {
             Layout.fillWidth: true
-            text: "The last minute"
+            text: Tr.maybe("The last minute")
             color: Quick.theme.textMuted
             font.family: Quick.sans
             font.pixelSize: 10
@@ -93,7 +94,7 @@ QuickPopup {
         visible: !!q.svc
         Text {
             Layout.fillWidth: true
-            text: q.svc ? "Since the computer started: " + q.svc.total(q.svc.received) + " in, " + q.svc.total(q.svc.sent) + " out" : ""
+            text: Tr.maybe(q.svc ? "Since the computer started: " + q.svc.total(q.svc.received) + " in, " + q.svc.total(q.svc.sent) + " out" : "")
             color: Quick.theme.textSecondary
             font.family: Quick.sans
             font.pixelSize: 11

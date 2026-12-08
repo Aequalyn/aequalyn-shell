@@ -7,6 +7,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
   id: root
@@ -85,7 +86,7 @@ Scope {
 
       Text {
         anchors.centerIn: parent
-        text: CaffeineService.active ? "" : ""
+        text: Tr.maybe(CaffeineService.active ? "" : "")
         color: CaffeineService.active ? root.cOrange : root.cMuted
         font.pixelSize: 16
         font.family: root.font

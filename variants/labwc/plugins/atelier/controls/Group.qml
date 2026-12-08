@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 Rectangle {
     id: group
@@ -34,7 +35,7 @@ Rectangle {
                 color: group.theme.bgSelected
                 Text {
                     anchors.centerIn: parent
-                    text: group.icon
+                    text: Tr.maybe(group.icon)
                     color: group.theme.accentPrimary
                     font.family: group.font
                     font.pixelSize: 15
@@ -44,7 +45,7 @@ Rectangle {
                 Layout.fillWidth: true
                 spacing: 1
                 Text {
-                    text: group.title
+                    text: Tr.maybe(group.title)
                     color: group.theme.textPrimary
                     font.family: AequalynSettings.uiFont
                     font.pixelSize: 14
@@ -52,7 +53,7 @@ Rectangle {
                 }
                 Text {
                     visible: group.sub !== ""
-                    text: group.sub
+                    text: Tr.maybe(group.sub)
                     color: group.theme.textMuted
                     font.family: AequalynSettings.uiFont
                     font.pixelSize: 12

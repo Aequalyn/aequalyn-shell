@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/wifi"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -43,7 +44,7 @@ QuickPopup {
         visible: !!q.asking
         Text {
             Layout.fillWidth: true
-            text: q.asking ? "Password for " + q.asking.name : ""
+            text: Tr.maybe(q.asking ? "Password for " + q.asking.name : "")
             color: Quick.theme.textPrimary
             font.family: Quick.mono
             font.pixelSize: 12
@@ -120,7 +121,7 @@ QuickPopup {
     Text {
         visible: WifiService.wifiEnabled && q.list.length === 0
         Layout.fillWidth: true
-        text: WifiService.scanning ? "Looking for networks…" : "No networks around."
+        text: Tr.maybe(WifiService.scanning ? "Looking for networks…" : "No networks around.")
         color: Quick.theme.textMuted
         font.family: Quick.mono
         font.pixelSize: 11

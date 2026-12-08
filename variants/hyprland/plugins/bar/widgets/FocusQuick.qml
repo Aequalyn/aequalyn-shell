@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/kit"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -22,7 +23,7 @@ QuickPopup {
         visible: q.on
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: q.on ? q.svc.left + " min left" : ""
+            text: Tr.maybe(q.on ? q.svc.left + " min left" : "")
             color: Quick.theme.textPrimary
             font.family: Quick.mono
             font.pixelSize: 32
@@ -30,7 +31,7 @@ QuickPopup {
         }
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: "Messages that come meanwhile wait in the corner."
+            text: Tr.maybe("Messages that come meanwhile wait in the corner.")
             color: Quick.theme.textMuted
             font.family: Quick.sans
             font.pixelSize: 11

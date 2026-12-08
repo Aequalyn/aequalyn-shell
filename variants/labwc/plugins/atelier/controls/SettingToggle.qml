@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 RowLayout {
     id: toggle
@@ -23,7 +24,7 @@ RowLayout {
         Layout.fillWidth: true
         spacing: 2
         Text {
-            text: toggle.label
+            text: Tr.maybe(toggle.label)
             color: toggle.theme ? toggle.theme.textPrimary : "white"
             font.family: AequalynSettings.uiFont
             font.pixelSize: 13
@@ -32,7 +33,7 @@ RowLayout {
         }
         Text {
             visible: toggle.sublabel !== ""
-            text: toggle.sublabel
+            text: Tr.maybe(toggle.sublabel)
             color: toggle.theme ? toggle.theme.textMuted : "white"
             opacity: 0.55
             font.family: AequalynSettings.uiFont

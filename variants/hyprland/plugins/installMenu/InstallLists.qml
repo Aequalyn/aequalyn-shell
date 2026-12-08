@@ -11,6 +11,7 @@ import "InstallOptions.js" as Options
 import "../store/AppIcons.js" as Icons
 import "../store/AppMeta.js" as Meta
 import "root:/settings"
+import "root:/i18n"
 
 pragma ComponentBehavior: Bound
 
@@ -175,7 +176,7 @@ Item {
                 spacing: 6
                 Text {
                     Layout.fillWidth: true
-                    text: "\u{F03A}  Categories"
+                    text: Tr.maybe("\u{F03A}  Categories")
                     color: lists.cAccent
                     font.family: lists.mono
                     font.pixelSize: 12
@@ -184,7 +185,7 @@ Item {
                 Text {
                     Layout.fillWidth: true
                     Layout.bottomMargin: 2
-                    text: lists.categoryRows.length + " groups · ← → change list"
+                    text: Tr.maybe(lists.categoryRows.length + " groups · ← → change list")
                     color: lists.cMuted
                     font.family: lists.mono
                     font.pixelSize: 10
@@ -228,14 +229,14 @@ Item {
                                 Text {
                                     Layout.preferredWidth: 22
                                     horizontalAlignment: Text.AlignHCenter
-                                    text: catRow.modelData.icon || ""
+                                    text: Tr.maybe(catRow.modelData.icon || "")
                                     color: catRow.active ? lists.cAccent : lists.cText2
                                     font.family: lists.mono
                                     font.pixelSize: 16
                                 }
                                 Text {
                                     Layout.fillWidth: true
-                                    text: catRow.modelData.label || ""
+                                    text: Tr.maybe(catRow.modelData.label || "")
                                     color: catRow.active ? lists.cText : lists.cText2
                                     font.family: lists.sans
                                     font.pixelSize: 12
@@ -243,7 +244,7 @@ Item {
                                     elide: Text.ElideRight
                                 }
                                 Text {
-                                    text: String(catRow.modelData.count)
+                                    text: Tr.maybe(String(catRow.modelData.count))
                                     color: lists.cMuted
                                     font.family: lists.mono
                                     font.pixelSize: 10
@@ -276,7 +277,7 @@ Item {
                 spacing: 6
                 Text {
                     Layout.fillWidth: true
-                    text: lists.mode === "remove" ? "\u{F1F8}  Remove options" : "\u{F067}  Install options"
+                    text: Tr.maybe(lists.mode === "remove" ? "\u{F1F8}  Remove options" : "\u{F067}  Install options")
                     color: lists.cAccent
                     font.family: lists.mono
                     font.pixelSize: 12
@@ -339,7 +340,7 @@ Item {
                                         color: lists.tint(lists.cAccent, optRow.active ? 0.22 : 0.12)
                                         Text {
                                             anchors.centerIn: parent
-                                            text: optRow.modelData.icon || ""
+                                            text: Tr.maybe(optRow.modelData.icon || "")
                                             color: lists.cAccent
                                             font.family: lists.mono
                                             font.pixelSize: 14
@@ -361,7 +362,7 @@ Item {
                                     spacing: 0
                                     Text {
                                         Layout.fillWidth: true
-                                        text: optRow.modelData.title || ""
+                                        text: Tr.maybe(optRow.modelData.title || "")
                                         color: optRow.active ? lists.cText : lists.cText2
                                         font.family: lists.sans
                                         font.pixelSize: 12
@@ -370,7 +371,7 @@ Item {
                                     }
                                     Text {
                                         Layout.fillWidth: true
-                                        text: optRow.modelData.sub || ""
+                                        text: Tr.maybe(optRow.modelData.sub || "")
                                         color: lists.cMuted
                                         font.family: lists.mono
                                         font.pixelSize: 10
@@ -380,7 +381,7 @@ Item {
                                 Text {
                                     visible: (optRow.modelData.hint || "") !== ""
                                     Layout.maximumWidth: 180
-                                    text: optRow.modelData.hint || ""
+                                    text: Tr.maybe(optRow.modelData.hint || "")
                                     color: lists.cMuted
                                     font.family: lists.sans
                                     font.pixelSize: 10

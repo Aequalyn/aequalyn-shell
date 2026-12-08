@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import "root:/plugins/wifi"
 import ".."
+import "root:/i18n"
 
 Rectangle {
   // the bar this widget sits in: theme, font, shared state and actions (Bar.qml)
@@ -41,7 +42,7 @@ Rectangle {
       font.pixelSize: bar.vertical ? 9 : 11
       font.family: bar.font
       // on a side bar: shorter (no %%, no decimals), centred under the icon
-      text: bar.vertical ? bar.compact(full) : full
+      text: Tr.maybe(bar.vertical ? bar.compact(full) : full)
       horizontalAlignment: Text.AlignHCenter
       // the network's name does not fit a side bar: the icon says it all there
       visible: !bar.vertical

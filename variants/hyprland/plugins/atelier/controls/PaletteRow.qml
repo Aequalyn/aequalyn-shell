@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 ColumnLayout {
     id: pal
@@ -44,7 +45,7 @@ ColumnLayout {
 
     Text {
         visible: pal.label !== ""
-        text: pal.label
+        text: Tr.maybe(pal.label)
         color: pal.theme ? pal.theme.textPrimary : "white"
         font.family: AequalynSettings.uiFont
         font.pixelSize: 13

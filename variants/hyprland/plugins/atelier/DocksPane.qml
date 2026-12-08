@@ -10,6 +10,7 @@ import  "../../style/AequalynLooks.js" as Looks
 import  "../../style/BarLooks.js" as BarLooks
 import  "../../style/Effects.js" as Fx
 import "root:/settings"
+import "root:/i18n"
 
 Flickable {
     id: pane
@@ -108,7 +109,7 @@ Flickable {
                             color: dcard.on ? pane.theme.accentPrimary : pane.theme.bgBase
                             Text {
                                 anchors.centerIn: parent
-                                text: dcard.index + 1
+                                text: Tr.maybe(dcard.index + 1)
                                 color: dcard.on ? pane.theme.bgBase : pane.theme.accentPrimary
                                 font.family: AequalynSettings.uiFont
                                 font.pixelSize: 14
@@ -131,7 +132,7 @@ Flickable {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                text: pane.lookName(dcard.modelData, dcard.index)
+                                text: Tr.maybe(pane.lookName(dcard.modelData, dcard.index))
                                 color: pane.theme.textMuted
                                 font.family: AequalynSettings.uiFont
                                 font.pixelSize: 11
@@ -157,7 +158,7 @@ Flickable {
                 border.color: pane.theme.bgBorder
                 Text {
                     anchors.centerIn: parent
-                    text: "󰐕  Add a dock"
+                    text: Tr.maybe("󰐕  Add a dock")
                     color: pane.theme.textSecondary
                     font.family: pane.font
                     font.pixelSize: 11
@@ -175,14 +176,14 @@ Flickable {
             visible: !!pane.svc && pane.svc.notice !== ""
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
-            text: pane.svc ? pane.svc.notice : ""
+            text: Tr.maybe(pane.svc ? pane.svc.notice : "")
             color: pane.theme.accentOrange
             font.family: AequalynSettings.uiFont
             font.pixelSize: 12
         }
         Text {
             visible: !pane.svc
-            text: "Turn the docks on to set them up."
+            text: Tr.maybe("Turn the docks on to set them up.")
             color: pane.theme.textMuted
             font.family: AequalynSettings.uiFont
             font.pixelSize: 13

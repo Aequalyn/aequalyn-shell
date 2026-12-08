@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 ColumnLayout {
     id: header
@@ -15,7 +16,7 @@ ColumnLayout {
     spacing: 3
 
     Text {
-        text: header.text
+        text: Tr.maybe(header.text)
         color: header.theme.textSecondary
         font.family: AequalynSettings.uiFont
         font.pixelSize: 14
@@ -23,7 +24,7 @@ ColumnLayout {
     }
     Text {
         visible: header.sub !== ""
-        text: header.sub
+        text: Tr.maybe(header.sub)
         color: header.theme.textMuted
         font.family: AequalynSettings.uiFont
         font.pixelSize: 12

@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import "root:/style/Wheel.js" as Wheel
+import "root:/i18n"
 
 RowLayout {
     id: lv
@@ -65,7 +66,7 @@ RowLayout {
     Text {
         Layout.preferredWidth: lv.textWidth
         horizontalAlignment: Text.AlignRight
-        text: lv.format(lv.shown)
+        text: Tr.maybe(lv.format(lv.shown))
         color: Quick.theme.textSecondary
         font.family: Quick.mono
         font.pixelSize: 11

@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import "root:/i18n"
 
 Rectangle {
     id: tile
@@ -40,7 +41,7 @@ Rectangle {
         anchors.rightMargin: 4
         spacing: 10
         Text {
-            text: tile.glyph
+            text: Tr.maybe(tile.glyph)
             color: Quick.theme.accentPrimary
             font.family: Quick.mono
             font.pixelSize: 18
@@ -49,7 +50,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 0
             Text {
-                text: tile.title
+                text: Tr.maybe(tile.title)
                 color: tile.ink
                 font.family: Quick.sans
                 font.pixelSize: 12
@@ -59,7 +60,7 @@ Rectangle {
             }
             Text {
                 visible: tile.sub !== ""
-                text: tile.sub
+                text: Tr.maybe(tile.sub)
                 color: tile.on ? Quick.theme.accentPrimary : Quick.theme.textMuted
                 font.family: Quick.sans
                 font.pixelSize: 10
@@ -77,7 +78,7 @@ Rectangle {
             Accessible.name: tile.title + " settings"
             Text {
                 anchors.centerIn: parent
-                text: "\u{F0142}"
+                text: Tr.maybe("\u{F0142}")
                 color: tile.ink
                 font.family: Quick.mono
                 font.pixelSize: 15

@@ -16,6 +16,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import "root:/settings"
 import "root:/plugins/compositor"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -167,7 +168,7 @@ Scope {
                 spacing: 10
 
                 Text {
-                    text: "Snap column (niri)"
+                    text: Tr.maybe("Snap column (niri)")
                     color: root.c_accent
                     font.family: root.font
                     font.pixelSize: 12
@@ -191,7 +192,7 @@ Scope {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: modelData + "\n" + root.widthLabels[index]
+                                text: Tr.maybe(modelData + "\n" + root.widthLabels[index])
                                 horizontalAlignment: Text.AlignHCenter
                                 color: root.chosenWidth === index ? root.c_bg : root.c_text
                                 font.family: root.font
@@ -225,7 +226,7 @@ Scope {
 
                             Text {
                                 anchors.centerIn: parent
-                                text: modelData.label
+                                text: Tr.maybe(modelData.label)
                                 color: root.c_text
                                 font.family: root.font
                                 font.pixelSize: 10
@@ -246,7 +247,7 @@ Scope {
 
                 Text {
                     width: parent.width
-                    text: "1–4 widths · M maximize · C center · F float · Esc close"
+                    text: Tr.maybe("1–4 widths · M maximize · C center · F float · Esc close")
                     color: root.c_muted
                     font.family: root.font
                     font.pixelSize: 10

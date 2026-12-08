@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 // Spartan text field: 38px high, 10px radius, thin border, focus accent. Keeps
 // the field API (variant/icon/clearable/containerColor/placeholder/
@@ -45,7 +46,7 @@ Item {
 
             Text {
                 visible: tf.icon !== ""
-                text: tf.icon
+                text: Tr.maybe(tf.icon)
                 color: Theme.subtext
                 font.family: AequalynSettings.monoFont
                 font.pixelSize: 16
@@ -68,7 +69,7 @@ Item {
 
                 Text {
                     visible: input.text === ""
-                    text: tf.placeholder !== "" ? tf.placeholder : tf.label
+                    text: Tr.maybe(tf.placeholder !== "" ? tf.placeholder : tf.label)
                     color: Theme.subtext
                     font.family: Theme.fontFamily
                     font.pixelSize: 13
@@ -78,7 +79,7 @@ Item {
 
             Text {
                 visible: tf.clearable && tf.text !== ""
-                text: "close"
+                text: Tr.maybe("close")
                 color: Theme.subtext
                 font.family: AequalynSettings.monoFont
                 font.pixelSize: 16
@@ -104,7 +105,7 @@ Item {
         anchors.topMargin: 40
         anchors.left: parent.left
         anchors.leftMargin: 12
-        text: tf.supporting
+        text: Tr.maybe(tf.supporting)
         color: Theme.error
         font.family: Theme.fontFamily
         font.pixelSize: 11

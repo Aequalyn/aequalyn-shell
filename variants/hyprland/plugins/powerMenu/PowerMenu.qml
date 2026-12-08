@@ -12,6 +12,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
 import "root:/style/backdrop"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -99,7 +100,7 @@ Scope {
                     spacing: 8
 
                     Text {
-                        text: "󰐥  Power"
+                        text: Tr.maybe("󰐥  Power")
                         color: root.theme.accentPrimary
                         font.pixelSize: 14
                         font.bold: true
@@ -126,13 +127,13 @@ Scope {
                                 anchors.rightMargin: 14
                                 spacing: 12
                                 Text {
-                                    text: modelData.icon
+                                    text: Tr.maybe(modelData.icon)
                                     color: root.selectedIndex === index ? root.theme.accentPrimary : root.theme.textPrimary
                                     font.pixelSize: 16
                                     font.family: root.font
                                 }
                                 Text {
-                                    text: modelData.label
+                                    text: Tr.maybe(modelData.label)
                                     color: root.theme.textPrimary
                                     font.pixelSize: 13
                                     font.family: root.font
@@ -151,7 +152,7 @@ Scope {
                     }
 
                     Text {
-                        text: "↑↓ navigate · ⏎ select · esc close"
+                        text: Tr.maybe("↑↓ navigate · ⏎ select · esc close")
                         color: root.theme.textMuted
                         font.pixelSize: 10
                         font.family: root.font

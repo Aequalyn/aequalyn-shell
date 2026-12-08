@@ -4,6 +4,7 @@ import QtQuick
 import  "../../style/Style.js" as Style
 import  "../../style/Paint.js" as Paint
 import "root:/settings"
+import "root:/i18n"
 
 Rectangle {
     id: tile
@@ -53,7 +54,7 @@ Rectangle {
         width: parent.width - 12
         horizontalAlignment: Text.AlignHCenter
         elide: Text.ElideRight
-        text: tile.label
+        text: Tr.maybe(tile.label)
         color: tile.theme ? (tile.selected ? tile.theme.textPrimary : tile.theme.textSecondary) : "white"
         font.family: AequalynSettings.uiFont
         font.pixelSize: 11

@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import "root:/i18n"
 
 Rectangle {
   // the bar this widget sits in: theme, font, shared state and actions (Bar.qml)
@@ -24,7 +25,7 @@ Rectangle {
     horizontalItemAlignment: Grid.AlignHCenter
     verticalItemAlignment: Grid.AlignVCenter
     Text {
-      text: "󰃠"
+      text: Tr.maybe("󰃠")
       color: bar.inked(ink, bar.theme.accentOrange)
       font.pixelSize: 14
       font.family: bar.iconFont
@@ -35,7 +36,7 @@ Rectangle {
       font.pixelSize: bar.vertical ? 9 : 11
       font.family: bar.font
       // on a side bar: shorter (no %%, no decimals), centred under the icon
-      text: bar.vertical ? bar.compact(full) : full
+      text: Tr.maybe(bar.vertical ? bar.compact(full) : full)
       horizontalAlignment: Text.AlignHCenter
     }
   }

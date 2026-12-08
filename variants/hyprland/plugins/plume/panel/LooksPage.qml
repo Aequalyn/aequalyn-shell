@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../js/Schema.js" as Schema
 import "../js/Cursor.js" as Cursor
+import "root:/i18n"
 
 // The Looks tab: ready made looks with one step of undo, ready made cursors, and
 // twelve places for your own. A ready made look is the trail, the halo and their
@@ -48,7 +49,7 @@ ColumnLayout {
             id: sbText
             textFormat: Text.PlainText
             anchors.centerIn: parent
-            text: sb.text
+            text: Tr.maybe(sb.text)
             color: sb.strong ? root.inkOnFg : root.ink
             font.family: root.fontFamily
             font.pixelSize: 9
@@ -109,7 +110,7 @@ ColumnLayout {
             visible: tile.empty
             anchors.horizontalCenter: parent.horizontalCenter
             y: 10
-            text: "+"
+            text: Tr.maybe("+")
             color: root.ink
             opacity: 0.35
             font.pixelSize: 14
@@ -122,7 +123,7 @@ ColumnLayout {
             width: parent.width - 6
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
-            text: tile.title
+            text: Tr.maybe(tile.title)
             color: root.ink
             opacity: tile.on ? 1.0 : (tile.empty ? 0.4 : 0.7)
             font.family: root.fontFamily
@@ -144,7 +145,7 @@ ColumnLayout {
         Text {
             textFormat: Text.PlainText
             Layout.fillWidth: true
-            text: "Ready made"
+            text: Tr.maybe("Ready made")
             color: root.ink
             font.family: root.fontFamily
             font.pixelSize: 10
@@ -160,7 +161,7 @@ ColumnLayout {
         textFormat: Text.PlainText
         Layout.fillWidth: true
         Layout.maximumWidth: root.width
-        text: "Sets the trail, the halo and their colors in one click. Anything can be changed afterwards."
+        text: Tr.maybe("Sets the trail, the halo and their colors in one click. Anything can be changed afterwards.")
         color: root.ink
         opacity: 0.55
         font.family: root.fontFamily
@@ -189,7 +190,7 @@ ColumnLayout {
         textFormat: Text.PlainText
         Layout.fillWidth: true
         Layout.topMargin: 10
-        text: "Cursors"
+        text: Tr.maybe("Cursors")
         color: root.ink
         font.family: root.fontFamily
         font.pixelSize: 10
@@ -199,7 +200,7 @@ ColumnLayout {
         textFormat: Text.PlainText
         Layout.fillWidth: true
         Layout.maximumWidth: root.width
-        text: "Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor."
+        text: Tr.maybe("Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor.")
         color: root.ink
         opacity: 0.55
         font.family: root.fontFamily
@@ -230,7 +231,7 @@ ColumnLayout {
         Text {
             textFormat: Text.PlainText
             Layout.fillWidth: true
-            text: "Yours"
+            text: Tr.maybe("Yours")
             color: root.ink
             font.family: root.fontFamily
             font.pixelSize: 10
@@ -246,7 +247,7 @@ ColumnLayout {
         textFormat: Text.PlainText
         Layout.fillWidth: true
         Layout.maximumWidth: root.width
-        text: "Each place keeps every setting, not only the look. Click an empty place to keep everything as it is now, and a full one to go back to it. Right click a place to save over it, middle click to clear it."
+        text: Tr.maybe("Each place keeps every setting, not only the look. Click an empty place to keep everything as it is now, and a full one to go back to it. Right click a place to save over it, middle click to clear it.")
         color: root.ink
         opacity: 0.55
         font.family: root.fontFamily

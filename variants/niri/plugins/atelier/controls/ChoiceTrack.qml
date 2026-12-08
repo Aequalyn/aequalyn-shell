@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 Rectangle {
     id: track
@@ -66,7 +67,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.leftMargin: 5
                     anchors.rightMargin: 5
-                    text: track.labelOf(opt.modelData)
+                    text: Tr.maybe(track.labelOf(opt.modelData))
                     color: opt.on ? track.theme.bgBase : track.theme.textPrimary
                     opacity: opt.on ? 1 : 0.8
                     font.family: AequalynSettings.uiFont

@@ -7,6 +7,7 @@ import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/notifications"
 import "root:/plugins/notifications/js/History.js" as History
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -45,7 +46,7 @@ QuickPopup {
         Layout.fillWidth: true
         horizontalAlignment: Text.AlignHCenter
         topPadding: 6; bottomPadding: 6
-        text: "No notifications"
+        text: Tr.maybe("No notifications")
         color: Quick.theme.textMuted
         font.family: Quick.sans
         font.pixelSize: 12
@@ -70,14 +71,14 @@ QuickPopup {
                     Layout.fillWidth: true
                     Text {
                         Layout.fillWidth: true
-                        text: row.modelData.appName || "Notification"
+                        text: Tr.maybe(row.modelData.appName || "Notification")
                         color: Quick.theme.textMuted
                         font.family: Quick.sans
                         font.pixelSize: 10
                         elide: Text.ElideRight
                     }
                     Text {
-                        text: History.timeLabel(row.modelData.at)
+                        text: Tr.maybe(History.timeLabel(row.modelData.at))
                         color: Quick.theme.textMuted
                         font.family: Quick.mono
                         font.pixelSize: 10
@@ -86,7 +87,7 @@ QuickPopup {
                 Text {
                     Layout.fillWidth: true
                     visible: text !== ""
-                    text: row.modelData.summary
+                    text: Tr.maybe(row.modelData.summary)
                     color: Quick.theme.textPrimary
                     font.family: Quick.sans
                     font.pixelSize: 12
@@ -97,7 +98,7 @@ QuickPopup {
                 Text {
                     Layout.fillWidth: true
                     visible: text !== ""
-                    text: String(row.modelData.body || "").replace(/<[^>]*>/g, "")
+                    text: Tr.maybe(String(row.modelData.body || "").replace(/<[^>]*>/g, ""))
                     color: Quick.theme.textPrimary
                     font.family: Quick.sans
                     font.pixelSize: 11

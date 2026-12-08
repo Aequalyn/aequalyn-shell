@@ -3,6 +3,7 @@
 // a click on a key is handed back as `pressed(row, col)`.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
 Item {
     id: view
@@ -58,7 +59,7 @@ Item {
                         Behavior on scale { NumberAnimation { duration: 90 } }
                         Text {
                             anchors.centerIn: parent
-                            text: key.modelData.label
+                            text: Tr.maybe(key.modelData.label)
                             color: key.current ? view.c_bg : view.c_text
                             font.family: view.font
                             font.pixelSize: key.modelData.label.length > 1 ? 17 : 24
@@ -87,10 +88,10 @@ Item {
                     Rectangle {
                         width: Math.max(26, hint.implicitWidth + 14); height: 26; radius: 13
                         color: Qt.rgba(view.c_text.r, view.c_text.g, view.c_text.b, 0.12)
-                        Text { id: hint; anchors.centerIn: parent; text: modelData[0]; color: view.c_text
+                        Text { id: hint; anchors.centerIn: parent; text: Tr.maybe(modelData[0]); color: view.c_text
                                font.family: view.font; font.pixelSize: 12; font.weight: Font.DemiBold }
                     }
-                    Text { anchors.verticalCenter: parent.verticalCenter; text: modelData[1]; color: view.c_muted
+                    Text { anchors.verticalCenter: parent.verticalCenter; text: Tr.maybe(modelData[1]); color: view.c_muted
                            font.family: view.font; font.pixelSize: 14 }
                 }
             }

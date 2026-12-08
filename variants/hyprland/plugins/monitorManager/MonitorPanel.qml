@@ -5,6 +5,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import "root:/i18n"
 
 Item {
   id: panel
@@ -72,7 +73,7 @@ Item {
           spacing: 0
 
           Text {
-            text: modelData.split("@")[0]
+            text: Tr.maybe(modelData.split("@")[0])
             color: modelData === (panel.monitor?.selectedMode ?? "") ? panel.theme.bgBase : panel.theme.textPrimary
             font { pixelSize: 11; family: panel.font }
             anchors.verticalCenter: parent.verticalCenter
@@ -80,7 +81,7 @@ Item {
           }
           Text {
             id: rateText
-            text: "@" + (modelData.split("@")[1] ?? "")
+            text: Tr.maybe("@" + (modelData.split("@")[1] ?? ""))
             color: modelData === (panel.monitor?.selectedMode ?? "") ? panel.theme.bgBase : panel.theme.textMuted
             font { pixelSize: 11; family: panel.font }
             anchors.verticalCenter: parent.verticalCenter
@@ -142,7 +143,7 @@ Item {
 
         Text {
           anchors { fill: parent; leftMargin: 10 }
-          text: modelData === "" ? "None" : modelData
+          text: Tr.maybe(modelData === "" ? "None" : modelData)
           color: modelData === (panel.monitor?.mirrorOf ?? "")
                  ? panel.theme.bgBase
                  : (modelData === "" ? panel.theme.textMuted : panel.theme.textPrimary)
@@ -177,13 +178,13 @@ Item {
       // Monitor identity
       Text {
         Layout.fillWidth: true
-        text: panel.monitor?.name ?? ""
+        text: Tr.maybe(panel.monitor?.name ?? "")
         color: panel.theme.textPrimary
         font { pixelSize: 14; bold: true; family: panel.font }
       }
       Text {
         Layout.fillWidth: true
-        text: panel.monitor?.description ?? ""
+        text: Tr.maybe(panel.monitor?.description ?? "")
         color: panel.theme.textMuted
         font { pixelSize: 11; family: panel.font }
         elide: Text.ElideRight
@@ -205,7 +206,7 @@ Item {
         visible: !parent.builtIn
         Layout.fillWidth: true
         wrapMode: Text.WordWrap
-        text: "Brightness: only built-in screens for now (external monitors need DDC/CI)."
+        text: Tr.maybe("Brightness: only built-in screens for now (external monitors need DDC/CI).")
         color: panel.theme.textMuted
         font { pixelSize: 10; family: panel.font }
       }
@@ -214,7 +215,7 @@ Item {
 
       // Resolution section
       Text {
-        text: "Resolution"
+        text: Tr.maybe("Resolution")
         color: panel.theme.textSecondary
         font { pixelSize: 11; family: panel.font }
       }
@@ -234,7 +235,7 @@ Item {
           spacing: 0
 
           Text {
-            text: (panel.monitor?.selectedMode ?? "").replace("Hz", "")
+            text: Tr.maybe((panel.monitor?.selectedMode ?? "").replace("Hz", ""))
             color: panel.theme.textPrimary
             font { pixelSize: 12; family: panel.font }
             anchors.verticalCenter: parent.verticalCenter
@@ -242,7 +243,7 @@ Item {
             elide: Text.ElideRight
           }
           Text {
-            text: panel.modePickerOpen ? "▴" : "▾"
+            text: Tr.maybe(panel.modePickerOpen ? "▴" : "▾")
             color: panel.theme.textMuted
             font { pixelSize: 16; family: panel.font }
             anchors.verticalCenter: parent.verticalCenter
@@ -268,7 +269,7 @@ Item {
 
       // Scale section
       Text {
-        text: "Scale"
+        text: Tr.maybe("Scale")
         color: panel.theme.textSecondary
         font { pixelSize: 11; family: panel.font }
       }
@@ -288,7 +289,7 @@ Item {
 
             Text {
               anchors.centerIn: parent
-              text: modelData + "×"
+              text: Tr.maybe(modelData + "×")
               color: Math.abs((panel.monitor?.scale ?? -1) - modelData) < 0.01 ? panel.theme.bgBase : panel.theme.textPrimary
               font { pixelSize: 10; family: panel.font }
             }
@@ -307,7 +308,7 @@ Item {
 
       // Rotation section
       Text {
-        text: "Rotation"
+        text: Tr.maybe("Rotation")
         color: panel.theme.textSecondary
         font { pixelSize: 11; family: panel.font }
       }
@@ -334,13 +335,13 @@ Item {
               anchors.centerIn: parent
               spacing: 4
               Text {
-                text: modelData.icon
+                text: Tr.maybe(modelData.icon)
                 anchors.verticalCenter: parent.verticalCenter
                 color: (panel.monitor?.transform ?? -1) === modelData.t ? panel.theme.bgBase : panel.theme.textMuted
                 font { pixelSize: 13; family: panel.font }
               }
               Text {
-                text: modelData.label
+                text: Tr.maybe(modelData.label)
                 anchors.verticalCenter: parent.verticalCenter
                 color: (panel.monitor?.transform ?? -1) === modelData.t ? panel.theme.bgBase : panel.theme.textPrimary
                 font { pixelSize: 10; family: panel.font }
@@ -362,7 +363,7 @@ Item {
       // Mirror section
       Text {
         visible: panel.canMirror
-        text: "Mirror of"
+        text: Tr.maybe("Mirror of")
         color: panel.theme.textSecondary
         font { pixelSize: 11; family: panel.font }
       }
@@ -383,7 +384,7 @@ Item {
           spacing: 0
 
           Text {
-            text: (panel.monitor?.mirrorOf ?? "") === "" ? "None" : (panel.monitor?.mirrorOf ?? "")
+            text: Tr.maybe((panel.monitor?.mirrorOf ?? "") === "" ? "None" : (panel.monitor?.mirrorOf ?? ""))
             color: (panel.monitor?.mirrorOf ?? "") === "" ? panel.theme.textMuted : panel.theme.textPrimary
             font { pixelSize: 12; family: panel.font }
             anchors.verticalCenter: parent.verticalCenter
@@ -391,7 +392,7 @@ Item {
             elide: Text.ElideRight
           }
           Text {
-            text: panel.mirrorPickerOpen ? "▴" : "▾"
+            text: Tr.maybe(panel.mirrorPickerOpen ? "▴" : "▾")
             color: panel.theme.textMuted
             font { pixelSize: 16; family: panel.font }
             anchors.verticalCenter: parent.verticalCenter
@@ -428,13 +429,13 @@ Item {
           anchors.centerIn: parent
           spacing: 8
           Text {
-            text: (panel.monitor?.disabled ?? true) ? "" : ""
+            text: Tr.maybe((panel.monitor?.disabled ?? true) ? "" : "")
             anchors.verticalCenter: parent.verticalCenter
             color: (panel.monitor?.disabled ?? true) ? panel.theme.textMuted : panel.theme.bgBase
             font { pixelSize: 14; family: panel.font }
           }
           Text {
-            text: (panel.monitor?.disabled ?? true) ? "Disabled" : "Enabled"
+            text: Tr.maybe((panel.monitor?.disabled ?? true) ? "Disabled" : "Enabled")
             anchors.verticalCenter: parent.verticalCenter
             color: (panel.monitor?.disabled ?? true) ? panel.theme.textMuted : panel.theme.bgBase
             font { pixelSize: 12; bold: true; family: panel.font }

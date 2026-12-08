@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "root:/plugins/atelier"
+import "root:/i18n"
 
 // Themes and Layouts buttons: a left click opens the theme picker over the blurred
 // desktop (Themes) or the control center's Arranging windows page (Layouts). Right and
@@ -40,7 +41,7 @@ Rectangle {
     spacing: 6
     Text {
       anchors.verticalCenter: parent.verticalCenter
-      text: btn.icon
+      text: Tr.maybe(btn.icon)
       color: btn.bar.inked(btn.ink, btn.bar.theme.accentPrimary)
       font.pixelSize: 14
       font.family: btn.bar.font
@@ -48,7 +49,7 @@ Rectangle {
     Text {
       anchors.verticalCenter: parent.verticalCenter
       visible: btn.showName && btn.label !== "" && !bar.vertical
-      text: btn.label
+      text: Tr.maybe(btn.label)
       color: btn.bar.textColor
       font.pixelSize: 11
       font.family: btn.bar.font

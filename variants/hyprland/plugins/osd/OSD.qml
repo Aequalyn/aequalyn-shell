@@ -10,6 +10,7 @@ import Quickshell.Services.Pipewire
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
   id: root
@@ -158,7 +159,7 @@ Scope {
             spacing: 8
 
             Text {
-              text: root.volumeMuted ? "Mute" : Math.round(root.volumeValue * 100) + "%"
+              text: Tr.maybe(root.volumeMuted ? "Mute" : Math.round(root.volumeValue * 100) + "%")
               color: root.theme.textSecondary
               font.pixelSize: 10
               font.family: root.font
@@ -228,7 +229,7 @@ Scope {
             spacing: 8
 
             Text {
-              text: Math.round(root.brightnessValue * 100) + "%"
+              text: Tr.maybe(Math.round(root.brightnessValue * 100) + "%")
               color: root.theme.textSecondary
               font.pixelSize: 10
               font.family: root.font
@@ -259,7 +260,7 @@ Scope {
             }
 
             Text {
-              text: "󰃠"
+              text: Tr.maybe("󰃠")
               color: root.theme.accentOrange
               font.pixelSize: 15
               font.family: root.font

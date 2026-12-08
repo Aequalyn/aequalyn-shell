@@ -3,6 +3,7 @@
 // drag interactions to update proposed layout geometry.
 
 import QtQuick
+import "root:/i18n"
 
 Item {
   id: root
@@ -52,7 +53,7 @@ Item {
         leftMargin: 8
         rightMargin: sourceBadge.visible ? 4 : 8
       }
-      text: root.monitor.name
+      text: Tr.maybe(root.monitor.name)
       color: root.selected ? root.theme.accentPrimary : root.theme.textPrimary
       font {
         pixelSize: Math.max(9, Math.min(13, root.width / 10))
@@ -108,7 +109,7 @@ Item {
     // Rotation badge — bottom-right
     Text {
       anchors { bottom: parent.bottom; right: parent.right; margins: 6 }
-      text: (["", "90°", "180°", "270°", "", "90°", "180°", "270°"])[root.monitor.transform] ?? ""
+      text: Tr.maybe((["", "90°", "180°", "270°", "", "90°", "180°", "270°"])[root.monitor.transform] ?? "")
       color: root.theme.accentOrange
       font { pixelSize: 9; family: root.font }
       visible: root.monitor.transform !== 0

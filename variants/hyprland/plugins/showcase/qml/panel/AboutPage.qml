@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import "../controls"
+import "root:/i18n"
 
 // The About tab: the logo, the name and version, who made it, and where to find more
 // plugins by the same author.
@@ -67,7 +68,7 @@ Item {
             Txt { ui: root.ui; text: "made with "; opacity: 0.75; font.pixelSize: ui.fs(12) }
             Text {   // the system font: the panel's font draws the heart as an outline
                 textFormat: Text.PlainText
-                text: "♥"
+                text: Tr.maybe("♥")
                 color: ui.accent
                 font.pixelSize: ui.fs(13)
                 anchors.verticalCenter: parent.verticalCenter

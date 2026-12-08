@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
+import "root:/i18n"
 
 Item {
   id: titleWidget
@@ -24,7 +25,7 @@ Item {
     rotation: !bar.vertical ? 0 : (bar.position === "left" ? -90 : 90)
     // Hyprland.activeToplevel only fills in on the first focus change, so right after the
     // shell starts (login, aequalyn-update) it's empty; the Wayland toplevel list knows already
-    text: ToplevelManager.activeToplevel ? ToplevelManager.activeToplevel.title : ""
+    text: Tr.maybe(ToplevelManager.activeToplevel ? ToplevelManager.activeToplevel.title : "")
     color: bar.inked(ink, bar.theme.textPrimary)
     font.pixelSize: 12
     font.family: bar.font
@@ -80,7 +81,7 @@ Item {
       Text {
         x: 10; y: 132
         width: parent.width - 20
-        text: titleText.text
+        text: Tr.maybe(titleText.text)
         textFormat: Text.PlainText
         color: bar.theme.textPrimary
         font.pixelSize: 11

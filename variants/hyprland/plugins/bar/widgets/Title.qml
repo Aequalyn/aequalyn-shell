@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
+import "root:/i18n"
 
 Item {
   id: titleWidget
@@ -82,7 +83,7 @@ Item {
       Text {
         x: 10; y: 132
         width: parent.width - 20
-        text: titleText.text
+        text: Tr.maybe(titleText.text)
         textFormat: Text.PlainText
         color: bar.theme.textPrimary
         font.pixelSize: 11

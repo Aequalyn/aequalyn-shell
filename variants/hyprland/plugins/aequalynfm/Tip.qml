@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Window
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // a tooltip for the control it sits in, in the dock's own style: rest the
 // pointer on it and a small label shows under it. the label lives on the
@@ -81,7 +82,7 @@ Item {
             id: label
 
             anchors.centerIn: parent
-            text: tip.text
+            text: Tr.maybe(tip.text)
             color: Theme.text
             font.family: Theme.fontFamily
             font.pixelSize: Theme.fontBody

@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import QtQuick.Controls
+import "root:/i18n"
 
 // Aequalyn mark: opens the app launcher (Super + D); the click you choose (Bar page, a
 // right click unless you change it), its quick panel. Not on the bar while the app
@@ -20,7 +21,7 @@ Rectangle {
   Text {
     id: logo
     anchors.centerIn: parent
-    text: "ae"
+    text: Tr.maybe("ae")
     font.family: "Aequalyn"
     font.pixelSize: 16
     font.weight: Font.DemiBold

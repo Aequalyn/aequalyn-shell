@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../js/Cursor.js" as Cursor
+import "root:/i18n"
 
 // The cursor made in Plume at a glance: its main cursors on a light and on a dark
 // strip, the busy ones turning, as the settings below make them.
@@ -57,7 +58,7 @@ ColumnLayout {
         textFormat: Text.PlainText
         visible: !root.worn
         Layout.fillWidth: true
-        text: "Pick Made in Plume above to wear this cursor."
+        text: Tr.maybe("Pick Made in Plume above to wear this cursor.")
         color: root.ink
         opacity: 0.6
         font.family: root.fontFamily

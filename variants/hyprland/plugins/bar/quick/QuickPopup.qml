@@ -18,6 +18,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import "root:/settings"
+import "root:/i18n"
 
 PopupWindow {
     id: pop
@@ -84,7 +85,7 @@ PopupWindow {
                     spacing: 2
                     Text {
                         Layout.fillWidth: true
-                        text: (pop.glyph !== "" ? pop.glyph + "  " : "") + pop.title
+                        text: Tr.maybe((pop.glyph !== "" ? pop.glyph + "  " : "") + pop.title)
                         color: Quick.theme.accentPrimary
                         font.family: Quick.mono
                         font.pixelSize: 14
@@ -94,7 +95,7 @@ PopupWindow {
                     Text {
                         visible: pop.sub !== ""
                         Layout.fillWidth: true
-                        text: pop.sub
+                        text: Tr.maybe(pop.sub)
                         color: Quick.theme.textMuted
                         font.family: Quick.sans
                         font.pixelSize: 11

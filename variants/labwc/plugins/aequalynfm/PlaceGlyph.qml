@@ -2,6 +2,7 @@ import QtQuick
 import "root:/plugins/aequalynfm/compat"
 import "root:/plugins/aequalynfm/compat/Icons.js" as Icons
 import "root:/settings"
+import "root:/i18n"
 
 // Sidebar glyphs are Nerd Font codepoints in the row's own colour, so they
 // follow the palette and the active-row accent the way the settings app's do.
@@ -24,7 +25,7 @@ Item {
 
     Text {
         anchors.centerIn: parent
-        text: glyph.g
+        text: Tr.maybe(glyph.g)
         color: glyph.color
         font.family: AequalynSettings.monoFont
         font.pixelSize: glyph.size

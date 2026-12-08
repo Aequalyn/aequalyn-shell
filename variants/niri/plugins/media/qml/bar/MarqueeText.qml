@@ -1,4 +1,5 @@
 import QtQuick
+import "root:/i18n"
 
 // Fixed-width text slot. The parent decides the width; this item never
 // resizes with its content. Text that fits is aligned; text that does not
@@ -32,7 +33,7 @@ Item {
     Text {
         id: measure
         visible: false
-        text: root.text
+        text: Tr.maybe(root.text)
         textFormat: Text.PlainText
         font.family: root.fontFamily
         font.pixelSize: root.fontPixelSize
@@ -40,7 +41,7 @@ Item {
 
     Text {
         id: primary
-        text: root.text
+        text: Tr.maybe(root.text)
         textFormat: Text.PlainText
         color: root.color
         font.family: root.fontFamily
@@ -56,7 +57,7 @@ Item {
 
     // Second copy trails the first so a left/right loop has no visible seam.
     Text {
-        text: root.text
+        text: Tr.maybe(root.text)
         textFormat: Text.PlainText
         color: root.color
         font.family: root.fontFamily

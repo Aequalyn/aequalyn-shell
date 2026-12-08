@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 ColumnLayout {
     id: field
@@ -31,7 +32,7 @@ ColumnLayout {
 
     Text {
         visible: field.label !== ""
-        text: field.label
+        text: Tr.maybe(field.label)
         color: field.theme ? field.theme.textSecondary : "white"
         font.family: AequalynSettings.uiFont
         font.pixelSize: 12
@@ -64,7 +65,7 @@ ColumnLayout {
         }
     }
     Text {
-        text: "hex, like #ff6a1f"
+        text: Tr.maybe("hex, like #ff6a1f")
         color: field.theme ? field.theme.textMuted : "white"
         opacity: 0.45
         font.family: AequalynSettings.uiFont

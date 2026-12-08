@@ -14,6 +14,7 @@ import Quickshell
 import Quickshell.Io
 import "root:/plugins/kit"
 import "Engine.js" as Engine
+import "root:/i18n"
 
 Scope {
     id: root
@@ -337,7 +338,7 @@ Scope {
                                             spacing: 2
                                             Text {
                                                 Layout.fillWidth: true
-                                                text: rowItem.modelData.sum
+                                                text: Tr.maybe(rowItem.modelData.sum)
                                                 textFormat: Text.PlainText
                                                 color: panel.c_muted
                                                 font.family: panel.font
@@ -348,7 +349,7 @@ Scope {
                                                 Layout.fillWidth: true
                                                 Text {
                                                     visible: !!rowItem.modelData.exact
-                                                    text: rowItem.modelData.exact ? "= " + rowItem.modelData.exact : ""
+                                                    text: Tr.maybe(rowItem.modelData.exact ? "= " + rowItem.modelData.exact : "")
                                                     textFormat: Text.PlainText
                                                     color: panel.c_accent
                                                     font.family: panel.font
@@ -357,7 +358,7 @@ Scope {
                                                 Item { Layout.fillWidth: true }
                                                 Text {
                                                     Layout.maximumWidth: rowCol.width * 0.85
-                                                    text: rowItem.modelData.value
+                                                    text: Tr.maybe(rowItem.modelData.value)
                                                     textFormat: Text.PlainText
                                                     horizontalAlignment: Text.AlignRight
                                                     color: panel.c_text
@@ -416,7 +417,7 @@ Scope {
                                             Text {
                                                 id: varText
                                                 anchors.centerIn: parent
-                                                text: parent.modelData + " = " + Engine.format(root.vars[parent.modelData])
+                                                text: Tr.maybe(parent.modelData + " = " + Engine.format(root.vars[parent.modelData]))
                                                 textFormat: Text.PlainText
                                                 color: panel.c_text2
                                                 font.family: panel.font
@@ -469,7 +470,7 @@ Scope {
                                                     MouseArea { anchors.fill: parent; anchors.margins: -6; cursorShape: Qt.PointingHandCursor; onClicked: root.setFn(fnRow.index, { on: !fnRow.fn.on }) }
                                                 }
                                                 Text {
-                                                    text: "Y" + (fnRow.index + 1) + " ="
+                                                    text: Tr.maybe("Y" + (fnRow.index + 1) + " =")
                                                     textFormat: Text.PlainText
                                                     color: panel.c_muted
                                                     font.family: panel.font
@@ -477,7 +478,7 @@ Scope {
                                                 }
                                                 Text {
                                                     Layout.fillWidth: true
-                                                    text: fnRow.fn.text
+                                                    text: Tr.maybe(fnRow.fn.text)
                                                     textFormat: Text.PlainText
                                                     color: fnRow.fn.on ? panel.c_text : panel.c_muted
                                                     font.family: panel.font
@@ -528,7 +529,7 @@ Scope {
                                                 color: zArea.containsMouse ? panel.c_hover : panel.c_bg
                                                 border.width: 1
                                                 border.color: panel.c_border
-                                                Text { id: zText; anchors.centerIn: parent; text: parent.modelData.l; color: panel.c_text2; font.family: panel.font; font.pixelSize: 11 }
+                                                Text { id: zText; anchors.centerIn: parent; text: Tr.maybe(parent.modelData.l); color: panel.c_text2; font.family: panel.font; font.pixelSize: 11 }
                                                 MouseArea {
                                                     id: zArea
                                                     anchors.fill: parent
@@ -587,13 +588,13 @@ Scope {
                                 readonly property real colW: width / (1 + Math.max(1, root.compiled.length))
                                 Row {
                                     id: tableHead
-                                    Text { width: tableView.colW; text: "x"; color: panel.c_muted; font.family: panel.font; font.pixelSize: 12; font.bold: true }
+                                    Text { width: tableView.colW; text: Tr.maybe("x"); color: panel.c_muted; font.family: panel.font; font.pixelSize: 12; font.bold: true }
                                     Repeater {
                                         model: root.compiled.length
                                         delegate: Text {
                                             required property int index
                                             width: tableView.colW
-                                            text: "Y" + (root.compiled[index].i + 1)
+                                            text: Tr.maybe("Y" + (root.compiled[index].i + 1))
                                             color: root.compiled[index].color
                                             font.family: panel.font
                                             font.pixelSize: 12
@@ -611,7 +612,7 @@ Scope {
                                             required property int index
                                             readonly property real at: root.table.start + index * root.table.step
                                             height: 28
-                                            Text { width: tableView.colW; height: 28; verticalAlignment: Text.AlignVCenter; text: Engine.format(tableRow.at); color: panel.c_text2; font.family: panel.font; font.pixelSize: 13 }
+                                            Text { width: tableView.colW; height: 28; verticalAlignment: Text.AlignVCenter; text: Tr.maybe(Engine.format(tableRow.at)); color: panel.c_text2; font.family: panel.font; font.pixelSize: 13 }
                                             Repeater {
                                                 model: root.compiled.length
                                                 delegate: Text {
@@ -620,7 +621,7 @@ Scope {
                                                     height: 28
                                                     verticalAlignment: Text.AlignVCenter
                                                     readonly property var c: root.compiled[index]
-                                                    text: c ? Engine.format(c.f(tableRow.at)) : ""
+                                                    text: Tr.maybe(c ? Engine.format(c.f(tableRow.at)) : "")
                                                     textFormat: Text.PlainText
                                                     color: panel.c_text
                                                     font.family: panel.font
@@ -634,7 +635,7 @@ Scope {
                                 Text {
                                     anchors.centerIn: parent
                                     visible: root.compiled.length === 0
-                                    text: "Write a function in Graph first (Tab)"
+                                    text: Tr.maybe("Write a function in Graph first (Tab)")
                                     color: panel.c_muted
                                     font.family: panel.font
                                     font.pixelSize: 12
@@ -677,7 +678,7 @@ Scope {
                                                 anchors.margins: 10
                                                 spacing: 6
                                                 Text {
-                                                    text: listBox.modelData.name + "   " + listBox.modelData.list.v.length + " numbers"
+                                                    text: Tr.maybe(listBox.modelData.name + "   " + listBox.modelData.list.v.length + " numbers")
                                                     color: listBox.chosen ? panel.c_accent : panel.c_muted
                                                     font.family: panel.font
                                                     font.pixelSize: 11
@@ -710,7 +711,7 @@ Scope {
                                         id: statsCol
                                         width: parent.width
                                         spacing: 6
-                                        Text { text: "One list (L1)"; color: panel.c_accent; font.family: panel.font; font.pixelSize: 12; font.bold: true }
+                                        Text { text: Tr.maybe("One list (L1)"); color: panel.c_accent; font.family: panel.font; font.pixelSize: 12; font.bold: true }
                                         GridLayout {
                                             visible: !!root.s1
                                             columns: 4
@@ -722,14 +723,14 @@ Scope {
                                                                   ["median", root.s1.median], ["Q3", root.s1.q3], ["max", root.s1.max], ["range", root.s1.max - root.s1.min]] : []
                                                 delegate: Column {
                                                     required property var modelData
-                                                    Text { text: parent.modelData[0]; color: panel.c_muted; font.family: panel.font; font.pixelSize: 10 }
-                                                    Text { text: Engine.format(parent.modelData[1]); color: panel.c_text; font.family: panel.font; font.pixelSize: 14 }
+                                                    Text { text: Tr.maybe(parent.modelData[0]); color: panel.c_muted; font.family: panel.font; font.pixelSize: 10 }
+                                                    Text { text: Tr.maybe(Engine.format(parent.modelData[1])); color: panel.c_text; font.family: panel.font; font.pixelSize: 14 }
                                                 }
                                             }
                                         }
-                                        Text { visible: !root.s1; text: "Numbers in L1 show their statistics here."; color: panel.c_muted; font.family: panel.font; font.pixelSize: 12 }
+                                        Text { visible: !root.s1; text: Tr.maybe("Numbers in L1 show their statistics here."); color: panel.c_muted; font.family: panel.font; font.pixelSize: 12 }
                                         Item { implicitHeight: 6 }
-                                        Text { text: "What fits L1 and L2"; color: panel.c_accent; font.family: panel.font; font.pixelSize: 12; font.bold: true }
+                                        Text { text: Tr.maybe("What fits L1 and L2"); color: panel.c_accent; font.family: panel.font; font.pixelSize: 12; font.bold: true }
                                         Text {
                                             visible: !root.fit
                                             Layout.fillWidth: true
@@ -765,8 +766,8 @@ Scope {
                                                         id: fitCol
                                                         Layout.fillWidth: true
                                                         spacing: 2
-                                                        Text { text: modelData.t; color: panel.c_text2; font.family: panel.font; font.pixelSize: 11; font.bold: true }
-                                                        Text { text: modelData.v; color: panel.c_text; font.family: panel.font; font.pixelSize: 13; lineHeight: 1.2 }
+                                                        Text { text: Tr.maybe(modelData.t); color: panel.c_text2; font.family: panel.font; font.pixelSize: 11; font.bold: true }
+                                                        Text { text: Tr.maybe(modelData.v); color: panel.c_text; font.family: panel.font; font.pixelSize: 13; lineHeight: 1.2 }
                                                     }
                                                     Rectangle {
                                                         implicitWidth: gText.implicitWidth + 16
@@ -775,7 +776,7 @@ Scope {
                                                         color: gArea.containsMouse ? panel.c_hover : panel.c_surface
                                                         border.width: 1
                                                         border.color: panel.c_accent
-                                                        Text { id: gText; anchors.centerIn: parent; text: "Graph it"; color: panel.c_accent; font.family: panel.font; font.pixelSize: 11 }
+                                                        Text { id: gText; anchors.centerIn: parent; text: Tr.maybe("Graph it"); color: panel.c_accent; font.family: panel.font; font.pixelSize: 11 }
                                                         MouseArea { id: gArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.graphFit(modelData.g) }
                                                     }
                                                 }
@@ -791,7 +792,7 @@ Scope {
                                             color: on ? panel.c_selected : pArea.containsMouse ? panel.c_hover : panel.c_bg
                                             border.width: 1
                                             border.color: on ? panel.c_accent : panel.c_border
-                                            Text { id: pText; anchors.centerIn: parent; text: (parent.on ? "✓ " : "") + "The points on the graph"; color: parent.on ? panel.c_accent : panel.c_text2; font.family: panel.font; font.pixelSize: 11 }
+                                            Text { id: pText; anchors.centerIn: parent; text: Tr.maybe((parent.on ? "✓ " : "") + "The points on the graph"); color: parent.on ? panel.c_accent : panel.c_text2; font.family: panel.font; font.pixelSize: 11 }
                                             MouseArea { id: pArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: store.set("plot", !parent.on) }
                                         }
                                     }
@@ -813,7 +814,7 @@ Scope {
                                 anchors.rightMargin: 14
                                 spacing: 10
                                 Text {
-                                    text: root.mode === "graph" ? "Y" + (root.sel + 1) + " =" : root.mode === "table" ? "start, step" : root.mode === "stats" ? (root.sel === 0 ? "L1" : "L2") : "›"
+                                    text: Tr.maybe(root.mode === "graph" ? "Y" + (root.sel + 1) + " =" : root.mode === "table" ? "start, step" : root.mode === "stats" ? (root.sel === 0 ? "L1" : "L2") : "›")
                                     color: root.mode === "graph" ? root.fns[root.sel].color : panel.c_accent
                                     font.family: panel.font
                                     font.pixelSize: 15
@@ -856,7 +857,7 @@ Scope {
                                     }
                                 }
                                 Text {
-                                    text: root.deg ? "DEG" : "RAD"
+                                    text: Tr.maybe(root.deg ? "DEG" : "RAD")
                                     color: panel.c_muted
                                     font.family: panel.font
                                     font.pixelSize: 10
@@ -885,7 +886,7 @@ Scope {
                             }
                             Text {
                                 visible: !!parent.p && !parent.p.error && !!parent.p.exact && root.error === ""
-                                text: parent.p && parent.p.exact ? "= " + parent.p.exact : ""
+                                text: Tr.maybe(parent.p && parent.p.exact ? "= " + parent.p.exact : "")
                                 textFormat: Text.PlainText
                                 color: panel.c_accent
                                 font.family: panel.font
@@ -893,7 +894,7 @@ Scope {
                             }
                             Text {
                                 visible: !!parent.b && root.error === "" && Math.abs(parent.p.value) >= 2
-                                text: parent.b ? parent.b.hex + "   " + parent.b.bin : ""
+                                text: Tr.maybe(parent.b ? parent.b.hex + "   " + parent.b.bin : "")
                                 textFormat: Text.PlainText
                                 color: panel.c_muted
                                 font.family: panel.font

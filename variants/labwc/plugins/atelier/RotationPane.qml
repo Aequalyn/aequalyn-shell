@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import "controls"
 import "root:/settings"
+import "root:/i18n"
 
 Flickable {
     id: pane
@@ -61,7 +62,7 @@ Flickable {
                             color: modeCard.on ? pane.theme.accentPrimary : pane.theme.bgBase
                             Text {
                                 anchors.centerIn: parent
-                                text: modeCard.modelData.icon
+                                text: Tr.maybe(modeCard.modelData.icon)
                                 color: modeCard.on ? pane.theme.bgBase : pane.theme.accentPrimary
                                 font.family: pane.font
                                 font.pixelSize: 20
@@ -71,7 +72,7 @@ Flickable {
                             Layout.fillWidth: true
                             spacing: 3
                             Text {
-                                text: modeCard.modelData.name
+                                text: Tr.maybe(modeCard.modelData.name)
                                 color: pane.theme.textPrimary
                                 font.family: AequalynSettings.uiFont
                                 font.pixelSize: 14
@@ -79,7 +80,7 @@ Flickable {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                text: modeCard.modelData.text
+                                text: Tr.maybe(modeCard.modelData.text)
                                 color: pane.theme.textMuted
                                 font.family: AequalynSettings.uiFont
                                 font.pixelSize: 11

@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 ColumnLayout {
     id: stepper
@@ -39,7 +40,7 @@ ColumnLayout {
         spacing: 8
 
         Text {
-            text: stepper.label
+            text: Tr.maybe(stepper.label)
             color: stepper.theme ? stepper.theme.textSecondary : "white"
             font.family: AequalynSettings.uiFont
             font.pixelSize: 12
@@ -53,7 +54,7 @@ ColumnLayout {
         }
         Text {
             Layout.minimumWidth: 46
-            text: stepper.value + stepper.suffix
+            text: Tr.maybe(stepper.value + stepper.suffix)
             color: stepper.theme ? stepper.theme.accentPrimary : "white"
             font.family: stepper.font
             font.pixelSize: 12

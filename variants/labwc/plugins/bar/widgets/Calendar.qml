@@ -1,5 +1,6 @@
 import QtQuick
 import Quickshell
+import "root:/i18n"
 
 Item {
   required property var bar
@@ -15,7 +16,7 @@ Item {
     color: calendarMouse.containsMouse || quick.visible ? bar.theme.bgSelected : bar.chipColor
     Text {
       anchors.centerIn: parent
-      text: "\u{F0ED7}"
+      text: Tr.maybe("\u{F0ED7}")
       color: bar.inked(ink, bar.theme.accentPrimary)
       font.family: bar.iconFont
       font.pixelSize: 16

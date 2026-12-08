@@ -6,6 +6,7 @@ import Quickshell
 import Quickshell.Io
 import "root:/plugins/bar/quick"
 import ".."
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -45,7 +46,7 @@ QuickPopup {
             Layout.fillWidth: true
             spacing: 12
             Text {
-                text: SystemInfo.batteryLevel
+                text: Tr.maybe(SystemInfo.batteryLevel)
                 color: Quick.theme.textPrimary
                 font.family: Quick.mono
                 font.pixelSize: 32
@@ -54,8 +55,8 @@ QuickPopup {
             ColumnLayout {
                 Layout.fillWidth: true
                 spacing: 2
-                Text { Layout.fillWidth: true; text: q.timeLeft !== "" ? q.timeLeft : (SystemInfo.batteryCharging ? "Charging" : "Working it out…"); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight }
-                Text { Layout.fillWidth: true; visible: q.rate !== ""; text: "Using " + q.rate; color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
+                Text { Layout.fillWidth: true; text: Tr.maybe(q.timeLeft !== "" ? q.timeLeft : (SystemInfo.batteryCharging ? "Charging" : "Working it out…")); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight }
+                Text { Layout.fillWidth: true; visible: q.rate !== ""; text: Tr.maybe("Using " + q.rate); color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
             }
         }
         Rectangle {

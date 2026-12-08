@@ -4,6 +4,7 @@ import "../bar"
 import "../js/Visuals.js" as Visuals
 import "../js/Style.js" as PlateStyle
 import "../js/Paint.js" as Paint
+import "root:/i18n"
 
 // One setting in the popup: a label + plain-language hint on the left, the
 // current value / reset on the right, and a purpose-built control underneath.
@@ -125,7 +126,7 @@ Item {
         Text {
             textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
             anchors.centerIn: parent
-            text: btn.glyph
+            text: Tr.maybe(btn.glyph)
             color: btn.ink
             font.family: root.fontFamily
             font.pixelSize: 11
@@ -158,7 +159,7 @@ Item {
                 Text {
                     textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
                     Layout.fillWidth: true
-                    text: root.label
+                    text: Tr.maybe(root.label)
                     color: root.fg
                     font.family: root.fontFamily
                     font.pixelSize: 10
@@ -168,7 +169,7 @@ Item {
                 Text {
                     textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
                     Layout.fillWidth: true
-                    text: root.hint
+                    text: Tr.maybe(root.hint)
                     visible: root.hint !== ""
                     color: root.fg
                     opacity: 0.55
@@ -189,7 +190,7 @@ Item {
                     textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
                     Layout.preferredWidth: 34
                     horizontalAlignment: Text.AlignHCenter
-                    text: root.show(root.value)
+                    text: Tr.maybe(root.show(root.value))
                     color: root.fg
                     font.family: root.fontFamily
                     font.pixelSize: 10
@@ -264,7 +265,7 @@ Item {
                             width: parent.width - 8
                             horizontalAlignment: Text.AlignHCenter
                             elide: Text.ElideRight
-                            text: root.labelFor(modelData)
+                            text: Tr.maybe(root.labelFor(modelData))
                             color: parent.on ? root.bg : root.fg
                             font.family: root.fontFamily
                             font.pixelSize: 9
@@ -300,7 +301,7 @@ Item {
                         textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
                         id: chipText
                         anchors.centerIn: parent
-                        text: root.labelFor(modelData)
+                        text: Tr.maybe(root.labelFor(modelData))
                         color: parent.on ? root.bg : root.fg
                         font.family: root.fontFamily
                         font.pixelSize: 9
@@ -392,7 +393,7 @@ Item {
                         anchors.horizontalCenter: parent.horizontalCenter
                         anchors.bottom: parent.bottom
                         anchors.bottomMargin: 7
-                        text: root.labelFor(modelData)
+                        text: Tr.maybe(root.labelFor(modelData))
                         color: root.fg
                         opacity: tile.on ? 1.0 : 0.7
                         font.family: root.fontFamily
@@ -473,7 +474,7 @@ Item {
                         width: parent.width - 6
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
-                        text: root.labelFor(stile.modelData)
+                        text: Tr.maybe(root.labelFor(stile.modelData))
                         color: root.fg
                         opacity: stile.on ? 1.0 : 0.7
                         font.family: root.fontFamily
@@ -496,7 +497,7 @@ Item {
             textFormat: Text.PlainText
             visible: (root.kind === "viz" || root.kind === "colors" || root.kind === "style") && text !== ""
             Layout.fillWidth: true
-            text: root.abouts && root.abouts[root.str(root.value)] ? root.labelFor(root.value) + ": " + root.abouts[root.str(root.value)] : ""
+            text: Tr.maybe(root.abouts && root.abouts[root.str(root.value)] ? root.labelFor(root.value) + ": " + root.abouts[root.str(root.value)] : "")
             color: root.fg
             opacity: 0.6
             font.family: root.fontFamily
@@ -570,14 +571,14 @@ Item {
                 Layout.fillWidth: true
                 Text {
                     textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
-                    text: root.show(root.min)
+                    text: Tr.maybe(root.show(root.min))
                     color: root.fg; opacity: 0.4
                     font.family: root.fontFamily; font.pixelSize: 8
                 }
                 Item { Layout.fillWidth: true }
                 Text {
                     textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
-                    text: root.show(root.max)
+                    text: Tr.maybe(root.show(root.max))
                     color: root.fg; opacity: 0.4
                     font.family: root.fontFamily; font.pixelSize: 8
                 }
@@ -637,7 +638,7 @@ Item {
                         Text {
                             textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
                             anchors.centerIn: parent
-                            text: String(modelData).trim() === "" ? "\u2423" : String(modelData).trim()
+                            text: Tr.maybe(String(modelData).trim() === "" ? "\u2423" : String(modelData).trim())
                             color: parent.on ? root.bg : root.fg
                             font.family: root.fontFamily
                             font.pixelSize: 11

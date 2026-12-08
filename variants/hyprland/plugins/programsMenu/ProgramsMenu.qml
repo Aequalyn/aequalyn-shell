@@ -11,6 +11,7 @@ import "root:/plugins/docks"
 import "root:/plugins/kit"
 import "root:/style/backdrop"
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
   id: root
@@ -212,7 +213,7 @@ Scope {
 
         // Header
         Text {
-          text: "  Applications"
+          text: Tr.maybe("  Applications")
           color: root.theme.accentPrimary
           font.pixelSize: 14
           font.family: root.font
@@ -239,7 +240,7 @@ Scope {
             spacing: 10
 
             Text {
-              text: ""
+              text: Tr.maybe("")
               color: root.theme.textMuted
               font.pixelSize: 16
               font.family: root.font
@@ -260,7 +261,7 @@ Scope {
 
               Text {
                 anchors.fill: parent
-                text: "Type to search..."
+                text: Tr.maybe("Type to search...")
                 color: root.theme.textMuted
                 font: parent.font
                 visible: !parent.text && !parent.activeFocus
@@ -319,7 +320,7 @@ Scope {
 
         // Results count
         Text {
-          text: resultsList.count + " application" + (resultsList.count !== 1 ? "s" : "")
+          text: Tr.maybe(resultsList.count + " application" + (resultsList.count !== 1 ? "s" : ""))
           color: root.theme.textMuted
           font.pixelSize: 11
           font.family: root.font
@@ -384,7 +385,7 @@ Scope {
                 // Fallback icon
                 Text {
                   anchors.centerIn: parent
-                  text: ""
+                  text: Tr.maybe("")
                   color: root.theme.accentPrimary
                   font.pixelSize: 20
                   font.family: root.font
@@ -399,7 +400,7 @@ Scope {
                 spacing: 1
 
                 Text {
-                  text: delegateRoot.modelData.name ?? ""
+                  text: Tr.maybe(delegateRoot.modelData.name ?? "")
                   color: root.selectedIndex === delegateRoot.index ? root.theme.textPrimary : root.theme.textSecondary
                   font.pixelSize: 13
                   font.family: root.font
@@ -409,7 +410,7 @@ Scope {
                 }
 
                 Text {
-                  text: delegateRoot.modelData.genericName ?? delegateRoot.modelData.comment ?? ""
+                  text: Tr.maybe(delegateRoot.modelData.genericName ?? delegateRoot.modelData.comment ?? "")
                   color: root.theme.textMuted
                   font.pixelSize: 11
                   font.family: root.font
@@ -432,7 +433,7 @@ Scope {
           // Empty state
           Text {
             anchors.centerIn: parent
-            text: "  No applications found"
+            text: Tr.maybe("  No applications found")
             color: root.theme.textMuted
             font.pixelSize: 14
             font.family: root.font
@@ -449,27 +450,27 @@ Scope {
             spacing: 4
             Rectangle {
               width: hintUp.width + 8; height: 18; radius: 4; color: root.theme.bgSurface
-              Text { id: hintUp; anchors.centerIn: parent; text: "↑↓"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
+              Text { id: hintUp; anchors.centerIn: parent; text: Tr.maybe("↑↓"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
             }
-            Text { text: "navigate"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: Tr.maybe("navigate"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
           }
 
           Row {
             spacing: 4
             Rectangle {
               width: hintEnter.width + 8; height: 18; radius: 4; color: root.theme.bgSurface
-              Text { id: hintEnter; anchors.centerIn: parent; text: "⏎"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
+              Text { id: hintEnter; anchors.centerIn: parent; text: Tr.maybe("⏎"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
             }
-            Text { text: "launch"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: Tr.maybe("launch"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
           }
 
           Row {
             spacing: 4
             Rectangle {
               width: hintEsc.width + 8; height: 18; radius: 4; color: root.theme.bgSurface
-              Text { id: hintEsc; anchors.centerIn: parent; text: "esc"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
+              Text { id: hintEsc; anchors.centerIn: parent; text: Tr.maybe("esc"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
             }
-            Text { text: "close"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: Tr.maybe("close"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
           }
 
           Item { Layout.fillWidth: true }
@@ -483,7 +484,7 @@ Scope {
             Text {
               id: installAppsLabel
               anchors.centerIn: parent
-              text: "Install apps…"
+              text: Tr.maybe("Install apps…")
               color: root.theme.accentPrimary
               font.pixelSize: 10
               font.family: root.font
@@ -509,7 +510,7 @@ Scope {
             Text {
               id: addWebAppLabel
               anchors.centerIn: parent
-              text: "Add web app…"
+              text: Tr.maybe("Add web app…")
               color: root.theme.accentPrimary
               font.pixelSize: 10
               font.family: root.font

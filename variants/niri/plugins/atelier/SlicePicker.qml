@@ -14,6 +14,7 @@ import QtQuick.Effects
 import QtQuick.Shapes
 import "root:/settings"
 import  "../../style/Paint.js" as Paint
+import "root:/i18n"
 
 Item {
     id: root
@@ -271,7 +272,7 @@ Item {
             width: root.expandedWidth
             horizontalAlignment: Text.AlignHCenter
             elide: Text.ElideRight
-            text: root.items.length > 0 ? root.labelOf(root.items[root.currentIndex]) : "Nothing matches"
+            text: Tr.maybe(root.items.length > 0 ? root.labelOf(root.items[root.currentIndex]) : "Nothing matches")
             color: root.foreground
             font.pixelSize: 24
             font.weight: Font.DemiBold
@@ -286,7 +287,7 @@ Item {
             visible: root.filterText !== ""
             style: Text.Outline
             styleColor: Qt.rgba(root.background.r, root.background.g, root.background.b, 0.7)
-            text: root.filterText
+            text: Tr.maybe(root.filterText)
             color: root.foreground
             opacity: 0.85
             font.pixelSize: 14

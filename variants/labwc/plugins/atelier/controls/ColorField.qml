@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 RowLayout {
     id: field
@@ -27,7 +28,7 @@ RowLayout {
     }
 
     Text {
-        text: field.label
+        text: Tr.maybe(field.label)
         color: field.theme.textSecondary
         font.family: AequalynSettings.uiFont
         font.pixelSize: 12

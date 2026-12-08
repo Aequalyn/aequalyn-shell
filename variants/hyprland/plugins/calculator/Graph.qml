@@ -5,6 +5,7 @@
 // pointer traces every curve at that x and names the point under it.
 import QtQuick
 import "Engine.js" as Engine
+import "root:/i18n"
 
 Item {
     id: g
@@ -205,7 +206,7 @@ Item {
             spacing: 2
             Text {
                 visible: !!g.hotMark
-                text: g.hotMark ? g.markName(g.hotMark) + "   (" + Engine.format(g.hotMark.x) + ", " + Engine.format(g.hotMark.y) + ")" : ""
+                text: Tr.maybe(g.hotMark ? g.markName(g.hotMark) + "   (" + Engine.format(g.hotMark.x) + ", " + Engine.format(g.hotMark.y) + ")" : "")
                 textFormat: Text.PlainText
                 color: g.hotMark ? g.hotMark.color : g.kp.c_text
                 font.family: g.kp.font
@@ -213,7 +214,7 @@ Item {
                 font.bold: true
             }
             Text {
-                text: "x = " + Engine.format(isFinite(g.hoverX) ? g.ux(g.hoverX) : 0)
+                text: Tr.maybe("x = " + Engine.format(isFinite(g.hoverX) ? g.ux(g.hoverX) : 0))
                 textFormat: Text.PlainText
                 color: g.kp.c_text2
                 font.family: g.kp.font
@@ -224,7 +225,7 @@ Item {
                 delegate: Text {
                     required property int index
                     readonly property var c: g.curves[index]
-                    text: c ? "Y" + (c.i + 1) + " = " + Engine.format(c.f(g.ux(g.hoverX))) : ""
+                    text: Tr.maybe(c ? "Y" + (c.i + 1) + " = " + Engine.format(c.f(g.ux(g.hoverX))) : "")
                     textFormat: Text.PlainText
                     color: c ? c.color : g.kp.c_text
                     font.family: g.kp.font

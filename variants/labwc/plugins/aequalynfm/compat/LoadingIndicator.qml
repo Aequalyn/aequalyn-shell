@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 // Spartan loading indicator: a rotating Nerd glyph, no morphing shape.
 Item {
@@ -15,7 +16,7 @@ Item {
 
     Text {
         anchors.centerIn: parent
-        text: "\u{F04CE}"
+        text: Tr.maybe("\u{F04CE}")
         color: Theme.accent
         font.family: AequalynSettings.monoFont
         font.pixelSize: li.size

@@ -1,6 +1,7 @@
 // The small − / + button beside a slider reading, drawn like the desktop's settings.
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 Rectangle {
     id: button
@@ -17,7 +18,7 @@ Rectangle {
 
     Text {
         anchors.centerIn: parent
-        text: button.glyph
+        text: Tr.maybe(button.glyph)
         color: button.theme ? button.theme.textPrimary : "white"
         font.family: AequalynSettings.uiFont
         font.pixelSize: 13

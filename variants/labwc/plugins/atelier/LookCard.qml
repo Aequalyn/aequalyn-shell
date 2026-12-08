@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 Rectangle {
     id: card
@@ -41,7 +42,7 @@ Rectangle {
             Layout.fillWidth: true
             Text {
                 Layout.fillWidth: true
-                text: card.title
+                text: Tr.maybe(card.title)
                 color: card.theme.textPrimary
                 font.family: AequalynSettings.uiFont
                 font.pixelSize: 13
@@ -57,7 +58,7 @@ Rectangle {
                 Text {
                     id: badgeText
                     anchors.centerIn: parent
-                    text: card.badge
+                    text: Tr.maybe(card.badge)
                     color: card.selected ? card.theme.bgBase : card.theme.textMuted
                     font.family: card.font
                     font.pixelSize: 8
@@ -68,7 +69,7 @@ Rectangle {
         }
         Text {
             Layout.fillWidth: true
-            text: card.subtitle
+            text: Tr.maybe(card.subtitle)
             color: card.theme.textMuted
             font.family: AequalynSettings.uiFont
             font.pixelSize: 11

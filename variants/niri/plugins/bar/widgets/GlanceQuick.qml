@@ -8,6 +8,7 @@ import Quickshell.Io
 import "root:/settings"
 import "root:/plugins/bar/quick"
 import "GlanceLogic.js" as GlanceLogic
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -80,7 +81,7 @@ QuickPopup {
 
             Text {
                 Layout.fillWidth: true
-                text: q.nextAction ? q.nextAction.explain : ""
+                text: Tr.maybe(q.nextAction ? q.nextAction.explain : "")
                 color: Quick.theme.textPrimary
                 wrapMode: Text.WordWrap
                 font.family: Quick.sans
@@ -97,7 +98,7 @@ QuickPopup {
             Text {
                 Layout.fillWidth: true
                 visible: !(q.backend && q.backend.canArm)
-                text: q.nextAction ? q.nextAction.hint : ""
+                text: Tr.maybe(q.nextAction ? q.nextAction.hint : "")
                 color: Quick.theme.textMuted
                 wrapMode: Text.WrapAnywhere
                 font.family: Quick.mono
@@ -107,7 +108,7 @@ QuickPopup {
             Text {
                 Layout.fillWidth: true
                 visible: q.backend && q.backend.launchError !== ""
-                text: q.backend ? q.backend.launchError : ""
+                text: Tr.maybe(q.backend ? q.backend.launchError : "")
                 color: Quick.theme.accentRed
                 wrapMode: Text.WordWrap
                 font.family: Quick.sans
@@ -155,7 +156,7 @@ QuickPopup {
             visible: q.status && q.status.armed && q.status.identities.length > 0
 
             Text {
-                text: "Enrolled"
+                text: Tr.maybe("Enrolled")
                 color: Quick.theme.accentPrimary
                 font.family: Quick.mono
                 font.pixelSize: 12
@@ -166,7 +167,7 @@ QuickPopup {
                 delegate: Text {
                     required property var modelData
                     Layout.fillWidth: true
-                    text: GlanceLogic.identityLine(modelData)
+                    text: Tr.maybe(GlanceLogic.identityLine(modelData))
                     color: modelData.enabled === false ? Quick.theme.textMuted : Quick.theme.textPrimary
                     elide: Text.ElideRight
                     font.family: Quick.sans
@@ -196,7 +197,7 @@ QuickPopup {
             visible: GlanceLogic.lockLabel(q.status) !== ""
 
             Text {
-                text: "Lock screen"
+                text: Tr.maybe("Lock screen")
                 color: Quick.theme.accentPrimary
                 font.family: Quick.mono
                 font.pixelSize: 12
@@ -204,7 +205,7 @@ QuickPopup {
             }
             Text {
                 Layout.fillWidth: true
-                text: GlanceLogic.lockLabel(q.status)
+                text: Tr.maybe(GlanceLogic.lockLabel(q.status))
                 color: q.status && q.status.pam && q.status.pam.wired === true ? Quick.theme.textPrimary : Quick.theme.textMuted
                 wrapMode: Text.WordWrap
                 font.family: Quick.sans
@@ -213,7 +214,7 @@ QuickPopup {
             Text {
                 Layout.fillWidth: true
                 visible: text !== ""
-                text: GlanceLogic.indicatorLabel(q.status)
+                text: Tr.maybe(GlanceLogic.indicatorLabel(q.status))
                 color: q.status && q.status.lock && q.status.lock.patched === true ? Quick.theme.textPrimary : Quick.theme.textMuted
                 wrapMode: Text.WordWrap
                 font.family: Quick.sans
@@ -223,7 +224,7 @@ QuickPopup {
             Text {
                 Layout.fillWidth: true
                 visible: q.backend && q.backend.status && q.backend.status.pam && q.backend.status.pam.sudo === true
-                text: "sudo face auth enabled"
+                text: Tr.maybe("sudo face auth enabled")
                 color: Quick.theme.accentGreen
                 font.family: Quick.sans
                 font.pixelSize: 12
@@ -251,7 +252,7 @@ QuickPopup {
             visible: q.status && q.status.lastScan !== null
 
             Text {
-                text: "Last scan"
+                text: Tr.maybe("Last scan")
                 color: Quick.theme.accentPrimary
                 font.family: Quick.mono
                 font.pixelSize: 12
@@ -259,7 +260,7 @@ QuickPopup {
             }
             Text {
                 Layout.fillWidth: true
-                text: GlanceLogic.lastScanText(q.status, q.nowMs)
+                text: Tr.maybe(GlanceLogic.lastScanText(q.status, q.nowMs))
                 color: q.severityColor(GlanceLogic.outcomeSeverity(q.status && q.status.lastScan ? q.status.lastScan.outcome : ""))
                 wrapMode: Text.WordWrap
                 font.family: Quick.sans
@@ -269,7 +270,7 @@ QuickPopup {
             Text {
                 Layout.fillWidth: true
                 visible: text !== ""
-                text: GlanceLogic.lastScanReason(q.status)
+                text: Tr.maybe(GlanceLogic.lastScanReason(q.status))
                 color: Quick.theme.textMuted
                 wrapMode: Text.WordWrap
                 font.family: Quick.sans
@@ -302,7 +303,7 @@ QuickPopup {
 
             Text {
                 Layout.fillWidth: true
-                text: "glancectl is not usable"
+                text: Tr.maybe("glancectl is not usable")
                 color: Quick.theme.accentRed
                 wrapMode: Text.WordWrap
                 font.family: Quick.sans
@@ -312,7 +313,7 @@ QuickPopup {
             Text {
                 Layout.fillWidth: true
                 visible: q.backend && q.backend.binaryProblem !== ""
-                text: q.backend ? q.backend.binaryProblem : ""
+                text: Tr.maybe(q.backend ? q.backend.binaryProblem : "")
                 color: Quick.theme.textPrimary
                 wrapMode: Text.WrapAnywhere
                 font.family: Quick.mono
@@ -320,7 +321,7 @@ QuickPopup {
             }
             Text {
                 Layout.fillWidth: true
-                text: "Install the glanced package, or set 'glancectl path' in settings."
+                text: Tr.maybe("Install the glanced package, or set 'glancectl path' in settings.")
                 color: Quick.theme.textMuted
                 wrapMode: Text.WordWrap
                 font.family: Quick.sans
@@ -345,7 +346,7 @@ QuickPopup {
         Text {
             Layout.fillWidth: true
             visible: q.backend && !q.backend.binaryMissing && q.backend.fetchError !== ""
-            text: q.backend ? q.backend.fetchError : ""
+            text: Tr.maybe(q.backend ? q.backend.fetchError : "")
             color: Quick.theme.accentRed
             wrapMode: Text.WordWrap
             font.family: Quick.sans

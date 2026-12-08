@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 RowLayout {
     id: sw
@@ -16,7 +17,7 @@ RowLayout {
     spacing: 10
 
     Text {
-        text: sw.label
+        text: Tr.maybe(sw.label)
         color: sw.theme.textSecondary
         font.family: AequalynSettings.uiFont
         font.pixelSize: 12

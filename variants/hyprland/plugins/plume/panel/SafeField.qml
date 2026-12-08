@@ -1,4 +1,5 @@
 import QtQuick
+import "root:/i18n"
 
 // Single-line editor that is NOT a TextInput. QQuickTextInput connects to the
 // clipboard's dataChanged / selectionChanged signals in its constructor and
@@ -89,7 +90,7 @@ Item {
         id: shown
         textFormat: Text.PlainText
         anchors.verticalCenter: parent.verticalCenter
-        text: field.text
+        text: Tr.maybe(field.text)
         color: field.color
         font.family: field.fontFamily
         font.pixelSize: field.fontPixelSize

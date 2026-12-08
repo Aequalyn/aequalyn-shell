@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import "controls"
 import "root:/settings"
+import "root:/i18n"
 
 Item {
     id: pane
@@ -104,7 +105,7 @@ Item {
         Accessible.role: Accessible.Button
         Text {
             anchors.centerIn: parent
-            text: btn.glyph
+            text: Tr.maybe(btn.glyph)
             color: pane.theme.textSecondary
             font.family: pane.font
             font.pixelSize: 14
@@ -129,7 +130,7 @@ Item {
             Layout.fillWidth: true
             spacing: 6
             Text {
-                text: "WORKSPACE"
+                text: Tr.maybe("WORKSPACE")
                 color: pane.theme.textMuted
                 font.family: AequalynSettings.uiFont
                 font.pixelSize: 11
@@ -164,7 +165,7 @@ Item {
                         anchors.right: parent.right
                         anchors.rightMargin: 7
                         anchors.verticalCenter: parent.verticalCenter
-                        text: wsChip.ws
+                        text: Tr.maybe(wsChip.ws)
                         color: wsChip.on ? pane.theme.textPrimary : pane.theme.textSecondary
                         font.family: AequalynSettings.uiFont
                         font.pixelSize: 13
@@ -189,7 +190,7 @@ Item {
             }
             Item { Layout.fillWidth: true }
             Text {
-                text: (pane.current ? pane.current.name : "") + "  ·  " + pane.items.length + " layouts"
+                text: Tr.maybe((pane.current ? pane.current.name : "") + "  ·  " + pane.items.length + " layouts")
                 color: pane.theme.textMuted
                 font.family: AequalynSettings.uiFont
                 font.pixelSize: 12
@@ -290,7 +291,7 @@ Item {
                         spacing: 1
                         Text {
                             width: parent.width
-                            text: cell.ghost ? "" : cell.entry.name
+                            text: Tr.maybe(cell.ghost ? "" : cell.entry.name)
                             color: pane.theme.textPrimary
                             font.family: AequalynSettings.uiFont
                             font.pixelSize: 12
@@ -300,7 +301,7 @@ Item {
                         }
                         Text {
                             width: parent.width
-                            text: cell.ghost ? "" : cell.entry.group
+                            text: Tr.maybe(cell.ghost ? "" : cell.entry.group)
                             color: pane.theme.textMuted
                             font.family: AequalynSettings.uiFont
                             font.pixelSize: 10
@@ -334,7 +335,7 @@ Item {
                         color: pane.theme.accentGreen
                         Text {
                             anchors.centerIn: parent
-                            text: "󰄬"
+                            text: Tr.maybe("󰄬")
                             color: pane.theme.bgBase
                             font.family: pane.font
                             font.pixelSize: 11
@@ -362,7 +363,7 @@ Item {
             spacing: 6
             Item { Layout.fillWidth: true }
             Text {
-                text: pane.count + " layouts"
+                text: Tr.maybe(pane.count + " layouts")
                 color: pane.theme.textMuted
                 font.family: pane.font
                 font.pixelSize: 11
@@ -373,7 +374,7 @@ Item {
                 onClicked: pane.page = Math.max(0, Math.floor(pane.at / pane.perPage) - 1)
             }
             Text {
-                text: (pane.at + 1) + "–" + Math.min(pane.at + pane.perPage, pane.count) + " of " + pane.count
+                text: Tr.maybe((pane.at + 1) + "–" + Math.min(pane.at + pane.perPage, pane.count) + " of " + pane.count)
                 color: pane.theme.textMuted
                 font.family: pane.font
                 font.pixelSize: 11
@@ -399,7 +400,7 @@ Item {
                 spacing: 18
                 Text {
                     Layout.fillWidth: true
-                    text: pane.current ? pane.current.hint : ""
+                    text: Tr.maybe(pane.current ? pane.current.hint : "")
                     color: pane.theme.textSecondary
                     font.family: AequalynSettings.uiFont
                     font.pixelSize: 12

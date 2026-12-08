@@ -3,6 +3,7 @@
 import QtQuick
 import ".."
 import "root:/style/Wheel.js" as Wheel
+import "root:/i18n"
 
 Item {
     id: root
@@ -92,7 +93,7 @@ Item {
         readonly property var cur: root.items[root.currentIndex] || ({})
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: parent.cur.title || ""
+            text: Tr.maybe(parent.cur.title || "")
             color: root.theme.textPrimary
             font.family: root.font
             font.pixelSize: 16
@@ -100,7 +101,7 @@ Item {
         }
         Text {
             anchors.horizontalCenter: parent.horizontalCenter
-            text: (parent.cur.subtitle || "") + "   " + (root.items.length ? (root.currentIndex + 1) + " / " + root.items.length : "")
+            text: Tr.maybe((parent.cur.subtitle || "") + "   " + (root.items.length ? (root.currentIndex + 1) + " / " + root.items.length : ""))
             color: root.theme.textMuted
             font.family: root.font
             font.pixelSize: 11

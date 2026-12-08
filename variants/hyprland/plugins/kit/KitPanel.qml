@@ -17,6 +17,7 @@ import Quickshell.Wayland
 import "root:/style/backdrop"
 import "../../Plugins.js" as Registry
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
     id: kp
@@ -158,7 +159,7 @@ Scope {
                 // its name
                 Text {
                     Layout.fillWidth: true
-                    text: (kp.icon !== "" ? kp.icon + "  " : "") + kp.heading
+                    text: Tr.maybe((kp.icon !== "" ? kp.icon + "  " : "") + kp.heading)
                     color: kp.c_accent
                     font.pixelSize: 14
                     font.family: kp.font
@@ -182,7 +183,7 @@ Scope {
                         anchors.rightMargin: 14
                         spacing: 10
                         Text {
-                            text: "\u{F0349}"
+                            text: Tr.maybe("\u{F0349}")
                             color: kp.c_muted
                             font.pixelSize: 16
                             font.family: kp.font
@@ -206,7 +207,7 @@ Scope {
                                 anchors.fill: parent
                                 verticalAlignment: Text.AlignVCenter
                                 visible: field.text === ""
-                                text: kp.placeholder
+                                text: Tr.maybe(kp.placeholder)
                                 color: kp.c_muted
                                 font: field.font
                             }
@@ -229,7 +230,7 @@ Scope {
                 // how many there are
                 Text {
                     visible: kp.body === null && kp.countText !== "" && kp.items.length > 0
-                    text: kp.countText
+                    text: Tr.maybe(kp.countText)
                     color: kp.c_muted
                     font.pixelSize: 11
                     font.family: kp.font
@@ -282,7 +283,7 @@ Scope {
                         }
                         Text {
                             anchors.centerIn: parent
-                            text: tile.modelData.glyph || tile.modelData.icon || ""
+                            text: Tr.maybe(tile.modelData.glyph || tile.modelData.icon || "")
                             textFormat: Text.PlainText
                             color: kp.c_text
                             font.pixelSize: Math.round(grid.cellWidth * 0.5)
@@ -299,7 +300,7 @@ Scope {
                     Text {
                         anchors.centerIn: parent
                         visible: kp.items.length === 0
-                        text: kp.emptyText
+                        text: Tr.maybe(kp.emptyText)
                         color: kp.c_muted
                         font.family: kp.font
                         font.pixelSize: 14
@@ -310,7 +311,7 @@ Scope {
                     visible: kp.body === null && kp.columns > 0 && kp.items.length > 0
                     Layout.fillWidth: true
                     readonly property var cur: kp.items[kp.current] || ({})
-                    text: (cur.title || "") + (cur.sub ? "   " + cur.sub : "")
+                    text: Tr.maybe((cur.title || "") + (cur.sub ? "   " + cur.sub : ""))
                     textFormat: Text.PlainText
                     color: kp.c_text2
                     font.family: kp.font
@@ -372,7 +373,7 @@ Scope {
                                 visible: !row.modelData.swatch
                                 Layout.preferredWidth: 28
                                 horizontalAlignment: Text.AlignHCenter
-                                text: row.modelData.icon || ""
+                                text: Tr.maybe(row.modelData.icon || "")
                                 color: kp.c_accent
                                 font.family: kp.font
                                 font.pixelSize: 20
@@ -383,7 +384,7 @@ Scope {
                                 spacing: 1
                                 Text {
                                     Layout.fillWidth: true
-                                    text: row.modelData.title || ""
+                                    text: Tr.maybe(row.modelData.title || "")
                                     textFormat: Text.PlainText
                                     color: row.on ? kp.c_text : kp.c_text2
                                     font.family: kp.font
@@ -394,7 +395,7 @@ Scope {
                                 Text {
                                     visible: !!row.modelData.sub
                                     Layout.fillWidth: true
-                                    text: row.modelData.sub || ""
+                                    text: Tr.maybe(row.modelData.sub || "")
                                     textFormat: Text.PlainText
                                     color: kp.c_muted
                                     font.family: kp.font
@@ -404,7 +405,7 @@ Scope {
                             }
                             Text {
                                 visible: !!row.modelData.hint
-                                text: row.modelData.hint || ""
+                                text: Tr.maybe(row.modelData.hint || "")
                                 textFormat: Text.PlainText
                                 color: kp.c_muted
                                 font.family: kp.font
@@ -422,7 +423,7 @@ Scope {
                     Text {
                         anchors.centerIn: parent
                         visible: kp.items.length === 0
-                        text: kp.emptyText
+                        text: Tr.maybe(kp.emptyText)
                         color: kp.c_muted
                         font.family: kp.font
                         font.pixelSize: 14
@@ -443,7 +444,7 @@ Scope {
                 Text {
                     visible: kp.status !== ""
                     Layout.fillWidth: true
-                    text: kp.status
+                    text: Tr.maybe(kp.status)
                     textFormat: Text.PlainText
                     color: kp.c_muted
                     font.family: kp.font
@@ -470,7 +471,7 @@ Scope {
                                 Text {
                                     id: keyLabel
                                     anchors.centerIn: parent
-                                    text: kp.keyText(modelData[0])
+                                    text: Tr.maybe(kp.keyText(modelData[0]))
                                     color: kp.c_muted
                                     font.family: kp.font
                                     font.pixelSize: 10
@@ -478,7 +479,7 @@ Scope {
                             }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: modelData[1]
+                                text: Tr.maybe(modelData[1])
                                 color: kp.c_muted
                                 font.family: kp.font
                                 font.pixelSize: 10
@@ -498,7 +499,7 @@ Scope {
                             Text {
                                 id: actLabel
                                 anchors.centerIn: parent
-                                text: act.modelData.label
+                                text: Tr.maybe(act.modelData.label)
                                 color: kp.c_accent
                                 font.family: kp.font
                                 font.pixelSize: 10

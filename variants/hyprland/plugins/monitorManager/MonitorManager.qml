@@ -11,6 +11,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/style/backdrop"
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
   id: root
@@ -288,7 +289,7 @@ Scope {
           spacing: 12
 
           Text {
-            text: "󰍺  Monitor Manager"
+            text: Tr.maybe("󰍺  Monitor Manager")
             color: root.theme.accentPrimary
             font { pixelSize: 14; bold: true; family: root.font }
           }
@@ -374,7 +375,7 @@ Scope {
             }
 
             Text {
-              text: "✕"
+              text: Tr.maybe("✕")
               color: root.theme.accentOrange
               font { pixelSize: 11; family: root.font }
               MouseArea {
@@ -402,7 +403,7 @@ Scope {
 
             Text {
               Layout.fillWidth: true
-              text: "A display was connected or disconnected."
+              text: Tr.maybe("A display was connected or disconnected.")
               color: root.theme.accentCyan
               font { pixelSize: 11; family: root.font }
             }
@@ -460,14 +461,14 @@ Scope {
 
             Text {
               Layout.fillWidth: true
-              text: root.applyError
+              text: Tr.maybe(root.applyError)
               color: root.theme.accentRed
               font { pixelSize: 11; family: root.font }
               elide: Text.ElideRight
             }
 
             Text {
-              text: "✕"
+              text: Tr.maybe("✕")
               color: root.theme.accentRed
               font { pixelSize: 11; family: root.font }
               MouseArea {
@@ -488,34 +489,34 @@ Scope {
             spacing: 4
             Rectangle {
               width: hintDrag.width + 8; height: 18; radius: 4; color: root.theme.bgSurface
-              Text { id: hintDrag; anchors.centerIn: parent; text: "drag"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
+              Text { id: hintDrag; anchors.centerIn: parent; text: Tr.maybe("drag"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
             }
-            Text { text: "arrange"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: Tr.maybe("arrange"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
           }
 
           Row {
             spacing: 4
             Rectangle {
               width: hintClick.width + 8; height: 18; radius: 4; color: root.theme.bgSurface
-              Text { id: hintClick; anchors.centerIn: parent; text: "click"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
+              Text { id: hintClick; anchors.centerIn: parent; text: Tr.maybe("click"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
             }
-            Text { text: "select"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: Tr.maybe("select"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
           }
 
           Row {
             spacing: 4
             Rectangle {
               width: hintEsc.width + 8; height: 18; radius: 4; color: root.theme.bgSurface
-              Text { id: hintEsc; anchors.centerIn: parent; text: "esc"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
+              Text { id: hintEsc; anchors.centerIn: parent; text: Tr.maybe("esc"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font }
             }
-            Text { text: "close"; color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
+            Text { text: Tr.maybe("close"); color: root.theme.textMuted; font.pixelSize: 10; font.family: root.font; anchors.verticalCenter: parent.verticalCenter }
           }
 
           Item { Layout.fillWidth: true }
 
           Text {
             visible: MonitorService.loading
-            text: "󰑐  Loading…"
+            text: Tr.maybe("󰑐  Loading…")
             color: root.theme.textMuted
             font { pixelSize: 11; family: root.font }
           }
@@ -531,7 +532,7 @@ Scope {
             Text {
               id: applyText
               anchors.centerIn: parent
-              text: root.isApplying ? "Applying…" : "Apply"
+              text: Tr.maybe(root.isApplying ? "Applying…" : "Apply")
               color: (root.isApplying || MonitorService.loading || root.hasOverlap)
                      ? root.theme.textMuted : root.theme.bgBase
               font { pixelSize: 12; bold: true; family: root.font }

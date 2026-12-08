@@ -6,6 +6,7 @@ import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/altscape"
 import "root:/plugins/altscape/js/Schema.js" as Schema
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -46,7 +47,7 @@ QuickPopup {
     Text {
         visible: !!q.current
         Layout.fillWidth: true
-        text: q.current ? q.current.hint : ""
+        text: Tr.maybe(q.current ? q.current.hint : "")
         color: Quick.theme.textMuted
         font.family: Quick.sans
         font.pixelSize: 11

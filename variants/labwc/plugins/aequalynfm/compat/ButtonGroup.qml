@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 // Spartan segmented control: a row of flat chips, 10px corners, 120ms colour
 // fade. Keeps the ButtonGroup API (options/current/onPicked/width).
@@ -36,7 +37,7 @@ Item {
                     spacing: 6
                     Text {
                         visible: modelData.icon !== undefined && modelData.icon !== ""
-                        text: modelData.icon || ""
+                        text: Tr.maybe(modelData.icon || "")
                         color: on ? Theme.fgAccent : Theme.text
                         font.family: AequalynSettings.monoFont
                         font.pixelSize: 16
@@ -44,7 +45,7 @@ Item {
                     }
                     Text {
                         id: lbl
-                        text: modelData.label || ""
+                        text: Tr.maybe(modelData.label || "")
                         color: on ? Theme.fgAccent : Theme.text
                         font.family: Theme.fontFamily
                         font.pixelSize: 12

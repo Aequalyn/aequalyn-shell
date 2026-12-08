@@ -6,6 +6,7 @@ import Quickshell.Io
 import QtQuick
 import QtQuick.Effects
 import "root:/settings"
+import "root:/i18n"
 
 Item {
   id: root
@@ -271,7 +272,7 @@ Item {
     id: clockText
     readonly property bool customPos: root.customClockX >= 0 && root.customClockY >= 0
     visible: root.showClock && root.style !== "stack" && root.style !== "duo" && root.style !== "binary" && root.style !== "words" && root.style !== "quote" && root.style !== "vertical"
-    text: root.timeText
+    text: Tr.maybe(root.timeText)
     color: root.clockColor
     font.family: root.font
     font.pixelSize: root.clockSize
@@ -294,7 +295,7 @@ Item {
   // stack/duo split clocks
   Text {
     visible: root.style === "stack" || root.style === "duo"
-    text: Qt.formatTime(new Date(), "HH")
+    text: Tr.maybe(Qt.formatTime(new Date(), "HH"))
     color: root.fg
     font.family: root.font; font.pixelSize: 96; font.bold: true
     anchors.horizontalCenter: parent.horizontalCenter
@@ -304,7 +305,7 @@ Item {
   }
   Text {
     visible: root.style === "stack" || root.style === "duo"
-    text: Qt.formatTime(new Date(), "mm")
+    text: Tr.maybe(Qt.formatTime(new Date(), "mm"))
     color: root.accent
     font.family: root.font; font.pixelSize: 96; font.bold: true
     anchors.horizontalCenter: parent.horizontalCenter
@@ -327,7 +328,7 @@ Item {
     Text {
       anchors.centerIn: parent
       rotation: 90
-      text: root.timeText
+      text: Tr.maybe(root.timeText)
       color: root.fg
       font.family: root.font; font.pixelSize: 72; font.bold: true
     }
@@ -336,7 +337,7 @@ Item {
   // binary/words/quote special main text
   Text {
     visible: root.style === "binary"
-    text: root.infoText || "·····"
+    text: Tr.maybe(root.infoText || "·····")
     color: root.accent
     font.family: root.font; font.pixelSize: 40; font.bold: true
     anchors.horizontalCenter: parent.horizontalCenter
@@ -344,7 +345,7 @@ Item {
   }
   Text {
     visible: root.style === "binary"
-    text: root.infoText2 || "·····"
+    text: Tr.maybe(root.infoText2 || "·····")
     color: root.fg
     font.family: root.font; font.pixelSize: 40; font.bold: true
     anchors.horizontalCenter: parent.horizontalCenter
@@ -352,7 +353,7 @@ Item {
   }
   Text {
     visible: root.style === "binary"
-    text: "16 8 4 2 1   ·   " + root.timeText
+    text: Tr.maybe("16 8 4 2 1   ·   " + root.timeText)
     color: root.muted
     font.family: root.font; font.pixelSize: 11
     anchors.horizontalCenter: parent.horizontalCenter
@@ -360,7 +361,7 @@ Item {
   }
   Text {
     visible: root.style === "words"
-    text: root.infoText || root.timeText
+    text: Tr.maybe(root.infoText || root.timeText)
     color: root.fg
     font.family: root.font; font.pixelSize: 54; font.bold: true
     anchors.left: parent.left; anchors.leftMargin: 100
@@ -369,7 +370,7 @@ Item {
   }
   Text {
     visible: root.style === "quote"
-    text: root.infoText ? "“" + root.infoText + "”" : "“Breathe.”"
+    text: Tr.maybe(root.infoText ? "“" + root.infoText + "”" : "“Breathe.”")
     color: root.fg
     font.family: root.font; font.pixelSize: 28
     anchors.horizontalCenter: parent.horizontalCenter
@@ -435,7 +436,7 @@ Item {
 
   Text {
     visible: root.showUser && root.style !== "terminal" && root.style !== "card" && root.style !== "avatar"
-    text: root.style === "dot" ? "Hi, " + root.userName : (root.style === "split" ? "Hi, " + root.userName : root.userName)
+    text: Tr.maybe(root.style === "dot" ? "Hi, " + root.userName : (root.style === "split" ? "Hi, " + root.userName : root.userName))
     color: root.style === "dot" || root.style === "split" ? root.muted : root.fg
     font.family: root.font
     font.pixelSize: root.style === "dot" ? 16 : (root.style === "split" ? 13 : 22)
@@ -453,7 +454,7 @@ Item {
   // terminal prompt
   Text {
     visible: root.style === "terminal"
-    text: root.userName + "@aequalyn ~ $ unlock"
+    text: Tr.maybe(root.userName + "@aequalyn ~ $ unlock")
     color: root.fg
     font.family: root.font; font.pixelSize: 16
     anchors.left: parent.left; anchors.leftMargin: 80
@@ -487,7 +488,7 @@ Item {
   // ---- extra info labels ---------------------------------------------------
   Text {
     visible: root.style === "dashboard" || root.style === "weather" || root.style === "day" || root.style === "battery"
-    text: root.infoText
+    text: Tr.maybe(root.infoText)
     color: root.style === "day" ? root.accent : (root.style === "battery" ? root.accent : root.fg)
     font.family: root.font; font.pixelSize: root.style === "weather" ? 20 : 14
     anchors.horizontalCenter: parent.horizontalCenter
@@ -496,7 +497,7 @@ Item {
   }
   Text {
     visible: root.style === "nowplaying"
-    text: root.infoText
+    text: Tr.maybe(root.infoText)
     color: root.accent
     font.family: root.font; font.pixelSize: 12
     anchors.horizontalCenter: parent.horizontalCenter
@@ -564,7 +565,7 @@ Item {
     Text {
       anchors.right: parent.right; anchors.rightMargin: 14
       anchors.verticalCenter: parent.verticalCenter
-      text: root.fingerprintConfigured ? "󰏖" : "󰌾"
+      text: Tr.maybe(root.fingerprintConfigured ? "󰏖" : "󰌾")
       color: root.fingerprintConfigured ? (root.fingerprintClaimed ? root.accent : root.muted) : root.muted
       font.family: root.font; font.pixelSize: 18
       opacity: root.authenticating ? 0.5 : 1
@@ -575,7 +576,7 @@ Item {
       anchors.left: parent.left; anchors.leftMargin: 16
       anchors.verticalCenter: parent.verticalCenter
       visible: input.text.length === 0 && !input.activeFocus
-      text: root.style === "terminal" ? "password:" : (root.style === "zen" ? "Breathe, then type" : "")
+      text: Tr.maybe(root.style === "terminal" ? "password:" : (root.style === "zen" ? "Breathe, then type" : ""))
       color: root.style === "terminal" ? root.accent : root.muted
       font.family: root.font; font.pixelSize: 14
     }
@@ -604,7 +605,7 @@ Item {
     visible: root.style !== "custom" && root.settingShowMedia && root.mediaText !== ""
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom; anchors.bottomMargin: root.settingShowBattery && root.batteryText !== "" ? 72 : 52
-    text: "󰎆  " + root.mediaText
+    text: Tr.maybe("󰎆  " + root.mediaText)
     color: root.muted
     font.family: root.font; font.pixelSize: 11
     elide: Text.ElideRight
@@ -616,7 +617,7 @@ Item {
     visible: root.style !== "custom" && root.settingShowBattery && root.batteryText !== ""
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom; anchors.bottomMargin: 52
-    text: root.batteryText
+    text: Tr.maybe(root.batteryText)
     color: root.muted
     font.family: root.font; font.pixelSize: 11
   }
@@ -653,28 +654,28 @@ Item {
         id: clockText
         visible: customItem.kind === "clock"
         anchors.centerIn: parent
-        text: root.timeText
+        text: Tr.maybe(root.timeText)
         color: root.fg; font.family: root.font; font.pixelSize: 72; font.bold: true
       }
       Text {
         id: dateText
         visible: customItem.kind === "date"
         anchors.centerIn: parent
-        text: root.dateText
+        text: Tr.maybe(root.dateText)
         color: root.muted; font.family: root.font; font.pixelSize: 18
       }
       Text {
         id: userText
         visible: customItem.kind === "user"
         anchors.centerIn: parent
-        text: root.userName || "User"
+        text: Tr.maybe(root.userName || "User")
         color: root.fg; font.family: root.font; font.pixelSize: 22; font.bold: true
       }
       Text {
         id: mediaTextItem
         visible: customItem.kind === "media"
         anchors.centerIn: parent
-        text: root.mediaText ? "󰎆  " + root.mediaText : "󰎆  Not playing"
+        text: Tr.maybe(root.mediaText ? "󰎆  " + root.mediaText : "󰎆  Not playing")
         color: root.muted; font.family: root.font; font.pixelSize: 14
         elide: Text.ElideRight; width: Math.min(implicitWidth, 500)
       }
@@ -682,14 +683,14 @@ Item {
         id: batteryTextItem
         visible: customItem.kind === "battery"
         anchors.centerIn: parent
-        text: root.batteryText || "󰁹 --%"
+        text: Tr.maybe(root.batteryText || "󰁹 --%")
         color: root.muted; font.family: root.font; font.pixelSize: 14
       }
       Text {
         id: weatherText
         visible: customItem.kind === "weather"
         anchors.centerIn: parent
-        text: root.infoText || "Weather"
+        text: Tr.maybe(root.infoText || "Weather")
         color: root.fg; font.family: root.font; font.pixelSize: 20
       }
       Text {
@@ -699,21 +700,21 @@ Item {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        text: root.infoText || "Quote"
+        text: Tr.maybe(root.infoText || "Quote")
         color: root.fg; font.family: root.font; font.pixelSize: 22; font.italic: true
       }
       Text {
         id: dayText
         visible: customItem.kind === "day"
         anchors.centerIn: parent
-        text: root.infoText || "Day progress"
+        text: Tr.maybe(root.infoText || "Day progress")
         color: root.fg; font.family: root.font; font.pixelSize: 18
       }
       Text {
         id: calendarText
         visible: customItem.kind === "calendar"
         anchors.centerIn: parent
-        text: root.infoText || Qt.formatDate(new Date(), "MMMM yyyy")
+        text: Tr.maybe(root.infoText || Qt.formatDate(new Date(), "MMMM yyyy"))
         color: root.fg; font.family: root.font; font.pixelSize: 14
         horizontalAlignment: Text.AlignHCenter
       }
@@ -722,8 +723,8 @@ Item {
         visible: customItem.kind === "binary"
         anchors.centerIn: parent
         spacing: 4
-        Text { text: root.infoText || "······"; color: root.accent; font.family: root.font; font.pixelSize: 20 }
-        Text { text: root.infoText2 || "······"; color: root.muted; font.family: root.font; font.pixelSize: 20 }
+        Text { text: Tr.maybe(root.infoText || "······"); color: root.accent; font.family: root.font; font.pixelSize: 20 }
+        Text { text: Tr.maybe(root.infoText2 || "······"); color: root.muted; font.family: root.font; font.pixelSize: 20 }
       }
       Text {
         id: wordsText
@@ -732,7 +733,7 @@ Item {
         width: parent.width
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WordWrap
-        text: root.infoText || root.timeText
+        text: Tr.maybe(root.infoText || root.timeText)
         color: root.fg; font.family: root.font; font.pixelSize: 34; font.bold: true
       }
 
@@ -760,7 +761,7 @@ Item {
         }
         Text {
           anchors.right: parent.right; anchors.rightMargin: 14; anchors.verticalCenter: parent.verticalCenter
-          text: root.fingerprintConfigured ? "󰏖" : "󰌾"
+          text: Tr.maybe(root.fingerprintConfigured ? "󰏖" : "󰌾")
           color: root.fingerprintConfigured ? (root.fingerprintClaimed ? root.accent : root.muted) : root.muted
           font.family: root.font; font.pixelSize: 18
         }
@@ -782,7 +783,7 @@ Item {
   Text {
     anchors.horizontalCenter: parent.horizontalCenter
     anchors.bottom: parent.bottom; anchors.bottomMargin: 28
-    text: "Aequalyn"
+    text: Tr.maybe("Aequalyn")
     color: root.muted
     font.family: root.font; font.pixelSize: 12
     opacity: 0.7

@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/kit"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -27,7 +28,7 @@ QuickPopup {
         visible: q.running
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: q.running ? q.svc.label : ""
+            text: Tr.maybe(q.running ? q.svc.label : "")
             color: q.svc && q.svc.paused ? Quick.theme.textMuted : Quick.theme.textPrimary
             font.family: Quick.mono
             font.pixelSize: 40

@@ -2,6 +2,7 @@
 // outline when `selected`. Words in sans, the icon in the icon font.
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 Rectangle {
     id: chip
@@ -29,14 +30,14 @@ Rectangle {
         spacing: 6
         Text {
             visible: chip.icon !== ""
-            text: chip.icon
+            text: Tr.maybe(chip.icon)
             color: chip.theme ? (chip.selected ? chip.theme.accentPrimary : chip.theme.textSecondary) : "white"
             font.family: chip.font
             font.pixelSize: 13
             anchors.verticalCenter: parent.verticalCenter
         }
         Text {
-            text: chip.text
+            text: Tr.maybe(chip.text)
             color: chip.theme ? (chip.selected ? chip.theme.textPrimary : chip.theme.textSecondary) : "white"
             font.family: AequalynSettings.uiFont
             font.pixelSize: 12

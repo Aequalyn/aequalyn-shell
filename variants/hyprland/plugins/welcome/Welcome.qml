@@ -13,6 +13,7 @@ import Quickshell.Wayland
 import Quickshell.Hyprland
 import "root:/settings"
 import "root:/style/backdrop"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -233,16 +234,16 @@ Scope {
                         Layout.preferredWidth: 26 * 4.6
                         fillMode: Image.PreserveAspectFit
                     }
-                    Text { text: "Welcome"; color: root.c_accent; font.family: root.mono; font.pixelSize: 18 }
+                    Text { text: Tr.maybe("Welcome"); color: root.c_accent; font.family: root.mono; font.pixelSize: 18 }
                     Rectangle { Layout.preferredWidth: 1; Layout.preferredHeight: 34; color: root.c_border }
                     Column {
                         Layout.fillWidth: true
-                        Text { text: root.pages[root.step].title; color: root.c_text; font.family: root.mono; font.pixelSize: 20 }
-                        Text { text: root.pages[root.step].about; color: root.c_muted; font.family: root.mono; font.pixelSize: 12 }
+                        Text { text: Tr.maybe(root.pages[root.step].title); color: root.c_text; font.family: root.mono; font.pixelSize: 20 }
+                        Text { text: Tr.maybe(root.pages[root.step].about); color: root.c_muted; font.family: root.mono; font.pixelSize: 12 }
                     }
-                    Text { text: (root.step + 1) + " / " + root.pages.length; color: root.c_muted; font.family: root.mono; font.pixelSize: 14 }
+                    Text { text: Tr.maybe((root.step + 1) + " / " + root.pages.length); color: root.c_muted; font.family: root.mono; font.pixelSize: 14 }
                     Text {
-                        text: "✕"; color: closeArea.containsMouse ? root.c_text : root.c_muted
+                        text: Tr.maybe("✕"); color: closeArea.containsMouse ? root.c_text : root.c_muted
                         font.pixelSize: 16; Layout.leftMargin: 16
                         MouseArea { id: closeArea; anchors.fill: parent; anchors.margins: -8; hoverEnabled: true; onClicked: root.close() }
                     }
@@ -268,11 +269,11 @@ Scope {
                                 Layout.fillHeight: true
                                 Layout.preferredWidth: 1
                                 spacing: 8
-                                Text { text: sec.modelData[0]; color: root.c_text; font.family: root.mono; font.pixelSize: 15 }
+                                Text { text: Tr.maybe(sec.modelData[0]); color: root.c_text; font.family: root.mono; font.pixelSize: 15 }
                                 Text {
                                     visible: sec.modelData[1] !== ""
                                     Layout.fillWidth: true
-                                    text: sec.modelData[1]; color: root.c_muted; wrapMode: Text.Wrap
+                                    text: Tr.maybe(sec.modelData[1]); color: root.c_muted; wrapMode: Text.Wrap
                                     font.family: root.mono; font.pixelSize: 12
                                 }
                                 Rectangle {
@@ -311,14 +312,14 @@ Scope {
                                                         anchors.centerIn: parent
                                                         width: Math.min(implicitWidth, parent.width - 12)
                                                         elide: Text.ElideRight
-                                                        text: kv.modelData[0]; color: root.c_text
+                                                        text: Tr.maybe(kv.modelData[0]); color: root.c_text
                                                         font.family: root.mono; font.pixelSize: 12
                                                     }
                                                 }
                                                 Text {
                                                     id: what
                                                     anchors { left: keyBox.right; leftMargin: 14; right: parent.right; rightMargin: 14; verticalCenter: parent.verticalCenter }
-                                                    text: kv.modelData[1]; color: root.c_sub; wrapMode: Text.Wrap
+                                                    text: Tr.maybe(kv.modelData[1]); color: root.c_sub; wrapMode: Text.Wrap
                                                     font.family: root.mono; font.pixelSize: 13
                                                 }
                                             }
@@ -340,7 +341,7 @@ Scope {
                                 width: tryText.implicitWidth + 32; height: 38; radius: 9
                                 color: tryArea.containsMouse ? root.c_hover : "transparent"
                                 border.width: 1; border.color: root.c_border
-                                Text { id: tryText; anchors.centerIn: parent; text: tryBtn.modelData[0]; color: root.c_text
+                                Text { id: tryText; anchors.centerIn: parent; text: Tr.maybe(tryBtn.modelData[0]); color: root.c_text
                                        font.family: root.mono; font.pixelSize: 13 }
                                 MouseArea { id: tryArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor
                                             onClicked: root.run(tryBtn.modelData[1]) }
@@ -383,17 +384,17 @@ Scope {
                                         color: stepItem.done || stepItem.on ? root.c_accent : "transparent"
                                         border.width: stepItem.done || stepItem.on ? 0 : 1
                                         border.color: root.c_muted
-                                        Text { anchors.centerIn: parent; text: stepItem.done ? "✓" : (stepItem.index + 1)
+                                        Text { anchors.centerIn: parent; text: Tr.maybe(stepItem.done ? "✓" : (stepItem.index + 1))
                                                color: stepItem.done || stepItem.on ? root.c_bg : root.c_muted
                                                font.family: root.mono; font.pixelSize: 11; font.weight: Font.DemiBold }
                                     }
                                     ColumnLayout {
                                         Layout.fillWidth: true
                                         spacing: 0
-                                        Text { Layout.fillWidth: true; text: stepItem.modelData.title; elide: Text.ElideRight
+                                        Text { Layout.fillWidth: true; text: Tr.maybe(stepItem.modelData.title); elide: Text.ElideRight
                                                color: stepItem.on ? root.c_text : root.c_sub; font.family: root.mono; font.pixelSize: 13 }
                                         Text { Layout.fillWidth: true; visible: !frame.short
-                                               text: stepItem.modelData.about; wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight
+                                               text: Tr.maybe(stepItem.modelData.about); wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight
                                                color: root.c_muted; font.family: root.mono; font.pixelSize: 10 }
                                     }
                                 }
@@ -416,7 +417,7 @@ Scope {
                         opacity: root.step > 0 ? 1 : 0.4
                         color: backArea.containsMouse && root.step > 0 ? root.c_hover : "transparent"
                         border.width: 1; border.color: root.c_border
-                        Text { anchors.centerIn: parent; text: "Back"; color: root.c_text; font.family: root.mono; font.pixelSize: 16 }
+                        Text { anchors.centerIn: parent; text: Tr.maybe("Back"); color: root.c_text; font.family: root.mono; font.pixelSize: 16 }
                         MouseArea { id: backArea; anchors.fill: parent; hoverEnabled: true; onClicked: root.step = Math.max(0, root.step - 1) }
                     }
                     Item { Layout.fillWidth: true }
@@ -433,9 +434,9 @@ Scope {
                                 width: 20; height: 20; radius: 5
                                 color: root.showAtLogin ? root.c_accent : "transparent"
                                 border.width: root.showAtLogin ? 0 : 1; border.color: root.c_muted
-                                Text { anchors.centerIn: parent; visible: root.showAtLogin; text: "\u2713"; color: root.c_bg; font.pixelSize: 12 }
+                                Text { anchors.centerIn: parent; visible: root.showAtLogin; text: Tr.maybe("\u2713"); color: root.c_bg; font.pixelSize: 12 }
                             }
-                            Text { anchors.verticalCenter: parent.verticalCenter; text: "Show at login"; color: root.c_sub
+                            Text { anchors.verticalCenter: parent.verticalCenter; text: Tr.maybe("Show at login"); color: root.c_sub
                                    font.family: root.mono; font.pixelSize: 13 }
                         }
                         MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: root.showAtLogin = !root.showAtLogin }
@@ -444,7 +445,7 @@ Scope {
                     Rectangle {
                         Layout.preferredWidth: 170; Layout.preferredHeight: 50; radius: 10
                         color: nextArea.containsMouse ? Qt.lighter(root.c_accent, 1.1) : root.c_accent
-                        Text { anchors.centerIn: parent; text: root.step < root.pages.length - 1 ? "Next" : "Start"
+                        Text { anchors.centerIn: parent; text: Tr.maybe(root.step < root.pages.length - 1 ? "Next" : "Start")
                                color: root.c_bg; font.family: root.mono; font.pixelSize: 17; font.weight: Font.DemiBold }
                         MouseArea { id: nextArea; anchors.fill: parent; hoverEnabled: true
                                     onClicked: root.step < root.pages.length - 1 ? root.step++ : root.close() }

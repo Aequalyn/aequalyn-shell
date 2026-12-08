@@ -6,6 +6,7 @@ import  "../../style/Effects.js" as Fx
 import  "../../style/Style.js" as Style
 import "root:/settings"
 import  "../../style/Paint.js" as Paint
+import "root:/i18n"
 
 PanelWindow {
   id: win
@@ -489,7 +490,7 @@ PanelWindow {
             color: Qt.alpha(win.pal.fg, 0.15)
             Text {
               anchors.centerIn: parent
-              text: (slot.modelData || "?").charAt(0).toUpperCase()
+              text: Tr.maybe((slot.modelData || "?").charAt(0).toUpperCase())
               color: win.pal.fg
               font.pixelSize: parent.height * 0.5
               font.bold: true
@@ -620,7 +621,7 @@ PanelWindow {
         Text {
           textFormat: Text.PlainText
           anchors.centerIn: parent
-          text: win.full ? "⋯" : "+"
+          text: Tr.maybe(win.full ? "⋯" : "+")
           color: win.pal.fg
           font.pixelSize: win.cfg.size * 0.6
         }
@@ -710,7 +711,7 @@ PanelWindow {
               textFormat: Text.PlainText
               x: 8; y: 126
               width: 204
-              text: card.modelData.title
+              text: Tr.maybe(card.modelData.title)
               color: win.ui.textPrimary
               elide: Text.ElideRight
               font.pixelSize: 11; font.family: win.uiFont
@@ -779,7 +780,7 @@ PanelWindow {
             Text {
               textFormat: Text.PlainText
               anchors { left: parent.left; right: parent.right; verticalCenter: parent.verticalCenter; margins: 10 }
-              text: row.modelData.t
+              text: Tr.maybe(row.modelData.t)
               color: win.ui.textPrimary
               elide: Text.ElideRight
               font.pixelSize: 12; font.family: win.uiFont
@@ -843,7 +844,7 @@ PanelWindow {
           textFormat: Text.PlainText
           anchors { left: parent.left; leftMargin: 10; verticalCenter: parent.verticalCenter }
           visible: search.text === ""
-          text: "Search apps…"
+          text: Tr.maybe("Search apps…")
           color: win.ui.textMuted
           font.pixelSize: 12; font.family: win.uiFont
         }
@@ -872,7 +873,7 @@ PanelWindow {
           Text {
             textFormat: Text.PlainText
             anchors { left: choiceIcon.right; leftMargin: 10; right: parent.right; verticalCenter: parent.verticalCenter }
-            text: choice.modelData.name
+            text: Tr.maybe(choice.modelData.name)
             color: win.ui.textPrimary
             elide: Text.ElideRight
             font.pixelSize: 12; font.family: win.uiFont

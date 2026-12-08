@@ -19,6 +19,7 @@ import  "../../style/BarLooks.js" as BarLooks
 import  "../../style/Colors.js" as Colors
 import "root:/plugins/atelier"
 import "root:/style/Wheel.js" as Wheel
+import "root:/i18n"
 
 Scope {
   id: root
@@ -404,7 +405,7 @@ Scope {
           Text {
             id: ghostText
             anchors.centerIn: parent
-            text: band.dragGhostLabel
+            text: Tr.maybe(band.dragGhostLabel)
             color: root.textColor
             font.pixelSize: 11
             font.family: root.font

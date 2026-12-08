@@ -14,6 +14,7 @@ import "root:/plugins/media/qml/js/Visuals.js" as Visuals
 import "root:/plugins/media/qml/js/Schema.js" as Schema
 import "root:/plugins/media/qml/js/Colors.js" as Colors
 import "root:/plugins/media/qml/bar" as MediaBar
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -65,7 +66,7 @@ QuickPopup {
         visible: !q.player
         Text {
             Layout.fillWidth: true
-            text: "Nothing is playing. Start a song or a video and it shows here."
+            text: Tr.maybe("Nothing is playing. Start a song or a video and it shows here.")
             color: Quick.theme.textMuted
             font.family: Quick.sans
             font.pixelSize: 11
@@ -98,7 +99,7 @@ QuickPopup {
                 spacing: 2
                 Text {
                     Layout.fillWidth: true
-                    text: q.player ? (q.player.trackTitle || "Playing") : ""
+                    text: Tr.maybe(q.player ? (q.player.trackTitle || "Playing") : "")
                     color: Quick.theme.textPrimary
                     font.family: Quick.sans
                     font.pixelSize: 13
@@ -108,7 +109,7 @@ QuickPopup {
                 Text {
                     Layout.fillWidth: true
                     visible: text !== ""
-                    text: q.player ? (q.player.trackArtist || "") : ""
+                    text: Tr.maybe(q.player ? (q.player.trackArtist || "") : "")
                     color: Quick.theme.textSecondary
                     font.family: Quick.sans
                     font.pixelSize: 11
@@ -117,7 +118,7 @@ QuickPopup {
                 Text {
                     Layout.fillWidth: true
                     visible: text !== ""
-                    text: q.player ? (q.player.trackAlbum || "") : ""
+                    text: Tr.maybe(q.player ? (q.player.trackAlbum || "") : "")
                     color: Quick.theme.textMuted
                     font.family: Quick.sans
                     font.pixelSize: 11
@@ -365,7 +366,7 @@ QuickPopup {
                         width: parent.width - 8
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
-                        text: pr.labelOf(tile.modelData)
+                        text: Tr.maybe(pr.labelOf(tile.modelData))
                         color: tile.on ? Quick.theme.accentPrimary : Quick.theme.textSecondary
                         font.family: Quick.mono
                         font.pixelSize: 9

@@ -2,6 +2,7 @@
 // setting that is on (shuffle, repeat), its icon in the accent colour.
 import QtQuick
 import Quickshell
+import "root:/i18n"
 
 Rectangle {
     id: rb
@@ -23,7 +24,7 @@ Rectangle {
     Accessible.name: tip
     Text {
         anchors.centerIn: parent
-        text: rb.glyph
+        text: Tr.maybe(rb.glyph)
         color: rb.accent || rb.active ? Quick.theme.accentPrimary : Quick.theme.textPrimary
         font.family: Quick.mono
         font.pixelSize: rb.small ? 15 : 16

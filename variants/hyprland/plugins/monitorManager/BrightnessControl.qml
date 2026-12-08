@@ -7,6 +7,7 @@ import QtQuick.Layouts
 import Quickshell.Io
 import "root:/style/Wheel.js" as Wheel
 import "root:/settings"
+import "root:/i18n"
 
 ColumnLayout {
   id: ctl
@@ -55,12 +56,12 @@ ColumnLayout {
     Layout.fillWidth: true
     Text {
       Layout.fillWidth: true
-      text: "Brightness"
+      text: Tr.maybe("Brightness")
       color: ctl.theme.textSecondary
       font { pixelSize: 11; family: ctl.font }
     }
     Text {
-      text: ctl.available ? ctl.percent + "%" : ""
+      text: Tr.maybe(ctl.available ? ctl.percent + "%" : "")
       color: ctl.theme.accentPrimary
       font { pixelSize: 11; bold: true; family: ctl.font }
     }
@@ -70,7 +71,7 @@ ColumnLayout {
     visible: !ctl.available
     Layout.fillWidth: true
     wrapMode: Text.WordWrap
-    text: "No backlight found for this screen."
+    text: Tr.maybe("No backlight found for this screen.")
     color: ctl.theme.textMuted
     font { pixelSize: 10; family: ctl.font }
   }
@@ -130,7 +131,7 @@ ColumnLayout {
         border.width: 1
         Text {
           anchors.centerIn: parent
-          text: modelData + "%"
+          text: Tr.maybe(modelData + "%")
           color: parent.on ? ctl.theme.bgBase : ctl.theme.textPrimary
           font { pixelSize: 10; family: ctl.font }
         }

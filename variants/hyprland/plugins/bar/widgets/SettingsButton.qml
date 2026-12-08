@@ -3,6 +3,7 @@ import Quickshell
 import QtQuick.Controls
 import ".."
 import "root:/plugins/bar/quick"
+import "root:/i18n"
 
 // The gear at the right of the bar: a left click opens the quick panel under it (Wi-Fi,
 // Bluetooth, brightness, volume, what is playing...), a right click the whole control
@@ -21,7 +22,7 @@ Rectangle {
   color: settingsHover.containsMouse || quick.visible ? bar.theme.bgSelected : bar.chipColor
   Text {
     anchors.centerIn: parent
-    text: "⚙"
+    text: Tr.maybe("⚙")
     color: bar.inked(ink, bar.theme.accentPrimary)
     font.pixelSize: 14
     font.family: bar.iconFont

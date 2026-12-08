@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Effects
+import "root:/i18n"
 
 // The song's cover, square or round. A round one can turn like a record while the
 // music plays, to the left or to the right, and stops where it is when it pauses.
@@ -89,7 +90,7 @@ Item {
             textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
             anchors.centerIn: parent
             visible: root.source === ""
-            text: "♫"
+            text: Tr.maybe("♫")
             color: root.ink
             opacity: 0.6
             font.pixelSize: Math.max(8, Math.round(root.height * 0.6))

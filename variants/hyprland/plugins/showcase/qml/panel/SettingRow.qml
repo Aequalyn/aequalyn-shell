@@ -2,6 +2,7 @@ import QtQuick
 import "../js/Util.js" as Util
 import QtQuick.Layouts
 import "../controls"
+import "root:/i18n"
 
 // one setting row: label + hint, value + reset arrow, control below.
 // enum controls: tiles | seg | chips | scheme (seg/chips picked by count if empty)
@@ -566,7 +567,7 @@ Item {
                             id: fname
                             anchors.centerIn: parent
                             textFormat: Text.PlainText
-                            text: typeof root.labels[modelData] === "string" ? root.labels[modelData] : modelData
+                            text: Tr.maybe(typeof root.labels[modelData] === "string" ? root.labels[modelData] : modelData)
                             font.family: modelData === "" ? ui.fontName : (modelData === "*mono" ? (root.svc ? root.svc.monoFont : "monospace") : modelData)
                             font.pixelSize: ui.fs(13)
                             color: parent.on ? ui.onText(ui.accent) : ui.fg
@@ -622,7 +623,7 @@ Item {
                         color: on ? ui.accentTint(0.22) : ui.tint(sArea2.containsMouse ? 0.12 : 0.06)
                         border.width: 1
                         border.color: on ? ui.accent : ui.tint(0.10)
-                        Text { id: sname; anchors.centerIn: parent; textFormat: Text.PlainText; text: modelData; font.family: modelData; font.pixelSize: ui.fs(12); color: ui.fg }
+                        Text { id: sname; anchors.centerIn: parent; textFormat: Text.PlainText; text: Tr.maybe(modelData); font.family: modelData; font.pixelSize: ui.fs(12); color: ui.fg }
                         MouseArea { id: sArea2; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.commit(modelData) }
                     }
                 }

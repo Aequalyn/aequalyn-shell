@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import "root:/i18n"
 
 Rectangle {
     id: wb
@@ -29,7 +30,7 @@ Rectangle {
         spacing: 8
         Text {
             visible: wb.glyph !== ""
-            text: wb.glyph
+            text: Tr.maybe(wb.glyph)
             color: Quick.theme.accentPrimary
             font.family: Quick.mono
             font.pixelSize: 15
@@ -37,7 +38,7 @@ Rectangle {
         }
         Text {
             visible: wb.label !== ""
-            text: wb.label
+            text: Tr.maybe(wb.label)
             color: wb.filled ? Quick.theme.accentPrimary : Quick.theme.textSecondary
             font.family: Quick.sans
             font.pixelSize: 12

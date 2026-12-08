@@ -3,6 +3,7 @@
 import QtQuick
 import Quickshell
 import "root:/plugins/kit"
+import "root:/i18n"
 
 Rectangle {
     required property var bar
@@ -23,7 +24,7 @@ Rectangle {
 
     Text {
         anchors.centerIn: parent
-        text: "󰹉"
+        text: Tr.maybe("󰹉")
         color: bar.inked(ink, on ? bar.theme.accentPrimary : bar.theme.textMuted)
         font.pixelSize: 13
         font.family: bar.iconFont

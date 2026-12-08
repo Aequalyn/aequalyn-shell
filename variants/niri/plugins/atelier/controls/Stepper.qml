@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 RowLayout {
     id: stepper
@@ -18,7 +19,7 @@ RowLayout {
     spacing: 8
 
     Text {
-        text: stepper.label
+        text: Tr.maybe(stepper.label)
         color: stepper.theme.textSecondary
         font.family: AequalynSettings.uiFont
         font.pixelSize: 12
@@ -36,7 +37,7 @@ RowLayout {
                  : Qt.rgba(stepper.theme.textPrimary.r, stepper.theme.textPrimary.g, stepper.theme.textPrimary.b, btn.containsMouse ? 0.11 : 0.06)
             Text {
                 anchors.centerIn: parent
-                text: modelData.delta === 0 ? (stepper.value + stepper.suffix) : modelData.glyph
+                text: Tr.maybe(modelData.delta === 0 ? (stepper.value + stepper.suffix) : modelData.glyph)
                 color: modelData.delta === 0 ? stepper.theme.accentPrimary : stepper.theme.textPrimary
                 font.family: stepper.font
                 font.pixelSize: modelData.delta === 0 ? 12 : 15

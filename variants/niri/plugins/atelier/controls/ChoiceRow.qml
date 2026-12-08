@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 RowLayout {
     id: row
@@ -19,7 +20,7 @@ RowLayout {
     opacity: enabled ? 1 : 0.45
 
     Text {
-        text: row.label
+        text: Tr.maybe(row.label)
         color: row.theme.textSecondary
         font.family: AequalynSettings.uiFont
         font.pixelSize: 12

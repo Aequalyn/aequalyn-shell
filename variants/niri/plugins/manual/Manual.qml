@@ -7,6 +7,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import "root:/plugins/kit"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -440,8 +441,8 @@ Scope {
                             anchors.leftMargin: 10
                             anchors.rightMargin: 10
                             spacing: 10
-                            Text { text: modelData.icon; color: panel.c_accent; font.family: panel.font; font.pixelSize: 14 }
-                            Text { Layout.fillWidth: true; text: modelData.title; color: root.section === modelData.id ? panel.c_text : panel.c_text2; font.family: panel.font; font.pixelSize: 12; font.bold: root.section === modelData.id; elide: Text.ElideRight }
+                            Text { text: Tr.maybe(modelData.icon); color: panel.c_accent; font.family: panel.font; font.pixelSize: 14 }
+                            Text { Layout.fillWidth: true; text: Tr.maybe(modelData.title); color: root.section === modelData.id ? panel.c_text : panel.c_text2; font.family: panel.font; font.pixelSize: 12; font.bold: root.section === modelData.id; elide: Text.ElideRight }
                         }
                         MouseArea { id: area; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.section = modelData.id }
                     }
@@ -469,7 +470,7 @@ Scope {
                         width: flick.width
                         spacing: 14
                         Text {
-                            text: (root.current.icon || "") + "  " + root.current.title
+                            text: Tr.maybe((root.current.icon || "") + "  " + root.current.title)
                             color: panel.c_accent
                             font.family: panel.font
                             font.pixelSize: 20
@@ -482,7 +483,7 @@ Scope {
                                 Layout.fillWidth: true
                                 spacing: 6
                                 Text {
-                                    text: modelData[0]
+                                    text: Tr.maybe(modelData[0])
                                     color: panel.c_text
                                     font.family: panel.font
                                     font.pixelSize: 14
@@ -502,7 +503,7 @@ Scope {
                                             id: lineText
                                             anchors.fill: parent
                                             anchors.margins: 10
-                                            text: modelData
+                                            text: Tr.maybe(modelData)
                                             textFormat: Text.PlainText
                                             wrapMode: Text.Wrap
                                             color: panel.c_text2

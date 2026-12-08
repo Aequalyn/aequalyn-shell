@@ -4,6 +4,7 @@
 import QtQuick
 import "root:/settings"
 import "../../style/Style.js" as Style
+import "root:/i18n"
 
 Item {
     id: stage
@@ -135,7 +136,7 @@ Item {
                 color: stage.theme.accentPrimary
                 Text {
                     anchors.centerIn: parent
-                    text: slot.index + 1
+                    text: Tr.maybe(slot.index + 1)
                     color: stage.theme.bgBase
                     font.family: stage.font
                     font.pixelSize: 10
@@ -150,7 +151,7 @@ Item {
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.top: parent.top
         anchors.topMargin: stage.barEdge === "top" ? stage.barThickness + 20 : 14
-        text: stage.caption
+        text: Tr.maybe(stage.caption)
         color: "white"
         opacity: 0.85
         font.family: stage.font

@@ -8,6 +8,7 @@ import "root:/settings"
 import "root:/plugins/bar/quick"
 import ".."
 import "GlanceLogic.js" as GlanceLogic
+import "root:/i18n"
 
 Rectangle {
     required property var bar
@@ -34,7 +35,7 @@ Rectangle {
 
     Text {
         anchors.centerIn: parent
-        text: "󰱻"
+        text: Tr.maybe("󰱻")
         color: backend.scanning ? bar.theme.accentPrimary : bar.inked(ink, bar.theme.textPrimary)
         font.pixelSize: 14
         font.family: bar.font

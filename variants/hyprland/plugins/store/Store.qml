@@ -31,6 +31,7 @@ import "root:/style/backdrop"
 import "../../style/AequalynLooks.js" as Looks
 import "../../Plugins.js" as PluginRegistry
 import "../../PluginInfo.js" as PluginInfo
+import "root:/i18n"
 
 Scope {
     id: root
@@ -1702,8 +1703,8 @@ Scope {
             id: row
             anchors.centerIn: parent
             spacing: 5
-            Text { visible: btn.icon !== ""; text: btn.icon; color: btn.ink; font.family: root.mono; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
-            Text { visible: btn.text !== ""; text: btn.text; color: btn.ink; opacity: btn.primary ? 1 : 0.85; font.family: root.sans; font.pixelSize: 11; font.weight: btn.primary ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
+            Text { visible: btn.icon !== ""; text: Tr.maybe(btn.icon); color: btn.ink; font.family: root.mono; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
+            Text { visible: btn.text !== ""; text: Tr.maybe(btn.text); color: btn.ink; opacity: btn.primary ? 1 : 0.85; font.family: root.sans; font.pixelSize: 11; font.weight: btn.primary ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: btn.clicked() }
     }
@@ -1743,7 +1744,7 @@ Scope {
                 verticalAlignment: Text.AlignVCenter
                 visible: input.text === ""
                 opacity: input.activeFocus ? 0.55 : 1
-                text: fld.placeholder
+                text: Tr.maybe(fld.placeholder)
                 color: root.theme.textMuted
                 font: input.font
                 elide: Text.ElideRight
@@ -1761,7 +1762,7 @@ Scope {
         spacing: 6
         Text {
             visible: box.title !== ""
-            text: box.title.toUpperCase()
+            text: Tr.maybe(box.title.toUpperCase())
             color: root.theme.textSecondary
             font.family: root.sans
             font.pixelSize: 9
@@ -1773,7 +1774,7 @@ Scope {
         }
         Text {
             visible: box.hint !== ""
-            text: box.hint
+            text: Tr.maybe(box.hint)
             color: root.theme.textMuted
             font.family: root.sans
             font.pixelSize: 10
@@ -1808,7 +1809,7 @@ Scope {
         implicitHeight: 20
         radius: 4
         color: Cc.alpha(tone, 0.14)
-        Text { id: pt; anchors.centerIn: parent; text: parent.text; color: parent.tone; font.family: root.mono; font.pixelSize: 10; font.weight: Font.DemiBold }
+        Text { id: pt; anchors.centerIn: parent; text: Tr.maybe(parent.text); color: parent.tone; font.family: root.mono; font.pixelSize: 10; font.weight: Font.DemiBold }
     }
 
     // ‹ and ›, as the control center steps its choices
@@ -1822,7 +1823,7 @@ Scope {
         color: Cc.alpha(root.theme.textPrimary, sbMa.containsMouse ? 0.12 : 0.06)
         border.width: 0
         Accessible.role: Accessible.Button
-        Text { anchors.centerIn: parent; text: sb.glyph; color: root.theme.textSecondary; font.family: root.mono; font.pixelSize: 14 }
+        Text { anchors.centerIn: parent; text: Tr.maybe(sb.glyph); color: root.theme.textSecondary; font.family: root.mono; font.pixelSize: 14 }
         MouseArea { id: sbMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: sb.clicked() }
     }
 
@@ -1881,7 +1882,7 @@ Scope {
                         visible: !bicon.visible
                         Text {
                             anchors.centerIn: parent
-                            text: bcard.initials
+                            text: Tr.maybe(bcard.initials)
                             color: "#ffffff"
                             font.family: root.sans
                             font.pixelSize: 12
@@ -1893,19 +1894,19 @@ Scope {
                     spacing: 1
                     Layout.fillWidth: true
                     Text {
-                        text: bcard.modelData.name
+                        text: Tr.maybe(bcard.modelData.name)
                         color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
                         elide: Text.ElideRight; Layout.fillWidth: true
                     }
                     Text {
-                        text: bcard.modelData.source === "Flatpak" ? "Flathub" : bcard.modelData.source
+                        text: Tr.maybe(bcard.modelData.source === "Flatpak" ? "Flathub" : bcard.modelData.source)
                         color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 10
                         elide: Text.ElideRight; Layout.fillWidth: true
                     }
                 }
             }
             Text {
-                text: bcard.modelData.about
+                text: Tr.maybe(bcard.modelData.about)
                 color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11
                 wrapMode: Text.WordWrap; elide: Text.ElideRight
                 maximumLineCount: 2; Layout.fillWidth: true
@@ -2001,7 +2002,7 @@ Scope {
             spacing: 6
             Item { Layout.fillWidth: true }
             Text {
-                text: grid.count + (grid.count === 1 ? " app" : " apps")
+                text: Tr.maybe(grid.count + (grid.count === 1 ? " app" : " apps"))
                 color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
             }
             StepBtn {
@@ -2010,7 +2011,7 @@ Scope {
                 onClicked: grid.goToPage(grid.at / grid.step - 1)
             }
             Text {
-                text: (grid.at + 1) + "–" + Math.min(grid.at + grid.step, grid.count) + " of " + grid.count
+                text: Tr.maybe((grid.at + 1) + "–" + Math.min(grid.at + grid.step, grid.count) + " of " + grid.count)
                 color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
             }
             StepBtn {
@@ -2074,7 +2075,7 @@ Scope {
                         visible: !tileIcon.visible
                         Text {
                             anchors.centerIn: parent
-                            text: tile.initials
+                            text: Tr.maybe(tile.initials)
                             color: "#ffffff"
                             font.family: root.sans
                             font.pixelSize: 13
@@ -2086,7 +2087,7 @@ Scope {
                     spacing: 1
                     Layout.fillWidth: true
                     Text {
-                        text: tile.modelData.name
+                        text: Tr.maybe(tile.modelData.name)
                         color: root.theme.textPrimary; font.family: root.sans
                         font.pixelSize: 13; font.weight: Font.DemiBold
                         elide: Text.ElideRight; Layout.fillWidth: true
@@ -2095,7 +2096,7 @@ Scope {
                 }
             }
             Text {
-                text: tile.modelData.about || ""
+                text: Tr.maybe(tile.modelData.about || "")
                 color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11
                 wrapMode: Text.WordWrap; elide: Text.ElideRight
                 maximumLineCount: 2; Layout.fillWidth: true
@@ -2190,7 +2191,7 @@ Scope {
             spacing: 6
             Item { Layout.fillWidth: true }
             Text {
-                text: sourceGrid.count + (sourceGrid.count === 1 ? " app" : " apps")
+                text: Tr.maybe(sourceGrid.count + (sourceGrid.count === 1 ? " app" : " apps"))
                 color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
             }
             StepBtn {
@@ -2199,7 +2200,7 @@ Scope {
                 onClicked: sourceGrid.goToPage(sourceGrid.at / sourceGrid.step - 1)
             }
             Text {
-                text: (sourceGrid.at + 1) + "–" + Math.min(sourceGrid.at + sourceGrid.step, sourceGrid.count) + " of " + sourceGrid.count
+                text: Tr.maybe((sourceGrid.at + 1) + "–" + Math.min(sourceGrid.at + sourceGrid.step, sourceGrid.count) + " of " + sourceGrid.count)
                 color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
             }
             StepBtn {
@@ -2261,7 +2262,7 @@ Scope {
                     visible: !cardIcon.visible
                     Text {
                         anchors.centerIn: parent
-                        text: card.initials
+                        text: Tr.maybe(card.initials)
                         color: "#ffffff"
                         font.family: root.sans
                         font.pixelSize: 19
@@ -2271,7 +2272,7 @@ Scope {
             }
             Text {
                 Layout.fillWidth: true
-                text: card.label
+                text: Tr.maybe(card.label)
                 color: root.theme.textPrimary
                 font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
                 horizontalAlignment: Text.AlignHCenter
@@ -2281,7 +2282,7 @@ Scope {
             Text {
                 visible: card.isWeb
                 Layout.fillWidth: true
-                text: "in " + (modelData.resolvedBrowserLabel || "browser")
+                text: Tr.maybe("in " + (modelData.resolvedBrowserLabel || "browser"))
                 color: cardBrowserMouse.containsMouse ? root.theme.accentPrimary : root.theme.textMuted
                 font.family: root.sans; font.pixelSize: 11
                 horizontalAlignment: Text.AlignHCenter
@@ -2394,7 +2395,7 @@ Scope {
                         visible: !aiIcon.visible
                         Text {
                             anchors.centerIn: parent
-                            text: card.initials
+                            text: Tr.maybe(card.initials)
                             color: "#ffffff"
                             font.family: root.sans
                             font.pixelSize: 12
@@ -2406,14 +2407,14 @@ Scope {
                     Layout.fillWidth: true
                     spacing: 1
                     Text {
-                        text: card.label
+                        text: Tr.maybe(card.label)
                         color: root.theme.textPrimary
                         font.family: root.sans
                         font.pixelSize: 12; font.weight: Font.DemiBold
                         elide: Text.ElideRight; Layout.fillWidth: true
                     }
                     Text {
-                        text: card.stateText
+                        text: Tr.maybe(card.stateText)
                         color: card.stateTone
                         font.family: root.mono
                         font.pixelSize: 10
@@ -2423,7 +2424,7 @@ Scope {
             }
             Text {
                 Layout.fillWidth: true
-                text: root.aiMeta(modelData).about || modelData.description || ""
+                text: Tr.maybe(root.aiMeta(modelData).about || modelData.description || "")
                 color: root.theme.textSecondary
                 font.family: root.sans
                 font.pixelSize: 11
@@ -2513,7 +2514,7 @@ Scope {
                     visible: row.kind === "appimage" && !rowIcon.visible
                     Text {
                         anchors.centerIn: parent
-                        text: row.initials
+                        text: Tr.maybe(row.initials)
                         color: "#ffffff"
                         font.family: root.sans
                         font.pixelSize: 11
@@ -2523,7 +2524,7 @@ Scope {
                 Text {
                     anchors.centerIn: parent
                     visible: row.kind !== "appimage"
-                    text: (root.sections.find(s => s.key === row.kind) || {}).glyph || "\u{F01D4}"
+                    text: Tr.maybe((root.sections.find(s => s.key === row.kind) || {}).glyph || "\u{F01D4}")
                     color: root.theme.accentPrimary
                     font.family: root.mono
                     font.pixelSize: 16
@@ -2535,7 +2536,7 @@ Scope {
                 RowLayout {
                     spacing: 8
                     Layout.fillWidth: true
-                    Text { text: row.modelData.label || row.modelData.id; color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
+                    Text { text: Tr.maybe(row.modelData.label || row.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
                     Pill { visible: row.kind === "plugin"; text: row.pluginOn ? "Active" : "Inactive"; tone: row.pluginOn ? root.theme.accentGreen : root.theme.textMuted }
                     Pill { visible: row.kind === "appimage"; text: "AppImage"; tone: root.theme.accentPrimary }
                     Pill { visible: row.modelData.present === false; text: "Missing"; tone: root.theme.accentRed }
@@ -2644,7 +2645,7 @@ Scope {
         Text {
             anchors.centerIn: parent
             visible: pv.source === "" || still.status === Image.Error
-            text: pv.icon
+            text: Tr.maybe(pv.icon)
             color: root.theme.accentPrimary
             font.family: root.mono
             font.pixelSize: 26
@@ -2685,7 +2686,7 @@ Scope {
                 spacing: 7
                 Text {
                     Layout.fillWidth: true
-                    text: card.modelData.label || card.modelData.id
+                    text: Tr.maybe(card.modelData.label || card.modelData.id)
                     color: root.theme.textPrimary
                     font.family: root.sans
                     font.pixelSize: 12
@@ -2701,7 +2702,7 @@ Scope {
             }
             Text {
                 Layout.fillWidth: true
-                text: card.info.about || card.modelData.about || card.modelData.source || ""
+                text: Tr.maybe(card.info.about || card.modelData.about || card.modelData.source || "")
                 color: root.theme.textSecondary
                 font.family: root.sans
                 font.pixelSize: 11
@@ -2786,7 +2787,7 @@ Scope {
             spacing: 8
             Text {
                 visible: grid.count === 0
-                text: "Nothing here yet."
+                text: Tr.maybe("Nothing here yet.")
                 color: root.theme.textMuted
                 font.family: root.sans
                 font.pixelSize: 11
@@ -2820,7 +2821,7 @@ Scope {
                 spacing: 6
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: grid.count + " plugins"
+                    text: Tr.maybe(grid.count + " plugins")
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                 }
                 StepBtn {
@@ -2829,7 +2830,7 @@ Scope {
                     onClicked: grid.page = grid.at / 15 - 1
                 }
                 Text {
-                    text: (grid.at + 1) + "–" + Math.min(grid.at + 15, grid.count) + " of " + grid.count
+                    text: Tr.maybe((grid.at + 1) + "–" + Math.min(grid.at + 15, grid.count) + " of " + grid.count)
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                 }
                 StepBtn {
@@ -2890,7 +2891,7 @@ Scope {
                 spacing: 7
                 Text {
                     Layout.fillWidth: true
-                    text: gcard.label
+                    text: Tr.maybe(gcard.label)
                     color: root.theme.textPrimary
                     font.family: root.sans
                     font.pixelSize: 12
@@ -2906,7 +2907,7 @@ Scope {
             }
             Text {
                 Layout.fillWidth: true
-                text: (gcard.entry.by ? "by " + gcard.entry.by + " · " : "") + gcard.about
+                text: Tr.maybe((gcard.entry.by ? "by " + gcard.entry.by + " · " : "") + gcard.about)
                 color: root.theme.textSecondary
                 font.family: root.sans
                 font.pixelSize: 11
@@ -2996,7 +2997,7 @@ Scope {
             spacing: 8
             Text {
                 visible: getGrid.count === 0
-                text: "Nothing here yet."
+                text: Tr.maybe("Nothing here yet.")
                 color: root.theme.textMuted
                 font.family: root.sans
                 font.pixelSize: 11
@@ -3031,7 +3032,7 @@ Scope {
                 spacing: 6
                 Item { Layout.fillWidth: true }
                 Text {
-                    text: getGrid.count + " items"
+                    text: Tr.maybe(getGrid.count + " items")
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                 }
                 StepBtn {
@@ -3040,7 +3041,7 @@ Scope {
                     onClicked: getGrid.page = getGrid.at / 15 - 1
                 }
                 Text {
-                    text: (getGrid.at + 1) + "–" + Math.min(getGrid.at + 15, getGrid.count) + " of " + getGrid.count
+                    text: Tr.maybe((getGrid.at + 1) + "–" + Math.min(getGrid.at + 15, getGrid.count) + " of " + getGrid.count)
                     color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                 }
                 StepBtn {
@@ -3171,7 +3172,7 @@ Scope {
                         anchors.left: mark.right
                         anchors.leftMargin: 10
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Store"
+                        text: Tr.maybe("Store")
                         color: root.theme.textPrimary
                         font.family: root.sans
                         font.pixelSize: 16
@@ -3184,7 +3185,7 @@ Scope {
                         anchors.verticalCenter: parent.verticalCenter
                         width: Math.min(implicitWidth, 220)
                         elide: Text.ElideRight
-                        text: root.currentTitle()
+                        text: Tr.maybe(root.currentTitle())
                         color: root.theme.textMuted
                         font.family: root.sans
                         font.pixelSize: 13
@@ -3207,7 +3208,7 @@ Scope {
                             anchors.left: parent.left
                             anchors.leftMargin: 14
                             anchors.verticalCenter: parent.verticalCenter
-                            text: "\u{F0349}"
+                            text: Tr.maybe("\u{F0349}")
                             color: root.theme.accentPrimary
                             font.family: root.mono
                             font.pixelSize: 16
@@ -3245,7 +3246,7 @@ Scope {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: titleSearch.text === ""
-                                text: "Search every app, like “obsidian”"
+                                text: Tr.maybe("Search every app, like “obsidian”")
                                 color: root.theme.textMuted
                                 font: titleSearch.font
                             }
@@ -3255,7 +3256,7 @@ Scope {
                             anchors.right: parent.right
                             anchors.rightMargin: 14
                             anchors.verticalCenter: parent.verticalCenter
-                            text: "ctrl k"
+                            text: Tr.maybe("ctrl k")
                             color: root.theme.textMuted
                             font.family: root.mono
                             font.pixelSize: 11
@@ -3271,7 +3272,7 @@ Scope {
                         color: closeMa.containsMouse ? root.theme.bgHover : "transparent"
                         Accessible.role: Accessible.Button
                         Accessible.name: "Close"
-                        Text { anchors.centerIn: parent; text: "✕"; color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 14 }
+                        Text { anchors.centerIn: parent; text: Tr.maybe("✕"); color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 14 }
                         MouseArea { id: closeMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.open = false }
                     }
                 }
@@ -3312,7 +3313,7 @@ Scope {
                                     border.color: catItem.on ? root.theme.accentPrimary : Cc.alpha(root.theme.accentPrimary, 0.35)
                                     Text {
                                         anchors.centerIn: parent
-                                        text: catItem.modelData.icon
+                                        text: Tr.maybe(catItem.modelData.icon)
                                         color: catItem.on ? root.theme.accentPrimary : root.theme.textSecondary
                                         font.family: root.mono
                                         font.pixelSize: 17
@@ -3323,7 +3324,7 @@ Scope {
                                     anchors.top: catBox.bottom
                                     anchors.topMargin: 4
                                     width: parent.width - 4
-                                    text: catItem.modelData.title
+                                    text: Tr.maybe(catItem.modelData.title)
                                     elide: Text.ElideRight
                                     horizontalAlignment: Text.AlignHCenter
                                     color: catItem.on ? root.theme.textPrimary : root.theme.textMuted
@@ -3352,7 +3353,7 @@ Scope {
                         clip: true
                         Text {
                             leftPadding: 8
-                            text: root.categoryNow ? root.categoryNow.icon + "  " + root.categoryNow.title : ""
+                            text: Tr.maybe(root.categoryNow ? root.categoryNow.icon + "  " + root.categoryNow.title : "")
                             color: root.theme.accentPrimary
                             font.family: root.mono
                             font.pixelSize: 14
@@ -3361,7 +3362,7 @@ Scope {
                         Text {
                             leftPadding: 8
                             bottomPadding: 10
-                            text: root.sectionNavItems.length + " sections"
+                            text: Tr.maybe(root.sectionNavItems.length + " sections")
                             color: root.theme.textMuted
                             font.family: root.mono
                             font.pixelSize: 11
@@ -3396,14 +3397,14 @@ Scope {
                                         anchors.verticalCenter: parent.verticalCenter
                                         width: 18
                                         horizontalAlignment: Text.AlignHCenter
-                                        text: navItem.info.glyph || ""
+                                        text: Tr.maybe(navItem.info.glyph || "")
                                         color: root.theme.accentPrimary
                                         font.family: root.mono
                                         font.pixelSize: 14
                                     }
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
-                                        text: navItem.info.label || ""
+                                        text: Tr.maybe(navItem.info.label || "")
                                         color: navItem.on ? root.theme.textPrimary : root.theme.textSecondary
                                         font.family: root.sans
                                         font.pixelSize: 13
@@ -3515,8 +3516,8 @@ Scope {
                                             readonly property bool ready: modelData.key === "pacman" || root.backends[modelData.key] === true
                                             Layout.fillWidth: true
                                             spacing: 10
-                                            Text { text: modelData.label; color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; Layout.preferredWidth: 160 }
-                                            Text { text: modelData.tool; color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11; Layout.fillWidth: true }
+                                            Text { text: Tr.maybe(modelData.label); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; Layout.preferredWidth: 160 }
+                                            Text { text: Tr.maybe(modelData.tool); color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11; Layout.fillWidth: true }
                                             Pill { visible: parent.ready; text: "Ready"; tone: root.theme.accentGreen }
                                             Btn {
                                                 visible: !parent.ready
@@ -3528,7 +3529,7 @@ Scope {
                                     }
                                     Text {
                                         visible: !root.backends.yay && !root.backends.snap
-                                        text: "Snap comes from the AUR: install the AUR first."
+                                        text: Tr.maybe("Snap comes from the AUR: install the AUR first.")
                                         color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
                                     }
                                 }
@@ -3557,10 +3558,10 @@ Scope {
                                             ColumnLayout {
                                                 Layout.fillWidth: true
                                                 spacing: 1
-                                                Text { text: capp.modelData.name || capp.modelData.id; color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
+                                                Text { text: Tr.maybe(capp.modelData.name || capp.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
                                                 Text {
                                                     Layout.fillWidth: true
-                                                    text: (capp.modelData.by ? "by " + capp.modelData.by + " · " : "") + (capp.modelData.about || "")
+                                                    text: Tr.maybe((capp.modelData.by ? "by " + capp.modelData.by + " · " : "") + (capp.modelData.about || ""))
                                                     color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; elide: Text.ElideRight
                                                 }
                                             }
@@ -3650,7 +3651,7 @@ Scope {
                                     }
                                     Text {
                                         visible: root.foundSource !== "Installed" && Object.keys(root.foundErrors).length > 0
-                                        text: "Could not reach: " + Object.keys(root.foundErrors).join(", ") + ". Search again in a moment."
+                                        text: Tr.maybe("Could not reach: " + Object.keys(root.foundErrors).join(", ") + ". Search again in a moment.")
                                         color: root.theme.accentOrange; font.family: root.sans; font.pixelSize: 11
                                     }
                                     BrowseCards {
@@ -3682,7 +3683,7 @@ Scope {
                                         }
                                         Text {
                                             visible: root.categoryAppCards(modelData.key).length === 0
-                                            text: "No apps in this group yet. Search from the title bar to add more to the list."
+                                            text: Tr.maybe("No apps in this group yet. Search from the title bar to add more to the list.")
                                             color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
                                         }
                                     }
@@ -3763,7 +3764,7 @@ Scope {
                                                         visible: !wicon.visible
                                                         Text {
                                                             anchors.centerIn: parent
-                                                            text: wrow.initials
+                                                            text: Tr.maybe(wrow.initials)
                                                             color: "#ffffff"
                                                             font.family: root.sans
                                                             font.pixelSize: 11
@@ -3777,13 +3778,13 @@ Scope {
                                                     RowLayout {
                                                         spacing: 8
                                                         Layout.fillWidth: true
-                                                        Text { text: wrow.modelData.name; color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
+                                                        Text { text: Tr.maybe(wrow.modelData.name); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; Layout.fillWidth: true }
                                                         Pill { visible: !!wrow.modelData.categoryLabel; text: wrow.modelData.categoryLabel; tone: root.theme.accentPrimary }
                                                         Pill { visible: !!wrow.modelData.shortcut; text: wrow.modelData.shortcut; tone: root.theme.textMuted }
                                                         Item { Layout.fillWidth: true }
                                                     }
                                                     Text {
-                                                        text: wrow.modelData.url
+                                                        text: Tr.maybe(wrow.modelData.url)
                                                         color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                                                         elide: Text.ElideMiddle; Layout.fillWidth: true
                                                     }
@@ -3847,7 +3848,7 @@ Scope {
                                         spacing: 6
                                         Item { Layout.fillWidth: true }
                                         Text {
-                                            text: root.webShown.length + (root.webShown.length === 1 ? " app" : " apps")
+                                            text: Tr.maybe(root.webShown.length + (root.webShown.length === 1 ? " app" : " apps"))
                                             color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                                         }
                                         StepBtn {
@@ -3971,7 +3972,7 @@ Scope {
                                                         Layout.fillWidth: true
                                                         spacing: 6
                                                         Text {
-                                                            text: modelData.label
+                                                            text: Tr.maybe(modelData.label)
                                                             color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold
                                                             elide: Text.ElideRight; Layout.fillWidth: true
                                                         }
@@ -4103,7 +4104,7 @@ Scope {
                                     }
                                     Text {
                                         visible: root.aiAppResults().length === 0
-                                        text: "No AI apps in the catalogue yet."
+                                        text: Tr.maybe("No AI apps in the catalogue yet.")
                                         color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
                                     }
                                 }
@@ -4156,7 +4157,7 @@ Scope {
                                         spacing: 6
                                         Item { Layout.fillWidth: true }
                                         Text {
-                                            text: root.aiTools.length + (root.aiTools.length === 1 ? " tool" : " tools")
+                                            text: Tr.maybe(root.aiTools.length + (root.aiTools.length === 1 ? " tool" : " tools"))
                                             color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                                         }
                                         StepBtn {
@@ -4177,12 +4178,12 @@ Scope {
                                     }
                                     Text {
                                         visible: root.aiTools.length === 0 && root.aiError === ""
-                                        text: "Reading the AI tool list…"
+                                        text: Tr.maybe("Reading the AI tool list…")
                                         color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
                                     }
                                     Text {
                                         visible: root.aiError !== ""
-                                        text: root.aiError
+                                        text: Tr.maybe(root.aiError)
                                         color: root.theme.accentOrange; font.family: root.sans; font.pixelSize: 11
                                         Layout.fillWidth: true
                                     }
@@ -4241,7 +4242,7 @@ Scope {
                                         spacing: 6
                                         Item { Layout.fillWidth: true }
                                         Text {
-                                            text: root.importedApps.length + (root.importedApps.length === 1 ? " app" : " apps")
+                                            text: Tr.maybe(root.importedApps.length + (root.importedApps.length === 1 ? " app" : " apps"))
                                             color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11
                                         }
                                         StepBtn {
@@ -4287,7 +4288,7 @@ Scope {
                                     }
                                     Text {
                                         visible: root.appimageHandler !== "ours"
-                                        text: "Opening .AppImage files here instead of asking every time: make the Store their default handler below."
+                                        text: Tr.maybe("Opening .AppImage files here instead of asking every time: make the Store their default handler below.")
                                         color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11; Layout.fillWidth: true
                                     }
                                 }
@@ -4346,7 +4347,7 @@ Scope {
                                                     spacing: 2
                                                     RowLayout {
                                                         spacing: 8
-                                                        Text { text: mrow.modelData.name || mrow.modelData.id; color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
+                                                        Text { text: Tr.maybe(mrow.modelData.name || mrow.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
                                                         Pill { text: mrow.modelData.kind; tone: root.theme.accentPrimary }
                                                         Pill {
                                                             visible: mrow.modelData.state !== "not installed"
@@ -4355,7 +4356,7 @@ Scope {
                                                             tone: mrow.modelData.state === "installed" ? root.theme.accentGreen : root.theme.accentOrange
                                                         }
                                                     }
-                                                    Text { text: mrow.modelData.about || ""; color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                                    Text { text: Tr.maybe(mrow.modelData.about || ""); color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                                     Text {
                                                         text: (mrow.modelData.by ? "by " + mrow.modelData.by + "  ·  " : "") + String(mrow.modelData.commit || "").slice(0, 12)
                                                               + (mrow.modelData.license ? "  ·  " + mrow.modelData.license : "") + "  ·  " + (mrow.modelData.repo || "")
@@ -4442,7 +4443,7 @@ Scope {
                                 spacing: 6
                                 RowLayout {
                                     Text {
-                                        text: root.jobTitle
+                                        text: Tr.maybe(root.jobTitle)
                                         color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
                                         elide: Text.ElideMiddle; Layout.fillWidth: true
                                     }
@@ -4475,7 +4476,7 @@ Scope {
                                     delegate: Text {
                                         required property string line
                                         width: logView.width
-                                        text: line
+                                        text: Tr.maybe(line)
                                         textFormat: Text.PlainText
                                         wrapMode: Text.WrapAnywhere
                                         color: line.startsWith("FAIL") ? root.theme.accentRed : line.startsWith("OK") ? root.theme.accentGreen : root.theme.textSecondary
@@ -4510,7 +4511,7 @@ Scope {
                         anchors.right: parent.right
                         anchors.rightMargin: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Nothing is kept that has not been checked"
+                        text: Tr.maybe("Nothing is kept that has not been checked")
                         color: root.theme.textMuted
                         font.family: root.sans
                         font.pixelSize: 11
@@ -4562,7 +4563,7 @@ Scope {
                                 Text {
                                     id: chipText
                                     anchors.centerIn: parent
-                                    text: root.resultLabel(chip.modelData) + "  " + chip.n
+                                    text: Tr.maybe(root.resultLabel(chip.modelData) + "  " + chip.n)
                                     color: chip.on ? root.theme.accentPrimary : root.theme.textSecondary
                                     font.family: root.mono
                                     font.pixelSize: 11
@@ -4587,7 +4588,7 @@ Scope {
                     Text {
                         visible: !root.searching && root.resultShown.length === 0
                         Layout.fillWidth: true
-                        text: "Nothing matches “" + root.query.trim() + "”. Try another app name or a setting, like “dark”."
+                        text: Tr.maybe("Nothing matches “" + root.query.trim() + "”. Try another app name or a setting, like “dark”.")
                         color: root.theme.textMuted
                         font.family: root.sans
                         font.pixelSize: 13
@@ -4657,7 +4658,7 @@ Scope {
                                     visible: !res.isApp
                                     Layout.preferredWidth: 28
                                     horizontalAlignment: Text.AlignHCenter
-                                    text: res.isInstall ? (res.io ? res.io.icon : "") : (res.sr ? res.sr.icon : "")
+                                    text: Tr.maybe(res.isInstall ? (res.io ? res.io.icon : "") : (res.sr ? res.sr.icon : ""))
                                     color: root.theme.accentPrimary
                                     font.family: root.mono
                                     font.pixelSize: 16
@@ -4729,7 +4730,7 @@ Scope {
                                     Text {
                                         Layout.preferredWidth: 120
                                         horizontalAlignment: Text.AlignHCenter
-                                        text: root.settingValue(res.e)
+                                        text: Tr.maybe(root.settingValue(res.e))
                                         color: root.theme.accentPrimary
                                         font.family: root.mono
                                         font.pixelSize: 11
@@ -4739,14 +4740,14 @@ Scope {
                                 }
                                 Text {
                                     visible: !res.isApp && !res.isInstall && !res.editable
-                                    text: "Open  ›"
+                                    text: Tr.maybe("Open  ›")
                                     color: res.on ? root.theme.accentPrimary : root.theme.textMuted
                                     font.family: root.mono
                                     font.pixelSize: 11
                                 }
                                 Text {
                                     visible: res.have
-                                    text: "Open  ›"
+                                    text: Tr.maybe("Open  ›")
                                     color: res.on ? root.theme.accentPrimary : root.theme.textMuted
                                     font.family: root.mono
                                     font.pixelSize: 11
@@ -4793,7 +4794,7 @@ Scope {
                                 visible: pageIcon.status !== Image.Ready
                                 Text {
                                     anchors.centerIn: parent
-                                    text: root.appInitials(root.appPage ? root.appPage.name : "app")
+                                    text: Tr.maybe(root.appInitials(root.appPage ? root.appPage.name : "app"))
                                     color: "#ffffff"
                                     font.family: root.sans
                                     font.pixelSize: 17
@@ -4815,7 +4816,7 @@ Scope {
                             spacing: 2
                             Text {
                                 Layout.fillWidth: true
-                                text: root.appPage ? root.appPage.name : ""
+                                text: Tr.maybe(root.appPage ? root.appPage.name : "")
                                 color: root.theme.textPrimary
                                 font.family: root.sans
                                 font.pixelSize: 20
@@ -4824,7 +4825,7 @@ Scope {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                text: (root.appDetail && root.appDetail.about) || (root.appPage ? root.appPage.about : "")
+                                text: Tr.maybe((root.appDetail && root.appDetail.about) || (root.appPage ? root.appPage.about : ""))
                                 color: root.theme.textMuted
                                 font.family: root.sans
                                 font.pixelSize: 12
@@ -4857,7 +4858,7 @@ Scope {
                             Layout.fillHeight: true
                             spacing: 10
                             Text {
-                                text: "About this app"
+                                text: Tr.maybe("About this app")
                                 color: root.theme.textPrimary
                                 font.family: root.sans
                                 font.pixelSize: 14
@@ -4877,7 +4878,7 @@ Scope {
                                     Text {
                                         Layout.fillWidth: true
                                         Layout.fillHeight: true
-                                        text: (root.appDetail && root.appDetail.description) || (root.appPage ? root.appPage.about : "")
+                                        text: Tr.maybe((root.appDetail && root.appDetail.description) || (root.appPage ? root.appPage.about : ""))
                                         color: root.theme.textSecondary
                                         font.family: root.sans
                                         font.pixelSize: 12
@@ -4912,7 +4913,7 @@ Scope {
                                 }
                             }
                             Text {
-                                text: "At a glance"
+                                text: Tr.maybe("At a glance")
                                 color: root.theme.textPrimary
                                 font.family: root.sans
                                 font.pixelSize: 14
@@ -4934,7 +4935,7 @@ Scope {
                                         spacing: 8
                                         Text {
                                             Layout.preferredWidth: 88
-                                            text: modelData.label || ""
+                                            text: Tr.maybe(modelData.label || "")
                                             color: root.theme.textMuted
                                             font.family: root.mono
                                             font.pixelSize: 10
@@ -4942,7 +4943,7 @@ Scope {
                                         }
                                         Text {
                                             Layout.fillWidth: true
-                                            text: modelData.value || ""
+                                            text: Tr.maybe(modelData.value || "")
                                             color: root.theme.textSecondary
                                             font.family: root.mono
                                             font.pixelSize: 10
@@ -4962,14 +4963,14 @@ Scope {
                                 Layout.fillWidth: true
                                 Text {
                                     Layout.fillWidth: true
-                                    text: "Ways to install"
+                                    text: Tr.maybe("Ways to install")
                                     color: root.theme.textPrimary
                                     font.family: root.sans
                                     font.pixelSize: 14
                                     font.weight: Font.DemiBold
                                 }
                                 Text {
-                                    text: root.detailSources().length + " available"
+                                    text: Tr.maybe(root.detailSources().length + " available")
                                     color: root.theme.textMuted
                                     font.family: root.mono
                                     font.pixelSize: 10
@@ -5001,7 +5002,7 @@ Scope {
                                                 spacing: 5
                                                 Text {
                                                     Layout.fillWidth: true
-                                                    text: modelData.source === "Flatpak" ? "Flathub" : (modelData.source || "")
+                                                    text: Tr.maybe(modelData.source === "Flatpak" ? "Flathub" : (modelData.source || ""))
                                                     color: root.theme.accentPrimary
                                                     font.family: root.mono
                                                     font.pixelSize: 14
@@ -5016,7 +5017,7 @@ Scope {
                                                 }
                                                 Text {
                                                     Layout.fillWidth: true
-                                                    text: "version " + (modelData.version || "unknown")
+                                                    text: Tr.maybe("version " + (modelData.version || "unknown"))
                                                     color: root.theme.textSecondary
                                                     font.family: root.mono
                                                     font.pixelSize: 11
@@ -5030,7 +5031,7 @@ Scope {
                                                 Text {
                                                     Layout.fillWidth: true
                                                     Layout.topMargin: 2
-                                                    text: modelData.about || ""
+                                                    text: Tr.maybe(modelData.about || "")
                                                     color: root.theme.textMuted
                                                     font.family: root.sans
                                                     font.pixelSize: 10
@@ -5065,7 +5066,7 @@ Scope {
                                                             spacing: 6
                                                             Text {
                                                                 Layout.preferredWidth: 78
-                                                                text: modelData.label || ""
+                                                                text: Tr.maybe(modelData.label || "")
                                                                 color: root.theme.textMuted
                                                                 font.family: root.mono
                                                                 font.pixelSize: 9
@@ -5073,7 +5074,7 @@ Scope {
                                                             }
                                                             Text {
                                                                 Layout.fillWidth: true
-                                                                text: modelData.value || ""
+                                                                text: Tr.maybe(modelData.value || "")
                                                                 color: root.theme.textSecondary
                                                                 font.family: root.mono
                                                                 font.pixelSize: 10
@@ -5118,7 +5119,7 @@ Scope {
                             Text {
                                 Layout.fillWidth: true
                                 visible: root.detailErrorText !== ""
-                                text: "Not reached: " + root.detailErrorText
+                                text: Tr.maybe("Not reached: " + root.detailErrorText)
                                 color: root.theme.accentRed
                                 font.family: root.mono
                                 font.pixelSize: 10
@@ -5166,7 +5167,7 @@ Scope {
                                 color: Cc.alpha(root.theme.accentPrimary, 0.14)
                                 Text {
                                     anchors.centerIn: parent
-                                    text: root.pluginPage ? root.builtInInfo(root.pluginPage).icon : "\u{F0431}"
+                                    text: Tr.maybe(root.pluginPage ? root.builtInInfo(root.pluginPage).icon : "\u{F0431}")
                                     color: root.theme.accentPrimary
                                     font.family: root.mono
                                     font.pixelSize: 22
@@ -5178,7 +5179,7 @@ Scope {
                             spacing: 2
                             Text {
                                 Layout.fillWidth: true
-                                text: root.pluginEntry ? root.pluginEntry.label : root.pluginPage
+                                text: Tr.maybe(root.pluginEntry ? root.pluginEntry.label : root.pluginPage)
                                 color: root.theme.textPrimary
                                 font.family: root.sans
                                 font.pixelSize: 20
@@ -5187,7 +5188,7 @@ Scope {
                             }
                             Text {
                                 Layout.fillWidth: true
-                                text: root.pluginPage ? root.builtInInfo(root.pluginPage).about : ""
+                                text: Tr.maybe(root.pluginPage ? root.builtInInfo(root.pluginPage).about : "")
                                 color: root.theme.textMuted
                                 font.family: root.sans
                                 font.pixelSize: 12
@@ -5258,7 +5259,7 @@ Scope {
                         Layout.fillWidth: true
                         spacing: 8
                         Text {
-                            text: "Pick an AppImage"
+                            text: Tr.maybe("Pick an AppImage")
                             color: root.theme.textPrimary
                             font.family: root.sans; font.pixelSize: 14; font.weight: Font.DemiBold
                             Layout.fillWidth: true
@@ -5276,7 +5277,7 @@ Scope {
                             onClicked: root.pickUp()
                         }
                         Text {
-                            text: root.pickDir
+                            text: Tr.maybe(root.pickDir)
                             color: root.theme.textSecondary
                             font.family: root.mono; font.pixelSize: 11
                             elide: Text.ElideMiddle
@@ -5307,12 +5308,12 @@ Scope {
                                 anchors.rightMargin: 10
                                 spacing: 10
                                 Text {
-                                    text: entry.modelData.dir ? "\u{F0770}" : "\u{F01D4}"
+                                    text: Tr.maybe(entry.modelData.dir ? "\u{F0770}" : "\u{F01D4}")
                                     color: entry.modelData.dir ? root.theme.accentPrimary : root.theme.accentGreen
                                     font.family: root.mono; font.pixelSize: 15
                                 }
                                 Text {
-                                    text: entry.modelData.name
+                                    text: Tr.maybe(entry.modelData.name)
                                     color: root.theme.textPrimary
                                     font.family: root.sans; font.pixelSize: 13
                                     elide: Text.ElideMiddle
@@ -5340,17 +5341,17 @@ Scope {
                     }
                     Text {
                         visible: root.pickBusy
-                        text: "Looking…"
+                        text: Tr.maybe("Looking…")
                         color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
                     }
                     Text {
                         visible: !root.pickBusy && root.pickEntries.length === 0
-                        text: "No folders and no AppImages here."
+                        text: Tr.maybe("No folders and no AppImages here.")
                         color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
                     }
                     Text {
                         visible: root.pickEntries.length > 0
-                        text: "Click a folder to walk in, an AppImage to import it."
+                        text: Tr.maybe("Click a folder to walk in, an AppImage to import it.")
                         color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
                     }
                 }

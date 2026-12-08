@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 Item {
     id: root
@@ -17,7 +18,7 @@ Item {
     Text {
         id: label
         anchors.centerIn: parent
-        text: root.iconText
+        text: Tr.maybe(root.iconText)
         color: root.foreground
         font.family: root.fontFamily
         font.pixelSize: root.iconSize

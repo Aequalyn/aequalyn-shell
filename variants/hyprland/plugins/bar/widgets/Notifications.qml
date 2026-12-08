@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "root:/plugins/notifications"
+import "root:/i18n"
 
 // Notifications: a bell with how many came since you last looked. The click you choose
 // (Bar page, a left click unless you change it) opens its quick panel; the other click
@@ -30,7 +31,7 @@ Rectangle {
     anchors.verticalCenter: parent.verticalCenter
     x: notesButton.unread > 0 ? 7 : (notesButton.width - width) / 2
     // bell-off / bell-badge / bell-outline
-    text: notesButton.dnd ? "\u{F009B}" : notesButton.unread > 0 ? "\u{F0178}" : "\u{F009C}"
+    text: Tr.maybe(notesButton.dnd ? "\u{F009B}" : notesButton.unread > 0 ? "\u{F0178}" : "\u{F009C}")
     color: notesButton.dnd ? notesButton.bar.theme.textMuted
          : notesButton.unread > 0 ? notesButton.bar.inked(notesButton.ink, notesButton.bar.theme.accentPrimary)
          : notesButton.bar.theme.textMuted
@@ -43,7 +44,7 @@ Rectangle {
     anchors.verticalCenter: parent.verticalCenter
     anchors.left: bell.right
     anchors.leftMargin: 4
-    text: notesButton.unread > 99 ? "99+" : String(notesButton.unread)
+    text: Tr.maybe(notesButton.unread > 99 ? "99+" : String(notesButton.unread))
     color: notesButton.bar.theme.textPrimary
     font.pixelSize: 11
     font.family: notesButton.bar.monoFont

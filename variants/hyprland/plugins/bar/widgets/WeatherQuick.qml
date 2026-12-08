@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/kit"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -27,7 +28,7 @@ QuickPopup {
             Layout.fillWidth: true
             spacing: 12
             Text {
-                text: q.now ? q.now.icon : ""
+                text: Tr.maybe(q.now ? q.now.icon : "")
                 color: Quick.theme.accentPrimary
                 font.family: Quick.mono
                 font.pixelSize: 40
@@ -36,7 +37,7 @@ QuickPopup {
                 Layout.fillWidth: true
                 spacing: 0
                 Text {
-                    text: q.now ? q.now.temp : ""
+                    text: Tr.maybe(q.now ? q.now.temp : "")
                     color: Quick.theme.textPrimary
                     font.family: Quick.mono
                     font.pixelSize: 32
@@ -44,7 +45,7 @@ QuickPopup {
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: q.now ? "Feels like " + q.now.feels : ""
+                    text: Tr.maybe(q.now ? "Feels like " + q.now.feels : "")
                     color: Quick.theme.textMuted
                     font.family: Quick.sans
                     font.pixelSize: 11
@@ -65,27 +66,27 @@ QuickPopup {
                 spacing: 10
                 Text {
                     Layout.preferredWidth: 78
-                    text: Qt.formatDate(new Date(modelData.date + "T12:00:00"), "dddd")
+                    text: Tr.maybe(Qt.formatDate(new Date(modelData.date + "T12:00:00"), "dddd"))
                     color: Quick.theme.textPrimary
                     font.family: Quick.sans
                     font.pixelSize: 12
                 }
                 Text {
-                    text: modelData.icon
+                    text: Tr.maybe(modelData.icon)
                     color: Quick.theme.accentPrimary
                     font.family: Quick.mono
                     font.pixelSize: 15
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: modelData.text
+                    text: Tr.maybe(modelData.text)
                     color: Quick.theme.textMuted
                     font.family: Quick.sans
                     font.pixelSize: 11
                     elide: Text.ElideRight
                 }
                 Text {
-                    text: modelData.min + " – " + modelData.max
+                    text: Tr.maybe(modelData.min + " – " + modelData.max)
                     color: Quick.theme.textSecondary
                     font.family: Quick.mono
                     font.pixelSize: 11

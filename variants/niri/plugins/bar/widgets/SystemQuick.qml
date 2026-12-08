@@ -7,6 +7,7 @@ import Quickshell.Io
 import "root:/settings"
 import "root:/plugins/bar/quick"
 import ".."
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -48,8 +49,8 @@ QuickPopup {
             delegate: QuickCard {
                 required property var modelData
                 spacing: 2
-                Text { text: modelData.glyph + "  " + modelData.name; color: Quick.theme.accentPrimary; font.family: Quick.mono; font.pixelSize: 10 }
-                Text { text: modelData.value; color: Quick.theme.textPrimary; font.family: Quick.mono; font.pixelSize: 18; font.weight: Font.Medium }
+                Text { text: Tr.maybe(modelData.glyph + "  " + modelData.name); color: Quick.theme.accentPrimary; font.family: Quick.mono; font.pixelSize: 10 }
+                Text { text: Tr.maybe(modelData.value); color: Quick.theme.textPrimary; font.family: Quick.mono; font.pixelSize: 18; font.weight: Font.Medium }
             }
         }
     }
@@ -63,9 +64,9 @@ QuickPopup {
                 required property var modelData
                 Layout.fillWidth: true
                 spacing: 10
-                Text { Layout.fillWidth: true; text: modelData.name; color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight }
-                Text { text: modelData.cpu + "%"; color: Quick.theme.textPrimary; font.family: Quick.mono; font.pixelSize: 11 }
-                Text { Layout.preferredWidth: 52; horizontalAlignment: Text.AlignRight; text: modelData.mem + "% mem"; color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
+                Text { Layout.fillWidth: true; text: Tr.maybe(modelData.name); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight }
+                Text { text: Tr.maybe(modelData.cpu + "%"); color: Quick.theme.textPrimary; font.family: Quick.mono; font.pixelSize: 11 }
+                Text { Layout.preferredWidth: 52; horizontalAlignment: Text.AlignRight; text: Tr.maybe(modelData.mem + "% mem"); color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
             }
         }
     }

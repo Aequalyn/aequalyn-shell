@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "root:/plugins/altscape"
+import "root:/i18n"
 
 // Altscape's button: the window switcher.
 //   left click    the control center's Window switcher page (its layouts)
@@ -25,7 +26,7 @@ Rectangle {
   color: altscapeArea.containsMouse || quick.visible ? bar.theme.bgSelected : bar.chipColor
   Text {
     anchors.centerIn: parent
-    text: "\u{F05B1}"
+    text: Tr.maybe("\u{F05B1}")
     color: bar.inked(ink, bar.theme.accentPrimary)
     font.pixelSize: 14
     font.family: bar.iconFont

@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import ".."
+import "root:/i18n"
 
 Item {
     id: root
@@ -88,7 +89,7 @@ Item {
                         spacing: 0
                         Text {
                             Layout.fillWidth: true
-                            text: row.modelData.title || ""
+                            text: Tr.maybe(row.modelData.title || "")
                             color: row.index === root.currentIndex ? root.theme.textPrimary : root.theme.textSecondary
                             font.family: root.font
                             font.pixelSize: 12
@@ -98,7 +99,7 @@ Item {
                         Text {
                             Layout.fillWidth: true
                             visible: (row.modelData.subtitle || "") !== ""
-                            text: row.modelData.subtitle || ""
+                            text: Tr.maybe(row.modelData.subtitle || "")
                             color: root.theme.textMuted
                             font.family: root.font
                             font.pixelSize: 9
@@ -107,7 +108,7 @@ Item {
                     }
                     Text {
                         visible: !!row.modelData.active
-                        text: "󰄬"
+                        text: Tr.maybe("󰄬")
                         color: root.theme.accentGreen
                         font.family: root.font
                         font.pixelSize: 13
@@ -145,7 +146,7 @@ Item {
                     onClicked: root.picked(root.currentIndex)
                 }
                 Text {
-                    text: root.cur.title || ""
+                    text: Tr.maybe(root.cur.title || "")
                     color: root.theme.textPrimary
                     font.family: root.font
                     font.pixelSize: 16
@@ -153,7 +154,7 @@ Item {
                 }
                 Text {
                     width: parent.width
-                    text: root.cur.detail || root.cur.subtitle || ""
+                    text: Tr.maybe(root.cur.detail || root.cur.subtitle || "")
                     color: root.theme.textMuted
                     font.family: root.font
                     font.pixelSize: 11
@@ -176,7 +177,7 @@ Item {
                             Text {
                                 width: 96
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: modelData[1] + " " + String(root.cur.palette[modelData[0]] || "").toUpperCase()
+                                text: Tr.maybe(modelData[1] + " " + String(root.cur.palette[modelData[0]] || "").toUpperCase())
                                 color: root.theme.textSecondary
                                 font.family: root.font
                                 font.pixelSize: 9

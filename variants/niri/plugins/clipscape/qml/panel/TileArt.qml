@@ -1,4 +1,5 @@
 import QtQuick
+import "root:/i18n"
 
 // The little picture on a settings tile, picked by setting and option. Sizes are fixed
 // on purpose: the Spacing tile must not change shape because Spacing changed.
@@ -68,7 +69,7 @@ Item {
         Text {   // the pointer
             visible: root.opt === "mouse"
             x: 26; y: 6
-            text: "➤"
+            text: Tr.maybe("➤")
             rotation: -110
             color: root.ink
             font.pixelSize: 10
@@ -81,7 +82,7 @@ Item {
         anchors.centerIn: parent
         spacing: 6
         Rectangle { width: 18; height: 22; radius: 3; color: root.soft; anchors.verticalCenter: parent.verticalCenter }
-        Text { anchors.verticalCenter: parent.verticalCenter; text: root.opt === "paste" ? "→" : "⧉"; color: root.ink; font.pixelSize: 13 }
+        Text { anchors.verticalCenter: parent.verticalCenter; text: Tr.maybe(root.opt === "paste" ? "→" : "⧉"); color: root.ink; font.pixelSize: 13 }
         Rectangle {
             width: 22; height: 18; radius: 3
             anchors.verticalCenter: parent.verticalCenter
@@ -105,7 +106,7 @@ Item {
             border.color: root.ink
             Text {
                 anchors.centerIn: parent
-                text: root.opt === "mask" ? "••••••" : (root.opt === "keep" ? "aB3$9x" : "")
+                text: Tr.maybe(root.opt === "mask" ? "••••••" : (root.opt === "keep" ? "aB3$9x" : ""))
                 color: root.ink
                 font.pixelSize: 9
                 font.bold: true

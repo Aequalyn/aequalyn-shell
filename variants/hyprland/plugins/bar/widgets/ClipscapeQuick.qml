@@ -7,6 +7,7 @@ import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/clipscape"
 import "root:/plugins/clipscape/qml/js/Clips.js" as Clips
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -59,7 +60,7 @@ QuickPopup {
     Text {
         visible: q.recent.length === 0
         Layout.fillWidth: true
-        text: "Nothing copied yet."
+        text: Tr.maybe("Nothing copied yet.")
         color: Quick.theme.textMuted
         font.family: Quick.mono
         font.pixelSize: 11

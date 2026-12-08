@@ -13,6 +13,7 @@ import QtQuick.Layouts
 import "root:/settings"
 import "root:/style/backdrop"
 import "root:/plugins/clipboard"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -70,7 +71,7 @@ Scope {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: "  Clipboard history"
+                            text: Tr.maybe("  Clipboard history")
                             color: root.theme.accentPrimary
                             font.pixelSize: 15
                             font.bold: true
@@ -78,7 +79,7 @@ Scope {
                             Layout.fillWidth: true
                         }
                         Text {
-                            text: ClipboardService.history.length + " entries"
+                            text: Tr.maybe(ClipboardService.history.length + " entries")
                             color: root.theme.textMuted
                             font.pixelSize: 10
                             font.family: root.font
@@ -119,7 +120,7 @@ Scope {
                             anchors.leftMargin: 12
                             anchors.verticalCenter: parent.verticalCenter
                             visible: searchInput.text === "" && !searchInput.activeFocus
-                            text: "Search history…"
+                            text: Tr.maybe("Search history…")
                             color: root.theme.textMuted
                             font.pixelSize: 12
                             font.family: root.font
@@ -168,7 +169,7 @@ Scope {
                                         }
                                         Text {
                                             visible: modelData.type !== "image"
-                                            text: "󰆐"
+                                            text: Tr.maybe("󰆐")
                                             color: root.theme.accentCyan
                                             font.pixelSize: 15
                                             font.family: root.font
@@ -178,7 +179,7 @@ Scope {
                                             spacing: 2
                                             Text {
                                                 Layout.fillWidth: true
-                                                text: modelData.preview
+                                                text: Tr.maybe(modelData.preview)
                                                 color: root.theme.textPrimary
                                                 font.pixelSize: 11
                                                 font.family: root.font
@@ -186,7 +187,7 @@ Scope {
                                             }
                                             Text {
                                                 visible: modelData.capturedAt !== ""
-                                                text: modelData.capturedAt
+                                                text: Tr.maybe(modelData.capturedAt)
                                                 color: root.theme.textMuted
                                                 font.pixelSize: 9
                                                 font.family: root.font
@@ -206,7 +207,7 @@ Scope {
                             Text {
                                 visible: ClipboardService.displayRows.length === 0
                                 Layout.fillWidth: true
-                                text: "No clipboard history yet. Copy something with SUPER+C."
+                                text: Tr.maybe("No clipboard history yet. Copy something with SUPER+C.")
                                 color: root.theme.textMuted
                                 font.pixelSize: 11
                                 font.family: root.font
@@ -219,7 +220,7 @@ Scope {
                         spacing: 12
                         Text {
                             Layout.fillWidth: true
-                            text: "↑↓ navigate · ⏎ paste · esc close"
+                            text: Tr.maybe("↑↓ navigate · ⏎ paste · esc close")
                             color: root.theme.textMuted
                             font.pixelSize: 10
                             font.family: root.font
@@ -234,7 +235,7 @@ Scope {
                             Text {
                                 id: clearText
                                 anchors.centerIn: parent
-                                text: "Clear history"
+                                text: Tr.maybe("Clear history")
                                 color: root.theme.textPrimary
                                 font.pixelSize: 10
                                 font.family: root.font

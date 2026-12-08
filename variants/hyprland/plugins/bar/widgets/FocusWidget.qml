@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import "root:/plugins/kit"
+import "root:/i18n"
 
 // Focus: the minutes left while do not disturb is on. A click opens Focus; the click
 // you choose on the Bar page (a right click unless you change it), its quick panel.
@@ -26,7 +27,7 @@ Rectangle {
     color: bar.inked(ink, bar.theme.textPrimary)
     font.pixelSize: bar.vertical ? 9 : 12
     font.family: bar.font
-    text: bar.vertical ? full.replace(/ +/, "\n") : full
+    text: Tr.maybe(bar.vertical ? full.replace(/ +/, "\n") : full)
     width: bar.vertical ? bar.chipAcross - 4 : implicitWidth
     wrapMode: bar.vertical ? Text.WrapAnywhere : Text.NoWrap
     horizontalAlignment: Text.AlignHCenter

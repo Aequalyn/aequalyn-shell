@@ -4,6 +4,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -34,7 +35,7 @@ QuickPopup {
         Text {
             Layout.fillWidth: true
             horizontalAlignment: Text.AlignHCenter
-            text: Qt.formatDate(q.shown, "MMMM yyyy")
+            text: Tr.maybe(Qt.formatDate(q.shown, "MMMM yyyy"))
             color: Quick.theme.textPrimary
             font.family: Quick.mono
             font.pixelSize: 13
@@ -53,7 +54,7 @@ QuickPopup {
                 required property string modelData
                 Layout.fillWidth: true
                 horizontalAlignment: Text.AlignHCenter
-                text: modelData
+                text: Tr.maybe(modelData)
                 color: Quick.theme.textMuted
                 font.family: Quick.mono
                 font.pixelSize: 10
@@ -76,7 +77,7 @@ QuickPopup {
                 border.color: Quick.theme.accentPrimary
                 Text {
                     anchors.centerIn: parent
-                    text: cell.day.getDate()
+                    text: Tr.maybe(cell.day.getDate())
                     color: cell.today ? Quick.theme.accentPrimary : cell.inMonth ? Quick.theme.textPrimary : Quick.theme.textMuted
                     opacity: cell.inMonth ? 1 : 0.45
                     font.family: Quick.mono

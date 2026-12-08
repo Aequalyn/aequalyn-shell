@@ -15,6 +15,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import "root:/settings"
 import "LiveText.js" as LiveText
+import "root:/i18n"
 
 PanelWindow {
     id: task
@@ -201,7 +202,7 @@ PanelWindow {
         color: knobArea.containsMouse ? task.tint(task.c_accent, 0.18) : "transparent"
         Accessible.role: Accessible.Button
         Accessible.name: knob.tip
-        Text { anchors.centerIn: parent; text: knob.glyph; color: task.c_text; font.family: task.iconFont; font.pixelSize: 15 }
+        Text { anchors.centerIn: parent; text: Tr.maybe(knob.glyph); color: task.c_text; font.family: task.iconFont; font.pixelSize: 15 }
         MouseArea { id: knobArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: knob.clicked() }
     }
 
@@ -274,7 +275,7 @@ PanelWindow {
                                     anchors.right: tabClose.visible ? tabClose.left : parent.right
                                     anchors.rightMargin: tabClose.visible ? 2 : 10
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: tab.modelData.title
+                                    text: Tr.maybe(tab.modelData.title)
                                     color: tab.on ? task.c_text : task.c_muted
                                     font.pixelSize: 12
                                     font.weight: tab.on ? Font.DemiBold : Font.Normal
@@ -286,7 +287,7 @@ PanelWindow {
                                     anchors.right: parent.right
                                     anchors.rightMargin: 8
                                     anchors.verticalCenter: parent.verticalCenter
-                                    text: "✕"
+                                    text: Tr.maybe("✕")
                                     color: closeArea.containsMouse ? task.c_red : task.c_muted
                                     font.pixelSize: 11
                                     MouseArea {
@@ -305,7 +306,7 @@ PanelWindow {
                 }
                 Text {
                     visible: task.size !== "small"
-                    text: task.stateText(task.front)
+                    text: Tr.maybe(task.stateText(task.front))
                     color: task.stateColor(task.front)
                     font.pixelSize: 12
                 }
@@ -338,7 +339,7 @@ PanelWindow {
                     delegate: Text {
                         required property string modelData
                         width: log.width
-                        text: modelData === "" ? " " : modelData
+                        text: Tr.maybe(modelData === "" ? " " : modelData)
                         color: /error|failed|fatal|not found|denied/i.test(modelData) ? task.c_red : task.c_text
                         font.family: "monospace"
                         font.pixelSize: 11
@@ -351,7 +352,7 @@ PanelWindow {
                 Text {
                     anchors.centerIn: parent
                     visible: !!task.front && task.front.phase === "waiting"
-                    text: "Starts when the " + (task.front ? task.front.lane : "") + " run before it is through"
+                    text: Tr.maybe("Starts when the " + (task.front ? task.front.lane : "") + " run before it is through")
                     color: task.c_muted
                     font.pixelSize: 12
                 }
@@ -385,7 +386,7 @@ PanelWindow {
                             anchors.fill: parent
                             verticalAlignment: Text.AlignVCenter
                             visible: !field.text && !field.activeFocus
-                            text: task.front && task.front.secret ? "Type the password and press Enter" : "Answer here and press Enter (y, n, a number…)"
+                            text: Tr.maybe(task.front && task.front.secret ? "Type the password and press Enter" : "Answer here and press Enter (y, n, a number…)")
                             color: task.c_muted; font.pixelSize: 12
                             elide: Text.ElideRight
                         }
@@ -404,7 +405,7 @@ PanelWindow {
                         color: area.containsMouse ? task.tint(task.c_accent, 0.18) : task.c_base
                         border.width: 1
                         border.color: task.tint(task.c_text, 0.12)
-                        Text { id: label; anchors.centerIn: parent; text: modelData[0]; color: task.c_text; font.pixelSize: 12 }
+                        Text { id: label; anchors.centerIn: parent; text: Tr.maybe(modelData[0]); color: task.c_text; font.pixelSize: 12 }
                         MouseArea {
                             id: area
                             anchors.fill: parent

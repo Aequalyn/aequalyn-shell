@@ -2,6 +2,7 @@ import QtMultimedia
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
 import "root:/settings"
+import "root:/i18n"
 
 // the preview pane, right of the folder: what is picked out, big, and what there
 // is to know about it. nothing picked shows the folder itself, several a stack.
@@ -467,7 +468,7 @@ Item {
                 visible: pdfLoader.status === Loader.Error
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.WordWrap
-                text: "No PDF preview here: it needs qt6-webengine"
+                text: Tr.maybe("No PDF preview here: it needs qt6-webengine")
                 color: Theme.subtext
             }
 
@@ -492,7 +493,7 @@ Item {
                 id: lines
 
                 width: tf.width
-                text: prev.infoFits && prev.info.text !== undefined ? prev.info.text + (prev.info.cut ? "\n…" : "") : ""
+                text: Tr.maybe(prev.infoFits && prev.info.text !== undefined ? prev.info.text + (prev.info.cut ? "\n…" : "") : "")
                 textFormat: Text.PlainText
                 wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                 font.family: AequalynSettings.monoFont
