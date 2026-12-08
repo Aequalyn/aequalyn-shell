@@ -1773,7 +1773,7 @@ Scope {
         spacing: 6
         Text {
             visible: box.title !== ""
-            text: Tr.maybe(box.title.toUpperCase())
+            text: Tr.maybe(box.title).toUpperCase()
             color: root.theme.textSecondary
             font.family: root.sans
             font.pixelSize: 9
@@ -2103,7 +2103,7 @@ Scope {
                         font.pixelSize: 13; font.weight: Font.DemiBold
                         elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                     }
-                    Pill { visible: tile.via !== ""; text: "Installed · " + tile.via; tone: root.theme.accentGreen }
+                    Pill { visible: tile.via !== ""; text: Tr.t("Installed") + " · " + tile.via; tone: root.theme.accentGreen }
                 }
             }
             Text {
@@ -2351,9 +2351,9 @@ Scope {
         readonly property bool conflict: !!modelData.launcherConflict
         readonly property string label: modelData.name || modelData.id || ""
         readonly property string stateText: installedHere
-            ? "Installed · " + (modelData.version || modelData.command)
-            : systemManaged ? "System · " + (modelData.systemId || modelData.availablePath)
-            : elsewhere ? "Available · " + (modelData.availablePath || modelData.command)
+            ? Tr.t("Installed") + " · " + (modelData.version || modelData.command)
+            : systemManaged ? Tr.t("System") + " · " + (modelData.systemId || modelData.availablePath)
+            : elsewhere ? Tr.t("Available") + " · " + (modelData.availablePath || modelData.command)
             : conflict ? "Command in use" : "Not installed"
         readonly property color stateTone: installedHere ? root.theme.accentGreen
             : elsewhere ? root.theme.accentPrimary
@@ -2918,7 +2918,7 @@ Scope {
             }
             Text {
                 Layout.fillWidth: true
-                text: Tr.maybe((gcard.entry.by ? "by " + gcard.entry.by + " · " : "") + gcard.about)
+                text: (gcard.entry.by ? Tr.t("by %1", [gcard.entry.by]) + " · " : "") + Tr.maybe(gcard.about)
                 color: root.theme.textSecondary
                 font.family: root.sans
                 font.pixelSize: 11
@@ -3072,7 +3072,7 @@ Scope {
         hint: root.kindWords[kind].hint
         RowLayout {
             spacing: 8
-            Field { id: urlField; placeholder: "https://github.com/someone/aequalyn-" + ib.kind + "-name   (or a folder)" }
+            Field { id: urlField; placeholder: "https://github.com/someone/aequalyn-" + ib.kind + "-name   " + Tr.t("(or a folder)") }
             Field { id: atField; placeholder: "commit (optional)"; Layout.fillWidth: false; Layout.preferredWidth: 160 }
         }
         RowLayout {
@@ -3364,7 +3364,7 @@ Scope {
                         clip: true
                         Text {
                             leftPadding: 8
-                            text: Tr.maybe(root.categoryNow ? root.categoryNow.icon + "  " + root.categoryNow.title : "")
+                            text: root.categoryNow ? root.categoryNow.icon + "  " + Tr.maybe(root.categoryNow.title) : ""
                             color: root.theme.accentPrimary
                             font.family: root.mono
                             font.pixelSize: 14
@@ -3373,7 +3373,7 @@ Scope {
                         Text {
                             leftPadding: 8
                             bottomPadding: 10
-                            text: Tr.maybe(root.sectionNavItems.length + " sections")
+                            text: Tr.t("%1 sections", [root.sectionNavItems.length])
                             color: root.theme.textMuted
                             font.family: root.mono
                             font.pixelSize: 11
@@ -3415,6 +3415,9 @@ Scope {
                                     }
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
+                                        // what is left of the item after the glyph: shrink, then elide
+                                        width: navItem.width - 12 - 18 - 10 - 8
+                                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                         text: Tr.maybe(navItem.info.label || "")
                                         color: navItem.on ? root.theme.textPrimary : root.theme.textSecondary
                                         font.family: root.sans
@@ -3532,7 +3535,7 @@ Scope {
                                             Pill { visible: parent.ready; text: "Ready"; tone: root.theme.accentGreen }
                                             Btn {
                                                 visible: !parent.ready
-                                                text: "Install " + modelData.label
+                                                text: Tr.t("Install %1", [modelData.label])
                                                 enabled: (modelData.needs === "" || root.backends[modelData.needs] === true)
                                                 onClicked: root.installBackend(modelData.key)
                                             }
@@ -3572,7 +3575,7 @@ Scope {
                                                 Text { text: Tr.maybe(capp.modelData.name || capp.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
                                                 Text {
                                                     Layout.fillWidth: true
-                                                    text: Tr.maybe((capp.modelData.by ? "by " + capp.modelData.by + " · " : "") + (capp.modelData.about || ""))
+                                                    text: (capp.modelData.by ? Tr.t("by %1", [capp.modelData.by]) + " · " : "") + Tr.maybe(capp.modelData.about || "")
                                                     color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                 }
                                             }
@@ -3600,13 +3603,13 @@ Scope {
                                 Box {
                                     visible: root.section === "apps" && root.appCategory === "all"
                                     title: "All Apps"
-                                    hint: "Pick a group in the side list, or here, to narrow the apps. " + (root.foundSource === "Installed"
+                                    hint: Tr.t("Pick a group in the side list, or here, to narrow the apps.") + " " + (root.foundSource === "Installed"
                                         ? (root.installedQuery === ""
-                                           ? "Everything installed from Arch, the AUR, Flathub and Snap, command-line tools included. Search to narrow this list."
-                                           : "Installed packages matching \"" + root.installedQuery + "\".")
+                                           ? Tr.t("Everything installed from Arch, the AUR, Flathub and Snap, command-line tools included. Search to narrow this list.")
+                                           : Tr.t("Installed packages matching \"%1\".", [root.installedQuery]))
                                         : root.foundQuery === ""
-                                          ? "Flathub's most installed and Snap's featured apps. Search to look through Arch, the AUR, Flathub and Snap at once."
-                                          : "Everything that matches \"" + root.foundQuery + "\" in Arch, the AUR, Flathub and Snap.")
+                                          ? Tr.t("Flathub's most installed and Snap's featured apps. Search to look through Arch, the AUR, Flathub and Snap at once.")
+                                          : Tr.t("Everything that matches \"%1\" in Arch, the AUR, Flathub and Snap.", [root.foundQuery]))
                                     RowLayout {
                                         spacing: 8
                                         Field {
@@ -3662,7 +3665,7 @@ Scope {
                                     }
                                     Text {
                                         visible: root.foundSource !== "Installed" && Object.keys(root.foundErrors).length > 0
-                                        text: Tr.maybe("Could not reach: " + Object.keys(root.foundErrors).join(", ") + ". Search again in a moment.")
+                                        text: Tr.t("Could not reach: %1. Search again in a moment.", [Object.keys(root.foundErrors).join(", ")])
                                         color: root.theme.accentOrange; font.family: root.sans; font.pixelSize: 11
                                     }
                                     BrowseCards {
@@ -3672,7 +3675,7 @@ Scope {
                                     }
                                     Btn {
                                         visible: root.foundPage > 0 && root.foundPage < root.flathubPages && (root.foundSource === "All" || root.foundSource === "Flatpak")
-                                        text: root.searching ? "Loading…" : "More from Flathub (page " + (root.foundPage + 1) + " of " + root.flathubPages + ")"
+                                        text: root.searching ? Tr.t("Loading…") : Tr.t("More from Flathub (page %1 of %2)", [root.foundPage + 1, root.flathubPages])
                                         enabled: !root.searching
                                         onClicked: root.searchApps(root.foundQuery, true)
                                     }
@@ -3881,7 +3884,7 @@ Scope {
                                 }
                                 Box {
                                     visible: root.section === "web" && root.categoryTarget !== null
-                                    title: "Category for " + (root.categoryTarget ? root.categoryTarget.name : "")
+                                    title: Tr.t("Category for %1", [root.categoryTarget ? root.categoryTarget.name : ""])
                                     hint: "Pick one of your categories, or None to leave it uncategorised. The launcher's keywords follow the name."
                                     Flow {
                                         Layout.fillWidth: true
@@ -3907,7 +3910,7 @@ Scope {
                                 }
                                 Box {
                                     visible: root.section === "web" && root.browserTarget !== null
-                                    title: "Browser for " + (root.browserTarget ? root.browserTarget.name : "")
+                                    title: Tr.t("Browser for %1", [root.browserTarget ? root.browserTarget.name : ""])
                                     hint: "Any installed browser. The web app shares that browser's sessions and cookies. A Chromium-based one gives it its own window and dock icon; a Firefox-based one opens it as one of its own windows."
                                     Flow {
                                         Layout.fillWidth: true
@@ -4369,7 +4372,7 @@ Scope {
                                                     }
                                                     Text { text: Tr.maybe(mrow.modelData.about || ""); color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                                     Text {
-                                                        text: (mrow.modelData.by ? "by " + mrow.modelData.by + "  ·  " : "") + String(mrow.modelData.commit || "").slice(0, 12)
+                                                        text: (mrow.modelData.by ? Tr.t("by %1", [mrow.modelData.by]) + "  ·  " : "") + String(mrow.modelData.commit || "").slice(0, 12)
                                                               + (mrow.modelData.license ? "  ·  " + mrow.modelData.license : "") + "  ·  " + (mrow.modelData.repo || "")
                                                         color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 10; elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                                                     }
@@ -4405,7 +4408,7 @@ Scope {
                                         spacing: 8
                                         Btn {
                                             visible: root.outdated.length > 0
-                                            text: "Update all " + root.outdated.length
+                                            text: Tr.t("Update all %1", [root.outdated.length])
                                             primary: true
                                             enabled: !root.busy && !outdatedProc.running
                                             onClicked: root.runJob("Updating everything", ["update-all"])
@@ -4511,9 +4514,9 @@ Scope {
                         anchors.left: parent.left
                         anchors.leftMargin: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        text: root.queryActive
+                        text: Tr.maybe(root.queryActive
                             ? "↑ ↓  move     ⏎  open or change     tab  filter     esc  clear"
-                            : root.appPage || root.pluginPage !== "" ? "esc  back to the previous page" : "↑ ↓  move     ← →  rail / list     esc  close"
+                            : root.appPage || root.pluginPage !== "" ? "esc  back to the previous page" : "↑ ↓  move     ← →  rail / list     esc  close")
                         color: root.theme.textMuted
                         font.family: root.mono
                         font.pixelSize: 10
@@ -4599,7 +4602,7 @@ Scope {
                     Text {
                         visible: !root.searching && root.resultShown.length === 0
                         Layout.fillWidth: true
-                        text: Tr.maybe("Nothing matches “" + root.query.trim() + "”. Try another app name or a setting, like “dark”.")
+                        text: Tr.t("Nothing matches “%1”. Try another app name or a setting, like “dark”.", [root.query.trim()])
                         color: root.theme.textMuted
                         font.family: root.sans
                         font.pixelSize: 13
@@ -5130,7 +5133,7 @@ Scope {
                             Text {
                                 Layout.fillWidth: true
                                 visible: root.detailErrorText !== ""
-                                text: Tr.maybe("Not reached: " + root.detailErrorText)
+                                text: Tr.t("Not reached: %1", [root.detailErrorText])
                                 color: root.theme.accentRed
                                 font.family: root.mono
                                 font.pixelSize: 10

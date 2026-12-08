@@ -141,7 +141,7 @@ CcPage {
                         Layout.fillWidth: true
                         Layout.topMargin: index > 0 ? 18 : 4
                         Layout.bottomMargin: 4
-                        text: Tr.maybe(modelData.head.toUpperCase())
+                        text: Tr.maybe(modelData.head).toUpperCase()
                         color: Cc.theme.textSecondary
                         font.family: Cc.sans
                         font.pixelSize: 9

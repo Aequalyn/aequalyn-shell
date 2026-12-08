@@ -53,7 +53,7 @@ PanelWindow {
              : t.code === 0 ? task.c_green : task.c_red
     }
     function stateText(t) {
-        return !t ? "" : t.phase === "waiting" ? "Waiting for " + t.lane + " to be free" : t.phase === "running" ? "Running…"
+        return !t ? "" : t.phase === "waiting" ? Tr.t("Waiting for %1 to be free", [t.lane]) : t.phase === "running" ? "Running…"
              : t.code === 0 ? "Done" : "Failed (" + t.code + ")"
     }
 
@@ -352,7 +352,7 @@ PanelWindow {
                 Text {
                     anchors.centerIn: parent
                     visible: !!task.front && task.front.phase === "waiting"
-                    text: Tr.maybe("Starts when the " + (task.front ? task.front.lane : "") + " run before it is through")
+                    text: Tr.t("Starts when the %1 run before it is through", [task.front ? task.front.lane : ""])
                     color: task.c_muted
                     font.pixelSize: 12
                 }

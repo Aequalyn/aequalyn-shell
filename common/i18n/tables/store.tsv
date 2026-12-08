@@ -138,3 +138,58 @@ Nothing to set here: it works by itself while it is on.	Nimic de setat aici: fun
 Pick an AppImage	Alege un AppImage	Kies een AppImage	Choisir une AppImage	Elegir una AppImage
 No folders and no AppImages here.	Niciun dosar și niciun AppImage aici.	Geen mappen en geen AppImages hier.	Aucun dossier ni AppImage ici.	No hay carpetas ni AppImages aquí.
 Click a folder to walk in, an AppImage to import it.	Apasă pe un dosar ca să intri în el, pe un AppImage ca să-l imporți.	Klik op een map om erin te gaan, op een AppImage om hem te importeren.	Cliquez sur un dossier pour y entrer, sur une AppImage pour l'importer.	Haz clic en una carpeta para entrar, en una AppImage para importarla.
+↑ ↓  move     ⏎  open or change     tab  filter     esc  clear	↑ ↓  mută     ⏎  deschide sau schimbă     tab  filtru     esc  golește	↑ ↓  bewegen     ⏎  openen of wijzigen     tab  filter     esc  wissen	↑ ↓  déplacer     ⏎  ouvrir ou changer     tab  filtrer     esc  effacer	↑ ↓  mover     ⏎  abrir o cambiar     tab  filtrar     esc  borrar
+esc  back to the previous page	esc  înapoi la pagina anterioară	esc  terug naar de vorige pagina	esc  retour à la page précédente	esc  volver a la página anterior
+↑ ↓  move     ← →  rail / list     esc  close	↑ ↓  mută     ← →  bară / listă     esc  închide	↑ ↓  bewegen     ← →  balk / lijst     esc  sluiten	↑ ↓  déplacer     ← →  barre / liste     esc  fermer	↑ ↓  mover     ← →  barra / lista     esc  cerrar
+%1 sections	%1 secțiuni	%1 secties	%1 sections	%1 secciones
+(or a folder)	(sau un dosar)	(of een map)	(ou un dossier)	(o una carpeta)
+commit (optional)	commit (opțional)	commit (optioneel)	commit (facultatif)	commit (opcional)
+category (optional)	categorie (opțional)	categorie (optioneel)	catégorie (facultatif)	categoría (opcional)
+by %1	de %1	door %1	par %1	de %1
+Install %1	Instalează %1	%1 installeren	Installer %1	Instalar %1
+snapd, from the AUR	snapd, din AUR	snapd, uit de AUR	snapd, depuis l'AUR	snapd, desde el AUR
+Install a plugin from git	Instalează un plugin din git	Een plug-in installeren uit git	Installer un plugin depuis git	Instalar un complemento desde git
+Install a theme from git	Instalează o temă din git	Een thema installeren uit git	Installer un thème depuis git	Instalar un tema desde git
+Install a cursor from git	Instalează un cursor din git	Een cursor installeren uit git	Installer un curseur depuis git	Instalar un cursor desde git
+Install a wallpaper pack from git	Instalează un pachet de fundaluri din git	Een achtergrondpakket installeren uit git	Installer un pack de fonds d'écran depuis git	Instalar un paquete de fondos desde git
+Install a look from git	Instalează un aspect din git	Een look installeren uit git	Installer un style depuis git	Instalar un estilo desde git
+Available	Disponibil	Beschikbaar	Disponible	Disponible
+Pick a group in the side list, or here, to narrow the apps.	Alege un grup din lista laterală, sau de aici, ca să restrângi aplicațiile.	Kies een groep in de zijlijst, of hier, om de apps te beperken.	Choisissez un groupe dans la liste latérale, ou ici, pour affiner les applications.	Elige un grupo en la lista lateral, o aquí, para acotar las aplicaciones.
+Installed packages matching "%1".	Pachete instalate care se potrivesc cu „%1”.	Geïnstalleerde pakketten die passen bij "%1".	Paquets installés correspondant à « %1 ».	Paquetes instalados que coinciden con «%1».
+Everything that matches "%1" in Arch, the AUR, Flathub and Snap.	Tot ce se potrivește cu „%1” în Arch, AUR, Flathub și Snap.	Alles wat past bij "%1" in Arch, de AUR, Flathub en Snap.	Tout ce qui correspond à « %1 » dans Arch, l'AUR, Flathub et Snap.	Todo lo que coincide con «%1» en Arch, el AUR, Flathub y Snap.
+Could not reach: %1. Search again in a moment.	Nu am putut ajunge la: %1. Caută din nou peste puțin.	Niet bereikt: %1. Zoek zo opnieuw.	Injoignable : %1. Cherchez de nouveau dans un instant.	No se pudo llegar a: %1. Vuelve a buscar en un momento.
+More from Flathub (page %1 of %2)	Mai multe de pe Flathub (pagina %1 din %2)	Meer van Flathub (pagina %1 van %2)	Plus de Flathub (page %1 sur %2)	Más de Flathub (página %1 de %2)
+Category for %1	Categorie pentru %1	Categorie voor %1	Catégorie pour %1	Categoría para %1
+Browser for %1	Browser pentru %1	Browser voor %1	Navigateur pour %1	Navegador para %1
+Update all %1	Actualizează toate %1	Alle %1 bijwerken	Tout mettre à jour (%1)	Actualizar las %1
+Nothing matches “%1”. Try another app name or a setting, like “dark”.	Nimic nu se potrivește cu „%1”. Încearcă alt nume de aplicație sau o setare, ca „întunecat”.	Niets past bij “%1”. Probeer een andere appnaam of een instelling, zoals “donker”.	Rien ne correspond à « %1 ». Essayez un autre nom d'application ou un réglage, comme « sombre ».	Nada coincide con «%1». Prueba otro nombre de aplicación o un ajuste, como «oscuro».
+Not reached: %1	Neatins: %1	Niet bereikt: %1	Injoignable : %1	Sin respuesta: %1
+Starts when the %1 run before it is through	Pornește când se termină rularea %1 dinainte	Start zodra de %1-taak ervoor klaar is	Démarre quand la tâche %1 précédente est finie	Empieza cuando termine la tarea %1 anterior
+Waiting for %1 to be free	Așteaptă să se elibereze %1	Wacht tot %1 vrij is	En attente que %1 soit libre	Esperando a que %1 quede libre
+Show the log	Arată jurnalul	Log tonen	Afficher le journal	Mostrar el registro
+Make it small	Micșorează	Klein maken	Réduire	Hacerlo pequeño
+Make it smaller	Micșorează mai mult	Kleiner maken	Réduire encore	Hacerlo más pequeño
+Default handler	Aplicație implicită	Standaardafhandeling	Gestionnaire par défaut	Gestor predeterminado
+Set again	Setează din nou	Opnieuw instellen	Définir à nouveau	Volver a fijar
+Make the Store the default	Fă Magazinul implicit	Maak de Winkel de standaard	Faire de la Boutique l'application par défaut	Hacer de la Tienda la predeterminada
+Nothing that updates from git yet.	Încă nimic care se actualizează din git.	Nog niets dat uit git bijwerkt.	Rien qui se met à jour depuis git pour l'instant.	Aún nada que se actualice desde git.
+‹ Back	‹ Înapoi	‹ Terug	‹ Retour	‹ Atrás
+‹ Plugins	‹ Pluginuri	‹ Plug-ins	‹ Plugins	‹ Complementos
+The web browser	Browserul web	De webbrowser	Le navigateur web	El navegador web
+The open web browser Chrome is built on	Browserul deschis pe care e construit Chrome	De open webbrowser waarop Chrome is gebouwd	Le navigateur libre sur lequel Chrome est construit	El navegador abierto sobre el que se construye Chrome
+A browser that blocks ads and trackers	Un browser care blochează reclamele și urmăritorii	Een browser die advertenties en trackers blokkeert	Un navigateur qui bloque pubs et pisteurs	Un navegador que bloquea anuncios y rastreadores
+Voice, video and text chat	Chat vocal, video și text	Spraak-, video- en tekstchat	Discussion vocale, vidéo et texte	Chat de voz, vídeo y texto
+Music and podcasts	Muzică și podcasturi	Muziek en podcasts	Musique et podcasts	Música y pódcasts
+Games, and Proton to play Windows ones	Jocuri, și Proton pentru cele de Windows	Games, en Proton om Windows-games te spelen	Des jeux, et Proton pour ceux de Windows	Juegos, y Proton para los de Windows
+The code editor	Editorul de cod	De code-editor	L'éditeur de code	El editor de código
+Notes in plain markdown, linked	Notițe în markdown simplu, legate între ele	Notities in gewone markdown, gekoppeld	Des notes en markdown simple, reliées	Notas en markdown simple, enlazadas
+Edit photos and images	Editează fotografii și imagini	Foto's en afbeeldingen bewerken	Retoucher photos et images	Editar fotos e imágenes
+Mail, calendars and contacts	E-mail, calendare și contacte	Mail, agenda's en contacten	Courriel, agendas et contacts	Correo, calendarios y contactos
+Messages, fast and synced	Mesaje, rapide și sincronizate	Berichten, snel en gesynchroniseerd	Messages, rapides et synchronisés	Mensajes, rápidos y sincronizados
+Private messages and calls	Mesaje și apeluri private	Privéberichten en -gesprekken	Messages et appels privés	Mensajes y llamadas privados
+Documents, spreadsheets and slides	Documente, foi de calcul și prezentări	Documenten, rekenbladen en presentaties	Documents, tableurs et présentations	Documentos, hojas de cálculo y presentaciones
+3D modelling, animation and rendering	Modelare 3D, animație și randare	3D-modelleren, animatie en rendering	Modélisation 3D, animation et rendu	Modelado 3D, animación y renderizado
+A password manager	Un manager de parole	Een wachtwoordbeheerder	Un gestionnaire de mots de passe	Un gestor de contraseñas
+Team chat	Chat de echipă	Teamchat	Discussion d'équipe	Chat de equipo
+Video meetings	Întâlniri video	Videovergaderingen	Réunions vidéo	Reuniones por vídeo
+Build and test APIs	Construiește și testează API-uri	API's bouwen en testen	Concevoir et tester des API	Crear y probar API
