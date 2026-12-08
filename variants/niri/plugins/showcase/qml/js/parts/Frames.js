@@ -149,7 +149,7 @@ var list = [
           bumps(ctx, x + m, y + h - m, x + m, y + m, s, 1);
           ctx.closePath();
       } },
-    { key: "arch", label: "Arch", about: "Arch rounds the top, like a window or a mirror.",
+    { key: "arch", label: "Arched", about: "Arched rounds the top, like a window or a mirror.",
       inner: { l: 0, r: 0, t: 0.16, b: 0 },
       spots(x, y, w, h, s) { const o = boxSpots(x, y, w, h, s), a = Math.min(w / 2, h * 0.6), k = Math.SQRT1_2; o.corners[0].x = x + w / 2 - (w / 2 - s * 1.6) * k; o.corners[0].y = y + a - (a - s * 1.6) * k; o.corners[1].x = x + w / 2 + (w / 2 - s * 1.6) * k; o.corners[1].y = o.corners[0].y; return o; },
       path(ctx, x, y, w, h, r) {

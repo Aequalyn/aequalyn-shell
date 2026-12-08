@@ -354,7 +354,7 @@ Item {
                                     }
                                 }
                                 Item { width: 8; height: 1 }
-                                Chip { ui: root.ui; label: "Snap"; on: root.cfg !== null && root.cfg.snap; onClicked: root.svc.setValue("snap", !root.cfg.snap) }
+                                Chip { ui: root.ui; label: "Snap to grid"; on: root.cfg !== null && root.cfg.snap; onClicked: root.svc.setValue("snap", !root.cfg.snap) }
                                 Btn { ui: root.ui; text: "Done"; kind: "primary"; onClicked: root.svc.arrange(false) }
                             }
                             Txt {
