@@ -1,0 +1,152 @@
+# Key hints, the keybind editor, screensaver scenes, the root gate's window and other small parts
+Backspace	Backspace	Backspace	Retour arrière	Retroceso
+Insert	Insert	Insert	Inser	Insert
+Page up	Page Up	Page Up	Page préc.	Re Pág
+Page down	Page Down	Page Down	Page suiv.	Av Pág
+Scroll lock	Scroll Lock	Scroll Lock	Arrêt défil.	Bloq Despl
+Caps lock	Caps Lock	Caps Lock	Verr. maj.	Bloq Mayús
+Num lock	Num Lock	Num Lock	Verr. num.	Bloq Num
+Apps and the shell	Aplicațiile și shell-ul	Apps en de shell	Applications et shell	Aplicaciones y shell
+The built-in pack	Pachetul integrat	Het ingebouwde pakket	Le pack intégré	El paquete integrado
+Media and brightness	Media și luminozitate	Media en helderheid	Médias et luminosité	Multimedia y brillo
+The mouse	Mouse-ul	De muis	La souris	El ratón
+Other keys	Alte taste	Andere toetsen	Autres touches	Otras teclas
+Each of these works only while its plugin is on: control center › Plugins.	Fiecare merge doar cât pluginul lui e pornit: centrul de control › Pluginuri.	Elk werkt alleen zolang de plug-in aan staat: configuratiecentrum › Plug-ins.	Chacun ne marche que si son plugin est activé : centre de contrôle › Plugins.	Cada uno solo funciona mientras su complemento esté activado: centro de control › Complementos.
+Keys on a laptop or a media keyboard. To change one, press the key itself.	Taste de pe un laptop sau o tastatură multimedia. Ca s-o schimbi, apasă tasta însăși.	Toetsen op een laptop of mediatoetsenbord. Om er een te wijzigen druk je op de toets zelf.	Touches d'un portable ou d'un clavier multimédia. Pour en changer une, appuyez sur la touche elle-même.	Teclas de un portátil o teclado multimedia. Para cambiar una, pulsa la propia tecla.
+Held with Super. A key on the keyboard cannot take their place.	Ținute cu Super. O tastă de pe tastatură nu le poate lua locul.	Ingedrukt met Super. Een toets op het toetsenbord kan hun plaats niet innemen.	Maintenus avec Super. Une touche du clavier ne peut pas les remplacer.	Con Super pulsada. Una tecla del teclado no puede sustituirlas.
+Open your files	Deschide-ți fișierele	Je bestanden openen	Ouvrir vos fichiers	Abrir tus archivos
+Aequalyn file manager	Managerul de fișiere Aequalyn	Aequalyn-bestandsbeheer	Gestionnaire de fichiers Aequalyn	Gestor de archivos de Aequalyn
+Open the browser	Deschide browserul	De browser openen	Ouvrir le navigateur	Abrir el navegador
+This control center	Acest centru de control	Dit configuratiecentrum	Ce centre de contrôle	Este centro de control
+Next window arrangement	Aranjamentul următor al ferestrelor	Volgende vensterindeling	Disposition suivante	Siguiente disposición de ventanas
+Previous window arrangement	Aranjamentul anterior al ferestrelor	Vorige vensterindeling	Disposition précédente	Disposición anterior de ventanas
+All the arrangements	Toate aranjamentele	Alle indelingen	Toutes les dispositions	Todas las disposiciones
+Swap with the previous window	Schimbă cu fereastra anterioară	Wisselen met het vorige venster	Échanger avec la fenêtre précédente	Intercambiar con la ventana anterior
+Swap with the next window	Schimbă cu fereastra următoare	Wisselen met het volgende venster	Échanger avec la fenêtre suivante	Intercambiar con la ventana siguiente
+Wallpaper settings	Setările fundalului	Achtergrondinstellingen	Réglages du fond d'écran	Ajustes del fondo
+The screen map	Harta ecranelor	De schermkaart	La carte des écrans	El mapa de pantallas
+Refresh the screen layout	Reîmprospătează aranjarea ecranelor	De schermopstelling vernieuwen	Actualiser la disposition des écrans	Actualizar la disposición de pantallas
+Keep the screen awake	Ține ecranul treaz	Het scherm wakker houden	Garder l'écran éveillé	Mantener la pantalla despierta
+Remove chooser	Selectorul de dezinstalare	Verwijderkiezer	Sélecteur de suppression	Selector de desinstalación
+Dismiss notifications	Închide notificările	Meldingen wegklikken	Fermer les notifications	Descartar notificaciones
+Quick looks: the bar	Aspecte rapide: bara	Snelle looks: de balk	Styles rapides : la barre	Estilos rápidos: la barra
+Quick looks: the docks	Aspecte rapide: dock-urile	Snelle looks: de docks	Styles rapides : les docks	Estilos rápidos: los docks
+Quick looks: the lock screen	Aspecte rapide: ecranul de blocare	Snelle looks: het vergrendelscherm	Styles rapides : l'écran de verrouillage	Estilos rápidos: la pantalla de bloqueo
+Quick looks: the login screen	Aspecte rapide: ecranul de autentificare	Snelle looks: het inlogscherm	Styles rapides : l'écran de connexion	Estilos rápidos: la pantalla de inicio de sesión
+Quick looks: the cursor	Aspecte rapide: cursorul	Snelle looks: de cursor	Styles rapides : le curseur	Estilos rápidos: el cursor
+Quick looks: Showcase's widgets	Aspecte rapide: widgeturile Vitrinei	Snelle looks: de widgets van Etalage	Styles rapides : les widgets de Vitrine	Estilos rápidos: los widgets de Escaparate
+Quick looks: one look everywhere	Aspecte rapide: un singur aspect peste tot	Snelle looks: overal één look	Styles rapides : un seul style partout	Estilos rápidos: un solo estilo en todo
+Copy text from the screen	Copiază text de pe ecran	Tekst van het scherm kopiëren	Copier du texte de l'écran	Copiar texto de la pantalla
+Close the window	Închide fereastra	Het venster sluiten	Fermer la fenêtre	Cerrar la ventana
+Float the window	Fă fereastra plutitoare	Het venster laten zweven	Faire flotter la fenêtre	Hacer flotar la ventana
+Pseudo-tile	Pseudo-așezare	Pseudotegelen	Pseudo-mosaïque	Pseudomosaico
+Full screen	Ecran complet	Volledig scherm	Plein écran	Pantalla completa
+Turn the split	Rotește împărțirea	De splitsing draaien	Tourner la séparation	Girar la división
+Scratchpad workspace	Spațiul scratchpad	Kladblokwerkruimte	Espace bloc-notes	Espacio del bloc
+Move the window to the scratchpad	Mută fereastra în scratchpad	Het venster naar het kladblok verplaatsen	Déplacer la fenêtre vers le bloc-notes	Mover la ventana al bloc
+Screenshot a part, saved and copied	Captură a unei părți, salvată și copiată	Schermafbeelding van een deel, bewaard en gekopieerd	Capture d'une partie, enregistrée et copiée	Captura de una parte, guardada y copiada
+Screenshot everything, saved and copied	Captură completă, salvată și copiată	Schermafbeelding van alles, bewaard en gekopieerd	Capture de tout, enregistrée et copiée	Captura de todo, guardada y copiada
+Screenshot a part, saved only	Captură a unei părți, doar salvată	Schermafbeelding van een deel, alleen bewaard	Capture d'une partie, enregistrée seulement	Captura de una parte, solo guardada
+Screenshot a part, without a Print key	Captură a unei părți, fără tasta Print	Schermafbeelding van een deel, zonder Print-toets	Capture d'une partie, sans touche Impr	Captura de una parte, sin tecla Impr
+Screenshot everything, without a Print key	Captură completă, fără tasta Print	Schermafbeelding van alles, zonder Print-toets	Capture de tout, sans touche Impr	Captura de todo, sin tecla Impr
+Record the screen: start or stop	Înregistrează ecranul: pornește sau oprește	Het scherm opnemen: starten of stoppen	Enregistrer l'écran : démarrer ou arrêter	Grabar la pantalla: iniciar o parar
+The screenshot key on some keyboards	Tasta de captură de pe unele tastaturi	De schermafbeeldingstoets op sommige toetsenborden	La touche de capture de certains claviers	La tecla de captura de algunos teclados
+Volume up	Volum mai tare	Volume hoger	Volume plus fort	Subir el volumen
+Volume down	Volum mai încet	Volume lager	Volume moins fort	Bajar el volumen
+Mute the microphone	Oprește microfonul	De microfoon dempen	Couper le micro	Silenciar el micrófono
+Brighter	Mai luminos	Helderder	Plus lumineux	Más brillo
+Previous track	Piesa anterioară	Vorig nummer	Morceau précédent	Pista anterior
+Next workspace	Spațiul de lucru următor	Volgende werkruimte	Espace de travail suivant	Siguiente espacio de trabajo
+Previous workspace	Spațiul de lucru anterior	Vorige werkruimte	Espace de travail précédent	Espacio de trabajo anterior
+Move a window	Mută o fereastră	Een venster verplaatsen	Déplacer une fenêtre	Mover una ventana
+Resize a window	Redimensionează o fereastră	Een venster vergroten/verkleinen	Redimensionner une fenêtre	Cambiar el tamaño de una ventana
+Pseudo-tile the window	Pseudo-așază fereastra	Het venster pseudotegelen	Pseudo-mosaïquer la fenêtre	Pseudomosaico de la ventana
+Move the window	Mută fereastra	Het venster verplaatsen	Déplacer la fenêtre	Mover la ventana
+The scratchpad workspace	Spațiul scratchpad	De kladblokwerkruimte	L'espace bloc-notes	El espacio del bloc
+Run a command	Rulează o comandă	Een opdracht uitvoeren	Lancer une commande	Ejecutar un comando
+A key binding	O scurtătură	Een sneltoets	Un raccourci	Un atajo
+Select all, in any app	Selectează tot, în orice aplicație	Alles selecteren, in elke app	Tout sélectionner, dans toute application	Seleccionar todo, en cualquier aplicación
+Copy, in any app	Copiază, în orice aplicație	Kopiëren, in elke app	Copier, dans toute application	Copiar, en cualquier aplicación
+Paste, in any app	Lipește, în orice aplicație	Plakken, in elke app	Coller, dans toute application	Pegar, en cualquier aplicación
+Cut, in any app	Taie, în orice aplicație	Knippen, in elke app	Couper, dans toute application	Cortar, en cualquier aplicación
+Clipboard history (Clipscape)	Istoricul clipboardului (Clipscape)	Klembordgeschiedenis (Clipscape)	Historique du presse-papiers (Clipscape)	Historial del portapapeles (Clipscape)
+Focus the window that way: one of the layouts' keys	Focus pe fereastra din acea direcție: una dintre tastele aranjamentelor	Focus op het venster die kant op: een van de indelingstoetsen	Focus sur la fenêtre de ce côté : une des touches des dispositions	Foco en la ventana de ese lado: una de las teclas de las disposiciones
+Swap two windows: one of the layouts' keys	Schimbă două ferestre: una dintre tastele aranjamentelor	Twee vensters wisselen: een van de indelingstoetsen	Échanger deux fenêtres : une des touches des dispositions	Intercambiar dos ventanas: una de las teclas de las disposiciones
+Make the focused window the main one: one of the layouts' keys	Fă fereastra activă principală: una dintre tastele aranjamentelor	Het actieve venster het hoofdvenster maken: een van de indelingstoetsen	Faire de la fenêtre active la principale : une des touches des dispositions	Hacer principal la ventana activa: una de las teclas de las disposiciones
+The main window smaller: one of the layouts' keys	Fereastra principală mai mică: una dintre tastele aranjamentelor	Het hoofdvenster kleiner: een van de indelingstoetsen	La fenêtre principale plus petite : une des touches des dispositions	La ventana principal más pequeña: una de las teclas de las disposiciones
+The main window larger: one of the layouts' keys	Fereastra principală mai mare: una dintre tastele aranjamentelor	Het hoofdvenster groter: een van de indelingstoetsen	La fenêtre principale plus grande : une des touches des dispositions	La ventana principal más grande: una de las teclas de las disposiciones
+Pick an arrangement: one of the layouts' keys	Alege un aranjament: una dintre tastele aranjamentelor	Een indeling kiezen: een van de indelingstoetsen	Choisir une disposition : une des touches des dispositions	Elegir una disposición: una de las teclas de las disposiciones
+The window switcher	Comutatorul de ferestre	De vensterwisselaar	Le sélecteur de fenêtres	El selector de ventanas
+The window switcher, backwards	Comutatorul de ferestre, înapoi	De vensterwisselaar, achteruit	Le sélecteur de fenêtres, à rebours	El selector de ventanas, hacia atrás
+The window switcher, when it is set to Super	Comutatorul de ferestre, când e setat pe Super	De vensterwisselaar, als die op Super staat	Le sélecteur de fenêtres, quand il est réglé sur Super	El selector de ventanas, cuando está en Super
+The window switcher backwards, when it is set to Super	Comutatorul de ferestre înapoi, când e setat pe Super	De vensterwisselaar achteruit, als die op Super staat	Le sélecteur de fenêtres à rebours, quand il est réglé sur Super	El selector de ventanas hacia atrás, cuando está en Super
+The switcher's settings	Setările comutatorului	De instellingen van de wisselaar	Les réglages du sélecteur	Los ajustes del selector
+This page	Această pagină	Deze pagina	Cette page	Esta página
+Aequalyn no longer ships it	Aequalyn nu-l mai livrează	Aequalyn levert het niet meer	Aequalyn ne le fournit plus	Aequalyn ya no lo incluye
+The mark breathing in a soft light	Semnul respirând într-o lumină moale	Het teken dat ademt in zacht licht	Le signe qui respire dans une douce lumière	La marca respirando en una luz suave
+The mark drawn stroke by stroke and taken back	Semnul desenat trăsătură cu trăsătură și șters la loc	Het teken streek voor streek getekend en weer teruggenomen	Le signe tracé trait par trait puis effacé	La marca dibujada trazo a trazo y borrada
+Small marks circling a large one	Semne mici rotindu-se în jurul unuia mare	Kleine tekens die rond een groot cirkelen	De petits signes tournant autour d'un grand	Marcas pequeñas girando alrededor de una grande
+A twinkling sky over the name	Un cer sclipitor deasupra numelui	Een fonkelende hemel boven de naam	Un ciel scintillant au-dessus du nom	Un cielo centelleante sobre el nombre
+Bands of light drifting above the name	Benzi de lumină plutind deasupra numelui	Lichtbanen die boven de naam drijven	Des bandes de lumière dérivant au-dessus du nom	Bandas de luz flotando sobre el nombre
+The mark riding waves of dots	Semnul plutind pe valuri de puncte	Het teken op golven van stippen	Le signe porté par des vagues de points	La marca sobre olas de puntos
+The name's letters falling like rain	Literele numelui căzând ca ploaia	De letters van de naam die als regen vallen	Les lettres du nom tombant comme la pluie	Las letras del nombre cayendo como lluvia
+Every colour turning behind a white mark	Toate culorile rotindu-se în spatele unui semn alb	Elke kleur die draait achter een wit teken	Toutes les couleurs tournant derrière un signe blanc	Todos los colores girando tras una marca blanca
+A wave of light through a field of squares	Un val de lumină printr-un câmp de pătrate	Een golf van licht door een veld van vierkanten	Une vague de lumière dans un champ de carrés	Una ola de luz por un campo de cuadrados
+Rings spreading out from the mark	Inele întinzându-se din semn	Ringen die zich vanuit het teken verspreiden	Des anneaux qui s'étendent depuis le signe	Anillos que se extienden desde la marca
+A turning rosette of marks	O rozetă de semne care se rotește	Een draaiende rozet van tekens	Une rosace de signes qui tourne	Un rosetón de marcas girando
+The mark gliding from wall to wall	Semnul alunecând de la un perete la altul	Het teken dat van wand tot wand glijdt	Le signe glissant d'un mur à l'autre	La marca deslizándose de pared a pared
+The name typed and taken back	Numele tastat și șters la loc	De naam getypt en weer weggehaald	Le nom tapé puis effacé	El nombre escrito y borrado
+The mark as a humming neon sign	Semnul ca o firmă de neon care bâzâie	Het teken als zoemend neonbord	Le signe en enseigne néon qui bourdonne	La marca como un letrero de neón zumbante
+Dust drifting through a beam of light	Praf plutind printr-o rază de lumină	Stof dat door een lichtstraal zweeft	De la poussière dérivant dans un rayon de lumière	Polvo flotando en un haz de luz
+A sunflower spiral turning around the mark	O spirală de floarea-soarelui rotindu-se în jurul semnului	Een zonnebloemspiraal die rond het teken draait	Une spirale de tournesol tournant autour du signe	Una espiral de girasol girando alrededor de la marca
+The a's ring passing before a light	Inelul lui a trecând prin fața unei lumini	De ring van de a die voor een licht langs gaat	L'anneau du a passant devant une lumière	El anillo de la a pasando ante una luz
+Tiles turning colour in waves	Plăci schimbându-și culoarea în valuri	Tegels die in golven van kleur veranderen	Des carreaux changeant de couleur par vagues	Baldosas cambiando de color en olas
+Slanted stripes sliding behind the mark	Dungi oblice alunecând în spatele semnului	Schuine strepen die achter het teken schuiven	Des rayures obliques glissant derrière le signe	Rayas inclinadas deslizándose tras la marca
+A trail of light tracing a closed figure	O urmă de lumină desenând o figură închisă	Een lichtspoor dat een gesloten figuur tekent	Une traînée de lumière traçant une figure fermée	Una estela de luz trazando una figura cerrada
+Pendulums drifting apart and meeting again	Pendule depărtându-se și întâlnindu-se din nou	Slingers die uit elkaar gaan en weer samenkomen	Des pendules qui s'écartent et se retrouvent	Péndulos que se separan y vuelven a encontrarse
+Petals opening around the mark	Petale deschizându-se în jurul semnului	Bloembladen die rond het teken opengaan	Des pétales s'ouvrant autour du signe	Pétalos abriéndose alrededor de la marca
+Marks of every size rising past each other	Semne de toate mărimile urcând unele pe lângă altele	Tekens van elke grootte die langs elkaar opstijgen	Des signes de toutes tailles qui montent en se croisant	Marcas de todos los tamaños subiendo unas junto a otras
+A whole day over the name on the horizon	O zi întreagă deasupra numelui de la orizont	Een hele dag boven de naam aan de horizon	Une journée entière au-dessus du nom à l'horizon	Un día entero sobre el nombre en el horizonte
+Bands of light adding up where they cross	Benzi de lumină care se adună unde se încrucișează	Lichtbanen die optellen waar ze kruisen	Des bandes de lumière qui s'additionnent où elles se croisent	Bandas de luz que se suman donde se cruzan
+A wave running through the name	Un val trecând prin nume	Een golf die door de naam loopt	Une vague parcourant le nom	Una ola recorriendo el nombre
+A ring of light turning around the mark	Un inel de lumină rotindu-se în jurul semnului	Een ring van licht die rond het teken draait	Un anneau de lumière tournant autour du signe	Un anillo de luz girando alrededor de la marca
+Rings rushing out of the dark	Inele țâșnind din întuneric	Ringen die uit het donker schieten	Des anneaux jaillissant de l'obscurité	Anillos saliendo de la oscuridad
+Soft blobs melting into each other	Pete moi topindu-se unele în altele	Zachte vlekken die in elkaar overvloeien	Des taches douces se fondant les unes dans les autres	Manchas suaves fundiéndose entre sí
+The time, with a ring of seconds	Ora, cu un inel de secunde	De tijd, met een ring van seconden	L'heure, avec un anneau de secondes	La hora, con un anillo de segundos
+Plugin runs as root	Pluginul rulează ca root	Plug-in draait als root	Le plugin s'exécute en root	El complemento se ejecuta como root
+Plugin asks for root	Pluginul cere root	Plug-in vraagt om root	Le plugin demande root	El complemento pide root
+You allowed this action before. Only the password is asked for again.	Ai permis această acțiune înainte. Se cere din nou doar parola.	Je hebt deze actie eerder toegestaan. Alleen het wachtwoord wordt opnieuw gevraagd.	Vous avez déjà autorisé cette action. Seul le mot de passe est redemandé.	Ya permitiste esta acción. Solo se vuelve a pedir la contraseña.
+Deny	Refuză	Weigeren	Refuser	Denegar
+Always allow this	Permite mereu asta	Dit altijd toestaan	Toujours autoriser	Permitir siempre
+Allow once	Permite o dată	Eén keer toestaan	Autoriser une fois	Permitir una vez
+Plugin turned off	Plugin oprit	Plug-in uitgezet	Plugin désactivé	Complemento desactivado
+Erase	Șterge	Wissen	Effacer	Borrar
+Screen text needs tesseract	Textul de pe ecran necesită tesseract	Schermtekst heeft tesseract nodig	Le texte à l'écran nécessite tesseract	El texto de pantalla necesita tesseract
+Install it with: sudo pacman -S tesseract tesseract-data-eng	Instalează-l cu: sudo pacman -S tesseract tesseract-data-eng	Installeer het met: sudo pacman -S tesseract tesseract-data-eng	Installez-le avec : sudo pacman -S tesseract tesseract-data-eng	Instálalo con: sudo pacman -S tesseract tesseract-data-eng
+No text found there.	Nu s-a găsit text acolo.	Daar is geen tekst gevonden.	Aucun texte trouvé là.	No se encontró texto ahí.
+Text copied	Text copiat	Tekst gekopieerd	Texte copié	Texto copiado
+A second press of Maximize restores the tiled width.	A doua apăsare pe Maximizează readuce lățimea așezată.	Een tweede druk op Maximaliseren zet de getegelde breedte terug.	Un second appui sur Agrandir rétablit la largeur en mosaïque.	Una segunda pulsación de Maximizar recupera el ancho en mosaico.
+Workspace 0 is the first one.	Spațiul de lucru 0 e primul.	Werkruimte 0 is de eerste.	L'espace de travail 0 est le premier.	El espacio de trabajo 0 es el primero.
+Keys held by the compositor or a plugin are shown as written in the KDL.	Tastele ținute de compozitor sau de un plugin apar cum sunt scrise în KDL.	Toetsen die de compositor of een plug-in vasthoudt worden getoond zoals ze in de KDL staan.	Les touches tenues par le compositeur ou un plugin s'affichent telles qu'écrites dans le KDL.	Las teclas reservadas por el compositor o un complemento se muestran tal como están en el KDL.
+Microphone mute	Microfon oprit	Microfoon dempen	Couper le micro	Silenciar el micrófono
+Install apps	Instalează aplicații	Apps installeren	Installer des applications	Instalar aplicaciones
+Remove apps	Elimină aplicații	Apps verwijderen	Retirer des applications	Quitar aplicaciones
+Emoji picker	Selectorul de emoji	Emojikiezer	Sélecteur d'émojis	Selector de emojis
+Idle inhibitor	Blocarea repausului	Inactiviteit tegenhouden	Empêcher la veille	Impedir la suspensión
+Quick looks	Aspecte rapide	Snelle looks	Styles rapides	Estilos rápidos
+Snap layouts	Aranjamente de lipire	Uitlijnindelingen	Dispositions d'accroche	Disposiciones de ajuste
+Colour picker	Selector de culori	Kleurkiezer	Sélecteur de couleur	Selector de color
+Font sizes	Mărimile fonturilor	Lettergroottes	Tailles de police	Tamaños de fuente
+Aequalyn helper	Asistentul Aequalyn	Aequalyn-hulp	Assistant Aequalyn	Asistente de Aequalyn
+Start / stop recording	Pornește / oprește înregistrarea	Opname starten / stoppen	Démarrer / arrêter l'enregistrement	Iniciar / parar la grabación
+Restart the shell	Repornește shell-ul	De shell herstarten	Redémarrer le shell	Reiniciar el shell
+Screenshot window	Captura ferestrei	Schermafbeelding van venster	Capture de la fenêtre	Captura de la ventana
+Maximize / restore	Maximizează / restaurează	Maximaliseren / herstellen	Agrandir / restaurer	Maximizar / restaurar
+Maximize to edges	Maximizează până la margini	Maximaliseren tot de randen	Agrandir jusqu'aux bords	Maximizar hasta los bordes
+Fullscreen	Ecran complet	Volledig scherm	Plein écran	Pantalla completa
+Close window	Închide fereastra	Venster sluiten	Fermer la fenêtre	Cerrar la ventana
+Float / tile window	Fereastră plutitoare / așezată	Venster zwevend / getegeld	Fenêtre flottante / en mosaïque	Ventana flotante / en mosaico
+The keybind helper refused the change.	Asistentul de scurtături a refuzat schimbarea.	Het sneltoetshulpprogramma weigerde de wijziging.	L'assistant de raccourcis a refusé le changement.	El asistente de atajos rechazó el cambio.
+These come from rc.xml; Super is the Windows key.	Acestea vin din rc.xml; Super e tasta Windows.	Deze komen uit rc.xml; Super is de Windows-toets.	Ceux-ci viennent de rc.xml ; Super est la touche Windows.	Estos vienen de rc.xml; Super es la tecla Windows.
+Window actions come from labwc's built-in commands.	Acțiunile ferestrelor vin din comenzile integrate labwc.	Vensteracties komen uit de ingebouwde opdrachten van labwc.	Les actions de fenêtre viennent des commandes intégrées de labwc.	Las acciones de ventana vienen de los comandos integrados de labwc.
+Keys held by the compositor or a plugin are shown as written in rc.xml.	Tastele ținute de compozitor sau de un plugin apar cum sunt scrise în rc.xml.	Toetsen die de compositor of een plug-in vasthoudt worden getoond zoals ze in rc.xml staan.	Les touches tenues par le compositeur ou un plugin s'affichent telles qu'écrites dans rc.xml.	Las teclas reservadas por el compositor o un complemento se muestran tal como están en rc.xml.
