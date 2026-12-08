@@ -102,7 +102,7 @@ var entries = [
     {"page": "windowdecorations", "title": "Titlebar padding height", "kind": "slider", "group": "Shape"},
     {"page": "windowdecorations", "title": "Window corner radius", "kind": "slider", "group": "Shape"},
     {"page": "windowdecorations", "title": "Border width", "kind": "slider", "group": "Shape"},
-    {"page": "windowdecorations", "title": "Colors", "kind": "group", "sub": "◉ extract a pixel on screen; ▣ pick via colorPicker; type/paste #hex, #rgb or rgb(). Empty = inherit theme."},
+    {"page": "windowdecorations", "title": "Colors", "kind": "group", "sub": "◉ extracts a pixel on screen; ▣ opens the colour chooser; type/paste #hex, #rgb or rgb(). Empty = inherit theme."},
     {"page": "windowdecorations", "title": "◉", "kind": "button", "group": "Colors"},
     {"page": "windowdecorations", "title": "▣", "kind": "button", "group": "Colors"},
     {"page": "windows", "title": "Configure in rc.xml", "kind": "group", "sub": "Edit ~/.config/labwc/rc.xml, then run labwc --reconfigure to apply."},

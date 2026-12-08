@@ -5,9 +5,11 @@
 // reliably in this QML environment.
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import "root:/settings"
+import "root:/plugins/kit"
 import ".."
 
 CcPage {
@@ -33,7 +35,119 @@ CcPage {
     function extractColor(key) { page._extractKey = key; extractProc.command = ["sh","-c",'p=$(slurp -p 2>/dev/null)||exit 3; grim -g "$p" -t png - | magick - -format "%[hex:p{0,0}]" info:-']; extractProc.running = true }
     Process { id: extractProc; running: false; stdout: StdioCollector {
         onStreamFinished: { if (text) { var h = "#" + String(text).trim().slice(0,6).toLowerCase(); if (/^#[0-9a-f]{6}$/.test(h) && page._extractKey !== "") page.setDeco(page._extractKey, h) } }
-    } } }
+    } }
+
+    // ▣ opens a colour chooser over the control center: the theme's colours, the
+    // Color picker's history, a hex field, and the screen eyedropper.
+    property string _colorKey: ""
+    readonly property var colorPicker: KitHost.get("colorPicker")
+    readonly property var colorSwatches: {
+        const t = Cc.theme || {};
+        const keys = ["accentPrimary", "accentCyan", "accentGreen", "accentOrange", "accentRed",
+                      "textPrimary", "textMuted", "bgBase", "bgSurface", "bgBorder"];
+        let out = [];
+        for (let i = 0; i < keys.length; i++) if (t[keys[i]]) out.push(String(t[keys[i]]));
+        const h = page.colorPicker && page.colorPicker.history ? page.colorPicker.history : [];
+        out = out.concat(h);
+        return out.filter((c, i) => out.indexOf(c) === i);
+    }
+    // "#rrggbb", "#rgb", "#aarrggbb" (alpha dropped) or rgb(r, g, b) -> "#rrggbb"; "" if none
+    function normalizeColor(s) {
+        s = String(s).trim().toLowerCase();
+        if (/^#[0-9a-f]{8}$/.test(s)) return "#" + s.slice(3);
+        if (/^#[0-9a-f]{6}$/.test(s)) return s;
+        if (/^#[0-9a-f]{3}$/.test(s)) return "#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3];
+        const m = s.match(/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/);
+        if (m) return "#" + [m[1], m[2], m[3]].map(n => Math.max(0, Math.min(255, Number(n))).toString(16).padStart(2, "0")).join("");
+        return "";
+    }
+    function pickColor(key) {
+        page._colorKey = key;
+        hexField.text = page.dval(key, "") || String(page.pick(key, "accentPrimary", "#1c7d71"));
+        colorPopup.open();
+    }
+    function applyColor() {
+        const h = page.normalizeColor(hexField.text);
+        if (h === "") return;
+        if (page._colorKey !== "") page.setDeco(page._colorKey, h);
+        colorPopup.close();
+    }
+
+    Popup {
+        id: colorPopup
+        parent: Overlay.overlay
+        anchors.centerIn: parent
+        width: 340
+        padding: 14
+        modal: true
+        dim: true
+        focus: true
+        onOpened: hexField.forceInput()
+        background: Rectangle {
+            color: Cc.theme.bgSurface || Cc.theme.bgBase
+            radius: 10
+            border.width: 1
+            border.color: Cc.alpha(Cc.theme.textPrimary, 0.18)
+        }
+        contentItem: ColumnLayout {
+            spacing: 10
+            Text {
+                text: "Choose a colour"
+                color: Cc.theme.textPrimary
+                font.family: Cc.sans
+                font.pixelSize: 14
+                font.weight: Font.DemiBold
+            }
+            Rectangle {
+                Layout.fillWidth: true
+                height: 30
+                radius: 6
+                color: page.normalizeColor(hexField.text) || "transparent"
+                border.width: 1
+                border.color: Cc.alpha(Cc.theme.textPrimary, 0.2)
+            }
+            CcField {
+                id: hexField
+                Layout.fillWidth: true
+                placeholder: "#rrggbb, #rgb or rgb(r, g, b)"
+                onAccepted: page.applyColor()
+            }
+            Text {
+                text: "Theme colours and recent picks"
+                color: Cc.theme.textMuted
+                font.family: Cc.sans
+                font.pixelSize: 10
+            }
+            Flow {
+                Layout.fillWidth: true
+                spacing: 6
+                Repeater {
+                    model: page.colorSwatches
+                    Rectangle {
+                        width: 26; height: 26; radius: 6
+                        color: modelData
+                        border.width: 1
+                        border.color: Cc.alpha(Cc.theme.textPrimary, 0.25)
+                        MouseArea {
+                            anchors.fill: parent
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: hexField.text = modelData
+                        }
+                    }
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                CcButton {
+                    text: "Pick on screen"; icon: "\u25C9"
+                    onClicked: { colorPopup.close(); page.extractColor(page._colorKey) }
+                }
+                Item { Layout.fillWidth: true }
+                CcButton { text: "Cancel"; onClicked: colorPopup.close() }
+                CcButton { text: "Use colour"; primary: true; onClicked: page.applyColor() }
+            }
+        }
+    }
 
     readonly property string layoutStr: page.labVal("titlebarLayout", "icon:iconify,max,close")
     function pick(which, palKey, fallback) { var v = page.dval(which, ""); if (v !== "") return v; var t = Cc.theme || ({}); return t[palKey] || fallback }
@@ -79,13 +193,13 @@ CcPage {
         CcSlider { title: "Button hover corner radius"; from: 0; to: 24; step: 1; unit: " px"; value: Number(page.dval("window.button.hover.bg.corner-radius", 0)); onCommitted: v => page.setDeco("window.button.hover.bg.corner-radius", v) }
         CcSlider { title: "Titlebar padding width"; from: 0; to: 32; step: 1; unit: " px"; value: Number(page.dval("window.titlebar.padding.width", 0)); onCommitted: v => page.setDeco("window.titlebar.padding.width", v) }
         CcSlider { title: "Titlebar padding height"; from: 0; to: 32; step: 1; unit: " px"; value: Number(page.dval("window.titlebar.padding.height", 0)); onCommitted: v => page.setDeco("window.titlebar.padding.height", v) }
-        CcSlider { title: "Window corner radius"; from: 0; to: 40; step: 1; unit: " px"; value: Number(page.labVal("rounding", 12)); onCommitted: v => { AequalynSettings.apply("rounding", v); page.regenerate() } }
+        CcSlider { title: "Window corner radius"; from: 0; to: 40; step: 1; unit: " px"; value: Number(AequalynSettings.rounding); onCommitted: v => { AequalynSettings.apply("rounding", v); page.regenerate() } }
         CcSlider { title: "Border width"; from: 0; to: 12; step: 1; unit: " px"; value: Number(page.dval("border.width", page.labVal("borderSize", 2))); onCommitted: v => page.setDeco("border.width", v) }
     }
 
     // COLORS (CcField + CcButton per field: ⦿ extract + ▣ pick-color + paste)
     function colorRow(key, note) { return key }
-    CcSection { title: "Colors"; hint: "\u25C9 extract a pixel on screen; \u25A3 pick via colorPicker; type/paste #hex, #rgb or rgb(). Empty = inherit theme."
+    CcSection { title: "Colors"; hint: "\u25C9 extracts a pixel on screen; \u25A3 opens the colour chooser; type/paste #hex, #rgb or rgb(). Empty = inherit theme."
         // titlebar base active
         RowLayout { Layout.fillWidth: true
             CcField { Layout.fillWidth: true; placeholder: "inherit theme"; text: page.dval("window.active.title.bg.color", ""); onAccepted: page.setDeco("window.active.title.bg.color", text) }
