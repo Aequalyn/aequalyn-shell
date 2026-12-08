@@ -1,0 +1,37 @@
+# Central panels, menus and docks
+Lock screen	Blochează ecranul	Scherm vergrendelen	Verrouiller l'écran	Bloquear la pantalla
+Reboot	Repornește	Herstarten	Redémarrer	Reiniciar
+Shutdown	Oprește	Afsluiten	Éteindre	Apagar
+Other apps	Alte aplicații	Andere apps	Autres applications	Otras aplicaciones
+All	Toate	Alle	Toutes	Todas
+While in DND	În modul Nu deranja	Tijdens Niet storen	En mode Ne pas déranger	En No molestar
+Notification	Notificare	Melding	Notification	Notificación
+An app	O aplicație	Een app	Une application	Una aplicación
+Notification history	Istoricul notificărilor	Meldingsgeschiedenis	Historique des notifications	Historial de notificaciones
+Search notifications	Caută notificări	Meldingen zoeken	Chercher dans les notifications	Buscar notificaciones
+No notifications match this view	Nicio notificare nu se potrivește cu această vedere	Geen meldingen in deze weergave	Aucune notification ne correspond à cette vue	Ninguna notificación coincide con esta vista
+Copy	Copiază	Kopiëren	Copier	Copiar
+Delete	Șterge	Verwijderen	Supprimer	Eliminar
+Clear all	Golește tot	Alles wissen	Tout effacer	Borrar todo
+Type to search...	Scrie ca să cauți...	Typ om te zoeken...	Tapez pour chercher...	Escribe para buscar...
+Application	Aplicație	Applicatie	Application	Aplicación
+Install apps…	Instalează aplicații…	Apps installeren…	Installer des applications…	Instalar aplicaciones…
+Web apps	Aplicații web	Web-apps	Applications web	Aplicaciones web
+Development	Dezvoltare	Ontwikkeling	Développement	Desarrollo
+Office	Birou	Kantoor	Bureautique	Oficina
+Internet	Internet	Internet	Internet	Internet
+Utilities	Utilitare	Hulpprogramma's	Utilitaires	Utilidades
+Command line program	Program în linie de comandă	Opdrachtregelprogramma	Programme en ligne de commande	Programa de línea de comandos
+Add web app…	Adaugă aplicație web…	Web-app toevoegen…	Ajouter une application web…	Añadir aplicación web…
+New window	Fereastră nouă	Nieuw venster	Nouvelle fenêtre	Ventana nueva
+Close window(s)	Închide fereastra(ele)	Venster(s) sluiten	Fermer la ou les fenêtres	Cerrar ventana(s)
+Remove from dock	Elimină din dock	Uit dock verwijderen	Retirer du dock	Quitar del dock
+Search apps…	Caută aplicații…	Apps zoeken…	Chercher des applications…	Buscar aplicaciones…
+Not enough room for those icons there. Remove some icons or pick a smaller size, another edge or another monitor.	Nu e loc pentru acele pictograme acolo. Elimină câteva sau alege o mărime mai mică, altă margine sau alt monitor.	Niet genoeg ruimte voor die pictogrammen daar. Verwijder er een paar of kies een kleinere grootte, een andere rand of een ander scherm.	Pas assez de place pour ces icônes ici. Retirez-en ou choisissez une taille plus petite, un autre bord ou un autre écran.	No hay sitio para esos iconos allí. Quita algunos o elige un tamaño menor, otro borde u otro monitor.
+Those ends need more room than this dock has. Remove some icons or pick a smaller icon size first.	Acele capete au nevoie de mai mult loc decât are acest dock. Elimină întâi câteva pictograme sau alege o mărime mai mică.	Die uiteinden hebben meer ruimte nodig dan dit dock heeft. Verwijder eerst wat pictogrammen of kies een kleinere grootte.	Ces extrémités demandent plus de place que ce dock n'en a. Retirez d'abord des icônes ou choisissez une taille plus petite.	Esos extremos necesitan más espacio del que tiene este dock. Quita antes algunos iconos o elige un tamaño menor.
+The previous look no longer fits. Remove some icons first.	Aspectul anterior nu mai încape. Elimină întâi câteva pictograme.	De vorige look past niet meer. Verwijder eerst wat pictogrammen.	Le style précédent ne tient plus. Retirez d'abord des icônes.	El estilo anterior ya no cabe. Quita antes algunos iconos.
+That margin leaves too little room for the icons on the other edges.	Acea margine lasă prea puțin loc pentru pictogramele de pe celelalte margini.	Die marge laat te weinig ruimte voor de pictogrammen aan de andere randen.	Cette marge laisse trop peu de place aux icônes des autres bords.	Ese margen deja muy poco espacio para los iconos de los otros bordes.
+This dock is full. Use a smaller icon size or fewer docks on this edge.	Acest dock e plin. Folosește pictograme mai mici sau mai puține dock-uri pe această margine.	Dit dock is vol. Gebruik kleinere pictogrammen of minder docks aan deze rand.	Ce dock est plein. Utilisez des icônes plus petites ou moins de docks sur ce bord.	Este dock está lleno. Usa iconos más pequeños o menos docks en este borde.
+No room for another dock. Shrink icons or remove some apps first.	Nu e loc pentru alt dock. Micșorează pictogramele sau elimină întâi câteva aplicații.	Geen ruimte voor nog een dock. Verklein pictogrammen of verwijder eerst wat apps.	Pas de place pour un autre dock. Réduisez les icônes ou retirez d'abord des applications.	No hay sitio para otro dock. Reduce los iconos o quita antes algunas aplicaciones.
+The default icon size does not fit here. Remove some icons first.	Mărimea implicită a pictogramelor nu încape aici. Elimină întâi câteva pictograme.	De standaardgrootte van pictogrammen past hier niet. Verwijder eerst wat pictogrammen.	La taille d'icône par défaut ne tient pas ici. Retirez d'abord des icônes.	El tamaño de icono predeterminado no cabe aquí. Quita antes algunos iconos.
+The bar's ends need more room than this dock has. Remove some icons first.	Capetele barei au nevoie de mai mult loc decât are acest dock. Elimină întâi câteva pictograme.	De uiteinden van de balk hebben meer ruimte nodig dan dit dock heeft. Verwijder eerst wat pictogrammen.	Les extrémités de la barre demandent plus de place que ce dock n'en a. Retirez d'abord des icônes.	Los extremos de la barra necesitan más espacio del que tiene este dock. Quita antes algunos iconos.

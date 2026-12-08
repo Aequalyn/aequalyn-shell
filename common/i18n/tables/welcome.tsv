@@ -1,0 +1,124 @@
+# The welcome guide (Super + Alt + H)
+What Aequalyn is	Ce este Aequalyn	Wat Aequalyn is	Ce qu'est Aequalyn	Qué es Aequalyn
+This is Aequalyn	Acesta este Aequalyn	Dit is Aequalyn	Voici Aequalyn	Esto es Aequalyn
+Arch Linux with Hyprland and a desktop of its own, coloured from your wallpaper.	Arch Linux cu Hyprland și un desktop propriu, colorat după fundalul tău.	Arch Linux met Hyprland en een eigen bureaublad, gekleurd naar je achtergrond.	Arch Linux avec Hyprland et un bureau à lui, coloré d'après votre fond d'écran.	Arch Linux con Hyprland y un escritorio propio, coloreado a partir de tu fondo.
+Arch Linux with niri and a desktop of its own, coloured from your wallpaper.	Arch Linux cu niri și un desktop propriu, colorat după fundalul tău.	Arch Linux met niri en een eigen bureaublad, gekleurd naar je achtergrond.	Arch Linux avec niri et un bureau à lui, coloré d'après votre fond d'écran.	Arch Linux con niri y un escritorio propio, coloreado a partir de tu fondo.
+Arch Linux with labwc and a desktop of its own, coloured from your wallpaper.	Arch Linux cu labwc și un desktop propriu, colorat după fundalul tău.	Arch Linux met labwc en een eigen bureaublad, gekleurd naar je achtergrond.	Arch Linux avec labwc et un bureau à lui, coloré d'après votre fond d'écran.	Arch Linux con labwc y un escritorio propio, coloreado a partir de tu fondo.
+A few minutes here	Câteva minute aici	Een paar minuten hier	Quelques minutes ici	Unos minutos aquí
+Each page shows one part of the desktop, with buttons that open it. Next and Back, or the steps below, move between them.	Fiecare pagină arată o parte a desktopului, cu butoane care o deschid. Înainte și Înapoi, sau pașii de jos, te mută între ele.	Elke pagina toont een deel van het bureaublad, met knoppen die het openen. Volgende en Terug, of de stappen hieronder, gaan ertussen.	Chaque page montre une partie du bureau, avec des boutons qui l'ouvrent. Suivant et Retour, ou les étapes en bas, passent de l'une à l'autre.	Cada página muestra una parte del escritorio, con botones que la abren. Siguiente y Atrás, o los pasos de abajo, pasan entre ellas.
+Open the apps	Deschide aplicațiile	De apps openen	Ouvrir les applications	Abrir las aplicaciones
+Open the Control Center	Deschide Centrul de control	Het Configuratiecentrum openen	Ouvrir le Centre de contrôle	Abrir el Centro de control
+Keys, layouts, workspaces	Taste, aranjamente, spații de lucru	Toetsen, indelingen, werkruimtes	Touches, dispositions, espaces de travail	Teclas, disposiciones, espacios de trabajo
+Windows tile on their own; a layout says how they share the screen.	Ferestrele se așază singure; un aranjament spune cum își împart ecranul.	Vensters tegelen vanzelf; een indeling bepaalt hoe ze het scherm delen.	Les fenêtres se placent toutes seules ; une disposition dit comment elles partagent l'écran.	Las ventanas se colocan solas; una disposición dice cómo comparten la pantalla.
+Windows open in columns on a strip that scrolls sideways; niri places them for you.	Ferestrele se deschid în coloane pe o bandă care derulează lateral; niri le așază pentru tine.	Vensters openen in kolommen op een strook die zijwaarts scrolt; niri plaatst ze voor je.	Les fenêtres s'ouvrent en colonnes sur une bande qui défile de côté ; niri les place pour vous.	Las ventanas se abren en columnas sobre una franja que se desplaza de lado; niri las coloca por ti.
+Windows float and overlap, as on most desktops; the arrows snap them to an edge.	Ferestrele plutesc și se suprapun, ca pe majoritatea desktopurilor; săgețile le lipesc de o margine.	Vensters zweven en overlappen, zoals op de meeste bureaubladen; de pijlen klikken ze tegen een rand.	Les fenêtres flottent et se chevauchent, comme sur la plupart des bureaux ; les flèches les collent à un bord.	Las ventanas flotan y se superponen, como en la mayoría de escritorios; las flechas las ajustan a un borde.
+Workspaces	Spații de lucru	Werkruimtes	Espaces de travail	Espacios de trabajo
+Ten on each screen, numbered in the bar.	Zece pe fiecare ecran, numerotate în bară.	Tien op elk scherm, genummerd in de balk.	Dix sur chaque écran, numérotés dans la barre.	Diez en cada pantalla, numerados en la barra.
+Stacked up and down on each screen, numbered in the bar.	Stivuite sus și jos pe fiecare ecran, numerotate în bară.	Boven elkaar gestapeld op elk scherm, genummerd in de balk.	Empilés de haut en bas sur chaque écran, numérotés dans la barre.	Apilados arriba y abajo en cada pantalla, numerados en la barra.
+Nine, shared by every screen, numbered in the bar.	Nouă, comune tuturor ecranelor, numerotate în bară.	Negen, gedeeld door alle schermen, genummerd in de balk.	Neuf, partagés par tous les écrans, numérotés dans la barre.	Nueve, compartidos por todas las pantallas, numerados en la barra.
+Every key	Toate tastele	Alle toetsen	Toutes les touches	Todas las teclas
+Pick a layout	Alege un aranjament	Kies een indeling	Choisir une disposition	Elegir una disposición
+Your look	Aspectul tău	Jouw uiterlijk	Votre style	Tu aspecto
+Themes, wallpapers, bar	Teme, fundaluri, bară	Thema's, achtergronden, balk	Thèmes, fonds d'écran, barre	Temas, fondos, barra
+Themes and wallpapers	Teme și fundaluri	Thema's en achtergronden	Thèmes et fonds d'écran	Temas y fondos
+A wallpaper colours everything after it, or a theme keeps its own colours.	Un fundal colorează totul după el, sau o temă își păstrează culorile.	Een achtergrond kleurt alles naar zich, of een thema houdt zijn eigen kleuren.	Un fond d'écran colore tout d'après lui, ou un thème garde ses propres couleurs.	Un fondo colorea todo a partir de él, o un tema conserva sus propios colores.
+The bar, the docks, the rest	Bara, dock-urile, restul	De balk, de docks, de rest	La barre, les docks, le reste	La barra, los docks, el resto
+Each has looks to pick from, seen live as you go.	Fiecare are aspecte din care alegi, văzute live pe măsură ce alegi.	Elk heeft looks om uit te kiezen, live te zien terwijl je kiest.	Chacun a des styles au choix, visibles en direct.	Cada uno tiene estilos para elegir, vistos en vivo sobre la marcha.
+Bar looks	Aspecte pentru bară	Balklooks	Styles de barre	Estilos de barra
+Apps	Aplicații	Apps	Applications	Aplicaciones
+Find, install, set defaults	Găsește, instalează, alege implicitele	Zoeken, installeren, standaard instellen	Trouver, installer, choisir par défaut	Buscar, instalar, elegir predeterminadas
+Finding and opening	Găsire și deschidere	Zoeken en openen	Trouver et ouvrir	Buscar y abrir
+Installing	Instalare	Installeren	Installer	Instalar
+Apps, plugins and themes come from the Store; packages from Arch and the AUR from the install menu.	Aplicațiile, pluginurile și temele vin din Magazin; pachetele din Arch și AUR, din meniul de instalare.	Apps, plug-ins en thema's komen uit de Store; pakketten uit Arch en de AUR uit het installatiemenu.	Les applications, plugins et thèmes viennent de la Boutique ; les paquets d'Arch et de l'AUR, du menu d'installation.	Las aplicaciones, complementos y temas vienen de la Tienda; los paquetes de Arch y AUR, del menú de instalación.
+Store	Magazin	Store	Boutique	Tienda
+Install a package	Instalează un pachet	Een pakket installeren	Installer un paquet	Instalar un paquete
+Default apps	Aplicații implicite	Standaardapps	Applications par défaut	Aplicaciones predeterminadas
+Tools	Unelte	Hulpmiddelen	Outils	Herramientas
+Screenshots, clipboard, more	Capturi de ecran, clipboard și altele	Schermafbeeldingen, klembord en meer	Captures d'écran, presse-papiers et plus	Capturas, portapapeles y más
+Every day	Zilnic	Elke dag	Tous les jours	Cada día
+At hand	La îndemână	Bij de hand	À portée de main	A mano
+Emoji	Emoji	Emoji	Émojis	Emojis
+Calculator	Calculator	Rekenmachine	Calculatrice	Calculadora
+Gaming	Gaming	Gaming	Jeu	Juegos
+A console at the login screen	O consolă la ecranul de autentificare	Een console in het inlogscherm	Une console à l'écran de connexion	Una consola en la pantalla de inicio de sesión
+Pick it at the login screen: a full-screen console for a controller, in place of the desktop.	Alege-o la ecranul de autentificare: o consolă pe tot ecranul pentru controller, în locul desktopului.	Kies het in het inlogscherm: een schermvullende console voor een controller, in plaats van het bureaublad.	Choisissez-la à l'écran de connexion : une console plein écran pour manette, à la place du bureau.	Elígela en la pantalla de inicio de sesión: una consola a pantalla completa para mando, en lugar del escritorio.
+Games	Jocuri	Games	Jeux	Juegos
+Steam's, Lutris's, Heroic's, Minecraft's instances, and the apps filed as games	Ale Steam, Lutris, Heroic, instanțele Minecraft și aplicațiile trecute ca jocuri	Die van Steam, Lutris, Heroic, de Minecraft-instanties en de apps die als game staan	Ceux de Steam, Lutris, Heroic, les instances Minecraft et les applications classées comme jeux	Los de Steam, Lutris, Heroic, las instancias de Minecraft y las aplicaciones clasificadas como juegos
+Launchers	Lansatoare	Launchers	Lanceurs	Lanzadores
+Steam, Lutris, Heroic, Sober, the Minecraft launchers and the emulators	Steam, Lutris, Heroic, Sober, lansatoarele Minecraft și emulatoarele	Steam, Lutris, Heroic, Sober, de Minecraft-launchers en de emulators	Steam, Lutris, Heroic, Sober, les lanceurs Minecraft et les émulateurs	Steam, Lutris, Heroic, Sober, los lanzadores de Minecraft y los emuladores
+Applications	Aplicații	Applicaties	Applications	Aplicaciones
+Emulators	Emulatoare	Emulators	Émulateurs	Emuladores
+A ROM in a folder named after its system plays in the emulator installed for it.	Un ROM într-un dosar numit după sistemul lui rulează în emulatorul instalat pentru el.	Een ROM in een map met de naam van het systeem speelt in de emulator die ervoor is geïnstalleerd.	Une ROM dans un dossier portant le nom de son système se lance dans l'émulateur installé pour lui.	Una ROM en una carpeta con el nombre de su sistema se juega en el emulador instalado para él.
+Get games from the Store	Ia jocuri din Magazin	Haal games uit de Store	Trouver des jeux dans la Boutique	Conseguir juegos en la Tienda
+Help	Ajutor	Hulp	Aide	Ayuda
+Updates, the manual, people	Actualizări, manualul, oameni	Updates, de handleiding, mensen	Mises à jour, le manuel, des gens	Actualizaciones, el manual, gente
+Keeping it up to date	Ține-l la zi	Up-to-date houden	Le garder à jour	Mantenerlo al día
+Updates bring the newest Aequalyn and Arch packages; your settings stay as they are.	Actualizările aduc cel mai nou Aequalyn și pachetele Arch; setările tale rămân cum sunt.	Updates brengen de nieuwste Aequalyn en Arch-pakketten; je instellingen blijven zoals ze zijn.	Les mises à jour apportent le dernier Aequalyn et les paquets Arch ; vos réglages restent tels quels.	Las actualizaciones traen el Aequalyn más nuevo y los paquetes de Arch; tus ajustes se quedan como están.
+Control Center → Updates	Centru de control → Actualizări	Configuratiecentrum → Updates	Centre de contrôle → Mises à jour	Centro de control → Actualizaciones
+When you are stuck	Când te împotmolești	Als je vastzit	Quand vous êtes bloqué	Cuando te atascas
+Manual	Manual	Handleiding	Manuel	Manual
+Community	Comunitate	Community	Communauté	Comunidad
+Back	Înapoi	Terug	Retour	Atrás
+Show at login	Arată la autentificare	Tonen bij inloggen	Afficher à la connexion	Mostrar al iniciar sesión
+Start	Începe	Beginnen	Commencer	Empezar
+Welcome	Bun venit	Welkom	Bienvenue	Bienvenida
+is the key for nearly everything: hold it and press a letter	e tasta pentru aproape orice: ține-o apăsată și apasă o literă	is de toets voor bijna alles: houd hem vast en druk op een letter	est la touche de presque tout : maintenez-la et appuyez sur une lettre	es la tecla para casi todo: mantenla y pulsa una letra
+opens the apps	deschide aplicațiile	opent de apps	ouvre les applications	abre las aplicaciones
+opens a terminal	deschide un terminal	opent een terminal	ouvre un terminal	abre una terminal
+opens the Control Center, where every setting is	deschide Centrul de control, unde e fiecare setare	opent het Configuratiecentrum, waar elke instelling staat	ouvre le Centre de contrôle, où sont tous les réglages	abre el Centro de control, donde está cada ajuste
+closes the window	închide fereastra	sluit het venster	ferme la fenêtre	cierra la ventana
+full screen	pe tot ecranul	volledig scherm	plein écran	pantalla completa
+floats it, or tiles it again	o face plutitoare sau o așază la loc	laat het zweven, of tegelt het weer	la fait flotter, ou la remet en mosaïque	la hace flotar o vuelve a colocarla
+the next or the previous layout	aranjamentul următor sau anterior	de volgende of vorige indeling	la disposition suivante ou précédente	la disposición siguiente o la anterior
+picks a layout from all of them	alege un aranjament dintre toate	kiest een indeling uit allemaal	choisit une disposition parmi toutes	elige una disposición entre todas
+goes to a workspace	merge la un spațiu de lucru	gaat naar een werkruimte	va à un espace de travail	va a un espacio de trabajo
+moves the window there	mută fereastra acolo	verplaatst het venster daarheen	y déplace la fenêtre	mueve la ventana allí
+hides a window in the scratchpad	ascunde o fereastră în scratchpad	verbergt een venster in het kladblok	cache une fenêtre dans le bloc-notes	oculta una ventana en el bloc
+shows every key	arată toate tastele	toont alle toetsen	montre toutes les touches	muestra todas las teclas
+the wallpapers: stills and live ones	fundalurile: statice și animate	de achtergronden: stilstaande en bewegende	les fonds d'écran : fixes et animés	los fondos: estáticos y animados
+the themes	temele	de thema's	les thèmes	los temas
+the next wallpaper	fundalul următor	de volgende achtergrond	le fond d'écran suivant	el siguiente fondo
+changes the wallpaper over time	schimbă fundalul în timp	wisselt de achtergrond in de loop van de tijd	change le fond d'écran au fil du temps	cambia el fondo con el tiempo
+the bar's looks	aspectele barei	de looks van de balk	les styles de la barre	los estilos de la barra
+the docks	dock-urile	de docks	les docks	los docks
+the lock screen	ecranul de blocare	het vergrendelscherm	l'écran de verrouillage	la pantalla de bloqueo
+all of them at once	toate deodată	allemaal tegelijk	tous à la fois	todos a la vez
+the apps, by name	aplicațiile, după nume	de apps, op naam	les applications, par nom	las aplicaciones, por nombre
+the launcher	lansatorul	de starter	le lanceur	el lanzador
+the browser	browserul	de browser	le navigateur	el navegador
+the Store	Magazinul	de Store	la Boutique	la Tienda
+install a package	instalează un pachet	een pakket installeren	installer un paquet	instalar un paquete
+remove one	elimină unul	er een verwijderen	en retirer un	quitar uno
+the default apps (browser, files, player …)	aplicațiile implicite (browser, fișiere, player …)	de standaardapps (browser, bestanden, speler …)	les applications par défaut (navigateur, fichiers, lecteur …)	las aplicaciones predeterminadas (navegador, archivos, reproductor …)
+a screenshot of a part of the screen, to a file	o captură a unei părți din ecran, într-un fișier	een schermafbeelding van een deel van het scherm, naar een bestand	une capture d'une partie de l'écran, dans un fichier	una captura de una parte de la pantalla, a un archivo
+the same, to the clipboard	la fel, în clipboard	hetzelfde, naar het klembord	pareil, dans le presse-papiers	lo mismo, al portapapeles
+records the screen; again to stop	înregistrează ecranul; din nou ca să oprești	neemt het scherm op; nog eens om te stoppen	enregistre l'écran ; encore pour arrêter	graba la pantalla; otra vez para parar
+copy and paste, in any app (a terminal too)	copiază și lipește, în orice aplicație (și în terminal)	kopiëren en plakken, in elke app (ook een terminal)	copier et coller, dans toute application (un terminal aussi)	copiar y pegar, en cualquier aplicación (también en una terminal)
+the clipboard's history	istoricul clipboardului	de klembordgeschiedenis	l'historique du presse-papiers	el historial del portapapeles
+a calculator	un calculator	een rekenmachine	une calculatrice	una calculadora
+picks a colour off the screen	ia o culoare de pe ecran	pakt een kleur van het scherm	prend une couleur à l'écran	toma un color de la pantalla
+what runs, and what it uses	ce rulează și ce folosește	wat er draait, en wat het gebruikt	ce qui tourne, et ce que ça utilise	lo que se ejecuta y lo que usa
+up to 30 apps of your own: music, a password manager, a browser	până la 30 de aplicații ale tale: muzică, un manager de parole, un browser	tot 30 eigen apps: muziek, een wachtwoordbeheerder, een browser	jusqu'à 30 applications à vous : musique, gestionnaire de mots de passe, navigateur	hasta 30 aplicaciones tuyas: música, un gestor de contraseñas, un navegador
+brings the console back over a game	readuce consola peste un joc	haalt de console terug over een game	ramène la console par-dessus un jeu	vuelve a traer la consola sobre un juego
+what is new, and the button to update	ce e nou și butonul de actualizare	wat er nieuw is, en de knop om bij te werken	les nouveautés, et le bouton pour mettre à jour	lo nuevo, y el botón para actualizar
+the same, in a terminal	la fel, într-un terminal	hetzelfde, in een terminal	pareil, dans un terminal	lo mismo, en una terminal
+the manual: searchable, for Aequalyn, Hyprland and Arch	manualul: cu căutare, pentru Aequalyn, Hyprland și Arch	de handleiding: doorzoekbaar, voor Aequalyn, Hyprland en Arch	le manuel : consultable, pour Aequalyn, Hyprland et Arch	el manual: con búsqueda, para Aequalyn, Hyprland y Arch
+the manual: searchable, for Aequalyn, niri and Arch	manualul: cu căutare, pentru Aequalyn, niri și Arch	de handleiding: doorzoekbaar, voor Aequalyn, niri en Arch	le manuel : consultable, pour Aequalyn, niri et Arch	el manual: con búsqueda, para Aequalyn, niri y Arch
+the manual: searchable, for Aequalyn, labwc and Arch	manualul: cu căutare, pentru Aequalyn, labwc și Arch	de handleiding: doorzoekbaar, voor Aequalyn, labwc en Arch	le manuel : consultable, pour Aequalyn, labwc et Arch	el manual: con búsqueda, para Aequalyn, labwc y Arch
+every key	toate tastele	alle toetsen	toutes les touches	todas las teclas
+this welcome, again	acest ghid de bun venit, din nou	deze welkomstgids, opnieuw	cet accueil, à nouveau	esta bienvenida, otra vez
+fills the screen's width, or full screen	umple lățimea ecranului, sau tot ecranul	vult de breedte van het scherm, of volledig scherm	remplit la largeur de l'écran, ou plein écran	llena el ancho de la pantalla, o pantalla completa
+the column to the left or the right	coloana din stânga sau din dreapta	de kolom links of rechts	la colonne à gauche ou à droite	la columna de la izquierda o la derecha
+narrows or widens the column	îngustează sau lărgește coloana	maakt de kolom smaller of breder	rétrécit ou élargit la colonne	estrecha o ensancha la columna
+moves the column there	mută coloana acolo	verplaatst de kolom daarheen	y déplace la colonne	mueve la columna allí
+the workspace above or below	spațiul de lucru de deasupra sau de dedesubt	de werkruimte erboven of eronder	l'espace de travail au-dessus ou en dessous	el espacio de trabajo de arriba o de abajo
+a screenshot with niri's own picker, saved and copied	o captură cu selectorul propriu niri, salvată și copiată	een schermafbeelding met niri's eigen kiezer, bewaard en gekopieerd	une capture avec le sélecteur de niri, enregistrée et copiée	una captura con el selector propio de niri, guardada y copiada
+the whole screen	tot ecranul	het hele scherm	tout l'écran	toda la pantalla
+maximizes it, or puts it back	o maximizează sau o readuce	maximaliseert het, of zet het terug	l'agrandit, ou la remet	la maximiza o la devuelve
+snaps it to that edge	o lipește de acea margine	klikt het tegen die rand	la colle à ce bord	la ajusta a ese borde
+snaps it to a top corner	o lipește într-un colț de sus	klikt het in een bovenhoek	la colle à un coin du haut	la ajusta a una esquina superior
+sends the window there	trimite fereastra acolo	stuurt het venster daarheen	y envoie la fenêtre	envía la ventana allí
+the previous or the next workspace	spațiul de lucru anterior sau următor	de vorige of volgende werkruimte	l'espace de travail précédent ou suivant	el espacio de trabajo anterior o siguiente
+every key, and changes to them	toate tastele și schimbarea lor	alle toetsen, en ze wijzigen	toutes les touches, et leur modification	todas las teclas, y cambiarlas
+a screenshot of a part of the screen, to the clipboard	o captură a unei părți din ecran, în clipboard	een schermafbeelding van een deel van het scherm, naar het klembord	une capture d'une partie de l'écran, dans le presse-papiers	una captura de una parte de la pantalla, al portapapeles
+the whole screen, to the clipboard	tot ecranul, în clipboard	het hele scherm, naar het klembord	tout l'écran, dans le presse-papiers	toda la pantalla, al portapapeles
