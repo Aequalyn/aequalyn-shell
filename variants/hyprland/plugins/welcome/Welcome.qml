@@ -12,6 +12,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import "root:/settings"
+import "root:/style/backdrop"
 
 Scope {
     id: root
@@ -170,18 +171,28 @@ Scope {
 
     PanelWindow {
         id: win
-        visible: root.open
+        visible: veil.shown
         screen: Quickshell.screens.find(s => s.name === (Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "")) || Quickshell.screens[0] || null
         color: "transparent"
         anchors { top: true; bottom: true; left: true; right: true }
         exclusionMode: ExclusionMode.Ignore
-        WlrLayershell.namespace: "aequalyn-welcome"
+        WlrLayershell.namespace: veil.layerName("welcome")
         WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.keyboardFocus: root.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        WlrLayershell.keyboardFocus: veil.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         onVisibleChanged: if (visible) frame.forceActiveFocus()
 
-        Rectangle { anchors.fill: parent; color: Qt.rgba(0, 0, 0, 0.55) }
-        MouseArea { anchors.fill: parent; onClicked: root.close() }
+        // the desktop behind it as every central panel has it (Control Center → Backdrop)
+        MouseArea {
+            anchors.fill: parent
+            onClicked: root.close()
+            Backdrop {
+                id: veil
+                open: root.open
+                screen: win.screen
+                theme: root.theme
+                tintAlpha: root.theme ? root.theme.bgOverlay.a : 0.55
+            }
+        }
 
         Rectangle {
             id: frame
@@ -194,6 +205,8 @@ Scope {
             border.color: root.c_border
             clip: true
             focus: true
+            opacity: veil.progress
+            scale: 0.97 + 0.03 * veil.progress
             readonly property bool short: height < 740
             MouseArea { anchors.fill: parent }   // a click inside does not close it
             Keys.onPressed: (e) => {
