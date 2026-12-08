@@ -692,17 +692,22 @@ QtObject {
                 followMouse: root.followMouse,
                 sensitivity: root.sensitivity
             },
-            niri: Object.assign({
+            // The section as it is on disk comes first: it also holds what the
+            // other niri tools keep there (aequalyn-niri-look's ring, colours,
+            // blur and shadows, aequalyn-niri-layout's column width and
+            // layout). The keys this file owns come last, so that a change made
+            // here is the value saved. (With the disk values last, a moved
+            // slider was written back as the old value, and niri never saw it.)
+            niri: Object.assign({}, (root.rawSettings && root.rawSettings.niri) || {}, {
                 gaps: root.gapsIn,
                 borderSize: root.borderSize,
                 rounding: root.rounding,
                 activeOpacity: root.activeOpacity,
                 inactiveOpacity: root.inactiveOpacity,
                 animationsEnabled: root.animationsEnabled,
-                layout: root.layout,
                 kbLayout: root.kbLayout,
                 naturalScroll: root.naturalScroll
-            }, (root.rawSettings && root.rawSettings.niri) || {}),
+            }),
             power: {
                 lockEnabled: root.lockEnabled,
                 lockMinutes: root.lockMinutes,
@@ -993,7 +998,9 @@ QtObject {
         root.dockUnpinned = ["primary", "none"].indexOf(dk.unpinned) >= 0 ? dk.unpinned
             : (dk.showWebappsInDock === false ? "none" : "primary")
 
-        root.gapsIn = pick(h.gapsIn, root.gapsIn)
+        // niri has one gap, kept as "gaps"; a file from before its section has
+        // the Hyprland pair, whose inner gap is the one to show.
+        root.gapsIn = pick(h.gaps !== undefined ? h.gaps : h.gapsIn, root.gapsIn)
         root.gapsOut = pick(h.gapsOut, root.gapsOut)
         root.borderSize = pick(h.borderSize, root.borderSize)
         root.rounding = pick(h.rounding, root.rounding)
