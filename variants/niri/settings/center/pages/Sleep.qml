@@ -243,8 +243,8 @@ CcPage {
     }
     CcSection {
         title: "How it looks when locked"
-        hint: page.lockNow.about + (page.lockNow.key === "custom" ? " Drawn by Aequalyn's own lock."
-            : " Drawn by hyprlock, in your theme's colours over your wallpaper; it follows when they change.")
+        hint: Tr.maybe(page.lockNow.about) + " " + Tr.t(page.lockNow.key === "custom" ? "Drawn by Aequalyn's own lock."
+            : "Drawn by hyprlock, in your theme's colours over your wallpaper; it follows when they change.")
         CcChoice {
             options: page.lockStyles.map(x => ({ key: x.key, label: x.label }))
             current: page.lockNow.key
