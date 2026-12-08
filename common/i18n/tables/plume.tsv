@@ -1,0 +1,273 @@
+# Plume: the cursor designer, its trail and halo
+Making your cursor…	Se face cursorul tău…	Je cursor wordt gemaakt…	Création de votre curseur…	Creando tu cursor…
+Could not write the cursor.	Cursorul nu s-a putut scrie.	Kon de cursor niet schrijven.	Impossible d'écrire le curseur.	No se pudo escribir el cursor.
+Could not write the cursor to ~/.local/share/icons.	Cursorul nu s-a putut scrie în ~/.local/share/icons.	Kon de cursor niet naar ~/.local/share/icons schrijven.	Impossible d'écrire le curseur dans ~/.local/share/icons.	No se pudo escribir el cursor en ~/.local/share/icons.
+Writing the cursor took too long.	Scrierea cursorului a durat prea mult.	Het schrijven van de cursor duurde te lang.	L'écriture du curseur a pris trop de temps.	Escribir el cursor tardó demasiado.
+No shadow.	Fără umbră.	Geen schaduw.	Pas d'ombre.	Sin sombra.
+A soft shadow.	O umbră moale.	Een zachte schaduw.	Une ombre douce.	Una sombra suave.
+A deep, wide shadow.	O umbră adâncă și lată.	Een diepe, brede schaduw.	Une ombre profonde et large.	Una sombra profunda y ancha.
+Hard	Dură	Hard	Nette	Dura
+A crisp shadow with no blur.	O umbră clară, fără estompare.	Een scherpe schaduw zonder vervaging.	Une ombre nette sans flou.	Una sombra nítida sin desenfoque.
+Long	Lungă	Lang	Longue	Larga
+A long flat shadow down to the right.	O umbră lungă și plată spre dreapta jos.	Een lange platte schaduw naar rechtsonder.	Une longue ombre plate vers le bas à droite.	Una sombra larga y plana hacia abajo a la derecha.
+Nothing extra.	Nimic în plus.	Niets extra.	Rien de plus.	Nada más.
+Tip	Vârf	Punt	Pointe	Punta
+A dot in the second color just inside the tip, right where the click lands.	Un punct în a doua culoare chiar în vârf, exact unde cade clicul.	Een stip in de tweede kleur net binnen de punt, precies waar de klik valt.	Un point de la seconde couleur juste dans la pointe, là où tombe le clic.	Un punto del segundo color justo dentro de la punta, donde cae el clic.
+Spine	Coloană	Ruggengraat	Arête	Espina
+A fine line down the middle.	O linie fină pe mijloc.	Een fijne lijn door het midden.	Une fine ligne au milieu.	Una línea fina por el centro.
+Spark	Scânteie	Vonk	Étincelle	Chispa
+A small sparkle on the arrow.	O mică sclipire pe săgeată.	Een kleine fonkeling op de pijl.	Un petit éclat sur la flèche.	Un pequeño destello en la flecha.
+Theme accent	Accentul temei	Themaccent	Accent du thème	Acento del tema
+Theme background	Fundalul temei	Thema-achtergrond	Fond du thème	Fondo del tema
+Border, second	Margine, a doua	Rand, tweede	Bordure, seconde	Borde, segundo
+White	Alb	Wit	Blanc	Blanco
+Black	Negru	Zwart	Noir	Negro
+Hand	Mână	Hand	Main	Mano
+Arrow and dot	Săgeată și punct	Pijl en stip	Flèche et point	Flecha y punto
+Beam	Rază	Balk	Faisceau	Haz
+Slim	Subțire	Slank	Fin	Delgado
+Caret	Cursor de text	Tekstcursor	Curseur de texte	Cursor de texto
+The colors of the cursor made in Plume, its trail and its halo. Theme takes your theme's. Bar and Dock take the colors that one has, whichever way you set them. They change with it.	Culorile cursorului făcut în Plume, ale urmei și aurei lui. Temă ia culorile temei. Bară și Dock iau culorile pe care le are acela, oricum le-ai setat. Se schimbă odată cu el.	De kleuren van de cursor uit Plume, zijn spoor en zijn halo. Thema neemt die van je thema. Balk en Dock nemen de kleuren die die heeft, hoe je ze ook instelt. Ze veranderen mee.	Les couleurs du curseur créé dans Plume, de sa traînée et de son halo. Thème prend celles de votre thème. Barre et Dock prennent les couleurs de celui-ci, quel que soit le réglage. Elles changent avec lui.	Los colores del cursor creado en Plume, su estela y su halo. Tema toma los de tu tema. Barra y Dock toman los colores que tenga ese, como los ajustes. Cambian con él.
+The cursor gets the surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, with the arrow nearest to its ends, and is made again when it changes. Puts on the cursor made in Plume. Without a dock, Dock is the bar.	Cursorul primește suprafața, umplerea, textura, adâncimea, liniile, ornamentele, umbra și opacitatea barei sau a primului dock, cu săgeata cea mai apropiată de capetele lui, și se refacе când acesta se schimbă. Pune cursorul făcut în Plume. Fără dock, Dock e bara.	De cursor krijgt het oppervlak, de vulling, textuur, diepte, lijnen, versieringen, schaduw en dekking van de balk of je eerste dock, met de pijl die het dichtst bij de uiteinden ligt, en wordt opnieuw gemaakt als die verandert. Zet de cursor uit Plume op. Zonder dock is Dock de balk.	Le curseur prend la surface, le remplissage, la texture, la profondeur, les lignes, les ornements, l'ombre et l'opacité de la barre ou du premier dock, avec la flèche la plus proche de ses extrémités, et est refait quand il change. Met le curseur créé dans Plume. Sans dock, Dock est la barre.	El cursor toma la superficie, relleno, textura, profundidad, líneas, adornos, sombra y opacidad de la barra o de tu primer dock, con la flecha más cercana a sus extremos, y se rehace cuando cambia. Pone el cursor creado en Plume. Sin dock, Dock es la barra.
+Trail	Urmă	Spoor	Traînée	Estela
+What the pointer leaves behind as it moves.	Ce lasă indicatorul în urmă când se mișcă.	Wat de aanwijzer achterlaat als hij beweegt.	Ce que le pointeur laisse derrière lui en bougeant.	Lo que deja el puntero al moverse.
+Length	Lungime	Lengte	Longueur	Longitud
+How long the trail stays, in seconds.	Cât rămâne urma, în secunde.	Hoe lang het spoor blijft, in seconden.	Combien de temps reste la traînée, en secondes.	Cuánto dura la estela, en segundos.
+Thickness	Grosime	Dikte	Épaisseur	Grosor
+Strength	Intensitate	Sterkte	Intensité	Intensidad
+How solid it is: low is a faint wisp.	Cât de opacă e: jos e o dâră slabă.	Hoe dekkend het is: laag is een vaag sliertje.	Sa densité : bas est un léger filet.	Qué tan sólida es: bajo es un hilo tenue.
+Halo	Aură	Halo	Halo	Halo
+What sits around the pointer.	Ce stă în jurul indicatorului.	Wat er rond de aanwijzer zit.	Ce qui entoure le pointeur.	Lo que rodea al puntero.
+While moving	În mișcare	Tijdens bewegen	En mouvement	Al moverse
+When still	Când stă	In rust	À l'arrêt	En reposo
+When still waits a moment after the pointer stops, then fades in.	Când stă așteaptă o clipă după ce indicatorul se oprește, apoi apare treptat.	In rust wacht even nadat de aanwijzer stilstaat en vloeit dan in.	À l'arrêt attend un instant après l'arrêt du pointeur, puis apparaît en fondu.	En reposo espera un momento tras parar el puntero y luego aparece.
+Where the gradient ends.	Unde se termină gradientul.	Waar het verloop eindigt.	Où finit le dégradé.	Dónde termina el degradado.
+This panel	Acest panou	Dit paneel	Ce panneau	Este panel
+Also used anywhere when Text is set to My text color.	Folosită și oriunde când Text e setat pe Culoarea mea de text.	Ook overal gebruikt als Tekst op Mijn tekstkleur staat.	Utilisée aussi partout quand Texte est réglé sur Ma couleur de texte.	También se usa en todas partes cuando Texto está en Mi color de texto.
+My text color	Culoarea mea de text	Mijn tekstkleur	Ma couleur de texte	Mi color de texto
+Always readable keeps the theme's text color, and switches to black or white when the panel is too light or too dark for it. My text color uses the Text color above.	Mereu lizibil păstrează culoarea textului temei și trece pe negru sau alb când panoul e prea deschis sau prea închis. Culoarea mea de text folosește culoarea Text de mai sus.	Altijd leesbaar houdt de tekstkleur van het thema en schakelt naar zwart of wit als het paneel te licht of te donker is. Mijn tekstkleur gebruikt de Tekstkleur hierboven.	Toujours lisible garde la couleur de texte du thème et passe au noir ou au blanc si le panneau est trop clair ou trop sombre. Ma couleur de texte utilise la couleur Texte ci-dessus.	Siempre legible conserva el color de texto del tema y pasa a negro o blanco si el panel es demasiado claro u oscuro. Mi color de texto usa el color de Texto de arriba.
+Panel outline and surface	Conturul și suprafața panoului	Omlijning en oppervlak van het paneel	Contour et surface du panneau	Contorno y superficie del panel
+Panel outline	Conturul panoului	Paneelomlijning	Contour du panneau	Contorno del panel
+Draw the panel's edge in color instead of a plain neutral line.	Desenează marginea panoului colorat în loc de o linie neutră.	Teken de rand van het paneel in kleur in plaats van een neutrale lijn.	Dessiner le bord du panneau en couleur au lieu d'une ligne neutre.	Dibuja el borde del panel en color en lugar de una línea neutra.
+When your window border is a gradient, the outline runs through all its colors, at the same angle.	Când marginea ferestrei e un gradient, conturul trece prin toate culorile ei, la același unghi.	Als je vensterrand een verloop is, loopt de omlijning door al zijn kleuren, onder dezelfde hoek.	Quand la bordure de fenêtre est un dégradé, le contour passe par toutes ses couleurs, au même angle.	Cuando el borde de ventana es un degradado, el contorno pasa por todos sus colores, en el mismo ángulo.
+The one color of the outline when it isn't a gradient. Falls back to the accent when your theme has no window border.	Culoarea unică a conturului când nu e gradient. Revine la accent când tema n-are margine de fereastră.	De ene kleur van de omlijning als die geen verloop is. Valt terug op het accent als je thema geen vensterrand heeft.	La couleur unique du contour quand ce n'est pas un dégradé. Revient à l'accent si le thème n'a pas de bordure de fenêtre.	El color único del contorno cuando no es degradado. Vuelve al acento si tu tema no tiene borde de ventana.
+How much of the accent color washes over the panel. 0 keeps it plain.	Cât din culoarea de accent acoperă panoul. 0 îl lasă simplu.	Hoeveel van de accentkleur over het paneel ligt. 0 houdt het effen.	La part de couleur d'accent sur le panneau. 0 le garde neutre.	Cuánto del color de acento cubre el panel. 0 lo deja liso.
+How solid the panel is. Lower lets your wallpaper show through.	Cât de opac e panoul. Mai jos lasă fundalul să se vadă prin.	Hoe dekkend het paneel is. Lager laat je achtergrond doorschijnen.	L'opacité du panneau. Plus bas laisse voir votre fond d'écran.	Qué tan sólido es el panel. Más bajo deja ver tu fondo.
+As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Cum îl setează sistemul îți lasă cursorul în pace. Făcut în Plume poartă cursorul pe care îl desenezi mai jos; sau alege o temă instalată.	Zoals het systeem het instelt laat je cursor met rust. Gemaakt in Plume draagt de cursor die je hieronder ontwerpt; of kies een geïnstalleerd thema.	Comme le système le règle laisse votre curseur tranquille. Créé dans Plume porte le curseur que vous dessinez ci-dessous ; ou choisissez un thème installé.	Como lo pone el sistema deja tu cursor en paz. Creado en Plume usa el cursor que diseñas abajo; o elige un tema instalado.
+Arrow	Săgeată	Pijl	Flèche	Flecha
+Tilt	Înclinare	Kanteling	Inclinaison	Inclinación
+Turns the arrow about its tip, in degrees.	Rotește săgeata în jurul vârfului, în grade.	Draait de pijl om zijn punt, in graden.	Fait pivoter la flèche autour de sa pointe, en degrés.	Gira la flecha sobre su punta, en grados.
+Round corners	Colțuri rotunde	Ronde hoeken	Coins arrondis	Esquinas redondas
+Sharp at 0, soft and pebbly at 100.	Ascuțit la 0, moale și rotunjit la 100.	Scherp bij 0, zacht en kiezelachtig bij 100.	Pointu à 0, doux et galet à 100.	Afilado en 0, suave como un guijarro en 100.
+Tip to tail	De la vârf la coadă	Van punt tot staart	De la pointe à la queue	De punta a cola
+Diagonal	Diagonal	Diagonaal	Diagonale	Diagonal
+Like the window border	Ca marginea ferestrei	Zoals de vensterrand	Comme la bordure de fenêtre	Como el borde de ventana
+How solid the cursor is. Lower lets what is under it show through.	Cât de opac e cursorul. Mai jos lasă să se vadă ce e sub el.	Hoe dekkend de cursor is. Lager laat zien wat eronder zit.	L'opacité du curseur. Plus bas laisse voir ce qui est dessous.	Qué tan sólido es el cursor. Más bajo deja ver lo que hay debajo.
+Accent tint	Nuanță de accent	Accenttint	Teinte d'accent	Tinte de acento
+How much of the theme's accent washes over the cursor's color.	Cât din accentul temei acoperă culoarea cursorului.	Hoeveel van het accent van het thema over de kleur van de cursor ligt.	La part d'accent du thème sur la couleur du curseur.	Cuánto del acento del tema cubre el color del cursor.
+Theme colors follow your theme; the cursor is made again when it changes.	Culorile temei urmează tema; cursorul se reface când ea se schimbă.	Themakleuren volgen je thema; de cursor wordt opnieuw gemaakt als het verandert.	Les couleurs du thème suivent votre thème ; le curseur est refait quand il change.	Los colores del tema siguen tu tema; el cursor se rehace cuando cambia.
+For two-tone and split surfaces, stripes and chips, ornaments, the tip dot and the badges on help, copy and link.	Pentru suprafețele bicolore și împărțite, dungi și așchii, ornamente, punctul din vârf și insignele de pe ajutor, copiere și link.	Voor tweekleurige en gesplitste oppervlakken, strepen en stukjes, versieringen, de puntstip en de badges op hulp, kopiëren en link.	Pour les surfaces bicolores et partagées, rayures et éclats, ornements, le point de la pointe et les badges d'aide, copie et lien.	Para superficies bicolores y divididas, rayas y trozos, adornos, el punto de la punta y las insignias de ayuda, copiar y enlace.
+Second custom color	A doua culoare personalizată	Tweede eigen kleur	Seconde couleur personnalisée	Segundo color personalizado
+Automatic picks dark or light, whichever stands out from the cursor's color. Subtle is a soft version of it.	Automat alege închis sau deschis, cel care iese în evidență față de culoarea cursorului. Discret e o versiune moale a lui.	Automatisch kiest donker of licht, wat het meest afsteekt tegen de kleur van de cursor. Subtiel is een zachte versie ervan.	Automatique choisit sombre ou clair, selon ce qui ressort de la couleur du curseur. Discret en est une version douce.	Automático elige oscuro o claro, lo que más destaque del color del cursor. Sutil es una versión suave.
+Custom line color	Culoare personalizată a liniei	Eigen lijnkleur	Couleur de ligne personnalisée	Color de línea personalizado
+The line fades from its color into another.	Linia trece din culoarea ei în alta.	De lijn vloeit van haar kleur over in een andere.	La ligne passe de sa couleur à une autre.	La línea pasa de su color a otro.
+Fade direction	Direcția estompării	Richting van de overgang	Sens du fondu	Dirección del desvanecido
+Ornament size	Mărimea ornamentelor	Grootte van versieringen	Taille des ornements	Tamaño de los adornos
+Ornaments on	Ornamente pe	Versieringen op	Ornements sur	Adornos en
+The arrow	Săgeata	De pijl	La flèche	La flecha
+Every cursor	Toate cursoarele	Elke cursor	Chaque curseur	Todos los cursores
+The arrow also covers the cursors built on it: help, copy, link, the menu and busy in the background.	Săgeata acoperă și cursoarele construite pe ea: ajutor, copiere, link, meniu și ocupat în fundal.	De pijl dekt ook de cursors die erop gebouwd zijn: hulp, kopiëren, link, het menu en bezig op de achtergrond.	La flèche couvre aussi les curseurs bâtis dessus : aide, copie, lien, menu et occupé en arrière-plan.	La flecha también cubre los cursores basados en ella: ayuda, copiar, enlace, el menú y ocupado en segundo plano.
+Accent cap	Capăt de accent	Accentdop	Embout d'accent	Remate de acento
+At the tip	La vârf	Aan de punt	À la pointe	En la punta
+At the tail	La coadă	Aan de staart	À la queue	En la cola
+Both ends	Ambele capete	Beide uiteinden	Les deux bouts	Ambos extremos
+A dot of the theme's accent on the arrow's ends.	Un punct din accentul temei la capetele săgeții.	Een stip in het accent van het thema op de uiteinden van de pijl.	Un point de l'accent du thème aux extrémités de la flèche.	Un punto del acento del tema en los extremos de la flecha.
+Detail	Detaliu	Detail	Détail	Detalle
+Shadow falls	Umbra cade	Schaduw valt	L'ombre tombe	La sombra cae
+Below	Dedesubt	Onder	Dessous	Debajo
+All around	De jur împrejur	Rondom	Tout autour	Alrededor
+Shadow strength	Intensitatea umbrei	Schaduwsterkte	Intensité de l'ombre	Intensidad de la sombra
+The other cursors	Celelalte cursoare	De andere cursors	Les autres curseurs	Los demás cursores
+Over links	Peste linkuri	Boven links	Sur les liens	Sobre enlaces
+Over text	Peste text	Boven tekst	Sur le texte	Sobre texto
+Busy	Ocupat	Bezig	Occupé	Ocupado
+Busy speed	Viteza la ocupat	Snelheid bij bezig	Vitesse occupé	Velocidad de ocupado
+Slow	Lent	Langzaam	Lent	Lento
+Hide when idle	Ascunde când stă	Verbergen bij inactiviteit	Masquer à l'inactivité	Ocultar en reposo
+As the system sets it	Cum îl setează sistemul	Zoals het systeem het instelt	Comme le système le règle	Como lo pone el sistema
+Hide the pointer after it rests this long.	Ascunde indicatorul după ce stă atâta timp.	Verberg de aanwijzer als hij zo lang stilstaat.	Masquer le pointeur après ce temps de repos.	Oculta el puntero tras este tiempo quieto.
+Hide while typing	Ascunde în timp ce scrii	Verbergen tijdens typen	Masquer pendant la frappe	Ocultar al escribir
+Find	Găsește	Vinden	Trouver	Encontrar
+Shake to find	Scutură ca să-l găsești	Schudden om te vinden	Secouer pour trouver	Agitar para encontrar
+Shake the mouse left and right and rings rush out of the pointer.	Scutură mouse-ul stânga-dreapta și ies inele din indicator.	Schud de muis heen en weer en er schieten ringen uit de aanwijzer.	Secouez la souris de gauche à droite et des anneaux jaillissent du pointeur.	Agita el ratón a izquierda y derecha y salen anillos del puntero.
+Low needs a big shake, high a little wiggle.	Jos cere o scuturare mare, sus o mică mișcare.	Laag heeft een grote schud nodig, hoog een klein wiebeltje.	Bas demande une grosse secousse, haut un petit frémissement.	Bajo necesita una gran sacudida, alto un pequeño meneo.
+The trail, the halo and the find rings. The bar button turns them on and off too.	Urma, aura și inelele de găsire. Butonul din bară le pornește și oprește și el.	Het spoor, de halo en de zoekringen. De balkknop zet ze ook aan en uit.	La traînée, le halo et les anneaux de recherche. Le bouton de la barre les active et désactive aussi.	La estela, el halo y los anillos de búsqueda. El botón de la barra también los activa y desactiva.
+Over fullscreen windows	Peste ferestrele pe tot ecranul	Boven schermvullende vensters	Sur les fenêtres plein écran	Sobre ventanas a pantalla completa
+Hide	Ascunde	Verbergen	Masquer	Ocultar
+Games and videos in fullscreen stay clean unless you say otherwise.	Jocurile și videoclipurile pe tot ecranul rămân curate dacă nu spui altfel.	Games en video's op volledig scherm blijven schoon tenzij je anders zegt.	Les jeux et vidéos en plein écran restent nets sauf indication contraire.	Los juegos y vídeos a pantalla completa quedan limpios salvo que digas lo contrario.
+Smoothness	Fluiditate	Vloeiendheid	Fluidité	Fluidez
+Start every session with one of your saved places.	Începe fiecare sesiune cu unul dintre locurile salvate.	Begin elke sessie met een van je bewaarde plekken.	Démarrer chaque session avec une de vos places enregistrées.	Empieza cada sesión con uno de tus huecos guardados.
+Ember	Jar	Gloed	Braise	Ascua
+Bubbles	Bule	Bellen	Bulles	Burbujas
+Echo	Ecou	Echo	Écho	Eco
+Drift	Plutire	Drift	Dérive	Deriva
+Presenter	Prezentator	Presentator	Présentateur	Presentador
+Crosshair	Țintar	Vizier	Réticule	Mira
+Target	Țintă	Doel	Cible	Objetivo
+Ink	Cerneală	Inkt	Encre	Tinta
+Paper	Hârtie	Papier	Papier	Papel
+Sharp	Ascuțit	Scherp	Pointu	Afilado
+Barb	Cârlig	Weerhaak	Barbe	Arpón
+A barbed arrowhead with hooked edges and a strong silhouette.	Un vârf de săgeată cu cârlige și o siluetă puternică.	Een pijlpunt met weerhaken en een krachtig silhouet.	Une pointe barbelée aux bords crochus et à la silhouette marquée.	Una punta de flecha con púas y una silueta marcada.
+Bloom	Floare	Bloesem	Éclosion	Flor
+An organic petal arrow that blooms from a sharp tip.	O săgeată-petală organică ce înflorește dintr-un vârf ascuțit.	Een organische bloemblad-pijl die opbloeit uit een scherpe punt.	Une flèche-pétale organique qui éclot d'une pointe fine.	Una flecha-pétalo orgánica que florece desde una punta afilada.
+A pointed nose on a straight body.	Un vârf ascuțit pe un corp drept.	Een puntige neus op een recht lijf.	Un nez pointu sur un corps droit.	Una nariz puntiaguda sobre un cuerpo recto.
+Chevron	Chevron	Chevron	Chevron	Galón
+Two arms meeting at the tip, open below.	Două brațe care se unesc la vârf, deschise jos.	Twee armen die bij de punt samenkomen, open aan de onderkant.	Deux bras qui se rejoignent à la pointe, ouverts en bas.	Dos brazos que se unen en la punta, abiertos abajo.
+Chunky	Masiv	Stevig	Trapu	Grueso
+Short and wide, with a stout tail. Easy to spot.	Scurt și lat, cu o coadă groasă. Ușor de găsit.	Kort en breed, met een stevige staart. Makkelijk te zien.	Court et large, avec une queue trapue. Facile à repérer.	Corto y ancho, con una cola robusta. Fácil de ver.
+The familiar arrow, a straight left edge and a short tail.	Săgeata obișnuită, cu marginea stângă dreaptă și o coadă scurtă.	De bekende pijl, een rechte linkerrand en een korte staart.	La flèche familière, un bord gauche droit et une queue courte.	La flecha de siempre, con el borde izquierdo recto y una cola corta.
+Club	Treflă	Klaveren	Trèfle	Trébol
+A club suit symbol with three lobes and a stem.	Simbolul de treflă cu trei lobi și o tijă.	Een klaverensymbool met drie lobben en een steel.	Un symbole de trèfle à trois lobes et une tige.	Un símbolo de trébol con tres lóbulos y un tallo.
+A pointed comet with a flared tail.	O cometă ascuțită cu coada evazată.	Een puntige komeet met een uitlopende staart.	Une comète pointue à la queue évasée.	Un cometa puntiagudo con la cola abierta.
+A shield, its point at the top.	Un scut, cu vârful sus.	Een schild, met de punt bovenaan.	Un bouclier, la pointe en haut.	Un escudo, con la punta arriba.
+Crystal	Cristal	Kristal	Cristal	Cristal
+A faceted crystal arrow with sharp, angular cuts.	O săgeată de cristal fațetată, cu tăieturi unghiulare.	Een gefacetteerde kristallen pijl met scherpe, hoekige sneden.	Une flèche de cristal à facettes aux tailles anguleuses.	Una flecha de cristal facetada con cortes angulosos.
+Dart	Săgeată de aruncat	Dartpijl	Fléchette	Dardo
+A symmetric arrowhead with a deep notch.	Un vârf de săgeată simetric cu o crestătură adâncă.	Een symmetrische pijlpunt met een diepe inkeping.	Une pointe symétrique avec une encoche profonde.	Una punta simétrica con una muesca profunda.
+Diamond	Caro	Ruiten	Carreau	Diamante
+A diamond suit symbol, sharp and perfectly symmetrical.	Simbolul de caro, ascuțit și perfect simetric.	Een ruitensymbool, scherp en perfect symmetrisch.	Un symbole de carreau, pointu et parfaitement symétrique.	Un símbolo de diamante, afilado y perfectamente simétrico.
+A round dot. The click lands in its middle.	Un punct rotund. Clicul cade în mijlocul lui.	Een ronde stip. De klik valt in het midden.	Un point rond. Le clic tombe en son milieu.	Un punto redondo. El clic cae en su centro.
+Feather	Pană	Veer	Plume d'oiseau	Pluma
+A feather with a notch in its side and a short quill.	O pană cu o crestătură pe o parte și un kiel scurt.	Een veer met een inkeping opzij en een korte schacht.	Une plume avec une encoche sur le côté et un court calamus.	Una pluma con una muesca en un lado y un cañón corto.
+Fin	Aripioară	Vin	Aileron	Aleta
+A sleek fin-shaped arrow with fast, flowing lines.	O săgeată elegantă în formă de aripioară, cu linii fluide.	Een gestroomlijnde vinvormige pijl met snelle, vloeiende lijnen.	Une flèche élancée en aileron aux lignes fluides.	Una flecha elegante en forma de aleta con líneas fluidas.
+Glint	Sclipire	Glinster	Reflet	Destello
+A star-tipped pointer with a sharp, minimalist body.	Un indicator cu stea în vârf și corp ascuțit, minimalist.	Een aanwijzer met een sterpunt en een strak, minimalistisch lijf.	Un pointeur à pointe étoilée au corps fin et minimaliste.	Un puntero con punta de estrella y un cuerpo afilado y minimalista.
+Heart	Inimă	Harten	Cœur	Corazón
+A heart suit symbol, as on a card. The click lands on its upper left.	Simbolul de inimă, ca pe o carte de joc. Clicul cade în stânga sus.	Een hartensymbool, zoals op een kaart. De klik valt linksboven.	Un symbole de cœur, comme sur une carte. Le clic tombe en haut à gauche.	Un símbolo de corazón, como en una carta. El clic cae arriba a la izquierda.
+Kite	Zmeu	Vlieger	Cerf-volant	Cometa de papel
+A kite shape, sharp at the top and blunt at the bottom.	O formă de zmeu, ascuțită sus și boantă jos.	Een vliegervorm, scherp bovenaan en stomp onderaan.	Une forme de cerf-volant, pointue en haut et émoussée en bas.	Forma de cometa de papel, afilada arriba y roma abajo.
+A leaf, pointed at both ends.	O frunză, ascuțită la ambele capete.	Een blad, puntig aan beide uiteinden.	Une feuille, pointue aux deux bouts.	Una hoja, puntiaguda en ambos extremos.
+Long and thin, for exact work.	Lung și subțire, pentru lucru precis.	Lang en dun, voor precies werk.	Long et fin, pour un travail précis.	Largo y fino, para trabajo preciso.
+A sleek pointer with an orbital ring cut through its body.	Un indicator elegant cu un inel orbital tăiat prin corp.	Een strakke aanwijzer met een baanring door zijn lijf.	Un pointeur élancé traversé d'un anneau orbital.	Un puntero elegante con un anillo orbital que atraviesa su cuerpo.
+Pixel	Pixel	Pixel	Pixel	Píxel
+A retro blocky arrow with chunky pixel steps.	O săgeată retro din blocuri, cu trepte mari de pixeli.	Een retro blokkerige pijl met grove pixeltreden.	Une flèche rétro en blocs aux gros pixels.	Una flecha retro en bloques con escalones de píxeles.
+Prism	Prismă	Prisma	Prisme	Prisma
+A crystalline pointer with clean geometric facets.	Un indicator cristalin cu fațete geometrice curate.	Een kristallijne aanwijzer met strakke geometrische facetten.	Un pointeur cristallin aux facettes géométriques nettes.	Un puntero cristalino con facetas geométricas limpias.
+Rune	Rună	Rune	Rune	Runa
+An angular runic arrow with a carved, ancient feel.	O săgeată runică unghiulară, cu aer sculptat, străvechi.	Een hoekige runenpijl met een gekerfd, oud gevoel.	Une flèche runique anguleuse à l'air gravé et ancien.	Una flecha rúnica angulosa con aire tallado y antiguo.
+Shard	Ciob	Scherf	Éclat	Fragmento
+An asymmetric shard with a sharp, edgy silhouette.	Un ciob asimetric cu o siluetă ascuțită.	Een asymmetrische scherf met een scherp, hoekig silhouet.	Un éclat asymétrique à la silhouette tranchante.	Un fragmento asimétrico con una silueta afilada.
+A narrow arrow with a thin tail.	O săgeată îngustă cu o coadă subțire.	Een smalle pijl met een dunne staart.	Une flèche étroite à la queue fine.	Una flecha estrecha con cola fina.
+Spade	Pică	Schoppen	Pique	Pica
+A spade suit symbol with a sharp point and a stem.	Simbolul de pică, cu vârf ascuțit și tijă.	Een schoppensymbool met een scherpe punt en een steel.	Un symbole de pique avec une pointe et une tige.	Un símbolo de pica con punta afilada y tallo.
+Spear	Suliță	Speer	Lance	Lanza
+A long, narrow spearhead for a sharp, precise look.	Un vârf de suliță lung și îngust, pentru un aspect precis.	Een lange, smalle speerpunt voor een scherpe, precieze look.	Une pointe de lance longue et étroite pour un aspect précis.	Una punta de lanza larga y estrecha para un aspecto preciso.
+Talon	Gheară	Klauw	Serre	Garra
+A curved claw-like arrow with a fierce, predatory tip.	O săgeată curbată ca o gheară, cu vârf de prădător.	Een gebogen klauwachtige pijl met een felle roofdierpunt.	Une flèche courbe en griffe à la pointe de prédateur.	Una flecha curva como una garra, con punta de depredador.
+Teardrop	Lacrimă	Traan	Larme	Lágrima
+A round drop that runs to a point.	O picătură rotundă care se termină într-un vârf.	Een ronde druppel die uitloopt in een punt.	Une goutte ronde qui finit en pointe.	Una gota redonda que termina en punta.
+Volt	Volt	Volt	Volt	Voltio
+A lightning bolt with a sharp electric zigzag.	Un fulger cu un zigzag electric ascuțit.	Een bliksemschicht met een scherpe elektrische zigzag.	Un éclair au zigzag électrique tranchant.	Un rayo con un zigzag eléctrico afilado.
+Wedge	Pană triunghiulară	Wig	Coin	Cuña
+The arrow's head on its own, with a notched back and no tail.	Doar capul săgeții, cu spatele crestat și fără coadă.	Alleen de kop van de pijl, met een ingekeepte achterkant en zonder staart.	La tête de flèche seule, le dos entaillé et sans queue.	Solo la cabeza de la flecha, con la parte trasera con muesca y sin cola.
+The colors of your active window border, as the same gradient.	Culorile marginii ferestrei active, ca același gradient.	De kleuren van je actieve vensterrand, als hetzelfde verloop.	Les couleurs de la bordure de fenêtre active, en même dégradé.	Los colores del borde de la ventana activa, con el mismo degradado.
+One color of your choosing.	O culoare aleasă de tine.	Eén kleur naar keuze.	Une couleur de votre choix.	Un color que elijas.
+Starts on your accent and drifts slowly around the color wheel.	Pornește de la accentul tău și se plimbă încet pe roata culorilor.	Begint bij je accent en drijft langzaam rond het kleurenwiel.	Part de votre accent et dérive lentement autour du cercle chromatique.	Empieza en tu acento y gira despacio por la rueda de colores.
+From your first color at the pointer to your second at the end of the tail.	De la prima culoare la indicator la a doua la capătul cozii.	Van je eerste kleur bij de aanwijzer naar je tweede aan het eind van de staart.	De votre première couleur au pointeur à la seconde au bout de la queue.	De tu primer color en el puntero al segundo al final de la cola.
+Runs through every color of your theme, from the pointer to the tail.	Trece prin toate culorile temei, de la indicator la coadă.	Loopt door alle kleuren van je thema, van de aanwijzer tot de staart.	Passe par toutes les couleurs de votre thème, du pointeur à la queue.	Pasa por todos los colores de tu tema, del puntero a la cola.
+Every hue along the tail, slowly turning.	Toate nuanțele de-a lungul cozii, rotindu-se încet.	Elke tint langs de staart, langzaam draaiend.	Toutes les teintes le long de la queue, tournant lentement.	Todos los tonos a lo largo de la cola, girando despacio.
+Cool blue when the pointer moves slowly, hot red when it flies.	Albastru rece când indicatorul se mișcă încet, roșu fierbinte când zboară.	Koel blauw als de aanwijzer langzaam beweegt, heet rood als hij vliegt.	Bleu froid quand le pointeur va lentement, rouge chaud quand il file.	Azul frío cuando el puntero va despacio, rojo caliente cuando vuela.
+Your theme's accent color, all the way.	Culoarea de accent a temei, pe toată lungimea.	De accentkleur van je thema, helemaal.	La couleur d'accent de votre thème, tout du long.	El color de acento de tu tema, de principio a fin.
+Thin lines across the screen through the pointer, for lining things up.	Linii subțiri pe tot ecranul prin indicator, pentru aliniere.	Dunne lijnen over het scherm door de aanwijzer, om dingen uit te lijnen.	De fines lignes à travers l'écran passant par le pointeur, pour aligner.	Líneas finas por la pantalla a través del puntero, para alinear cosas.
+A soft light around the pointer.	O lumină moale în jurul indicatorului.	Een zacht licht rond de aanwijzer.	Une douce lumière autour du pointeur.	Una luz suave alrededor del puntero.
+Nothing around the pointer.	Nimic în jurul indicatorului.	Niets rond de aanwijzer.	Rien autour du pointeur.	Nada alrededor del puntero.
+Pulse	Puls	Puls	Pulsation	Pulso
+A breathing ring that sends out a wave now and then.	Un inel care respiră și trimite din când în când o undă.	Een ademende ring die af en toe een golf uitzendt.	Un anneau qui respire et émet une onde de temps en temps.	Un anillo que respira y lanza una onda de vez en cuando.
+A thin ring with a faint fill, like a touch indicator.	Un inel subțire cu o umplere slabă, ca un indicator de atingere.	Een dunne ring met een vage vulling, als een aanraakindicator.	Un fin anneau légèrement rempli, comme un indicateur tactile.	Un anillo fino con un relleno tenue, como un indicador táctil.
+Spotlight	Reflector	Spotlight	Projecteur	Foco
+Dims the screen except a soft circle around the pointer. Best with Show set to When still.	Întunecă ecranul cu excepția unui cerc moale în jurul indicatorului. Cel mai bine cu Arată pe Când stă.	Dimt het scherm behalve een zachte cirkel rond de aanwijzer. Het best met Tonen op In rust.	Assombrit l'écran sauf un cercle doux autour du pointeur. Idéal avec Afficher réglé sur À l'arrêt.	Oscurece la pantalla salvo un círculo suave alrededor del puntero. Mejor con Mostrar en En reposo.
+Four corner brackets around the pointer, turning slowly.	Patru paranteze de colț în jurul indicatorului, rotindu-se încet.	Vier hoekhaken rond de aanwijzer, langzaam draaiend.	Quatre crochets d'angle autour du pointeur, tournant lentement.	Cuatro corchetes de esquina alrededor del puntero, girando despacio.
+No line.	Fără linie.	Geen lijn.	Pas de ligne.	Sin línea.
+One clean line.	O singură linie curată.	Eén strakke lijn.	Une ligne nette.	Una línea limpia.
+A thinner line inside a gap.	O linie mai subțire după un spațiu.	Een dunnere lijn binnen een opening.	Une ligne plus fine après un écart.	Una línea más fina dentro de un hueco.
+Three fine lines.	Trei linii fine.	Drie fijne lijnen.	Trois lignes fines.	Tres líneas finas.
+A line that shines softly.	O linie care strălucește ușor.	Een lijn die zacht straalt.	Une ligne qui brille doucement.	Una línea que brilla suavemente.
+Glows, with a bright core.	Strălucește, cu un miez luminos.	Gloeit, met een heldere kern.	Brille, avec un cœur vif.	Brilla, con un núcleo intenso.
+Dashes all the way round.	Liniuțe de jur împrejur.	Streepjes helemaal rond.	Des tirets tout autour.	Rayas por todo el contorno.
+Dots all the way round.	Puncte de jur împrejur.	Stippen helemaal rond.	Des points tout autour.	Puntos por todo el contorno.
+A dash, then a dot.	O liniuță, apoi un punct.	Een streep, dan een stip.	Un tiret, puis un point.	Una raya, luego un punto.
+Sewn like leather, just inside the edge.	Cusut ca pielea, chiar în interiorul marginii.	Genaaid als leer, net binnen de rand.	Cousu comme du cuir, juste à l'intérieur du bord.	Cosido como cuero, justo dentro del borde.
+A line a little way inside.	O linie puțin spre interior.	Een lijn een stukje naar binnen.	Une ligne un peu à l'intérieur.	Una línea un poco hacia dentro.
+A light band inside, like a picture behind glass.	O bandă deschisă în interior, ca o imagine sub sticlă.	Een lichte band binnenin, als een afbeelding achter glas.	Une bande claire à l'intérieur, comme une image sous verre.	Una banda clara dentro, como una imagen tras un cristal.
+A heavy line on the lower right side only.	O linie groasă doar pe partea din dreapta jos.	Een dikke lijn alleen aan de kant rechtsonder.	Une ligne épaisse seulement en bas à droite.	Una línea gruesa solo en el lado inferior derecho.
+Waves all the way round.	Valuri de jur împrejur.	Golven helemaal rond.	Des vagues tout autour.	Ondas por todo el contorno.
+Zigzags all the way round.	Zigzaguri de jur împrejur.	Zigzaggen helemaal rond.	Des zigzags tout autour.	Zigzags por todo el contorno.
+Twists like rope.	Se răsucește ca o frânghie.	Draait als touw.	Torsadé comme une corde.	Se retuerce como una cuerda.
+Links all the way round, one flat and one on its side.	Zale de jur împrejur, una culcată și una pe muchie.	Schakels helemaal rond, één plat en één op zijn kant.	Des maillons tout autour, un à plat et un de chant.	Eslabones por todo el contorno, uno plano y otro de canto.
+Beads strung round the edge.	Mărgele înșirate pe margine.	Kralen rond de rand geregen.	Des perles enfilées autour du bord.	Cuentas ensartadas por el borde.
+Rungs between two lines.	Trepte între două linii.	Sporten tussen twee lijnen.	Des barreaux entre deux lignes.	Peldaños entre dos líneas.
+Drawn by hand, twice over.	Desenat de mână, de două ori.	Met de hand getekend, twee keer.	Dessiné à la main, deux fois.	Dibujado a mano, dos veces.
+A gold-leaf frame in your line color.	O ramă cu foiță de aur în culoarea liniei.	Een bladgouden lijst in je lijnkleur.	Un cadre à la feuille d'or dans votre couleur de ligne.	Un marco de pan de oro en tu color de línea.
+Slips into cyan and magenta.	Alunecă în cyan și magenta.	Schuift naar cyaan en magenta.	Glisse dans le cyan et le magenta.	Se desliza hacia cian y magenta.
+No ornaments.	Fără ornamente.	Geen versieringen.	Pas d'ornements.	Sin adornos.
+Studs in the corners.	Ținte în colțuri.	Noppen in de hoeken.	Des clous dans les coins.	Tachuelas en las esquinas.
+Rivets along the long sides.	Nituri pe laturile lungi.	Klinknagels langs de lange zijden.	Des rivets le long des grands côtés.	Remaches por los lados largos.
+Pearls strung along the long sides.	Perle înșirate pe laturile lungi.	Parels langs de lange zijden geregen.	Des perles enfilées le long des grands côtés.	Perlas ensartadas por los lados largos.
+Crosses in the corners.	Cruci în colțuri.	Kruisjes in de hoeken.	Des croix dans les coins.	Cruces en las esquinas.
+Brackets mark the corners around the cursor.	Paranteze marchează colțurile din jurul cursorului.	Haken markeren de hoeken rond de cursor.	Des crochets marquent les coins autour du curseur.	Corchetes marcan las esquinas alrededor del cursor.
+Rosettes in the corners.	Rozete în colțuri.	Rozetten in de hoeken.	Des rosaces dans les coins.	Rosetones en las esquinas.
+Diamonds in the middle of the long sides.	Romburi la mijlocul laturilor lungi.	Ruiten midden op de lange zijden.	Des losanges au milieu des grands côtés.	Rombos en el centro de los lados largos.
+Little leaves in the middle of the long sides.	Frunzulițe la mijlocul laturilor lungi.	Blaadjes midden op de lange zijden.	De petites feuilles au milieu des grands côtés.	Hojitas en el centro de los lados largos.
+A fine frame inside, with rosettes and diamonds.	O ramă fină în interior, cu rozete și romburi.	Een fijne lijst binnenin, met rozetten en ruiten.	Un fin cadre intérieur, avec rosaces et losanges.	Un marco fino dentro, con rosetones y rombos.
+A swirl from the middle of the cursor.	O volută din mijlocul cursorului.	Een krul vanuit het midden van de cursor.	Une volute depuis le milieu du curseur.	Un remolino desde el centro del cursor.
+Scrolls curl at the tail.	Spirale se încolăcesc la coadă.	Rollen krullen bij de staart.	Des enroulements à la queue.	Volutas se enroscan en la cola.
+Chevrons point out of the tip and the tail.	Chevroane ies din vârf și din coadă.	Chevrons wijzen uit de punt en de staart.	Des chevrons pointent de la pointe et de la queue.	Galones apuntan desde la punta y la cola.
+Little fans open in the corners.	Evantaie mici se deschid în colțuri.	Kleine waaiers openen in de hoeken.	De petits éventails s'ouvrent dans les coins.	Pequeños abanicos se abren en las esquinas.
+Three stepped lines into each corner, the way the twenties did it.	Trei linii în trepte în fiecare colț, cum se făcea în anii '20.	Drie getrapte lijnen in elke hoek, zoals in de jaren twintig.	Trois lignes en gradins dans chaque coin, à la manière des années vingt.	Tres líneas escalonadas en cada esquina, como en los años veinte.
+A little crown inside, near the tail.	O coroniță în interior, lângă coadă.	Een kroontje binnenin, bij de staart.	Une petite couronne à l'intérieur, près de la queue.	Una coronita dentro, cerca de la cola.
+Two half wreaths hold the cursor.	Două jumătăți de cunună țin cursorul.	Twee halve kransen houden de cursor vast.	Deux demi-couronnes tiennent le curseur.	Dos medias coronas sostienen el cursor.
+Filled in, nothing more.	Umplut, nimic mai mult.	Ingevuld, verder niets.	Rempli, rien de plus.	Relleno, nada más.
+A light wash you can see through.	O tentă ușoară prin care se vede.	Een lichte waas waar je doorheen kijkt.	Un lavis léger qui laisse voir à travers.	Un velo ligero que deja ver a través.
+Two halves side by side, in the first and the second color.	Două jumătăți alăturate, în prima și a doua culoare.	Twee helften naast elkaar, in de eerste en tweede kleur.	Deux moitiés côte à côte, dans la première et la seconde couleur.	Dos mitades lado a lado, en el primer y segundo color.
+The tail cut off in the second color.	Coada tăiată în a doua culoare.	De staart afgesneden in de tweede kleur.	La queue coupée dans la seconde couleur.	La cola cortada en el segundo color.
+Milky and speckled.	Lăptos și pestriț.	Melkachtig en gespikkeld.	Laiteux et moucheté.	Lechoso y moteado.
+Pressed out, lit from the top left.	Presat în relief, luminat din stânga sus.	Uitgedrukt, belicht van linksboven.	Embouti, éclairé d'en haut à gauche.	En relieve, iluminado desde arriba a la izquierda.
+Stands on a darker side, like a key.	Stă pe o latură mai închisă, ca o tastă.	Staat op een donkerdere zijkant, als een toets.	Repose sur un flanc plus sombre, comme une touche.	Se apoya en un lado más oscuro, como una tecla.
+Brushed metal in your color.	Metal periat în culoarea ta.	Geborsteld metaal in jouw kleur.	Métal brossé dans votre couleur.	Metal cepillado en tu color.
+Woven carbon fibre.	Fibră de carbon țesută.	Geweven koolstofvezel.	Fibre de carbone tissée.	Fibra de carbono tejida.
+Scanlines on a glowing screen.	Linii de baleiaj pe un ecran luminos.	Scanlijnen op een gloeiend scherm.	Des lignes de balayage sur un écran lumineux.	Líneas de barrido en una pantalla brillante.
+Wide stripes, glossy like a sweet.	Dungi late, lucioase ca o bomboană.	Brede strepen, glanzend als snoep.	De larges rayures, brillantes comme un bonbon.	Rayas anchas, brillantes como un caramelo.
+Dots that grow toward the tail.	Puncte care cresc spre coadă.	Stippen die naar de staart groeien.	Des points qui grossissent vers la queue.	Puntos que crecen hacia la cola.
+A rainbow sheen.	Un luciu de curcubeu.	Een regenboogglans.	Un reflet arc-en-ciel.	Un brillo de arcoíris.
+Fades in from nothing at the tail.	Apare treptat din nimic la coadă.	Vloeit in vanuit het niets bij de staart.	Apparaît en fondu depuis rien à la queue.	Aparece poco a poco desde la nada en la cola.
+An old wallpaper pattern.	Un model vechi de tapet.	Een oud behangpatroon.	Un vieux motif de papier peint.	Un antiguo patrón de papel pintado.
+Deep, with a soft sheen.	Adânc, cu un luciu moale.	Diep, met een zachte glans.	Profond, avec un doux reflet.	Profundo, con un brillo suave.
+Pale stone with winding veins.	Piatră palidă cu vine șerpuite.	Bleke steen met kronkelende aders.	Pierre pâle aux veines sinueuses.	Piedra pálida con vetas sinuosas.
+A thick darker strip along the bottom.	O bandă groasă mai închisă jos.	Een dikke donkerdere strook langs de onderkant.	Une bande épaisse plus sombre en bas.	Una franja gruesa más oscura abajo.
+A soft stripe of the second color through the middle.	O dungă moale din a doua culoare prin mijloc.	Een zachte streep van de tweede kleur door het midden.	Une rayure douce de la seconde couleur au milieu.	Una raya suave del segundo color por el centro.
+Light in the second color spills out underneath.	Lumină în a doua culoare se revarsă dedesubt.	Licht in de tweede kleur vloeit eronderuit.	Une lumière de la seconde couleur déborde dessous.	Luz del segundo color se derrama por debajo.
+A web spun from the tip.	O pânză țesută din vârf.	Een web gesponnen vanaf de punt.	Une toile tissée depuis la pointe.	Una telaraña tejida desde la punta.
+Grain around a knot.	Fibră în jurul unui nod.	Nerf rond een knoest.	Veinage autour d'un nœud.	Vetas alrededor de un nudo.
+Chips of stone in your colors.	Așchii de piatră în culorile tale.	Stukjes steen in jouw kleuren.	Des éclats de pierre à vos couleurs.	Trozos de piedra en tus colores.
+A cracked glaze.	O glazură crăpată.	Een gebarsten glazuur.	Un émail craquelé.	Un esmalte agrietado.
+The lines of a map.	Liniile unei hărți.	De lijnen van een kaart.	Les lignes d'une carte.	Las líneas de un mapa.
+Clouds and stars.	Nori și stele.	Wolken en sterren.	Nuages et étoiles.	Nubes y estrellas.
+A pebbled grain.	O textură granulată.	Een genopte nerf.	Un grain granuleux.	Un grano granulado.
+Panes of color held by dark lead.	Geamuri colorate prinse în plumb închis.	Gekleurde ruitjes in donker lood.	Des verres colorés sertis de plomb sombre.	Cristales de color sujetos por plomo oscuro.
+Nothing but the shadow, and the lines and ornaments.	Doar umbra, liniile și ornamentele.	Alleen de schaduw, en de lijnen en versieringen.	Rien que l'ombre, les lignes et les ornements.	Solo la sombra, y las líneas y adornos.
+Nothing at all, so only the lines and ornaments are left.	Nimic, deci rămân doar liniile și ornamentele.	Helemaal niets, dus alleen de lijnen en versieringen blijven.	Rien du tout, il ne reste que les lignes et les ornements.	Nada en absoluto, así que solo quedan las líneas y los adornos.
+Evenly spaced dots along the path, shrinking toward the end.	Puncte egal distanțate pe traseu, micșorându-se spre capăt.	Gelijk verdeelde stippen langs het pad, kleiner wordend naar het eind.	Des points régulièrement espacés le long du chemin, qui rétrécissent vers la fin.	Puntos equidistantes por el recorrido, que se encogen hacia el final.
+Bubbles let go along the path, swaying as they float up.	Bule lăsate pe traseu, legănându-se în timp ce urcă.	Bellen losgelaten langs het pad, die wiegend opstijgen.	Des bulles lâchées le long du chemin, qui oscillent en montant.	Burbujas soltadas por el recorrido, que se mecen al subir.
+A tail that tapers away behind the pointer, brightest at its head.	O coadă care se subțiază în spatele indicatorului, cea mai luminoasă la cap.	Een staart die achter de aanwijzer dunner wordt, het helderst aan de kop.	Une queue qui s'effile derrière le pointeur, plus vive à sa tête.	Una cola que se afina tras el puntero, más brillante en la cabeza.
+Echoes	Ecouri	Echo's	Échos	Ecos
+Rings left along the path, widening as they fade.	Inele lăsate pe traseu, lărgindu-se în timp ce dispar.	Ringen langs het pad, die wijder worden als ze vervagen.	Des anneaux laissés le long du chemin, qui s'élargissent en s'effaçant.	Anillos dejados por el recorrido, que se ensanchan al desvanecerse.
+No trail: only the halo, if one is picked.	Fără urmă: doar aura, dacă e aleasă.	Geen spoor: alleen de halo, als die gekozen is.	Pas de traînée : seulement le halo, s'il est choisi.	Sin estela: solo el halo, si se eligió uno.
+A smooth glowing band that follows every curve.	O bandă luminoasă netedă care urmează fiecare curbă.	Een gladde gloeiende band die elke bocht volgt.	Une bande lumineuse lisse qui suit chaque courbe.	Una banda brillante suave que sigue cada curva.
+Sparks	Scântei	Vonken	Étincelles	Chispas
+Sparks fly off the pointer as it moves, then fall and burn out.	Scântei sar din indicator când se mișcă, apoi cad și se sting.	Vonken vliegen van de aanwijzer als hij beweegt, vallen dan en doven uit.	Des étincelles jaillissent du pointeur en mouvement, puis tombent et s'éteignent.	Saltan chispas del puntero al moverse, luego caen y se apagan.
+Pick Made in Plume above to wear this cursor.	Alege Făcut în Plume mai sus ca să porți acest cursor.	Kies hierboven Gemaakt in Plume om deze cursor te dragen.	Choisissez Créé dans Plume ci-dessus pour porter ce curseur.	Elige Creado en Plume arriba para usar este cursor.
+Sets the trail, the halo and their colors in one click. Anything can be changed afterwards.	Setează urma, aura și culorile lor dintr-un clic. Orice se poate schimba după.	Stelt het spoor, de halo en hun kleuren in één klik in. Alles kan daarna nog veranderen.	Règle la traînée, le halo et leurs couleurs en un clic. Tout peut être changé ensuite.	Ajusta la estela, el halo y sus colores en un clic. Todo se puede cambiar después.
+Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor.	Pune cursorul făcut în Plume, arătând așa. Forma, culorile și liniile se pot schimba în Cursor.	Zet de cursor uit Plume op, zoals hier. Vorm, kleuren en lijnen kun je wijzigen in Cursor.	Met le curseur créé dans Plume, avec cet aspect. Forme, couleurs et lignes se changent dans Curseur.	Pone el cursor creado en Plume, con este aspecto. Forma, colores y líneas se cambian en Cursor.
+No cursor themes found in ~/.local/share/icons, ~/.icons or /usr/share/icons.	Nu s-au găsit teme de cursor în ~/.local/share/icons, ~/.icons sau /usr/share/icons.	Geen cursorthema's gevonden in ~/.local/share/icons, ~/.icons of /usr/share/icons.	Aucun thème de curseur trouvé dans ~/.local/share/icons, ~/.icons ou /usr/share/icons.	No se encontraron temas de cursor en ~/.local/share/icons, ~/.icons o /usr/share/icons.
