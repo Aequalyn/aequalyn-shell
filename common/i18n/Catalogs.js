@@ -22,9 +22,17 @@ function fromLocale(loc) {
     return has(code) ? code : "en";
 }
 
+function look(cat, text) {
+    if (Object.prototype.hasOwnProperty.call(cat, text) && cat[text]) return cat[text];
+    // an icon (or a few symbols) in front of the words, as "\u{F0425}  Power": the words alone
+    var m = /^([^A-Za-z0-9\u00C0-\u024F]{1,4}\s+)(\S[\s\S]*)$/.exec(text);
+    if (m && Object.prototype.hasOwnProperty.call(cat, m[2]) && cat[m[2]]) return m[1] + cat[m[2]];
+    return text;
+}
+
 function tr(lang, text, args) {
     var cat = catalogs[lang];
-    var s = (cat && Object.prototype.hasOwnProperty.call(cat, text) && cat[text]) || text;
+    var s = cat ? look(cat, text) : text;
     if (args)
         for (var i = 0; i < args.length; i++)
             s = s.split("%" + (i + 1)).join(String(args[i]));
