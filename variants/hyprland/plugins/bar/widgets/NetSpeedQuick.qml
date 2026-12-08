@@ -94,7 +94,7 @@ QuickPopup {
         visible: !!q.svc
         Text {
             Layout.fillWidth: true
-            text: Tr.maybe(q.svc ? "Since the computer started: " + q.svc.total(q.svc.received) + " in, " + q.svc.total(q.svc.sent) + " out" : "")
+            text: (q.svc ? Tr.t("Since the computer started: %1 in, %2 out", [q.svc.total(q.svc.received), q.svc.total(q.svc.sent)]) : "")
             color: Quick.theme.textSecondary
             font.family: Quick.sans
             font.pixelSize: 11

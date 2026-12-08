@@ -25,7 +25,7 @@ QuickPopup {
 
     glyph: "\u{F075A}"
     title: "Media"
-    sub: !player ? "Nothing playing" : (svc ? svc.nameOf(player) : (player.identity || "")) + (playing ? " · playing" : " · paused")
+    sub: !player ? "Nothing playing" : (svc ? svc.nameOf(player) : (player.identity || "")) + " · " + Tr.t(playing ? "playing" : "paused")
     settingsLabel: "Media settings"
     onSettingsClicked: { q.dismissed(); q.bar.openPage("media") }
 
@@ -216,7 +216,7 @@ QuickPopup {
         return out;
     }
 
-    QuickLabel { visible: !!q.svc; text: "Visualizer · " + (Visuals.labels[q.vizStyle] || q.vizStyle) }
+    QuickLabel { visible: !!q.svc; text: Tr.t("Visualizer") + " · " + Tr.maybe(Visuals.labels[q.vizStyle] || q.vizStyle) }
     PreviewRow {
         visible: !!q.svc
         options: Visuals.keys
@@ -226,7 +226,7 @@ QuickPopup {
         labelOf: k => Visuals.labels[k] || k
         onChosen: key => { q.svc.styleOverride = ""; q.set("vizStyle", key) }
     }
-    QuickLabel { visible: !!q.svc; text: "Colours · " + (q.cfg ? (Colors.labels[q.cfg.colorMode] || q.cfg.colorMode) : "") }
+    QuickLabel { visible: !!q.svc; text: Tr.t("Colours") + " · " + (q.cfg ? Tr.maybe(Colors.labels[q.cfg.colorMode] || q.cfg.colorMode) : "") }
     PreviewRow {
         visible: !!q.svc
         options: Colors.keys
@@ -270,7 +270,7 @@ QuickPopup {
         textWidth: 70
         // left is slow, right is fast: 30 to 2 seconds a turn
         value: q.cfg ? (30 - q.cfg.spinTime) / 28 : 0
-        format: v => Math.round(30 - v * 28) + " s/turn"
+        format: v => Tr.t("%1 s/turn", [Math.round(30 - v * 28)])
         onMoved: v => q.set("spinTime", Math.round(30 - v * 28))
     }
     QuickLabel { visible: !!q.svc; text: "Ready-made looks" }
@@ -280,7 +280,7 @@ QuickPopup {
         spacing: 8
         QuickWide {
             glyph: "\u{F0E09}"
-            label: q.lookNow !== "" && Schema.lookByKey[q.lookNow] ? "Look: " + Schema.lookByKey[q.lookNow].label : "Wear a look"
+            label: q.lookNow !== "" && Schema.lookByKey[q.lookNow] ? Tr.t("Look: %1", [Tr.maybe(Schema.lookByKey[q.lookNow].label)]) : "Wear a look"
             onClicked: q.svc.nextLook()
         }
         QuickWide {

@@ -25,7 +25,7 @@ QuickPopup {
 
     glyph: "\u{F014C}"
     title: "Clipboard"
-    sub: !svc ? "" : (svc.paused ? "Paused · " : "Recording · ") + svc.count + (svc.count === 1 ? " clip" : " clips")
+    sub: !svc ? "" : Tr.t(svc.paused ? "Paused" : "Recording") + " · " + Tr.t(svc.count === 1 ? "%1 clip" : "%1 clips", [svc.count])
     settingsLabel: "Clipboard settings"
     onSettingsClicked: { q.dismissed(); q.bar.openPage("clipboard") }
 
@@ -53,7 +53,7 @@ QuickPopup {
             required property var modelData
             glyph: q.glyphOf(modelData)
             title: modelData.secret ? "••••••" : Clips.title(modelData, true)
-            sub: (modelData.pinned ? "Pinned · " : "") + Clips.kindOf(modelData)
+            sub: (modelData.pinned ? Tr.t("Pinned") + " · " : "") + Tr.maybe(Clips.kindOf(modelData))
             onToggled: { q.svc.clips.use(modelData.id, "copy"); q.dismissed() }
         }
     }

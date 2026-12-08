@@ -22,7 +22,7 @@ QuickPopup {
     title: "Notifications"
     sub: dnd ? "Do not disturb: they wait in the history"
        : total === 0 ? "Nothing yet"
-       : total === 1 ? "1 saved" : total + " saved"
+       : Tr.t("%1 saved", [total])
     settingsLabel: "Notifications in the Store"
     onSettingsClicked: { q.dismissed(); Quickshell.execDetached(["qs", "ipc", "call", "store", "plugin", "notifications"]) }
     onOpenChanged: if (open) NotificationService.markSeen()
@@ -40,7 +40,7 @@ QuickPopup {
         onToggled: NotificationService.doNotDisturb = !NotificationService.doNotDisturb
     }
 
-    QuickLabel { visible: q.total > 0; text: q.total > q.latest.length ? "Latest " + q.latest.length + " of " + q.total : "Latest" }
+    QuickLabel { visible: q.total > 0; text: q.total > q.latest.length ? Tr.t("Latest %1 of %2", [q.latest.length, q.total]) : "Latest" }
     Text {
         visible: q.total === 0
         Layout.fillWidth: true

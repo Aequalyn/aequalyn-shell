@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/plugins/bar/quick"
 import "root:/plugins/kit"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -15,7 +16,7 @@ QuickPopup {
     sub: !q.svc ? "Turned off"
         : !q.cfg || !q.cfg.enabled ? "Hidden · your widgets are kept"
         : !q.cfg || q.cfg.widgets.length === 0 ? "No widgets yet"
-        : q.cfg.widgets.length + (q.cfg.widgets.length === 1 ? " widget" : " widgets") + " on the desktop"
+        : Tr.t(q.cfg.widgets.length === 1 ? "%1 widget on the desktop" : "%1 widgets on the desktop", [q.cfg.widgets.length])
     settingsLabel: "Showcase settings"
     onSettingsClicked: { q.dismissed(); q.bar.openPage("showcase") }
     actions: [

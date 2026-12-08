@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import "root:/plugins/bar/quick"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -28,11 +29,14 @@ QuickPopup {
     property string profile: ""
     Process {
         id: info
-        command: ["sh", "-c", "uptime -p 2>/dev/null; powerprofilesctl get 2>/dev/null || true"]
+        command: ["sh", "-c", "cut -d. -f1 /proc/uptime 2>/dev/null; powerprofilesctl get 2>/dev/null || true"]
         stdout: StdioCollector {
             onStreamFinished: {
                 const l = text.split("\n");
-                q.uptime = (l[0] || "").replace(/^up /, "");
+                // seconds since boot, said in the desktop's language
+                const sec = parseInt(l[0] || "", 10);
+                const d = Math.floor(sec / 86400), h = Math.floor(sec % 86400 / 3600), m = Math.floor(sec % 3600 / 60);
+                q.uptime = !isFinite(sec) ? "" : d > 0 ? Tr.t("%1 d %2 h", [d, h]) : h > 0 ? Tr.t("%1 h %2 min", [h, m]) : Tr.t("%1 min", [m]);
                 q.profile = (l[1] || "").trim();
             }
         }
@@ -45,7 +49,7 @@ QuickPopup {
 
     glyph: "\u{F0425}"
     title: "Power"
-    sub: q.uptime !== "" ? "Up for " + q.uptime : ""
+    sub: q.uptime !== "" ? Tr.t("Up for %1", [q.uptime]) : ""
     settingsLabel: "Lock and sleep settings"
     onSettingsClicked: { q.dismissed(); q.bar.openPage("sleep") }
 

@@ -15,7 +15,7 @@ QuickPopup {
 
     glyph: "\u{F0F6E}"
     title: "Focus"
-    sub: !svc ? "Turned off" : on ? "Until " + Qt.formatTime(new Date(svc.until), "HH:mm") + " · messages wait" : "Do not disturb, for a while"
+    sub: !svc ? "Turned off" : on ? Tr.t("Until %1 · messages wait", [Tr.date(new Date(svc.until), "HH:mm")]) : "Do not disturb, for a while"
     settingsLabel: "Focus settings"
     onSettingsClicked: { q.dismissed(); KitHost.openSettings("focus") }
 
@@ -23,7 +23,7 @@ QuickPopup {
         visible: q.on
         Text {
             Layout.alignment: Qt.AlignHCenter
-            text: Tr.maybe(q.on ? q.svc.left + " min left" : "")
+            text: (q.on ? Tr.t("%1 min left", [q.svc.left]) : "")
             color: Quick.theme.textPrimary
             font.family: Quick.mono
             font.pixelSize: 32
@@ -58,7 +58,7 @@ QuickPopup {
             delegate: QuickWide {
                 required property int modelData
                 glyph: "\u{F0F6E}"
-                label: modelData === 120 ? "2 hours" : modelData + " minutes"
+                label: modelData === 120 ? Tr.t("2 hours") : Tr.t("%1 minutes", [modelData])
                 onClicked: q.svc.begin(modelData)
             }
         }

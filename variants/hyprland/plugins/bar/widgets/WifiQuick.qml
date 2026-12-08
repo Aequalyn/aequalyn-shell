@@ -21,7 +21,7 @@ QuickPopup {
     glyph: "\u{F05A9}"
     title: "Wi-Fi"
     sub: !WifiService.available ? "No Wi-Fi here" : !WifiService.wifiEnabled ? "Off"
-        : WifiService.connectedName !== "" ? "Connected to " + WifiService.connectedName : "Not connected"
+        : WifiService.connectedName !== "" ? Tr.t("Connected to %1", [WifiService.connectedName]) : "Not connected"
     settingsLabel: "Wi-Fi settings"
     onSettingsClicked: { q.dismissed(); q.bar.openPage("wifi") }
     actions: [
@@ -33,7 +33,7 @@ QuickPopup {
 
     QuickTile {
         glyph: "\u{F05A9}"; title: "Wi-Fi"
-        sub: WifiService.wifiEnabled ? WifiService.networkCount + (WifiService.networkCount === 1 ? " network around" : " networks around") : "Off"
+        sub: WifiService.wifiEnabled ? Tr.t(WifiService.networkCount === 1 ? "%1 network around" : "%1 networks around", [WifiService.networkCount]) : "Off"
         on: WifiService.wifiEnabled
         enabled: WifiService.available
         onToggled: WifiService.toggleWifi()
@@ -44,7 +44,7 @@ QuickPopup {
         visible: !!q.asking
         Text {
             Layout.fillWidth: true
-            text: Tr.maybe(q.asking ? "Password for " + q.asking.name : "")
+            text: (q.asking ? Tr.t("Password for %1", [q.asking.name]) : "")
             color: Quick.theme.textPrimary
             font.family: Quick.mono
             font.pixelSize: 12
@@ -106,7 +106,7 @@ QuickPopup {
                     required property var modelData
                     glyph: q.glyph(modelData)
                     title: modelData.name || "Hidden network"
-                    sub: (modelData.connected ? "Connected · " : modelData.known ? "Known · " : "")
+                    sub: (modelData.connected ? Tr.t("Connected") + " · " : modelData.known ? Tr.t("Known") + " · " : "")
                         + q.pct(modelData) + "% · " + WifiService.securityText(modelData.security)
                     on: !!modelData.connected
                     onToggled: {

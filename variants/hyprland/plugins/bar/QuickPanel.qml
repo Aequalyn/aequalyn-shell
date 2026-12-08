@@ -124,14 +124,14 @@ QuickPopup {
             Layout.fillWidth: true
             spacing: 0
             Text {
-                text: Tr.maybe(Qt.formatDateTime(panel.now, AequalynSettings.use24h ? "HH:mm" : "h:mm AP"))
+                text: Tr.maybe(Tr.date(panel.now, AequalynSettings.use24h ? "HH:mm" : "h:mm AP"))
                 color: panel.theme.textPrimary
                 font.family: panel.mono
                 font.pixelSize: 24
                 font.weight: Font.Medium
             }
             Text {
-                text: Tr.maybe(Qt.formatDateTime(panel.now, "dddd d MMMM"))
+                text: Tr.maybe(Tr.date(panel.now, "dddd d MMMM"))
                 color: panel.theme.textMuted
                 font.family: panel.sans
                 font.pixelSize: 11
@@ -176,7 +176,7 @@ QuickPopup {
             sub: !panel.notesOn ? "Notifications are off"
                : panel.dnd ? "Notifications wait"
                : NotificationService.history.length > 0
-                   ? NotificationService.history.length + " saved — tap › to re-read"
+                   ? Tr.t("%1 saved — tap › to re-read", [NotificationService.history.length])
                    : "Off"
             enabled: panel.notesOn
             onToggled: NotificationService.doNotDisturb = !NotificationService.doNotDisturb

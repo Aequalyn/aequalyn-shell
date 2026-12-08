@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/idleInhibitor"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -14,7 +15,7 @@ QuickPopup {
     glyph: "\u{F0176}"
     title: "Keep awake"
     sub: !on ? "The screen locks and sleeps as set"
-        : CaffeineService.until > 0 ? "Until " + Qt.formatTime(new Date(CaffeineService.until), "HH:mm") + " · " + CaffeineService.minutesLeft + " min left"
+        : CaffeineService.until > 0 ? Tr.t("Until %1 · %2 min left", [Tr.date(new Date(CaffeineService.until), "HH:mm"), CaffeineService.minutesLeft])
         : "Nothing locks or sleeps"
     settingsLabel: "Lock and sleep settings"
     onSettingsClicked: { q.dismissed(); q.bar.openPage("sleep") }
@@ -35,7 +36,7 @@ QuickPopup {
             model: [30, 60, 120, 240]
             delegate: QuickWide {
                 required property int modelData
-                label: modelData < 60 ? modelData + " min" : modelData / 60 + " h"
+                label: modelData < 60 ? Tr.t("%1 min", [modelData]) : Tr.t("%1 h", [modelData / 60])
                 onClicked: CaffeineService.enableFor(modelData)
             }
         }

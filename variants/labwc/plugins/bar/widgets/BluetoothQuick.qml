@@ -38,7 +38,7 @@ QuickPopup {
     glyph: "\u{F00AF}"
     title: "Bluetooth"
     sub: !BluetoothService.available ? "No Bluetooth here" : !BluetoothService.powered ? "Off"
-        : BluetoothService.connectedName !== "" ? "Connected to " + BluetoothService.connectedName : "On"
+        : BluetoothService.connectedName !== "" ? Tr.t("Connected to %1", [BluetoothService.connectedName]) : "On"
     settingsLabel: "Bluetooth settings"
     onSettingsClicked: { q.dismissed(); q.bar.openPage("bluetooth") }
 
@@ -47,7 +47,7 @@ QuickPopup {
         spacing: 8
         QuickTile {
             glyph: "\u{F00AF}"; title: "Bluetooth"
-            sub: BluetoothService.powered ? BluetoothService.connectedCount + " connected" : "Off"
+            sub: BluetoothService.powered ? Tr.t("%1 connected", [BluetoothService.connectedCount]) : "Off"
             on: BluetoothService.powered
             enabled: BluetoothService.available
             onToggled: BluetoothService.togglePower()

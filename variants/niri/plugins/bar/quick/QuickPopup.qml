@@ -85,7 +85,7 @@ PopupWindow {
                     spacing: 2
                     Text {
                         Layout.fillWidth: true
-                        text: Tr.maybe((pop.glyph !== "" ? pop.glyph + "  " : "") + pop.title)
+                        text: (pop.glyph !== "" ? pop.glyph + "  " : "") + Tr.maybe(pop.title)
                         color: Quick.theme.accentPrimary
                         font.family: Quick.mono
                         font.pixelSize: 14

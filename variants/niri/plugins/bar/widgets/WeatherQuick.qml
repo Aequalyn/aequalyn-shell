@@ -45,7 +45,7 @@ QuickPopup {
                 }
                 Text {
                     Layout.fillWidth: true
-                    text: Tr.maybe(q.now ? "Feels like " + q.now.feels : "")
+                    text: (q.now ? Tr.t("Feels like %1", [q.now.feels]) : "")
                     color: Quick.theme.textMuted
                     font.family: Quick.sans
                     font.pixelSize: 11
@@ -66,7 +66,7 @@ QuickPopup {
                 spacing: 10
                 Text {
                     Layout.preferredWidth: 78
-                    text: Tr.maybe(Qt.formatDate(new Date(modelData.date + "T12:00:00"), "dddd"))
+                    text: Tr.maybe(Tr.date(new Date(modelData.date + "T12:00:00"), "dddd"))
                     color: Quick.theme.textPrimary
                     font.family: Quick.sans
                     font.pixelSize: 12

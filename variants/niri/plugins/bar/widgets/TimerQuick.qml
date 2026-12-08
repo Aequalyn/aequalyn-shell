@@ -18,7 +18,7 @@ QuickPopup {
     title: running ? svc.modeName : "Timer"
     sub: !svc ? "Turned off" : !running ? "Nothing running"
         : svc.paused ? "Paused"
-        : countdown ? "Ends at " + Qt.formatTime(new Date(svc.endsAt), "HH:mm") : "Counting up"
+        : countdown ? Tr.t("Ends at %1", [Tr.date(new Date(svc.endsAt), "HH:mm")]) : "Counting up"
     settingsLabel: "Timer settings"
     onSettingsClicked: { q.dismissed(); KitHost.openSettings("timer") }
     function start(kind, minutes) { if (q.svc) q.svc.start(kind, minutes) }
@@ -74,7 +74,7 @@ QuickPopup {
             model: [5, 10, 15, 25, 30, 60]
             delegate: QuickWide {
                 required property int modelData
-                label: modelData === 60 ? "1 hour" : modelData + " min"
+                label: modelData === 60 ? Tr.t("1 hour") : Tr.t("%1 min", [modelData])
                 on: q.svc && q.svc.mode === "timer" && q.svc.lengthMin === modelData
                 onClicked: q.start("timer", modelData)
             }
