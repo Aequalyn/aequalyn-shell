@@ -195,9 +195,9 @@ CcPage {
                                 Layout.fillWidth: true
                             }
                             Text {
-                                text: Tr.maybe(crow.editing ? "Press the keys for it. Esc cancels.")
+                                text: Tr.maybe(crow.editing ? "Press the keys for it. Esc cancels."
                                     : crow.confirming ? "Remove this key? The command is gone with it."
-                                    : crow.bind.command
+                                    : crow.bind.command)
                                 color: crow.confirming ? Cc.theme.accentRed : Cc.theme.textMuted
                                 font.family: Cc.sans
                                 font.pixelSize: 11
@@ -429,8 +429,8 @@ CcPage {
                 }
                 Text {
                     visible: !row.editing && !row.deleted && (row.mine || (row.bind && row.bind.hardware))
-                    text: Tr.maybe(row.mine ? "Aequalyn's own: " + (page.svc ? page.svc.chordText(row.bind.id) : ""))
-                        : "A key on the keyboard itself; press it to change"
+                    text: Tr.maybe(row.mine ? "Aequalyn's own: " + (page.svc ? page.svc.chordText(row.bind.id) : "")
+                        : "A key on the keyboard itself; press it to change")
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
                     font.pixelSize: 11

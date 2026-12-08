@@ -216,10 +216,10 @@ CcPage {
                 onClicked: WifiService.speedRunning ? WifiService.stopSpeedTest() : WifiService.runSpeedTest()
             }
             Text {
-                text: Tr.maybe(WifiService.speedPhase === "download" ? "Downloading…")
+                text: Tr.maybe(WifiService.speedPhase === "download" ? "Downloading…"
                     : WifiService.speedPhase === "upload" ? "Uploading…"
                     : WifiService.speedPhase === "done" ? "Done"
-                    : WifiService.speedPhase.indexOf("error") === 0 ? WifiService.speedPhase : ""
+                    : WifiService.speedPhase.indexOf("error") === 0 ? WifiService.speedPhase : "")
                 color: Cc.theme.textMuted
                 font.family: Cc.sans
                 font.pixelSize: 10
