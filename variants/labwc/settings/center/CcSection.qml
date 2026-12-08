@@ -4,6 +4,7 @@
 // the group. Previews are never framed here.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
 ColumnLayout {
     id: sec
@@ -21,7 +22,7 @@ ColumnLayout {
 
     Text {
         visible: sec.title !== ""
-        text: sec.title.toUpperCase()
+        text: Tr.maybe(sec.title).toUpperCase()
         color: Cc.theme.textSecondary
         font.family: Cc.sans
         font.pixelSize: 9
@@ -34,7 +35,7 @@ ColumnLayout {
     }
     Text {
         visible: sec.hint !== ""
-        text: sec.hint
+        text: Tr.maybe(sec.hint)
         color: Cc.theme.textMuted
         font.family: Cc.sans
         font.pixelSize: 10

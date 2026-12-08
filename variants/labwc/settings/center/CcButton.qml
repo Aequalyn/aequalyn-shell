@@ -2,6 +2,7 @@
 // normal state, a solid accent when `primary`, a red edge for danger and warning.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
 Rectangle {
     id: b
@@ -51,7 +52,7 @@ Rectangle {
         }
         Text {
             visible: b.text !== ""
-            text: b.text
+            text: Tr.maybe(b.text)
             color: b.ink
             opacity: b.primary ? 1 : 0.85
             font.family: Cc.sans

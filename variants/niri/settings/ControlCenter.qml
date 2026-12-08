@@ -30,6 +30,7 @@ import "center/Pages.js" as Pages
 import "../Plugins.js" as PluginRegistry
 import "../style/BarLooks.js" as BarLooks
 import "root:/style/backdrop"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -93,8 +94,8 @@ Scope {
     property string query: ""
     property string queryCat: ""           // a category chip, "" for all
     readonly property bool searching: root.query.trim() !== ""
-    readonly property var results: Pages.search(root.query, root.queryCat)
-    readonly property var resultCounts: root.searching ? Pages.counts(root.query) : ({})
+    readonly property var results: Pages.search(root.query, root.queryCat, s => Tr.t(s))
+    readonly property var resultCounts: root.searching ? Pages.counts(root.query, s => Tr.t(s)) : ({})
     property int pick: 0
     onQueryChanged: { root.pick = 0; if (root.query.trim() === "") root.queryCat = ""; }
     onQueryCatChanged: root.pick = 0
@@ -408,7 +409,7 @@ Scope {
                             }
                         }
                         Text {
-                            text: "Control Center"
+                            text: Tr.t("Control Center")
                             color: Cc.theme.textPrimary
                             font.family: Cc.sans
                             font.pixelSize: 16
@@ -418,7 +419,7 @@ Scope {
                         Text {
                             // as the Store shows its section beside its name: the
                             // page you are on, quieter than the window's title
-                            text: Pages.pages[root.page] ? Pages.pages[root.page].label : ""
+                            text: Pages.pages[root.page] ? Tr.t(Pages.pages[root.page].label) : ""
                             color: Cc.theme.textMuted
                             font.family: Cc.sans
                             font.pixelSize: 13
@@ -490,7 +491,7 @@ Scope {
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: search.text === ""
-                                text: "Search every setting, like “dark”, “bigger bar” or “headphones”"
+                                text: Tr.t("Search every setting, like “dark”, “bigger bar” or “headphones”")
                                 color: Cc.theme.textMuted
                                 font: search.font
                             }
@@ -572,7 +573,7 @@ Scope {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 anchors.top: catBox.bottom
                                 anchors.topMargin: 4
-                                text: cat.modelData.title
+                                text: Tr.t(cat.modelData.title)
                                 color: cat.on ? Cc.theme.textPrimary : Cc.theme.textMuted
                                 font.family: Cc.mono
                                 font.pixelSize: 11
@@ -620,7 +621,7 @@ Scope {
                         }
                         Text {
                             leftPadding: 8
-                            text: root.categoryNow ? root.categoryNow.icon + "  " + root.categoryNow.title : ""
+                            text: root.categoryNow ? root.categoryNow.icon + "  " + Tr.t(root.categoryNow.title) : ""
                             color: Cc.theme.accentPrimary
                             font.family: Cc.mono
                             font.pixelSize: 14
@@ -629,7 +630,7 @@ Scope {
                         Text {
                             leftPadding: 8
                             bottomPadding: 10
-                            text: root.categoryNow ? root.categoryNow.pages.length + (root.categoryNow.pages.length === 1 ? " page" : " pages") : ""
+                            text: root.categoryNow ? Tr.t(root.categoryNow.pages.length === 1 ? "%1 page" : "%1 pages", [root.categoryNow.pages.length]) : ""
                             color: Cc.theme.textMuted
                             font.family: Cc.mono
                             font.pixelSize: 11
@@ -674,7 +675,7 @@ Scope {
                                     }
                                     Text {
                                         anchors.verticalCenter: parent.verticalCenter
-                                        text: navItem.info.label
+                                        text: Tr.t(navItem.info.label)
                                         color: navItem.on ? Cc.theme.textPrimary : Cc.theme.textSecondary
                                         font.family: Cc.sans
                                         font.pixelSize: 13
@@ -789,8 +790,8 @@ Scope {
                         anchors.leftMargin: 20
                         anchors.verticalCenter: parent.verticalCenter
                         text: root.searching
-                            ? "↑ ↓  move     ⏎  change or open     ← →  adjust     tab  category     esc  clear"
-                            : "↑ ↓  move     ← →  rail / list     pg up pg dn  categories     ctrl k  search     esc  close"
+                            ? Tr.t("↑ ↓  move     ⏎  change or open     ← →  adjust     tab  category     esc  clear")
+                            : Tr.t("↑ ↓  move     ← →  rail / list     pg up pg dn  categories     ctrl k  search     esc  close")
                         color: Cc.theme.textMuted
                         font.family: Cc.mono
                         font.pixelSize: 10
@@ -799,7 +800,7 @@ Scope {
                         anchors.right: parent.right
                         anchors.rightMargin: 20
                         anchors.verticalCenter: parent.verticalCenter
-                        text: "Changes are saved as you make them"
+                        text: Tr.t("Changes are saved as you make them")
                         color: Cc.theme.textMuted
                         font.family: Cc.sans
                         font.pixelSize: 11
@@ -848,7 +849,7 @@ Scope {
                                     Text {
                                         id: chipText
                                         anchors.centerIn: parent
-                                        text: chip.modelData.title + "  " + chip.n
+                                        text: Tr.t(chip.modelData.title) + "  " + chip.n
                                         color: chip.on ? Cc.theme.accentPrimary : Cc.theme.textSecondary
                                         font.family: Cc.mono
                                         font.pixelSize: 11
@@ -864,7 +865,7 @@ Scope {
                             }
                         }
                         Text {
-                            text: root.results.length === 0 ? "" : root.results.length + (root.results.length === 1 ? " setting" : " settings")
+                            text: root.results.length === 0 ? "" : Tr.t(root.results.length === 1 ? "%1 setting" : "%1 settings", [root.results.length])
                             color: Cc.theme.textMuted
                             font.family: Cc.mono
                             font.pixelSize: 11
@@ -872,7 +873,7 @@ Scope {
                         Text {
                             visible: root.results.length === 0
                             Layout.fillWidth: true
-                            text: "Nothing matches “" + root.query.trim() + "”. Try other words, like “dark”, “bigger” or “headphones”."
+                            text: Tr.t("Nothing matches “%1”. Try other words, like “dark”, “bigger” or “headphones”.", [root.query.trim()])
                             color: Cc.theme.textMuted
                             font.family: Cc.sans
                             font.pixelSize: 13
@@ -935,7 +936,7 @@ Scope {
                                         spacing: 1
                                         Text {
                                             Layout.fillWidth: true
-                                            text: res.modelData.label
+                                            text: Tr.t(res.modelData.label)
                                             color: res.on ? Cc.theme.textPrimary : Cc.theme.textSecondary
                                             font.family: Cc.sans
                                             font.pixelSize: 13
@@ -965,7 +966,7 @@ Scope {
                                         Text {
                                             Layout.preferredWidth: 150
                                             horizontalAlignment: Text.AlignHCenter
-                                            text: root.valueText(res.e)
+                                            text: Tr.maybe(root.valueText(res.e))
                                             color: Cc.theme.accentPrimary
                                             font.family: Cc.mono
                                             font.pixelSize: 12
@@ -975,7 +976,7 @@ Scope {
                                     }
                                     Text {
                                         visible: !res.editable
-                                        text: "Open  ›"
+                                        text: Tr.t("Open  ›")
                                         color: res.on ? Cc.theme.accentPrimary : Cc.theme.textMuted
                                         font.family: Cc.mono
                                         font.pixelSize: 11

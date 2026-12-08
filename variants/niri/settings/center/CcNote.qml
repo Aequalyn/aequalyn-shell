@@ -1,14 +1,16 @@
-// A line of quiet explanation under a section, at the small hint size.
+// A line of quiet explanation under a section, at the small hint size, in the desktop's
+// language (i18n/Tr.qml) when there is a translation for it.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
-Text {
+Item {
     id: note
-    color: Cc.theme.textMuted
+    property string text: ""
+    property color color: Cc.theme.textMuted
     opacity: 0.55
-    font.family: Cc.sans
-    font.pixelSize: 10
-    wrapMode: Text.WordWrap
+    implicitWidth: label.implicitWidth
+    implicitHeight: label.implicitHeight
     Layout.fillWidth: true
     // in a section's group: room of its own beside the rows
     readonly property bool grouped: Cc.inGroup(note)
@@ -17,4 +19,14 @@ Text {
     Layout.rightMargin: roomy ? 10 : 0
     Layout.topMargin: roomy ? 6 : 0
     Layout.bottomMargin: roomy ? 6 : 0
+
+    Text {
+        id: label
+        width: note.width
+        text: Tr.maybe(note.text)
+        color: note.color
+        font.family: Cc.sans
+        font.pixelSize: 10
+        wrapMode: Text.WordWrap
+    }
 }

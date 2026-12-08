@@ -3,6 +3,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 Rectangle {
     id: t
@@ -60,7 +61,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 1
         Text {
-            text: t.title
+            text: Tr.maybe(t.title)
             color: Cc.theme.textPrimary
             font.family: Cc.sans
             font.pixelSize: 11
@@ -70,7 +71,7 @@ Rectangle {
         }
         Text {
             visible: t.sub !== ""
-            text: t.sub
+            text: Tr.maybe(t.sub)
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 9

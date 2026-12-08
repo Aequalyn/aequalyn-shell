@@ -3,6 +3,7 @@ import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
 import "root:/settings"
+import "root:/i18n"
 
 ColumnLayout {
     id: root
@@ -63,7 +64,7 @@ ColumnLayout {
                     anchors.left: parent.left; anchors.leftMargin: 10
                     anchors.right: parent.right; anchors.rightMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
-                    text: modelData.label
+                    text: Tr.maybe(modelData.label)
                     color: selected ? Cc.theme.textPrimary : Cc.theme.textSecondary
                     font.family: Cc.sans
                     font.pixelSize: 12

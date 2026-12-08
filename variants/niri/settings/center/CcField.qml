@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
+import "root:/i18n"
 
 Rectangle {
     id: f
@@ -54,7 +55,7 @@ Rectangle {
         Text {
             anchors.verticalCenter: parent.verticalCenter
             visible: input.text === "" && !input.activeFocus
-            text: f.placeholder
+            text: Tr.maybe(f.placeholder)
             color: Cc.alpha(Cc.theme.textPrimary, 0.4)
             font: input.font
         }

@@ -2,6 +2,7 @@
 // hairline and small fold header.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
 ColumnLayout {
     id: m
@@ -30,7 +31,7 @@ ColumnLayout {
                 anchors.verticalCenter: parent.verticalCenter
             }
             Text {
-                text: m.title
+                text: Tr.maybe(m.title)
                 color: area.containsMouse ? Cc.theme.textPrimary : Cc.theme.textSecondary
                 font.family: Cc.sans
                 font.pixelSize: 11

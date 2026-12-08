@@ -2,6 +2,7 @@
 // The card itself is a quiet tile; live previews are never drawn here.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
 Rectangle {
     id: card
@@ -36,7 +37,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 1
             Text {
-                text: card.title
+                text: Tr.maybe(card.title)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 11
@@ -45,7 +46,7 @@ Rectangle {
                 Layout.fillWidth: true
             }
             Text {
-                text: card.sub
+                text: Tr.maybe(card.sub)
                 color: card.lit ? Cc.theme.accentPrimary : Cc.theme.textMuted
                 opacity: card.lit ? 1 : 0.55
                 font.family: Cc.sans

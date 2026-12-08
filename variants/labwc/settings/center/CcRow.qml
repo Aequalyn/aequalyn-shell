@@ -4,6 +4,7 @@
 // buttons.
 import QtQuick
 import QtQuick.Layouts
+import "root:/i18n"
 
 Rectangle {
     id: r
@@ -94,7 +95,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 1
             Text {
-                text: r.title
+                text: Tr.maybe(r.title)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 11
@@ -104,7 +105,7 @@ Rectangle {
             }
             Text {
                 visible: r.sub !== ""
-                text: r.sub
+                text: Tr.maybe(r.sub)
                 color: Cc.theme.textMuted
                 font.family: Cc.sans
                 font.pixelSize: 9
@@ -116,13 +117,13 @@ Rectangle {
         RowLayout { id: tail; spacing: 6 }
         CcButton {
             visible: r.action2 !== ""
-            text: r.action2
+            text: Tr.maybe(r.action2)
             danger: r.danger2
             onClicked: r.activated2()
         }
         CcButton {
             visible: r.action !== ""
-            text: r.action
+            text: Tr.maybe(r.action)
             primary: r.primary
             enabled: !r.busy
             onClicked: r.activated()

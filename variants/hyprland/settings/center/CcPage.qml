@@ -11,6 +11,7 @@ import QtQuick.Controls
 import "root:/settings"
 import "../../Plugins.js" as PluginRegistry
 import "../../PluginInfo.js" as PluginInfo
+import "root:/i18n"
 
 Item {
     id: page
@@ -109,7 +110,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 3
                 Text {
-                    text: page.title
+                    text: Tr.maybe(page.title)
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
                     font.pixelSize: 22
@@ -119,7 +120,7 @@ Item {
                 }
                 Text {
                     visible: page.sub !== ""
-                    text: page.sub
+                    text: Tr.maybe(page.sub)
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
                     font.pixelSize: 11
@@ -167,7 +168,7 @@ Item {
                     spacing: 1
                     Text {
                         Layout.fillWidth: true
-                        text: (page.pluginEntry ? page.pluginEntry.label : page.title) + (page.pluginOn ? "  ·  on" : "  ·  off")
+                        text: Tr.maybe(page.pluginEntry ? page.pluginEntry.label : page.title) + (page.pluginOn ? "  ·  on" : "  ·  off")
                         color: Cc.theme.textPrimary
                         font.family: Cc.sans
                         font.pixelSize: 11

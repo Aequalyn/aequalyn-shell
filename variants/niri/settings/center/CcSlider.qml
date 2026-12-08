@@ -6,6 +6,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 Rectangle {
     id: s
@@ -76,7 +77,7 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Text {
-                text: s.title
+                text: Tr.maybe(s.title)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 11
@@ -94,7 +95,7 @@ Rectangle {
         }
         Text {
             visible: s.sub !== ""
-            text: s.sub
+            text: Tr.maybe(s.sub)
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 9
@@ -157,7 +158,7 @@ Rectangle {
         color: Cc.alpha(Cc.theme.textPrimary, sbArea.containsMouse ? 0.16 : 0.08)
         Text {
             anchors.centerIn: parent
-            text: sb.label
+            text: Tr.maybe(sb.label)
             color: Cc.theme.textPrimary
             opacity: 0.85
             font.family: Cc.mono
