@@ -16,8 +16,8 @@ CcPage {
     // kept once made: the greeting follows the hour
     property int hour: new Date().getHours()
     Timer { interval: 60000; repeat: true; running: true; onTriggered: page.hour = new Date().getHours() }
-    title: (hour < 5 ? "Good evening" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening")
-        + ". What would you like to change?"
+    title: Tr.t(hour < 5 ? "Good evening" : hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening")
+        + ". " + Tr.t("What would you like to change?")
     sub: "Click any part of your desktop below, or just start typing."
 
     readonly property var svc: AtelierHost.docks
@@ -121,7 +121,7 @@ CcPage {
             icon: "\u{F00AF}"; title: "Bluetooth"
             sub: !BluetoothService.available ? "No Bluetooth here" : !BluetoothService.powered ? "Off"
                 : BluetoothService.connectedName !== "" ? BluetoothService.connectedName
-                : BluetoothService.remembered.length + " remembered"
+                : Tr.t("%1 remembered", [BluetoothService.remembered.length])
             lit: BluetoothService.connectedName !== ""
             onClicked: Cc.go("bluetooth")
         }
@@ -132,7 +132,7 @@ CcPage {
         }
         CcCard {
             icon: "\u{F0379}"; title: "Screens"
-            sub: Quickshell.screens.length === 1 ? "1 screen" : Quickshell.screens.length + " screens"
+            sub: Tr.t(Quickshell.screens.length === 1 ? "%1 screen" : "%1 screens", [Quickshell.screens.length])
             onClicked: Cc.go("screens")
         }
         CcCard {
@@ -143,7 +143,7 @@ CcPage {
         }
         CcCard {
             icon: "\u{F033E}"; title: "Lock and sleep"
-            sub: AequalynSettings.lockEnabled ? "Locks after " + AequalynSettings.lockMinutes + " min" : "Never locks by itself"
+            sub: AequalynSettings.lockEnabled ? Tr.t("Locks after %1 min", [AequalynSettings.lockMinutes]) : "Never locks by itself"
             onClicked: Cc.go("sleep")
         }
     }
