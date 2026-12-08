@@ -1,0 +1,425 @@
+# Showcase: desktop widgets and their settings
+Showcase: Arrange could not load	Vitrină: Aranjarea nu s-a putut încărca	Etalage: Schikken kon niet laden	Vitrine : Disposer n'a pas pu se charger	Escaparate: no se pudo cargar Organizar
+Theme palette	Paleta temei	Themapalet	Palette du thème	Paleta del tema
+Duplicate	Duplică	Dupliceren	Dupliquer	Duplicar
+No widgets on this screen. Add one from the bar at the top.	Niciun widget pe acest ecran. Adaugă unul din bara de sus.	Geen widgets op dit scherm. Voeg er een toe via de balk bovenaan.	Aucun widget sur cet écran. Ajoutez-en un depuis la barre en haut.	No hay widgets en esta pantalla. Añade uno desde la barra de arriba.
+Snap	Lipire	Uitlijnen	Aimanter	Ajustar
+Done	Gata	Klaar	Terminé	Hecho
+Drag to move	Trage ca să muți	Sleep om te verplaatsen	Glisser pour déplacer	Arrastra para mover
+Network	Rețea	Netwerk	Réseau	Red
+Load	Încărcare	Belasting	Charge	Carga
+Uptime	Timp pornit	Uptime	Temps de fonctionnement	Tiempo encendido
+Swap	Swap	Swap	Swap	Swap
+Place	Loc	Plaats	Place	Lugar
+How tall it is, in pixels. Drag its corner in Arrange to change it by hand.	Cât de înalt e, în pixeli. Trage-i colțul în Aranjează ca să-l schimbi de mână.	Hoe hoog het is, in pixels. Sleep de hoek in Schikken om het met de hand te wijzigen.	Sa hauteur, en pixels. Faites glisser son coin dans Disposer pour la changer à la main.	Qué tan alto es, en píxeles. Arrastra su esquina en Organizar para cambiarlo a mano.
+Wider or narrower than the style's own shape, in percent.	Mai lat sau mai îngust decât forma proprie a stilului, în procente.	Breder of smaller dan de eigen vorm van de stijl, in procenten.	Plus large ou plus étroit que la forme du style, en pourcentage.	Más ancho o más estrecho que la forma propia del estilo, en porcentaje.
+Across	Orizontal	Horizontaal	En largeur	Horizontal
+Where its middle is, from the left edge (0) to the right (100).	Unde e mijlocul lui, de la marginea stângă (0) la dreapta (100).	Waar het midden is, van de linkerrand (0) tot de rechter (100).	Où est son milieu, du bord gauche (0) au droit (100).	Dónde está su centro, del borde izquierdo (0) al derecho (100).
+Where its middle is, from the top (0) to the bottom (100).	Unde e mijlocul lui, de sus (0) până jos (100).	Waar het midden is, van boven (0) tot onder (100).	Où est son milieu, du haut (0) au bas (100).	Dónde está su centro, de arriba (0) a abajo (100).
+Show on	Arată pe	Tonen op	Afficher sur	Mostrar en
+Main screen	Ecranul principal	Hoofdscherm	Écran principal	Pantalla principal
+Your main screen, every screen (each with its own copy in the same place), or one screen. In Arrange you can also drag it to another screen.	Ecranul principal, toate ecranele (fiecare cu propria copie în același loc) sau un singur ecran. În Aranjează îl poți trage și pe alt ecran.	Je hoofdscherm, elk scherm (elk met een eigen kopie op dezelfde plek), of één scherm. In Schikken kun je het ook naar een ander scherm slepen.	Votre écran principal, chaque écran (chacun avec sa copie au même endroit), ou un écran. Dans Disposer, vous pouvez aussi le glisser vers un autre écran.	Tu pantalla principal, todas (cada una con su copia en el mismo sitio) o una. En Organizar también puedes arrastrarlo a otra pantalla.
+Like the Card tab	Ca fila Card	Zoals het tabblad Kaart	Comme l'onglet Carte	Como la pestaña Tarjeta
+No card	Fără card	Geen kaart	Sans carte	Sin tarjeta
+No card leaves just this widget's ink on the wallpaper, whatever the Card tab says.	Fără card lasă doar cerneala acestui widget pe fundal, orice ar spune fila Card.	Geen kaart laat alleen de inkt van deze widget op de achtergrond, wat het tabblad Kaart ook zegt.	Sans carte ne laisse que l'encre de ce widget sur le fond d'écran, quoi que dise l'onglet Carte.	Sin tarjeta deja solo la tinta de este widget sobre el fondo, diga lo que diga la pestaña Tarjeta.
+From Colors	Din Culori	Uit Kleuren	Depuis Couleurs	De Colores
+Palette 1	Paletă 1	Palet 1	Palette 1	Paleta 1
+Palette 2	Paletă 2	Palet 2	Palette 2	Paleta 2
+Palette 3	Paletă 3	Palet 3	Palette 3	Paleta 3
+Palette 4	Paletă 4	Palet 4	Palette 4	Paleta 4
+Palette 5	Paletă 5	Palet 5	Palette 5	Paleta 5
+Palette 6	Paletă 6	Palet 6	Palette 6	Paleta 6
+From Colors follows the Colors tab. A palette color takes one of your theme's own colors for this widget.	Din Culori urmează fila Culori. O culoare de paletă ia una dintre culorile temei pentru acest widget.	Uit Kleuren volgt het tabblad Kleuren. Een paletkleur neemt een van de kleuren van je thema voor deze widget.	Depuis Couleurs suit l'onglet Couleurs. Une couleur de palette prend une des couleurs de votre thème pour ce widget.	De Colores sigue la pestaña Colores. Un color de paleta toma uno de los colores de tu tema para este widget.
+How strongly this widget shows.	Cât de puternic se vede acest widget.	Hoe sterk deze widget zichtbaar is.	L'intensité de ce widget.	Con qué intensidad se ve este widget.
+Caption	Legendă	Bijschrift	Légende	Leyenda
+A small line under the widget, like a city's name under its clock.	Un rând mic sub widget, ca numele unui oraș sub ceasul lui.	Een kleine regel onder de widget, zoals de naam van een stad onder haar klok.	Une petite ligne sous le widget, comme le nom d'une ville sous son horloge.	Una línea pequeña bajo el widget, como el nombre de una ciudad bajo su reloj.
+The time, in any of the faces.	Ora, în oricare dintre cadrane.	De tijd, in elke wijzerplaat.	L'heure, dans n'importe quel cadran.	La hora, en cualquiera de las esferas.
+How it tells the time.	Cum arată ora.	Hoe het de tijd aangeeft.	Comment il donne l'heure.	Cómo da la hora.
+Time	Oră	Tijd	Heure	Hora
+Off counts to 12 and shows AM and PM where the face has room.	Oprit numără până la 12 și arată AM și PM unde cadranul are loc.	Uit telt tot 12 en toont AM en PM waar de wijzerplaat ruimte heeft.	Désactivé compte jusqu'à 12 et affiche AM et PM là où le cadran a la place.	Desactivado cuenta hasta 12 y muestra AM y PM donde la esfera tiene sitio.
+Seconds	Secunde	Seconden	Secondes	Segundos
+Faces that have no place for them leave them out.	Cadranele care nu au loc pentru ele le omit.	Wijzerplaten zonder ruimte ervoor laten ze weg.	Les cadrans sans place pour elles les omettent.	Las esferas sin sitio para ellos los omiten.
+Leading zero	Zero în față	Voorloopnul	Zéro initial	Cero inicial
+Blink the colon	Clipește două puncte	Dubbele punt knipperen	Faire clignoter les deux-points	Parpadear los dos puntos
+The colon fades every other second.	Două puncte se estompează din două în două secunde.	De dubbele punt vervaagt om de andere seconde.	Les deux-points s'estompent une seconde sur deux.	Los dos puntos se atenúan cada dos segundos.
+Time zone	Fus orar	Tijdzone	Fuseau horaire	Zona horaria
+Empty is your own time. A zone like Asia/Tokyo makes a world clock; put the city in Caption.	Gol e ora ta. O zonă ca Asia/Tokyo face un ceas mondial; pune orașul la Legendă.	Leeg is je eigen tijd. Een zone zoals Asia/Tokyo maakt een wereldklok; zet de stad in Bijschrift.	Vide est votre heure. Une zone comme Asia/Tokyo fait une horloge mondiale ; mettez la ville dans Légende.	Vacío es tu hora. Una zona como Asia/Tokyo hace un reloj mundial; pon la ciudad en Leyenda.
+The date, a calendar, the year or the moon.	Data, un calendar, anul sau luna.	De datum, een kalender, het jaar of de maan.	La date, un calendrier, l'année ou la lune.	La fecha, un calendario, el año o la luna.
+How it shows the date.	Cum arată data.	Hoe het de datum toont.	Comment il affiche la date.	Cómo muestra la fecha.
+Weeks start on Monday	Săptămânile încep luni	Weken beginnen op maandag	Les semaines commencent le lundi	Las semanas empiezan el lunes
+Off starts them on Sunday.	Oprit le începe duminică.	Uit laat ze op zondag beginnen.	Désactivé les fait commencer le dimanche.	Desactivado las empieza el domingo.
+How busy your computer is: processor, memory, disk, battery and more.	Cât de ocupat e calculatorul: procesor, memorie, disc, baterie și altele.	Hoe druk je computer is: processor, geheugen, schijf, batterij en meer.	À quel point votre ordinateur travaille : processeur, mémoire, disque, batterie et plus.	Lo ocupado que está tu equipo: procesador, memoria, disco, batería y más.
+How it shows the readings.	Cum arată citirile.	Hoe het de metingen toont.	Comment il affiche les mesures.	Cómo muestra las lecturas.
+Readings	Citiri	Metingen	Mesures	Lecturas
+Pick what to show, in the order you click them. Battery and Heat show only where the computer has them.	Alege ce să arate, în ordinea în care apeși. Bateria și Căldura apar doar unde calculatorul le are.	Kies wat je wilt tonen, in de volgorde waarin je klikt. Batterij en Warmte verschijnen alleen als de computer ze heeft.	Choisissez quoi afficher, dans l'ordre des clics. Batterie et Chaleur n'apparaissent que si l'ordinateur les a.	Elige qué mostrar, en el orden en que hagas clic. Batería y Calor solo aparecen si el equipo los tiene.
+Update every	Actualizează la fiecare	Bijwerken elke	Mettre à jour toutes les	Actualizar cada
+Seconds between readings.	Secunde între citiri.	Seconden tussen metingen.	Secondes entre les mesures.	Segundos entre lecturas.
+Heat in °F instead of °C.	Căldura în °F în loc de °C.	Warmte in °F in plaats van °C.	Chaleur en °F au lieu de °C.	Calor en °F en lugar de °C.
+The folder whose disk Disk measures.	Dosarul al cărui disc îl măsoară Disc.	De map waarvan Schijf de schijf meet.	Le dossier dont Disque mesure le disque.	La carpeta cuyo disco mide Disco.
+What is playing, from any music or video app.	Ce se redă, din orice aplicație de muzică sau video.	Wat er speelt, uit elke muziek- of video-app.	Ce qui joue, depuis n'importe quelle application de musique ou de vidéo.	Lo que suena, desde cualquier aplicación de música o vídeo.
+How it shows the music.	Cum arată muzica.	Hoe het de muziek toont.	Comment il affiche la musique.	Cómo muestra la música.
+Music	Muzică	Muziek	Musique	Música
+Hide it	Ascunde-l	Verbergen	Le masquer	Ocultarlo
+Say so	Spune asta	Het zeggen	Le dire	Decirlo
+Hide it keeps the desktop clear until something plays.	Ascunde-l ține desktopul liber până se redă ceva.	Verbergen houdt het bureaublad leeg tot er iets speelt.	Le masquer garde le bureau dégagé jusqu'à ce que quelque chose joue.	Ocultarlo mantiene el escritorio despejado hasta que algo suene.
+Only from	Doar din	Alleen van	Seulement depuis	Solo de
+Empty follows whatever is playing. A name keeps it to that app.	Gol urmează orice se redă. Un nume îl limitează la acea aplicație.	Leeg volgt wat er speelt. Een naam houdt het bij die app.	Vide suit ce qui joue. Un nom le limite à cette application.	Vacío sigue lo que suene. Un nombre lo limita a esa aplicación.
+Your own words: a note, quotes, a greeting or a countdown.	Cuvintele tale: o notiță, citate, un salut sau o numărătoare inversă.	Je eigen woorden: een notitie, citaten, een begroeting of een aftelling.	Vos propres mots : une note, des citations, un salut ou un compte à rebours.	Tus propias palabras: una nota, citas, un saludo o una cuenta atrás.
+How it sets the text.	Cum așază textul.	Hoe het de tekst opmaakt.	Comment il met en forme le texte.	Cómo compone el texto.
+Shows	Arată	Toont	Affiche	Muestra
+A note	O notiță	Een notitie	Une note	Una nota
+Quotes	Citate	Citaten	Citations	Citas
+A greeting	Un salut	Een begroeting	Un salut	Un saludo
+A countdown	O numărătoare inversă	Een aftelling	Un compte à rebours	Una cuenta atrás
+Time since	Timp de la	Tijd sinds	Temps écoulé	Tiempo desde
+A note is your text. Quotes takes a new one each day from the ones you write, split by |. A greeting changes with the time of day. A countdown counts down to a date; Time since counts up from one.	O notiță e textul tău. Citate ia unul nou în fiecare zi dintre cele scrise de tine, despărțite de |. Un salut se schimbă cu momentul zilei. O numărătoare inversă numără până la o dată; Timp de la numără de la una.	Een notitie is je tekst. Citaten neemt elke dag een nieuwe uit wat je schrijft, gescheiden door |. Een begroeting verandert met het moment van de dag. Een aftelling telt af naar een datum; Tijd sinds telt op vanaf een datum.	Une note est votre texte. Citations en prend une nouvelle chaque jour parmi celles que vous écrivez, séparées par |. Un salut change selon le moment de la journée. Un compte à rebours décompte jusqu'à une date ; Temps écoulé compte depuis une date.	Una nota es tu texto. Citas toma una nueva cada día de las que escribas, separadas por |. Un saludo cambia con la hora del día. Una cuenta atrás cuenta hasta una fecha; Tiempo desde cuenta desde una.
+Make something beautiful today.	Fă ceva frumos azi.	Maak vandaag iets moois.	Faites quelque chose de beau aujourd'hui.	Haz algo bonito hoy.
+The note, your quotes (split by |, an author after —), what a countdown is for, or a line under a greeting.	Notița, citatele tale (despărțite de |, un autor după —), pentru ce e numărătoarea inversă sau un rând sub salut.	De notitie, je citaten (gescheiden door |, een auteur na —), waar een aftelling voor is, of een regel onder een begroeting.	La note, vos citations (séparées par |, un auteur après —), l'objet d'un compte à rebours, ou une ligne sous un salut.	La nota, tus citas (separadas por |, un autor tras —), para qué es la cuenta atrás, o una línea bajo un saludo.
+Small line	Rând mic	Kleine regel	Petite ligne	Línea pequeña
+A smaller line: the author of a note, or the name a greeting says.	Un rând mai mic: autorul unei notițe sau numele pe care îl spune salutul.	Een kleinere regel: de auteur van een notitie, of de naam die een begroeting noemt.	Une ligne plus petite : l'auteur d'une note, ou le nom que dit un salut.	Una línea más pequeña: el autor de una nota o el nombre que dice un saludo.
+Countdown	Numărătoare inversă	Aftelling	Compte à rebours	Cuenta atrás
+YYYY-MM-DD, with a time if you like: 2027-05-15 21:00.	AAAA-LL-ZZ, cu o oră dacă vrei: 2027-05-15 21:00.	JJJJ-MM-DD, met een tijd als je wilt: 2027-05-15 21:00.	AAAA-MM-JJ, avec une heure si vous voulez : 2027-05-15 21:00.	AAAA-MM-DD, con hora si quieres: 2027-05-15 21:00.
+Count in	Numără în	Tellen in	Compter en	Contar en
+Best fit	Cel mai potrivit	Best passend	Au mieux	Lo más adecuado
+Days	Zile	Dagen	Jours	Días
+Days, hours, minutes	Zile, ore, minute	Dagen, uren, minuten	Jours, heures, minutes	Días, horas, minutos
+Best fit uses days, then hours, then minutes as it gets close.	Cel mai potrivit folosește zile, apoi ore, apoi minute pe măsură ce se apropie.	Best passend gebruikt dagen, dan uren, dan minuten naarmate het dichterbij komt.	Au mieux utilise les jours, puis les heures, puis les minutes à l'approche.	Lo más adecuado usa días, luego horas, luego minutos al acercarse.
+When it's here	Când a sosit	Als het zover is	Quand c'est arrivé	Cuando llegue
+It's here!	A sosit!	Het is zover!	C'est arrivé !	¡Ya está aquí!
+What a countdown says once the date has come.	Ce spune numărătoarea inversă odată ce a venit data.	Wat een aftelling zegt als de datum er is.	Ce que dit un compte à rebours une fois la date venue.	Lo que dice una cuenta atrás cuando llega la fecha.
+Good night	Noapte bună	Goedenacht	Bonne nuit	Buenas noches
+Set a date for this countdown in its settings	Setează o dată pentru această numărătoare în setările ei	Stel een datum in voor deze aftelling in de instellingen	Réglez une date pour ce compte à rebours dans ses réglages	Pon una fecha para esta cuenta atrás en sus ajustes
+Not yet	Încă nu	Nog niet	Pas encore	Aún no
+Quiet	Liniștit	Rustig	Calme	Tranquilo
+Every day is a page you get to write — the desk	Fiecare zi e o pagină pe care o scrii tu — biroul	Elke dag is een bladzijde die jij mag schrijven — het bureau	Chaque jour est une page à écrire — le bureau	Cada día es una página que te toca escribir — el escritorio
+Morning edition	Ediția de dimineață	Ochtendeditie	Édition du matin	Edición matinal
+Form follows function	Forma urmează funcția	Vorm volgt functie	La forme suit la fonction	La forma sigue a la función
+Widgets on the desktop	Widgeturi pe desktop	Widgets op het bureaublad	Widgets sur le bureau	Widgets en el escritorio
+Off clears the desktop, with all your widgets and settings kept.	Oprit golește desktopul, păstrând toate widgeturile și setările.	Uit maakt het bureaublad leeg, met al je widgets en instellingen bewaard.	Désactivé vide le bureau, en gardant tous vos widgets et réglages.	Desactivado despeja el escritorio, conservando todos tus widgets y ajustes.
+Start from a look	Pornește de la un aspect	Begin met een look	Partir d'un style	Empezar desde un estilo
+Sets the widgets, their cards, colors and type in one go. Change anything after, it's yours.	Setează widgeturile, cardurile, culorile și tipografia dintr-odată. Schimbă orice după, e al tău.	Stelt de widgets, hun kaarten, kleuren en letters in één keer in. Verander daarna wat je wilt, het is van jou.	Règle les widgets, leurs cartes, couleurs et typographie d'un coup. Changez ce que vous voulez ensuite, c'est à vous.	Ajusta los widgets, sus tarjetas, colores y tipografía de una vez. Cambia lo que quieras después, es tuyo.
+Keep my widgets	Păstrează-mi widgeturile	Mijn widgets houden	Garder mes widgets	Conservar mis widgets
+On, a look only changes how your widgets look, not which ones there are or where.	Pornit, un aspect schimbă doar cum arată widgeturile, nu care sunt sau unde.	Aan verandert een look alleen hoe je widgets eruitzien, niet welke er zijn of waar.	Activé, un style ne change que l'apparence de vos widgets, pas lesquels ni où.	Activado, un estilo solo cambia cómo se ven tus widgets, no cuáles hay ni dónde.
+Your looks	Aspectele tale	Je looks	Vos styles	Tus estilos
+Twenty places to keep the desktop as it is now, widgets and all.	Douăzeci de locuri în care să păstrezi desktopul cum e acum, cu tot cu widgeturi.	Twintig plekken om het bureaublad te bewaren zoals het nu is, widgets en al.	Vingt places pour garder le bureau tel qu'il est, widgets compris.	Veinte huecos para guardar el escritorio como está ahora, widgets incluidos.
+Widgets	Widgeturi	Widgets	Widgets	Widgets
+On your desktop	Pe desktopul tău	Op je bureaublad	Sur votre bureau	En tu escritorio
+Add widgets, pick one to change it, or arrange them on the desktop by hand.	Adaugă widgeturi, alege unul ca să-l schimbi sau aranjează-le de mână pe desktop.	Voeg widgets toe, kies er een om te wijzigen, of schik ze met de hand op het bureaublad.	Ajoutez des widgets, choisissez-en un pour le modifier, ou disposez-les à la main.	Añade widgets, elige uno para cambiarlo u organízalos a mano en el escritorio.
+Follow Aequalyn	Urmează Aequalyn	Aequalyn volgen	Suivre Aequalyn	Seguir Aequalyn
+My own	Ale mele	Mijn eigen	Les miens	Los míos
+Theme takes your theme's colors. Bar and Dock take the colors that one has, whichever way you set them. They change with it, and the Colors tab waits until you choose My own.	Temă ia culorile temei. Bară și Dock iau culorile pe care le are acela, oricum le-ai setat. Se schimbă odată cu el, iar fila Culori așteaptă până alegi Ale mele.	Thema neemt de kleuren van je thema. Balk en Dock nemen de kleuren die die heeft, hoe je ze ook instelt. Ze veranderen mee, en het tabblad Kleuren wacht tot je Mijn eigen kiest.	Thème prend les couleurs de votre thème. Barre et Dock prennent les couleurs de celui-ci, quel que soit votre réglage. Elles changent avec lui, et l'onglet Couleurs attend que vous choisissiez Les miens.	Tema toma los colores de tu tema. Barra y Dock toman los colores que tenga ese, como los ajustes. Cambian con él, y la pestaña Colores espera hasta que elijas Los míos.
+Shape and surface	Formă și suprafață	Vorm en oppervlak	Forme et surface	Forma y superficie
+Every card gets the shape, surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, and changes with it. The tabs for those wait until you choose My own. Without a dock, Dock is the bar.	Fiecare card primește forma, suprafața, umplerea, textura, adâncimea, liniile, ornamentele, umbra și opacitatea barei sau a primului dock și se schimbă odată cu el. Filele acestora așteaptă până alegi Ale mele. Fără dock, Dock e bara.	Elke kaart krijgt de vorm, het oppervlak, de vulling, textuur, diepte, lijnen, versieringen, schaduw en dekking van de balk of je eerste dock, en verandert mee. De tabbladen daarvoor wachten tot je Mijn eigen kiest. Zonder dock is Dock de balk.	Chaque carte prend la forme, la surface, le remplissage, la texture, la profondeur, les lignes, les ornements, l'ombre et l'opacité de la barre ou de votre premier dock, et change avec. Leurs onglets attendent que vous choisissiez Les miens. Sans dock, Dock est la barre.	Cada tarjeta toma la forma, superficie, relleno, textura, profundidad, líneas, adornos, sombra y opacidad de la barra o de tu primer dock, y cambia con él. Sus pestañas esperan hasta que elijas Los míos. Sin dock, Dock es la barra.
+The card each widget sits on.	Cardul pe care stă fiecare widget.	De kaart waarop elke widget staat.	La carte sur laquelle repose chaque widget.	La tarjeta sobre la que va cada widget.
+On top	Sus	Boven	En haut	Arriba
+At the bottom	Jos	Onder	En bas	Abajo
+Keeps the corners on one side square, the other side stays round. Also for the ends that round their corners.	Păstrează drepte colțurile de pe o parte, cealaltă rămâne rotundă. Și pentru capetele care își rotunjesc colțurile.	Houdt de hoeken aan één kant recht, de andere kant blijft rond. Ook voor uiteinden die hun hoeken afronden.	Garde carrés les coins d'un côté, l'autre reste rond. Aussi pour les extrémités qui arrondissent leurs coins.	Mantiene rectas las esquinas de un lado, el otro sigue redondo. También para los extremos que redondean sus esquinas.
+For the shapes with round corners.	Pentru formele cu colțuri rotunde.	Voor de vormen met ronde hoeken.	Pour les formes aux coins ronds.	Para las formas con esquinas redondas.
+Room inside	Spațiu interior	Ruimte binnenin	Espace intérieur	Espacio interior
+Space between the card's edge and the widget, as a part of the widget's size.	Spațiul dintre marginea cardului și widget, ca parte din mărimea widgetului.	Ruimte tussen de rand van de kaart en de widget, als deel van de grootte van de widget.	L'espace entre le bord de la carte et le widget, en part de la taille du widget.	Espacio entre el borde de la tarjeta y el widget, como parte del tamaño del widget.
+What the card is made of.	Din ce e făcut cardul.	Waar de kaart van gemaakt is.	De quoi est faite la carte.	De qué está hecha la tarjeta.
+Card opacity	Opacitatea cardului	Dekking van de kaart	Opacité de la carte	Opacidad de la tarjeta
+How much of the wallpaper shows through.	Cât din fundal se vede prin el.	Hoeveel van de achtergrond doorschijnt.	La part du fond d'écran qui transparaît.	Cuánto del fondo se ve a través.
+Gradient fades into a second color, set below. Glass adds a shine along the top.	Gradient trece într-o a doua culoare, setată mai jos. Sticlă adaugă un luciu sus.	Verloop vloeit over in een tweede kleur, hieronder in te stellen. Glas voegt een glans langs de bovenkant toe.	Dégradé se fond dans une seconde couleur, réglée ci-dessous. Verre ajoute un reflet en haut.	Degradado pasa a un segundo color, ajustado abajo. Cristal añade un brillo arriba.
+Next theme color	Următoarea culoare a temei	Volgende themakleur	Couleur suivante du thème	Siguiente color del tema
+Theme colors	Culorile temei	Themakleuren	Couleurs du thème	Colores del tema
+The color the gradient ends in. Theme colors runs the card through several colors of your Aequalyn theme.	Culoarea în care se termină gradientul. Culorile temei trec cardul prin mai multe culori ale temei Aequalyn.	De kleur waarin het verloop eindigt. Themakleuren laat de kaart door meerdere kleuren van je Aequalyn-thema lopen.	La couleur où finit le dégradé. Couleurs du thème fait passer la carte par plusieurs couleurs de votre thème Aequalyn.	El color en que termina el degradado. Colores del tema pasa la tarjeta por varios colores de tu tema Aequalyn.
+Gradient runs	Direcția gradientului	Richting van het verloop	Sens du dégradé	Dirección del degradado
+Which way the card fades.	În ce direcție se estompează cardul.	Welke kant de kaart op vervaagt.	Dans quel sens la carte s'estompe.	Hacia dónde se desvanece la tarjeta.
+A faint texture over the card.	O textură fină peste card.	Een vage textuur over de kaart.	Une légère texture sur la carte.	Una textura tenue sobre la tarjeta.
+A light and a dark edge make the card stand out or sink in.	O margine deschisă și una închisă fac cardul să iasă în relief sau să se adâncească.	Een lichte en een donkere rand laten de kaart uitsteken of wegzakken.	Un bord clair et un sombre font ressortir ou s'enfoncer la carte.	Un borde claro y uno oscuro hacen que la tarjeta resalte o se hunda.
+Deep	Adânc	Diep	Profond	Profundo
+Lifted	Ridicat	Opgetild	Surélevé	Elevado
+Under the card. Glow shines in the accent instead.	Sub card. Strălucire luminează în accent în schimb.	Onder de kaart. Gloed straalt in plaats daarvan in de accentkleur.	Sous la carte. Lueur brille dans l'accent à la place.	Bajo la tarjeta. Brillo resplandece en el acento en su lugar.
+The edge of the card. Lines follow the card's shape.	Marginea cardului. Liniile urmează forma cardului.	De rand van de kaart. Lijnen volgen de vorm van de kaart.	Le bord de la carte. Les lignes suivent sa forme.	El borde de la tarjeta. Las líneas siguen su forma.
+Color and width	Culoare și grosime	Kleur en dikte	Couleur et épaisseur	Color y grosor
+Window border draws the lines like your windows' border, with the same gradient and angle.	Marginea ferestrei desenează liniile ca marginea ferestrelor, cu același gradient și unghi.	Vensterrand tekent de lijnen zoals de rand van je vensters, met hetzelfde verloop en dezelfde hoek.	Bordure de fenêtre trace les lignes comme la bordure de vos fenêtres, avec le même dégradé et angle.	Borde de ventana dibuja las líneas como el borde de tus ventanas, con el mismo degradado y ángulo.
+Rail on	Șină pe	Rail aan	Rail sur	Raíl en
+Top and bottom	Sus și jos	Boven en onder	Haut et bas	Arriba y abajo
+Which side of the card the rail runs along. Line width sets how thick it is.	Pe ce parte a cardului merge șina. Grosimea liniei stabilește cât e de groasă.	Langs welke kant van de kaart de rail loopt. Lijndikte bepaalt hoe dik die is.	De quel côté de la carte court le rail. L'épaisseur de ligne règle son épaisseur.	Por qué lado de la tarjeta va el raíl. El grosor de línea fija lo grueso que es.
+Fades the lines from their own color into a second one.	Estompează liniile din culoarea lor într-o a doua.	Laat de lijnen van hun eigen kleur overgaan in een tweede.	Fond les lignes de leur couleur vers une seconde.	Desvanece las líneas de su color a un segundo.
+Fade into	Estompează spre	Overgaan in	Fondre vers	Desvanecer hacia
+The second color. Theme colors runs the lines, and the rails and brackets drawn with them, through several colors of your Aequalyn theme.	A doua culoare. Culorile temei trec liniile, și șinele și parantezele desenate cu ele, prin mai multe culori ale temei Aequalyn.	De tweede kleur. Themakleuren laat de lijnen, en de rails en haken die ermee getekend zijn, door meerdere kleuren van je Aequalyn-thema lopen.	La seconde couleur. Couleurs du thème fait passer les lignes, et les rails et crochets tracés avec, par plusieurs couleurs de votre thème Aequalyn.	El segundo color. Colores del tema pasa las líneas, y los raíles y corchetes dibujados con ellas, por varios colores de tu tema Aequalyn.
+Decoration	Decorațiune	Versiering	Décoration	Decoración
+Decoration on the card, in the accent. Ornaments sit where the card's shape has its corners.	Decorațiune pe card, în accent. Ornamentele stau unde forma cardului are colțuri.	Versiering op de kaart, in de accentkleur. Versieringen zitten waar de vorm van de kaart hoeken heeft.	Décoration sur la carte, dans l'accent. Les ornements se placent aux coins de la forme.	Decoración en la tarjeta, en el acento. Los adornos van donde la forma tiene sus esquinas.
+Type	Tipografie	Letters	Typographie	Tipografía
+UI font and Mono font follow the ones you choose in Text, live. The others come with Showcase. Search finds every font on your computer.	Fontul interfeței și fontul mono urmează pe cele alese în Text, pe loc. Celelalte vin cu Vitrina. Căutarea găsește orice font de pe calculator.	Interfacelettertype en monolettertype volgen live wat je bij Tekst kiest. De andere komen met Etalage. Zoeken vindt elk lettertype op je computer.	Police d'interface et police mono suivent en direct celles choisies dans Texte. Les autres viennent avec Vitrine. La recherche trouve toutes les polices de votre ordinateur.	La fuente de interfaz y la monoespaciada siguen en vivo las que elijas en Texto. Las demás vienen con Escaparate. La búsqueda encuentra cualquier fuente de tu equipo.
+Styles with their own lettering	Stiluri cu litere proprii	Stijlen met eigen letters	Styles à lettrage propre	Estilos con letras propias
+Keep theirs	Păstrează-le pe ale lor	Hun eigen houden	Garder les leurs	Mantener las suyas
+Use this font too	Folosește și acest font	Ook dit lettertype gebruiken	Utiliser aussi cette police	Usar también esta fuente
+Some widgets bring a serif, a mono or a display font of their own. Use this font too writes those in your font as well; with the UI font, mono lettering is in the Mono font. Picking a font turns it on.	Unele widgeturi aduc un font serif, mono sau decorativ propriu. Folosește și acest font le scrie și pe acelea în fontul tău; cu fontul interfeței, literele mono sunt în fontul mono. Alegerea unui font îl pornește.	Sommige widgets hebben een eigen schreef-, mono- of displaylettertype. Ook dit lettertype gebruiken schrijft die ook in jouw lettertype; met het interfacelettertype staan monoletters in het monolettertype. Een lettertype kiezen zet het aan.	Certains widgets apportent une police à empattements, mono ou d'affichage. Utiliser aussi cette police les écrit dans la vôtre ; avec la police d'interface, le lettrage mono est dans la police mono. Choisir une police l'active.	Algunos widgets traen una fuente con serifa, monoespaciada o de exhibición propia. Usar también esta fuente las escribe también en tu fuente; con la de interfaz, las letras mono van en la monoespaciada. Elegir una fuente lo activa.
+Weight	Grosime	Gewicht	Graisse	Grosor
+On the wallpaper	Pe fundal	Op de achtergrond	Sur le fond d'écran	Sobre el fondo
+Text effect	Efect de text	Teksteffect	Effet de texte	Efecto de texto
+Soft shadow	Umbră moale	Zachte schaduw	Ombre douce	Sombra suave
+Deep shadow	Umbră adâncă	Diepe schaduw	Ombre profonde	Sombra profunda
+Helps widgets without a card read on any wallpaper. Glow shines in the accent.	Ajută widgeturile fără card să se citească pe orice fundal. Strălucire luminează în accent.	Helpt widgets zonder kaart leesbaar te zijn op elke achtergrond. Gloed straalt in de accentkleur.	Aide les widgets sans carte à se lire sur n'importe quel fond. Lueur brille dans l'accent.	Ayuda a que los widgets sin tarjeta se lean en cualquier fondo. Brillo resplandece en el acento.
+Scheme	Schemă	Schema	Schéma	Esquema
+Follow theme matches your Aequalyn theme live. Theme palette gives every widget its own color from the theme. Window borders takes your windows' border colors and spreads them across the screen. Custom lets you choose them yourself. Monochrome uses no color at all.	Urmează tema se potrivește pe loc cu tema Aequalyn. Paleta temei dă fiecărui widget culoarea lui din temă. Marginile ferestrelor ia culorile marginilor ferestrelor și le răspândește pe ecran. Personalizat te lasă să le alegi. Monocrom nu folosește nicio culoare.	Thema volgen past live bij je Aequalyn-thema. Themapalet geeft elke widget een eigen kleur uit het thema. Vensterranden neemt de randkleuren van je vensters en verspreidt ze over het scherm. Eigen laat je ze zelf kiezen. Monochroom gebruikt helemaal geen kleur.	Suivre le thème s'accorde en direct à votre thème Aequalyn. Palette du thème donne à chaque widget sa couleur du thème. Bordures des fenêtres prend les couleurs de bordure de vos fenêtres et les répartit sur l'écran. Personnalisé vous laisse les choisir. Monochrome n'utilise aucune couleur.	Seguir el tema combina en vivo con tu tema Aequalyn. Paleta del tema da a cada widget su propio color del tema. Bordes de ventana toma los colores del borde de tus ventanas y los reparte por la pantalla. Personalizado te deja elegirlos. Monocromo no usa ningún color.
+Custom colors	Culori personalizate	Eigen kleuren	Couleurs personnalisées	Colores personalizados
+The card, the text and the accent.	Cardul, textul și accentul.	De kaart, de tekst en het accent.	La carte, le texte et l'accent.	La tarjeta, el texto y el acento.
+Text without a card	Text fără card	Tekst zonder kaart	Texte sans carte	Texto sin tarjeta
+Theme text	Textul temei	Thematekst	Texte du thème	Texto del tema
+Bar text	Textul barei	Balktekst	Texte de la barre	Texto de la barra
+The color of widgets that sit straight on the wallpaper.	Culoarea widgeturilor care stau direct pe fundal.	De kleur van widgets die direct op de achtergrond staan.	La couleur des widgets posés directement sur le fond d'écran.	El color de los widgets que van directamente sobre el fondo.
+Widget opacity	Opacitatea widgeturilor	Dekking van widgets	Opacité des widgets	Opacidad de los widgets
+How strongly every widget shows. Each widget can be lighter still.	Cât de puternic se vede fiecare widget. Fiecare poate fi și mai slab.	Hoe sterk elke widget zichtbaar is. Elke widget kan nog lichter.	L'intensité de chaque widget. Chacun peut être encore plus léger.	Con qué intensidad se ve cada widget. Cada uno puede ser aún más tenue.
+Motion	Mișcare	Beweging	Mouvement	Movimiento
+Appear	Apariție	Verschijnen	Apparition	Aparición
+Appearing	Cum apare	Verschijning	Apparition	Al aparecer
+Zoom	Zoom	Zoom	Zoom	Zoom
+Rise	Ridicare	Opkomen	Montée	Subida
+Slide	Alunecare	Schuiven	Glissement	Deslizar
+Pop	Țâșnire	Ploppen	Surgissement	Saltar
+Unfold	Desfășurare	Ontvouwen	Dépliement	Desplegar
+How the widgets come in: when the shell starts, when you switch them on, and when a look changes them.	Cum apar widgeturile: când pornește shell-ul, când le pornești și când un aspect le schimbă.	Hoe de widgets binnenkomen: als de shell start, als je ze aanzet, en als een look ze verandert.	Comment arrivent les widgets : au démarrage du shell, quand vous les activez, et quand un style les change.	Cómo entran los widgets: al arrancar el shell, al activarlos y cuando un estilo los cambia.
+One after another	Unul după altul	Na elkaar	L'un après l'autre	Uno tras otro
+Each widget comes in a moment after the one before.	Fiecare widget apare la o clipă după cel dinainte.	Elke widget komt een moment na de vorige.	Chaque widget arrive un instant après le précédent.	Cada widget entra un momento después del anterior.
+Speed	Viteză	Snelheid	Vitesse	Velocidad
+Milliseconds. 0 turns every animation off.	Milisecunde. 0 oprește orice animație.	Milliseconden. 0 zet elke animatie uit.	Millisecondes. 0 désactive toute animation.	Milisegundos. 0 desactiva toda animación.
+Clocks	Ceasuri	Klokken	Horloges	Relojes
+Sweeping second hands	Secundare care alunecă	Glijdende secondewijzers	Trotteuses balayantes	Segunderos continuos
+Second hands glide instead of ticking. Uses a little more power.	Secundarele alunecă în loc să ticăie. Consumă puțin mai multă energie.	Secondewijzers glijden in plaats van te tikken. Kost iets meer energie.	Les trotteuses glissent au lieu de sauter. Consomme un peu plus.	Los segunderos se deslizan en vez de hacer tictac. Gasta un poco más.
+Flip and roll	Întoarcere și rulare	Klappen en rollen	Basculer et rouler	Girar y rodar
+Flip and Odometer animate as the digits change.	Flip și Odometru se animă când se schimbă cifrele.	Flip en Teller bewegen als de cijfers veranderen.	Flip et Compteur s'animent quand les chiffres changent.	Flip y Cuentakilómetros se animan al cambiar los dígitos.
+Show widgets	Arată widgeturile	Widgets tonen	Afficher les widgets	Mostrar widgets
+On empty workspaces	Pe spațiile de lucru goale	Op lege werkruimtes	Sur les espaces de travail vides	En espacios de trabajo vacíos
+Unless fullscreen	Doar fără ecran complet	Behalve bij volledig scherm	Sauf en plein écran	Salvo a pantalla completa
+They always sit behind your windows. On empty workspaces hides them while windows are open; Unless fullscreen hides them under a fullscreen window.	Stau mereu în spatele ferestrelor. Pe spațiile goale le ascunde cât sunt ferestre deschise; Doar fără ecran complet le ascunde sub o fereastră pe tot ecranul.	Ze staan altijd achter je vensters. Op lege werkruimtes verbergt ze zolang er vensters open zijn; Behalve bij volledig scherm verbergt ze onder een schermvullend venster.	Ils restent toujours derrière vos fenêtres. Sur les espaces vides les masque tant que des fenêtres sont ouvertes ; Sauf en plein écran les masque sous une fenêtre plein écran.	Siempre van detrás de tus ventanas. En espacios vacíos los oculta mientras haya ventanas abiertas; Salvo a pantalla completa los oculta bajo una ventana a pantalla completa.
+Milliseconds the widgets take to hide and come back.	Milisecundele în care widgeturile se ascund și revin.	Milliseconden die de widgets nodig hebben om te verdwijnen en terug te komen.	Millisecondes que mettent les widgets à se cacher et revenir.	Milisegundos que tardan los widgets en ocultarse y volver.
+Everything's size	Mărimea a tot	Grootte van alles	Taille de tout	Tamaño de todo
+Makes every widget bigger or smaller at once, for a high resolution screen.	Face toate widgeturile mai mari sau mai mici deodată, pentru un ecran de rezoluție înaltă.	Maakt alle widgets tegelijk groter of kleiner, voor een scherm met hoge resolutie.	Agrandit ou réduit tous les widgets d'un coup, pour un écran haute résolution.	Hace todos los widgets más grandes o pequeños a la vez, para una pantalla de alta resolución.
+Sizes follow	Mărimile urmează	Groottes volgen	Les tailles suivent	Los tamaños siguen
+Pixels	Pixeli	Pixels	Pixels	Píxeles
+Each screen's height	Înălțimea fiecărui ecran	De hoogte van elk scherm	La hauteur de chaque écran	La altura de cada pantalla
+Pixels keeps a widget the same size everywhere. Each screen's height grows it on a tall screen and shrinks it on a small one, so a widget shown on every screen looks the same on all of them.	Pixeli păstrează un widget la aceeași mărime peste tot. Înălțimea fiecărui ecran îl mărește pe un ecran înalt și îl micșorează pe unul mic, ca un widget arătat pe toate ecranele să arate la fel pe toate.	Pixels houdt een widget overal even groot. De hoogte van elk scherm maakt hem groter op een hoog scherm en kleiner op een klein scherm, zodat een widget op elk scherm er overal hetzelfde uitziet.	Pixels garde un widget à la même taille partout. La hauteur de chaque écran l'agrandit sur un grand écran et le réduit sur un petit, pour qu'un widget affiché partout ait le même aspect.	Píxeles mantiene un widget del mismo tamaño en todas partes. La altura de cada pantalla lo agranda en una pantalla alta y lo reduce en una pequeña, para que un widget mostrado en todas se vea igual.
+Where widgets set to Main screen go. Automatic takes the first screen Hyprland lists.	Unde merg widgeturile setate pe Ecranul principal. Automat ia primul ecran listat de Hyprland.	Waar widgets met Hoofdscherm heengaan. Automatisch neemt het eerste scherm dat Hyprland noemt.	Où vont les widgets réglés sur Écran principal. Automatique prend le premier écran listé par Hyprland.	A dónde van los widgets ajustados a Pantalla principal. Automático toma la primera pantalla que lista Hyprland.
+When a screen is unplugged	Când un ecran e deconectat	Als een scherm losgekoppeld wordt	Quand un écran est débranché	Cuando se desconecta una pantalla
+Move its widgets to the main screen	Mută-i widgeturile pe ecranul principal	Zijn widgets naar het hoofdscherm verplaatsen	Déplacer ses widgets sur l'écran principal	Mover sus widgets a la pantalla principal
+Hide them until it's back	Ascunde-le până revine	Verbergen tot het terug is	Les masquer jusqu'à son retour	Ocultarlos hasta que vuelva
+Widgets keep their screen in their settings either way, and go back to it when you plug it in again.	Widgeturile își păstrează ecranul în setări oricum și revin pe el când îl reconectezi.	Widgets houden hun scherm hoe dan ook in hun instellingen, en gaan erheen terug als je het weer aansluit.	Les widgets gardent leur écran dans leurs réglages dans tous les cas, et y retournent quand vous le rebranchez.	Los widgets guardan su pantalla en sus ajustes en cualquier caso, y vuelven a ella al reconectarla.
+Snap to a grid	Lipește de o grilă	Uitlijnen op een raster	Aimanter à une grille	Ajustar a una cuadrícula
+Widgets you drag in Arrange line up on a grid. Hold Shift to place freely.	Widgeturile trase în Aranjează se aliniază pe o grilă. Ține Shift ca să le pui liber.	Widgets die je in Schikken sleept lijnen uit op een raster. Houd Shift ingedrukt om vrij te plaatsen.	Les widgets glissés dans Disposer s'alignent sur une grille. Maintenez Maj pour placer librement.	Los widgets que arrastras en Organizar se alinean en una cuadrícula. Mantén Shift para colocarlos libremente.
+Grid size	Mărimea grilei	Rastergrootte	Taille de la grille	Tamaño de la cuadrícula
+Pixels between the grid lines.	Pixeli între liniile grilei.	Pixels tussen de rasterlijnen.	Pixels entre les lignes de la grille.	Píxeles entre las líneas de la cuadrícula.
+Shade while arranging	Umbră în timpul aranjării	Schaduw tijdens schikken	Ombre pendant la disposition	Sombra al organizar
+How dark the desktop gets behind the widgets you arrange.	Cât de întunecat devine desktopul în spatele widgeturilor pe care le aranjezi.	Hoe donker het bureaublad wordt achter de widgets die je schikt.	À quel point le bureau s'assombrit derrière les widgets que vous disposez.	Qué tan oscuro se vuelve el escritorio tras los widgets que organizas.
+Panel	Panou	Paneel	Panneau	Panel
+Button	Buton	Knop	Bouton	Botón
+Bar button	Butonul din bară	Balkknop	Bouton de barre	Botón de la barra
+Button text	Textul butonului	Knoptekst	Texte du bouton	Texto del botón
+Desk	Birou	Bureau	Bureau	Escritorio
+Shown when the button shows text.	Arătat când butonul arată text.	Getoond als de knop tekst toont.	Affiché quand le bouton affiche du texte.	Se muestra cuando el botón muestra texto.
+Show / hide	Arată / ascunde	Tonen / verbergen	Afficher / masquer	Mostrar / ocultar
+What a middle click on the button does.	Ce face un clic mijloc pe buton.	Wat een middelklik op de knop doet.	Ce que fait un clic du milieu sur le bouton.	Qué hace un clic central en el botón.
+What a right click on the button does.	Ce face un clic dreapta pe buton.	Wat een rechtsklik op de knop doet.	Ce que fait un clic droit sur le bouton.	Qué hace un clic derecho en el botón.
+Where the button opens the settings. You can always pop it out or dock it back from the header.	Unde deschide butonul setările. Le poți mereu desprinde sau andoca din antet.	Waar de knop de instellingen opent. Je kunt ze altijd losmaken of terugdocken via de kop.	Où le bouton ouvre les réglages. Vous pouvez toujours les détacher ou les ancrer depuis l'en-tête.	Dónde abre el botón los ajustes. Siempre puedes separarlos o acoplarlos desde la cabecera.
+Panel width	Lățimea panoului	Paneelbreedte	Largeur du panneau	Ancho del panel
+How wide the panel opens.	Cât de lat se deschide panoul.	Hoe breed het paneel opent.	Largeur à l'ouverture du panneau.	Qué tan ancho se abre el panel.
+Panel height	Înălțimea panoului	Paneelhoogte	Hauteur du panneau	Altura del panel
+How tall the panel opens.	Cât de înalt se deschide panoul.	Hoe hoog het paneel opent.	Hauteur à l'ouverture du panneau.	Qué tan alto se abre el panel.
+Spacing	Spațiere	Ruimte	Espacement	Espaciado
+Compact	Compact	Compact	Compact	Compacto
+Comfortable	Confortabil	Comfortabel	Confortable	Cómodo
+Spacious	Aerisit	Ruim	Aéré	Amplio
+How much air there is between things in this panel.	Cât aer e între lucrurile din acest panou.	Hoeveel lucht er tussen de dingen in dit paneel zit.	L'espace entre les éléments de ce panneau.	Cuánto aire hay entre las cosas de este panel.
+Panel roundness	Rotunjimea panoului	Rondheid van het paneel	Arrondi du panneau	Redondez del panel
+Draw the panel edge in color instead of a plain neutral line.	Desenează marginea panoului colorat în loc de o linie neutră.	Teken de rand van het paneel in kleur in plaats van een neutrale lijn.	Dessiner le bord du panneau en couleur au lieu d'une ligne neutre.	Dibuja el borde del panel en color en lugar de una línea neutra.
+When your theme's window border is a gradient, the panel outline runs through all its colors, at the same angle.	Când marginea ferestrei din temă e un gradient, conturul panoului trece prin toate culorile lui, la același unghi.	Als de vensterrand van je thema een verloop is, loopt de omlijning van het paneel door al zijn kleuren, onder dezelfde hoek.	Quand la bordure de fenêtre du thème est un dégradé, le contour du panneau passe par toutes ses couleurs, au même angle.	Cuando el borde de ventana del tema es un degradado, el contorno del panel pasa por todos sus colores, en el mismo ángulo.
+Outline color	Culoarea conturului	Omlijningskleur	Couleur du contour	Color del contorno
+Border's first	Prima a marginii	Eerste van de rand	Première de la bordure	Primero del borde
+Border's middle	Mijlocul marginii	Midden van de rand	Milieu de la bordure	Medio del borde
+Border's last	Ultima a marginii	Laatste van de rand	Dernière de la bordure	Último del borde
+The one color of the outline when it isn't a gradient.	Culoarea unică a conturului când nu e gradient.	De ene kleur van de omlijning als die geen verloop is.	La couleur unique du contour quand ce n'est pas un dégradé.	El color único del contorno cuando no es degradado.
+Panel tint	Nuanța panoului	Paneeltint	Teinte du panneau	Tinte del panel
+How much of the accent color washes over the panel background.	Cât din culoarea de accent acoperă fundalul panoului.	Hoeveel van de accentkleur over de achtergrond van het paneel ligt.	La part de couleur d'accent qui teinte le fond du panneau.	Cuánto del color de acento cubre el fondo del panel.
+Panel opacity	Opacitatea panoului	Paneeldekking	Opacité du panneau	Opacidad del panel
+Background of this panel.	Fundalul acestui panou.	Achtergrond van dit paneel.	Fond de ce panneau.	Fondo de este panel.
+Sun	Dum	zo	dim.	dom
+Mon	Lun	ma	lun.	lun
+Tue	Mar	di	mar.	mar
+Wed	Mie	wo	mer.	mié
+Thu	Joi	do	jeu.	jue
+Fri	Vin	vr	ven.	vie
+Sat	Sâm	za	sam.	sáb
+Jan	Ian	jan	janv.	ene
+Feb	Feb	feb	févr.	feb
+Mar	Mar	mrt	mars	mar
+Apr	Apr	apr	avr.	abr
+May	Mai	mei	mai	may
+Jun	Iun	jun	juin	jun
+Jul	Iul	jul	juil.	jul
+Aug	Aug	aug	août	ago
+Sep	Sep	sep	sept.	sep
+Oct	Oct	okt	oct.	oct
+Nov	Noi	nov	nov.	nov
+Dec	Dec	dec	déc.	dic
+New moon	Lună nouă	Nieuwe maan	Nouvelle lune	Luna nueva
+Waxing crescent	Semilună crescătoare	Wassende sikkel	Premier croissant	Luna creciente
+First quarter	Primul pătrar	Eerste kwartier	Premier quartier	Cuarto creciente
+Waxing gibbous	Lună crescătoare	Wassende maan	Gibbeuse croissante	Gibosa creciente
+Full moon	Lună plină	Volle maan	Pleine lune	Luna llena
+Waning gibbous	Lună descrescătoare	Afnemende maan	Gibbeuse décroissante	Gibosa menguante
+Last quarter	Ultimul pătrar	Laatste kwartier	Dernier quartier	Cuarto menguante
+Waning crescent	Semilună descrescătoare	Afnemende sikkel	Dernier croissant	Luna menguante
+One line	Un rând	Eén regel	Une ligne	Una línea
+One line writes the day and the date.	Un rând scrie ziua și data.	Eén regel schrijft de dag en de datum.	Une ligne écrit le jour et la date.	Una línea escribe el día y la fecha.
+Stacked	Stivuit	Gestapeld	Empilé	Apilado
+Stacked sets a big day of the month between the weekday and the month.	Stivuit pune ziua lunii mare între ziua săptămânii și lună.	Gestapeld zet een grote dag van de maand tussen de weekdag en de maand.	Empilé place un grand jour du mois entre le jour de la semaine et le mois.	Apilado pone el día del mes en grande entre el día de la semana y el mes.
+Tear-off	Calendar de rupt	Scheurkalender	Éphéméride	Taco
+Tear-off is a calendar page: the month on a colored band, the day big under it.	Calendar de rupt e o filă de calendar: luna pe o bandă colorată, ziua mare dedesubt.	Scheurkalender is een kalenderblad: de maand op een gekleurde band, de dag groot eronder.	Éphéméride est une page de calendrier : le mois sur une bande colorée, le jour en grand dessous.	Taco es una hoja de calendario: el mes en una banda de color, el día en grande debajo.
+Letter	Scrisoare	Brief	Lettre	Carta
+Letter writes it out the old way: Friday, the sixteenth of October.	Scrisoare o scrie ca odinioară: vineri, șaisprezece octombrie.	Brief schrijft het op de ouderwetse manier: vrijdag, de zestiende oktober.	Lettre l'écrit à l'ancienne : vendredi seize octobre.	Carta lo escribe a la antigua: viernes, dieciséis de octubre.
+ISO is the date as numbers, with the week and the day of the year under it.	ISO e data în cifre, cu săptămâna și ziua din an dedesubt.	ISO is de datum in cijfers, met de week en de dag van het jaar eronder.	ISO est la date en chiffres, avec la semaine et le jour de l'année dessous.	ISO es la fecha en números, con la semana y el día del año debajo.
+Week	Săptămână	Week	Semaine	Semana
+Week shows the seven days of this week, today marked.	Săptămână arată cele șapte zile ale săptămânii, cu ziua de azi marcată.	Week toont de zeven dagen van deze week, vandaag gemarkeerd.	Semaine montre les sept jours de la semaine, aujourd'hui marqué.	Semana muestra los siete días de esta semana, con hoy marcado.
+Month	Lună	Maand	Mois	Mes
+Month is this month's calendar, today circled.	Lună e calendarul lunii, cu ziua de azi încercuită.	Maand is de kalender van deze maand, vandaag omcirkeld.	Mois est le calendrier du mois, aujourd'hui entouré.	Mes es el calendario de este mes, con hoy en un círculo.
+Year dots	Anul în puncte	Jaarstippen	Année en points	Año en puntos
+Year dots is the whole year, a row of dots for each month: the days gone are filled in.	Anul în puncte e tot anul, un rând de puncte pe lună: zilele trecute sunt pline.	Jaarstippen is het hele jaar, een rij stippen per maand: de verstreken dagen zijn gevuld.	Année en points est toute l'année, une rangée de points par mois : les jours passés sont remplis.	Año en puntos es todo el año, una fila de puntos por mes: los días pasados están rellenos.
+Progress shows how far through the year, the month, the week and the day you are.	Progres arată cât a trecut din an, lună, săptămână și zi.	Voortgang toont hoe ver je bent in het jaar, de maand, de week en de dag.	Progression montre où vous en êtes dans l'année, le mois, la semaine et le jour.	Progreso muestra cuánto llevas del año, el mes, la semana y el día.
+Year	An	Jaar	Année	Año
+Moon	Lună (astru)	Maan	Lune	Luna
+Moon shows tonight's moon, lit the way it is, with the date beside it.	Luna arată luna din noaptea asta, luminată cum e, cu data alături.	Maan toont de maan van vannacht, verlicht zoals die is, met de datum ernaast.	Lune montre la lune de ce soir, éclairée comme elle l'est, avec la date à côté.	Luna muestra la luna de esta noche, iluminada como está, con la fecha al lado.
+Plain	Simplu	Eenvoudig	Simple	Sencillo
+Plain is the time and nothing else, as big as it fits.	Simplu e ora și nimic altceva, cât de mare încape.	Eenvoudig is de tijd en verder niets, zo groot als past.	Simple est l'heure et rien d'autre, aussi grande que possible.	Sencillo es la hora y nada más, tan grande como quepa.
+Stacked puts the minutes under the hours.	Stivuit pune minutele sub ore.	Gestapeld zet de minuten onder de uren.	Empilé place les minutes sous les heures.	Apilado pone los minutos bajo las horas.
+Sidecar	Ataș	Zijspan	Side-car	Sidecar
+Sidecar keeps the seconds and AM or PM small beside the time.	Ataș ține secundele și AM sau PM mici lângă oră.	Zijspan houdt de seconden en AM of PM klein naast de tijd.	Side-car garde les secondes et AM ou PM en petit à côté de l'heure.	Sidecar deja los segundos y AM o PM en pequeño junto a la hora.
+Editorial	Editorial	Redactioneel	Éditorial	Editorial
+Editorial sets a huge hour beside the minutes and the day, like a magazine cover.	Editorial pune o oră uriașă lângă minute și zi, ca o copertă de revistă.	Redactioneel zet een enorm uur naast de minuten en de dag, als een tijdschriftcover.	Éditorial place une heure immense à côté des minutes et du jour, comme une couverture de magazine.	Editorial pone una hora enorme junto a los minutos y el día, como una portada de revista.
+In words	În cuvinte	In woorden	En toutes lettres	En palabras
+In words spells the time out, to the minute.	În cuvinte scrie ora în litere, la minut.	In woorden schrijft de tijd uit, op de minuut.	En toutes lettres écrit l'heure à la minute.	En palabras escribe la hora, al minuto.
+Roughly	Aproximativ	Ongeveer	Environ	Aproximado
+Roughly says it the way a person would: almost half past four.	Aproximativ o spune cum ar spune-o un om: aproape patru și jumătate.	Ongeveer zegt het zoals een mens: bijna half vijf.	Environ la dit comme une personne : presque quatre heures et demie.	Aproximado lo dice como una persona: casi las cuatro y media.
+Letter grid	Grilă de litere	Letterraster	Grille de lettres	Cuadrícula de letras
+Letter grid lights up the words in a square of letters. The dots count the minutes past each five.	Grilă de litere aprinde cuvintele într-un pătrat de litere. Punctele numără minutele de după fiecare cinci.	Letterraster licht de woorden op in een vierkant van letters. De stippen tellen de minuten na elke vijf.	Grille de lettres allume les mots dans un carré de lettres. Les points comptent les minutes après chaque cinq.	Cuadrícula de letras ilumina las palabras en un cuadrado de letras. Los puntos cuentan los minutos tras cada cinco.
+Binary shows each digit as a column of lights, read from the bottom up: 1, 2, 4, 8.	Binar arată fiecare cifră ca o coloană de lumini, citită de jos în sus: 1, 2, 4, 8.	Binair toont elk cijfer als een kolom lampjes, van onder naar boven te lezen: 1, 2, 4, 8.	Binaire montre chaque chiffre en colonne de lumières, à lire de bas en haut : 1, 2, 4, 8.	Binario muestra cada dígito como una columna de luces, leída de abajo arriba: 1, 2, 4, 8.
+LCD draws digits from seven segments, with the unlit ones faintly there.	LCD desenează cifre din șapte segmente, cu cele stinse abia vizibile.	LCD tekent cijfers uit zeven segmenten, met de gedoofde nog vaag zichtbaar.	LCD dessine les chiffres en sept segments, les éteints à peine visibles.	LCD dibuja dígitos con siete segmentos, con los apagados apenas visibles.
+Flip turns its cards over each minute.	Flip își întoarce cartonașele în fiecare minut.	Flip draait elke minuut zijn kaartjes om.	Flip retourne ses cartes chaque minute.	Flip voltea sus tarjetas cada minuto.
+Dot matrix	Matrice de puncte	Puntmatrix	Matrice de points	Matriz de puntos
+Dot matrix builds the digits out of little lights.	Matrice de puncte construiește cifrele din lumini mici.	Puntmatrix bouwt de cijfers uit kleine lampjes.	Matrice de points forme les chiffres avec de petites lumières.	Matriz de puntos forma los dígitos con lucecitas.
+Nixie glows in glass tubes, the way the first digital clocks did.	Nixie strălucește în tuburi de sticlă, cum făceau primele ceasuri digitale.	Nixie gloeit in glazen buizen, zoals de eerste digitale klokken.	Nixie brille dans des tubes de verre, comme les premières horloges numériques.	Nixie brilla en tubos de cristal, como los primeros relojes digitales.
+Odometer	Odometru	Teller	Compteur	Cuentakilómetros
+Odometer rolls each digit up into place.	Odometru rulează fiecare cifră în sus la locul ei.	Teller rolt elk cijfer omhoog op zijn plek.	Compteur fait rouler chaque chiffre à sa place.	Cuentakilómetros hace rodar cada dígito hasta su sitio.
+Roman	Roman	Romeins	Romain	Romano
+Roman writes the hour and the minute in Roman numerals, between two fine rules.	Roman scrie ora și minutul cu cifre romane, între două linii fine.	Romeins schrijft het uur en de minuut in Romeinse cijfers, tussen twee fijne lijnen.	Romain écrit l'heure et la minute en chiffres romains, entre deux filets.	Romano escribe la hora y el minuto en números romanos, entre dos líneas finas.
+Totem	Totem	Totem	Totem	Tótem
+Totem stacks the four digits in a column, for a narrow spot.	Totem stivuiește cele patru cifre într-o coloană, pentru un loc îngust.	Totem stapelt de vier cijfers in een kolom, voor een smalle plek.	Totem empile les quatre chiffres en colonne, pour un emplacement étroit.	Tótem apila los cuatro dígitos en columna, para un hueco estrecho.
+Day bars	Barele zilei	Dagbalken	Barres du jour	Barras del día
+Day bars fill up as the day, the hour and the minute go by.	Barele zilei se umplu pe măsură ce trec ziua, ora și minutul.	Dagbalken lopen vol naarmate de dag, het uur en de minuut voorbijgaan.	Barres du jour se remplissent à mesure que passent le jour, l'heure et la minute.	Barras del día se llenan según pasan el día, la hora y el minuto.
+Classic is a round dial with numbers, minute marks and three hands.	Clasic e un cadran rotund cu cifre, gradații de minut și trei ace.	Klassiek is een ronde wijzerplaat met cijfers, minuutstreepjes en drie wijzers.	Classique est un cadran rond avec chiffres, repères des minutes et trois aiguilles.	Clásico es una esfera redonda con números, marcas de minutos y tres agujas.
+Minimal keeps four marks and slim hands.	Minimal păstrează patru gradații și ace subțiri.	Minimaal houdt vier streepjes en slanke wijzers.	Minimal garde quatre repères et des aiguilles fines.	Mínimo deja cuatro marcas y agujas finas.
+Ornate	Ornat	Sierlijk	Orné	Ornamentado
+Ornate has Roman numerals, a beaded double ring and carved hands.	Ornat are cifre romane, un inel dublu cu mărgele și ace sculptate.	Sierlijk heeft Romeinse cijfers, een dubbele parelring en bewerkte wijzers.	Orné a des chiffres romains, un double anneau perlé et des aiguilles ciselées.	Ornamentado tiene números romanos, un doble anillo de cuentas y agujas talladas.
+Orbit sends a dot round a ring for the hours, the minutes and the seconds.	Orbită trimite un punct pe un inel pentru ore, minute și secunde.	Baan stuurt een stip rond een ring voor de uren, minuten en seconden.	Orbite fait tourner un point sur un anneau pour les heures, les minutes et les secondes.	Órbita hace girar un punto en un anillo para las horas, los minutos y los segundos.
+Rings	Inele	Ringen	Anneaux	Anillos
+Rings fill three arcs as the hours, minutes and seconds go round.	Inele umple trei arce pe măsură ce trec orele, minutele și secundele.	Ringen vullen drie bogen terwijl de uren, minuten en seconden rondgaan.	Anneaux remplit trois arcs au fil des heures, minutes et secondes.	Anillos llena tres arcos según pasan las horas, los minutos y los segundos.
+Bauhaus tells the time with a disc, a triangle and a square.	Bauhaus arată ora cu un disc, un triunghi și un pătrat.	Bauhaus geeft de tijd aan met een schijf, een driehoek en een vierkant.	Bauhaus donne l'heure avec un disque, un triangle et un carré.	Bauhaus da la hora con un disco, un triángulo y un cuadrado.
+Pie	Plăcintă	Taart	Camembert	Tarta
+Pie fills a slice for the hours and rings round for the minutes.	Plăcintă umple o felie pentru ore și un inel pentru minute.	Taart vult een punt voor de uren en een ring voor de minuten.	Camembert remplit une part pour les heures et un anneau pour les minutes.	Tarta llena una porción para las horas y un anillo para los minutos.
+Radar	Radar	Radar	Radar	Radar
+Radar sweeps round once a minute and marks the hour and the minute as blips.	Radar baleiază o dată pe minut și marchează ora și minutul ca semnale.	Radar draait eens per minuut rond en markeert het uur en de minuut als stippen.	Radar balaie une fois par minute et marque l'heure et la minute en échos.	Radar barre una vez por minuto y marca la hora y el minuto como señales.
+Day dial	Cadranul zilei	Dagwijzer	Cadran du jour	Esfera del día
+Day dial goes round once a day: noon at the top, midnight at the bottom, the night shaded.	Cadranul zilei face o tură pe zi: amiaza sus, miezul nopții jos, noaptea umbrită.	Dagwijzer gaat eens per dag rond: middag bovenaan, middernacht onderaan, de nacht gearceerd.	Cadran du jour fait un tour par jour : midi en haut, minuit en bas, la nuit ombrée.	Esfera del día da una vuelta al día: mediodía arriba, medianoche abajo, la noche sombreada.
+No card leaves the widget on your wallpaper, like ink on the desktop.	Fără card lasă widgetul pe fundal, ca cerneala pe birou.	Geen kaart laat de widget op je achtergrond, als inkt op het bureau.	Sans carte laisse le widget sur votre fond d'écran, comme de l'encre sur le bureau.	Sin tarjeta deja el widget sobre tu fondo, como tinta en el escritorio.
+Cut corners are clipped at an angle.	Colțurile tăiate sunt retezate oblic.	Afgesneden hoeken zijn schuin afgeknipt.	Coins coupés sont rognés en biais.	Esquinas cortadas están recortadas en ángulo.
+Ticket	Bilet	Kaartje	Ticket	Entrada
+Ticket has its corners bitten out.	Bilet are colțurile mușcate.	Kaartje heeft uitgebeten hoeken.	Ticket a les coins mordus.	Entrada tiene las esquinas mordidas.
+Stamp has a perforated edge, like a postage stamp.	Timbru are o margine perforată, ca un timbru poștal.	Postzegel heeft een geperforeerde rand, als een postzegel.	Timbre a un bord perforé, comme un timbre-poste.	Sello tiene un borde perforado, como un sello postal.
+Scalloped has a beaded edge all the way round.	Festonat are o margine cu mărgele de jur împrejur.	Geschulpt heeft rondom een parelrand.	Festonné a un bord perlé tout autour.	Festoneado tiene un borde de cuentas alrededor.
+Arch	Arcadă	Boog	Arche	Arco
+Arch rounds the top, like a window or a mirror.	Arcadă rotunjește partea de sus, ca o fereastră sau o oglindă.	Boog rondt de bovenkant af, als een raam of spiegel.	Arche arrondit le haut, comme une fenêtre ou un miroir.	Arco redondea la parte de arriba, como una ventana o un espejo.
+Ogee	Arc în acoladă	Ezelsrug	Accolade	Conopial
+Ogee rises to an onion point, like a palace window.	Arc în acoladă urcă într-un vârf de ceapă, ca o fereastră de palat.	Ezelsrug loopt op tot een uienpunt, als een paleisraam.	Accolade monte en pointe d'oignon, comme une fenêtre de palais.	Conopial sube en punta de cebolla, como una ventana de palacio.
+Cartouche curls in at the corners and swells at the sides, the old framed label.	Cartuș se încolăcește la colțuri și se umflă pe laturi, eticheta veche înrămată.	Cartouche krult in bij de hoeken en bolt aan de zijkanten, het oude omlijste etiket.	Cartouche s'enroule aux coins et s'arrondit sur les côtés, la vieille étiquette encadrée.	Cartucho se enrosca en las esquinas y se abomba en los lados, la vieja etiqueta enmarcada.
+Crest	Blazon	Wapenschild	Écusson	Escudo
+Crest ends in a point at the bottom, like a shield.	Blazon se termină cu un vârf jos, ca un scut.	Wapenschild eindigt onderaan in een punt, als een schild.	Écusson se termine en pointe en bas, comme un bouclier.	Escudo termina en punta abajo, como un blasón.
+Hexagon	Hexagon	Zeshoek	Hexagone	Hexágono
+Hexagon comes to a point on the left and the right.	Hexagon se ascute în stânga și în dreapta.	Zeshoek loopt links en rechts in een punt uit.	Hexagone forme une pointe à gauche et à droite.	Hexágono termina en punta a izquierda y derecha.
+Folder	Dosar	Map	Dossier	Carpeta
+Folder has a tab on its top edge.	Dosar are o filă pe marginea de sus.	Map heeft een tab aan de bovenrand.	Dossier a un onglet sur son bord supérieur.	Carpeta tiene una pestaña en su borde superior.
+Instant photo	Foto instant	Polaroid	Photo instantanée	Foto instantánea
+Instant photo leaves a wide border at the bottom.	Foto instant lasă o margine lată jos.	Polaroid laat onderaan een brede rand.	Photo instantanée laisse une large marge en bas.	Foto instantánea deja un borde ancho abajo.
+Circle keeps the widget square, so it suits round clocks.	Cerc păstrează widgetul pătrat, potrivit pentru ceasuri rotunde.	Cirkel houdt de widget vierkant, dus het past bij ronde klokken.	Cercle garde le widget carré, idéal pour les horloges rondes.	Círculo mantiene el widget cuadrado, ideal para relojes redondos.
+Slanted leans its sides, like a parallelogram.	Înclinat își apleacă laturile, ca un paralelogram.	Schuin laat de zijkanten hellen, als een parallellogram.	Incliné penche ses côtés, comme un parallélogramme.	Inclinado inclina sus lados, como un paralelogramo.
+Arrows points one way, or both.	Săgeți arată într-o parte sau în ambele.	Pijlen wijst één kant op, of beide.	Flèches pointe dans un sens, ou les deux.	Flechas apunta a un lado, o a ambos.
+Stepped steps in halfway down.	În trepte intră cu o treaptă la jumătatea înălțimii.	Getrapt springt halverwege naar binnen.	En gradins rentre d'un cran à mi-hauteur.	Escalonado entra con un escalón a media altura.
+Sail sweeps one corner across the whole height.	Velă întinde un colț pe toată înălțimea.	Zeil trekt één hoek over de hele hoogte.	Voile étire un coin sur toute la hauteur.	Vela extiende una esquina por toda la altura.
+Scalloped ends	Capete festonate	Geschulpte uiteinden	Extrémités festonnées	Extremos festoneados
+Scalloped ends have two round bites on each side.	Capetele festonate au două mușcături rotunde pe fiecare parte.	Geschulpte uiteinden hebben twee ronde happen aan elke kant.	Extrémités festonnées ont deux morsures rondes de chaque côté.	Extremos festoneados tienen dos mordiscos redondos a cada lado.
+Wave runs a soft S down each end.	Val trasează un S lin pe fiecare capăt, de sus în jos.	Golf trekt een zachte S langs elk uiteinde.	Vague trace un S doux le long de chaque extrémité.	Ola traza una S suave por cada extremo.
+Braces puts the card between curly brackets.	Acolade pune cardul între acolade.	Accolades zet de kaart tussen accolades.	Accolades place la carte entre accolades.	Llaves pone la tarjeta entre llaves.
+Carved corners	Colțuri sculptate	Uitgesneden hoeken	Coins sculptés	Esquinas talladas
+Carved corners scoop the corners in, like an old picture frame.	Colțurile sculptate scobesc colțurile spre interior, ca o ramă veche.	Uitgesneden hoeken hollen de hoeken uit, als een oude lijst.	Coins sculptés creusent les coins, comme un vieux cadre.	Esquinas talladas hunden las esquinas, como un marco antiguo.
+Scroll curls a volute inside each round end.	Spirală încolăcește o volută în fiecare capăt rotund.	Rol krult een voluut in elk rond uiteinde.	Enroulement dessine une volute dans chaque extrémité ronde.	Voluta enrosca una espiral en cada extremo redondo.
+Inset	Interioară	Ingezet	En retrait	Interior
+Inset runs a few pixels inside the edge.	Interioară merge cu câțiva pixeli în interiorul marginii.	Ingezet loopt een paar pixels binnen de rand.	En retrait court quelques pixels à l'intérieur du bord.	Interior va unos píxeles dentro del borde.
+Rail is a bar of the accent on one side, set below.	Șină e o bară de accent pe o parte, setată mai jos.	Rail is een balk in de accentkleur aan één kant, hieronder in te stellen.	Rail est une barre d'accent sur un côté, réglée ci-dessous.	Raíl es una barra de acento en un lado, ajustada abajo.
+Glow shines softly around the card.	Strălucire luminează ușor în jurul cardului.	Gloed straalt zacht rond de kaart.	Lueur brille doucement autour de la carte.	Brillo resplandece suavemente alrededor de la tarjeta.
+Neon is a bright tube with a halo.	Neon e un tub luminos cu aură.	Neon is een felle buis met een halo.	Néon est un tube vif avec un halo.	Neón es un tubo brillante con halo.
+Wavy waves all the way round.	Ondulată ondulează de jur împrejur.	Golvend golft helemaal rond.	Ondulée ondule tout autour.	Ondulada ondula por todo el contorno.
+Sawtooth zigzags all the way round.	Dinți de fierăstrău face zigzag de jur împrejur.	Zaagtand zigzagt helemaal rond.	Dents de scie zigzague tout autour.	Dientes de sierra zigzaguea por todo el contorno.
+Stitched sews it a little way inside, like leather.	Cusută o coase puțin spre interior, ca pe piele.	Gestikt naait het een stukje naar binnen, als leer.	Cousu la coud un peu à l'intérieur, comme du cuir.	Cosida la cose un poco hacia dentro, como cuero.
+Rope twists all the way round.	Frânghie se răsucește de jur împrejur.	Touw draait helemaal rond.	Corde se torsade tout autour.	Cuerda se retuerce por todo el contorno.
+Beads string round the edge.	Mărgele se înșiră pe margine.	Kralen rijgen rond de rand.	Perles s'enfilent autour du bord.	Cuentas se ensartan por el borde.
+Sketched looks drawn by hand, twice and not quite on top.	Schițată pare desenată de mână, de două ori și nu chiar suprapus.	Geschetst lijkt met de hand getekend, twee keer en niet helemaal op elkaar.	Esquissée semble dessinée à la main, deux fois et pas tout à fait superposée.	Esbozada parece dibujada a mano, dos veces y no del todo encima.
+Gilded	Aurit	Verguld	Doré	Dorado
+Gilded is a carved frame in your accent: a bright shine, a dark crease, and a thin inner line.	Aurit e o ramă sculptată în accentul tău: un luciu, o cută întunecată și o linie interioară subțire.	Verguld is een bewerkte lijst in je accentkleur: een heldere glans, een donkere vouw en een dunne binnenlijn.	Doré est un cadre sculpté dans votre accent : un reflet vif, un pli sombre et une fine ligne intérieure.	Dorado es un marco tallado en tu acento: un brillo intenso, un pliegue oscuro y una línea interior fina.
+Unknown track	Piesă necunoscută	Onbekend nummer	Morceau inconnu	Pista desconocida
+Cover puts the album art beside the title, the artist and how far along it is.	Copertă pune imaginea albumului lângă titlu, artist și cât a trecut din piesă.	Hoes zet de albumhoes naast de titel, de artiest en hoe ver het nummer is.	Pochette place l'illustration de l'album à côté du titre, de l'artiste et de la progression.	Portada pone la imagen del álbum junto al título, el artista y por dónde va.
+Album	Album	Album	Album	Álbum
+Album shows the cover big, the title and artist under it.	Album arată coperta mare, cu titlul și artistul dedesubt.	Album toont de hoes groot, titel en artiest eronder.	Album montre la pochette en grand, le titre et l'artiste dessous.	Álbum muestra la portada en grande, título y artista debajo.
+One line fits the title and the artist on a single line, with a hairline of progress.	Un rând încape titlul și artistul pe un singur rând, cu o linie fină de progres.	Eén regel past titel en artiest op één regel, met een haarlijn voor de voortgang.	Une ligne tient le titre et l'artiste sur une seule ligne, avec un filet de progression.	Una línea pone título y artista en una sola línea, con una línea fina de progreso.
+Vinyl	Vinil	Vinyl	Vinyle	Vinilo
+Vinyl spins a record with the cover as its label while the music plays.	Vinil rotește un disc cu coperta ca etichetă cât se redă muzica.	Vinyl draait een plaat met de hoes als label terwijl de muziek speelt.	Vinyle fait tourner un disque avec la pochette pour étiquette pendant la musique.	Vinilo gira un disco con la portada como etiqueta mientras suena la música.
+Big title	Titlu mare	Grote titel	Grand titre	Título grande
+Big title sets the song's name large, the artist under it.	Titlu mare scrie numele piesei mare, cu artistul dedesubt.	Grote titel zet de naam van het nummer groot, de artiest eronder.	Grand titre écrit le nom du morceau en grand, l'artiste dessous.	Título grande pone el nombre de la canción en grande, el artista debajo.
+Rings fill a circle for each reading.	Inele umple un cerc pentru fiecare citire.	Ringen vullen een cirkel per meting.	Anneaux remplit un cercle par mesure.	Anillos llena un círculo por cada lectura.
+Bars gives each reading a row with its name, a bar and the number.	Bare dă fiecărei citiri un rând cu numele, o bară și numărul.	Balkjes geeft elke meting een rij met naam, balk en getal.	Barres donne à chaque mesure une ligne avec son nom, une barre et le nombre.	Barras da a cada lectura una fila con su nombre, una barra y el número.
+Readout	Afișaj	Uitlezing	Relevé	Lectura
+Readout prints the readings in a column, like a terminal.	Afișaj scrie citirile într-o coloană, ca un terminal.	Uitlezing print de metingen in een kolom, als een terminal.	Relevé affiche les mesures en colonne, comme un terminal.	Lectura imprime las lecturas en columna, como una terminal.
+Graphs	Grafice	Grafieken	Graphiques	Gráficas
+Graphs draws the last minute of each reading as a line.	Grafice desenează ultimul minut al fiecărei citiri ca o linie.	Grafieken tekent de laatste minuut van elke meting als een lijn.	Graphiques trace la dernière minute de chaque mesure en ligne.	Gráficas dibuja el último minuto de cada lectura como una línea.
+Dots lights ten dots per reading, like an old stereo.	Puncte aprinde zece puncte pe citire, ca un stereo vechi.	Stippen licht tien stippen per meting op, als een oude stereo.	Points allume dix points par mesure, comme une vieille chaîne hi-fi.	Puntos enciende diez puntos por lectura, como un equipo de música antiguo.
+Gauges	Cadrane	Wijzers	Jauges	Indicadores
+Gauges swings a needle across a half dial for each reading.	Cadrane mișcă un ac pe un semicadran pentru fiecare citire.	Wijzers zwaait een naald over een halve wijzerplaat per meting.	Jauges fait osciller une aiguille sur un demi-cadran par mesure.	Indicadores mueve una aguja por un semicírculo en cada lectura.
+Big number	Număr mare	Groot getal	Grand nombre	Número grande
+Big number shows your first reading huge, the rest small beneath it.	Număr mare arată prima citire uriașă, restul mici dedesubt.	Groot getal toont je eerste meting enorm, de rest klein eronder.	Grand nombre montre la première mesure en énorme, le reste en petit dessous.	Número grande muestra la primera lectura enorme, el resto pequeño debajo.
+Plain sets your text in your font, the smaller line under it.	Simplu scrie textul în fontul tău, cu rândul mic dedesubt.	Eenvoudig zet je tekst in je lettertype, de kleinere regel eronder.	Simple écrit votre texte dans votre police, la petite ligne dessous.	Sencillo pone tu texto en tu fuente, con la línea pequeña debajo.
+Quote sets it in italics between big quote marks, with the author under it.	Citat îl scrie cursiv între ghilimele mari, cu autorul dedesubt.	Citaat zet het cursief tussen grote aanhalingstekens, met de auteur eronder.	Citation l'écrit en italique entre grands guillemets, l'auteur dessous.	Cita lo pone en cursiva entre comillas grandes, con el autor debajo.
+Headline	Titlu de ziar	Kop	Gros titre	Titular
+Headline shouts it in tall capitals.	Titlu de ziar îl strigă cu majuscule înalte.	Kop roept het in hoge hoofdletters.	Gros titre le crie en hautes capitales.	Titular lo grita en mayúsculas altas.
+Terminal types it after a prompt, with a blinking cursor.	Terminal îl tastează după un prompt, cu un cursor care clipește.	Terminal typt het na een prompt, met een knipperende cursor.	Terminal le tape après une invite, avec un curseur clignotant.	Terminal lo escribe tras un prompt, con un cursor parpadeante.
+Banner	Banner	Banier	Bannière	Pancarta
+Banner spaces it out in capitals between two rules.	Banner îl rărește cu majuscule între două linii.	Banier zet het gespatieerd in hoofdletters tussen twee lijnen.	Bannière l'espace en capitales entre deux filets.	Pancarta lo espacia en mayúsculas entre dos líneas.
+Counter	Contor	Teller	Compteur	Contador
+Counter makes the number huge, for countdowns, with what it counts beside it.	Contor face numărul uriaș, pentru numărători, cu ce numără alături.	Teller maakt het getal enorm, voor aftellingen, met wat het telt ernaast.	Compteur affiche le nombre en énorme, pour les comptes à rebours, avec ce qu'il compte à côté.	Contador hace el número enorme, para cuentas atrás, con lo que cuenta al lado.
+Blackletter writes it in an old gothic hand.	Gotic îl scrie într-o veche scriere gotică.	Gotisch schrijft het in een oud gotisch schrift.	Gothique l'écrit d'une vieille main gothique.	Gótica lo escribe con una antigua letra gótica.
+Rivets run all the way round, a little inside.	Nituri merg de jur împrejur, puțin spre interior.	Klinknagels lopen helemaal rond, iets naar binnen.	Rivets font le tour, un peu à l'intérieur.	Remaches recorren todo el contorno, un poco hacia dentro.
+Pearls string all the way round the edge, each with a shine.	Perle se înșiră pe toată marginea, fiecare cu un luciu.	Parels rijgen helemaal rond de rand, elk met een glans.	Perles fines s'enfilent tout autour du bord, chacune avec un reflet.	Perlas se ensartan por todo el borde, cada una con su brillo.
+Rosettes bloom in the corners.	Rozete înfloresc în colțuri.	Rozetten bloeien in de hoeken.	Rosaces fleurissent dans les coins.	Rosetones florecen en las esquinas.
+Diamonds sit in the corners and the middles of the long sides.	Romburi stau în colțuri și la mijlocul laturilor lungi.	Ruiten zitten in de hoeken en midden op de lange zijden.	Losanges se placent aux coins et au milieu des grands côtés.	Rombos van en las esquinas y en el centro de los lados largos.
+Fleurons crown the top and the bottom.	Fleuroane încununează partea de sus și de jos.	Fleurons sieren de boven- en onderkant.	Fleurons couronnent le haut et le bas.	Florones coronan arriba y abajo.
+Filigree curls fine lines out of each corner.	Filigran încolăcește linii fine din fiecare colț.	Filigraan krult fijne lijnen uit elke hoek.	Filigrane fait jaillir de fines volutes de chaque coin.	Filigrana enrosca líneas finas desde cada esquina.
+Flourish sweeps a pen stroke across the top and the bottom.	Volută trage o trăsătură de peniță sus și jos.	Krul trekt een penstreek over de boven- en onderkant.	Volute trace un trait de plume en haut et en bas.	Floritura traza un trazo de pluma arriba y abajo.
+Scrolls curl in the corners, like the top of an old column.	Spirale se încolăcesc în colțuri, ca vârful unei coloane vechi.	Rollen krullen in de hoeken, als de bovenkant van een oude zuil.	Enroulements s'enroulent dans les coins, comme le haut d'une vieille colonne.	Volutas se enroscan en las esquinas, como el remate de una columna antigua.
+Chevrons point out of the left and the right side.	Chevroane arată în afară, în stânga și în dreapta.	Chevrons wijzen uit de linker- en rechterkant.	Chevrons pointent hors des côtés gauche et droit.	Galones apuntan fuera de los lados izquierdo y derecho.
+Crown sets a little crown on the top edge.	Coroană pune o coroniță pe marginea de sus.	Kroon zet een kroontje op de bovenrand.	Couronne place une petite couronne sur le bord supérieur.	Corona pone una coronita en el borde superior.
+Laurels grow up both sides from the bottom.	Lauri cresc pe ambele laturi de jos în sus.	Lauweren groeien aan beide kanten op vanaf de onderkant.	Lauriers poussent des deux côtés depuis le bas.	Laureles crecen por ambos lados desde abajo.
+Check out my other plugins ↗	Vezi și celelalte pluginuri ale mele ↗	Bekijk mijn andere plug-ins ↗	Découvrez mes autres plugins ↗	Mira mis otros complementos ↗
+Empty	Gol	Leeg	Vide	Vacío
+All places taken	Toate locurile ocupate	Alle plekken bezet	Toutes les places prises	Todos los huecos ocupados
+Show all	Arată tot	Alles tonen	Tout afficher	Mostrar todo
+Save over	Salvează peste	Overschrijven	Enregistrer par-dessus	Guardar encima
+Use	Folosește	Gebruiken	Utiliser	Usar
+Starting…	Se pornește…	Bezig met starten…	Démarrage…	Iniciando…
+Reset all	Resetează tot	Alles herstellen	Tout réinitialiser	Restablecer todo
+Pop out	Desprinde	Losmaken	Détacher	Separar
+Alt+← →  groups  ·  changes show right away	Alt+← →  grupuri  ·  schimbările apar imediat	Alt+← →  groepen  ·  wijzigingen zie je meteen	Alt+← →  groupes  ·  les changements s'affichent aussitôt	Alt+← →  grupos  ·  los cambios se ven al momento
+Every screen	Toate ecranele	Elk scherm	Chaque écran	Todas las pantallas
+Search the fonts on your computer	Caută fonturile de pe calculator	Zoek de lettertypen op je computer	Chercher les polices de votre ordinateur	Buscar las fuentes de tu equipo
+Search every setting	Caută orice setare	Elke instelling zoeken	Chercher n'importe quel réglage	Buscar cualquier ajuste
+Changed only	Doar cele schimbate	Alleen gewijzigd	Modifiés seulement	Solo los cambiados
+Popped out, the window manager sizes the window.	Desprins, managerul de ferestre dimensionează fereastra.	Losgemaakt bepaalt de vensterbeheerder de grootte.	Détaché, le gestionnaire de fenêtres dimensionne la fenêtre.	Separado, el gestor de ventanas da tamaño a la ventana.
+Arrange on the desktop	Aranjează pe desktop	Schikken op het bureaublad	Disposer sur le bureau	Organizar en el escritorio
