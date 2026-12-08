@@ -190,7 +190,7 @@ Item {
             }
             Item { Layout.fillWidth: true }
             Text {
-                text: Tr.maybe((pane.current ? pane.current.name : "") + "  ·  " + pane.items.length + " layouts")
+                text: (pane.current ? Tr.maybe(pane.current.name) : "") + "  ·  " + Tr.t("%1 layouts", [pane.items.length])
                 color: pane.theme.textMuted
                 font.family: AequalynSettings.uiFont
                 font.pixelSize: 12
@@ -363,7 +363,7 @@ Item {
             spacing: 6
             Item { Layout.fillWidth: true }
             Text {
-                text: Tr.maybe(pane.count + " layouts")
+                text: Tr.t("%1 layouts", [pane.count])
                 color: pane.theme.textMuted
                 font.family: pane.font
                 font.pixelSize: 11
@@ -374,7 +374,7 @@ Item {
                 onClicked: pane.page = Math.max(0, Math.floor(pane.at / pane.perPage) - 1)
             }
             Text {
-                text: Tr.maybe((pane.at + 1) + "–" + Math.min(pane.at + pane.perPage, pane.count) + " of " + pane.count)
+                text: Tr.t("%1–%2 of %3", [pane.at + 1, Math.min(pane.at + pane.perPage, pane.count), pane.count])
                 color: pane.theme.textMuted
                 font.family: pane.font
                 font.pixelSize: 11

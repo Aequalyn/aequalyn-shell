@@ -79,7 +79,7 @@ Scope {
                             Layout.fillWidth: true
                         }
                         Text {
-                            text: Tr.maybe(ClipboardService.history.length + " entries")
+                            text: Tr.t("%1 entries", [ClipboardService.history.length])
                             color: root.theme.textMuted
                             font.pixelSize: 10
                             font.family: root.font

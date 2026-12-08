@@ -60,7 +60,7 @@ CcPage {
         }
         Text {
             visible: page.query.trim() !== ""
-            text: Tr.maybe(page.shownCount + (page.shownCount === 1 ? " match" : " matches"))
+            text: Tr.t(page.shownCount === 1 ? "%1 match" : "%1 matches", [page.shownCount])
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 12

@@ -72,7 +72,7 @@ CcPage {
                     readonly property real m: index * tl.every
                     x: index === 0 ? 0 : m >= tl.max ? tl.width - width : tl.at(m) - width / 2
                     y: tl.lineY + 14
-                    text: Tr.maybe(m + " min")
+                    text: Tr.t("%1 min", [m])
                     color: Cc.theme.textMuted
                     font.family: Cc.mono
                     font.pixelSize: 11
