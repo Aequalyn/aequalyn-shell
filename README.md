@@ -270,7 +270,16 @@ there); apps keep following the system's language themselves.
   Plain `Text` items in the pages and plugins show `Tr.maybe(...)` of their text.
 - A new text: write it in English as before, then add its row to a table and run
   `build.py`. Join sentences with `%1` (`Tr.t("Found on %1", [disk])`) rather than with
-  `+`, so each language can order its words.
+  `+`, so each language can order its words. A word the catalog knows means the same
+  everywhere, so give a label its own wording when it would clash with a name ("Arched",
+  "Snap to grid": "Arch" and "Snap" stay names). A text with an icon in front
+  ("\u{F0425}  Power") is looked up by its words.
+- Dates go through `Tr.date(date, format)` (same formats as `Qt.formatDateTime`), so day
+  and month names follow the language; `Tr.locale` is its `Qt.locale`.
+- Text must fit in every language: a single line that elides first shrinks by up to a
+  fifth (`fontSizeMode: Text.HorizontalFit` with a `minimumPixelSize`), titles and
+  descriptions in rows, cards and quick panels wrap to two lines, and a label in a `Row`
+  gets a `width` so it can shrink or elide instead of running past its box.
 - Package descriptions in the Store, app and product names, and the two developer self-test plugins stay in English.
 
 ## Tests
