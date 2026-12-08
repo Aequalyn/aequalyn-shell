@@ -1,0 +1,211 @@
+# Central tools and background helpers
+Type to search	Scrie ca să cauți	Typ om te zoeken	Tapez pour chercher	Escribe para buscar
+Write where it starts, and the step: 0, 1	Scrie de unde începe și pasul: 0, 1	Schrijf waar het begint, en de stap: 0, 1	Écrivez où ça commence, et le pas : 0, 1	Escribe dónde empieza y el paso: 0, 1
+The step has to be above zero	Pasul trebuie să fie peste zero	De stap moet groter dan nul zijn	Le pas doit être supérieur à zéro	El paso tiene que ser mayor que cero
+Graph	Grafic	Grafiek	Graphique	Gráfica
+Table	Tabel	Tabel	Tableau	Tabla
+Lists	Liste	Lijsten	Listes	Listas
+No letters stored yet: 5 → a stores 5 in a	Nicio literă memorată încă: 5 → a memorează 5 în a	Nog geen letters opgeslagen: 5 → a bewaart 5 in a	Aucune lettre mémorisée : 5 → a met 5 dans a	Aún no hay letras guardadas: 5 → a guarda 5 en a
+Standard	Standard	Standaard	Standard	Estándar
+Trig	Trigonometrie	Goniometrie	Trigo	Trigonometría
+Fit y	Potrivește y	y passend maken	Ajuster y	Ajustar y
+Zoom in	Mărește	Inzoomen	Zoom avant	Acercar
+Zoom out	Micșorează	Uitzoomen	Zoom arrière	Alejar
+Write a function in Graph first (Tab)	Scrie întâi o funcție în Grafic (Tab)	Schrijf eerst een functie in Grafiek (Tab)	Écrivez d'abord une fonction dans Graphique (Tab)	Escribe primero una función en Gráfica (Tab)
+Empty: type numbers, like 1, 2, 3	Gol: scrie numere, de pildă 1, 2, 3	Leeg: typ getallen, zoals 1, 2, 3	Vide : tapez des nombres, comme 1, 2, 3	Vacío: escribe números, como 1, 2, 3
+One list (L1)	O listă (L1)	Eén lijst (L1)	Une liste (L1)	Una lista (L1)
+Numbers in L1 show their statistics here.	Numerele din L1 își arată statisticile aici.	Getallen in L1 tonen hier hun statistieken.	Les nombres de L1 affichent leurs statistiques ici.	Los números de L1 muestran aquí sus estadísticas.
+What fits L1 and L2	Ce se potrivește cu L1 și L2	Wat bij L1 en L2 past	Ce qui correspond à L1 et L2	Lo que se ajusta a L1 y L2
+Two lists of the same length show the line and the parabola through them.	Două liste de aceeași lungime arată dreapta și parabola prin ele.	Twee lijsten van dezelfde lengte tonen de lijn en de parabool erdoor.	Deux listes de même longueur montrent la droite et la parabole qui passent par elles.	Dos listas de la misma longitud muestran la recta y la parábola que pasan por ellas.
+Line   y = ax + b	Dreaptă   y = ax + b	Lijn   y = ax + b	Droite   y = ax + b	Recta   y = ax + b
+Parabola   y = ax² + bx + c	Parabolă   y = ax² + bx + c	Parabool   y = ax² + bx + c	Parabole   y = ax² + bx + c	Parábola   y = ax² + bx + c
+Graph it	Desenează graficul	Grafiek tekenen	Tracer	Graficar
+The points on the graph	Punctele de pe grafic	De punten op de grafiek	Les points du graphique	Los puntos de la gráfica
+Something is missing at the end	Lipsește ceva la final	Er ontbreekt iets aan het eind	Il manque quelque chose à la fin	Falta algo al final
+Can't work that out	Nu se poate calcula	Dat valt niet uit te rekenen	Impossible à calculer	No se puede calcular
+That's too many steps	Sunt prea mulți pași	Dat zijn te veel stappen	Trop d'étapes	Son demasiados pasos
+Not a real number	Nu e un număr real	Geen reëel getal	Pas un nombre réel	No es un número real
+Too large (or a division by zero)	Prea mare (sau o împărțire la zero)	Te groot (of een deling door nul)	Trop grand (ou une division par zéro)	Demasiado grande (o una división entre cero)
+Too large, below zero	Prea mare, sub zero	Te groot, onder nul	Trop grand, en dessous de zéro	Demasiado grande, por debajo de cero
+Write it as a sum of x, like x^2 - 1	Scrie-o ca sumă de x, de pildă x^2 - 1	Schrijf het als een som van x, zoals x^2 - 1	Écrivez-la comme une somme de x, comme x^2 - 1	Escríbela como una suma de x, como x^2 - 1
+The next key does what is written above it	Următoarea tastă face ce scrie deasupra ei	De volgende toets doet wat erboven staat	La touche suivante fait ce qui est écrit au-dessus	La siguiente tecla hace lo que está escrito encima
+Angles in degrees or radians	Unghiuri în grade sau radiani	Hoeken in graden of radialen	Angles en degrés ou radians	Ángulos en grados o radianes
+Store the answer in a letter: 5 → a	Memorează rezultatul într-o literă: 5 → a	Bewaar het antwoord in een letter: 5 → a	Mémoriser le résultat dans une lettre : 5 → a	Guarda el resultado en una letra: 5 → a
+An equation: Enter solves it	O ecuație: Enter o rezolvă	Een vergelijking: Enter lost haar op	Une équation : Entrée la résout	Una ecuación: Intro la resuelve
+The last answer	Ultimul rezultat	Het laatste antwoord	Le dernier résultat	El último resultado
+A negative number	Un număr negativ	Een negatief getal	Un nombre négatif	Un número negativo
+Search all emoji, like smile, heart or rocket	Caută toate emoji-urile, de pildă smile, heart sau rocket	Zoek alle emoji, zoals smile, heart of rocket	Cherchez parmi tous les émojis, comme smile, heart ou rocket	Busca todos los emojis, como smile, heart o rocket
+No emoji by that name	Niciun emoji cu acest nume	Geen emoji met die naam	Aucun émoji de ce nom	Ningún emoji con ese nombre
+Smileys	Fețe zâmbitoare	Smileys	Émoticônes	Caras
+People	Oameni	Mensen	Personnes	Personas
+Nature	Natură	Natuur	Nature	Naturaleza
+Food	Mâncare	Eten	Nourriture	Comida
+Travel	Călătorii	Reizen	Voyages	Viajes
+Activities	Activități	Activiteiten	Activités	Actividades
+Objects	Obiecte	Objecten	Objets	Objetos
+Symbols	Simboluri	Symbolen	Symboles	Símbolos
+Flags	Steaguri	Vlaggen	Drapeaux	Banderas
+Programs menu	Meniul programelor	Programmamenu	Menu des programmes	Menú de programas
+Power menu	Meniul de alimentare	Energiemenu	Menu d'alimentation	Menú de energía
+Cursor effects	Efecte de cursor	Cursoreffecten	Effets du curseur	Efectos del cursor
+Color picker	Selector de culori	Kleurkiezer	Sélecteur de couleur	Selector de color
+Quick notes	Notițe rapide	Snelle notities	Notes rapides	Notas rápidas
+Key hints	Indicii de taste	Toetstips	Aide des touches	Pistas de teclas
+Command palette	Paleta de comenzi	Opdrachtpalet	Palette de commandes	Paleta de comandos
+System monitor	Monitor de sistem	Systeemmonitor	Moniteur système	Monitor del sistema
+Screen text	Text de pe ecran	Schermtekst	Texte à l'écran	Texto de la pantalla
+Menu	Meniu	Menu	Menu	Menú
+Wheel down	Rotița în jos	Wiel omlaag	Molette vers le bas	Rueda abajo
+Wheel up	Rotița în sus	Wiel omhoog	Molette vers le haut	Rueda arriba
+Next window in the layout	Fereastra următoare din aranjament	Volgend venster in de indeling	Fenêtre suivante dans la disposition	Siguiente ventana de la disposición
+Bring the window to the main place	Adu fereastra pe locul principal	Het venster naar de hoofdplek brengen	Amener la fenêtre à la place principale	Llevar la ventana al lugar principal
+Move the focus	Mută focusul	De focus verplaatsen	Déplacer le focus	Mover el foco
+Swap two windows	Schimbă două ferestre între ele	Twee vensters wisselen	Échanger deux fenêtres	Intercambiar dos ventanas
+Bring the clicked window forward	Adu în față fereastra apăsată	Het aangeklikte venster naar voren halen	Mettre au premier plan la fenêtre cliquée	Traer al frente la ventana pulsada
+Make the main place bigger	Mărește locul principal	De hoofdplek groter maken	Agrandir la place principale	Agrandar el lugar principal
+Make the main place smaller	Micșorează locul principal	De hoofdplek kleiner maken	Réduire la place principale	Reducir el lugar principal
+What to do, or a key	Ce să faci, sau o tastă	Wat te doen, of een toets	Que faire, ou une touche	Qué hacer, o una tecla
+No key binding matches	Nicio scurtătură nu se potrivește	Geen sneltoets komt overeen	Aucun raccourci ne correspond	Ningún atajo coincide
+Five minutes away from the screen.	Cinci minute departe de ecran.	Vijf minuten weg van het scherm.	Cinq minutes loin de l'écran.	Cinco minutos lejos de la pantalla.
+Another 25 minutes.	Încă 25 de minute.	Nog 25 minuten.	Encore 25 minutes.	Otros 25 minutos.
+Time is up	Timpul a expirat	De tijd is om	Le temps est écoulé	Se acabó el tiempo
+Pomodoro: work	Pomodoro: muncă	Pomodoro: werken	Pomodoro : travail	Pomodoro: trabajo
+Pomodoro: rest	Pomodoro: pauză	Pomodoro: rust	Pomodoro : repos	Pomodoro: descanso
+Minutes, like 10, then Enter	Minute, de pildă 10, apoi Enter	Minuten, zoals 10, dan Enter	Des minutes, comme 10, puis Entrée	Minutos, como 10, y luego Intro
+Counts up until you stop it	Numără în sus până îl oprești	Telt op tot je stopt	Compte jusqu'à ce que vous l'arrêtiez	Cuenta hacia arriba hasta que lo pares
+Processor	Procesor	Processor	Processeur	Procesador
+Memory	Memorie	Geheugen	Mémoire	Memoria
+Disk	Disc	Schijf	Disque	Disco
+Temperature	Temperatură	Temperatuur	Température	Temperatura
+No sensor	Niciun senzor	Geen sensor	Aucun capteur	Sin sensor
+Up for	Pornit de	Aan sinds	Allumé depuis	Encendido desde hace
+Right now, by processor	Chiar acum, pe procesor	Nu, per processor	En ce moment, par processeur	Ahora mismo, por procesador
+Open btop in a terminal	Deschide btop într-un terminal	btop openen in een terminal	Ouvrir btop dans un terminal	Abrir btop en una terminal
+Every process, with more detail	Toate procesele, cu mai multe detalii	Elk proces, met meer details	Tous les processus, plus en détail	Todos los procesos, con más detalle
+That place has characters it can't look up	Acel loc are caractere pe care nu le poate căuta	Die plaats heeft tekens die het niet kan opzoeken	Ce lieu a des caractères introuvables	Ese lugar tiene caracteres que no puede buscar
+Weather could not be fetched	Vremea nu s-a putut obține	Het weer kon niet worden opgehaald	Impossible d'obtenir la météo	No se pudo obtener el tiempo
+Change the place or units	Schimbă locul sau unitățile	De plaats of eenheden wijzigen	Changer le lieu ou les unités	Cambiar el lugar o las unidades
+Plugins › Weather, in the control center	Pluginuri › Vreme, în centrul de control	Plug-ins › Weer, in het configuratiecentrum	Plugins › Météo, dans le centre de contrôle	Complementos › Tiempo, en el centro de control
+Notes	Notițe	Notities	Notes	Notas
+Saved as you type, in ~/Documents/Notes.md	Salvate pe măsură ce scrii, în ~/Documents/Notes.md	Bewaard terwijl je typt, in ~/Documents/Notes.md	Enregistrées à la frappe, dans ~/Documents/Notes.md	Se guardan mientras escribes, en ~/Documents/Notes.md
+Saved	Salvat	Bewaard	Enregistré	Guardado
+Lock the screen	Blochează ecranul	Het scherm vergrendelen	Verrouiller l'écran	Bloquear la pantalla
+Action	Acțiune	Actie	Action	Acción
+Do not disturb on or off	Nu deranja, pornit sau oprit	Niet storen aan of uit	Ne pas déranger, activé ou non	No molestar, activar o desactivar
+Clear notifications	Golește notificările	Meldingen wissen	Effacer les notifications	Borrar las notificaciones
+Open a terminal	Deschide un terminal	Een terminal openen	Ouvrir un terminal	Abrir una terminal
+Pick a theme	Alege o temă	Een thema kiezen	Choisir un thème	Elegir un tema
+Pick a wallpaper	Alege un fundal	Een achtergrond kiezen	Choisir un fond d'écran	Elegir un fondo
+Next window layout	Aranjamentul următor al ferestrelor	Volgende vensterindeling	Disposition des fenêtres suivante	Siguiente disposición de ventanas
+Settings	Setări	Instellingen	Réglages	Ajustes
+A setting, a plugin, or something to do	O setare, un plugin sau ceva de făcut	Een instelling, een plug-in of iets om te doen	Un réglage, un plugin ou quelque chose à faire	Un ajuste, un complemento o algo que hacer
+Nothing matches	Nimic nu se potrivește	Niets komt overeen	Rien ne correspond	Nada coincide
+Reset niri columns	Resetează coloanele niri	niri-kolommen herstellen	Réinitialiser les colonnes de niri	Restablecer las columnas de niri
+UI font	Fontul interfeței	Interfacelettertype	Police de l'interface	Fuente de la interfaz
+Mono font	Font mono	Monolettertype	Police à chasse fixe	Fuente monoespaciada
+Fonts	Fonturi	Lettertypen	Polices	Fuentes
+Search UI fonts	Caută fonturi pentru interfață	Interfacelettertypen zoeken	Chercher des polices d'interface	Buscar fuentes de interfaz
+No font matches	Niciun font nu se potrivește	Geen lettertype komt overeen	Aucune police ne correspond	Ninguna fuente coincide
+Interface font	Fontul interfeței	Interfacelettertype	Police de l'interface	Fuente de la interfaz
+Use for UI	Folosește pentru interfață	Gebruiken voor interface	Utiliser pour l'interface	Usar para la interfaz
+Use for Mono	Folosește pentru mono	Gebruiken voor mono	Utiliser pour la chasse fixe	Usar para monoespaciada
+Focus time is over	Timpul de concentrare s-a încheiat	De focustijd is voorbij	Le temps de concentration est terminé	Se acabó el tiempo de concentración
+Messages that came meanwhile are in the corner.	Mesajele venite între timp sunt în colț.	Berichten die intussen binnenkwamen staan in de hoek.	Les messages reçus entre-temps sont dans le coin.	Los mensajes que llegaron mientras tanto están en la esquina.
+End focus now	Încheie concentrarea acum	Focus nu beëindigen	Terminer la concentration maintenant	Terminar la concentración ahora
+Messages show again	Mesajele apar din nou	Berichten verschijnen weer	Les messages s'affichent à nouveau	Los mensajes vuelven a mostrarse
+Do not disturb until then	Nu deranja până atunci	Niet storen tot dan	Ne pas déranger jusque-là	No molestar hasta entonces
+Docks	Dock-uri	Docks	Docks	Docks
+Same as the bar	La fel ca bara	Zoals de balk	Comme la barre	Igual que la barra
+Same as the dock	La fel ca dock-ul	Zoals het dock	Comme le dock	Igual que el dock
+Position	Poziție	Positie	Position	Posición
+Bar and docks	Bară și dock-uri	Balk en docks	Barre et docks	Barra y docks
+Which dock	Care dock	Welk dock	Quel dock	Qué dock
+Design	Design	Ontwerp	Design	Diseño
+Trail and halo	Urmă și aură	Spoor en halo	Traînée et halo	Estela y halo
+Follow shape	Urmează forma	Vorm volgen	Suivre la forme	Seguir la forma
+Follow colours	Urmează culorile	Kleuren volgen	Suivre les couleurs	Seguir los colores
+Follow	Urmează	Volgen	Suivre	Seguir
+What joins	Ce se alătură	Wat meedoet	Ce qui suit	Qué se une
+Each theme	Fiecare temă	Elk thema	Chaque thème	Cada tema
+Follows whatever the bar wears	Urmează orice poartă bara	Volgt wat de balk draagt	Suit ce que porte la barre	Sigue lo que lleve la barra
+All docks	Toate dock-urile	Alle docks	Tous les docks	Todos los docks
+Looks go to every dock	Aspectele se aplică tuturor dock-urilor	Looks gaan naar elk dock	Les styles vont à chaque dock	Los estilos van a cada dock
+The bar, docks, Showcase and cursor as you set each one	Bara, dock-urile, Vitrina și cursorul, cum le-ai setat pe fiecare	De balk, docks, Etalage en cursor zoals je elk instelt	La barre, les docks, Vitrine et le curseur, comme vous les réglez	La barra, los docks, Escaparate y el cursor como ajustes cada uno
+Pick a look for any of them and the others take it	Alege un aspect pentru oricare și celelalte îl preiau	Kies een look voor een ervan en de andere nemen hem over	Choisissez un style pour l'un et les autres le prennent	Elige un estilo para cualquiera y los demás lo toman
+Showcase's cards	Cardurile Vitrinei	Kaarten van Etalage	Les cartes de Vitrine	Las tarjetas de Escaparate
+The others always take their look from it	Celelalte își iau mereu aspectul de la el	De andere nemen er altijd hun uiterlijk van	Les autres en prennent toujours leur style	Los demás siempre toman su aspecto de él
+Its shape, surface, lines and ornaments	Forma, suprafața, liniile și ornamentele lui	Zijn vorm, oppervlak, lijnen en versieringen	Sa forme, sa surface, ses lignes et ornements	Su forma, superficie, líneas y adornos
+Every dock	Fiecare dock	Elk dock	Chaque dock	Cada dock
+The cards of its widgets	Cardurile widgeturilor lui	De kaarten van zijn widgets	Les cartes de ses widgets	Las tarjetas de sus widgets
+The cursor made in Plume	Cursorul făcut în Plume	De cursor die in Plume gemaakt is	Le curseur créé dans Plume	El cursor creado en Plume
+One font: Showcase in the UI font, or the UI font in Showcase's	Un singur font: Vitrina în fontul interfeței, sau interfața în fontul Vitrinei	Eén lettertype: Etalage in het interfacelettertype, of de interface in dat van Etalage	Une seule police : Vitrine dans celle de l'interface, ou l'interface dans celle de Vitrine	Una sola fuente: Escaparate con la de la interfaz, o la interfaz con la de Escaparate
+Their colours too, not only their look	Și culorile lor, nu doar aspectul	Ook hun kleuren, niet alleen hun uiterlijk	Leurs couleurs aussi, pas seulement leur style	También sus colores, no solo su aspecto
+The same look with every theme	Același aspect cu orice temă	Hetzelfde uiterlijk bij elk thema	Le même style avec chaque thème	El mismo aspecto con cada tema
+A theme brings its colours and wallpapers only	O temă își aduce doar culorile și fundalurile	Een thema brengt alleen zijn kleuren en achtergronden	Un thème n'apporte que ses couleurs et fonds d'écran	Un tema solo trae sus colores y fondos
+Each theme its own look	Fiecare temă cu aspectul ei	Elk thema zijn eigen uiterlijk	Chaque thème son propre style	Cada tema con su propio aspecto
+A theme brings back the look you last wore with it	O temă readuce aspectul pe care l-ai purtat ultima dată cu ea	Een thema brengt de look terug die je er het laatst mee droeg	Un thème rétablit le style porté la dernière fois avec lui	Un tema recupera el estilo que usaste la última vez con él
+Each theme its own, picked for new ones	Fiecare temă cu al ei, ales pentru cele noi	Elk thema zijn eigen, gekozen voor nieuwe	Chaque thème le sien, choisi pour les nouveaux	Cada tema el suyo, elegido para los nuevos
+And a ready-made look the first time a theme is worn	Și un aspect gata făcut prima dată când e purtată o temă	En een kant-en-klare look de eerste keer dat een thema gedragen wordt	Et un style prêt à l'emploi la première fois qu'un thème est porté	Y un estilo ya hecho la primera vez que se usa un tema
+The wallpaper's	Ale fundalului	Die van de achtergrond	Celles du fond d'écran	Los del fondo
+Colours made from your wallpaper	Culori făcute din fundalul tău	Kleuren gemaakt van je achtergrond	Couleurs tirées de votre fond d'écran	Colores sacados de tu fondo
+Nothing by that name	Nimic cu acest nume	Niets met die naam	Rien de ce nom	Nada con ese nombre
+No backlight found for this screen.	Nu s-a găsit iluminare de fundal pentru acest ecran.	Geen achtergrondverlichting gevonden voor dit scherm.	Aucun rétroéclairage trouvé pour cet écran.	No se encontró retroiluminación para esta pantalla.
+Not in arrangement	Nu e în aranjament	Niet in de opstelling	Hors de la disposition	Fuera de la disposición
+At least one monitor must remain enabled.	Cel puțin un monitor trebuie să rămână pornit.	Er moet minstens één scherm ingeschakeld blijven.	Au moins un écran doit rester activé.	Al menos un monitor debe seguir activado.
+Monitors are overlapping — drag them apart before applying.	Monitoarele se suprapun — trage-le separat înainte să aplici.	Schermen overlappen — sleep ze uit elkaar voor je toepast.	Les écrans se chevauchent — séparez-les avant d'appliquer.	Los monitores se superponen: sepáralos antes de aplicar.
+Cannot disable the only active monitor.	Nu se poate opri singurul monitor activ.	Kan het enige actieve scherm niet uitschakelen.	Impossible de désactiver le seul écran actif.	No se puede desactivar el único monitor activo.
+A display was connected or disconnected.	Un ecran a fost conectat sau deconectat.	Er is een scherm aangesloten of losgekoppeld.	Un écran a été connecté ou déconnecté.	Se conectó o desconectó una pantalla.
+Ignore	Ignoră	Negeren	Ignorer	Ignorar
+Reload layout	Reîncarcă aranjamentul	Opstelling herladen	Recharger la disposition	Recargar la disposición
+Brightness: only built-in screens for now (external monitors need DDC/CI).	Luminozitate: deocamdată doar ecranele integrate (monitoarele externe au nevoie de DDC/CI).	Helderheid: voorlopig alleen ingebouwde schermen (externe schermen hebben DDC/CI nodig).	Luminosité : seulement les écrans intégrés pour l'instant (les écrans externes ont besoin de DDC/CI).	Brillo: de momento solo pantallas integradas (los monitores externos necesitan DDC/CI).
+Resolution	Rezoluție	Resolutie	Résolution	Resolución
+Scale	Scară	Schaal	Échelle	Escala
+Rotation	Rotire	Draaiing	Rotation	Rotación
+Mirror of	Oglindă a	Spiegel van	Recopie de	Espejo de
+Disabled	Oprit	Uitgeschakeld	Désactivé	Desactivado
+Enabled	Pornit	Ingeschakeld	Activé	Activado
+Web pages	Pagini web	Webpagina's	Pages web	Páginas web
+Super + B opens it	Super + B îl deschide	Super + B opent het	Super + B l'ouvre	Super + B lo abre
+AI coding tool	Unealtă AI de programare	AI-programmeerhulp	Outil de code IA	Herramienta de programación con IA
+Install and manage agents in Settings → AI tools	Instalează și gestionează agenți în Setări → Unelte AI	Installeer en beheer agents in Instellingen → AI-hulpmiddelen	Installez et gérez des agents dans Réglages → Outils IA	Instala y gestiona agentes en Ajustes → Herramientas de IA
+Folders	Dosare	Mappen	Dossiers	Carpetas
+Super + E opens it	Super + E îl deschide	Super + E opent het	Super + E l'ouvre	Super + E lo abre
+Super + Enter opens it	Super + Enter îl deschide	Super + Enter opent het	Super + Entrée l'ouvre	Super + Intro lo abre
+Text files	Fișiere text	Tekstbestanden	Fichiers texte	Archivos de texto
+Videos	Videoclipuri	Video's	Vidéos	Vídeos
+Choose what opens each category	Alege ce deschide fiecare categorie	Kies wat elke categorie opent	Choisissez ce qui ouvre chaque catégorie	Elige qué abre cada categoría
+Not set	Nesetat	Niet ingesteld	Non défini	Sin definir
+Install an agent in Settings → AI tools, then reopen this chooser.	Instalează un agent în Setări → Unelte AI, apoi redeschide acest selector.	Installeer een agent in Instellingen → AI-hulpmiddelen en open deze kiezer opnieuw.	Installez un agent dans Réglages → Outils IA, puis rouvrez ce sélecteur.	Instala un agente en Ajustes → Herramientas de IA y vuelve a abrir este selector.
+Esc closes · Super + B opens your default browser · Super + E opens your default file manager	Esc închide · Super + B deschide browserul implicit · Super + E deschide managerul de fișiere implicit	Esc sluit · Super + B opent je standaardbrowser · Super + E opent je standaardbestandsbeheer	Échap ferme · Super + B ouvre votre navigateur par défaut · Super + E ouvre votre gestionnaire de fichiers par défaut	Esc cierra · Super + B abre tu navegador predeterminado · Super + E abre tu gestor de archivos predeterminado
+Volume: muted	Volum: fără sonor	Volume: gedempt	Volume : coupé	Volumen: silenciado
+Battery nearly empty	Bateria aproape descărcată	Batterij bijna leeg	Batterie presque vide	Batería casi vacía
+Battery low	Baterie descărcată	Batterij bijna op	Batterie faible	Batería baja
+Battery full	Baterie plină	Batterij vol	Batterie pleine	Batería llena
+You can unplug the charger.	Poți scoate încărcătorul.	Je kunt de lader loskoppelen.	Vous pouvez débrancher le chargeur.	Puedes desenchufar el cargador.
+Rest your eyes	Odihnește-ți ochii	Laat je ogen rusten	Reposez vos yeux	Descansa la vista
+Look at something far away for twenty seconds.	Privește ceva departe timp de douăzeci de secunde.	Kijk twintig seconden naar iets ver weg.	Regardez quelque chose au loin pendant vingt secondes.	Mira algo lejano durante veinte segundos.
+Disk nearly full	Disc aproape plin	Schijf bijna vol	Disque presque plein	Disco casi lleno
+Free	Liber	Vrij	Libre	Libre
+Click the area you want.	Apasă pe zona dorită.	Klik op het gebied dat je wilt.	Cliquez sur la zone voulue.	Haz clic en la zona que quieras.
+Choose a layout, then an area.	Alege un aranjament, apoi o zonă.	Kies een indeling, dan een gebied.	Choisissez une disposition, puis une zone.	Elige una disposición y luego una zona.
+Third	Treime	Derde	Tiers	Tercio
+Half	Jumătate	Helft	Moitié	Mitad
+Two thirds	Două treimi	Twee derde	Deux tiers	Dos tercios
+Maximize	Maximizează	Maximaliseren	Agrandir	Maximizar
+Float	Plutitoare	Zwevend	Flottante	Flotante
+Could not read that colour.	Culoarea nu s-a putut citi.	Kon die kleur niet lezen.	Impossible de lire cette couleur.	No se pudo leer ese color.
+Colour copied	Culoare copiată	Kleur gekopieerd	Couleur copiée	Color copiado
+Pick a colour on the screen	Alege o culoare de pe ecran	Kies een kleur op het scherm	Choisissez une couleur à l'écran	Elige un color en la pantalla
+Click a pixel; it is copied as #rrggbb	Apasă pe un pixel; se copiază ca #rrggbb	Klik op een pixel; die wordt als #rrggbb gekopieerd	Cliquez sur un pixel ; il est copié en #rrggbb	Haz clic en un píxel; se copia como #rrggbb
+Device	Dispozitiv	Apparaat	Appareil	Dispositivo
+Connected. Checking internet access…	Conectat. Se verifică accesul la internet…	Verbonden. Internettoegang wordt gecontroleerd…	Connecté. Vérification de l'accès à internet…	Conectado. Comprobando el acceso a internet…
+Asking for permission…	Se cere permisiunea…	Toestemming wordt gevraagd…	Demande d'autorisation…	Pidiendo permiso…
+Permission denied or helper failed	Permisiune refuzată sau unealta a eșuat	Toestemming geweigerd of hulpprogramma mislukt	Autorisation refusée ou l'assistant a échoué	Permiso denegado o falló el asistente
+Secured	Securizată	Beveiligd	Sécurisé	Protegida
+The password service could not be started	Serviciul de parole nu a putut fi pornit	De wachtwoorddienst kon niet worden gestart	Le service de mot de passe n'a pas pu démarrer	No se pudo iniciar el servicio de contraseñas
+Incorrect password	Parolă greșită	Onjuist wachtwoord	Mot de passe incorrect	Contraseña incorrecta
+Face not recognised · Space to try again	Față nerecunoscută · Spațiu ca să încerci din nou	Gezicht niet herkend · Spatie om opnieuw te proberen	Visage non reconnu · Espace pour réessayer	Cara no reconocida · Espacio para intentarlo de nuevo
+Scanning face…	Se scanează fața…	Gezicht wordt gescand…	Analyse du visage…	Escaneando la cara…
+Checking…	Se verifică…	Bezig met controleren…	Vérification…	Comprobando…
+Password, then Enter · Space for face unlock	Parola, apoi Enter · Spațiu pentru deblocare cu fața	Wachtwoord, dan Enter · Spatie voor gezichtsontgrendeling	Mot de passe, puis Entrée · Espace pour le déverrouillage par visage	Contraseña y luego Intro · Espacio para desbloqueo facial
+User	Utilizator	Gebruiker	Utilisateur	Usuario
