@@ -1,0 +1,511 @@
+# Media: the now-playing widget and its settings
+Local file	Fișier local	Lokaal bestand	Fichier local	Archivo local
+Radio	Radio	Radio	Radio	Radio
+Missing dependency: pw-record (pipewire-audio) or cava for the chosen engine	Lipsește o dependență: pw-record (pipewire-audio) sau cava pentru motorul ales	Ontbrekende afhankelijkheid: pw-record (pipewire-audio) of cava voor de gekozen engine	Dépendance manquante : pw-record (pipewire-audio) ou cava pour le moteur choisi	Falta una dependencia: pw-record (pipewire-audio) o cava para el motor elegido
+Play	Redă	Afspelen	Lecture	Reproducir
+Normal	Normal	Normaal	Normal	Normal
+Upside down	Cu susul în jos	Ondersteboven	À l'envers	Boca abajo
+Mirrored	Oglindit	Gespiegeld	En miroir	Reflejado
+Turned	Întors	Gedraaid	Retourné	Girado
+Player	Player	Speler	Lecteur	Reproductor
+Pause the old player	Pune pe pauză playerul vechi	De oude speler pauzeren	Mettre en pause l'ancien lecteur	Pausar el reproductor anterior
+When another player starts playing, pause the one that was playing before.	Când alt player începe să redea, îl pune pe pauză pe cel de dinainte.	Als een andere speler begint, pauzeer dan de speler die eerder speelde.	Quand un autre lecteur démarre, mettre en pause celui qui jouait avant.	Cuando otro reproductor empiece a sonar, pausar el que sonaba antes.
+At login	La autentificare	Bij inloggen	À la connexion	Al iniciar sesión
+Follow at login	Urmărește la autentificare	Volgen bij inloggen	Suivre à la connexion	Seguir al iniciar sesión
+The last one picked	Ultimul ales	De laatst gekozen	Le dernier choisi	El último elegido
+Keep following the player you picked last time, or start on Auto.	Continuă să urmărești playerul ales data trecută, sau pornește pe Automat.	Blijf de speler volgen die je de vorige keer koos, of begin op Automatisch.	Continuer à suivre le lecteur choisi la dernière fois, ou démarrer sur Auto.	Seguir con el reproductor elegido la última vez, o empezar en Automático.
+Start playing at login	Începe redarea la autentificare	Afspelen bij inloggen	Lancer la lecture à la connexion	Empezar a reproducir al iniciar sesión
+Asks the followed player to play once the shell is up. Only works for players that are already open.	Cere playerului urmărit să redea odată ce shell-ul pornește. Merge doar cu playere deja deschise.	Vraagt de gevolgde speler te spelen zodra de shell draait. Werkt alleen voor spelers die al open zijn.	Demande au lecteur suivi de jouer dès que le shell est prêt. Ne marche que pour les lecteurs déjà ouverts.	Pide al reproductor seguido que suene cuando arranque el shell. Solo funciona con reproductores ya abiertos.
+Visual	Vizual	Visueel	Visuel	Visual
+Style	Stil	Stijl	Style	Estilo
+How the music is drawn. Scroll the wheel over the widget to flip through them.	Cum e desenată muzica. Derulează cu rotița peste widget ca să treci prin ele.	Hoe de muziek getekend wordt. Scrol met het wiel over de widget om erdoor te bladeren.	Comment la musique est dessinée. Faites défiler la molette sur le widget pour les parcourir.	Cómo se dibuja la música. Usa la rueda sobre el widget para pasar entre ellos.
+Placement	Așezare	Plaatsing	Placement	Ubicación
+Both	Ambele	Beide	Les deux	Ambos
+Which side of the text it sits on. Both mirrors it.	În ce parte a textului stă. Ambele îl oglindește.	Aan welke kant van de tekst het staat. Beide spiegelt het.	De quel côté du texte il se place. Les deux le reflète.	A qué lado del texto se sitúa. Ambos lo refleja.
+Width	Lățime	Breedte	Largeur	Ancho
+How wide it is. Round styles always stay square.	Cât de lat e. Stilurile rotunde rămân mereu pătrate.	Hoe breed het is. Ronde stijlen blijven altijd vierkant.	Sa largeur. Les styles ronds restent toujours carrés.	Qué tan ancho es. Los estilos redondos siempre quedan cuadrados.
+Left one	Cel din stânga	De linker	Celui de gauche	El izquierdo
+Upside down hangs it from the top, mirrored runs it right to left, turned does both. Also used on a side bar.	Cu susul în jos îl atârnă de sus, oglindit îl rulează de la dreapta la stânga, întors le face pe amândouă. Folosit și pe o bară laterală.	Ondersteboven hangt het aan de bovenkant, gespiegeld loopt het van rechts naar links, gedraaid doet beide. Ook gebruikt op een zijbalk.	À l'envers le suspend par le haut, en miroir le fait aller de droite à gauche, retourné fait les deux. Sert aussi sur une barre latérale.	Boca abajo lo cuelga desde arriba, reflejado lo recorre de derecha a izquierda, girado hace ambas cosas. También se usa en una barra lateral.
+Right one	Cel din dreapta	De rechter	Celui de droite	El derecho
+Auto mirrors it when both sides show, so the two face each other.	Automat îl oglindește când apar ambele părți, ca să stea față în față.	Automatisch spiegelt het als beide kanten zichtbaar zijn, zodat ze naar elkaar kijken.	Auto le reflète quand les deux côtés s'affichent, pour qu'ils se fassent face.	Automático lo refleja cuando se ven ambos lados, para que se miren de frente.
+Bar count	Număr de bare	Aantal balkjes	Nombre de barres	Número de barras
+Fewer looks chunky, more looks fine. Used by bar-like styles.	Mai puține arată grosolan, mai multe arată fin. Folosit de stilurile cu bare.	Minder ziet er grof uit, meer ziet er fijn uit. Voor stijlen met balkjes.	Moins fait épais, plus fait fin. Pour les styles à barres.	Menos se ve grueso, más se ve fino. Lo usan los estilos de barras.
+Response	Răspuns	Respons	Réponse	Respuesta
+Sensitivity	Sensibilitate	Gevoeligheid	Sensibilité	Sensibilidad
+How tall it gets. 1 is normal, 2 is twice as tall.	Cât de înalt devine. 1 e normal, 2 e de două ori mai înalt.	Hoe hoog het wordt. 1 is normaal, 2 is twee keer zo hoog.	Sa hauteur. 1 est normal, 2 deux fois plus haut.	Qué tan alto se hace. 1 es normal, 2 es el doble.
+Smoothing	Netezire	Afvlakking	Lissage	Suavizado
+Higher means bars fall more gently.	Mai mare înseamnă că barele coboară mai lin.	Hoger betekent dat balkjes zachter zakken.	Plus haut, les barres retombent plus doucement.	Más alto hace que las barras bajen más suavemente.
+Frame rate	Rata de cadre	Beeldsnelheid	Images par seconde	Fotogramas por segundo
+Smoother motion, but uses more CPU.	Mișcare mai fluidă, dar folosește mai mult procesor.	Vloeiendere beweging, maar meer CPU-gebruik.	Mouvement plus fluide, mais plus de processeur.	Movimiento más fluido, pero usa más CPU.
+Engine	Motor	Engine	Moteur	Motor
+Auto uses cava when installed, otherwise the built-in analyzer.	Automat folosește cava când e instalat, altfel analizorul integrat.	Automatisch gebruikt cava als het geïnstalleerd is, anders de ingebouwde analyzer.	Auto utilise cava s'il est installé, sinon l'analyseur intégré.	Automático usa cava si está instalado, si no el analizador integrado.
+Color	Culoare	Kleur	Couleur	Color
+Theme follows your bar.	Temă urmează bara.	Thema volgt je balk.	Thème suit votre barre.	Tema sigue a tu barra.
+Custom color	Culoare personalizată	Eigen kleur	Couleur personnalisée	Color personalizado
+Pick one, or type a hex like #7aa2f7.	Alege una sau scrie un cod hex ca #7aa2f7.	Kies er een, of typ een hexcode zoals #7aa2f7.	Choisissez-en une, ou tapez un hex comme #7aa2f7.	Elige uno o escribe un hex como #7aa2f7.
+Second color	A doua culoare	Tweede kleur	Deuxième couleur	Segundo color
+Where the gradient ends, on the right.	Unde se termină gradientul, în dreapta.	Waar het verloop eindigt, rechts.	Où le dégradé se termine, à droite.	Donde termina el degradado, a la derecha.
+What	Ce	Wat	Quoi	Qué
+Show track text	Arată textul piesei	Tekst van het nummer tonen	Afficher le texte du morceau	Mostrar el texto de la pista
+Artist and title next to the visualizer.	Artistul și titlul lângă vizualizator.	Artiest en titel naast de visualisatie.	Artiste et titre à côté du visualiseur.	Artista y título junto al visualizador.
+Format	Format	Opmaak	Format	Formato
+Artist – Title	Artist – Titlu	Artiest – Titel	Artiste – Titre	Artista – Título
+Title – Artist	Titlu – Artist	Titel – Artiest	Titre – Artiste	Título – Artista
+Title	Titlu	Titel	Titre	Título
+Artist	Artist	Artiest	Artiste	Artista
+What to show, and in which order.	Ce să arate și în ce ordine.	Wat te tonen, en in welke volgorde.	Quoi afficher, et dans quel ordre.	Qué mostrar y en qué orden.
+Separator	Separator	Scheidingsteken	Séparateur	Separador
+Goes between artist and title.	Stă între artist și titlu.	Staat tussen artiest en titel.	Se place entre l'artiste et le titre.	Va entre artista y título.
+Size and motion	Mărime și mișcare	Grootte en beweging	Taille et mouvement	Tamaño y movimiento
+Shrink to short titles	Micșorează pentru titluri scurte	Krimpen bij korte titels	Rétrécir pour les titres courts	Encoger con títulos cortos
+Short titles sit right next to the buttons. Off keeps a fixed width.	Titlurile scurte stau chiar lângă butoane. Oprit păstrează o lățime fixă.	Korte titels staan vlak naast de knoppen. Uit houdt een vaste breedte.	Les titres courts se collent aux boutons. Désactivé garde une largeur fixe.	Los títulos cortos quedan junto a los botones. Desactivado mantiene un ancho fijo.
+Max text width	Lățimea maximă a textului	Maximale tekstbreedte	Largeur max. du texte	Ancho máximo del texto
+Longer titles scroll instead of growing the widget.	Titlurile mai lungi derulează în loc să mărească widgetul.	Langere titels scrollen in plaats van de widget te vergroten.	Les titres plus longs défilent au lieu d'agrandir le widget.	Los títulos más largos se desplazan en lugar de agrandar el widget.
+Scroll	Derulare	Scrollen	Défilement	Desplazar
+Bounce	Du-te-vino	Heen en weer	Rebond	Rebote
+How long titles move. Off cuts them short instead.	Cum se mișcă titlurile lungi. Oprit le taie în schimb.	Hoe lange titels bewegen. Uit kort ze in plaats daarvan af.	Comment bougent les titres longs. Désactivé les coupe à la place.	Cómo se mueven los títulos largos. Desactivado los recorta.
+Scroll speed	Viteza de derulare	Scrolsnelheid	Vitesse de défilement	Velocidad de desplazamiento
+Higher is faster.	Mai mare e mai rapid.	Hoger is sneller.	Plus haut, c'est plus rapide.	Más alto es más rápido.
+Pause before scroll	Pauză înainte de derulare	Pauze voor het scrollen	Pause avant le défilement	Pausa antes de desplazar
+Seconds the text waits so you can read the start.	Secundele în care textul așteaptă ca să poți citi începutul.	Seconden dat de tekst wacht zodat je het begin kunt lezen.	Secondes pendant lesquelles le texte attend pour que vous lisiez le début.	Segundos que espera el texto para que leas el principio.
+Alignment	Aliniere	Uitlijning	Alignement	Alineación
+Center	Centru	Midden	Centre	Centro
+For text short enough to fit without scrolling.	Pentru text destul de scurt cât să încapă fără derulare.	Voor tekst die kort genoeg is om zonder scrollen te passen.	Pour un texte assez court pour tenir sans défiler.	Para texto lo bastante corto para caber sin desplazarse.
+Cover	Copertă	Hoes	Pochette	Portada
+On the bar	Pe bară	Op de balk	Sur la barre	En la barra
+Show the song's cover on the bar. Center puts it right before the text.	Arată coperta piesei pe bară. Centru o pune chiar înaintea textului.	Toon de hoes van het nummer op de balk. Midden zet hem vlak voor de tekst.	Afficher la pochette sur la barre. Centre la place juste avant le texte.	Muestra la portada de la canción en la barra. Centro la pone justo antes del texto.
+Cover size	Mărimea copertei	Hoesgrootte	Taille de la pochette	Tamaño de la portada
+How big the cover is on the bar.	Cât de mare e coperta pe bară.	Hoe groot de hoes op de balk is.	Taille de la pochette sur la barre.	Qué tan grande es la portada en la barra.
+Circle	Cerc	Cirkel	Cercle	Círculo
+On the bar and in this panel.	Pe bară și în acest panou.	Op de balk en in dit paneel.	Sur la barre et dans ce panneau.	En la barra y en este panel.
+Spin like a record	Se rotește ca un disc	Draaien als een plaat	Tourner comme un disque	Girar como un disco
+To the left	Spre stânga	Naar links	Vers la gauche	Hacia la izquierda
+To the right	Spre dreapta	Naar rechts	Vers la droite	Hacia la derecha
+A round cover turns while the music plays and stops when it pauses.	O copertă rotundă se rotește cât se redă muzica și se oprește la pauză.	Een ronde hoes draait terwijl de muziek speelt en stopt bij pauze.	Une pochette ronde tourne pendant la musique et s'arrête à la pause.	Una portada redonda gira mientras suena la música y se para en pausa.
+Seconds per turn	Secunde pe rotație	Seconden per omwenteling	Secondes par tour	Segundos por vuelta
+Lower spins faster.	Mai mic se rotește mai repede.	Lager draait sneller.	Plus bas tourne plus vite.	Más bajo gira más rápido.
+In this panel	În acest panou	In dit paneel	Dans ce panneau	En este panel
+Cover in this panel	Coperta în acest panou	Hoes in dit paneel	Pochette dans ce panneau	Portada en este panel
+Show the current cover in the header above.	Arată coperta actuală în antetul de sus.	Toon de huidige hoes in de kop hierboven.	Afficher la pochette actuelle dans l'en-tête ci-dessus.	Muestra la portada actual en la cabecera de arriba.
+Plate	Placă	Plaat	Plaque	Placa
+A plate behind the widget	O placă în spatele widgetului	Een plaat achter de widget	Une plaque derrière le widget	Una placa detrás del widget
+A shape of its own behind the visualizer, the text and the buttons. Everything on this tab, Surface and Edge is about it.	O formă proprie în spatele vizualizatorului, textului și butoanelor. Tot ce e pe această filă, Suprafață și Margine, ține de ea.	Een eigen vorm achter de visualisatie, de tekst en de knoppen. Alles op dit tabblad, Oppervlak en Rand gaat erover.	Une forme à elle derrière le visualiseur, le texte et les boutons. Tout cet onglet, Surface et Bord, la concerne.	Una forma propia detrás del visualizador, el texto y los botones. Todo en esta pestaña, Superficie y Borde, trata de ella.
+A shade off the bar	O nuanță față de bară	Een tint naast de balk	Une nuance de la barre	Un tono distinto de la barra
+Accent	Accent	Accent	Accent	Acento
+What the plate is made of.	Din ce e făcută placa.	Waar de plaat van gemaakt is.	De quoi est faite la plaque.	De qué está hecha la placa.
+Custom plate color	Culoare personalizată a plăcii	Eigen plaatkleur	Couleur personnalisée de la plaque	Color personalizado de la placa
+Pick one, or type a hex.	Alege una sau scrie un cod hex.	Kies er een, of typ een hexcode.	Choisissez-en une, ou tapez un hex.	Elige uno o escribe un hex.
+Lower lets the bar show through.	Mai jos lasă bara să se vadă prin.	Lager laat de balk doorschijnen.	Plus bas laisse transparaître la barre.	Más bajo deja ver la barra a través.
+How much of the bar's height it takes, in percent.	Cât din înălțimea barei ocupă, în procente.	Hoeveel van de hoogte van de balk het inneemt, in procenten.	La part de la hauteur de la barre qu'elle prend, en pourcentage.	Cuánto de la altura de la barra ocupa, en porcentaje.
+Room at the ends	Spațiu la capete	Ruimte aan de uiteinden	Espace aux extrémités	Espacio en los extremos
+Space between the ends of the plate and what is on it.	Spațiu între capetele plăcii și ce e pe ea.	Ruimte tussen de uiteinden van de plaat en wat erop staat.	Espace entre les extrémités de la plaque et son contenu.	Espacio entre los extremos de la placa y lo que lleva.
+Ends	Capete	Uiteinden	Extrémités	Extremos
+How the plate ends, left and right.	Cum se termină placa, în stânga și în dreapta.	Hoe de plaat eindigt, links en rechts.	Comment la plaque se termine, à gauche et à droite.	Cómo termina la placa, a izquierda y derecha.
+Pointing	Orientare	Richting	Orientation	Orientación
+Both ways	În ambele sensuri	Beide kanten	Dans les deux sens	En ambos sentidos
+Which way ends that point, point.	În ce parte arată capetele ascuțite.	Welke kant puntige uiteinden op wijzen.	Dans quel sens pointent les extrémités en pointe.	Hacia dónde apuntan los extremos en punta.
+Square corners	Colțuri drepte	Vierkante hoeken	Coins carrés	Esquinas rectas
+Toward the edge	Spre margine	Naar de rand	Vers le bord	Hacia el borde
+Toward the windows	Spre ferestre	Naar de vensters	Vers les fenêtres	Hacia las ventanas
+Square off the corners on one side, so the plate sits flush.	Îndreaptă colțurile pe o parte, ca placa să stea lipită.	Maak de hoeken aan één kant recht, zodat de plaat strak aansluit.	Équarrir les coins d'un côté, pour que la plaque soit à fleur.	Endereza las esquinas de un lado para que la placa quede al ras.
+Roundness	Rotunjime	Rondheid	Arrondi	Redondez
+How round the corners are.	Cât de rotunde sunt colțurile.	Hoe rond de hoeken zijn.	À quel point les coins sont arrondis.	Qué tan redondas son las esquinas.
+Surface	Suprafață	Oppervlak	Surface	Superficie
+Made of	Făcută din	Gemaakt van	Faite de	Hecha de
+Fill	Umplere	Vulling	Remplissage	Relleno
+Glass adds a bright line along the top.	Sticlă adaugă o linie luminoasă sus.	Glas voegt een heldere lijn langs de bovenkant toe.	Verre ajoute une ligne claire en haut.	Cristal añade una línea brillante arriba.
+Gradient into	Gradient spre	Verloop naar	Dégradé vers	Degradado hacia
+Lighter	Mai deschis	Lichter	Plus clair	Más claro
+Darker	Mai închis	Donkerder	Plus foncé	Más oscuro
+Window border	Marginea ferestrei	Vensterrand	Bordure de fenêtre	Borde de ventana
+Window border runs from its first color to its last.	Marginea ferestrei merge de la prima la ultima ei culoare.	Vensterrand loopt van de eerste naar de laatste kleur.	Bordure de fenêtre va de sa première à sa dernière couleur.	Borde de ventana va de su primer color al último.
+Gradient across	Gradient vertical	Verloop van boven	Dégradé vertical	Degradado vertical
+From the top down instead of left to right.	De sus în jos în loc de la stânga la dreapta.	Van boven naar onder in plaats van links naar rechts.	De haut en bas au lieu de gauche à droite.	De arriba abajo en lugar de izquierda a derecha.
+Texture	Textură	Textuur	Texture	Textura
+Stripes	Dungi	Strepen	Rayures	Rayas
+Dots	Puncte	Stippen	Points	Puntos
+A faint texture on top.	O textură fină deasupra.	Een vage textuur erover.	Une légère texture par-dessus.	Una textura tenue encima.
+Depth	Adâncime	Diepte	Profondeur	Profundidad
+Flat	Plat	Vlak	Plat	Plano
+Raised	Ridicat	Verhoogd	En relief	Elevado
+Sunken	Adâncit	Verzonken	En creux	Hundido
+Light and shade along its edges.	Lumină și umbră de-a lungul marginilor.	Licht en schaduw langs de randen.	Lumière et ombre le long des bords.	Luz y sombra a lo largo de los bordes.
+Shadow	Umbră	Schaduw	Ombre	Sombra
+Soft	Moale	Zacht	Douce	Suave
+The bar is thin, so a shadow mostly shows at the ends.	Bara e subțire, deci o umbră se vede mai ales la capete.	De balk is dun, dus een schaduw is vooral aan de uiteinden te zien.	La barre est fine, donc l'ombre se voit surtout aux extrémités.	La barra es fina, así que la sombra se ve sobre todo en los extremos.
+Shadow color	Culoarea umbrei	Schaduwkleur	Couleur de l'ombre	Color de la sombra
+Dark	Închisă	Donker	Sombre	Oscura
+Accent glow	Strălucire de accent	Accentgloed	Lueur d'accent	Brillo de acento
+Accent turns the shadow into a glow.	Accent transformă umbra într-o strălucire.	Accent maakt van de schaduw een gloed.	Accent transforme l'ombre en lueur.	Acento convierte la sombra en un brillo.
+Edge	Margine	Rand	Bord	Borde
+Lines	Linii	Lijnen	Lignes	Líneas
+The plate's edge.	Marginea plăcii.	De rand van de plaat.	Le bord de la plaque.	El borde de la placa.
+Line color	Culoarea liniei	Lijnkleur	Couleur de ligne	Color de línea
+Subtle	Discret	Subtiel	Discret	Sutil
+Window border draws the line in your active window border's own gradient, at its angle.	Marginea ferestrei desenează linia în gradientul marginii ferestrei active, la unghiul ei.	Vensterrand tekent de lijn in het verloop van de rand van je actieve venster, onder dezelfde hoek.	Bordure de fenêtre trace la ligne dans le dégradé de la bordure de la fenêtre active, à son angle.	Borde de ventana dibuja la línea con el degradado del borde de tu ventana activa, en su ángulo.
+Line width	Grosimea liniei	Lijndikte	Épaisseur de ligne	Grosor de línea
+In pixels.	În pixeli.	In pixels.	En pixels.	En píxeles.
+Rail side	Partea șinei	Railzijde	Côté du rail	Lado del raíl
+Where a rail sits.	Unde stă o șină.	Waar een rail zit.	Où se place un rail.	Dónde va un raíl.
+Gradient lines	Linii în gradient	Verlooplijnen	Lignes en dégradé	Líneas en degradado
+Lines fade into a lighter shade along the plate.	Liniile se estompează într-o nuanță mai deschisă de-a lungul plăcii.	Lijnen vervagen naar een lichtere tint langs de plaat.	Les lignes s'estompent vers une teinte plus claire le long de la plaque.	Las líneas se desvanecen hacia un tono más claro a lo largo de la placa.
+Ornaments	Ornamente	Versieringen	Ornements	Adornos
+Decoration on top of the plate.	Decorațiune deasupra plăcii.	Versiering boven op de plaat.	Décoration sur la plaque.	Decoración sobre la placa.
+Effects	Efecte	Effecten	Effets	Efectos
+Visualizer	Vizualizator	Visualisatie	Visualiseur	Visualizador
+Glow	Strălucire	Gloed	Lueur	Brillo
+A halo around the visualizer, in its own colors.	O aură în jurul vizualizatorului, în culorile lui.	Een halo rond de visualisatie, in haar eigen kleuren.	Un halo autour du visualiseur, dans ses couleurs.	Un halo alrededor del visualizador, en sus propios colores.
+While nothing plays	Cât nu se redă nimic	Als er niets speelt	Quand rien ne joue	Mientras no suena nada
+Breathe	Respiră	Ademen	Respirer	Respirar
+A thin line	O linie subțire	Een dunne lijn	Une ligne fine	Una línea fina
+Breathe moves it gently, so the widget never looks switched off.	Respiră îl mișcă ușor, ca widgetul să nu pară niciodată oprit.	Ademen beweegt het zacht, zodat de widget er nooit uitgeschakeld uitziet.	Respirer le fait bouger doucement, pour que le widget n'ait jamais l'air éteint.	Respirar lo mueve con suavidad, para que el widget nunca parezca apagado.
+On the beat	Pe ritm	Op de beat	Sur le rythme	Al ritmo
+Moves with the bass	Se mișcă cu basul	Beweegt met de bas	Bouge avec les basses	Se mueve con el bajo
+The cover swells a little and the plate brightens on every beat.	Coperta crește puțin și placa se luminează la fiecare bătaie.	De hoes zwelt een beetje en de plaat licht op bij elke beat.	La pochette grossit un peu et la plaque s'éclaire à chaque temps.	La portada se agranda un poco y la placa se ilumina en cada golpe.
+Song changes	Schimbări de piesă	Ander nummer	Changement de morceau	Cambio de canción
+New song	Piesă nouă	Nieuw nummer	Nouveau morceau	Canción nueva
+Just change	Schimbă simplu	Gewoon wisselen	Changer simplement	Solo cambiar
+Fade in	Apariție treptată	Invloeien	Fondu	Aparecer
+Slide in	Alunecare	Inschuiven	Glisser	Deslizar
+How the title arrives when the song changes.	Cum apare titlul când se schimbă piesa.	Hoe de titel verschijnt als het nummer verandert.	Comment arrive le titre quand le morceau change.	Cómo llega el título cuando cambia la canción.
+Progress	Progres	Voortgang	Progression	Progreso
+Progress line	Linia de progres	Voortgangslijn	Ligne de progression	Línea de progreso
+On hover	La trecerea mouse-ului	Bij aanwijzen	Au survol	Al pasar el ratón
+Always	Mereu	Altijd	Toujours	Siempre
+A thin line under the title showing how far the song is. Click it to jump, when the player allows it.	O linie subțire sub titlu care arată cât a trecut din piesă. Apasă pe ea ca să sari, când playerul permite.	Een dunne lijn onder de titel die toont hoe ver het nummer is. Klik erop om te springen, als de speler dat toestaat.	Une fine ligne sous le titre qui montre où en est le morceau. Cliquez pour sauter, si le lecteur le permet.	Una línea fina bajo el título que muestra por dónde va la canción. Haz clic para saltar, si el reproductor lo permite.
+Behavior	Comportament	Gedrag	Comportement	Comportamiento
+Playback buttons	Butoane de redare	Afspeelknoppen	Boutons de lecture	Botones de reproducción
+Previous, play/pause and next.	Anterior, redare/pauză și următorul.	Vorige, afspelen/pauzeren en volgende.	Précédent, lecture/pause et suivant.	Anterior, reproducir/pausar y siguiente.
+The button that goes back a song.	Butonul care merge cu o piesă înapoi.	De knop die een nummer teruggaat.	Le bouton qui revient d'un morceau.	El botón que vuelve una canción atrás.
+Play / Pause	Redare / Pauză	Afspelen / Pauze	Lecture / Pause	Reproducir / Pausa
+The button that plays and pauses. On a side bar it is the only button.	Butonul care redă și pune pe pauză. Pe o bară laterală e singurul buton.	De knop die afspeelt en pauzeert. Op een zijbalk is het de enige knop.	Le bouton qui lit et met en pause. Sur une barre latérale, c'est le seul bouton.	El botón que reproduce y pausa. En una barra lateral es el único botón.
+The button that skips to the next song.	Butonul care sare la piesa următoare.	De knop die naar het volgende nummer gaat.	Le bouton qui passe au morceau suivant.	El botón que salta a la siguiente canción.
+Buttons side	Partea butoanelor	Kant van de knoppen	Côté des boutons	Lado de los botones
+Which end of the widget holds them.	Care capăt al widgetului le ține.	Welk uiteinde van de widget ze heeft.	Quelle extrémité du widget les porte.	Qué extremo del widget los lleva.
+Settings button	Butonul de setări	Instellingenknop	Bouton des réglages	Botón de ajustes
+The gear at the end of the widget. Without it, a right click on the widget still opens these settings.	Rotița de la capătul widgetului. Fără ea, un clic dreapta pe widget deschide tot aceste setări.	Het tandwiel aan het eind van de widget. Zonder opent een rechtsklik op de widget nog steeds deze instellingen.	L'engrenage au bout du widget. Sans lui, un clic droit sur le widget ouvre toujours ces réglages.	El engranaje al final del widget. Sin él, un clic derecho en el widget sigue abriendo estos ajustes.
+Mouse	Mouse	Muis	Souris	Ratón
+Next track	Piesa următoare	Volgend nummer	Morceau suivant	Pista siguiente
+On the visualizer or text. Middle click always skips.	Pe vizualizator sau text. Clicul mijloc sare mereu.	Op de visualisatie of tekst. Middelklik slaat altijd over.	Sur le visualiseur ou le texte. Le clic du milieu passe toujours.	En el visualizador o el texto. El clic central siempre salta.
+Scroll wheel	Rotița	Scrollwiel	Molette	Rueda
+Skip tracks	Sari piese	Nummers overslaan	Passer les morceaux	Saltar pistas
+Volume changes the player's own volume, when it has one. Style changes are saved as you scroll.	Volum schimbă volumul propriu al playerului, când are unul. Schimbările de stil se salvează pe măsură ce derulezi.	Volume wijzigt het eigen volume van de speler, als die er een heeft. Stijlwijzigingen worden bewaard terwijl je scrolt.	Volume change le volume du lecteur, s'il en a un. Les changements de style sont enregistrés pendant le défilement.	Volumen cambia el volumen del propio reproductor, si tiene. Los cambios de estilo se guardan al desplazar.
+Showing	Afișare	Weergave	Affichage	Visualización
+Hide the widget	Ascunde widgetul	De widget verbergen	Masquer le widget	Ocultar el widget
+Never	Niciodată	Nooit	Jamais	Nunca
+When nothing plays	Când nu se redă nimic	Als er niets speelt	Quand rien ne joue	Cuando no suena nada
+When paused too	Și la pauză	Ook bij pauze	Aussi en pause	También en pausa
+When nothing plays: off the bar while no player has a song, and a paused song keeps it there. When paused too: only on the bar while music plays.	Când nu se redă nimic: dispare de pe bară cât niciun player nu are o piesă, iar o piesă pe pauză îl ține acolo. Și la pauză: e pe bară doar cât se redă muzică.	Als er niets speelt: van de balk zolang geen speler een nummer heeft, en een gepauzeerd nummer houdt hem daar. Ook bij pauze: alleen op de balk zolang er muziek speelt.	Quand rien ne joue : retiré de la barre tant qu'aucun lecteur n'a de morceau, un morceau en pause le garde. Aussi en pause : sur la barre seulement pendant la musique.	Cuando no suena nada: fuera de la barra mientras ningún reproductor tenga canción, y una canción en pausa lo mantiene. También en pausa: solo en la barra mientras suena música.
+Look at login	Aspect la autentificare	Look bij inloggen	Style à la connexion	Estilo al iniciar sesión
+As I left it	Cum l-am lăsat	Zoals ik het liet	Comme je l'ai laissé	Como lo dejé
+Start every session with one of your saved looks, whatever was changed the day before.	Începe fiecare sesiune cu unul dintre aspectele salvate, orice s-ar fi schimbat cu o zi înainte.	Begin elke sessie met een van je bewaarde looks, wat er de dag ervoor ook veranderde.	Démarrer chaque session avec un de vos styles enregistrés, quoi qu'on ait changé la veille.	Empieza cada sesión con uno de tus estilos guardados, cambie lo que cambie el día anterior.
+Window	Fereastră	Venster	Fenêtre	Ventana
+Panel colors	Culorile panoului	Paneelkleuren	Couleurs du panneau	Colores del panel
+Follow theme	Urmează tema	Thema volgen	Suivre le thème	Seguir el tema
+Window borders	Marginile ferestrelor	Vensterranden	Bordures des fenêtres	Bordes de ventana
+Monochrome	Monocrom	Monochroom	Monochrome	Monocromo
+The colors of this window. Follow theme matches your theme, Window borders takes the accent from your theme's window border, Custom uses the three colors below, Monochrome removes every hue.	Culorile acestei ferestre. Urmează tema se potrivește cu tema ta, Marginile ferestrelor ia accentul din marginea ferestrei temei, Personalizat folosește cele trei culori de mai jos, Monocrom elimină orice nuanță.	De kleuren van dit venster. Thema volgen past bij je thema, Vensterranden neemt het accent van de vensterrand van je thema, Eigen gebruikt de drie kleuren hieronder, Monochroom haalt alle tinten weg.	Les couleurs de cette fenêtre. Suivre le thème s'accorde à votre thème, Bordures des fenêtres prend l'accent de la bordure de fenêtre du thème, Personnalisé utilise les trois couleurs ci-dessous, Monochrome retire toute teinte.	Los colores de esta ventana. Seguir el tema combina con tu tema, Bordes de ventana toma el acento del borde de ventana del tema, Personalizado usa los tres colores de abajo, Monocromo quita todo tono.
+Background	Fundal	Achtergrond	Arrière-plan	Fondo
+Used exactly as you pick it.	Folosit exact cum îl alegi.	Precies gebruikt zoals je het kiest.	Utilisé exactement comme vous le choisissez.	Se usa tal cual lo eliges.
+Tabs, switches, sliders and what is selected.	File, comutatoare, glisoare și ce e selectat.	Tabbladen, schakelaars, schuifregelaars en wat geselecteerd is.	Onglets, interrupteurs, curseurs et la sélection.	Pestañas, interruptores, deslizadores y lo seleccionado.
+Text color	Culoarea textului	Tekstkleur	Couleur du texte	Color del texto
+Always readable	Mereu lizibil	Altijd leesbaar	Toujours lisible	Siempre legible
+Always readable keeps your theme's text color, and switches to black or white when the window is too light or too dark for it.	Mereu lizibil păstrează culoarea textului temei și trece pe negru sau alb când fereastra e prea deschisă sau prea închisă pentru ea.	Altijd leesbaar houdt de tekstkleur van je thema, en schakelt naar zwart of wit als het venster er te licht of te donker voor is.	Toujours lisible garde la couleur de texte du thème, et passe au noir ou au blanc si la fenêtre est trop claire ou trop sombre.	Siempre legible conserva el color de texto del tema, y pasa a negro o blanco cuando la ventana es demasiado clara u oscura.
+Window outline	Conturul ferestrei	Vensteromlijning	Contour de la fenêtre	Contorno de la ventana
+Draw the edge in your window border's colors instead of a plain neutral line.	Desenează marginea în culorile marginii ferestrei în loc de o linie neutră.	Teken de rand in de kleuren van je vensterrand in plaats van een neutrale lijn.	Dessiner le bord aux couleurs de la bordure de fenêtre au lieu d'une ligne neutre.	Dibuja el borde con los colores del borde de ventana en lugar de una línea neutra.
+Outline gradient	Gradientul conturului	Verloop van de omlijning	Dégradé du contour	Degradado del contorno
+Use the window border's whole gradient, at its angle, when it has more than one color.	Folosește tot gradientul marginii ferestrei, la unghiul lui, când are mai multe culori.	Gebruik het hele verloop van de vensterrand, onder zijn hoek, als die meer dan één kleur heeft.	Utiliser tout le dégradé de la bordure, à son angle, quand elle a plus d'une couleur.	Usa todo el degradado del borde de ventana, en su ángulo, cuando tiene más de un color.
+Window opacity	Opacitatea ferestrei	Vensterdekking	Opacité de la fenêtre	Opacidad de la ventana
+Window width	Lățimea ferestrei	Vensterbreedte	Largeur de la fenêtre	Ancho de la ventana
+How wide the settings open.	Cât de late se deschid setările.	Hoe breed de instellingen openen.	Largeur à l'ouverture des réglages.	Qué tan anchos se abren los ajustes.
+Window height	Înălțimea ferestrei	Vensterhoogte	Hauteur de la fenêtre	Altura de la ventana
+How tall the settings open. Docked, they also stop where the screen does.	Cât de înalte se deschid setările. Andocate, se opresc și unde se termină ecranul.	Hoe hoog de instellingen openen. Gedockt stoppen ze ook waar het scherm stopt.	Hauteur à l'ouverture des réglages. Ancrés, ils s'arrêtent aussi au bord de l'écran.	Qué tan altos se abren los ajustes. Acoplados, también terminan donde la pantalla.
+Open as	Deschide ca	Openen als	Ouvrir comme	Abrir como
+Bar panel	Panou de bară	Balkpaneel	Panneau de barre	Panel de barra
+Own window	Fereastră proprie	Eigen venster	Fenêtre à part	Ventana propia
+Where the settings open. Pop out and Dock in the header switch until the next restart.	Unde se deschid setările. Desprinde și Andochează din antet schimbă până la următoarea repornire.	Waar de instellingen openen. Losmaken en Docken in de kop wisselen tot de volgende herstart.	Où s'ouvrent les réglages. Détacher et Ancrer dans l'en-tête basculent jusqu'au prochain redémarrage.	Dónde se abren los ajustes. Separar y Acoplar en la cabecera cambian hasta el próximo reinicio.
+City	Oraș	Stad	Ville	Ciudad
+Waterfall	Cascadă	Waterval	Cascade	Cascada
+Fountain	Fântână	Fontein	Fontaine	Fuente
+Minimal	Minimal	Minimaal	Minimal	Mínimo
+Green, teal and violet curtains drifting slowly across, brighter where it is loud.	Perdele verzi, turcoaz și violet care plutesc încet, mai luminoase unde e tare.	Groene, blauwgroene en violette gordijnen die langzaam voorbijdrijven, helderder waar het luid is.	Des voiles vert, sarcelle et violet qui dérivent lentement, plus vifs quand c'est fort.	Cortinas verdes, turquesa y violetas que pasan despacio, más brillantes donde suena fuerte.
+The colors of your theme's active window border, as the same gradient.	Culorile marginii ferestrei active din tema ta, ca același gradient.	De kleuren van de actieve vensterrand van je thema, als hetzelfde verloop.	Les couleurs de la bordure de fenêtre active de votre thème, en même dégradé.	Los colores del borde de la ventana activa de tu tema, con el mismo degradado.
+Chromatic	Cromatic	Chromatisch	Chromatique	Cromático
+A hue per pitch, lows red to highs violet, each as bright and rich as it is loud.	O nuanță pe tonalitate, de la grave roșii la acute violet, fiecare atât de vie cât de tare e.	Een tint per toonhoogte, lage tonen rood tot hoge violet, elk zo helder als hij luid is.	Une teinte par hauteur, des graves rouges aux aigus violets, chacune aussi vive qu'elle est forte.	Un tono por altura, graves rojos y agudos violetas, cada uno tan vivo como fuerte suena.
+Colors taken from the song's cover, so every song paints it differently.	Culori luate din coperta piesei, deci fiecare piesă o pictează altfel.	Kleuren uit de hoes van het nummer, dus elk nummer kleurt het anders.	Couleurs tirées de la pochette, donc chaque morceau le peint autrement.	Colores sacados de la portada, así que cada canción lo pinta distinto.
+One color of your choice.	O culoare la alegere.	Eén kleur naar keuze.	Une couleur de votre choix.	Un color a tu elección.
+Duotone	Duoton	Duotoon	Bichromie	Bitono
+Two colors: quiet parts in your text color, loud parts in the theme's accent.	Două culori: părțile încete în culoarea textului, cele tari în accentul temei.	Twee kleuren: stille delen in je tekstkleur, luide delen in het accent van het thema.	Deux couleurs : les passages calmes dans la couleur du texte, les forts dans l'accent du thème.	Dos colores: lo suave en tu color de texto, lo fuerte en el acento del tema.
+Fade	Estompare	Vervagen	Fondu	Desvanecido
+The bar's text color, faint on the left and solid on the right.	Culoarea textului barei, slabă în stânga și plină în dreapta.	De tekstkleur van de balk, vaag links en vol rechts.	La couleur du texte de la barre, pâle à gauche et pleine à droite.	El color del texto de la barra, tenue a la izquierda y pleno a la derecha.
+Fire	Foc	Vuur	Feu	Fuego
+Embers when quiet, deep red through orange to white-hot yellow when loud.	Jar când e încet, de la roșu închis prin portocaliu la galben incandescent când e tare.	Gloeiende kolen als het stil is, van diep rood via oranje tot witheet geel als het luid is.	Des braises au calme, du rouge profond à l'orange jusqu'au jaune incandescent quand c'est fort.	Brasas en lo suave, del rojo intenso al naranja hasta un amarillo al rojo blanco en lo fuerte.
+From your first custom color on the left to the second on the right.	De la prima culoare personalizată în stânga la a doua în dreapta.	Van je eerste eigen kleur links naar de tweede rechts.	De votre première couleur personnalisée à gauche à la seconde à droite.	De tu primer color personalizado a la izquierda al segundo a la derecha.
+Heat	Căldură	Hitte	Chaleur	Calor
+Cool blue when quiet, through yellow, to red when loud.	Albastru rece când e încet, prin galben, până la roșu când e tare.	Koel blauw als het stil is, via geel, tot rood als het luid is.	Bleu froid au calme, par le jaune, jusqu'au rouge quand c'est fort.	Azul frío en lo suave, pasando por amarillo, hasta rojo en lo fuerte.
+Ocean	Ocean	Oceaan	Océan	Océano
+Deep blue when quiet, through teal, to sea foam when loud, like a wave breaking.	Albastru adânc când e încet, prin turcoaz, până la spumă de mare când e tare, ca un val care se sparge.	Diep blauw als het stil is, via blauwgroen, tot zeeschuim als het luid is, als een brekende golf.	Bleu profond au calme, par le sarcelle, jusqu'à l'écume quand c'est fort, comme une vague qui déferle.	Azul profundo en lo suave, pasando por turquesa, hasta espuma de mar en lo fuerte, como una ola que rompe.
+Palette	Paletă	Palet	Palette	Paleta
+Your theme's own colors, one after the other across the visual.	Culorile temei tale, una după alta de-a lungul vizualului.	De eigen kleuren van je thema, na elkaar over de visualisatie.	Les couleurs de votre thème, l'une après l'autre à travers le visuel.	Los colores de tu tema, uno tras otro a lo largo del visual.
+Your theme's accent, flaring brighter on every beat.	Accentul temei tale, aprinzându-se mai tare la fiecare bătaie.	Het accent van je thema, dat oplaait bij elke beat.	L'accent de votre thème, qui s'avive à chaque temps.	El acento de tu tema, avivándose en cada golpe.
+Rainbow	Curcubeu	Regenboog	Arc-en-ciel	Arcoíris
+Red through to violet, across the visual.	De la roșu la violet, de-a lungul vizualului.	Van rood tot violet, over de visualisatie.	Du rouge au violet, à travers le visuel.	Del rojo al violeta, a lo largo del visual.
+Sunset	Apus	Zonsondergang	Coucher de soleil	Atardecer
+Gold through coral and rose to violet, the loud parts glowing brighter.	Auriu prin coral și roz spre violet, părțile tari strălucind mai tare.	Goud via koraal en roze naar violet, de luide delen gloeien feller.	De l'or par le corail et le rose jusqu'au violet, les forts plus lumineux.	Oro pasando por coral y rosa hasta violeta, lo fuerte brillando más.
+Synthwave	Synthwave	Synthwave	Synthwave	Synthwave
+Hot pink and electric cyan in turns across, the loud parts lit up to a glow.	Roz aprins și cyan electric pe rând, părțile tari aprinse până la strălucire.	Felroze en elektrisch cyaan om en om, de luide delen oplichtend.	Rose vif et cyan électrique en alternance, les forts allumés jusqu'à briller.	Rosa intenso y cian eléctrico alternados, lo fuerte encendido hasta brillar.
+The bar's own text color.	Culoarea proprie a textului barei.	De eigen tekstkleur van de balk.	La couleur de texte de la barre.	El color de texto propio de la barra.
+Rounded	Rotunjit	Afgerond	Arrondi	Redondeado
+Rounded ends follow the Roundness setting.	Capetele rotunjite urmează setarea Rotunjime.	Afgeronde uiteinden volgen de instelling Rondheid.	Les extrémités arrondies suivent le réglage Arrondi.	Los extremos redondeados siguen el ajuste Redondez.
+Capsule	Capsulă	Capsule	Capsule	Cápsula
+Capsule is fully round at both ends.	Capsulă e complet rotundă la ambele capete.	Capsule is aan beide uiteinden helemaal rond.	Capsule est toute ronde aux deux extrémités.	Cápsula es del todo redonda en ambos extremos.
+Square is a plain rectangle.	Pătrat e un dreptunghi simplu.	Vierkant is een gewone rechthoek.	Carré est un simple rectangle.	Cuadrado es un rectángulo simple.
+Cut corners	Colțuri tăiate	Afgesneden hoeken	Coins coupés	Esquinas cortadas
+Cut corners clips the corners at an angle.	Colțuri tăiate retează colțurile oblic.	Afgesneden hoeken snijdt de hoeken schuin af.	Coins coupés coupe les coins en biais.	Esquinas cortadas recorta las esquinas en ángulo.
+Slanted	Înclinat	Schuin	Incliné	Inclinado
+Slanted leans its ends, like a parallelogram.	Înclinat își apleacă capetele, ca un paralelogram.	Schuin laat de uiteinden hellen, als een parallellogram.	Incliné penche ses extrémités, comme un parallélogramme.	Inclinado inclina sus extremos, como un paralelogramo.
+Arrows	Săgeți	Pijlen	Flèches	Flechas
+Arrows point one way, or both.	Săgeți arată într-o parte sau în ambele.	Pijlen wijzen één kant op, of beide.	Flèches pointe dans un sens, ou les deux.	Flechas apunta a un lado, o a ambos.
+Ribbon	Panglică	Lint	Ruban	Cinta
+Ribbon has a notch cut into each end.	Panglică are o crestătură la fiecare capăt.	Lint heeft een inkeping in elk uiteinde.	Ruban a une encoche à chaque extrémité.	Cinta tiene una muesca en cada extremo.
+Scooped	Scobit	Uitgehold	Creusé	Cóncavo
+Scooped hollows out each end.	Scobit adâncește fiecare capăt.	Uitgehold holt elk uiteinde uit.	Creusé évide chaque extrémité.	Cóncavo vacía cada extremo.
+Leaf	Frunză	Blad	Feuille	Hoja
+Leaf rounds two opposite corners and keeps the others sharp.	Frunză rotunjește două colțuri opuse și le lasă ascuțite pe celelalte.	Blad rondt twee tegenoverliggende hoeken af en houdt de andere scherp.	Feuille arrondit deux coins opposés et garde les autres pointus.	Hoja redondea dos esquinas opuestas y deja las otras en punta.
+Stepped	În trepte	Getrapt	En gradins	Escalonado
+Stepped steps in halfway across.	În trepte intră cu o treaptă la jumătate.	Getrapt springt halverwege in.	En gradins rentre d'un cran à mi-hauteur.	Escalonado entra con un escalón a mitad.
+Tab	Filă	Tab	Onglet	Pestaña
+Tab rounds the end it points to and keeps the other square.	Filă rotunjește capătul spre care arată și îl lasă drept pe celălalt.	Tab rondt het uiteinde af waar het naar wijst en houdt het andere recht.	Onglet arrondit l'extrémité vers laquelle il pointe et garde l'autre carrée.	Pestaña redondea el extremo al que apunta y deja el otro recto.
+Drop	Picătură	Druppel	Goutte	Gota
+Drop points one way and is round at the back.	Picătură arată într-o parte și e rotundă în spate.	Druppel wijst één kant op en is rond aan de achterkant.	Goutte pointe d'un côté et est ronde à l'arrière.	Gota apunta a un lado y es redonda por detrás.
+Sail	Velă	Zeil	Voile	Vela
+Sail sweeps one corner across the whole thickness.	Velă întinde un colț pe toată grosimea.	Zeil trekt één hoek over de hele dikte.	Voile étire un coin sur toute l'épaisseur.	Vela extiende una esquina por todo el grosor.
+Bullet	Glonț	Kogel	Ogive	Bala
+Bullet has a curved point in front and a round back.	Glonț are un vârf curbat în față și spatele rotund.	Kogel heeft een gebogen punt voor en een ronde achterkant.	Ogive a une pointe courbe devant et un arrière rond.	Bala tiene una punta curva delante y la parte trasera redonda.
+Folded corner	Colț îndoit	Omgevouwen hoek	Coin plié	Esquina doblada
+Folded corner turns a corner over, like a page.	Colț îndoit întoarce un colț, ca la o pagină.	Omgevouwen hoek vouwt een hoek om, als een bladzijde.	Coin plié replie un coin, comme une page.	Esquina doblada dobla una esquina, como una página.
+Zigzag	Zigzag	Zigzag	Zigzag	Zigzag
+Zigzag cuts each end in a zigzag.	Zigzag taie fiecare capăt în zigzag.	Zigzag snijdt elk uiteinde in een zigzag.	Zigzag découpe chaque extrémité en zigzag.	Zigzag corta cada extremo en zigzag.
+Scalloped	Festonat	Geschulpt	Festonné	Festoneado
+Scalloped has two round bites in each end.	Festonat are două mușcături rotunde la fiecare capăt.	Geschulpt heeft twee ronde happen uit elk uiteinde.	Festonné a deux morsures rondes à chaque extrémité.	Festoneado tiene dos mordiscos redondos en cada extremo.
+Bulging	Bombat	Bol	Bombé	Abombado
+Bulging swells out at each end.	Bombat se umflă la fiecare capăt.	Bol zwelt op aan elk uiteinde.	Bombé gonfle à chaque extrémité.	Abombado se hincha en cada extremo.
+Wave	Val	Golf	Vague	Ola
+Wave runs a soft S across each end.	Val trasează un S lin pe fiecare capăt.	Golf trekt een zachte S over elk uiteinde.	Vague trace un S doux sur chaque extrémité.	Ola traza una S suave en cada extremo.
+Braces	Acolade	Accolades	Accolades	Llaves
+Braces puts the shape between curly brackets.	Acolade pune forma între acolade.	Accolades zet de vorm tussen accolades.	Accolades place la forme entre accolades.	Llaves pone la forma entre llaves.
+Battlement	Crenel	Kantelen	Créneau	Almena
+Battlement cuts a square notch in each end.	Crenel taie o crestătură pătrată la fiecare capăt.	Kantelen snijdt een vierkante inkeping in elk uiteinde.	Créneau découpe une encoche carrée à chaque extrémité.	Almena corta una muesca cuadrada en cada extremo.
+Teeth	Dinți	Tanden	Dents	Dientes
+Teeth gives each end three square teeth.	Dinți dă fiecărui capăt trei dinți pătrați.	Tanden geeft elk uiteinde drie vierkante tanden.	Dents donne à chaque extrémité trois dents carrées.	Dientes da a cada extremo tres dientes cuadrados.
+Puzzle	Puzzle	Puzzel	Puzzle	Puzle
+Puzzle has a knob on each end, like a puzzle piece.	Puzzle are un nod la fiecare capăt, ca o piesă de puzzle.	Puzzel heeft een knop aan elk uiteinde, als een puzzelstuk.	Puzzle a un tenon à chaque extrémité, comme une pièce de puzzle.	Puzle tiene una pestaña en cada extremo, como una pieza de puzle.
+Needle	Ac	Naald	Aiguille	Aguja
+Needle shoots a thin spike out of each end.	Ac scoate un țep subțire din fiecare capăt.	Naald steekt een dunne punt uit elk uiteinde.	Aiguille fait jaillir une fine pointe de chaque extrémité.	Aguja saca una púa fina de cada extremo.
+Cloud	Nor	Wolk	Nuage	Nube
+Cloud puffs out three soft bumps at each end.	Nor umflă trei rotunjimi moi la fiecare capăt.	Wolk bolt drie zachte bulten uit aan elk uiteinde.	Nuage gonfle trois bosses douces à chaque extrémité.	Nube hincha tres bultos suaves en cada extremo.
+Cartouche	Cartuș	Cartouche	Cartouche	Cartucho
+Cartouche scoops the corners in, like an old picture frame.	Cartuș scobește colțurile spre interior, ca o ramă veche.	Cartouche holt de hoeken naar binnen, als een oude lijst.	Cartouche creuse les coins vers l'intérieur, comme un vieux cadre.	Cartucho hunde las esquinas hacia dentro, como un marco antiguo.
+Fleur	Floare	Lelie	Fleur	Flor
+Fleur ends in a lily: a pointed petal between two round ones.	Floare se termină într-un crin: o petală ascuțită între două rotunde.	Lelie eindigt in een lelie: een puntig blad tussen twee ronde.	Fleur se termine en lys : un pétale pointu entre deux ronds.	Flor termina en un lirio: un pétalo en punta entre dos redondos.
+Plaque	Plachetă	Plaquette	Plaque	Placa grabada
+Plaque steps in at the corners, like an engraved brass plate.	Plachetă intră în trepte la colțuri, ca o placă de alamă gravată.	Plaquette springt in bij de hoeken, als een gegraveerd koperen plaatje.	Plaque rentre aux coins, comme une plaque de laiton gravée.	Placa grabada entra en las esquinas, como una placa de latón grabada.
+Oval	Oval	Ovaal	Ovale	Óvalo
+Oval ends in half an ellipse, longer than a round end.	Oval se termină într-o jumătate de elipsă, mai lungă decât un capăt rotund.	Ovaal eindigt in een halve ellips, langer dan een rond uiteinde.	Ovale se termine en demi-ellipse, plus longue qu'un bout rond.	Óvalo termina en media elipse, más larga que un extremo redondo.
+Stamp	Timbru	Postzegel	Timbre	Sello
+Stamp has perforated ends, like a postage stamp.	Timbru are capete perforate, ca un timbru poștal.	Postzegel heeft geperforeerde uiteinden, als een postzegel.	Timbre a des extrémités perforées, comme un timbre-poste.	Sello tiene extremos perforados, como un sello postal.
+Onion dome	Cupolă în bulb	Uienkoepel	Bulbe	Cúpula bulbosa
+Onion dome swells into a bulb with a sharp tip, on its side.	Cupolă în bulb se umflă într-un bulb cu vârf ascuțit, culcat.	Uienkoepel zwelt op tot een bol met een scherpe punt, op zijn kant.	Bulbe gonfle en bulbe à pointe fine, couché.	Cúpula bulbosa se hincha en un bulbo con punta afilada, de lado.
+Corbel	Consolă	Console	Corbeau	Ménsula
+Corbel steps two rounds in toward one side, like a carved molding.	Consolă coboară în două trepte rotunde spre o parte, ca un ornament sculptat.	Console springt twee ronde treden in naar één kant, als een gesneden lijst.	Corbeau rentre de deux arrondis vers un côté, comme une moulure sculptée.	Ménsula entra con dos curvas hacia un lado, como una moldura tallada.
+Solid	Plină	Doorlopend	Pleine	Sólida
+Double	Dublă	Dubbel	Double	Doble
+Double adds a thinner line inside.	Dublă adaugă o linie mai subțire în interior.	Dubbel voegt binnenin een dunnere lijn toe.	Double ajoute une ligne plus fine à l'intérieur.	Doble añade una línea más fina dentro.
+Triple	Triplă	Drievoudig	Triple	Triple
+Triple adds two.	Triplă adaugă două.	Drievoudig voegt er twee toe.	Triple en ajoute deux.	Triple añade dos.
+Glow ring	Inel luminos	Gloeiende ring	Anneau lumineux	Anillo luminoso
+Glow ring shines softly.	Inel luminos strălucește ușor.	Gloeiende ring straalt zacht.	Anneau lumineux brille doucement.	Anillo luminoso brilla suavemente.
+Neon tube	Tub de neon	Neonbuis	Tube néon	Tubo de neón
+Neon tube glows with a bright core.	Tub de neon strălucește cu un miez luminos.	Neonbuis gloeit met een heldere kern.	Tube néon brille avec un cœur vif.	Tubo de neón brilla con un núcleo intenso.
+Dashed	Întreruptă	Gestreept	Tirets	Discontinua
+Dotted	Punctată	Gestippeld	Pointillés	Punteada
+Dash and dot	Linie-punct	Streep-punt	Trait-point	Raya y punto
+Stitched	Cusută	Gestikt	Cousu	Cosida
+Stitched sews it like leather.	Cusută o coase ca pe piele.	Gestikt naait het als leer.	Cousu la coud comme du cuir.	Cosida la cose como cuero.
+Inset line	Linie interioară	Ingezette lijn	Ligne en retrait	Línea interior
+Inset sits a few pixels in.	Interioară stă câțiva pixeli înăuntru.	Ingezet zit een paar pixels naar binnen.	En retrait se place quelques pixels à l'intérieur.	Interior queda unos píxeles hacia dentro.
+Mat	Paspartu	Passe-partout	Passe-partout	Paspartú
+Mat frames the inside with a light band, like a picture behind glass.	Paspartu încadrează interiorul cu o bandă deschisă, ca o imagine sub sticlă.	Passe-partout omlijst de binnenkant met een lichte band, als een afbeelding achter glas.	Passe-partout encadre l'intérieur d'une bande claire, comme une image sous verre.	Paspartú enmarca el interior con una banda clara, como una imagen tras un cristal.
+Rail	Șină	Rail	Rail	Raíl
+Rail is a line on one side only.	Șină e o linie doar pe o parte.	Rail is een lijn aan maar één kant.	Rail est une ligne d'un seul côté.	Raíl es una línea en un solo lado.
+Wavy	Ondulată	Golvend	Ondulée	Ondulada
+Wavy waves all the way round, ends included.	Ondulată ondulează de jur împrejur, cu tot cu capete.	Golvend golft helemaal rond, uiteinden inbegrepen.	Ondulée ondule tout autour, extrémités comprises.	Ondulada ondula por todo el contorno, extremos incluidos.
+Sawtooth	Dinți de fierăstrău	Zaagtand	Dents de scie	Dientes de sierra
+Sawtooth zigzags all the way round, ends included.	Dinți de fierăstrău face zigzag de jur împrejur, cu tot cu capete.	Zaagtand zigzagt helemaal rond, uiteinden inbegrepen.	Dents de scie zigzague tout autour, extrémités comprises.	Dientes de sierra zigzaguea por todo el contorno, extremos incluidos.
+Rope	Frânghie	Touw	Corde	Cuerda
+Rope twists.	Frânghie se răsucește.	Touw draait.	Corde se torsade.	Cuerda se retuerce.
+Chain	Lanț	Ketting	Chaîne	Cadena
+Chain links all the way round, one flat and one on its side.	Lanț se înlănțuie de jur împrejur, o za culcată și una pe muchie.	Ketting schakelt helemaal rond, één plat en één op zijn kant.	Chaîne fait le tour en maillons, un à plat et un de chant.	Cadena enlaza todo el contorno, un eslabón plano y otro de canto.
+Beads	Mărgele	Kralen	Perles	Cuentas
+Beads string all the way round the edge.	Mărgele se înșiră pe toată marginea.	Kralen rijgen helemaal rond de rand.	Perles s'enfilent tout autour du bord.	Cuentas se ensartan por todo el borde.
+Ladder	Scară	Ladder	Échelle	Escalera
+Ladder has rungs between two lines.	Scară are trepte între două linii.	Ladder heeft sporten tussen twee lijnen.	Échelle a des barreaux entre deux lignes.	Escalera tiene peldaños entre dos líneas.
+Sketched	Schițată	Geschetst	Esquissée	Esbozada
+Sketched looks drawn by hand.	Schițată pare desenată de mână.	Geschetst lijkt met de hand getekend.	Esquissée semble dessinée à la main.	Esbozada parece dibujada a mano.
+Gilded frame	Ramă aurită	Vergulde lijst	Cadre doré	Marco dorado
+Gilded frame shines in your color.	Ramă aurită strălucește în culoarea ta.	Vergulde lijst glanst in jouw kleur.	Cadre doré brille dans votre couleur.	Marco dorado brilla en tu color.
+Glitch	Glitch	Glitch	Glitch	Glitch
+Glitch slips into cyan and magenta.	Glitch alunecă în cyan și magenta.	Glitch schuift naar cyaan en magenta.	Glitch glisse dans le cyan et le magenta.	Glitch se desliza hacia cian y magenta.
+Studs	Ținte	Noppen	Clous	Tachuelas
+Studs sit in the corners.	Ținte stau în colțuri.	Noppen zitten in de hoeken.	Clous se placent dans les coins.	Tachuelas van en las esquinas.
+Rivets	Nituri	Klinknagels	Rivets	Remaches
+Rivets run along the long sides.	Nituri se înșiră pe laturile lungi.	Klinknagels lopen langs de lange zijden.	Rivets courent le long des grands côtés.	Remaches recorren los lados largos.
+Pearls	Perle	Parels	Perles fines	Perlas
+Pearls string along the long sides.	Perle se înșiră pe laturile lungi.	Parels rijgen langs de lange zijden.	Perles fines s'enfilent le long des grands côtés.	Perlas se ensartan por los lados largos.
+Crosses	Cruci	Kruisjes	Croix	Cruces
+Crosses sit in the corners.	Cruci stau în colțuri.	Kruisjes zitten in de hoeken.	Croix se placent dans les coins.	Cruces van en las esquinas.
+Stars	Stele	Sterren	Étoiles	Estrellas
+Stars sparkle in the corners.	Stele sclipesc în colțuri.	Sterren fonkelen in de hoeken.	Étoiles scintillent dans les coins.	Estrellas brillan en las esquinas.
+Brackets	Paranteze	Haken	Crochets	Corchetes
+Brackets mark the corners.	Paranteze marchează colțurile.	Haken markeren de hoeken.	Crochets marquent les coins.	Corchetes marcan las esquinas.
+Rosettes	Rozete	Rozetten	Rosaces	Rosetones
+Rosettes sit in the corners.	Rozete stau în colțuri.	Rozetten zitten in de hoeken.	Rosaces se placent dans les coins.	Rosetones van en las esquinas.
+Diamonds	Romburi	Ruiten	Losanges	Rombos
+Diamonds sit in the middle of the long sides.	Romburi stau la mijlocul laturilor lungi.	Ruiten zitten midden op de lange zijden.	Losanges se placent au milieu des grands côtés.	Rombos van en el centro de los lados largos.
+Fleurons	Fleuroane	Fleurons	Fleurons	Florones
+Fleurons sit in the middle of the long sides.	Fleuroane stau la mijlocul laturilor lungi.	Fleurons zitten midden op de lange zijden.	Fleurons se placent au milieu des grands côtés.	Florones van en el centro de los lados largos.
+Filigree	Filigran	Filigraan	Filigrane	Filigrana
+Filigree adds a fine inner frame with rosettes and diamonds.	Filigran adaugă o ramă interioară fină cu rozete și romburi.	Filigraan voegt een fijne binnenlijst met rozetten en ruiten toe.	Filigrane ajoute un fin cadre intérieur avec rosaces et losanges.	Filigrana añade un fino marco interior con rosetones y rombos.
+Flourish	Volută	Krul	Volute	Floritura
+Flourish swirls out from the middle.	Volută se răsucește din mijloc.	Krul krult uit vanuit het midden.	Volute tourbillonne depuis le milieu.	Floritura gira desde el centro.
+Scrolls	Spirale	Rollen	Enroulements	Volutas
+Scrolls curl inside each end, and what is on the plate moves in to clear them.	Spirale se încolăcesc în fiecare capăt, iar ce e pe placă se strânge ca să le facă loc.	Rollen krullen binnen elk uiteinde, en wat op de plaat staat schuift in om ze vrij te laten.	Enroulements s'enroulent à chaque extrémité, et le contenu de la plaque se resserre pour leur faire place.	Volutas se enroscan en cada extremo, y lo que hay en la placa se mueve para dejarles sitio.
+Chevrons	Chevroane	Chevrons	Chevrons	Galones
+Chevrons point out of each end.	Chevroane arată în afara fiecărui capăt.	Chevrons wijzen uit elk uiteinde.	Chevrons pointent hors de chaque extrémité.	Galones apuntan fuera de cada extremo.
+Fans	Evantaie	Waaiers	Éventails	Abanicos
+Fans open in the corners.	Evantaie se deschid în colțuri.	Waaiers openen in de hoeken.	Éventails s'ouvrent dans les coins.	Abanicos se abren en las esquinas.
+Deco steps three lines into each corner, the way the twenties did it.	Deco coboară trei linii în trepte în fiecare colț, cum se făcea în anii '20.	Deco zet drie lijnen getrapt in elke hoek, zoals in de jaren twintig.	Deco pose trois lignes en gradins dans chaque coin, à la manière des années vingt.	Deco escalona tres líneas en cada esquina, como en los años veinte.
+Crown	Coroană	Kroon	Couronne	Corona
+Crown sets a little crown inside each end, and what is on the plate moves in to clear it.	Coroană pune o coroniță în fiecare capăt, iar ce e pe placă se strânge ca să-i facă loc.	Kroon zet een kroontje in elk uiteinde, en wat op de plaat staat schuift in om het vrij te laten.	Couronne place une petite couronne à chaque extrémité, et le contenu se resserre pour lui faire place.	Corona pone una coronita en cada extremo, y lo que hay en la placa se mueve para dejarle sitio.
+Laurels	Lauri	Lauweren	Lauriers	Laureles
+Laurels hold the plate between two half wreaths, and what is on it moves in to clear them.	Lauri țin placa între două jumătăți de cunună, iar ce e pe ea se strânge ca să le facă loc.	Lauweren houden de plaat tussen twee halve kransen, en wat erop staat schuift in om ze vrij te laten.	Lauriers tiennent la plaque entre deux demi-couronnes, et son contenu se resserre pour leur faire place.	Laureles sostienen la placa entre dos medias coronas, y lo que lleva se mueve para dejarles sitio.
+Faint	Slab	Vaag	Léger	Tenue
+Faint is a light wash.	Slab e o tentă ușoară.	Vaag is een lichte waas.	Léger est un lavis clair.	Tenue es un velo ligero.
+Two-tone	Bicolor	Tweekleurig	Bicolore	Bicolor
+Two-tone colors the half on the screen edge side.	Bicolor colorează jumătatea dinspre marginea ecranului.	Tweekleurig kleurt de helft aan de kant van de schermrand.	Bicolore colore la moitié côté bord d'écran.	Bicolor colorea la mitad del lado del borde de la pantalla.
+Split cuts the far end off in your color.	Împărțit taie capătul îndepărtat în culoarea ta.	Gesplitst snijdt het verre uiteinde af in jouw kleur.	Partagé coupe l'extrémité lointaine dans votre couleur.	Dividido corta el extremo lejano en tu color.
+Frost	Brumă	Rijp	Givre	Escarcha
+Frost is milky and speckled.	Brumă e lăptoasă și pestriță.	Rijp is melkachtig en gespikkeld.	Givre est laiteux et moucheté.	Escarcha es lechosa y moteada.
+Bevel	Teșit	Afschuining	Biseau	Bisel
+Bevel looks pressed out, lit from the top left.	Teșit pare presat în relief, luminat din stânga sus.	Afschuining lijkt uitgedrukt, belicht van linksboven.	Biseau semble embouti, éclairé d'en haut à gauche.	Bisel parece en relieve, iluminado desde arriba a la izquierda.
+Keycap	Tastă	Toetskap	Touche	Tecla
+Keycap stands on a darker side, like a key.	Tastă stă pe o latură mai închisă, ca o tastă.	Toetskap staat op een donkerdere zijkant, als een toets.	Touche repose sur un flanc plus sombre, comme une touche.	Tecla se apoya en un lado más oscuro, como una tecla.
+Metal	Metal	Metaal	Métal	Metal
+Metal is brushed.	Metal e periat.	Metaal is geborsteld.	Métal est brossé.	Metal es cepillado.
+Carbon	Carbon	Carbon	Carbone	Carbono
+Carbon is woven.	Carbon e țesut.	Carbon is geweven.	Carbone est tissé.	Carbono es tejido.
+Old screen	Ecran vechi	Oud scherm	Vieil écran	Pantalla antigua
+Old screen has scanlines.	Ecran vechi are linii de baleiaj.	Oud scherm heeft scanlijnen.	Vieil écran a des lignes de balayage.	Pantalla antigua tiene líneas de barrido.
+Candy	Bomboană	Snoep	Bonbon	Caramelo
+Candy has wide stripes.	Bomboană are dungi late.	Snoep heeft brede strepen.	Bonbon a de larges rayures.	Caramelo tiene rayas anchas.
+Halftone	Semiton	Halftoon	Trame	Semitono
+Halftone has dots that grow.	Semiton are puncte care cresc.	Halftoon heeft stippen die groeien.	Trame a des points qui grossissent.	Semitono tiene puntos que crecen.
+Hologram	Hologramă	Hologram	Hologramme	Holograma
+Hologram has a rainbow sheen.	Hologramă are un luciu de curcubeu.	Hologram heeft een regenboogglans.	Hologramme a un reflet arc-en-ciel.	Holograma tiene un brillo de arcoíris.
+Comet	Cometă	Komeet	Comète	Cometa
+A Comet fades in from nothing.	Cometă apare treptat din nimic.	Komeet vloeit in vanuit het niets.	Comète apparaît en fondu depuis rien.	Cometa aparece poco a poco de la nada.
+Damask	Damasc	Damast	Damas	Damasco
+Damask is an old wallpaper.	Damasc e un tapet vechi.	Damast is oud behang.	Damas est un vieux papier peint.	Damasco es un papel pintado antiguo.
+Velvet	Catifea	Fluweel	Velours	Terciopelo
+Velvet has a soft sheen.	Catifea are un luciu moale.	Fluweel heeft een zachte glans.	Velours a un doux reflet.	Terciopelo tiene un brillo suave.
+Marble	Marmură	Marmer	Marbre	Mármol
+Marble has winding veins.	Marmură are vine șerpuite.	Marmer heeft kronkelende aders.	Marbre a des veines sinueuses.	Mármol tiene vetas sinuosas.
+Ledge	Pervaz	Richel	Rebord	Repisa
+Ledge is a thick strip toward your windows.	Pervaz e o bandă groasă spre ferestre.	Richel is een dikke strook naar je vensters.	Rebord est une bande épaisse côté fenêtres.	Repisa es una franja gruesa hacia tus ventanas.
+Band runs a soft stripe through the middle.	Bandă trasează o dungă moale prin mijloc.	Band trekt een zachte streep door het midden.	Bande trace une rayure douce au milieu.	Banda pasa una raya suave por el centro.
+Underglow	Lumină dedesubt	Onderlicht	Lueur dessous	Luz inferior
+Underglow lets light spill toward your windows.	Lumină dedesubt lasă lumina să se reverse spre ferestre.	Onderlicht laat licht naar je vensters vloeien.	Lueur dessous laisse filer la lumière vers vos fenêtres.	Luz inferior deja que la luz se derrame hacia tus ventanas.
+Spiderweb	Pânză de păianjen	Spinnenweb	Toile d'araignée	Telaraña
+Spiderweb spins a web in two corners.	Pânză de păianjen țese o pânză în două colțuri.	Spinnenweb spint een web in twee hoeken.	Toile d'araignée tisse une toile dans deux coins.	Telaraña teje una tela en dos esquinas.
+Wood	Lemn	Hout	Bois	Madera
+Wood has grain around a knot.	Lemn are fibră în jurul unui nod.	Hout heeft nerven rond een knoest.	Bois a du veinage autour d'un nœud.	Madera tiene vetas alrededor de un nudo.
+Terrazzo	Terrazzo	Terrazzo	Terrazzo	Terrazo
+Terrazzo has chips of stone.	Terrazzo are așchii de piatră.	Terrazzo heeft stukjes steen.	Terrazzo a des éclats de pierre.	Terrazo tiene trozos de piedra.
+Crackle	Craclură	Craquelé	Craquelé	Craquelado
+Crackle is a cracked glaze.	Craclură e o glazură crăpată.	Craquelé is een gebarsten glazuur.	Craquelé est un émail fissuré.	Craquelado es un esmalte agrietado.
+Contours	Curbe de nivel	Hoogtelijnen	Courbes de niveau	Curvas de nivel
+Contours draws the lines of a map.	Curbe de nivel desenează liniile unei hărți.	Hoogtelijnen tekent de lijnen van een kaart.	Courbes de niveau trace les lignes d'une carte.	Curvas de nivel dibuja las líneas de un mapa.
+Nebula	Nebuloasă	Nevel	Nébuleuse	Nebulosa
+Nebula has clouds and stars.	Nebuloasă are nori și stele.	Nevel heeft wolken en sterren.	Nébuleuse a des nuages et des étoiles.	Nebulosa tiene nubes y estrellas.
+Leather	Piele	Leer	Cuir	Cuero
+Leather has a pebbled grain.	Piele are o textură granulată.	Leer heeft een genopte nerf.	Cuir a un grain granuleux.	Cuero tiene un grano granulado.
+Stained glass	Vitraliu	Glas-in-lood	Vitrail	Vitral
+Stained glass has panes of color held by dark lead.	Vitraliu are geamuri colorate prinse în plumb închis.	Glas-in-lood heeft gekleurde ruitjes in donker lood.	Vitrail a des verres colorés sertis de plomb sombre.	Vitral tiene cristales de color sujetos por plomo oscuro.
+Only a shadow	Doar o umbră	Alleen een schaduw	Seulement une ombre	Solo una sombra
+Only a shadow leaves just the shadow.	Doar o umbră lasă numai umbra.	Alleen een schaduw laat alleen de schaduw over.	Seulement une ombre ne laisse que l'ombre.	Solo una sombra deja únicamente la sombra.
+Clear shows nothing at all, so only the lines and ornaments are left.	Transparent nu arată nimic, deci rămân doar liniile și ornamentele.	Doorzichtig toont helemaal niets, dus alleen de lijnen en versieringen blijven.	Transparent n'affiche rien, il ne reste que les lignes et les ornements.	Transparente no muestra nada, así que solo quedan las líneas y los adornos.
+Area	Arie	Vlak	Aire	Área
+A filled mountain with a bright ridge.	Un munte plin cu o creastă luminoasă.	Een gevulde berg met een heldere kam.	Une montagne pleine avec une crête lumineuse.	Una montaña rellena con una cresta brillante.
+Barcode	Cod de bare	Streepjescode	Code-barres	Código de barras
+Full-height lines packed close, each as thick and bright as its part of the music.	Linii pe toată înălțimea, strânse, fiecare atât de groasă și luminoasă cât partea ei de muzică.	Lijnen over de hele hoogte dicht op elkaar, elk zo dik en helder als zijn deel van de muziek.	Des lignes pleine hauteur serrées, chacune aussi épaisse et vive que sa part de musique.	Líneas de altura completa muy juntas, cada una tan gruesa y brillante como su parte de la música.
+Bars	Bare	Balkjes	Barres	Barras
+One bar per band, growing up from the bottom.	O bară pe bandă, crescând de jos.	Eén balkje per band, groeiend vanaf de onderkant.	Une barre par bande, qui pousse depuis le bas.	Una barra por banda, creciendo desde abajo.
+A ball per band, kicked up by the music and pulled back down by gravity.	O minge pe bandă, aruncată în sus de muzică și trasă înapoi de gravitație.	Een bal per band, omhoog geschopt door de muziek en teruggetrokken door de zwaartekracht.	Une balle par bande, lancée par la musique et ramenée par la gravité.	Una bola por banda, lanzada por la música y devuelta por la gravedad.
+Capsules	Capsule	Capsules	Capsules	Cápsulas
+Thin rounded pills growing out from the middle.	Pastile subțiri rotunjite crescând din mijloc.	Dunne ronde pillen die uit het midden groeien.	Fines pilules arrondies qui poussent depuis le milieu.	Píldoras finas redondeadas creciendo desde el centro.
+A bright head that sits where the energy is, dragging a tail.	Un cap luminos care stă unde e energia, trăgând o coadă.	Een heldere kop die zit waar de energie is, met een staart erachter.	Une tête vive qui se place où est l'énergie, traînant une queue.	Una cabeza brillante que se sitúa donde está la energía, arrastrando una cola.
+One dot per band, riding up and down.	Un punct pe bandă, urcând și coborând.	Eén stip per band, op en neer.	Un point par bande, qui monte et descend.	Un punto por banda, subiendo y bajando.
+Sparks thrown up by each band, higher the louder it is, falling back down.	Scântei aruncate de fiecare bandă, cu atât mai sus cu cât e mai tare, căzând înapoi.	Vonken die elke band omhoog gooit, hoger naarmate het luider is, en die terugvallen.	Des étincelles lancées par chaque bande, plus haut quand c'est fort, qui retombent.	Chispas lanzadas por cada banda, más alto cuanto más fuerte, que vuelven a caer.
+Heartbeat	Puls	Hartslag	Battement	Latido
+An ECG trace, one beat per band, as tall as that band is loud.	Un traseu EKG, o bătaie pe bandă, înaltă cât de tare e banda.	Een ecg-lijn, één slag per band, zo hoog als die band luid is.	Un tracé d'ECG, un battement par bande, aussi haut que la bande est forte.	Un trazo de ECG, un latido por banda, tan alto como fuerte suena esa banda.
+Helix	Elice	Helix	Hélice	Hélice
+Two twisting strands joined by rungs.	Două fire răsucite unite prin trepte.	Twee draaiende strengen verbonden door sporten.	Deux brins torsadés reliés par des barreaux.	Dos hebras retorcidas unidas por peldaños.
+A segmented meter, lit from the bottom.	Un indicator segmentat, aprins de jos.	Een gesegmenteerde meter, verlicht vanaf onderen.	Un vumètre segmenté, allumé par le bas.	Un medidor segmentado, encendido desde abajo.
+Lightning	Fulger	Bliksem	Éclair	Rayo
+A jagged bolt through the middle.	Un fulger zimțat prin mijloc.	Een grillige bliksemschicht door het midden.	Un éclair dentelé au milieu.	Un rayo dentado por el centro.
+Lissajous	Lissajous	Lissajous	Lissajous	Lissajous
+The wave against itself a moment later, as an X-Y scope draws it: loops, knots, clouds.	Unda față de ea însăși o clipă mai târziu, cum o desenează un osciloscop X-Y: bucle, noduri, nori.	De golf tegen zichzelf een moment later, zoals een X-Y-scope hem tekent: lussen, knopen, wolken.	L'onde contre elle-même un instant plus tard, comme la trace un oscilloscope X-Y : boucles, nœuds, nuages.	La onda frente a sí misma un instante después, como la dibuja un osciloscopio X-Y: bucles, nudos, nubes.
+Meter	Indicator	Meter	Vumètre	Medidor
+A level meter with a falling peak marker.	Un indicator de nivel cu un marcaj de vârf care coboară.	Een niveaumeter met een vallende piekmarkering.	Un vumètre avec un repère de crête qui retombe.	Un medidor de nivel con una marca de pico que cae.
+Mirror	Oglindă	Spiegel	Miroir	Espejo
+Bars that grow up and down from the middle.	Bare care cresc în sus și în jos din mijloc.	Balkjes die vanuit het midden omhoog en omlaag groeien.	Des barres qui poussent vers le haut et le bas depuis le milieu.	Barras que crecen hacia arriba y abajo desde el centro.
+A glowing spectrum line.	O linie de spectru strălucitoare.	Een gloeiende spectrumlijn.	Une ligne de spectre lumineuse.	Una línea de espectro brillante.
+Orb	Glob	Bol	Orbe	Orbe
+A pulsing sphere: the core swells with loudness, the rings with the bass.	O sferă care pulsează: miezul crește cu volumul, inelele cu basul.	Een pulserende bol: de kern zwelt met het volume, de ringen met de bas.	Une sphère qui pulse : le cœur grossit avec le volume, les anneaux avec les basses.	Una esfera que late: el núcleo crece con el volumen, los anillos con el bajo.
+Peaks	Vârfuri	Pieken	Crêtes	Picos
+Bars with a little cap that hangs at the top and falls slowly.	Bare cu un căpăcel care stă sus și coboară încet.	Balkjes met een kapje dat bovenaan blijft hangen en langzaam zakt.	Des barres avec un petit chapeau qui reste en haut et retombe lentement.	Barras con una tapita que se queda arriba y cae despacio.
+Polar	Polar	Polair	Polaire	Polar
+The spectrum as a closed shape round the middle, swelling where the music is loud.	Spectrul ca formă închisă în jurul mijlocului, umflându-se unde muzica e tare.	Het spectrum als gesloten vorm rond het midden, opzwellend waar de muziek luid is.	Le spectre en forme fermée autour du milieu, qui gonfle où la musique est forte.	El espectro como forma cerrada alrededor del centro, hinchándose donde la música suena fuerte.
+Ridges	Creste	Ruggen	Crêtes empilées	Crestas
+The last moments stacked as hills, the newest in front, hiding those behind.	Ultimele momente stivuite ca dealuri, cele mai noi în față, ascunzându-le pe cele din spate.	De laatste momenten gestapeld als heuvels, de nieuwste vooraan, die erachter verbergend.	Les derniers instants empilés en collines, les plus récents devant, cachant ceux de derrière.	Los últimos momentos apilados como colinas, los más nuevos delante, ocultando los de detrás.
+Ring	Inel	Ring	Anneau	Anillo
+Spokes round a circle, one per band.	Spițe în jurul unui cerc, una pe bandă.	Spaken rond een cirkel, één per band.	Des rayons autour d'un cercle, un par bande.	Radios alrededor de un círculo, uno por banda.
+Ripple	Undă	Rimpel	Ondulation	Onda
+A travelling sine as tall as the spectrum, with a faint reflection.	O sinusoidă care se mișcă, înaltă cât spectrul, cu o reflexie slabă.	Een lopende sinus zo hoog als het spectrum, met een vage weerspiegeling.	Une sinusoïde qui avance, haute comme le spectre, avec un léger reflet.	Una senoide en movimiento tan alta como el espectro, con un reflejo tenue.
+Scope	Osciloscop	Scope	Oscilloscope	Osciloscopio
+A real oscilloscope: the sound wave itself.	Un osciloscop adevărat: unda sonoră însăși.	Een echte oscilloscoop: de geluidsgolf zelf.	Un vrai oscilloscope : l'onde sonore elle-même.	Un osciloscopio de verdad: la propia onda del sonido.
+Skyline	Orizont urban	Skyline	Ligne d'horizon	Horizonte urbano
+A city at night: one building per band, its windows lit as loud as the band.	Un oraș noaptea: o clădire pe bandă, cu ferestrele aprinse cât de tare e banda.	Een stad bij nacht: één gebouw per band, de ramen zo verlicht als de band luid is.	Une ville la nuit : un immeuble par bande, ses fenêtres allumées selon la force de la bande.	Una ciudad de noche: un edificio por banda, con las ventanas tan encendidas como fuerte suena la banda.
+Sonar	Sonar	Sonar	Sonar	Sonar
+A radar sweep that leaves blips where it passes, farther out for higher sounds.	O baleiere radar care lasă semnale pe unde trece, mai departe pentru sunetele mai înalte.	Een radarslag die stippen achterlaat waar hij langskomt, verder weg voor hogere tonen.	Un balayage radar qui laisse des échos sur son passage, plus loin pour les sons aigus.	Un barrido de radar que deja señales al pasar, más lejos para los sonidos agudos.
+Spiral	Spirală	Spiraal	Spirale	Espiral
+An endless spiral flowing inwards, its arm pushed out by the music; louder turns faster.	O spirală fără sfârșit care curge spre interior, cu brațul împins de muzică; mai tare se rotește mai repede.	Een eindeloze spiraal die naar binnen stroomt, de arm naar buiten geduwd door de muziek; luider draait sneller.	Une spirale sans fin qui coule vers l'intérieur, son bras poussé par la musique ; plus fort tourne plus vite.	Una espiral sin fin que fluye hacia dentro, con el brazo empujado por la música; más fuerte gira más rápido.
+Stellar	Stelar	Stellair	Stellaire	Estelar
+Little stars, one per band, that swell and sparkle with the music.	Steluțe, una pe bandă, care cresc și sclipesc cu muzica.	Sterretjes, één per band, die zwellen en fonkelen met de muziek.	De petites étoiles, une par bande, qui gonflent et scintillent avec la musique.	Estrellitas, una por banda, que crecen y brillan con la música.
+Steps	Trepte	Treden	Marches	Escalones
+A blocky staircase silhouette.	O siluetă de scară din blocuri.	Een blokkerig trapsilhouet.	Une silhouette d'escalier en blocs.	Una silueta de escalera en bloques.
+Strings	Corzi	Snaren	Cordes	Cuerdas
+Strings across, one per range of the music, shaking as hard as it is loud.	Corzi întinse, una pe registru al muzicii, vibrând cât de tare e.	Snaren dwars, één per bereik van de muziek, trillend zo hard als het luid is.	Des cordes tendues, une par registre de la musique, qui vibrent selon la force.	Cuerdas tendidas, una por registro de la música, vibrando tanto como fuerte suena.
+Tunnel	Tunel	Tunnel	Tunnel	Túnel
+Frames rushing out from the middle towards you, a new one on every beat.	Rame care țâșnesc din mijloc spre tine, una nouă la fiecare bătaie.	Lijsten die vanuit het midden op je af komen, een nieuwe bij elke beat.	Des cadres qui jaillissent du milieu vers vous, un nouveau à chaque temps.	Marcos que salen del centro hacia ti, uno nuevo en cada golpe.
+A turning record, faster when the music gets loud, with the spectrum round its rim.	Un disc care se rotește, mai repede când muzica e tare, cu spectrul pe margine.	Een draaiende plaat, sneller als de muziek luider wordt, met het spectrum langs de rand.	Un disque qui tourne, plus vite quand la musique est forte, avec le spectre sur son bord.	Un disco que gira, más rápido cuando sube la música, con el espectro en su borde.
+VU needles	Ace VU	VU-naalden	Aiguilles VU	Agujas VU
+Two analog needles, the lows and the highs, swinging up and falling back gently.	Două ace analogice, gravele și acutele, urcând și coborând lin.	Twee analoge naalden, de lage en de hoge tonen, die omhoog zwaaien en zacht terugvallen.	Deux aiguilles analogiques, graves et aigus, qui montent et retombent doucement.	Dos agujas analógicas, los graves y los agudos, que suben y bajan suavemente.
+A spectrogram: every frame is a new line at the top, older ones slide down.	O spectrogramă: fiecare cadru e o linie nouă sus, cele vechi alunecă în jos.	Een spectrogram: elk frame is een nieuwe lijn bovenaan, oudere schuiven omlaag.	Un spectrogramme : chaque image est une nouvelle ligne en haut, les anciennes glissent vers le bas.	Un espectrograma: cada fotograma es una línea nueva arriba, las antiguas bajan.
+A smooth blob, as thick as the music is loud.	O pată netedă, groasă cât de tare e muzica.	Een gladde vlek, zo dik als de muziek luid is.	Une tache lisse, aussi épaisse que la musique est forte.	Una mancha suave, tan gruesa como fuerte suena la música.
+Ready made	Gata făcute	Kant-en-klaar	Prêts à l'emploi	Ya hechos
+Undo the last look	Anulează ultimul aspect	De laatste look ongedaan maken	Annuler le dernier style	Deshacer el último estilo
+Sets the visual, its colors, the text, the cover and the plate in one click. Anything can be changed afterwards.	Setează vizualul, culorile lui, textul, coperta și placa dintr-un clic. Orice se poate schimba după.	Stelt de visualisatie, haar kleuren, de tekst, de hoes en de plaat in één klik in. Alles kan daarna nog veranderen.	Règle le visuel, ses couleurs, le texte, la pochette et la plaque en un clic. Tout peut être changé ensuite.	Ajusta el visual, sus colores, el texto, la portada y la placa en un clic. Todo se puede cambiar después.
+Yours	Ale tale	Van jou	Les vôtres	Los tuyos
+Save in a free place	Salvează într-un loc liber	Bewaren op een vrije plek	Enregistrer dans une place libre	Guardar en un hueco libre
+Each place keeps every setting, not only the look. Click an empty place to keep everything as it is now, and a full one to go back to it. Right click a place to save over it, middle click to clear it.	Fiecare loc păstrează toate setările, nu doar aspectul. Apasă pe un loc gol ca să păstrezi totul cum e acum, și pe unul plin ca să revii la el. Clic dreapta pe un loc ca să salvezi peste, clic mijloc ca să-l golești.	Elke plek bewaart alle instellingen, niet alleen de look. Klik op een lege plek om alles te bewaren zoals het nu is, en op een volle om ernaar terug te gaan. Rechtsklik op een plek om eroverheen te bewaren, middelklik om hem te wissen.	Chaque place garde tous les réglages, pas seulement le style. Cliquez une place vide pour garder tout tel quel, une pleine pour y revenir. Clic droit pour enregistrer par-dessus, clic du milieu pour la vider.	Cada hueco guarda todos los ajustes, no solo el estilo. Haz clic en uno vacío para guardar todo como está ahora, y en uno lleno para volver a él. Clic derecho para guardar encima, clic central para vaciarlo.
