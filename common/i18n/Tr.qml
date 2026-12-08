@@ -26,4 +26,6 @@ Singleton {
     function date(d, format) { return (d instanceof Date ? d : new Date(d)).toLocaleString(tr.locale, format); }
     // a text already shown somewhere in English, or empty: translated when it can be
     function maybe(text) { return text ? Catalogs.tr(tr.lang, String(text)) : text; }
+    // the text in each of the five languages: to size a box once for all of them
+    function every(text) { return Catalogs.languages.map(l => Catalogs.tr(l.code, String(text || ""))); }
 }
