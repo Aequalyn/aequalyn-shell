@@ -20,7 +20,7 @@ QtObject {
     // "" (not checked) | "checking" | "same" | "behind" | "failed" | "running"
     property string state: ""
     property var behind: []
-    // the newest published version (stable channel), "" before the first one
+    // the newest released version (stable channel), "" before the first one
     property string latest: ""
 
     readonly property string status: state === "checking" ? "Checking…"
@@ -64,16 +64,17 @@ QtObject {
         }
     }
     // compares each clone with what its channel gets (git ls-remote: no API rate limit):
-    // stable, the newest published version's tag (vA.B.C.D-N, on every repository; main for
-    // one without it, and for all of them before any version is published); edge, main
+    // stable, the newest released version's tag (vA.B.C.D-N, on every repository): every
+    // A.B.0.0, and any version marked released/vA.B.C.D-N; main before one is released.
+    // Edge, main. As aequalyn-update, stable never falls back to main for one repository.
     property Process checkProc: Process {
         command: ["sh", "-c", 'ref=refs/heads/main; '
-            + 'if [ "$1" = stable ]; then t=$(git ls-remote --tags --refs https://github.com/Aequalyn/aequalyn.git "v*" 2>/dev/null '
-            + '| sed "s|.*refs/tags/||" | grep -E "^v[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9]+)?$" | sort -V | tail -n1); '
+            + 'if [ "$1" = stable ]; then a=$(git ls-remote --tags --refs https://github.com/Aequalyn/aequalyn.git 2>/dev/null | sed "s|.*refs/tags/||"); '
+            + 't=$( { printf "%s\\n" "$a" | grep -E "^v[0-9]+\\.[0-9]+\\.0\\.0$"; printf "%s\\n" "$a" | sed -n "s|^released/||p"; } '
+            + '| grep -E "^v[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9]+)?$" | sort -uV | tail -n1); '
             + 'if [ -n "$t" ]; then ref=refs/tags/$t; fi; echo "latest ${t:-none}"; fi; '
             + 'check() { l=$(git -c safe.directory="$1" -C "$1" rev-parse HEAD 2>/dev/null); '
             + 'r=$(git ls-remote "$2" "$ref" "$ref^{}" 2>/dev/null | tail -n1 | cut -f1); '
-            + 'if [ -z "$r" ]; then r=$(git ls-remote "$2" refs/heads/main 2>/dev/null | cut -f1); fi; '
             + 'if [ -z "$r" ]; then echo "$3 failed"; elif [ "$l" = "$r" ]; then echo "$3 same"; else echo "$3 behind"; fi; }; '
             + 'check /usr/share/aequalyn https://github.com/Aequalyn/aequalyn.git system; '
             + 'check /usr/share/aequalyn/shell https://github.com/Aequalyn/aequalyn-shell.git shell; '
