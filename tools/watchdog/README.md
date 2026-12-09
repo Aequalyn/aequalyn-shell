@@ -239,6 +239,10 @@ Everything a background plugin needs keeps working out of process:
   fallback palette if it ever needs a colour.
 * Each host registers with the desktop portals under its own app id
   (`org.aequalyn.sandbox.<id>`, via `QS_APP_ID`), not the shell's.
+* The shell and every host get `QS_CONFIG_PATH` set to the shell's config
+  (`quickshell`, `quickshell-niri` or `quickshell-labwc`), so a bare
+  `qs ipc call …` from any of them reaches the running shell on every
+  compositor, not only where the shell is Quickshell's default config.
 
 ## Store plugins
 
