@@ -21,6 +21,8 @@ import "root:/i18n"
 
 Scope {
     id: kp
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(kp)
     property var theme: null
     property string name: "kit"                 // its layer: aequalyn_panel_<name>
     property var screen: null                   // the screen to open on; null: the focused one
@@ -159,7 +161,7 @@ Scope {
                 // its name
                 Text {
                     Layout.fillWidth: true
-                    text: Tr.maybe((kp.icon !== "" ? kp.icon + "  " : "") + kp.heading)
+                    text: Tr.maybeIf(kp.translated, (kp.icon !== "" ? kp.icon + "  " : "") + kp.heading)
                     color: kp.c_accent
                     font.pixelSize: 14
                     font.family: kp.font
@@ -183,7 +185,7 @@ Scope {
                         anchors.rightMargin: 14
                         spacing: 10
                         Text {
-                            text: Tr.maybe("\u{F0349}")
+                            text: Tr.maybeIf(kp.translated, "\u{F0349}")
                             color: kp.c_muted
                             font.pixelSize: 16
                             font.family: kp.font
@@ -207,7 +209,7 @@ Scope {
                                 anchors.fill: parent
                                 verticalAlignment: Text.AlignVCenter
                                 visible: field.text === ""
-                                text: Tr.maybe(kp.placeholder)
+                                text: Tr.maybeIf(kp.translated, kp.placeholder)
                                 color: kp.c_muted
                                 font: field.font
                             }
@@ -218,6 +220,7 @@ Scope {
                 // the chips: a part of the items to show, as tabs (the same row every
                 // central panel uses: Notification history, the Applications menu)
                 KitTabs {
+                    translated: kp.translated
                     visible: kp.chips.length > 0
                     Layout.fillWidth: true
                     theme: kp.theme
@@ -230,7 +233,7 @@ Scope {
                 // how many there are
                 Text {
                     visible: kp.body === null && kp.countText !== "" && kp.items.length > 0
-                    text: Tr.maybe(kp.countText)
+                    text: Tr.maybeIf(kp.translated, kp.countText)
                     color: kp.c_muted
                     font.pixelSize: 11
                     font.family: kp.font
@@ -283,7 +286,7 @@ Scope {
                         }
                         Text {
                             anchors.centerIn: parent
-                            text: Tr.maybe(tile.modelData.glyph || tile.modelData.icon || "")
+                            text: Tr.maybeIf(kp.translated, tile.modelData.glyph || tile.modelData.icon || "")
                             textFormat: Text.PlainText
                             color: kp.c_text
                             font.pixelSize: Math.round(grid.cellWidth * 0.5)
@@ -300,7 +303,7 @@ Scope {
                     Text {
                         anchors.centerIn: parent
                         visible: kp.items.length === 0
-                        text: Tr.maybe(kp.emptyText)
+                        text: Tr.maybeIf(kp.translated, kp.emptyText)
                         color: kp.c_muted
                         font.family: kp.font
                         font.pixelSize: 14
@@ -311,7 +314,7 @@ Scope {
                     visible: kp.body === null && kp.columns > 0 && kp.items.length > 0
                     Layout.fillWidth: true
                     readonly property var cur: kp.items[kp.current] || ({})
-                    text: Tr.maybe((cur.title || "") + (cur.sub ? "   " + cur.sub : ""))
+                    text: Tr.maybeIf(kp.translated, (cur.title || "") + (cur.sub ? "   " + cur.sub : ""))
                     textFormat: Text.PlainText
                     color: kp.c_text2
                     font.family: kp.font
@@ -373,7 +376,7 @@ Scope {
                                 visible: !row.modelData.swatch
                                 Layout.preferredWidth: 28
                                 horizontalAlignment: Text.AlignHCenter
-                                text: Tr.maybe(row.modelData.icon || "")
+                                text: Tr.maybeIf(kp.translated, row.modelData.icon || "")
                                 color: kp.c_accent
                                 font.family: kp.font
                                 font.pixelSize: 20
@@ -384,7 +387,7 @@ Scope {
                                 spacing: 1
                                 Text {
                                     Layout.fillWidth: true
-                                    text: Tr.maybe(row.modelData.title || "")
+                                    text: Tr.maybeIf(kp.translated, row.modelData.title || "")
                                     textFormat: Text.PlainText
                                     color: row.on ? kp.c_text : kp.c_text2
                                     font.family: kp.font
@@ -395,7 +398,7 @@ Scope {
                                 Text {
                                     visible: !!row.modelData.sub
                                     Layout.fillWidth: true
-                                    text: Tr.maybe(row.modelData.sub || "")
+                                    text: Tr.maybeIf(kp.translated, row.modelData.sub || "")
                                     textFormat: Text.PlainText
                                     color: kp.c_muted
                                     font.family: kp.font
@@ -405,7 +408,7 @@ Scope {
                             }
                             Text {
                                 visible: !!row.modelData.hint
-                                text: Tr.maybe(row.modelData.hint || "")
+                                text: Tr.maybeIf(kp.translated, row.modelData.hint || "")
                                 textFormat: Text.PlainText
                                 color: kp.c_muted
                                 font.family: kp.font
@@ -423,7 +426,7 @@ Scope {
                     Text {
                         anchors.centerIn: parent
                         visible: kp.items.length === 0
-                        text: Tr.maybe(kp.emptyText)
+                        text: Tr.maybeIf(kp.translated, kp.emptyText)
                         color: kp.c_muted
                         font.family: kp.font
                         font.pixelSize: 14
@@ -444,7 +447,7 @@ Scope {
                 Text {
                     visible: kp.status !== ""
                     Layout.fillWidth: true
-                    text: Tr.maybe(kp.status)
+                    text: Tr.maybeIf(kp.translated, kp.status)
                     textFormat: Text.PlainText
                     color: kp.c_muted
                     font.family: kp.font
@@ -471,7 +474,7 @@ Scope {
                                 Text {
                                     id: keyLabel
                                     anchors.centerIn: parent
-                                    text: Tr.maybe(kp.keyText(modelData[0]))
+                                    text: Tr.maybeIf(kp.translated, kp.keyText(modelData[0]))
                                     color: kp.c_muted
                                     font.family: kp.font
                                     font.pixelSize: 10
@@ -479,7 +482,7 @@ Scope {
                             }
                             Text {
                                 anchors.verticalCenter: parent.verticalCenter
-                                text: Tr.maybe(modelData[1])
+                                text: Tr.maybeIf(kp.translated, modelData[1])
                                 color: kp.c_muted
                                 font.family: kp.font
                                 font.pixelSize: 10
@@ -499,7 +502,7 @@ Scope {
                             Text {
                                 id: actLabel
                                 anchors.centerIn: parent
-                                text: Tr.maybe(act.modelData.label)
+                                text: Tr.maybeIf(kp.translated, act.modelData.label)
                                 color: kp.c_accent
                                 font.family: kp.font
                                 font.pixelSize: 10

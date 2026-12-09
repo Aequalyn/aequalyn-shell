@@ -15,6 +15,8 @@ import "root:/i18n"
 
 Item {
     id: page
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(page)
     property string title: ""
     // a plugin's own page: its id (Plugins.js). The page then opens with the plugin's
     // strip: what it does, the key that calls it up, and its on/off switch (see PLUGINS.md)
@@ -110,7 +112,7 @@ Item {
                 Layout.fillWidth: true
                 spacing: 3
                 Text {
-                    text: Tr.maybe(page.title)
+                    text: Tr.maybeIf(page.translated, page.title)
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
                     font.pixelSize: 22
@@ -120,7 +122,7 @@ Item {
                 }
                 Text {
                     visible: page.sub !== ""
-                    text: Tr.maybe(page.sub)
+                    text: Tr.maybeIf(page.translated, page.sub)
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
                     font.pixelSize: 11
@@ -168,7 +170,7 @@ Item {
                     spacing: 1
                     Text {
                         Layout.fillWidth: true
-                        text: Tr.maybe(page.pluginEntry ? page.pluginEntry.label : page.title) + "  ·  " + (page.pluginOn ? Tr.t("on") : Tr.t("off"))
+                        text: Tr.maybeIf(page.translated, page.pluginEntry ? page.pluginEntry.label : page.title) + "  ·  " + (page.pluginOn ? Tr.t("on") : Tr.t("off"))
                         color: Cc.theme.textPrimary
                         font.family: Cc.sans
                         font.pixelSize: 11
@@ -177,7 +179,7 @@ Item {
                     }
                     Text {
                         Layout.fillWidth: true
-                        text: Tr.maybe(page.pluginOn ? page.pluginInfo.about
+                        text: Tr.maybeIf(page.translated, page.pluginOn ? page.pluginInfo.about
                             : "Turned off: nothing of it runs, and the settings below wait until it is back on.")
                         color: Cc.theme.textMuted
                         font.family: Cc.sans
@@ -214,6 +216,7 @@ Item {
 
         // the sub pages, as the same joined buttons the settings use
         CcSegments {
+            translated: page.translated
             visible: page.tabs.length > 0
             options: page.tabOptions
             current: page.tab

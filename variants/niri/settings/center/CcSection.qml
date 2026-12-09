@@ -8,6 +8,8 @@ import "root:/i18n"
 
 ColumnLayout {
     id: sec
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(sec)
     property string title: ""
     property string hint: ""
     default property alias content: body.data
@@ -22,7 +24,7 @@ ColumnLayout {
 
     Text {
         visible: sec.title !== ""
-        text: Tr.maybe(sec.title).toUpperCase()
+        text: Tr.maybeIf(sec.translated, sec.title).toUpperCase()
         color: Cc.theme.textSecondary
         font.family: Cc.sans
         font.pixelSize: 9
@@ -35,7 +37,7 @@ ColumnLayout {
     }
     Text {
         visible: sec.hint !== ""
-        text: Tr.maybe(sec.hint)
+        text: Tr.maybeIf(sec.translated, sec.hint)
         color: Cc.theme.textMuted
         font.family: Cc.sans
         font.pixelSize: 10

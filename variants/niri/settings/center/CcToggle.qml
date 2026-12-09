@@ -7,6 +7,8 @@ import "root:/i18n"
 
 Rectangle {
     id: t
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(t)
     property string title: ""
     property string sub: ""
     property string setting: ""
@@ -61,7 +63,7 @@ Rectangle {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 1
         Text {
-            text: Tr.maybe(t.title)
+            text: Tr.maybeIf(t.translated, t.title)
             color: Cc.theme.textPrimary
             font.family: Cc.sans
             font.pixelSize: 11
@@ -71,7 +73,7 @@ Rectangle {
         }
         Text {
             visible: t.sub !== ""
-            text: Tr.maybe(t.sub)
+            text: Tr.maybeIf(t.translated, t.sub)
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 9

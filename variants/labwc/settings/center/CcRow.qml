@@ -8,6 +8,8 @@ import "root:/i18n"
 
 Rectangle {
     id: r
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(r)
     property string icon: ""
     property string iconSource: ""
     property string title: ""
@@ -95,7 +97,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 1
             Text {
-                text: Tr.maybe(r.title)
+                text: Tr.maybeIf(r.translated, r.title)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 11
@@ -105,7 +107,7 @@ Rectangle {
             }
             Text {
                 visible: r.sub !== ""
-                text: Tr.maybe(r.sub)
+                text: Tr.maybeIf(r.translated, r.sub)
                 color: Cc.theme.textMuted
                 font.family: Cc.sans
                 font.pixelSize: 9
@@ -116,14 +118,16 @@ Rectangle {
         }
         RowLayout { id: tail; spacing: 6 }
         CcButton {
+            translated: r.translated
             visible: r.action2 !== ""
-            text: Tr.maybe(r.action2)
+            text: Tr.maybeIf(r.translated, r.action2)
             danger: r.danger2
             onClicked: r.activated2()
         }
         CcButton {
+            translated: r.translated
             visible: r.action !== ""
-            text: Tr.maybe(r.action)
+            text: Tr.maybeIf(r.translated, r.action)
             primary: r.primary
             enabled: !r.busy
             onClicked: r.activated()

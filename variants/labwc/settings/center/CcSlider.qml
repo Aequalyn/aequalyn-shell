@@ -10,6 +10,8 @@ import "root:/i18n"
 
 Rectangle {
     id: s
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(s)
     property string title: ""
     property string sub: ""
     property string setting: ""
@@ -77,7 +79,7 @@ Rectangle {
         RowLayout {
             Layout.fillWidth: true
             Text {
-                text: Tr.maybe(s.title)
+                text: Tr.maybeIf(s.translated, s.title)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 11
@@ -95,7 +97,7 @@ Rectangle {
         }
         Text {
             visible: s.sub !== ""
-            text: Tr.maybe(s.sub)
+            text: Tr.maybeIf(s.translated, s.sub)
             color: Cc.theme.textMuted
             font.family: Cc.sans
             font.pixelSize: 9
@@ -158,7 +160,7 @@ Rectangle {
         color: Cc.alpha(Cc.theme.textPrimary, sbArea.containsMouse ? 0.16 : 0.08)
         Text {
             anchors.centerIn: parent
-            text: Tr.maybe(sb.label)
+            text: Tr.maybeIf(s.translated, sb.label)
             color: Cc.theme.textPrimary
             opacity: 0.85
             font.family: Cc.mono

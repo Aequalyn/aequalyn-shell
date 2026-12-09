@@ -6,6 +6,8 @@ import "root:/i18n"
 
 Item {
     id: note
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(note)
     property string text: ""
     property color color: Cc.theme.textMuted
     opacity: 0.55
@@ -23,7 +25,7 @@ Item {
     Text {
         id: label
         width: note.width
-        text: Tr.maybe(note.text)
+        text: Tr.maybeIf(note.translated, note.text)
         color: note.color
         font.family: Cc.sans
         font.pixelSize: 10

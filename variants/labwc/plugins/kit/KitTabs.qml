@@ -9,6 +9,8 @@ import "root:/i18n"
 
 Rectangle {
     id: tabs
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(tabs)
     property var options: []
     property var current
     property var theme: null
@@ -79,7 +81,7 @@ Rectangle {
                     Text {
                         id: label
                         anchors.centerIn: parent
-                        text: Tr.maybe(tabs.labelAt(opt.index))
+                        text: Tr.maybeIf(tabs.translated, tabs.labelAt(opt.index))
                         color: opt.on ? tabs.c_ink : tabs.c_text
                         opacity: opt.on ? 1 : 0.8
                         font.family: tabs.font

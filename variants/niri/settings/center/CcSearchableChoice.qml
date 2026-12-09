@@ -7,6 +7,8 @@ import "root:/i18n"
 
 ColumnLayout {
     id: root
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(root)
     property var options: [] // [{key,label}] or strings
     property var current
     property string setting: ""
@@ -23,6 +25,8 @@ ColumnLayout {
     }
 
     CcField {
+
+        translated: root.translated
         id: filter
         Layout.fillWidth: true
         placeholder: root.placeholder
@@ -64,7 +68,7 @@ ColumnLayout {
                     anchors.left: parent.left; anchors.leftMargin: 10
                     anchors.right: parent.right; anchors.rightMargin: 10
                     anchors.verticalCenter: parent.verticalCenter
-                    text: Tr.maybe(modelData.label)
+                    text: Tr.maybeIf(root.translated, modelData.label)
                     color: selected ? Cc.theme.textPrimary : Cc.theme.textSecondary
                     font.family: Cc.sans
                     font.pixelSize: 12

@@ -8,6 +8,8 @@ import "root:/i18n"
 
 Rectangle {
     id: s
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(s)
     property var options: []
     property var current
     signal chosen(var key)
@@ -20,8 +22,8 @@ Rectangle {
     }
     function labelAt(i) {
         const o = s.options[i];
-        if (typeof o !== "object") return Tr.maybe(String(o));
-        return o.label !== undefined ? Tr.maybe(String(o.label)) : String(o.key);
+        if (typeof o !== "object") return Tr.maybeIf(s.translated, String(o));
+        return o.label !== undefined ? Tr.maybeIf(s.translated, String(o.label)) : String(o.key);
     }
     function widestLabel() {
         let label = "";
@@ -87,7 +89,7 @@ Rectangle {
                     anchors.verticalCenter: parent.verticalCenter
                     anchors.leftMargin: 6
                     anchors.rightMargin: 6
-                    text: Tr.maybe(opt.label)
+                    text: Tr.maybeIf(s.translated, opt.label)
                     color: opt.on ? Cc.theme.bgBase : Cc.theme.textPrimary
                     opacity: opt.on ? 1 : 0.8
                     font.family: Cc.sans

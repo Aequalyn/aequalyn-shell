@@ -6,6 +6,8 @@ import "root:/i18n"
 
 Rectangle {
     id: card
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(card)
     property string icon: ""
     property string title: ""
     property string sub: ""
@@ -37,7 +39,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 1
             Text {
-                text: Tr.maybe(card.title)
+                text: Tr.maybeIf(card.translated, card.title)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 11
@@ -46,7 +48,7 @@ Rectangle {
                 Layout.fillWidth: true
             }
             Text {
-                text: Tr.maybe(card.sub)
+                text: Tr.maybeIf(card.translated, card.sub)
                 color: card.lit ? Cc.theme.accentPrimary : Cc.theme.textMuted
                 opacity: card.lit ? 1 : 0.55
                 font.family: Cc.sans

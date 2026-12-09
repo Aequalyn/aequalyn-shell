@@ -26,6 +26,16 @@ Singleton {
     function date(d, format) { return (d instanceof Date ? d : new Date(d)).toLocaleString(tr.locale, format); }
     // a text already shown somewhere in English, or empty: translated when it can be
     function maybe(text) { return text ? Catalogs.tr(tr.lang, String(text)) : text; }
+    // A community plugin (the Store puts it in ~/.local/share/aequalyn/plugins) speaks the
+    // languages its creator gave it, and only those: nothing of it is translated here.
+    // ours(obj): obj was placed by Aequalyn's own code, not by a community plugin's file (the
+    // file an object is declared in is the one its context resolves against). The shared
+    // parts (CcButton, CcRow, KitPanel...) keep it in `translated` and show their texts
+    // through maybeIf(translated, text), so the same part translates in a page of the
+    // shell and leaves a community plugin's words as they are.
+    readonly property string communityDir: "file://" + (Quickshell.env("HOME") || "") + "/.local/share/aequalyn/plugins/"
+    function ours(obj) { return !obj || decodeURIComponent(String(Qt.resolvedUrl(".", obj))).indexOf(tr.communityDir) !== 0; }
+    function maybeIf(on, text) { return on ? tr.maybe(text) : text; }
     // the text in each of the five languages: to size a box once for all of them
     function every(text) { return Catalogs.languages.map(l => Catalogs.tr(l.code, String(text || ""))); }
 }

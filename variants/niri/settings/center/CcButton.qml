@@ -6,6 +6,8 @@ import "root:/i18n"
 
 Rectangle {
     id: b
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(b)
     property string text: ""
     property string icon: ""
     property bool primary: false
@@ -58,7 +60,7 @@ Rectangle {
             visible: b.text !== ""
             width: Math.min(implicitWidth, Math.max(0, b.width - 16 - b.iconRoom))
             elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
-            text: Tr.maybe(b.text)
+            text: Tr.maybeIf(b.translated, b.text)
             color: b.ink
             opacity: b.primary ? 1 : 0.85
             font.family: Cc.sans

@@ -6,6 +6,8 @@ import "root:/i18n"
 
 Rectangle {
     id: f
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(f)
     property alias text: input.text
     property string placeholder: ""
     property int inputWidth: 0
@@ -59,7 +61,7 @@ Rectangle {
             width: input.width
             elide: Text.ElideRight
             visible: input.text === "" && !input.activeFocus
-            text: Tr.maybe(f.placeholder)
+            text: Tr.maybeIf(f.translated, f.placeholder)
             color: Cc.alpha(Cc.theme.textPrimary, 0.4)
             font: input.font
         }

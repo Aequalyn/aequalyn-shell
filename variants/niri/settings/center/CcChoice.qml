@@ -4,9 +4,12 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/i18n"
 
 Item {
     id: c
+    // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
+    property bool translated: Tr.ours(c)
     property var options: []
     property var current
     property string setting: ""
@@ -26,6 +29,8 @@ Item {
     Layout.bottomMargin: c.options.length === 0 ? 0 : (roomy ? 8 : 0)
 
     CcSegments {
+
+        translated: c.translated
         id: segments
         anchors.fill: parent
         enabled: c.enabled
