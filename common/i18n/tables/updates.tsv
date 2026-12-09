@@ -1,0 +1,11 @@
+# Updates: channels and the version
+stable	stabil	stabiel	stable	estable
+edge	edge	edge	edge	edge
+Stable	Stabil	Stabiel	Stable	Estable
+Edge (every change)	Edge (fiecare schimbare)	Edge (elke wijziging)	Edge (chaque changement)	Edge (cada cambio)
+Channel	Canal	Kanaal	Canal	Canal
+Stable gets the newest published version, now %1; edge gets every change as soon as it is pushed.	Stabil primește cea mai nouă versiune publicată, acum %1; edge primește fiecare schimbare imediat ce e trimisă.	Stabiel krijgt de nieuwste gepubliceerde versie, nu %1; edge krijgt elke wijziging zodra die gepusht is.	Stable reçoit la dernière version publiée, actuellement %1 ; edge reçoit chaque changement dès qu'il est poussé.	Estable recibe la versión publicada más reciente, ahora %1; edge recibe cada cambio en cuanto se sube.
+Stable gets the newest published version (until the first one, the same as edge); edge gets every change as soon as it is pushed.	Stabil primește cea mai nouă versiune publicată (până la prima, la fel ca edge); edge primește fiecare schimbare imediat ce e trimisă.	Stabiel krijgt de nieuwste gepubliceerde versie (tot de eerste er is, hetzelfde als edge); edge krijgt elke wijziging zodra die gepusht is.	Stable reçoit la dernière version publiée (jusqu'à la première, comme edge) ; edge reçoit chaque changement dès qu'il est poussé.	Estable recibe la versión publicada más reciente (hasta la primera, igual que edge); edge recibe cada cambio en cuanto se sube.
+Arch Linux, Hyprland and Quickshell	Arch Linux, Hyprland și Quickshell	Arch Linux, Hyprland en Quickshell	Arch Linux, Hyprland et Quickshell	Arch Linux, Hyprland y Quickshell
+Arch Linux, niri and Quickshell	Arch Linux, niri și Quickshell	Arch Linux, niri en Quickshell	Arch Linux, niri et Quickshell	Arch Linux, niri y Quickshell
+Arch Linux, labwc and Quickshell	Arch Linux, labwc și Quickshell	Arch Linux, labwc en Quickshell	Arch Linux, labwc et Quickshell	Arch Linux, labwc y Quickshell

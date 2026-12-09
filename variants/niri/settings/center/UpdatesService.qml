@@ -10,6 +10,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "root:/settings"
 
 QtObject {
     id: svc
@@ -19,6 +20,8 @@ QtObject {
     // "" (not checked) | "checking" | "same" | "behind" | "failed" | "running"
     property string state: ""
     property var behind: []
+    // the newest published version (stable channel), "" before the first one
+    property string latest: ""
 
     readonly property string status: state === "checking" ? "Checking…"
         : state === "same" ? "Aequalyn is up to date"
@@ -60,21 +63,30 @@ QtObject {
             }
         }
     }
-    // compares each clone with GitHub's main (git ls-remote: no API rate limit)
+    // compares each clone with what its channel gets (git ls-remote: no API rate limit):
+    // stable, the newest published version's tag (vA.B.C.D-N, on every repository; main for
+    // one without it, and for all of them before any version is published); edge, main
     property Process checkProc: Process {
-        command: ["sh", "-c", 'check() { l=$(git -c safe.directory="$1" -C "$1" rev-parse HEAD 2>/dev/null); '
-            + 'r=$(git ls-remote "$2" refs/heads/main 2>/dev/null | cut -f1); '
+        command: ["sh", "-c", 'ref=refs/heads/main; '
+            + 'if [ "$1" = stable ]; then t=$(git ls-remote --tags --refs https://github.com/Aequalyn/aequalyn.git "v*" 2>/dev/null '
+            + '| sed "s|.*refs/tags/||" | grep -E "^v[0-9]+\\.[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9]+)?$" | sort -V | tail -n1); '
+            + 'if [ -n "$t" ]; then ref=refs/tags/$t; fi; echo "latest ${t:-none}"; fi; '
+            + 'check() { l=$(git -c safe.directory="$1" -C "$1" rev-parse HEAD 2>/dev/null); '
+            + 'r=$(git ls-remote "$2" "$ref" "$ref^{}" 2>/dev/null | tail -n1 | cut -f1); '
+            + 'if [ -z "$r" ]; then r=$(git ls-remote "$2" refs/heads/main 2>/dev/null | cut -f1); fi; '
             + 'if [ -z "$r" ]; then echo "$3 failed"; elif [ "$l" = "$r" ]; then echo "$3 same"; else echo "$3 behind"; fi; }; '
             + 'check /usr/share/aequalyn https://github.com/Aequalyn/aequalyn.git system; '
             + 'check /usr/share/aequalyn/shell https://github.com/Aequalyn/aequalyn-shell.git shell; '
             + 'for r in themes pkgs installer; do check /var/lib/aequalyn/src/aequalyn-$r https://github.com/Aequalyn/aequalyn-$r.git $r; done; '
-            + 'if [ -f /usr/share/aequalyn/lockscreens.enabled ]; then check /usr/share/aequalyn/lockscreens https://github.com/Aequalyn/aequalyn-lockscreens.git lockscreens; fi']
+            + 'if [ -f /usr/share/aequalyn/lockscreens.enabled ]; then check /usr/share/aequalyn/lockscreens https://github.com/Aequalyn/aequalyn-lockscreens.git lockscreens; fi',
+            "sh", AequalynSettings.updateChannel]
         stdout: StdioCollector {
             onStreamFinished: {
                 const behind = [];
                 let failed = false;
                 for (const line of text.trim().split("\n")) {
                     const [what, st] = line.split(" ");
+                    if (what === "latest") { svc.latest = st === "none" ? "" : st.replace(/^v/, ""); continue; }
                     if (st === "behind") behind.push(what);
                     else if (st !== "same") failed = true;
                 }

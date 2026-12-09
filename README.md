@@ -57,6 +57,11 @@ press Show or Refresh.
 | **Login screen** | |
 | ![](common/docs/screenshots/control-center-login.jpg) | |
 
+System → Updates checks GitHub and runs `aequalyn-update`; its **Channel** picks what an
+update gets (`updateChannel` in settings.json): **Stable**, the newest published version
+(`vA.B.C.D-N`, see the core repository's VERSIONING.md), or **Edge**, every change as soon
+as it is pushed. System → About shows the version installed and the channel.
+
 ## Themes and wallpapers
 
 `Super + T` and `Super + W` open the picker. The whole shell previews the theme

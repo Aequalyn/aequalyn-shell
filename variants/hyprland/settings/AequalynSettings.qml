@@ -28,6 +28,9 @@ QtObject {
     property string themeMode: "wallpaper"   // "wallpaper" | "theme" | "light"
     // the desktop's language: "auto" (the system's LANG) or en, ro, nl, fr, es (i18n/Tr.qml)
     property string language: "auto"
+    // where aequalyn-update gets Aequalyn: "stable" (the newest published version) or
+    // "edge" (main, as it is pushed); aequalyn-update reads it from this file
+    property string updateChannel: "stable"
     property bool themeApps: true
     // Publish the active accent to Chromium-based browsers via a managed policy.
     property bool themeBrowser: true
@@ -594,6 +597,7 @@ QtObject {
         const data = Object.assign({}, root.rawSettings || {})
         data.version = 1
         data.language = root.language
+        data.updateChannel = root.updateChannel
         Object.assign(data, {
             appearance: {
                 themeMode: root.themeMode,
@@ -845,6 +849,7 @@ QtObject {
         const w = d.wifi || {}
         const pick = (v, fallback) => (v === undefined || v === null) ? fallback : v
         root.language = ["auto", "en", "ro", "nl", "fr", "es"].indexOf(d.language) >= 0 ? d.language : "auto"
+        root.updateChannel = d.updateChannel === "edge" ? "edge" : "stable"
 
         root.wifiAllowRestricted = pick(w.allowRestricted, false) === true
 

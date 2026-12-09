@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/settings"
 import ".."
+import "root:/i18n"
 
 CcPage {
     id: page
@@ -30,6 +31,20 @@ CcPage {
         visible: !page.ready
         text: "Update anyway"
         onClicked: page.u.update()
+    }
+    CcSection {
+        title: "Channel"
+        hint: page.u && page.u.latest !== "" ? Tr.t("Stable gets the newest published version, now %1; edge gets every change as soon as it is pushed.", [page.u.latest])
+            : "Stable gets the newest published version (until the first one, the same as edge); edge gets every change as soon as it is pushed."
+        CcChoice {
+            setting: "updateChannel"
+            options: [{ key: "stable", label: "Stable" }, { key: "edge", label: "Edge (every change)" }]
+        }
+    }
+    // a new channel compares with something else: check again
+    Connections {
+        target: AequalynSettings
+        function onUpdateChannelChanged() { if (page.u) page.u.check(); }
     }
     CcNote {
         text: "Updating opens a terminal that asks for your password, gets the newest Aequalyn and its shell, puts your settings back in place and restarts the shell. Your settings, themes and wallpapers stay as they are."
