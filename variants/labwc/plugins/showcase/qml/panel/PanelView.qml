@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "../controls"
+import "root:/i18n"
 
 // the whole panel: header, the settings, footer.
 // used by both the docked popup and the popped out window
@@ -124,7 +125,7 @@ Item {
                     Txt {
                         ui: view.ui
                         Layout.fillWidth: true
-                        text: "Showcase"
+                        text: Tr.maybe("Showcase")
                         font.pixelSize: ui.fs(13)
                         font.weight: Font.DemiBold
                         elide: Text.ElideRight
@@ -135,10 +136,10 @@ Item {
                         font.pixelSize: ui.fs(11)
                         opacity: 0.6
                         elide: Text.ElideRight
-                        text: !view.cfg ? "Starting…"
-                            : !view.cfg.enabled ? "Hidden · your widgets are kept"
-                            : view.cfg.widgets.length === 0 ? "No widgets yet · add one in Widgets"
-                            : view.cfg.widgets.length + (view.cfg.widgets.length === 1 ? " widget" : " widgets") + " on the desktop"
+                        text: !view.cfg ? Tr.t("Starting…")
+                            : !view.cfg.enabled ? Tr.t("Hidden · your widgets are kept")
+                            : view.cfg.widgets.length === 0 ? Tr.t("No widgets yet · add one in Widgets")
+                            : Tr.t(view.cfg.widgets.length === 1 ? "%1 widget on the desktop" : "%1 widgets on the desktop", [view.cfg.widgets.length])
                     }
                 }
 
@@ -204,7 +205,7 @@ Item {
                 color: ui.tint(0.08)
                 Txt { id: escLabel; ui: view.ui; anchors.centerIn: parent; text: "Esc"; font.pixelSize: ui.fs(10); opacity: 0.75 }
             }
-            Txt { ui: view.ui; text: "close"; font.pixelSize: ui.fs(10); opacity: 0.45 }
+            Txt { ui: view.ui; text: Tr.maybe("close"); font.pixelSize: ui.fs(10); opacity: 0.45 }
 
             Txt {
                 ui: view.ui
@@ -212,10 +213,10 @@ Item {
                 elide: Text.ElideRight
                 font.pixelSize: ui.fs(10)
                 opacity: 0.45
-                text: settingsView.changed === 0 ? "All defaults"
-                    : settingsView.changed === 1 ? "1 setting changed" : settingsView.changed + " settings changed"
+                text: settingsView.changed === 0 ? Tr.t("All defaults")
+                    : Tr.t(settingsView.changed === 1 ? "1 setting changed" : "%1 settings changed", [settingsView.changed])
             }
-            Txt { ui: view.ui; text: "Alt+← →  groups  ·  changes show right away"; font.pixelSize: ui.fs(10); opacity: 0.45 }
+            Txt { ui: view.ui; text: Tr.maybe("Alt+← →  groups  ·  changes show right away"); font.pixelSize: ui.fs(10); opacity: 0.45 }
         }
     }
 }

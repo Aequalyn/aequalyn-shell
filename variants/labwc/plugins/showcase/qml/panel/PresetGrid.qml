@@ -5,6 +5,7 @@ import "../js/Look.js" as Look
 import "../js/Card.js" as Card
 import "../js/Kinds.js" as Kinds
 import "../controls"
+import "root:/i18n"
 
 // "Start from a look": a tile per ready made look, each a little desktop with that
 // look's widgets where it puts them, drawn on its own cards. One click sets it all.
@@ -19,7 +20,7 @@ ColumnLayout {
 
     RowLayout {
         Layout.fillWidth: true
-        Txt { ui: root.ui; Layout.fillWidth: true; text: root.label; font.pixelSize: ui.fs(12); font.weight: Font.DemiBold }
+        Txt { ui: root.ui; Layout.fillWidth: true; text: Tr.maybe(root.label); font.pixelSize: ui.fs(12); font.weight: Font.DemiBold }
         Btn {
             ui: root.ui
             visible: root.svc !== null && root.svc.canUndo
@@ -31,7 +32,7 @@ ColumnLayout {
         ui: root.ui
         Layout.fillWidth: true
         visible: root.hint !== ""
-        text: root.hint
+        text: Tr.maybe(root.hint)
         wrapMode: Text.WordWrap
         font.pixelSize: ui.fs(10)
         opacity: 0.55
@@ -111,7 +112,7 @@ ColumnLayout {
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.bottom: parent.bottom
                     anchors.bottomMargin: ui.px(6)
-                    text: tile.look.label
+                    text: Tr.maybe(tile.look.label)
                     font.pixelSize: ui.fs(10)
                     font.weight: tile.on ? Font.DemiBold : Font.Normal
                     opacity: tile.on ? 1 : 0.75

@@ -4,6 +4,7 @@ import "../js/Schema.js" as Schema
 import "../controls"
 import "../core"
 import "../switcher"
+import "root:/i18n"
 
 // visualisers tab: a tile per layout + live preview with your windows (click to switch)
 Item {
@@ -78,7 +79,7 @@ Item {
                         width: parent.width - ui.px(10)
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
-                        text: modelData.label
+                        text: Tr.maybe(modelData.label)
                         font.pixelSize: ui.fs(11)
                         font.weight: tile.on ? Font.DemiBold : Font.Normal
                         opacity: tile.on ? 1.0 : 0.75
@@ -107,13 +108,13 @@ Item {
                         if (root.svc && Schema.modes[i].key === root.svc.cfg.mode) return Schema.modes[i]
                     return Schema.modes[0]
                 }
-                text: m.label + "  ·  " + m.hint
+                text: Tr.maybe(m.label) + "  ·  " + Tr.maybe(m.hint)
                 font.pixelSize: ui.fs(11)
                 opacity: 0.7
             }
             Txt {
                 ui: root.ui
-                text: preview.items.length + (preview.items.length === 1 ? " window" : " windows") + "  \u00B7  click one to switch"
+                text: Tr.t(preview.items.length === 1 ? "%1 window" : "%1 windows", [preview.items.length]) + "  \u00B7  " + Tr.t("click one to switch")
                 font.pixelSize: ui.fs(10)
                 opacity: 0.5
             }

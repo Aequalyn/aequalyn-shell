@@ -1,5 +1,6 @@
 import QtQuick
 import "../controls"
+import "root:/i18n"
 
 // picks the layout component
 Item {
@@ -47,7 +48,7 @@ Item {
         ui: root.sw ? root.sw.ui : null
         anchors.centerIn: parent
         visible: root.sw !== null && root.sw.ui !== null && root.sw.items.length === 0
-        text: root.sw && root.sw.svc && root.sw.svc.ready ? "No windows here" : "Looking for windows…"
+        text: Tr.maybe(root.sw && root.sw.svc && root.sw.svc.ready ? "No windows here" : "Looking for windows…")
         opacity: 0.5
         font.pixelSize: root.sw && root.sw.ui ? root.sw.ui.fs(13) : 13
     }

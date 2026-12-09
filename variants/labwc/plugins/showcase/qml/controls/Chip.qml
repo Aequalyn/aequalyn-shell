@@ -1,4 +1,5 @@
 import QtQuick
+import "root:/i18n"
 
 // on/off chip
 Rectangle {
@@ -23,7 +24,7 @@ Rectangle {
         id: lbl
         ui: root.ui
         anchors.centerIn: parent
-        text: root.label
+        text: Tr.maybe(root.label)
         color: root.on ? ui.onText(root.tone) : ui.fg
         font.pixelSize: ui.fs(11)
         font.weight: root.on ? Font.DemiBold : Font.Normal

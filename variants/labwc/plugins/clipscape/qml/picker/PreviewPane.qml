@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../js/Clips.js" as Clips
 import "../controls"
+import "root:/i18n"
 
 // The whole of the selected clip: all of its text, the picture, the color in three
 // notations, the files. While editing, the text in a field you can change.
@@ -85,7 +86,7 @@ Rectangle {
                     ui: pane.ui
                     width: textFlick.width
                     text: !pane.entry || pane.entry.kind !== "text" ? ""
-                        : (pane.hidden ? Clips.title(pane.entry, true) + "\n\nHidden, because it looks like a secret. Ctrl+H shows it."
+                        : (pane.hidden ? Clips.title(pane.entry, true) + "\n\n" + Tr.t("Hidden, because it looks like a secret. Ctrl+H shows it.")
                            : pane.entry.text.slice(0, 20000) + (pane.entry.text.length > 20000 ? "\n…" : ""))
                     wrapMode: Text.Wrap
                     font.pixelSize: ui.fs(pane.kind === "code" ? 11 : 12)
@@ -211,7 +212,7 @@ Rectangle {
                 model: pane.details()
                 delegate: Row {
                     spacing: ui.px(10)
-                    Txt { ui: pane.ui; width: ui.px(70); text: modelData[0]; opacity: 0.45; font.pixelSize: ui.fs(10) }
+                    Txt { ui: pane.ui; width: ui.px(70); text: Tr.maybe(modelData[0]); opacity: 0.45; font.pixelSize: ui.fs(10) }
                     Txt { ui: pane.ui; text: modelData[1]; opacity: 0.8; font.pixelSize: ui.fs(10) }
                 }
             }
@@ -220,7 +221,7 @@ Rectangle {
             ui: pane.ui
             Layout.fillWidth: true
             visible: pane.editing
-            text: "Ctrl+Enter keeps it as a new clip and puts it on the clipboard · Esc cancels"
+            text: Tr.maybe("Ctrl+Enter keeps it as a new clip and puts it on the clipboard · Esc cancels")
             wrapMode: Text.Wrap
             font.pixelSize: ui.fs(10)
             opacity: 0.55
@@ -231,7 +232,7 @@ Rectangle {
         ui: pane.ui
         anchors.centerIn: parent
         visible: pane.entry === null
-        text: "Nothing selected"
+        text: Tr.maybe("Nothing selected")
         opacity: 0.4
     }
 }

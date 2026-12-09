@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import "../js/Schema.js" as Schema
 import "../js/Util.js" as Util
 import "../controls"
+import "root:/i18n"
 
 // settings tab: one tab per group in Schema.js, rows underneath
 Item {
@@ -134,7 +135,7 @@ Item {
                     anchors.leftMargin: ui.px(10)
                     anchors.verticalCenter: parent.verticalCenter
                     visible: search.text === "" && !search.activeFocus
-                    text: "Search every setting"
+                    text: Tr.maybe("Search every setting")
                     font.pixelSize: ui.fs(11)
                     opacity: 0.4
                 }
@@ -206,7 +207,7 @@ Item {
                             ui: root.ui
                             anchors.centerIn: parent
                             anchors.verticalCenterOffset: -1
-                            text: modelData.title
+                            text: Tr.maybe(modelData.title)
                             opacity: parent.on ? 1.0 : (tabArea.containsMouse ? 0.8 : 0.5)
                             font.pixelSize: ui.fs(Schema.groups.length > 8 ? 11 : 12)
                             font.weight: parent.on ? Font.DemiBold : Font.Normal
@@ -282,7 +283,7 @@ Item {
                                 Layout.topMargin: rowBox.index > 0 ? ui.px(18) : ui.px(2)
                                 Layout.bottomMargin: ui.px(2)
                                 ui: root.ui
-                                text: rowBox.modelData.heading.toUpperCase()
+                                text: Tr.maybe(rowBox.modelData.heading).toUpperCase()
                                 font.pixelSize: ui.fs(10)
                                 font.weight: Font.DemiBold
                                 font.letterSpacing: 1.5

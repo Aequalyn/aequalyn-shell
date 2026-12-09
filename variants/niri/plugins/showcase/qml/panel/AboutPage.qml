@@ -56,7 +56,7 @@ Item {
             ui: root.ui
             Layout.alignment: Qt.AlignHCenter
             visible: root.version !== ""
-            text: "Version " + root.version
+            text: Tr.t("Version %1", [root.version])
             color: ui.accent
             font.pixelSize: ui.fs(11)
             font.letterSpacing: 1.5
@@ -91,7 +91,7 @@ Item {
                 id: moreText
                 ui: root.ui
                 anchors.centerIn: parent
-                text: "Check out my other plugins ↗"
+                text: Tr.maybe("Check out my other plugins ↗")
                 font.pixelSize: ui.fs(11)
             }
             MouseArea {

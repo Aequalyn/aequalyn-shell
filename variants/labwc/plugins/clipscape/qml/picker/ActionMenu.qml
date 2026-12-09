@@ -1,5 +1,6 @@
 import QtQuick
 import "../controls"
+import "root:/i18n"
 
 // What can be done with the selected clip: a short list, with the keys that do the same
 // thing without the menu. Up, Down and Enter, or the mouse; Esc closes it.
@@ -47,7 +48,7 @@ Rectangle {
         y: ui.px(8)
         width: parent.width - ui.px(24)
         height: ui.px(22)
-        text: menu.heading
+        text: Tr.maybe(menu.heading)
         elide: Text.ElideRight
         verticalAlignment: Text.AlignVCenter
         font.pixelSize: ui.fs(10)
@@ -78,7 +79,7 @@ Rectangle {
                 anchors.leftMargin: ui.px(10)
                 anchors.right: keysText.left
                 anchors.verticalCenter: parent.verticalCenter
-                text: modelData.label
+                text: Tr.maybe(modelData.label)
                 elide: Text.ElideRight
                 color: modelData.danger ? ui.bad : ui.fg
                 font.pixelSize: ui.fs(11)

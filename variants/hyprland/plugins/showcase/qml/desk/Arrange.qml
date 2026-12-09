@@ -277,9 +277,9 @@ Item {
                                     height: 26; width: nameText.implicitWidth + 18; radius: 13
                                     color: root.ui ? root.ui.panelColor : "black"
                                     Txt { id: nameText; ui: root.ui; anchors.centerIn: parent; font.pixelSize: 12
-                                          text: slot.w ? (Kinds.kindOf(slot.w.kind).label + " · " + Kinds.styleOf(slot.w).label
-                                                + (slot.w.screen === "*" ? " · on every screen" : "")
-                                                + (root.svc.lost(slot.w) ? " · " + slot.w.screen + " is unplugged" : "")) : "" }
+                                          text: slot.w ? (Tr.maybe(Kinds.kindOf(slot.w.kind).label) + " · " + Tr.maybe(Kinds.styleOf(slot.w).label)
+                                                + (slot.w.screen === "*" ? " · " + Tr.t("on every screen") : "")
+                                                + (root.svc.lost(slot.w) ? " · " + Tr.t("%1 is unplugged", [slot.w.screen]) : "")) : "" }
                                 }
                                 Btn { ui: root.ui; text: "Settings"; onClicked: root.openSettings() }
                                 Btn {
@@ -310,8 +310,8 @@ Item {
                             ui: root.ui
                             anchors.centerIn: parent
                             font.pixelSize: 13
-                            text: (win.info ? win.info.label : win.modelData.name) + (win.isMain ? "  ·  main screen" : "")
-                                  + "  ·  " + rows.count + (rows.count === 1 ? " widget" : " widgets")
+                            text: (win.info ? win.info.label : win.modelData.name) + (win.isMain ? "  ·  " + Tr.t("main screen") : "")
+                                  + "  ·  " + Tr.t(rows.count === 1 ? "%1 widget" : "%1 widgets", [rows.count])
                         }
                     }
 
@@ -320,7 +320,7 @@ Item {
                         visible: rows.count === 0 && root.ui !== null
                         ui: root.ui
                         anchors.centerIn: parent
-                        text: "No widgets on this screen. Add one from the bar at the top."
+                        text: Tr.maybe("No widgets on this screen. Add one from the bar at the top.")
                         font.pixelSize: 16
                         opacity: 0.8
                     }
@@ -343,7 +343,7 @@ Item {
                             Row {
                                 anchors.horizontalCenter: parent.horizontalCenter
                                 spacing: 6
-                                Txt { ui: root.ui; text: "Arrange"; font.pixelSize: 14; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
+                                Txt { ui: root.ui; text: Tr.maybe("Arrange"); font.pixelSize: 14; font.weight: Font.DemiBold; anchors.verticalCenter: parent.verticalCenter }
                                 Item { width: 8; height: 1 }
                                 Repeater {
                                     model: Kinds.list
@@ -361,8 +361,8 @@ Item {
                             Txt {
                                 ui: root.ui
                                 anchors.horizontalCenter: parent.horizontalCenter
-                                text: "Drag to move" + (root.manyScreens ? ", onto another screen too" : "") + "  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge"
-                                      + (root.manyScreens ? "  ·  S: next screen" : "") + "  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done"
+                                text: Tr.t(root.manyScreens ? "Drag to move, onto another screen too  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  S: next screen  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done"
+                                      : "Drag to move  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done")
                                 font.pixelSize: 11
                                 opacity: 0.6
                             }

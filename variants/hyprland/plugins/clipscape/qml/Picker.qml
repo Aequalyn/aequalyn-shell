@@ -7,6 +7,7 @@ import ".."
 import "picker"
 import "controls"
 import "root:/style/backdrop"
+import "root:/i18n"
 
 // Clipscape's picker on Super+Ctrl+V, opened through the service singleton. Drawn like
 // the Applications menu: over the shell's backdrop, on its frame, with its key chips.
@@ -208,7 +209,7 @@ Item {
                         Txt {
                             ui: root.ui
                             anchors.verticalCenter: parent.verticalCenter
-                            text: modelData[1]
+                            text: Tr.maybe(modelData[1])
                             color: root.theme ? root.theme.textMuted : root.ui.tint(0.5)
                             font.pixelSize: 10
                         }

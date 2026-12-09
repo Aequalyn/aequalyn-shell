@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import "../controls"
 import "../js/Kinds.js" as Kinds
 import "../js/Util.js" as Util
+import "root:/i18n"
 
 // The Widgets tab: what is on the desktop, a way to add more, and the settings of
 // the one you pick. Every widget keeps its own settings; the other tabs set how
@@ -54,13 +55,13 @@ ColumnLayout {
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 3
-            Txt { ui: root.ui; text: "On your desktop"; font.pixelSize: ui.fs(13); font.weight: Font.DemiBold }
+            Txt { ui: root.ui; text: Tr.maybe("On your desktop"); font.pixelSize: ui.fs(13); font.weight: Font.DemiBold }
             Txt {
                 ui: root.ui
                 Layout.fillWidth: true
                 wrapMode: Text.WordWrap
-                text: root.widgets.length === 0 ? "Nothing yet. Add a widget below."
-                    : root.widgets.length + " of " + Kinds.MAX_WIDGETS + ". Pick one to change it. Arrange lets you drag them on the desktop itself."
+                text: root.widgets.length === 0 ? Tr.t("Nothing yet. Add a widget below.")
+                    : Tr.t("%1 of %2. Pick one to change it. Arrange lets you drag them on the desktop itself.", [root.widgets.length, Kinds.MAX_WIDGETS])
                 font.pixelSize: ui.fs(10)
                 opacity: 0.55
             }
@@ -71,7 +72,7 @@ ColumnLayout {
     Flow {
         Layout.fillWidth: true
         spacing: ui.px(6)
-        Txt { ui: root.ui; text: "Add"; font.pixelSize: ui.fs(11); opacity: 0.6; height: ui.px(24); verticalAlignment: Text.AlignVCenter; rightPadding: ui.px(4) }
+        Txt { ui: root.ui; text: Tr.maybe("Add"); font.pixelSize: ui.fs(11); opacity: 0.6; height: ui.px(24); verticalAlignment: Text.AlignVCenter; rightPadding: ui.px(4) }
         Repeater {
             model: Kinds.list
             delegate: Btn {
@@ -123,11 +124,11 @@ ColumnLayout {
                         ui: root.ui
                         Layout.fillWidth: true
                         elide: Text.ElideRight
-                        text: row.kind.label + " · " + Kinds.styleOf(row.modelData).label + (row.modelData.caption ? " · " + row.modelData.caption : "")
+                        text: Tr.maybe(row.kind.label) + " · " + Tr.maybe(Kinds.styleOf(row.modelData).label) + (row.modelData.caption ? " · " + row.modelData.caption : "")
                         font.pixelSize: ui.fs(12)
                         font.weight: Font.DemiBold
                     }
-                    Txt { ui: root.ui; Layout.fillWidth: true; elide: Text.ElideRight; text: root.where(row.modelData); font.pixelSize: ui.fs(10); opacity: 0.55 }
+                    Txt { ui: root.ui; Layout.fillWidth: true; elide: Text.ElideRight; text: Tr.maybe(root.where(row.modelData)); font.pixelSize: ui.fs(10); opacity: 0.55 }
                 }
                 Btn { ui: root.ui; text: "↑"; implicitWidth: ui.px(26); enabled: row.index < root.widgets.length - 1; onClicked: root.svc.moveWidget(row.modelData.id, 1) }
                 Btn { ui: root.ui; text: "↓"; implicitWidth: ui.px(26); enabled: row.index > 0; onClicked: root.svc.moveWidget(row.modelData.id, -1) }
@@ -144,7 +145,7 @@ ColumnLayout {
         Layout.fillWidth: true
         Layout.topMargin: ui.px(12)
         ui: root.ui
-        text: root.pickedKind ? (root.pickedKind.label + " settings").toUpperCase() : ""
+        text: root.pickedKind ? Tr.t("Settings for %1", [Tr.maybe(root.pickedKind.label)]).toUpperCase() : ""
         font.pixelSize: ui.fs(10)
         font.weight: Font.DemiBold
         font.letterSpacing: 1.5
@@ -167,7 +168,7 @@ ColumnLayout {
                 Layout.fillWidth: true
                 Layout.topMargin: ui.px(14)
                 ui: root.ui
-                text: (box.modelData.section || "").toUpperCase()
+                text: Tr.maybe(box.modelData.section || "").toUpperCase()
                 font.pixelSize: ui.fs(9)
                 font.weight: Font.DemiBold
                 font.letterSpacing: 1.4

@@ -321,7 +321,7 @@ Item {
         Txt {
             ui: view.ui
             Layout.fillWidth: true
-            text: "\u{F014C}  Clipboard"
+            text: Tr.maybe("\u{F014C}  Clipboard")
             color: ui.accent
             font.pixelSize: ui.fs(14)
             font.bold: true
@@ -347,7 +347,7 @@ Item {
                 anchors.rightMargin: ui.px(8)
                 anchors.verticalCenter: parent.verticalCenter
                 text: view.query !== "" ? view.query
-                    : (view.wide ? "Type to search · is:pinned  type:link  app:firefox" : "Type to search")
+                    : Tr.maybe(view.wide ? "Type to search · is:pinned  type:link  app:firefox" : "Type to search")
                 opacity: view.query !== "" ? 1 : 0.4
                 elide: view.query !== "" ? Text.ElideLeft : Text.ElideRight
                 font.pixelSize: ui.fs(15)
@@ -370,7 +370,7 @@ Item {
                     ui: view.ui
                     anchors.verticalCenter: parent.verticalCenter
                     visible: view.marks.length > 0
-                    text: view.marks.length + " marked"
+                    text: Tr.t("%1 marked", [view.marks.length])
                     color: ui.accent
                     font.pixelSize: ui.fs(10)
                     font.weight: Font.DemiBold
@@ -387,7 +387,7 @@ Item {
                         id: recText
                         ui: view.ui
                         anchors.centerIn: parent
-                        text: view.svc && view.svc.paused ? "󰏤 Paused" : "Recording"
+                        text: Tr.maybe(view.svc && view.svc.paused ? "󰏤 Paused" : "Recording")
                         color: view.svc && view.svc.paused ? ui.warn : ui.fg
                         opacity: view.svc && view.svc.paused ? 1 : 0.6
                         font.pixelSize: ui.fs(9)
@@ -426,7 +426,7 @@ Item {
         // how many there are, as the Applications menu says it
         Txt {
             ui: view.ui
-            text: view.rows.length + (view.rows.length === 1 ? " clip" : " clips")
+            text: Tr.t(view.rows.length === 1 ? "%1 clip" : "%1 clips", [view.rows.length])
             opacity: 0.5
             font.pixelSize: ui.fs(11)
         }
@@ -489,9 +489,9 @@ Item {
                         horizontalAlignment: Text.AlignHCenter
                         wrapMode: Text.Wrap
                         opacity: 0.6
-                        text: !view.store || !view.store.ready ? "Reading the history…"
+                        text: !view.store || !view.store.ready ? Tr.t("Reading the history…")
                             : view.store.clips.length === 0
-                              ? (view.svc.paused ? "Recording is paused. Click Paused to start again." : "Nothing copied yet. Copy something and it shows up here.")
+                              ? Tr.t(view.svc.paused ? "Recording is paused. Click Paused to start again." : "Nothing copied yet. Copy something and it shows up here.")
                               : (view.query !== "" ? Tr.t("Nothing matches “%1”.", [view.query]) : Tr.t("Nothing here in %1.", [Tr.maybe((Clips.FILTERS.find(f => f.key === view.filter) || { label: "this filter" }).label)]))
                     }
                 }
@@ -531,7 +531,7 @@ Item {
             anchors.fill: parent
             anchors.margins: ui.px(12)
             spacing: ui.px(8)
-            Txt { ui: view.ui; text: "A name for this pinned clip (Enter keeps it, Esc cancels)"; font.pixelSize: ui.fs(10); opacity: 0.6; width: parent.width; elide: Text.ElideRight }
+            Txt { ui: view.ui; text: Tr.maybe("A name for this pinned clip (Enter keeps it, Esc cancels)"); font.pixelSize: ui.fs(10); opacity: 0.6; width: parent.width; elide: Text.ElideRight }
             Rectangle {
                 width: parent.width
                 height: ui.px(28)
@@ -568,7 +568,7 @@ Item {
             Txt {
                 ui: view.ui
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "Clear the history? Pinned clips stay."
+                text: Tr.maybe("Clear the history? Pinned clips stay.")
                 font.pixelSize: ui.fs(12)
                 font.weight: Font.DemiBold
             }

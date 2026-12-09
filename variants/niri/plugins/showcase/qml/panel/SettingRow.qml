@@ -106,7 +106,7 @@ Item {
                 Txt {
                     ui: root.ui
                     Layout.fillWidth: true
-                    text: root.label
+                    text: Tr.maybe(root.label)
                     font.pixelSize: ui.fs(13)
                     font.weight: Font.DemiBold
                 }
@@ -114,7 +114,7 @@ Item {
                     ui: root.ui
                     Layout.fillWidth: true
                     visible: root.fullHint !== ""
-                    text: root.fullHint
+                    text: Tr.maybe(root.fullHint)
                     font.pixelSize: ui.fs(10)
                     opacity: 0.55
                     wrapMode: Text.Wrap
@@ -130,7 +130,7 @@ Item {
                     ui: root.ui
                     Layout.minimumWidth: ui.px(38)
                     horizontalAlignment: Text.AlignHCenter
-                    text: root.show(root.current)
+                    text: Tr.maybe(root.show(root.current))
                     font.pixelSize: ui.fs(12)
                     font.weight: Font.DemiBold
                 }
@@ -213,7 +213,7 @@ Item {
                         width: parent.width - ui.px(12)
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
-                        text: root.labelFor(modelData)
+                        text: Tr.maybe(root.labelFor(modelData))
                         font.pixelSize: ui.fs(10)
                         font.weight: tile.on ? Font.DemiBold : Font.Normal
                         opacity: tile.on ? 1.0 : 0.75
@@ -289,7 +289,7 @@ Item {
                         width: parent.width - ui.px(8)
                         horizontalAlignment: Text.AlignHCenter
                         elide: Text.ElideRight
-                        text: root.labelFor(modelData)
+                        text: Tr.maybe(root.labelFor(modelData))
                         font.pixelSize: ui.fs(10)
                         font.weight: stile.on ? Font.DemiBold : Font.Normal
                         opacity: stile.on ? 1.0 : 0.75
@@ -344,7 +344,7 @@ Item {
                                 }
                                 Txt {
                                     ui: root.ui
-                                    text: modelData.label
+                                    text: Tr.maybe(modelData.label)
                                     color: tg.on ? ui.accentText : ui.fg
                                     font.pixelSize: ui.fs(11)
                                     font.weight: tg.on ? Font.DemiBold : Font.Normal
@@ -427,7 +427,7 @@ Item {
                         }
                     }
                 }
-                Txt { ui: root.ui; text: "hex"; font.pixelSize: ui.fs(10); opacity: 0.45 }
+                Txt { ui: root.ui; text: Tr.maybe("hex"); font.pixelSize: ui.fs(10); opacity: 0.45 }
             }
         }
 
@@ -462,7 +462,7 @@ Item {
                             width: parent.width - ui.px(8)
                             horizontalAlignment: Text.AlignHCenter
                             elide: Text.ElideRight
-                            text: root.labelFor(modelData)
+                            text: Tr.maybe(root.labelFor(modelData))
                             color: parent.on ? ui.accentText : ui.fg
                             font.pixelSize: ui.fs(11)
                             font.weight: parent.on ? Font.DemiBold : Font.Normal
@@ -589,7 +589,7 @@ Item {
                     anchors.leftMargin: ui.px(10)
                     anchors.verticalCenter: parent.verticalCenter
                     visible: fontSearch.text === "" && !fontSearch.activeFocus
-                    text: "Search the fonts on your computer"
+                    text: Tr.maybe("Search the fonts on your computer")
                     font.pixelSize: ui.fs(11)
                     opacity: 0.4
                 }

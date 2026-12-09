@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../js/Schema.js" as Schema
 import "../controls"
+import "root:/i18n"
 
 // The Settings tab:
 //   * a search box that looks through every setting;
@@ -159,7 +160,7 @@ Item {
                     width: parent.width
                     elide: Text.ElideRight
                     visible: searchBox.text === "" && !searchBox.activeFocus
-                    text: "Search settings…"
+                    text: Tr.maybe("Search settings…")
                     opacity: 0.4
                 }
             }
@@ -241,7 +242,7 @@ Item {
                             ui: root.ui
                             anchors.centerIn: parent
                             anchors.verticalCenterOffset: -1
-                            text: modelData.title
+                            text: Tr.maybe(modelData.title)
                             opacity: root.searching ? 0.3 : (parent.on ? 1.0 : (tabArea.containsMouse ? 0.8 : 0.5))
                             font.pixelSize: ui.fs(12)
                             font.weight: parent.on ? Font.DemiBold : Font.Normal
@@ -298,7 +299,7 @@ Item {
                         visible: root.rows.length === 0
                         Layout.topMargin: ui.px(14)
                         Layout.bottomMargin: ui.px(14)
-                        text: "No setting matches that."
+                        text: Tr.maybe("No setting matches that.")
                         opacity: 0.5
                     }
 
@@ -318,7 +319,7 @@ Item {
                                 ui: root.ui
                                 visible: modelData.head !== ""
                                 Layout.topMargin: ui.px(12)
-                                text: modelData.head.toUpperCase()
+                                text: Tr.maybe(modelData.head).toUpperCase()
                                 font.pixelSize: ui.fs(9)
                                 font.letterSpacing: 1
                                 font.weight: Font.DemiBold
@@ -373,13 +374,13 @@ Item {
                             spacing: ui.px(6)
                             Txt {
                                 ui: root.ui
-                                text: "Clear clipboard cache"
+                                text: Tr.maybe("Clear clipboard cache")
                                 font.pixelSize: ui.fs(11)
                                 font.weight: Font.DemiBold
                             }
                             Txt {
                                 ui: root.ui
-                                text: root.confirmClear
+                                text: Tr.maybe(root.confirmClear)
                                     ? "Click again to delete every saved clip, including pinned ones."
                                     : "Deletes every saved clip, including pinned ones. The current clipboard is left alone."
                                 font.pixelSize: ui.fs(9)
@@ -391,7 +392,7 @@ Item {
                             Btn {
                                 ui: root.ui
                                 kind: "danger"
-                                text: root.confirmClear ? "Confirm clear" : "Clear history"
+                                text: Tr.maybe(root.confirmClear) ? "Confirm clear" : "Clear history"
                                 onClicked: {
                                     if (!root.confirmClear) {
                                         root.confirmClear = true

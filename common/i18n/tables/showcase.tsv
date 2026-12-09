@@ -423,3 +423,30 @@ Search every setting	Caută orice setare	Elke instelling zoeken	Chercher n'impor
 Changed only	Doar cele schimbate	Alleen gewijzigd	Modifiés seulement	Solo los cambiados
 Popped out, the window manager sizes the window.	Desprins, managerul de ferestre dimensionează fereastra.	Losgemaakt bepaalt de vensterbeheerder de grootte.	Détaché, le gestionnaire de fenêtres dimensionne la fenêtre.	Separado, el gestor de ventanas da tamaño a la ventana.
 Arrange on the desktop	Aranjează pe desktop	Schikken op het bureaublad	Disposer sur le bureau	Organizar en el escritorio
+
+# Clipscape, Showcase and Altscape: texts with a count or a name
+%1 marked	%1 marcate	%1 gemarkeerd	%1 marqués	%1 marcados
+%1 pinned	%1 fixate	%1 vastgezet	%1 épinglés	%1 fijados
+%1 setting differs from the defaults	%1 setare diferă de valorile implicite	%1 instelling wijkt af van de standaard	%1 réglage diffère des valeurs par défaut	%1 ajuste difiere de los predeterminados
+%1 settings differ from the defaults	%1 setări diferă de valorile implicite	%1 instellingen wijken af van de standaard	%1 réglages diffèrent des valeurs par défaut	%1 ajustes difieren de los predeterminados
+1 setting changed	1 setare schimbată	1 instelling gewijzigd	1 réglage modifié	1 ajuste cambiado
+%1 settings changed	%1 setări schimbate	%1 instellingen gewijzigd	%1 réglages modifiés	%1 ajustes cambiados
+Version %1	Versiunea %1	Versie %1	Version %1	Versión %1
+%1 widget	%1 widget	%1 widget	%1 widget	%1 widget
+%1 widgets	%1 widgeturi	%1 widgets	%1 widgets	%1 widgets
+%1 widget on the desktop	%1 widget pe desktop	%1 widget op het bureaublad	%1 widget sur le bureau	%1 widget en el escritorio
+%1 widgets on the desktop	%1 widgeturi pe desktop	%1 widgets op het bureaublad	%1 widgets sur le bureau	%1 widgets en el escritorio
+%1 is unplugged	%1 e deconectat	%1 is losgekoppeld	%1 est débranché	%1 está desconectada
+on every screen	pe fiecare ecran	op elk scherm	sur chaque écran	en cada pantalla
+main screen	ecranul principal	hoofdscherm	écran principal	pantalla principal
+Drag to move, onto another screen too  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  S: next screen  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Trage ca să muți, și pe alt ecran  ·  colțul redimensionează  ·  Shift: fără grilă  ·  săgețile ajustează  ·  S: ecranul următor  ·  D duplică  ·  Delete elimină  ·  dublu clic pentru setări  ·  Esc gata	Sleep om te verplaatsen, ook naar een ander scherm  ·  de hoek verandert de grootte  ·  Shift: geen raster  ·  pijlen schuiven  ·  S: volgend scherm  ·  D dupliceert  ·  Delete verwijdert  ·  dubbelklik voor instellingen  ·  Esc klaar	Glissez pour déplacer, aussi vers un autre écran  ·  le coin redimensionne  ·  Maj : sans grille  ·  les flèches ajustent  ·  S : écran suivant  ·  D duplique  ·  Suppr retire  ·  double-clic pour les réglages  ·  Échap terminé	Arrastra para mover, también a otra pantalla  ·  la esquina cambia el tamaño  ·  Mayús: sin cuadrícula  ·  las flechas ajustan  ·  S: siguiente pantalla  ·  D duplica  ·  Supr quita  ·  doble clic para ajustes  ·  Esc listo
+Drag to move  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Trage ca să muți  ·  colțul redimensionează  ·  Shift: fără grilă  ·  săgețile ajustează  ·  D duplică  ·  Delete elimină  ·  dublu clic pentru setări  ·  Esc gata	Sleep om te verplaatsen  ·  de hoek verandert de grootte  ·  Shift: geen raster  ·  pijlen schuiven  ·  D dupliceert  ·  Delete verwijdert  ·  dubbelklik voor instellingen  ·  Esc klaar	Glissez pour déplacer  ·  le coin redimensionne  ·  Maj : sans grille  ·  les flèches ajustent  ·  D duplique  ·  Suppr retire  ·  double-clic pour les réglages  ·  Échap terminé	Arrastra para mover  ·  la esquina cambia el tamaño  ·  Mayús: sin cuadrícula  ·  las flechas ajustan  ·  D duplica  ·  Supr quita  ·  doble clic para ajustes  ·  Esc listo
+%1 of %2 used	%1 din %2 folosite	%1 van %2 gebruikt	%1 sur %2 utilisés	%1 de %2 usados
+Look %1	Aspectul %1	Look %1	Style %1	Estilo %1
+%1 of %2. Pick one to change it. Arrange lets you drag them on the desktop itself.	%1 din %2. Alege unul ca să-l schimbi. Aranjează te lasă să le tragi chiar pe desktop.	%1 van %2. Kies er een om hem te wijzigen. Met Schikken sleep je ze op het bureaublad zelf.	%1 sur %2. Choisissez-en un pour le modifier. Disposer permet de les glisser sur le bureau même.	%1 de %2. Elige uno para cambiarlo. Organizar te deja arrastrarlos en el propio escritorio.
+%1 window	%1 fereastră	%1 venster	%1 fenêtre	%1 ventana
+%1 windows	%1 ferestre	%1 vensters	%1 fenêtres	%1 ventanas
+click one to switch	apasă pe una ca să comuți	klik er een om te wisselen	cliquez-en une pour basculer	haz clic en una para cambiar
+hex, like #ff6a1f	hex, ca #ff6a1f	hex, zoals #ff6a1f	hex, comme #ff6a1f	hex, como #ff6a1f
+recording	se înregistrează	bezig met opnemen	enregistrement	grabando
+Settings for %1	Setări pentru %1	Instellingen voor %1	Réglages de %1	Ajustes de %1

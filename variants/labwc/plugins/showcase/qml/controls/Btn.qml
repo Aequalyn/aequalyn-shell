@@ -1,4 +1,5 @@
 import QtQuick
+import "root:/i18n"
 
 // kind: primary | normal | danger
 Rectangle {
@@ -29,7 +30,7 @@ Rectangle {
         id: label
         ui: root.ui
         anchors.centerIn: parent
-        text: root.text
+        text: Tr.maybe(root.text)
         color: root.primary ? ui.accentText : (root.danger ? ui.bad : ui.fg)
         font.pixelSize: ui.fs(11)
         font.weight: root.primary ? Font.DemiBold : Font.Normal

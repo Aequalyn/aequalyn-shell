@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../controls"
 import "../js/Schema.js" as Schema
+import "root:/i18n"
 
 // "Your looks": twenty places to keep the desktop as it is now and bring it back later.
 // Empty places stay out of the way until "Show all" is on
@@ -29,15 +30,15 @@ ColumnLayout {
     Timer { id: savedTimer; interval: 1400; onTriggered: root.justSaved = -1 }
 
     function describe(look) {
-        if (!look) return "Empty"
+        if (!look) return Tr.t("Empty")
         const parts = []
         const n = look.widgets ? look.widgets.length : 0
-        parts.push(n + (n === 1 ? " widget" : " widgets"))
+        parts.push(Tr.t(n === 1 ? "%1 widget" : "%1 widgets", [n]))
         // what the cards are, in the same words as the settings
         function named(key, value, skip) {
             if (value === undefined || skip.indexOf(value) !== -1) return
             const it = Schema.itemFor(key)
-            if (it && it.labels && it.labels[value]) parts.push(it.labels[value].toLowerCase())
+            if (it && it.labels && it.labels[value]) parts.push(Tr.maybe(it.labels[value]).toLowerCase())
         }
         named("frame", look.frame, [])
         if (look.frame !== "none") {
@@ -48,12 +49,12 @@ ColumnLayout {
         return parts.join(" \u00b7 ")
     }
 
-    Txt { ui: root.ui; text: root.label; font.pixelSize: ui.fs(12); font.weight: Font.DemiBold }
+    Txt { ui: root.ui; text: Tr.maybe(root.label); font.pixelSize: ui.fs(12); font.weight: Font.DemiBold }
     Txt {
         ui: root.ui
         Layout.fillWidth: true
         visible: root.hint !== ""
-        text: root.hint
+        text: Tr.maybe(root.hint)
         wrapMode: Text.WordWrap
         font.pixelSize: ui.fs(10)
         opacity: 0.55
@@ -75,7 +76,7 @@ ColumnLayout {
         Txt {
             ui: root.ui
             Layout.fillWidth: true
-            text: root.used + " of " + Schema.LOOK_SLOTS + " used"
+            text: Tr.t("%1 of %2 used", [root.used, Schema.LOOK_SLOTS])
             font.pixelSize: ui.fs(10)
             opacity: 0.55
         }
@@ -111,13 +112,13 @@ ColumnLayout {
                     spacing: ui.px(6)
                     RowLayout {
                         Layout.fillWidth: true
-                        Txt { ui: root.ui; text: "Look " + (card.index + 1); font.pixelSize: ui.fs(11); font.weight: Font.DemiBold }
+                        Txt { ui: root.ui; text: Tr.t("Look %1", [card.index + 1]); font.pixelSize: ui.fs(11); font.weight: Font.DemiBold }
                         Txt {
                             ui: root.ui
                             Layout.fillWidth: true
                             horizontalAlignment: Text.AlignRight
                             elide: Text.ElideRight
-                            text: root.justSaved === card.index ? "Saved" : root.describe(card.look)
+                            text: Tr.maybe(root.justSaved === card.index ? "Saved" : root.describe(card.look))
                             font.pixelSize: ui.fs(10)
                             opacity: card.look ? 0.7 : 0.4
                         }

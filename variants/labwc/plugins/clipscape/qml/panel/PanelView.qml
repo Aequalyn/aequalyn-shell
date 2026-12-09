@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../controls"
 import "../picker"
+import "root:/i18n"
 
 // the whole panel: header, two tabs (Clips and Settings), content, footer.
 // used by both the docked popup and the popped out window
@@ -80,10 +81,10 @@ Item {
                         opacity: 0.6
                         elide: Text.ElideRight
                         text: {
-                            if (!view.svc) return "Starting…"
+                            if (!view.svc) return Tr.t("Starting…")
                             const n = view.svc.count, p = view.svc.clips.pinnedCount
-                            return n + (n === 1 ? " clip" : " clips") + (p > 0 ? "  ·  " + p + " pinned" : "")
-                                + "  ·  " + (view.svc.paused ? "paused" : "recording")
+                            return Tr.t(n === 1 ? "%1 clip" : "%1 clips", [n]) + (p > 0 ? "  ·  " + Tr.t("%1 pinned", [p]) : "")
+                                + "  ·  " + Tr.t(view.svc.paused ? "paused" : "recording")
                         }
                     }
                 }
@@ -147,7 +148,7 @@ Item {
                             ui: view.ui
                             anchors.centerIn: parent
                             anchors.verticalCenterOffset: -1
-                            text: modelData.label
+                            text: Tr.maybe(modelData.label)
                             font.pixelSize: ui.fs(12)
                             font.weight: tab.on ? Font.DemiBold : Font.Normal
                             opacity: tab.on ? 1 : (tabArea.containsMouse ? 0.8 : 0.5)
@@ -215,7 +216,7 @@ Item {
                 color: ui.tint(0.08)
                 Txt { id: escLabel; ui: view.ui; anchors.centerIn: parent; text: "Esc"; font.pixelSize: ui.fs(10); opacity: 0.75 }
             }
-            Txt { ui: view.ui; text: "close"; font.pixelSize: ui.fs(10); opacity: 0.45 }
+            Txt { ui: view.ui; text: Tr.maybe("close"); font.pixelSize: ui.fs(10); opacity: 0.45 }
 
             Txt {
                 ui: view.ui
@@ -224,11 +225,11 @@ Item {
                 font.pixelSize: ui.fs(10)
                 opacity: 0.45
                 text: ui.tabName === "settings"
-                    ? (settingsView.changed === 0 ? "All settings are at their defaults"
-                       : settingsView.changed + (settingsView.changed === 1 ? " setting differs" : " settings differ") + " from the defaults")
+                    ? (settingsView.changed === 0 ? Tr.t("All settings are at their defaults")
+                       : Tr.t(settingsView.changed === 1 ? "%1 setting differs from the defaults" : "%1 settings differ from the defaults", [settingsView.changed]))
                     : clipView.shortHints
             }
-            Txt { ui: view.ui; visible: ui.tabName === "settings"; text: "Changes apply instantly"; font.pixelSize: ui.fs(10); opacity: 0.45 }
+            Txt { ui: view.ui; visible: ui.tabName === "settings"; text: Tr.maybe("Changes apply instantly"); font.pixelSize: ui.fs(10); opacity: 0.45 }
         }
     }
 }
