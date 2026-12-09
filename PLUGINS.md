@@ -274,8 +274,10 @@ CcPage {
   processes only while they matter.
 - Languages. A built-in plugin's texts go through `Tr` and the tables (README,
   "Languages"). A Store plugin's are its own: Aequalyn translates nothing of it, not its
-  name or description in the Store, nor its windows. To speak more languages, read
-  `Tr.lang` (`import "root:/i18n"`: `en`, `ro`, `nl`, `fr`, `es`) and show your own texts.
+  name or description in the Store, nor its windows, nor the shell's parts it is built
+  with (`CcButton`, `CcRow`, `KitPanel`... keep its words as written). To speak more
+  languages, Aequalyn's or any others, read `Tr.lang` (`import "root:/i18n"`: `en`, `ro`,
+  `nl`, `fr`, `es`) and show your own texts; they stay inside your plugin.
 
 ## Checklist
 
