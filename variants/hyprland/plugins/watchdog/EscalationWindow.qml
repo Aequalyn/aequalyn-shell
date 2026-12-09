@@ -153,7 +153,7 @@ Scope {
                     spacing: 9
 
                     Text {
-                        text: "󰌾  " + (root.request && root.request.allowed
+                        text: "󰌾  " + Tr.t(root.request && root.request.allowed
                                        ? "Plugin runs as root" : "Plugin asks for root")
                         color: root.theme.accentPrimary
                         font.pixelSize: 14
@@ -288,7 +288,7 @@ Scope {
                             id: countdownLabel
                             Layout.fillWidth: true
                             text: root.request
-                                  ? "Denied automatically in " + root.secondsLeft + " s"
+                                  ? Tr.t("Denied automatically in %1 s", [root.secondsLeft])
                                   : ""
                             color: root.theme.textMuted
                             font.pixelSize: 11
