@@ -128,7 +128,9 @@ The gate is the only door, and it has three locks on it, in this order:
 3. **Asked.** The supervisor calls the shell, which opens the escalation
    window (`plugins/watchdog/EscalationWindow.qml`): the plugin's name and
    version, the action, and the exact command about to run as root -- with
-   the password field that feeds it. The password goes to
+   the password field that feeds it, typed in straight away: while the window
+   is open, the Control Center and the other panels that hold the keyboard let
+   go of it (`AequalynSettings.askingRoot`). The password goes to
    `aequalyn-watchdog decide` on a pipe (never argv, never a log line), and
    from there over the uid-checked socket to the supervisor, which runs
    `sudo -S -- <the declared argv>` with the password on stdin. No answer in
