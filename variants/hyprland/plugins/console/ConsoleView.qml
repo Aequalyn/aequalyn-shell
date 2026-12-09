@@ -551,8 +551,8 @@ FocusScope {
                             Text { text: Tr.maybe(row.app ? (row.app.name || row.app.class) : row.game ? row.game.name : "Free")
                                    color: row.app || row.game ? view.c_text : view.c_muted
                                    font.family: view.font; font.pixelSize: 22 }
-                            Text { text: row.app || row.game ? view.btn("select") + "  show it      " + view.btn("close") + "  close it"
-                                                  : "Start a game from Games or Launchers: it plays here"
+                            Text { text: row.app || row.game ? Tr.t("%1  show it      %2  close it", [view.btn("select"), view.btn("close")])
+                                                  : Tr.maybe("Start a game from Games or Launchers: it plays here")
                                    color: view.c_muted; font.family: view.font; font.pixelSize: 14 }
                         }
                     }

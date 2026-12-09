@@ -39,3 +39,14 @@ Off: the apps show where the games do	Oprit: aplicațiile apar unde apar jocuril
 Back to the game	Înapoi la joc	Terug naar de game	Retour au jeu	Volver al juego
 Console	Consolă	Console	Console	Consola
 Keyboard	Tastatură	Toetsenbord	Clavier	Teclado
+# the gaming console and its on-screen keyboard
+Closing the game	Se închide jocul	Bezig met sluiten van de game	Fermeture du jeu	Cerrando el juego
+%1  show it      %2  close it	%1  arată-l      %2  închide-l	%1  tonen      %2  sluiten	%1  l'afficher      %2  le fermer	%1  mostrarlo      %2  cerrarlo
+Log out? %1 again within a few seconds to log out	Deconectare? %1 din nou în câteva secunde pentru a te deconecta	Afmelden? Binnen een paar seconden nog eens %1 om af te melden	Se déconnecter ? %1 à nouveau dans quelques secondes pour se déconnecter	¿Cerrar sesión? %1 otra vez en unos segundos para cerrar sesión
+Restart? %1 again within a few seconds to restart	Repornire? %1 din nou în câteva secunde pentru a reporni	Herstarten? Binnen een paar seconden nog eens %1 om te herstarten	Redémarrer ? %1 à nouveau dans quelques secondes pour redémarrer	¿Reiniciar? %1 otra vez en unos segundos para reiniciar
+Shut down? %1 again within a few seconds to shut down	Oprire? %1 din nou în câteva secunde pentru a opri	Afsluiten? Binnen een paar seconden nog eens %1 om af te sluiten	Éteindre ? %1 à nouveau dans quelques secondes pour éteindre	¿Apagar? %1 otra vez en unos segundos para apagar
+Shift	Shift	Shift	Maj	Mayús
+space	spațiu	spatie	espace	espacio
+Five apps are open: close one first (Playing, then X on it)	Sunt deschise cinci aplicații: închide întâi una (Se joacă, apoi X pe ea)	Er zijn vijf apps open: sluit er eerst een (Speelt, dan X erop)	Cinq applications sont ouvertes : fermez-en d'abord une (En cours, puis X dessus)	Hay cinco aplicaciones abiertas: cierra antes una (Jugando, luego X sobre ella)
+%1 did not start	%1 nu a pornit	%1 is niet gestart	%1 n'a pas démarré	%1 no se ha iniciado
+The game did not start	Jocul nu a pornit	De game is niet gestart	Le jeu n'a pas démarré	El juego no se ha iniciado

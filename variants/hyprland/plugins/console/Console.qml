@@ -270,9 +270,9 @@ Scope {
                 "elif command -v alacritty >/dev/null 2>&1; then exec alacritty --class aequalyn-console-terminal; " +
                 "elif command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec; fi"] },
         { icon: "\u{F030C}", name: "On-screen keyboard", about: "To type without a keyboard (Y on the controller)", run: ["qs", "ipc", "call", "osk", "toggle"] },
-        { icon: "\u{F0343}", name: "Log out", confirm: true,        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
-        { icon: "\u{F0709}", name: "Restart", confirm: true,        about: "",                                 run: ["systemctl", "reboot"] },
-        { icon: "\u{F0425}", name: "Shut down", confirm: true,      about: "",                                 run: ["systemctl", "poweroff"] }
+        { icon: "\u{F0343}", name: "Log out", confirm: "Log out? %1 again within a few seconds to log out",        about: "Back to the login screen, to pick the desktop", run: ["sh", "-c", "command -v aequalyn-logout >/dev/null && exec aequalyn-logout; aequalyn-compositor --stop"] },
+        { icon: "\u{F0709}", name: "Restart", confirm: "Restart? %1 again within a few seconds to restart",        about: "",                                 run: ["systemctl", "reboot"] },
+        { icon: "\u{F0425}", name: "Shut down", confirm: "Shut down? %1 again within a few seconds to shut down",      about: "",                                 run: ["systemctl", "poweroff"] }
     ]
 
     function show() {
@@ -543,7 +543,8 @@ Scope {
     }
     function closeSlot(slot) {
         Quickshell.execDetached(["python3", root.gameBin, "close", slot])
-        say("Closing " + ((root.slots[slot] || {}).name || "the game"))
+        const name = (root.slots[slot] || {}).name
+        say(name ? Tr.t("Closing %1", [name]) : Tr.t("Closing the game"))
         refreshLater.restart()
     }
     // Log out, Restart and Shut down: asked again first. A press that was not meant for the
@@ -555,7 +556,7 @@ Scope {
         if (s.confirm && root.confirming !== s.name) {
             root.confirming = s.name
             confirmTimer.restart()
-            say(s.name + "? " + (root.pad ? "A" : "Enter") + " again within a few seconds to " + s.name.toLowerCase())
+            say(Tr.t(s.confirm, [root.pad ? "A" : "Enter"]))
             return
         }
         root.confirming = ""
@@ -700,6 +701,8 @@ Scope {
         function refresh(): void { root.refresh() }
         // a word at the foot of the console (aequalyn-game: a game that did not start)
         function say(text: string): void { root.say(text) }
+        // the same with a name put in for %1, in the language of the shell (a game that did not start)
+        function sayAbout(text: string, name: string): void { root.say(Tr.t(text, [name])) }
     }
 
     PanelWindow {
