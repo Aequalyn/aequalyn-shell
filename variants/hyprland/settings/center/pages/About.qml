@@ -60,7 +60,7 @@ CcPage {
         CcRow {
             icon: "\u{F06B0}"
             title: "Version"
-            sub: page.u ? "System " + (page.u.systemCommit || "…") + "  ·  shell " + (page.u.shellCommit || "…") : ""
+            sub: page.u ? Tr.t("System %1  ·  shell %2", [page.u.systemCommit || "…", page.u.shellCommit || "…"]) : ""
             action: "Updates"
             onActivated: Cc.go("updates")
         }
@@ -87,7 +87,7 @@ CcPage {
                 page.status = "Login screens installed. Choose one in Look › Login screen."
                 AequalynSettings.lockscreensMarker.reload()
             } else {
-                page.status = "Install failed (exit " + code + ")."
+                page.status = Tr.t("Install failed (exit %1).", [code])
             }
         }
     }

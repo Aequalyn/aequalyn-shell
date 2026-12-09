@@ -13,7 +13,7 @@ CcPage {
     title: "Wi-Fi"
     sub: !WifiService.available ? "No Wi-Fi adapter was found."
         : !WifiService.wifiEnabled ? "Wi-Fi is off."
-        : WifiService.connectedName !== "" ? "Connected to " + WifiService.connectedName + "."
+        : WifiService.connectedName !== "" ? Tr.t("Connected to %1.", [WifiService.connectedName])
         : "Not connected."
     actions: [
         CcButton {
@@ -143,9 +143,9 @@ CcPage {
         }
         CcNote {
             text: (page.selectedNetwork ? WifiService.securityText(page.selectedNetwork.security) : "")
-                + "  ·  " + (page.selectedNetwork && page.strength(page.selectedNetwork) >= 66 ? "strong"
-                : page.selectedNetwork && page.strength(page.selectedNetwork) >= 33 ? "good" : "weak")
-                + " signal" + (page.selectedNetwork && page.selectedNetwork.connected ? "  ·  connected" : "")
+                + "  ·  " + Tr.t(page.selectedNetwork && page.strength(page.selectedNetwork) >= 66 ? "strong signal"
+                : page.selectedNetwork && page.strength(page.selectedNetwork) >= 33 ? "good signal" : "weak signal")
+                + (page.selectedNetwork && page.selectedNetwork.connected ? "  ·  " + Tr.t("connected") : "")
         }
         CcField {
             id: detailIdentity
@@ -204,7 +204,7 @@ CcPage {
         }
         CcNote {
             visible: WifiService.revealedPassword !== ""
-            text: "Saved password: " + WifiService.revealedPassword
+            text: Tr.t("Saved password: %1", [WifiService.revealedPassword])
         }
 
         RowLayout {
@@ -271,7 +271,7 @@ CcPage {
             width: parent.width - 32
             spacing: 10
             Text {
-                text: Tr.maybe((page.askingEnterprise ? "Sign in to “" : "The password for “") + page.askingFor + "”")
+                text: Tr.t(page.askingEnterprise ? "Sign in to “%1”" : "The password for “%1”", [page.askingFor])
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
                 font.pixelSize: 14
@@ -431,9 +431,9 @@ CcPage {
                 clickable: true
                 onClicked: page.selectNetwork(modelData)
                 title: modelData.name || "Hidden network"
-                sub: (modelData.connected ? "Connected" : modelData.known ? "Joined before"
+                sub: Tr.t(modelData.connected ? "Connected" : modelData.known ? "Joined before"
                       : enterprise ? "Needs a sign-in" : locked ? "Needs a password" : "Open")
-                    + "  ·  " + (page.strength(modelData) >= 66 ? "strong" : page.strength(modelData) >= 33 ? "good" : "weak") + " signal"
+                    + "  ·  " + Tr.t(page.strength(modelData) >= 66 ? "strong signal" : page.strength(modelData) >= 33 ? "good signal" : "weak signal")
                 action: modelData.connected ? "Disconnect" : "Connect"
                 primary: !modelData.connected
                 action2: modelData.known ? "Forget" : ""

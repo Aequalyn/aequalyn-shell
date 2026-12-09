@@ -401,3 +401,85 @@ Showcase (desktop widgets)	Vitrină (widgeturi pe desktop)	Etalage (bureaubladwi
 Caffeine (idle inhibit)	Cafeină (fără repaus)	Cafeïne (geen slaapstand)	Caféine (pas de mise en veille)	Cafeína (sin suspensión)
 Cursor effects (Plume)	Efecte de cursor (Plume)	Cursoreffecten (Plume)	Effets de curseur (Plume)	Efectos del cursor (Plume)
 Window layout	Aranjarea ferestrelor	Vensterindeling	Disposition des fenêtres	Disposición de ventanas
+
+# Control Center: texts that name a network, a theme, a snapshot or a count
+Connected to %1.	Conectat la %1.	Verbonden met %1.	Connecté à %1.	Conectado a %1.
+strong signal	semnal puternic	sterk signaal	signal fort	señal fuerte
+good signal	semnal bun	goed signaal	bon signal	buena señal
+weak signal	semnal slab	zwak signaal	signal faible	señal débil
+connected	conectat	verbonden	connecté	conectado
+Saved password: %1	Parola salvată: %1	Bewaard wachtwoord: %1	Mot de passe enregistré : %1	Contraseña guardada: %1
+Sign in to “%1”	Autentifică-te la „%1”	Aanmelden bij “%1”	Se connecter à « %1 »	Iniciar sesión en «%1»
+The password for “%1”	Parola pentru „%1”	Het wachtwoord voor “%1”	Le mot de passe de « %1 »	La contraseña de «%1»
+Joining %1…	Se conectează la %1…	Bezig met verbinden met %1…	Connexion à %1…	Conectando a %1…
+Keeps %1 by number	Păstrează %1 după număr	Bewaart er %1 op aantal	En garde %1 par nombre	Guarda %1 por número
+%1% of the boot partition	%1% din partiția de pornire	%1% van de opstartpartitie	%1 % de la partition de démarrage	%1 % de la partición de arranque
+%1 in the Limine menu	%1 în meniul Limine	%1 in het Limine-menu	%1 dans le menu Limine	%1 en el menú de Limine
+Last saved: %1	Ultima salvare: %1	Laatst bewaard: %1	Dernière sauvegarde : %1	Último guardado: %1
+Restore snapshot #%1?	Restaurezi snapshot-ul #%1?	Snapshot #%1 terugzetten?	Restaurer l'instantané n° %1 ?	¿Restaurar la instantánea n.º %1?
+Snapshot #%1 is running now	Snapshot-ul #%1 rulează acum	Snapshot #%1 draait nu	L'instantané n° %1 est en cours	La instantánea n.º %1 está en uso
+%1 snapshots	%1 snapshot-uri	%1 snapshots	%1 instantanés	%1 instantáneas
+Delete 1 snapshot?	Ștergi 1 snapshot?	1 snapshot verwijderen?	Supprimer 1 instantané ?	¿Eliminar 1 instantánea?
+Delete %1 snapshots?	Ștergi %1 snapshot-uri?	%1 snapshots verwijderen?	Supprimer %1 instantanés ?	¿Eliminar %1 instantáneas?
+%1 selected	%1 selectate	%1 geselecteerd	%1 sélectionnés	%1 seleccionadas
+Snapshot #%1 taken.	Snapshot-ul #%1 a fost făcut.	Snapshot #%1 gemaakt.	Instantané n° %1 pris.	Instantánea n.º %1 hecha.
+Deleted %1.	S-a șters %1.	%1 verwijderd.	%1 supprimé.	Eliminado: %1.
+Nothing deleted.	Nu s-a șters nimic.	Niets verwijderd.	Rien n'a été supprimé.	No se eliminó nada.
+Snapshot #%1 restored. Reboot to use it.	Snapshot-ul #%1 a fost restaurat. Repornește ca să-l folosești.	Snapshot #%1 teruggezet. Herstart om hem te gebruiken.	Instantané n° %1 restauré. Redémarrez pour l'utiliser.	Instantánea n.º %1 restaurada. Reinicia para usarla.
+Running from snapshot #%1	Rulezi din snapshot-ul #%1	Draait vanaf snapshot #%1	Démarré depuis l'instantané n° %1	Funcionando desde la instantánea n.º %1
+Saved to %1	Salvat în %1	Bewaard in %1	Enregistré dans %1	Guardado en %1
+Couldn't save: %1	Nu s-a putut salva: %1	Kon niet bewaren: %1	Impossible d'enregistrer : %1	No se pudo guardar: %1
+Couldn't save (exit %1)	Nu s-a putut salva (cod %1)	Kon niet bewaren (code %1)	Impossible d'enregistrer (code %1)	No se pudo guardar (código %1)
+Couldn't bring it back: %1	Nu s-a putut aduce înapoi: %1	Kon het niet terugzetten: %1	Impossible de le restaurer : %1	No se pudo restaurar: %1
+Couldn't bring it back (exit %1)	Nu s-a putut aduce înapoi (cod %1)	Kon het niet terugzetten (code %1)	Impossible de le restaurer (code %1)	No se pudo restaurar (código %1)
+System %1  ·  shell %2	Sistem %1  ·  shell %2	Systeem %1  ·  shell %2	Système %1  ·  shell %2	Sistema %1  ·  shell %2
+from %1	din %1	van %1	du %1	del %1
+Install failed (exit %1).	Instalarea a eșuat (cod %1).	Installeren mislukt (code %1).	L'installation a échoué (code %1).	La instalación falló (código %1).
+Not changed: %1	Neschimbat: %1	Niet gewijzigd: %1	Pas modifié : %1	Sin cambios: %1
+The logo is now above the details.	Logoul e acum deasupra detaliilor.	Het logo staat nu boven de details.	Le logo est maintenant au-dessus des détails.	El logo está ahora encima de los detalles.
+The logo is now below the details.	Logoul e acum sub detalii.	Het logo staat nu onder de details.	Le logo est maintenant sous les détails.	El logo está ahora debajo de los detalles.
+The logo is now on the left of the details.	Logoul e acum în stânga detaliilor.	Het logo staat nu links van de details.	Le logo est maintenant à gauche des détails.	El logo está ahora a la izquierda de los detalles.
+The logo is now on the right of the details.	Logoul e acum în dreapta detaliilor.	Het logo staat nu rechts van de details.	Le logo est maintenant à droite des détails.	El logo está ahora a la derecha de los detalles.
+The logo is now in the text colour.	Logoul are acum culoarea textului.	Het logo heeft nu de tekstkleur.	Le logo est maintenant de la couleur du texte.	El logo tiene ahora el color del texto.
+The logo is now in the theme's colour.	Logoul are acum culoarea temei.	Het logo heeft nu de kleur van het thema.	Le logo est maintenant de la couleur du thème.	El logo tiene ahora el color del tema.
+The logo is now %1.	Logoul e acum %1.	Het logo is nu %1.	Le logo est maintenant %1.	El logo es ahora %1.
+The logo now runs in the %1 gradient.	Logoul are acum gradientul %1.	Het logo loopt nu in het verloop %1.	Le logo suit maintenant le dégradé %1.	El logo lleva ahora el degradado %1.
+The gradient now runs top to bottom.	Gradientul merge acum de sus în jos.	Het verloop loopt nu van boven naar onder.	Le dégradé va maintenant de haut en bas.	El degradado va ahora de arriba abajo.
+The gradient now runs left to right.	Gradientul merge acum de la stânga la dreapta.	Het verloop loopt nu van links naar rechts.	Le dégradé va maintenant de gauche à droite.	El degradado va ahora de izquierda a derecha.
+The gradient now runs corner to corner.	Gradientul merge acum dintr-un colț în altul.	Het verloop loopt nu van hoek tot hoek.	Le dégradé va maintenant d'un coin à l'autre.	El degradado va ahora de esquina a esquina.
+In use · %1	În uz · %1	In gebruik · %1	Utilisé · %1	En uso · %1
+In use: %1 (%2).	În uz: %1 (%2).	In gebruik: %1 (%2).	Utilisé : %1 (%2).	En uso: %1 (%2).
+%1 keys of yours	%1 taste de-ale tale	%1 eigen toetsen	%1 touches à vous	%1 teclas tuyas
+one deleted	una ștearsă	één verwijderd	une supprimée	una eliminada
+%1 deleted	%1 șterse	%1 verwijderd	%1 supprimées	%1 eliminadas
+That's %1.	Aceea e %1.	Dat is %1.	C'est %1.	Esa es %1.
+Aequalyn's own: %1	A lui Aequalyn: %1	Van Aequalyn zelf: %1	Celle d'Aequalyn : %1	La de Aequalyn: %1
+Cannot bring it back: that's %1.	Nu se poate aduce înapoi: aceea e %1.	Kan niet terug: dat is %1.	Impossible de la remettre : c'est %1.	No se puede recuperar: esa es %1.
+%1 keys from niri's KDL, shown with Aequalyn's names.	%1 taste din KDL-ul lui niri, arătate cu numele din Aequalyn.	%1 toetsen uit de KDL van niri, getoond met de namen van Aequalyn.	%1 touches du KDL de niri, affichées avec les noms d'Aequalyn.	%1 teclas del KDL de niri, mostradas con los nombres de Aequalyn.
+%1 keys from labwc's rc.xml. Click Edit to change one.	%1 taste din rc.xml-ul lui labwc. Apasă Editează ca să schimbi una.	%1 toetsen uit de rc.xml van labwc. Klik op Bewerken om er een te wijzigen.	%1 touches du rc.xml de labwc. Cliquez sur Modifier pour en changer une.	%1 teclas del rc.xml de labwc. Haz clic en Editar para cambiar una.
+Could not apply the change: %1	Modificarea nu s-a putut aplica: %1	Kon de wijziging niet toepassen: %1	Impossible d'appliquer le changement : %1	No se pudo aplicar el cambio: %1
+That key is already used by %1.	Tasta e deja folosită de %1.	Die toets wordt al gebruikt door %1.	Cette touche est déjà utilisée par %1.	Esa tecla ya la usa %1.
+One look everywhere is on: the look here comes from %1 (Theme page). What you set is kept.	Un aspect peste tot e pornit: aspectul de aici vine de la %1 (pagina Temă). Ce setezi tu se păstrează.	Overal één uiterlijk staat aan: het uiterlijk hier komt van %1 (pagina Thema). Wat je instelt blijft bewaard.	Une apparence partout est activée : l'apparence ici vient de %1 (page Thème). Vos réglages sont gardés.	Un aspecto en todas partes está activado: el aspecto de aquí viene de %1 (página Tema). Lo que ajustes se conserva.
+%1 is on, with %2 wallpaper.	%1 e pornită, cu %2 fundal.	%1 staat aan, met %2 achtergrond.	%1 est activé, avec %2 fond d'écran.	%1 está activo, con %2 fondo.
+%1 is on, with %2 wallpapers.	%1 e pornită, cu %2 fundaluri.	%1 staat aan, met %2 achtergronden.	%1 est activé, avec %2 fonds d'écran.	%1 está activo, con %2 fondos.
+Applied %1.	S-a aplicat %1.	%1 toegepast.	%1 appliqué.	%1 aplicado.
+Applying %1…	Se aplică %1…	Bezig met toepassen van %1…	Application de %1…	Aplicando %1…
+Previewing %1 for 10 seconds…	Previzualizare %1 timp de 10 secunde…	Voorbeeld van %1 gedurende 10 seconden…	Aperçu de %1 pendant 10 secondes…	Vista previa de %1 durante 10 segundos…
+Apply failed: %1	Aplicarea a eșuat: %1	Toepassen mislukt: %1	Échec de l'application : %1	Falló la aplicación: %1
+Autologin change failed: %1	Schimbarea autentificării automate a eșuat: %1	Wijzigen van automatisch inloggen mislukt: %1	Échec du changement de connexion automatique : %1	Falló el cambio del inicio automático: %1
+Could not change the login screen's colours: %1	Culorile ecranului de autentificare nu s-au putut schimba: %1	Kon de kleuren van het inlogscherm niet wijzigen: %1	Impossible de changer les couleurs de l'écran de connexion : %1	No se pudieron cambiar los colores de la pantalla de inicio de sesión: %1
+Current: %1	Actuală: %1	Huidig: %1	Actuel : %1	Actual: %1
+Selected: %1	Selectată: %1	Gekozen: %1	Sélectionné : %1	Seleccionado: %1
+Now: %1. Each phase starts at the hour shown.	Acum: %1. Fiecare fază începe la ora arătată.	Nu: %1. Elke fase begint op het getoonde uur.	Maintenant : %1. Chaque phase commence à l'heure indiquée.	Ahora: %1. Cada fase empieza a la hora indicada.
+Workspaces without an assignment get their own pick from the folder. In Wallpapers, Enter assigns the selection to workspace %1.	Spațiile de lucru fără o alegere primesc una din dosar. În Fundaluri, Enter atribuie selecția spațiului de lucru %1.	Werkruimtes zonder toewijzing krijgen hun eigen keuze uit de map. In Achtergronden wijst Enter de selectie toe aan werkruimte %1.	Les espaces de travail sans attribution reçoivent leur propre choix du dossier. Dans Fonds d'écran, Entrée attribue la sélection à l'espace de travail %1.	Los espacios de trabajo sin asignación reciben su propia elección de la carpeta. En Fondos, Intro asigna la selección al espacio de trabajo %1.
+For themes in every picker layout. “Same as the bar” follows its shape.	Pentru teme în fiecare aranjament de selector. „La fel ca bara” îi urmează forma.	Voor thema's in elke kiezerindeling. “Zoals de balk” volgt zijn vorm.	Pour les thèmes dans chaque disposition du sélecteur. « Comme la barre » suit sa forme.	Para los temas en cada disposición del selector. «Igual que la barra» sigue su forma.
+For wallpapers in every picker layout. “Same as the bar” follows its shape.	Pentru fundaluri în fiecare aranjament de selector. „La fel ca bara” îi urmează forma.	Voor achtergronden in elke kiezerindeling. “Zoals de balk” volgt zijn vorm.	Pour les fonds d'écran dans chaque disposition du sélecteur. « Comme la barre » suit sa forme.	Para los fondos en cada disposición del selector. «Igual que la barra» sigue su forma.
+What the Showcase shows: theme picker	Ce arată Vitrina: selectorul de teme	Wat Etalage toont: themakiezer	Ce que montre la Vitrine : sélecteur de thème	Lo que muestra el Escaparate: selector de temas
+What the Showcase shows: wallpaper picker	Ce arată Vitrina: selectorul de fundaluri	Wat Etalage toont: achtergrondkiezer	Ce que montre la Vitrine : sélecteur de fonds d'écran	Lo que muestra el Escaparate: selector de fondos
+Pinned: %1	Fixată: %1	Vastgezet: %1	Épinglé : %1	Fijado: %1
+%1 ensemble	Ansamblul %1	Ensemble %1	Ensemble %1	Conjunto %1
+%1 of %2 docks follow the bar	%1 din %2 dock-uri urmează bara	%1 van %2 docks volgen de balk	%1 docks sur %2 suivent la barre	%1 de %2 docks siguen la barra
+%1 looks in five families. Picking one replaces the whole look except the colors.	%1 aspecte în cinci familii. Alegerea unuia înlocuiește tot aspectul, în afară de culori.	%1 looks in vijf families. Er een kiezen vervangt het hele uiterlijk behalve de kleuren.	%1 styles en cinq familles. En choisir un remplace toute l'apparence sauf les couleurs.	%1 estilos en cinco familias. Elegir uno reemplaza todo el aspecto salvo los colores.
+%1 of 16 docks	%1 din 16 dock-uri	%1 van 16 docks	%1 docks sur 16	%1 de 16 docks
+Dock %1	Dock %1	Dock %1	Dock %1	Dock %1
+%1 tile	Tabloul %1	Tegel %1	Tuile %1	Mosaico %1

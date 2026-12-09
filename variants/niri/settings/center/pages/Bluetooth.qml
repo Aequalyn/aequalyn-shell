@@ -14,7 +14,7 @@ CcPage {
     title: "Bluetooth"
     sub: !BluetoothService.available ? "No Bluetooth adapter was found."
         : !BluetoothService.powered ? "Bluetooth is off."
-        : BluetoothService.connectedName !== "" ? "Connected to " + BluetoothService.connectedName + "."
+        : BluetoothService.connectedName !== "" ? Tr.t("Connected to %1.", [BluetoothService.connectedName])
         : "Pair something new, or connect what it remembers."
     actions: [
         CcButton {

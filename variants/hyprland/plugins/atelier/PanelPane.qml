@@ -115,7 +115,7 @@ Flickable {
             theme: pane.theme; font: pane.font
             icon: "󰕮"
             title: "Shape of the preview windows"
-            sub: "For " + (pane.collection === "themes" ? "themes" : "wallpapers") + " in every picker layout. “Same as the bar” follows its shape."
+            sub: pane.collection === "themes" ? "For themes in every picker layout. “Same as the bar” follows its shape." : "For wallpapers in every picker layout. “Same as the bar” follows its shape."
             Flow {
                 visible: true
                 Layout.fillWidth: true
@@ -192,7 +192,7 @@ Flickable {
             visible: pane.shows("parts")
             theme: pane.theme; font: pane.font
             icon: "󰋩"
-            title: "What the Showcase shows: " + (pane.collection === "themes" ? "theme picker" : "wallpaper picker")
+            title: pane.collection === "themes" ? "What the Showcase shows: theme picker" : "What the Showcase shows: wallpaper picker"
             Repeater {
                 model: [
                     ["palette", "Theme colours on the large card"],

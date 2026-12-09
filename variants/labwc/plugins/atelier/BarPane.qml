@@ -86,9 +86,9 @@ Flickable {
             theme: pane.theme; font: pane.font
             barLook: pane.look
             docks: pane.stageDocks
-            caption: (pane.lookKey !== "" ? BarLooks.lookByKey[pane.lookKey].label : "Your own look")
-                + (pane.ensembleKey !== "" ? "  ·  " + Looks.byKey(Looks.ensembles, pane.ensembleKey).label + " ensemble" : "")
-                + (pane.dockList.length > 0 ? "  ·  " + pane.following + " of " + pane.dockList.length + " docks follow the bar" : "")
+            caption: Tr.maybe(pane.lookKey !== "" ? BarLooks.lookByKey[pane.lookKey].label : "Your own look")
+                + (pane.ensembleKey !== "" ? "  ·  " + Tr.t("%1 ensemble", [Tr.maybe(Looks.byKey(Looks.ensembles, pane.ensembleKey).label)]) : "")
+                + (pane.dockList.length > 0 ? "  ·  " + Tr.t("%1 of %2 docks follow the bar", [pane.following, pane.dockList.length]) : "")
         }
 
         // ---- together -------------------------------------------------------------
@@ -236,7 +236,7 @@ Flickable {
             theme: pane.theme; font: pane.font
             icon: "󰏘"
             title: "Looks"
-            sub: Looks.bar.length + " looks in five families. Picking one replaces the whole look except the colors."
+            sub: Tr.t("%1 looks in five families. Picking one replaces the whole look except the colors.", [Looks.bar.length])
             Flow {
                 Layout.fillWidth: true
                 spacing: 6

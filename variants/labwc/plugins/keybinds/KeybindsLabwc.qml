@@ -8,6 +8,7 @@ import Quickshell
 import Quickshell.Io
 import "js/LabwcBinds.js" as LabwcBinds
 import "root:/plugins/keybinds"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -90,7 +91,7 @@ Scope {
         if (String(command || "").trim() === "") return "Say what the key should run.";
         for (let i = 0; i < root.binds.length; i++) {
             const b = root.binds[i];
-            if (b.id !== id && b.keys === norm) return "That key is already used by " + b.label + ".";
+            if (b.id !== id && b.keys === norm) return Tr.t("That key is already used by %1.", [Tr.maybe(b.label)]);
         }
         const oneLine = s => String(s || "").trim().replace(/[\r\n]+/g, " ");
         root.start(["set", String(id), norm, oneLine(label), oneLine(command)]);

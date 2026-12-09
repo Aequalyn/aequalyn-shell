@@ -65,7 +65,7 @@ CcPage {
         onExited: (code, st) => {
             page.status = code === 0
                 ? (page.themeColors ? "The Aequalyn login screens now use your theme's colours." : "The Aequalyn login screens are back to their own colours.")
-                : "Could not change the login screen's colours: " + (colorsErr.text || colorsOut.text).trim().slice(0, 200)
+                : Tr.t("Could not change the login screen's colours: %1", [(colorsErr.text || colorsOut.text).trim().slice(0, 200)])
             colorsProc.running = true
         }
     }
@@ -92,10 +92,10 @@ CcPage {
             page.applying = false
             if (code === 0) {
                 page.currentTheme = page._pendingApply
-                page.status = "Applied " + page._pendingApply + "."
+                page.status = Tr.t("Applied %1.", [page._pendingApply])
                 page.currentProc.running = true
             } else {
-                page.status = "Apply failed: " + (applyErr.text || applyOut.text).trim().slice(0, 200)
+                page.status = Tr.t("Apply failed: %1", [(applyErr.text || applyOut.text).trim().slice(0, 200)])
             }
         }
     }
@@ -104,7 +104,7 @@ CcPage {
     function applyTheme(name) {
         page._pendingApply = name
         page.applying = true
-        page.status = "Applying " + name + "…"
+        page.status = Tr.t("Applying %1…", [name])
         // Hide Settings, then let sudo prompt for the password with zenity: some
         // GPU/VM setups crash hyprpolkitagent, which makes pkexec unusable.
         applyProc.command = ["setsid", "sh", "-c", privilegedSession("apply " + shellQuote(name))]
@@ -120,7 +120,7 @@ CcPage {
                 page.autologin = !page.autologin
                 page.status = page.autologin ? "Autologin enabled." : "Autologin disabled."
             } else {
-                page.status = "Autologin change failed: " + (autoErr.text || autoOut.text).trim().slice(0, 200)
+                page.status = Tr.t("Autologin change failed: %1", [(autoErr.text || autoOut.text).trim().slice(0, 200)])
             }
         }
     }
@@ -151,7 +151,7 @@ CcPage {
 
     function previewTheme(name) {
         page.previewing = true
-        page.status = "Previewing " + name + " for 10 seconds…"
+        page.status = Tr.t("Previewing %1 for 10 seconds…", [name])
         // Detach so the preview survives the Settings panel closing.
         previewProc.command = ["sh", "-c", "DISPLAY=" + shellQuote(Quickshell.env("DISPLAY") || "") + " WAYLAND_DISPLAY=" + shellQuote(Quickshell.env("WAYLAND_DISPLAY") || "") + " XDG_RUNTIME_DIR=" + shellQuote(Quickshell.env("XDG_RUNTIME_DIR") || "") + " setsid aequalyn-sddm preview " + shellQuote(name) + " 10 >/dev/null 2>&1 &"]
         previewProc.running = true
@@ -166,7 +166,7 @@ CcPage {
         color: Cc.theme.bgSurface
         Text {
             anchors.centerIn: parent
-            text: Tr.maybe(page.currentTheme ? ("Current: " + page.currentTheme) : "No theme set")
+            text: page.currentTheme ? Tr.t("Current: %1", [page.currentTheme]) : Tr.t("No theme set")
             color: Cc.theme.textPrimary
             font.family: Cc.sans
             font.pixelSize: 14
@@ -293,7 +293,7 @@ CcPage {
     // ---- apply / preview ---------------------------------------------------
     CcSection {
         title: "Apply"
-        hint: page.selectedTheme !== "" ? ("Selected: " + page.selectedTheme) : "Pick a theme above to preview and apply it."
+        hint: page.selectedTheme !== "" ? Tr.t("Selected: %1", [page.selectedTheme]) : "Pick a theme above to preview and apply it."
         RowLayout {
             Layout.fillWidth: true
             spacing: 8

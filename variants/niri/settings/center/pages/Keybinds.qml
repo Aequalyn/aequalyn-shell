@@ -16,7 +16,7 @@ CcPage {
     readonly property var svc: KeybindsHost.svc
 
     sub: !svc ? "Keyboard shortcuts is turned off. Turn it on above to see the keys."
-              : svc.binds.length + " keys from niri's KDL, shown with Aequalyn's names."
+              : Tr.t("%1 keys from niri's KDL, shown with Aequalyn's names.", [svc.binds.length])
 
     function shows(b): bool {
         const q = page.query.trim().toLowerCase();

@@ -116,7 +116,7 @@ CcPage {
 
     CcNote {
         visible: !!page.svc && KitFollow.ledBy("showcase") !== ""
-        text: "One look everywhere is on: the look here comes from " + KitFollow.ledBy("showcase") + " (Theme page). What you set is kept."
+        text: Tr.t("One look everywhere is on: the look here comes from %1 (Theme page). What you set is kept.", [Tr.maybe(KitFollow.ledBy("showcase"))])
     }
     CcNote {
         visible: !page.svc

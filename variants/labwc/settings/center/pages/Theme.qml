@@ -131,8 +131,7 @@ CcPage {
         visible: page.tab === 0
         title: "Your themes"
         hint: Cc.theme.wallpaperMode ? "Picking one goes back to a theme's colours."
-            : page.current ? page.current.name + " is on, with " + page.current.backgrounds.length
-                             + (page.current.backgrounds.length === 1 ? " wallpaper." : " wallpapers.") : ""
+            : page.current ? Tr.t(page.current.backgrounds.length === 1 ? "%1 is on, with %2 wallpaper." : "%1 is on, with %2 wallpapers.", [page.current.name, page.current.backgrounds.length]) : ""
         GridLayout {
             Layout.fillWidth: true
             columns: Math.max(2, Math.floor(width / 200))

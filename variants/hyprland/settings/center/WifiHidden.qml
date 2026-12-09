@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import "root:/settings"
+import "root:/i18n"
 
 CcSection {
     id: box
@@ -17,7 +18,7 @@ CcSection {
     function join() {
         const ssid = name.text.trim()
         if (ssid === "") { box.status = "Type the network's name first."; return }
-        box.status = "Joining " + ssid + "…"
+        box.status = Tr.t("Joining %1…", [ssid])
         joiner.pending = box.security === "wpa-psk" ? password.text : ""
         password.text = ""
         joiner.exec({ command: ["python3", box.tool, "hidden", ssid, box.security] })

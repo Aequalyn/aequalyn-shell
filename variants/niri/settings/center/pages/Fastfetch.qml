@@ -78,7 +78,7 @@ CcPage {
         stderr: StdioCollector { id: runErr }
         onExited: code => {
             page.busy = false
-            page.status = code === 0 ? runProc._done : ("Not changed: " + String(runErr.text || "").trim().slice(0, 200))
+            page.status = code === 0 ? runProc._done : Tr.t("Not changed: %1", [String(runErr.text || "").trim().slice(0, 200)])
             page.refresh()
         }
     }
@@ -91,7 +91,7 @@ CcPage {
                       { key: "right", label: "Logo right" }, { key: "top", label: "Logo above" }, { key: "bottom", label: "Logo below" }]
             current: page.position
             onChosen: key => page.run(["position", key], key === "auto" ? "The logo goes where it fits best."
-                : "The logo is now " + (key === "top" ? "above the details." : key === "bottom" ? "below the details." : "on the " + key + " of the details."))
+                : key === "top" ? "The logo is now above the details." : key === "bottom" ? "The logo is now below the details." : key === "left" ? "The logo is now on the left of the details." : "The logo is now on the right of the details.")
         }
     }
 
@@ -101,7 +101,7 @@ CcPage {
         CcSegments {
             options: page.colors.map(c => ({ key: c, label: c === "default" ? "Text colour" : c.charAt(0).toUpperCase() + c.slice(1) }))
             current: page.gradient === "off" ? page.color : ""
-            onChosen: key => page.run(["color", key], "The logo is now " + (key === "default" ? "in the text colour" : key === "theme" ? "in the theme's colour" : key) + ".")
+            onChosen: key => page.run(["color", key], key === "default" ? "The logo is now in the text colour." : key === "theme" ? "The logo is now in the theme's colour." : Tr.t("The logo is now %1.", [Tr.maybe(key)]))
         }
     }
 
@@ -114,14 +114,14 @@ CcPage {
             current: page.gradient
             onChosen: key => {
                 if (key === "custom") customStops.forceInput()
-                else page.run(["gradient", key], key === "off" ? "Back to one colour." : "The logo now runs in the " + key + " gradient.")
+                else page.run(["gradient", key], key === "off" ? "Back to one colour." : Tr.t("The logo now runs in the %1 gradient.", [key]))
             }
         }
         CcSegments {
             visible: page.gradient !== "off"
             options: [{ key: "vertical", label: "Top to bottom" }, { key: "horizontal", label: "Left to right" }, { key: "diagonal", label: "Corner to corner" }]
             current: page.direction
-            onChosen: key => page.run(["direction", key], "The gradient now runs " + (key === "vertical" ? "top to bottom." : key === "horizontal" ? "left to right." : "corner to corner."))
+            onChosen: key => page.run(["direction", key], key === "vertical" ? "The gradient now runs top to bottom." : key === "horizontal" ? "The gradient now runs left to right." : "The gradient now runs corner to corner.")
         }
         RowLayout {
             Layout.fillWidth: true
@@ -200,7 +200,7 @@ CcPage {
                             elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                         }
                         Text {
-                            text: Tr.maybe(tile.on ? "In use · " + tile.modelData.style : tile.modelData.style)
+                            text: tile.on ? Tr.t("In use · %1", [Tr.maybe(tile.modelData.style)]) : Tr.maybe(tile.modelData.style)
                             color: tile.on ? Cc.theme.accentPrimary : Cc.theme.textMuted
                             font.family: Cc.sans; font.pixelSize: 9
                             elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
@@ -221,7 +221,7 @@ CcPage {
 
     CcSection {
         title: "Try it"
-        hint: page.current ? "In use: " + page.current.name + " (" + page.current.style + ")." : ""
+        hint: page.current ? Tr.t("In use: %1 (%2).", [page.current.name, Tr.maybe(page.current.style)]) : ""
         CcButton {
             text: "Show Fastfetch in a terminal"
             icon: "\u{F018D}"

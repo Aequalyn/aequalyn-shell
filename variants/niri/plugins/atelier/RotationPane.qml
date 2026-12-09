@@ -168,7 +168,7 @@ Flickable {
             visible: pane.mode === "daytime"
             theme: pane.theme; font: pane.font
             text: "Phases"
-            sub: "Now: " + (AtelierService.status.phase || "") + ". Each phase starts at the hour shown."
+            sub: Tr.t("Now: %1. Each phase starts at the hour shown.", [Tr.maybe(AtelierService.status.phase || "")])
         }
         GridLayout {
             visible: pane.mode === "daytime"
@@ -198,7 +198,7 @@ Flickable {
             visible: pane.mode === "workspace"
             theme: pane.theme; font: pane.font
             text: "Workspaces"
-            sub: "Workspaces without an assignment get their own pick from the folder. In Wallpapers, Enter assigns the selection to workspace " + AtelierService.focusedWorkspace + "."
+            sub: Tr.t("Workspaces without an assignment get their own pick from the folder. In Wallpapers, Enter assigns the selection to workspace %1.", [AtelierService.focusedWorkspace])
         }
         Toggle {
             visible: pane.mode === "workspace"

@@ -336,7 +336,7 @@ CcPage {
             ]
             delegate: CcToggle {
                 required property var modelData
-                title: modelData.label + " tile"
+                title: Tr.t("%1 tile", [Tr.maybe(modelData.label)])
                 checked: (AequalynSettings.quickPanelCfg.tiles || []).indexOf(modelData.key) >= 0
                 onToggled: v => {
                     const all = AequalynSettings.quickPanelDefaults.tiles

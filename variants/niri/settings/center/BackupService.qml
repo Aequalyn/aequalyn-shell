@@ -5,6 +5,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import "root:/i18n"
 
 QtObject {
     id: svc
@@ -119,8 +120,8 @@ QtObject {
         if (d && d.ok) {
             if (d.snapshots !== undefined) applySnapshotList(d)
             snapshotsStatus = ""
-            if (d.id !== undefined) snapshotsResult = "Snapshot #" + d.id + " taken."
-            else if (d.deleted !== undefined) snapshotsResult = "Deleted " + (d.deleted.length ? d.deleted.map(i => "#" + i).join(", ") : "nothing") + "."
+            if (d.id !== undefined) snapshotsResult = Tr.t("Snapshot #%1 taken.", [d.id])
+            else if (d.deleted !== undefined) snapshotsResult = d.deleted.length ? Tr.t("Deleted %1.", [d.deleted.map(i => "#" + i).join(", ")]) : Tr.t("Nothing deleted.")
             else snapshotsResult = "Done."
             return
         }
@@ -148,8 +149,8 @@ QtObject {
         onTriggered: {
             svc.snapshotWarned = true
             Quickshell.execDetached(["notify-send", "-a", "Aequalyn", "-u", "critical",
-                "Running from snapshot #" + svc.bootedSnapshot,
-                "This session is a temporary copy. Open Settings → Backup and restore it before rebooting, or changes made now will be lost."])
+                Tr.t("Running from snapshot #%1", [svc.bootedSnapshot]),
+                Tr.t("This session is a temporary copy. Open Settings → Backup and restore it before rebooting, or changes made now will be lost.")])
         }
     }
 
@@ -178,7 +179,7 @@ QtObject {
                 const d = svc.parseJson(text)
                 if (d && d.ok) {
                     svc.snapshotsStatus = ""
-                    svc.snapshotsResult = "Snapshot #" + d.restored + " restored. Reboot to use it."
+                    svc.snapshotsResult = Tr.t("Snapshot #%1 restored. Reboot to use it.", [d.restored])
                 } else {
                     svc.snapshotsStatus = (d && d.error) || "The restore failed."
                     if (d && d.output) svc.snapshotsStatus += "\n" + String(d.output).slice(-600)
@@ -197,13 +198,13 @@ QtObject {
     property Process exportProc: Process {
         command: ["aequalyn-export-settings"]
         stdout: StdioCollector {
-            onStreamFinished: { const p = text.trim(); if (p.length > 0) svc.status = "Saved to " + p; }
+            onStreamFinished: { const p = text.trim(); if (p.length > 0) svc.status = Tr.t("Saved to %1", [p]); }
         }
         stderr: StdioCollector {
-            onStreamFinished: { const e = text.trim(); if (e.length > 0 && svc.status === "") svc.status = "Couldn't save: " + e; }
+            onStreamFinished: { const e = text.trim(); if (e.length > 0 && svc.status === "") svc.status = Tr.t("Couldn't save: %1", [e]); }
         }
         onExited: (code, status) => {
-            if (code !== 0 && svc.status === "") svc.status = "Couldn't save (exit " + code + ")";
+            if (code !== 0 && svc.status === "") svc.status = Tr.t("Couldn't save (exit %1)", [code]);
             if (code === 0) svc.refresh();
         }
     }
@@ -216,10 +217,10 @@ QtObject {
             }
         }
         stderr: StdioCollector {
-            onStreamFinished: { const e = text.trim(); if (e.length > 0 && svc.status.indexOf("Couldn't") !== 0) svc.status = "Couldn't bring it back: " + e; }
+            onStreamFinished: { const e = text.trim(); if (e.length > 0 && svc.status.indexOf("Couldn't") !== 0) svc.status = Tr.t("Couldn't bring it back: %1", [e]); }
         }
         onExited: (code, status) => {
-            if (code !== 0 && svc.status === "") svc.status = "Couldn't bring it back (exit " + code + ")";
+            if (code !== 0 && svc.status === "") svc.status = Tr.t("Couldn't bring it back (exit %1)", [code]);
             if (code === 0) svc.refresh();
         }
     }

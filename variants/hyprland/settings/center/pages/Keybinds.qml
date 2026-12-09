@@ -44,8 +44,8 @@ CcPage {
         let moved = 0;
         if (s.state) { for (const k in s.state.changed) moved++; moved += s.state.custom.length; }
         const gone = s.state ? s.state.removed.length : 0;
-        let out = moved > 0 ? (moved === 1 ? "One key of yours" : moved + " keys of yours") : "Every key as Aequalyn ships it";
-        if (gone > 0) out += ", " + (gone === 1 ? "one deleted" : gone + " deleted");
+        let out = moved > 0 ? (moved === 1 ? Tr.t("One key of yours") : Tr.t("%1 keys of yours", [moved])) : Tr.t("Every key as Aequalyn ships it");
+        if (gone > 0) out += ", " + (gone === 1 ? Tr.t("one deleted") : Tr.t("%1 deleted", [gone]));
         if (s.status.error) out += ". \u26a0 " + s.status.error;
         else if (s.status.active === "false") out += ". Hyprland is not using them right now: see ~/.local/state/aequalyn/keybinds/binds-check.txt";
         else out += moved > 0 || gone > 0 ? ", live." : ".";
@@ -105,7 +105,7 @@ CcPage {
         const who = page.svc.conflictFor(chord, except);
         if (who === "modifier")
             return "Add Super, Ctrl, Alt or Shift: a key alone would be taken from every app.";
-        if (who !== null && who !== "") return "That's " + who + ".";
+        if (who !== null && who !== "") return Tr.t("That's %1.", [Tr.maybe(who)]);
         apply(chord);
         return null;
     }
@@ -429,7 +429,7 @@ CcPage {
                 }
                 Text {
                     visible: !row.editing && !row.deleted && (row.mine || (row.bind && row.bind.hardware))
-                    text: Tr.maybe(row.mine ? "Aequalyn's own: " + (page.svc ? page.svc.chordText(row.bind.id) : "")
+                    text: Tr.maybe(row.mine ? Tr.t("Aequalyn's own: %1", [page.svc ? page.svc.chordText(row.bind.id) : ""])
                         : "A key on the keyboard itself; press it to change")
                     color: Cc.theme.textMuted
                     font.family: Cc.sans
@@ -493,7 +493,7 @@ CcPage {
                     row.err = "";
                     if (row.deleted) {
                         const why = page.svc.restoreBind(row.bind.id);
-                        if (why !== "") row.err = "Cannot bring it back: that's " + why + ".";
+                        if (why !== "") row.err = Tr.t("Cannot bring it back: that's %1.", [Tr.maybe(why)]);
                     } else {
                         page.svc.resetBind(row.bind.id);
                     }

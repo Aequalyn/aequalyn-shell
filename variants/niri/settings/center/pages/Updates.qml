@@ -18,8 +18,8 @@ CcPage {
         icon: page.ready ? "\u{F06B0}" : page.u && page.u.state === "same" ? "\u{F012C}" : "\u{F0450}"
         highlight: page.ready
         title: page.u ? page.u.status : ""
-        sub: page.u ? "System " + (page.u.systemCommit || "…") + "  ·  shell " + (page.u.shellCommit || "…")
-            + (page.u.systemDate !== "" ? "  ·  from " + page.u.systemDate.slice(0, 10) : "") : ""
+        sub: page.u ? Tr.t("System %1  ·  shell %2", [page.u.systemCommit || "…", page.u.shellCommit || "…"])
+            + (page.u.systemDate !== "" ? "  ·  " + Tr.t("from %1", [page.u.systemDate.slice(0, 10)]) : "") : ""
         busy: page.u && (page.u.state === "checking" || page.u.state === "running")
         action: page.ready ? "Update now" : "Check now"
         primary: page.ready

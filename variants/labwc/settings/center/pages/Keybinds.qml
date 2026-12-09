@@ -22,7 +22,7 @@ CcPage {
     property string editNote: ""
 
     sub: !svc ? "Keyboard shortcuts is turned off. Turn it on above to see the keys."
-              : svc.binds.length + " keys from labwc's rc.xml. Click Edit to change one."
+              : Tr.t("%1 keys from labwc's rc.xml. Click Edit to change one.", [svc.binds.length])
 
     function shows(b): bool {
         const q = page.query.trim().toLowerCase();
@@ -79,7 +79,7 @@ CcPage {
 
     CcNote {
         visible: !!page.svc && !!page.svc.lastError
-        text: "Could not apply the change: " + page.svc.lastError
+        text: Tr.t("Could not apply the change: %1", [page.svc.lastError])
     }
 
     RowLayout {

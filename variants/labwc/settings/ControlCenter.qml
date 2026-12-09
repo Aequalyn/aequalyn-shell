@@ -308,15 +308,15 @@ Scope {
             if (code === 0) return          // the installer GUI is up
             const waiting = (installOut.text || "").indexOf("already waiting") >= 0
             if (waiting || code === 3) {
-                Quickshell.execDetached(["notify-send", "-a", "Aequalyn", "Install Aequalyn",
-                    waiting ? "It is asking already: answer its approval window." : "The installer is open already."])
+                Quickshell.execDetached(["notify-send", "-a", "Aequalyn", Tr.t("Install Aequalyn"),
+                    Tr.t(waiting ? "It is asking already: answer its approval window." : "The installer is open already.")])
                 return
             }
             Quickshell.execDetached(["notify-send", "-a", "Aequalyn",
-                denied ? "Install Aequalyn denied" : "Install Aequalyn failed",
-                denied ? "The approval window was denied or timed out; nothing started."
+                Tr.t(denied ? "Install Aequalyn denied" : "Install Aequalyn failed"),
+                denied ? Tr.t("The approval window was denied or timed out; nothing started.")
                     : (((installErr.text || "") + (installOut.text || "")).trim().slice(-300)
-                       || "the installer could not start")])
+                       || Tr.t("the installer could not start"))])
         }
     }
 

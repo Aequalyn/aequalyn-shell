@@ -45,7 +45,7 @@ Flickable {
             Repeater {
                 model: [
                     { key: "wallpaper", icon: "󰸉", title: "The wallpaper", text: "Every new wallpaper repaints the shell, Hyprland, GTK, Qt and terminals." },
-                    { key: "theme", icon: "󰏘", title: "A fixed theme", text: pane.theme.wallpaperMode ? "Your theme's colours, whatever the wallpaper. Super + T picks another theme." : "Pinned: " + pane.theme.committed.name }
+                    { key: "theme", icon: "󰏘", title: "A fixed theme", text: pane.theme.wallpaperMode ? "Your theme's colours, whatever the wallpaper. Super + T picks another theme." : Tr.t("Pinned: %1", [pane.theme.committed.name]) }
                 ]
                 delegate: Rectangle {
                     id: srcCard

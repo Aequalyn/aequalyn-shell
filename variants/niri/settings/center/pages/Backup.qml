@@ -27,9 +27,9 @@ CcPage {
         if (!page.b) return ""
         if (!page.b.snapshotsLoaded) return "Read the snapshots and their boot entries."
         let s = ""
-        if (page.b.numberLimit > 0) s += "Keeps " + page.b.numberLimit + " by number"
-        if (page.b.bootUsage) s += (s ? "  ·  " : "") + page.b.bootUsage.usedPercent.toFixed(0) + "% of the boot partition"
-        if (page.b.bootEntries.length) s += (s ? "  ·  " : "") + page.b.bootEntries.length + " in the Limine menu"
+        if (page.b.numberLimit > 0) s += Tr.t("Keeps %1 by number", [page.b.numberLimit])
+        if (page.b.bootUsage) s += (s ? "  ·  " : "") + Tr.t("%1% of the boot partition", [page.b.bootUsage.usedPercent.toFixed(0)])
+        if (page.b.bootEntries.length) s += (s ? "  ·  " : "") + Tr.t("%1 in the Limine menu", [page.b.bootEntries.length])
         return s
     }
 
@@ -59,7 +59,7 @@ CcPage {
     }
     CcNote {
         visible: page.b && page.b.lastFile !== ""
-        text: "Last saved: " + (page.b ? page.b.lastFile : "")
+        text: Tr.t("Last saved: %1", [page.b ? page.b.lastFile : ""])
     }
 
     // ---- the snapshot this session came from -------------------------------
@@ -70,8 +70,8 @@ CcPage {
         CcRow {
             icon: "\u{F0450}"
             highlight: true
-            title: page.pendingRestore ? "Restore snapshot #" + page.b.bootedSnapshot + "?"
-                                       : "Snapshot #" + page.b.bootedSnapshot + " is running now"
+            title: page.pendingRestore ? Tr.t("Restore snapshot #%1?", [page.b.bootedSnapshot])
+                                       : Tr.t("Snapshot #%1 is running now", [page.b.bootedSnapshot])
             sub: page.pendingRestore
                  ? "Your system is replaced with this snapshot's files; a backup entry is kept so you can undo it. Reboot afterwards."
                  : "Changes made in this session are temporary and are lost at reboot unless you restore."
@@ -95,7 +95,7 @@ CcPage {
         hint: "Restore points of the whole system, kept after each change. The ones in the Limine menu can be started from the boot menu."
         CcRow {
             icon: "\u{F0450}"
-            title: page.b && page.b.snapshotsLoaded ? page.b.snapshots.length + " snapshots" : "System snapshots"
+            title: page.b && page.b.snapshotsLoaded ? Tr.t("%1 snapshots", [page.b.snapshots.length]) : "System snapshots"
             sub: page.summaryLine()
             action: page.b && page.b.snapshotsBusy ? "Working…" : (page.b && page.b.snapshotsLoaded ? "Refresh" : "Show")
             busy: page.b && page.b.snapshotsBusy
@@ -162,8 +162,8 @@ CcPage {
             icon: "\u{F0450}"
             highlight: page.pendingDelete.length > 0
             title: page.pendingDelete.length
-                   ? "Delete " + page.pendingDelete.length + " snapshot" + (page.pendingDelete.length === 1 ? "?" : "s?")
-                   : page.b.selectedCount + " selected"
+                   ? Tr.t(page.pendingDelete.length === 1 ? "Delete 1 snapshot?" : "Delete %1 snapshots?", [page.pendingDelete.length])
+                   : Tr.t("%1 selected", [page.b.selectedCount])
             sub: page.pendingDelete.length
                  ? "This cannot be undone. Their Limine boot entries go too."
                  : "Click a snapshot above to pick it; a pre and its post go together."

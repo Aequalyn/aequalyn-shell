@@ -68,7 +68,7 @@ Flickable {
             barLook: BarLooks.clean(AequalynSettings.barStyleWorn)
             docks: AequalynSettings.dockEnabled ? pane.stageDocks : []
             marked: pane.sel
-            caption: AequalynSettings.dockEnabled ? pane.list.length + " of 16 docks" : "Docks are off"
+            caption: AequalynSettings.dockEnabled ? Tr.t("%1 of 16 docks", [pane.list.length]) : Tr.t("Docks are off")
         }
 
         SettingToggle {
@@ -202,7 +202,7 @@ Flickable {
                 Layout.alignment: Qt.AlignTop
                 theme: pane.theme; font: pane.font
                 icon: pane.dock ? pane.edgeGlyphs[pane.dock.edge] : ""
-                title: "Dock " + (pane.sel + 1) + (pane.sel === 0 ? " · Primary" : "")
+                title: Tr.t("Dock %1", [pane.sel + 1]) + (pane.sel === 0 ? " · " + Tr.t("Primary") : "")
                 sub: pane.dock ? pane.dock.apps.length + (pane.dock.apps.length === 1 ? " app" : " apps")
                     + ". Pin apps with its + button and drag icons to reorder."
                     + (pane.sel === 0 && AequalynSettings.dockUnpinned === "primary" ? " Open apps that aren't pinned show here too." : "") : ""
@@ -374,7 +374,7 @@ Flickable {
                 theme: pane.theme; font: pane.font
                 label: "Apply to"
                 options: ["one", "edge", "all"]
-                labels: ({ one: "Dock " + (pane.sel + 1), edge: "Its edge", all: "Every dock" })
+                labels: ({ one: Tr.t("Dock %1", [pane.sel + 1]), edge: "Its edge", all: "Every dock" })
                 value: pane.scope
                 onPicked: v => pane.scope = v
             }
