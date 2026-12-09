@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "GlanceLogic.js" as GlanceLogic
+import "root:/i18n"
 
 // Process boundary for everything the panel knows. The QML never touches a
 // socket: it runs `glancectl status --json` and consumes the schema-1 document
@@ -260,7 +261,7 @@ Item {
     } else if (statusProcess.timedOut || GlanceLogic.deadlineHit(statusProcess.lastExit)) {
       fetchError = "glancectl status timed out"
     } else if (!statusProcess.exitSeen) {
-      fetchError = "Could not run " + binaryPath
+      fetchError = Tr.t("Could not run %1", [binaryPath])
     } else {
       // `status --json` exits 1 when the daemon is offline but still prints a
       // document, so the exit code is not the signal; the parse is.

@@ -20,8 +20,8 @@ Rectangle {
   color: btHover.containsMouse || quick.visible ? bar.theme.bgSelected : bar.chipColor
   Accessible.role: Accessible.Button
   Accessible.name: BluetoothService.connectedName !== ""
-      ? "Bluetooth: connected to " + BluetoothService.connectedName
-      : (BluetoothService.powered ? "Bluetooth on" : "Bluetooth off")
+      ? Tr.t("Bluetooth: connected to %1", [BluetoothService.connectedName])
+      : Tr.t(BluetoothService.powered ? "Bluetooth on" : "Bluetooth off")
 
   Text {
     anchors.centerIn: parent

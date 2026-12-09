@@ -15,6 +15,7 @@ import Quickshell.Io
 import Quickshell.Networking
 import QtQuick
 import "root:/settings"
+import "root:/i18n"
 
 QtObject {
     id: root
@@ -134,7 +135,7 @@ QtObject {
                     root.eapStatus = "Connected. Checking internet access…"
                     root.recheckConnectivity()
                 } else {
-                    root.eapStatus = "Could not join: " + ((res && res.error) || "helper failed")
+                    root.eapStatus = Tr.t("Could not join: %1", [(res && res.error) || Tr.t("helper failed")])
                 }
             }
         }

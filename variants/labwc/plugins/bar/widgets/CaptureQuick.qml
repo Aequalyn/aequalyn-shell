@@ -5,6 +5,7 @@ import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
+import "root:/i18n"
 
 QuickPopup {
     id: q
@@ -45,7 +46,7 @@ QuickPopup {
             readonly property bool currentScreen: !!q.QsWindow.window && q.QsWindow.window.screen === modelData
             readonly property bool multi: Quickshell.screens.length > 1
             glyph: "\u{F044A}"
-            title: multi ? ("Record " + (modelData.name || "screen")) : "Record the screen"
+            title: multi ? (modelData.name ? Tr.t("Record %1", [modelData.name]) : Tr.t("Record the screen")) : "Record the screen"
             sub: multi ? (currentScreen ? "This screen · until you stop it" : "Until you stop it") : "To Videos, until you stop it"
             on: false
             onToggled: { q.dismissed(); q.bar.toggleRecording(modelData.name || "") }

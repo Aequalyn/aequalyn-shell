@@ -18,6 +18,7 @@ import  "../../style/AequalynLooks.js" as AequalynLooks
 import "root:/plugins/atelier"
 import "root:/plugins/kit"
 import "root:/settings"
+import "root:/i18n"
 
 Scope {
   id: root
@@ -417,7 +418,7 @@ Scope {
 
   // new dock goes on the monitor of the dock whose settings are open
   function addDock(from) {
-    if (docks.length >= maxDocks) { warn("Maximum of " + maxDocks + " docks."); return; }
+    if (docks.length >= maxDocks) { warn(Tr.t("Maximum of %1 docks.", [maxDocks])); return; }
     const monitor = (from !== undefined && docks[from]) ? docks[from].monitor : "";
     const probe = { monitor: monitor };
     const count = e => docks.filter(d => d.edge === e && monOf(d) === monOf(probe)).length;

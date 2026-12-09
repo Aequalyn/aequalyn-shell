@@ -4,6 +4,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "root:/plugins/kit"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -43,7 +44,7 @@ Scope {
         m = rest.match(/exec_cmd\(\s*"([^"]+)"/)
         if (m) return m[1]
         m = rest.match(/(?:send_shortcut_once|universal)\(\s*"(\w+)",\s*"(\w)"/)
-        if (m) return root.appKeys[m[2]] ? "In the app: " + root.appKeys[m[2]] : "In the app: " + m[1] + " + " + m[2]
+        if (m) return Tr.t("In the app: %1", [root.appKeys[m[2]] ? Tr.maybe(root.appKeys[m[2]]) : m[1] + " + " + m[2]])
         // the window layouts' own keys (keys.lua)
         m = rest.match(/^K\.(\w+)\(\s*(-?\w*)/)
         if (m) {

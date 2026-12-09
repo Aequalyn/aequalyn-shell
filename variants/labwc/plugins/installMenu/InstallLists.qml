@@ -92,7 +92,7 @@ Item {
                 installed: Options.isInstalled(o, lists.installed),
                 enabled: lists.actionable(o),
                 hint: Options.isInstalled(o, lists.installed) ? "Already installed"
-                    : Options.related(o).length > 0 ? "See also: " + Options.related(o).join(", ") : ""
+                    : Options.related(o).length > 0 ? Tr.t("See also: %1", [Options.related(o).join(", ")]) : ""
             }));
     }
     readonly property var currentOption: {

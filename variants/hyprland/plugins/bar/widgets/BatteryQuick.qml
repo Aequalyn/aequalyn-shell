@@ -27,7 +27,7 @@ QuickPopup {
                     const m = /^(time to empty|time to full|energy-rate):\s*(.+)$/.exec(s.trim());
                     if (!m) continue;
                     if (m[1] === "energy-rate") q.rate = m[2];
-                    else q.timeLeft = (m[1] === "time to full" ? "Full in " : "Lasts ") + m[2];
+                    else q.timeLeft = Tr.t(m[1] === "time to full" ? "Full in %1" : "Lasts %1", [m[2]]);
                 }
             }
         }

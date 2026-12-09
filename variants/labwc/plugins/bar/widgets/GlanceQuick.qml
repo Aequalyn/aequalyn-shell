@@ -367,7 +367,7 @@ QuickPopup {
                     if (!q.backend) return ""
                     if (q.backend.loading && q.backend.lastSuccessAt <= 0) return "Checking..."
                     if (q.backend.lastSuccessAt <= 0) return "Not checked yet"
-                    return "Updated " + GlanceLogic.elapsed(q.backend.lastSuccessAt, q.nowMs)
+                    return Tr.t("Updated %1", [GlanceLogic.elapsed(q.backend.lastSuccessAt, q.nowMs)])
                 }
             }
 

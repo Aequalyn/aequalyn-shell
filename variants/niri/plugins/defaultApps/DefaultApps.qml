@@ -223,7 +223,7 @@ Scope {
                                     wrapMode: Text.WordWrap
                                 }
                                 Text {
-                                    text: Tr.maybe("Current default: " + (root.activeChoices.find(a => a.key === (apps.current[root.activeCategory] || ""))?.label || "Not set"))
+                                    text: Tr.t("Current default: %1", [Tr.maybe(root.activeChoices.find(a => a.key === (apps.current[root.activeCategory] || ""))?.label || "Not set")])
                                     color: root.theme.textSecondary
                                     font.pixelSize: 11
                                     font.family: root.font

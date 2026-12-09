@@ -187,3 +187,69 @@ These come from aequalyn-niri-keys; Super is niri's Mod on a TTY.	Acestea vin di
 Run aequalyn-niri-keys again after updating Aequalyn to refresh the generated binds.	Rulează din nou aequalyn-niri-keys după ce actualizezi Aequalyn, ca să reîmprospătezi combinațiile generate.	Voer aequalyn-niri-keys opnieuw uit na het bijwerken van Aequalyn om de gemaakte sneltoetsen te vernieuwen.	Relancez aequalyn-niri-keys après une mise à jour d'Aequalyn pour actualiser les raccourcis générés.	Ejecuta de nuevo aequalyn-niri-keys tras actualizar Aequalyn para renovar los atajos generados.
 Use aequalyn-update for Aequalyn-managed components.	Folosește aequalyn-update pentru componentele gestionate de Aequalyn.	Gebruik aequalyn-update voor onderdelen die Aequalyn beheert.	Utilisez aequalyn-update pour les composants gérés par Aequalyn.	Usa aequalyn-update para los componentes que gestiona Aequalyn.
 Persistence disabled — the screens are set again at login by aequalyn-labwc-monitors restore.	Persistență dezactivată — ecranele sunt setate din nou la autentificare de aequalyn-labwc-monitors restore.	Bewaren uitgeschakeld — de schermen worden bij het inloggen opnieuw ingesteld door aequalyn-labwc-monitors restore.	Persistance désactivée — les écrans sont réglés de nouveau à la connexion par aequalyn-labwc-monitors restore.	Persistencia desactivada — las pantallas se vuelven a ajustar al iniciar sesión con aequalyn-labwc-monitors restore.
+
+# Panels, the bar and the Store: texts that name an app, a device or a count
+%1 left	%1 rămase	nog %1	%1 restantes	quedan %1
+%1 so far	%1 până acum	%1 tot nu toe	%1 jusqu'ici	%1 hasta ahora
+%1 new notifications	%1 notificări noi	%1 nieuwe meldingen	%1 nouvelles notifications	%1 notificaciones nuevas
+Do not disturb on	Nu deranja pornit	Niet storen aan	Ne pas déranger activé	No molestar activado
+Bluetooth: connected to %1	Bluetooth: conectat la %1	Bluetooth: verbonden met %1	Bluetooth : connecté à %1	Bluetooth: conectado a %1
+Volume: %1%	Volum: %1%	Volume: %1%	Volume : %1 %	Volumen: %1 %
+Brightness: %1%	Luminozitate: %1%	Helderheid: %1%	Luminosité : %1 %	Brillo: %1 %
+Adding %1	Se adaugă %1	Bezig met toevoegen van %1	Ajout de %1	Añadiendo %1
+Adding category %1	Se adaugă categoria %1	Bezig met toevoegen van categorie %1	Ajout de la catégorie %1	Añadiendo la categoría %1
+Removing category %1	Se elimină categoria %1	Bezig met verwijderen van categorie %1	Retrait de la catégorie %1	Quitando la categoría %1
+Changing %1	Se schimbă %1	Bezig met wijzigen van %1	Modification de %1	Cambiando %1
+Changing the browser of %1	Se schimbă browserul pentru %1	Bezig met wijzigen van de browser van %1	Changement du navigateur de %1	Cambiando el navegador de %1
+Checking %1	Se verifică %1	Bezig met controleren van %1	Vérification de %1	Comprobando %1
+Importing %1	Se importă %1	Bezig met importeren van %1	Importation de %1	Importando %1
+Updating %1	Se actualizează %1	Bezig met bijwerken van %1	Mise à jour de %1	Actualizando %1
+Wearing %1	Se aplică %1	Bezig met aantrekken van %1	Application de %1	Aplicando %1
+Opening web apps with %1	Aplicațiile web se deschid cu %1	Web-apps openen met %1	Ouverture des applications web avec %1	Abriendo aplicaciones web con %1
+Nothing to set here. %1 calls it up while it is on.	Nimic de setat aici. %1 îl deschide cât e pornit.	Hier valt niets in te stellen. %1 roept het op zolang het aan staat.	Rien à régler ici. %1 l'appelle tant qu'il est activé.	Nada que ajustar aquí. %1 lo abre mientras está activado.
+Needs the AUR	Necesită AUR	Vereist de AUR	Nécessite l'AUR	Necesita el AUR
+Needs Flathub	Necesită Flathub	Vereist Flathub	Nécessite Flathub	Necesita Flathub
+Needs Snap	Necesită Snap	Vereist Snap	Nécessite Snap	Necesita Snap
+Failed (%1)	Eșuat (%1)	Mislukt (%1)	Échec (%1)	Falló (%1)
+Closing %1	Se închide %1	Bezig met sluiten van %1	Fermeture de %1	Cerrando %1
+Closing the app	Se închide aplicația	Bezig met sluiten van de app	Fermeture de l'application	Cerrando la aplicación
+The console and the games: on %1	Consola și jocurile: pe %1	De console en de games: op %1	La console et les jeux : sur %1	La consola y los juegos: en %1
+Now on %1: A for the next one	Acum pe %1: A pentru următorul	Nu op %1: A voor het volgende	Maintenant sur %1 : A pour le suivant	Ahora en %1: A para la siguiente
+Pick apps for the Applications tab  ·  %1 / %2	Alege aplicații pentru fila Aplicații  ·  %1 / %2	Kies apps voor het tabblad Applicaties  ·  %1 / %2	Choisissez des applications pour l'onglet Applications  ·  %1 / %2	Elige aplicaciones para la pestaña Aplicaciones  ·  %1 / %2
+Terminal  ·  exit, or %1, to close it	Terminal  ·  exit sau %1 îl închide	Terminal  ·  exit, of %1, om hem te sluiten	Terminal  ·  exit, ou %1, pour le fermer	Terminal  ·  exit, o %1, para cerrarlo
+Could not join: %1	Conectarea a eșuat: %1	Kon niet verbinden: %1	Connexion impossible : %1	No se pudo conectar: %1
+Could not run %1	%1 nu a putut rula	Kon %1 niet uitvoeren	Impossible de lancer %1	No se pudo ejecutar %1
+Count down %1 minute	Numără invers %1 minut	%1 minuut aftellen	Compte à rebours de %1 minute	Cuenta atrás de %1 minuto
+Count down %1 minutes	Numără invers %1 minute	%1 minuten aftellen	Compte à rebours de %1 minutes	Cuenta atrás de %1 minutos
+Stop the timer	Oprește cronometrul	De timer stoppen	Arrêter le minuteur	Detener el temporizador
+Stop the stopwatch	Oprește cronometrul de măsurare	De stopwatch stoppen	Arrêter le chronomètre	Detener el cronómetro
+Stop the Pomodoro	Oprește Pomodoro	De Pomodoro stoppen	Arrêter le Pomodoro	Detener el Pomodoro
+Current default: %1	Implicită acum: %1	Huidige standaard: %1	Par défaut actuellement : %1	Predeterminada ahora: %1
+Paste the %1 marked	Lipește cele %1 marcate	De %1 gemarkeerde plakken	Coller les %1 marqués	Pegar los %1 marcados
+Delete the %1 marked	Șterge cele %1 marcate	De %1 gemarkeerde verwijderen	Supprimer les %1 marqués	Eliminar los %1 marcados
+Nothing matches “%1”.	Nimic nu se potrivește cu „%1”.	Niets komt overeen met “%1”.	Rien ne correspond à « %1 ».	Nada coincide con «%1».
+Nothing here in %1.	Nimic aici în %1.	Hier staat niets in %1.	Rien ici dans %1.	Nada aquí en %1.
+this filter	acest filtru	dit filter	ce filtre	este filtro
+Denied automatically in %1 s	Refuzat automat în %1 s	Automatisch geweigerd over %1 s	Refusé automatiquement dans %1 s	Denegado automáticamente en %1 s
+for: %1	pentru: %1	voor: %1	pour : %1	para: %1
+Focus: %1	Focalizează: %1	Focus: %1	Focus : %1	Enfocar: %1
+Focusing: %1 min left	Concentrare: %1 min rămase	Focus: nog %1 min	Concentration : %1 min restantes	Concentración: quedan %1 min
+Full in %1	Plină în %1	Vol over %1	Pleine dans %1	Llena en %1
+Lasts %1	Mai ține %1	Gaat nog %1 mee	Tient encore %1	Dura %1
+Record %1	Înregistrează %1	%1 opnemen	Enregistrer %1	Grabar %1
+Record the screen	Înregistrează ecranul	Het scherm opnemen	Enregistrer l'écran	Grabar la pantalla
+Image · %1	Imagine · %1	Afbeelding · %1	Image · %1	Imagen · %1
+In the app: %1	În aplicație: %1	In de app: %1	Dans l'application : %1	En la aplicación: %1
+Installing %1	Se instalează %1	Bezig met installeren van %1	Installation de %1	Instalando %1
+Removing %1	Se elimină %1	Bezig met verwijderen van %1	Retrait de %1	Quitando %1
+See also: %1	Vezi și: %1	Zie ook: %1	Voir aussi : %1	Ver también: %1
+L1 and L2 need as many numbers each (%1 and %2)	L1 și L2 au nevoie de tot atâtea numere fiecare (%1 și %2)	L1 en L2 hebben elk evenveel getallen nodig (%1 en %2)	L1 et L2 doivent avoir autant de nombres chacune (%1 et %2)	L1 y L2 necesitan la misma cantidad de números (%1 y %2)
+Maximum of %1 docks.	Maximum %1 dock-uri.	Maximaal %1 docks.	%1 docks au maximum.	Máximo %1 docks.
+To %1	Spre %1	Naar %1	Vers %1	A %1
+Turn off %1	Oprește %1	%1 uitzetten	Désactiver %1	Desactivar %1
+Turn on %1	Pornește %1	%1 aanzetten	Activer %1	Activar %1
+Plugin · on	Plugin · pornit	Plug-in · aan	Plugin · activé	Plugin · activado
+Plugin · off	Plugin · oprit	Plug-in · uit	Plugin · désactivé	Plugin · desactivado
+Updated %1	Actualizat %1	Bijgewerkt %1	Mis à jour %1	Actualizado %1
+1–4 widths · M maximize · C center · F float · Esc close	1–4 lățimi · M maximizează · C centrează · F plutitor · Esc închide	1–4 breedtes · M maximaliseren · C centreren · F zwevend · Esc sluiten	1–4 largeurs · M agrandir · C centrer · F flottant · Échap fermer	1–4 anchos · M maximizar · C centrar · F flotante · Esc cerrar
+↑↓ navigate · ⏎ paste · esc close	↑↓ navighează · ⏎ lipește · esc închide	↑↓ navigeren · ⏎ plakken · esc sluiten	↑↓ naviguer · ⏎ coller · échap fermer	↑↓ navegar · ⏎ pegar · esc cerrar

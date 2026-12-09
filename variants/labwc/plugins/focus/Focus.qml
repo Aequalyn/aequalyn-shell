@@ -5,6 +5,7 @@ import Quickshell
 import Quickshell.Io
 import "root:/plugins/kit"
 import "root:/plugins/notifications"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -44,7 +45,7 @@ Scope {
         theme: root.theme
         name: "focus"
         icon: "\u{F0F6E}"
-        title: root.on ? "Focusing: " + root.left + " min left" : "Focus"
+        title: root.on ? Tr.t("Focusing: %1 min left", [root.left]) : "Focus"
         input: false
         panelHeight: 380
         items: (root.on ? [{ icon: "\u{F04DB}", title: "End focus now", sub: "Messages show again", act: "end" }] : []).concat([

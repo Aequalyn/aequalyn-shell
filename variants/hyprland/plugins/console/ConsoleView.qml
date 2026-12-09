@@ -447,7 +447,7 @@ FocusScope {
                     anchors.margins: 28
                     spacing: 16
                     Text {
-                        text: Tr.maybe("Pick apps for the Applications tab  ·  " + view.appIds.length + " / " + view.maxApps)
+                        text: Tr.t("Pick apps for the Applications tab  ·  %1 / %2", [view.appIds.length, view.maxApps])
                         color: view.c_text; font.family: view.font; font.pixelSize: 22
                     }
                     ListView {
@@ -575,7 +575,7 @@ FocusScope {
                 Text {
                     id: termTitle
                     x: 18; y: 12
-                    text: Tr.maybe("Terminal  ·  exit, or " + (view.pad ? view.btn("console") : "Super + Tab") + ", to close it")
+                    text: Tr.t("Terminal  ·  exit, or %1, to close it", [view.pad ? view.btn("console") : "Super + Tab"])
                     color: view.c_muted; font.family: view.font; font.pixelSize: 14
                 }
                 Item {
@@ -622,7 +622,7 @@ FocusScope {
                             spacing: 2
                             Text { text: Tr.maybe(srow.modelData.name); color: view.c_text; font.family: view.font; font.pixelSize: 19 }
                             Text { readonly property string about: srow.modelData.action === "screen"
-                                       ? (view.screenName ? "Now on " + view.screenName + ": A for the next one" : "The first screen")
+                                       ? (view.screenName ? Tr.t("Now on %1: A for the next one", [view.screenName]) : "The first screen")
                                        : srow.modelData.action === "mirror" ? (view.mirror ? "On: A turns it off" : "Off: A turns it on")
                                        : srow.modelData.action === "split" ? (view.split ? "On: the games here, the apps on the other screen (two screens)"
                                                                                          : "Off: the apps show where the games do")

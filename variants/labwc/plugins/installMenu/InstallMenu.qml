@@ -8,6 +8,7 @@ import Quickshell.Io
 import "root:/plugins/kit"
 import "root:/plugins/installMenu" as InstallUi
 import "InstallOptions.js" as Options
+import "root:/i18n"
 
 pragma ComponentBehavior: Bound
 
@@ -48,7 +49,7 @@ Scope {
         panel.open = false;
         // everything shows what it does in the Store's live panel: a package goes through the
         // Store already; any other command (an agent's install, its removal) is sent there
-        const label = (root.mode === "remove" ? "Removing " : "Installing ") + o.label;
+        const label = Tr.t(root.mode === "remove" ? "Removing %1" : "Installing %1", [o.label]);
         const quote = w => "'" + String(w).replace(/'/g, "'\\''") + "'";
         Quickshell.execDetached(cmd[0] === "qs" ? cmd
             : ["qs", "ipc", "call", "store", "live", label, cmd.map(quote).join(" ")]);

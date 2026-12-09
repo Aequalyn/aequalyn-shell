@@ -11,6 +11,7 @@ pragma Singleton
 import Quickshell
 import Quickshell.Io
 import QtQuick
+import "root:/i18n"
 
 QtObject {
     id: root
@@ -33,7 +34,7 @@ QtObject {
             const e = root.history[i]
             if (!e) continue
             const preview = e.type === "image"
-                ? "Image · " + (e.mime || "image/png")
+                ? Tr.t("Image · %1", [e.mime || "image/png"])
                 : String(e.text || "").replace(/[\r\n]+/g, " ↵ ")
             if (q !== "" && preview.toLowerCase().indexOf(q) < 0
                     && (e.type !== "text" || String(e.text || "").toLowerCase().indexOf(q) < 0))

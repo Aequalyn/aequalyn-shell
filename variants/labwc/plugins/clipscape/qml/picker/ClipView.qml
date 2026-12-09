@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import "../js/Clips.js" as Clips
 import "../controls"
+import "root:/i18n"
 
 // The history, searchable, with the selected clip beside it (or under it when there is
 // no room). The same view is the picker (Super+Ctrl+V) and the panel's Clips tab.
@@ -201,7 +202,7 @@ Item {
         }
         const k = Clips.kindOf(c)
         const out = [
-            { key: "paste", label: marks.length > 1 ? "Paste the " + marks.length + " marked" : "Paste", keys: cfg.enterAction === "paste" ? "Enter" : "Shift+Enter" },
+            { key: "paste", label: marks.length > 1 ? Tr.t("Paste the %1 marked", [marks.length]) : "Paste", keys: cfg.enterAction === "paste" ? "Enter" : "Shift+Enter" },
             { key: "copy", label: "Copy", keys: cfg.enterAction === "paste" ? "Shift+Enter" : "Enter" }
         ]
         if (c.kind === "text") out.push({ key: "type", label: "Type it out", keys: "Ctrl+T" })
@@ -218,7 +219,7 @@ Item {
         if (k === "link") out.push({ key: "open", label: "Open the link", keys: "Alt+Enter" })
         if (k === "files") out.push({ key: "open", label: "Show the folder", keys: "Alt+Enter" })
         if (c.secret) out.push({ key: "reveal", label: masked ? "Show secrets" : "Hide secrets", keys: "Ctrl+H" })
-        out.push({ key: "delete", label: marks.length > 1 ? "Delete the " + marks.length + " marked" : "Delete", keys: "Del", danger: true })
+        out.push({ key: "delete", label: marks.length > 1 ? Tr.t("Delete the %1 marked", [marks.length]) : "Delete", keys: "Del", danger: true })
         return out
     }
 
@@ -491,7 +492,7 @@ Item {
                         text: !view.store || !view.store.ready ? "Reading the history…"
                             : view.store.clips.length === 0
                               ? (view.svc.paused ? "Recording is paused. Click Paused to start again." : "Nothing copied yet. Copy something and it shows up here.")
-                              : (view.query !== "" ? "Nothing matches “" + view.query + "”." : "Nothing here in " + (Clips.FILTERS.find(f => f.key === view.filter) || { label: "this filter" }).label + ".")
+                              : (view.query !== "" ? Tr.t("Nothing matches “%1”.", [view.query]) : Tr.t("Nothing here in %1.", [Tr.maybe((Clips.FILTERS.find(f => f.key === view.filter) || { label: "this filter" }).label)]))
                     }
                 }
             }

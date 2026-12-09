@@ -735,7 +735,7 @@ Scope {
                                             visible: !root.fit
                                             Layout.fillWidth: true
                                             text: root.l2.v.length && root.l1.v.length !== root.l2.v.length
-                                                  ? "L1 and L2 need as many numbers each (" + root.l1.v.length + " and " + root.l2.v.length + ")"
+                                                  ? Tr.t("L1 and L2 need as many numbers each (%1 and %2)", [root.l1.v.length, root.l2.v.length])
                                                   : "Two lists of the same length show the line and the parabola through them."
                                             wrapMode: Text.WordWrap
                                             color: panel.c_muted

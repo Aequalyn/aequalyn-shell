@@ -54,7 +54,7 @@ PanelWindow {
     }
     function stateText(t) {
         return !t ? "" : t.phase === "waiting" ? Tr.t("Waiting for %1 to be free", [t.lane]) : t.phase === "running" ? "Running…"
-             : t.code === 0 ? "Done" : "Failed (" + t.code + ")"
+             : t.code === 0 ? Tr.t("Done") : Tr.t("Failed (%1)", [t.code])
     }
 
     // run a shell command in a new tab; `done(code, lines)` is called when it ends. The same

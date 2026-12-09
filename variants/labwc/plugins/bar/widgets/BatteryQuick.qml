@@ -30,7 +30,7 @@ QuickPopup {
                     const m = /^(time to empty|time to full|energy-rate):\s*(.+)$/.exec(s.trim());
                     if (!m) continue;
                     if (m[1] === "energy-rate") q.rate = m[2];
-                    else q.timeLeft = (m[1] === "time to full" ? "Full in " : "Lasts ") + m[2];
+                    else q.timeLeft = Tr.t(m[1] === "time to full" ? "Full in %1" : "Lasts %1", [m[2]]);
                 }
                 q.infoReady = true;
             }
@@ -62,7 +62,7 @@ QuickPopup {
                 Layout.fillWidth: true
                 spacing: 2
                 Text { Layout.fillWidth: true; text: Tr.maybe(q.timeLeft !== "" ? q.timeLeft : (SystemInfo.batteryCharging ? "Charging" : "Working it out…")); color: Quick.theme.textSecondary; font.family: Quick.mono; font.pixelSize: 12; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8) }
-                Text { Layout.fillWidth: true; text: Tr.maybe(q.rate !== "" ? "Using " + q.rate : " "); opacity: q.rate !== "" ? 1 : 0; color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
+                Text { Layout.fillWidth: true; text: q.rate !== "" ? Tr.t("Using %1", [q.rate]) : " "; opacity: q.rate !== "" ? 1 : 0; color: Quick.theme.textMuted; font.family: Quick.mono; font.pixelSize: 11 }
             }
         }
         Rectangle {

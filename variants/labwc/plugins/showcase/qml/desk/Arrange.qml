@@ -4,6 +4,7 @@ import Quickshell.Wayland
 import "root:/plugins/compositor"
 import "../controls"
 import "../js/Kinds.js" as Kinds
+import "root:/i18n"
 
 // Arrange: the widgets above everything, on a shaded desktop, to drag around.
 // Drag to move (onto another screen too), drag the corner to resize, Shift for no
@@ -284,7 +285,7 @@ Item {
                                 Btn {
                                     ui: root.ui
                                     visible: root.manyScreens && slot.w !== null && slot.w.screen !== "*"
-                                    text: "To " + root.svc.nextScreenOf(slot.wid)
+                                    text: Tr.t("To %1", [root.svc.nextScreenOf(slot.wid)])
                                     onClicked: root.sendToNext(slot.wid)
                                 }
                                 Btn { ui: root.ui; text: "Duplicate"; onClicked: root.svc.duplicateWidget(slot.wid) }

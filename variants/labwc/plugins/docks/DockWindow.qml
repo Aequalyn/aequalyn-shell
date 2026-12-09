@@ -738,7 +738,7 @@ PanelWindow {
       if (s && s.entry) {
         out.push({ t: "New window", f: () => win.launchEntry(s.entry) });
         (s.entry.actions || []).forEach(a => { out.push({ t: a.name, f: () => win.launchEntry(a) }); });
-        s.wins.forEach(t => { out.push({ t: "Focus: " + t.title.slice(0, 32), f: () => t.activate() }); });
+        s.wins.forEach(t => { out.push({ t: Tr.t("Focus: %1", [t.title.slice(0, 32)]), f: () => t.activate() }); });
         if (s.wins.length > 0) out.push({ t: "Close window(s)", f: () => s.wins.forEach(t => t.close()) });
       }
       // "Remove from dock" is always available — even for placeholder entries

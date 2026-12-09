@@ -10,6 +10,7 @@ import "root:/settings/center"
 import "../../settings/center/Pages.js" as Pages
 import "../../Plugins.js" as PluginRegistry
 import "../../PluginInfo.js" as PluginInfo
+import "root:/i18n"
 
 Scope {
     id: root
@@ -34,13 +35,13 @@ Scope {
             const p = Pages.pages[id]
             if (!p) continue
             out.push({ icon: p.icon, title: p.label, sub: "Settings", page: id, words: (p.also || "") })
-            for (const w of (p.words || [])) out.push({ icon: p.icon, title: w, sub: "Settings › " + p.label, page: id, words: "" })
+            for (const w of (p.words || [])) out.push({ icon: p.icon, title: w, sub: Tr.t("Settings") + " › " + Tr.maybe(p.label), page: id, words: "" })
         }
         return out
     }
     readonly property var pluginItems: PluginRegistry.list.filter(p => p.id !== "settings").map(p => {
         const on = AequalynSettings.enabledPlugins.indexOf(p.id) >= 0
-        return { icon: PluginInfo.of(p.id).icon, title: (on ? "Turn off " : "Turn on ") + p.label, sub: "Plugin · " + (on ? "on" : "off"),
+        return { icon: PluginInfo.of(p.id).icon, title: Tr.t(on ? "Turn off %1" : "Turn on %1", [Tr.maybe(p.label)]), sub: Tr.t(on ? "Plugin · on" : "Plugin · off"),
                  plugin: p.id, on: on, words: PluginInfo.of(p.id).about }
     })
     function score(item, q) {

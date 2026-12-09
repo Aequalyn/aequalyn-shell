@@ -18,8 +18,8 @@ Rectangle {
   readonly property int unread: NotificationService.unread
   readonly property bool dnd: NotificationService.doNotDisturb
   Accessible.role: Accessible.Button
-  Accessible.name: (dnd ? "Do not disturb on, " : "")
-                   + (unread > 0 ? unread + " new notifications" : "No new notifications")
+  Accessible.name: (dnd ? Tr.t("Do not disturb on") + ", " : "")
+                   + (unread > 0 ? Tr.t("%1 new notifications", [unread]) : Tr.t("No new notifications"))
   height: 24
   width: unread > 0 ? badge.width + 30 : 26
   radius: 12

@@ -150,3 +150,45 @@ The keybind helper refused the change.	Asistentul de scurtături a refuzat schim
 These come from rc.xml; Super is the Windows key.	Acestea vin din rc.xml; Super e tasta Windows.	Deze komen uit rc.xml; Super is de Windows-toets.	Ceux-ci viennent de rc.xml ; Super est la touche Windows.	Estos vienen de rc.xml; Super es la tecla Windows.
 Window actions come from labwc's built-in commands.	Acțiunile ferestrelor vin din comenzile integrate labwc.	Vensteracties komen uit de ingebouwde opdrachten van labwc.	Les actions de fenêtre viennent des commandes intégrées de labwc.	Las acciones de ventana vienen de los comandos integrados de labwc.
 Keys held by the compositor or a plugin are shown as written in rc.xml.	Tastele ținute de compozitor sau de un plugin apar cum sunt scrise în rc.xml.	Toetsen die de compositor of een plug-in vasthoudt worden getoond zoals ze in rc.xml staan.	Les touches tenues par le compositeur ou un plugin s'affichent telles qu'écrites dans rc.xml.	Las teclas reservadas por el compositor o un complemento se muestran tal como están en rc.xml.
+
+# Keybind labels for the ten workspaces (made by a loop in Binds.js)
+Go to workspace 1	Mergi la spațiul de lucru 1	Naar werkruimte 1	Aller à l'espace de travail 1	Ir al espacio de trabajo 1
+Move the window to workspace 1	Mută fereastra pe spațiul de lucru 1	Venster naar werkruimte 1	Déplacer la fenêtre vers l'espace de travail 1	Mover la ventana al espacio de trabajo 1
+Move window to workspace 1	Mută fereastra pe spațiul de lucru 1	Venster naar werkruimte 1	Déplacer la fenêtre vers l'espace de travail 1	Mover la ventana al espacio de trabajo 1
+Move to workspace 1	Mută pe spațiul de lucru 1	Naar werkruimte 1 verplaatsen	Déplacer vers l'espace de travail 1	Mover al espacio de trabajo 1
+Go to workspace 2	Mergi la spațiul de lucru 2	Naar werkruimte 2	Aller à l'espace de travail 2	Ir al espacio de trabajo 2
+Move the window to workspace 2	Mută fereastra pe spațiul de lucru 2	Venster naar werkruimte 2	Déplacer la fenêtre vers l'espace de travail 2	Mover la ventana al espacio de trabajo 2
+Move window to workspace 2	Mută fereastra pe spațiul de lucru 2	Venster naar werkruimte 2	Déplacer la fenêtre vers l'espace de travail 2	Mover la ventana al espacio de trabajo 2
+Move to workspace 2	Mută pe spațiul de lucru 2	Naar werkruimte 2 verplaatsen	Déplacer vers l'espace de travail 2	Mover al espacio de trabajo 2
+Go to workspace 3	Mergi la spațiul de lucru 3	Naar werkruimte 3	Aller à l'espace de travail 3	Ir al espacio de trabajo 3
+Move the window to workspace 3	Mută fereastra pe spațiul de lucru 3	Venster naar werkruimte 3	Déplacer la fenêtre vers l'espace de travail 3	Mover la ventana al espacio de trabajo 3
+Move window to workspace 3	Mută fereastra pe spațiul de lucru 3	Venster naar werkruimte 3	Déplacer la fenêtre vers l'espace de travail 3	Mover la ventana al espacio de trabajo 3
+Move to workspace 3	Mută pe spațiul de lucru 3	Naar werkruimte 3 verplaatsen	Déplacer vers l'espace de travail 3	Mover al espacio de trabajo 3
+Go to workspace 4	Mergi la spațiul de lucru 4	Naar werkruimte 4	Aller à l'espace de travail 4	Ir al espacio de trabajo 4
+Move the window to workspace 4	Mută fereastra pe spațiul de lucru 4	Venster naar werkruimte 4	Déplacer la fenêtre vers l'espace de travail 4	Mover la ventana al espacio de trabajo 4
+Move window to workspace 4	Mută fereastra pe spațiul de lucru 4	Venster naar werkruimte 4	Déplacer la fenêtre vers l'espace de travail 4	Mover la ventana al espacio de trabajo 4
+Move to workspace 4	Mută pe spațiul de lucru 4	Naar werkruimte 4 verplaatsen	Déplacer vers l'espace de travail 4	Mover al espacio de trabajo 4
+Go to workspace 5	Mergi la spațiul de lucru 5	Naar werkruimte 5	Aller à l'espace de travail 5	Ir al espacio de trabajo 5
+Move the window to workspace 5	Mută fereastra pe spațiul de lucru 5	Venster naar werkruimte 5	Déplacer la fenêtre vers l'espace de travail 5	Mover la ventana al espacio de trabajo 5
+Move window to workspace 5	Mută fereastra pe spațiul de lucru 5	Venster naar werkruimte 5	Déplacer la fenêtre vers l'espace de travail 5	Mover la ventana al espacio de trabajo 5
+Move to workspace 5	Mută pe spațiul de lucru 5	Naar werkruimte 5 verplaatsen	Déplacer vers l'espace de travail 5	Mover al espacio de trabajo 5
+Go to workspace 6	Mergi la spațiul de lucru 6	Naar werkruimte 6	Aller à l'espace de travail 6	Ir al espacio de trabajo 6
+Move the window to workspace 6	Mută fereastra pe spațiul de lucru 6	Venster naar werkruimte 6	Déplacer la fenêtre vers l'espace de travail 6	Mover la ventana al espacio de trabajo 6
+Move window to workspace 6	Mută fereastra pe spațiul de lucru 6	Venster naar werkruimte 6	Déplacer la fenêtre vers l'espace de travail 6	Mover la ventana al espacio de trabajo 6
+Move to workspace 6	Mută pe spațiul de lucru 6	Naar werkruimte 6 verplaatsen	Déplacer vers l'espace de travail 6	Mover al espacio de trabajo 6
+Go to workspace 7	Mergi la spațiul de lucru 7	Naar werkruimte 7	Aller à l'espace de travail 7	Ir al espacio de trabajo 7
+Move the window to workspace 7	Mută fereastra pe spațiul de lucru 7	Venster naar werkruimte 7	Déplacer la fenêtre vers l'espace de travail 7	Mover la ventana al espacio de trabajo 7
+Move window to workspace 7	Mută fereastra pe spațiul de lucru 7	Venster naar werkruimte 7	Déplacer la fenêtre vers l'espace de travail 7	Mover la ventana al espacio de trabajo 7
+Move to workspace 7	Mută pe spațiul de lucru 7	Naar werkruimte 7 verplaatsen	Déplacer vers l'espace de travail 7	Mover al espacio de trabajo 7
+Go to workspace 8	Mergi la spațiul de lucru 8	Naar werkruimte 8	Aller à l'espace de travail 8	Ir al espacio de trabajo 8
+Move the window to workspace 8	Mută fereastra pe spațiul de lucru 8	Venster naar werkruimte 8	Déplacer la fenêtre vers l'espace de travail 8	Mover la ventana al espacio de trabajo 8
+Move window to workspace 8	Mută fereastra pe spațiul de lucru 8	Venster naar werkruimte 8	Déplacer la fenêtre vers l'espace de travail 8	Mover la ventana al espacio de trabajo 8
+Move to workspace 8	Mută pe spațiul de lucru 8	Naar werkruimte 8 verplaatsen	Déplacer vers l'espace de travail 8	Mover al espacio de trabajo 8
+Go to workspace 9	Mergi la spațiul de lucru 9	Naar werkruimte 9	Aller à l'espace de travail 9	Ir al espacio de trabajo 9
+Move the window to workspace 9	Mută fereastra pe spațiul de lucru 9	Venster naar werkruimte 9	Déplacer la fenêtre vers l'espace de travail 9	Mover la ventana al espacio de trabajo 9
+Move window to workspace 9	Mută fereastra pe spațiul de lucru 9	Venster naar werkruimte 9	Déplacer la fenêtre vers l'espace de travail 9	Mover la ventana al espacio de trabajo 9
+Move to workspace 9	Mută pe spațiul de lucru 9	Naar werkruimte 9 verplaatsen	Déplacer vers l'espace de travail 9	Mover al espacio de trabajo 9
+Go to workspace 10	Mergi la spațiul de lucru 10	Naar werkruimte 10	Aller à l'espace de travail 10	Ir al espacio de trabajo 10
+Move the window to workspace 10	Mută fereastra pe spațiul de lucru 10	Venster naar werkruimte 10	Déplacer la fenêtre vers l'espace de travail 10	Mover la ventana al espacio de trabajo 10
+Move window to workspace 10	Mută fereastra pe spațiul de lucru 10	Venster naar werkruimte 10	Déplacer la fenêtre vers l'espace de travail 10	Mover la ventana al espacio de trabajo 10
+Move to workspace 10	Mută pe spațiul de lucru 10	Naar werkruimte 10 verplaatsen	Déplacer vers l'espace de travail 10	Mover al espacio de trabajo 10

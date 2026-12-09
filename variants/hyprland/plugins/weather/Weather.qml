@@ -66,7 +66,7 @@ Scope {
         input: false
         panelHeight: 380
         status: root.error
-        items: (root.now ? [{ icon: root.now.icon, title: root.now.temp + "  " + root.now.text, sub: "Feels like " + root.now.feels }] : [])
+        items: (root.now ? [{ icon: root.now.icon, title: root.now.temp + "  " + root.now.text, sub: Tr.t("Feels like %1", [root.now.feels]) }] : [])
             .concat(root.days.map(d => ({ icon: d.icon, title: Tr.date(new Date(d.date + "T12:00:00"), "dddd"), sub: d.text, hint: d.min + " – " + d.max })))
             .concat([{ icon: "\u{F0493}", title: "Change the place or units", sub: "Plugins › Weather, in the control center", act: "settings" }])
         hints: [["Enter", "on its row: settings"], ["Esc", "close"]]

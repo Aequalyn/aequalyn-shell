@@ -148,7 +148,7 @@ Scope {
           Behavior on opacity { NumberAnimation { duration: 150 } }
 
           Accessible.role: Accessible.ProgressBar
-          Accessible.name: root.volumeMuted ? "Volume: muted" : "Volume: " + Math.round(root.volumeValue * 100) + "%"
+          Accessible.name: root.volumeMuted ? Tr.t("Volume: muted") : Tr.t("Volume: %1%", [Math.round(root.volumeValue * 100)])
 
           ColumnLayout {
             anchors.fill: parent
@@ -218,7 +218,7 @@ Scope {
           Behavior on opacity { NumberAnimation { duration: 150 } }
 
           Accessible.role: Accessible.ProgressBar
-          Accessible.name: "Brightness: " + Math.round(root.brightnessValue * 100) + "%"
+          Accessible.name: Tr.t("Brightness: %1%", [Math.round(root.brightnessValue * 100)])
 
           ColumnLayout {
             anchors.fill: parent

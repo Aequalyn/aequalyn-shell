@@ -163,7 +163,7 @@ Scope {
                     Text {
                         visible: root.request !== null
                         text: root.request
-                              ? root.request.label + "  ·  " + root.request.plugin
+                              ? Tr.maybe(root.request.label) + "  ·  " + root.request.plugin
                                 + (root.request.version ? "  ·  v" + root.request.version : "")
                                 + (root.request.source === "store" ? "  ·  from the Store" : "  ·  built-in")
                               : ""
@@ -216,7 +216,7 @@ Scope {
                     Text {
                         visible: root.request !== null && root.request.actionLabel !== ""
                         Layout.fillWidth: true
-                        text: Tr.maybe(root.request ? "for: " + root.request.actionLabel : "")
+                        text: root.request ? Tr.t("for: %1", [Tr.maybe(root.request.actionLabel)]) : ""
                         color: root.theme.textMuted
                         font.pixelSize: 11
                         font.family: root.font
@@ -270,7 +270,7 @@ Scope {
                         id: countdownWidth
                         font.pixelSize: 11
                         font.family: root.font
-                        text: "Denied automatically in " + root.timeoutSeconds + " s"
+                        text: Tr.t("Denied automatically in %1 s", [root.timeoutSeconds])
                     }
                     GridLayout {
                         id: footer

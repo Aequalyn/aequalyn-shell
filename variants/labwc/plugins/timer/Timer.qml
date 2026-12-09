@@ -5,6 +5,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "root:/plugins/kit"
+import "root:/i18n"
 
 Scope {
     id: root
@@ -74,8 +75,8 @@ Scope {
         panelHeight: 430
         items: {
             const n = parseFloat(panel.query)
-            const typed = isFinite(n) && n > 0 && n <= 600 ? [{ icon: "\u{F051B}", title: "Count down " + n + (n === 1 ? " minute" : " minutes"), act: "timer", min: n }] : []
-            const running = root.mode !== "" ? [{ icon: "\u{F04DB}", title: "Stop the " + root.modeName.toLowerCase(), sub: root.label + (root.mode === "stopwatch" ? " so far" : " left"), act: "stop" }] : []
+            const typed = isFinite(n) && n > 0 && n <= 600 ? [{ icon: "\u{F051B}", title: Tr.t(n === 1 ? "Count down %1 minute" : "Count down %1 minutes", [n]), act: "timer", min: n }] : []
+            const running = root.mode !== "" ? [{ icon: "\u{F04DB}", title: Tr.t(root.mode === "stopwatch" ? "Stop the stopwatch" : root.mode === "timer" ? "Stop the timer" : "Stop the Pomodoro"), sub: Tr.t(root.mode === "stopwatch" ? "%1 so far" : "%1 left", [root.label]), act: "stop" }] : []
             return typed.concat(running, [
                 { icon: "\u{F0130}", title: "Pomodoro", sub: "25 minutes of work, then 5 of rest, until you stop it", act: "work", min: 25 },
                 { icon: "\u{F051B}", title: "5 minutes", act: "timer", min: 5 },

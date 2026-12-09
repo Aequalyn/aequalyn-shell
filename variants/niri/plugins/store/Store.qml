@@ -764,7 +764,7 @@ Scope {
             'f=$(find "$1" -maxdepth 1 -type f ! -name ".*" | LC_ALL=C sort | head -n 1); [ -n "$f" ] && exec aequalyn-wallpaper set "$f"',
             "sh", root.wallpaperDir + "/" + entry.id]);
         else if (kind === "wallpaper") root.runSide(["aequalyn-wallpaper", "set", root.wallpaperDir + "/" + entry.id]);
-        else if (kind === "look") root.runJob("Wearing " + name, ["apply-look", entry.id]);
+        else if (kind === "look") root.runJob(Tr.t("Wearing %1", [name]), ["apply-look", entry.id]);
     }
     function communityHint(kind) {
         if (kind === "") return "";
@@ -1342,14 +1342,14 @@ Scope {
         const app = root.browserTarget;
         if (!app) return;
         root.browserTarget = null;
-        root.runCmd("Changing the browser of " + app.name,
+        root.runCmd(Tr.t("Changing the browser of %1", [app.name]),
                     ["aequalyn-webapp", "set-app-browser", app.slug, bid || "default"]);
     }
     function setWebCategory(cat) {
         const app = root.categoryTarget;
         if (!app) return;
         root.categoryTarget = null;
-        root.runCmd("Changing " + app.name,
+        root.runCmd(Tr.t("Changing %1", [app.name]),
                     ["aequalyn-webapp", "set-category", app.slug, cat || "none"]);
     }
     function renameWebCategory(id, label) {
@@ -1513,7 +1513,7 @@ Scope {
     // path typed in)
     function importField() {
         const file = appField.text.trim();
-        if (file !== "") root.runJob("Importing " + file, ["import-appimage", file]);
+        if (file !== "") root.runJob(Tr.t("Importing %1", [file]), ["import-appimage", file]);
     }
     // the picker, drawn inside this window: a layer-shell panel sits over every
     // normal window, so the desktop's own dialog opens beneath it and cannot be
@@ -1659,7 +1659,7 @@ Scope {
         function appimage(path: string): string {
             root.openSection("appimage"); root.open = true; root.refresh();
             appField.text = path;
-            root.runJob("Checking " + path, ["check-appimage", path]);
+            root.runJob(Tr.t("Checking %1", [path]), ["check-appimage", path]);
             return "ok";
         }
         // install from a git URL (or a folder), with every check first
@@ -1972,7 +1972,7 @@ Scope {
                 Btn {
                     visible: !bcard.have
                     implicitHeight: 26
-                    text: bcard.ready ? "Install" : "Needs " + (bcard.modelData.source === "AUR" ? "the AUR" : bcard.modelData.source === "Flatpak" ? "Flathub" : "Snap")
+                    text: bcard.ready ? "Install" : Tr.t(bcard.modelData.source === "AUR" ? "Needs the AUR" : bcard.modelData.source === "Flatpak" ? "Needs Flathub" : "Needs Snap")
                     primary: bcard.ready
                     enabled: bcard.ready
                     onClicked: root.installFound(bcard.modelData)
@@ -2630,7 +2630,7 @@ Scope {
                 visible: row.kind !== "appimage"
                 text: "Update"
                 enabled: !root.busy
-                onClicked: root.runJob("Updating " + row.modelData.id, ["update", row.kind, row.modelData.id])
+                onClicked: root.runJob(Tr.t("Updating %1", [row.modelData.id]), ["update", row.kind, row.modelData.id])
             }
             Btn {
                 text: "Remove"
@@ -3950,7 +3950,7 @@ Scope {
                                                 const label = text.trim();
                                                 if (label === "" || root.busy) return;
                                                 text = "";
-                                                root.runCmd("Adding category " + label, ["aequalyn-webapp", "category-add", label]);
+                                                root.runCmd(Tr.t("Adding category %1", [label]), ["aequalyn-webapp", "category-add", label]);
                                             }
                                         }
                                         Btn {
@@ -3960,7 +3960,7 @@ Scope {
                                             onClicked: {
                                                 const label = newWebCategory.text.trim();
                                                 newWebCategory.text = "";
-                                                root.runCmd("Adding category " + label, ["aequalyn-webapp", "category-add", label]);
+                                                root.runCmd(Tr.t("Adding category %1", [label]), ["aequalyn-webapp", "category-add", label]);
                                             }
                                         }
                                     }
@@ -4017,7 +4017,7 @@ Scope {
                                                             Layout.preferredWidth: 0
                                                             Layout.minimumWidth: 0
                                                             enabled: !root.busy
-                                                            onClicked: root.runCmd("Removing category " + modelData.label,
+                                                            onClicked: root.runCmd(Tr.t("Removing category %1", [modelData.label]),
                                                                                    ["aequalyn-webapp", "category-remove", modelData.id])
                                                         }
                                                     }
@@ -4078,7 +4078,7 @@ Scope {
                                         enabled: !root.busy && webName.text.trim() !== "" && webUrl.text.trim() !== ""
                                         onClicked: {
                                             const cat = webCat.text.trim();
-                                            root.runCmd("Adding " + webName.text.trim(),
+                                            root.runCmd(Tr.t("Adding %1", [webName.text.trim()]),
                                                         ["aequalyn-webapp", "add", "--name", webName.text.trim(),
                                                          "--url", webUrl.text.trim()].concat(cat !== "" ? ["--category", cat] : [])
                                                             .concat(root.webAddBrowser !== "" ? ["--browser", root.webAddBrowser] : []));
@@ -4100,7 +4100,7 @@ Scope {
                                                 text: modelData.label
                                                 primary: modelData.id === root.webBrowser
                                                 enabled: !root.busy && modelData.available
-                                                onClicked: root.runCmd("Opening web apps with " + modelData.label,
+                                                onClicked: root.runCmd(Tr.t("Opening web apps with %1", [modelData.label]),
                                                                        ["aequalyn-webapp", "set-browser", modelData.id])
                                             }
                                         }
@@ -5239,7 +5239,7 @@ Scope {
                             CcNote {
                                 visible: root.pluginPage !== "" && !root.builtInInfo(root.pluginPage).settings
                                 text: root.builtInInfo(root.pluginPage).keys !== ""
-                                    ? "Nothing to set here. " + root.builtInInfo(root.pluginPage).keys + " calls it up while it is on."
+                                    ? Tr.t("Nothing to set here. %1 calls it up while it is on.", [root.builtInInfo(root.pluginPage).keys])
                                     : "Nothing to set here: it works by itself while it is on."
                             }
                             CcNote {

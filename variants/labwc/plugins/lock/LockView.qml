@@ -436,7 +436,7 @@ Item {
 
   Text {
     visible: root.showUser && root.style !== "terminal" && root.style !== "card" && root.style !== "avatar"
-    text: Tr.maybe(root.style === "dot" ? "Hi, " + root.userName : (root.style === "split" ? "Hi, " + root.userName : root.userName))
+    text: root.style === "dot" || root.style === "split" ? Tr.t("Hi, %1", [root.userName]) : root.userName
     color: root.style === "dot" || root.style === "split" ? root.muted : root.fg
     font.family: root.font
     font.pixelSize: root.style === "dot" ? 16 : (root.style === "split" ? 13 : 22)

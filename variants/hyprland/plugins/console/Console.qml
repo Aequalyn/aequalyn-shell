@@ -157,7 +157,7 @@ Scope {
         const next = root.screenName === "" ? names[1] : (at < 0 || at + 1 >= names.length ? "" : names[at + 1])
         root.screenName = next
         Quickshell.execDetached(["python3", root.gameBin, "screen", next === "" ? "auto" : next])
-        say("The console and the games: on " + (next === "" ? names[0] : next))
+        say(Tr.t("The console and the games: on %1", [next === "" ? names[0] : next]))
     }
     function toggleMirror() {
         if (Quickshell.screens.length < 2 && !root.mirror) { say("Only one screen is connected"); return }
@@ -237,7 +237,7 @@ Scope {
     function closeApp(a) {
         if (!a || !/^0x[0-9a-fA-F]+$/.test(String(a.address))) return
         Quickshell.execDetached(["python3", root.gameBin, "window", "close", String(a.address)])
-        say("Closing " + (a.name || "the app"))
+        say(a.name ? Tr.t("Closing %1", [a.name]) : Tr.t("Closing the app"))
         refreshLater.restart()
     }
     Process {
