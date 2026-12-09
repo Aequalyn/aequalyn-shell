@@ -106,10 +106,13 @@ Scope {
         // the password field needs the keyboard, and nothing else may have it
         WlrLayershell.keyboardFocus: root.request ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         WlrLayershell.namespace: "quickshell-escalation"
+        // shown after the request came in: the field is typed in straight away
+        onVisibleChanged: if (visible && root.request) pwInput.forceActiveFocus()
         exclusionMode: ExclusionMode.Ignore
         anchors { top: true; bottom: true; left: true; right: true }
 
-        Item {
+        // a focus scope: an Item taking focus once the window shows would take it from the field
+        FocusScope {
             anchors.fill: parent
             focus: win.visible
             // a root request is not dismissed by a stray click outside
@@ -246,6 +249,7 @@ Scope {
                         MouseArea { anchors.fill: parent; onClicked: pwInput.forceActiveFocus() }
                         TextInput {
                             id: pwInput
+                            focus: true
                             anchors.left: parent.left
                             anchors.leftMargin: 12
                             anchors.right: parent.right

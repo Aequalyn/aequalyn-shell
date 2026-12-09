@@ -178,7 +178,7 @@ Scope {
         exclusionMode: ExclusionMode.Ignore
         WlrLayershell.namespace: veil.layerName("welcome")
         WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.keyboardFocus: veil.open ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
+        WlrLayershell.keyboardFocus: veil.open && !AequalynSettings.askingRoot ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
         onVisibleChanged: if (visible) frame.forceActiveFocus()
 
         // the desktop behind it as every central panel has it (Control Center → Backdrop)

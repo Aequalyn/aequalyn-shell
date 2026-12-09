@@ -173,6 +173,9 @@ QtObject {
     // the bar as it is drawn: its own look, with another's on top while it matches that one
     // (plugins/kit/KitFollow.qml sets it)
     property var barStyleOver: null
+    // a root approval window is open: the panels holding the keyboard let go of it, so
+    // its password field gets it (of two exclusive overlays Hyprland keys the first). Not saved
+    property bool askingRoot: false
     readonly property var barStyleWorn: root.barStyleOver ? Object.assign({}, root.barStyleCfg, root.barStyleOver) : root.barStyleCfg
 
     // ---- one look everywhere (Theme page, Super + Ctrl + M) --------------------

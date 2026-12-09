@@ -114,6 +114,7 @@ Item {
     // unanswered times out on the supervisor's side as a denial.
     property var escQueue: []
     property var escCurrent: null
+    Binding { target: AequalynSettings; property: "askingRoot"; value: wd.escCurrent !== null }
     function queueEscalation(req) {
         // asked again after a restart it may have missed
         const id = req && req.requestId
