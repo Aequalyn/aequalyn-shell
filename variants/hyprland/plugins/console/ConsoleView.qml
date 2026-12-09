@@ -658,7 +658,7 @@ FocusScope {
                     Rectangle {
                         width: Math.max(30, hint.implicitWidth + 16); height: 30; radius: 15
                         color: Qt.rgba(view.c_text.r, view.c_text.g, view.c_text.b, 0.12)
-                        Text { id: hint; anchors.centerIn: parent; text: Tr.maybe(modelData[0]); color: view.c_text
+                        Text { id: hint; anchors.centerIn: parent; text: modelData[0]; color: view.c_text
                                // a PlayStation's shapes read at the size of a letter only when larger
                                font.family: view.font; font.pixelSize: /^[\u2715\u25CB\u25A1\u25B3]$/.test(modelData[0]) ? 17 : 13
                                font.weight: Font.DemiBold }
