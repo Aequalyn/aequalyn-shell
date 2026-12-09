@@ -16,7 +16,8 @@ Rectangle {
 
     function forceInput() { input.forceActiveFocus(); }
     implicitHeight: 34
-    implicitWidth: inputWidth > 0 ? inputWidth : 220
+    // room for the placeholder in any language (up to 320), never under the width asked for
+    implicitWidth: Math.max(inputWidth > 0 ? inputWidth : 220, Math.min(320, Math.ceil(hintText.implicitWidth) + 22))
     radius: 6
     color: Cc.alpha(Cc.theme.textPrimary, 0.05)
     border.width: 1
@@ -53,7 +54,10 @@ Rectangle {
         Keys.onEnterPressed: f.accepted()
 
         Text {
+            id: hintText
             anchors.verticalCenter: parent.verticalCenter
+            width: input.width
+            elide: Text.ElideRight
             visible: input.text === "" && !input.activeFocus
             text: Tr.maybe(f.placeholder)
             color: Cc.alpha(Cc.theme.textPrimary, 0.4)
