@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // one modal card for everything aequalyn-fm asks: confirm, name a thing, pick an app,
 // show a file's details. ask(opts, cb) calls back cb(accepted, value)
@@ -174,7 +175,7 @@ Item {
                     width: parent.width - (hero.visible ? hero.width + parent.spacing : 0)
                     anchors.verticalCenter: parent.verticalCenter
                     role: "headlineSmall"
-                    text: dlg.title
+                    text: Tr.maybe(dlg.title)
                     color: Theme.text
                     wrapMode: Text.Wrap
                     maximumLineCount: 3
@@ -187,7 +188,7 @@ Item {
                 width: parent.width
                 visible: dlg.text !== ""
                 role: "bodyMedium"
-                text: dlg.text
+                text: Tr.maybe(dlg.text)
                 color: Theme.subtext
                 wrapMode: Text.Wrap
             }
@@ -255,7 +256,7 @@ Item {
                             anchors.verticalCenter: parent.verticalCenter
                             visible: modelData.default === true
                             role: "labelSmall"
-                            text: "Default"
+                            text: Tr.maybe("Default")
                             color: on ? Theme.fgAccentContainer : Theme.subtext
                         }
 
@@ -304,7 +305,7 @@ Item {
                         anchors.leftMargin: Theme.dp(12)
                         anchors.verticalCenter: parent.verticalCenter
                         role: "bodyMedium"
-                        text: "Always use it for this kind of file"
+                        text: Tr.maybe("Always use it for this kind of file")
                         color: Theme.text
                     }
 
@@ -335,7 +336,7 @@ Item {
                         LText {
                             width: Theme.dp(110)
                             role: "labelLarge"
-                            text: modelData.label
+                            text: Tr.maybe(modelData.label)
                             color: Theme.subtext
                         }
 
@@ -362,7 +363,7 @@ Item {
                 Button {
                     visible: dlg.mode !== "info"
                     variant: "text"
-                    text: dlg.cancelLabel
+                    text: Tr.maybe(dlg.cancelLabel)
                     onClicked: dlg.finish(false)
                 }
 
@@ -370,7 +371,7 @@ Item {
                     variant: dlg.mode === "info" ? "tonal" : "filled"
                     danger: dlg.danger
                     disabled: dlg.problem !== "" || (dlg.mode === "apps" && dlg.appPick < 0)
-                    text: dlg.mode === "info" ? "Close" : dlg.confirmLabel
+                    text: Tr.maybe(dlg.mode === "info" ? "Close" : dlg.confirmLabel)
                     onClicked: dlg.finish(dlg.mode !== "info")
                 }
 

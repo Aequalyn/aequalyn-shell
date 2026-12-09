@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // what a tab shows: its items as a grid or a list, with rubber-band selection,
 // the keyboard, drops onto the folder itself, and the empty and busy states
@@ -764,7 +765,7 @@ FocusScope {
                         LText {
                             anchors.verticalCenter: parent.verticalCenter
                             role: "labelMedium"
-                            text: modelData.label
+                            text: Tr.maybe(modelData.label)
                             color: colHead.on ? Theme.accent : Theme.subtext
                         }
 
@@ -928,7 +929,7 @@ FocusScope {
             width: parent.width
             horizontalAlignment: Text.AlignHCenter
             role: "titleMedium"
-            text: !pane.tab ? "" : pane.tab.locked ? (pane.tab.lockedOwner !== "" ? "This folder belongs to " + pane.tab.lockedOwner : "You can't open this folder") : pane.tab.connectUri !== "" ? "This share isn't connected" : pane.tab.error !== "" ? "This folder can't be opened" : pane.tab.isNetwork ? "No computers found nearby" : pane.tab.searching ? "Nothing matches “" + pane.tab.searchQuery + "”" : pane.tab.filter !== "" ? "Nothing here matches “" + pane.tab.filter + "”" : pane.tab.isTrash ? "Trash is empty" : pane.tab.isRecent ? "No recent files" : "This folder is empty"
+            text: !pane.tab ? "" : pane.tab.locked ? (pane.tab.lockedOwner !== "" ? Tr.t("This folder belongs to %1", [pane.tab.lockedOwner]) : Tr.t("You can't open this folder")) : Tr.maybe(pane.tab.connectUri !== "" ? "This share isn't connected" : pane.tab.error !== "" ? "This folder can't be opened" : pane.tab.isNetwork ? "No computers found nearby" : pane.tab.searching ? Tr.t("Nothing matches “%1”", [pane.tab.searchQuery]) : pane.tab.filter !== "" ? Tr.t("Nothing here matches “%1”", [pane.tab.filter]) : pane.tab.isTrash ? "Trash is empty" : pane.tab.isRecent ? "No recent files" : "This folder is empty")
             color: Theme.text
             wrapMode: Text.Wrap
         }
@@ -938,7 +939,7 @@ FocusScope {
             horizontalAlignment: Text.AlignHCenter
             role: "bodySmall"
             visible: text !== ""
-            text: !pane.tab ? "" : pane.tab.error !== "" ? pane.tab.error : pane.tab.isNetwork ? (pane.app.canDiscover ? "Computers sharing folders show up here as they're found." : "Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.") : pane.tab.searching ? "Searched every folder below " + pane.app.titleFor(pane.tab.path) + "." : pane.tab.isSpecial || pane.tab.filter !== "" ? "" : "Drop files here, or right-click to make something."
+            text: Tr.maybe(!pane.tab ? "" : pane.tab.error !== "" ? pane.tab.error : pane.tab.isNetwork ? (pane.app.canDiscover ? "Computers sharing folders show up here as they're found." : "Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.") : pane.tab.searching ? Tr.t("Searched every folder below %1.", [pane.app.titleFor(pane.tab.path)]) : pane.tab.isSpecial || pane.tab.filter !== "" ? "" : "Drop files here, or right-click to make something.")
             color: Theme.subtext
             wrapMode: Text.Wrap
         }
@@ -948,7 +949,7 @@ FocusScope {
             visible: pane.tab !== null && pane.tab.connectUri !== ""
             variant: "tonal"
             icon: pane.tab && pane.tab.locked ? "lock_open" : "login"
-            text: pane.tab && pane.tab.locked ? "Unlock" : "Connect"
+            text: Tr.maybe(pane.tab && pane.tab.locked ? "Unlock" : "Connect")
             onClicked: pane.win.reconnect(pane.tab)
         }
 
@@ -968,7 +969,7 @@ FocusScope {
         anchors.horizontalCenter: parent.horizontalCenter
         visible: waiting.visible && pane.tab.connecting
         role: "bodyMedium"
-        text: !pane.tab ? "" : pane.tab.locked ? "Waiting for the password…" : "Connecting to " + pane.app.hostOf(pane.tab.connectUri || pane.tab.path) + "…"
+        text: !pane.tab ? "" : pane.tab.locked ? Tr.t("Waiting for the password…") : Tr.t("Connecting to %1…", [pane.app.hostOf(pane.tab.connectUri || pane.tab.path)])
         color: Theme.subtext
     }
 

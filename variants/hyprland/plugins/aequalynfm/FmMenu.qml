@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // a context menu inside the window, on aequalyn's own menu card. an item is
 // {id, label, icon, hint, danger, disabled, checked, radio, sub: [...]},
@@ -332,7 +333,7 @@ Item {
                             x: Theme.dp(12)
                             width: parent.width - Theme.dp(24)
                             role: "labelMedium"
-                            text: entry.isHead ? entry.modelData.heading : ""
+                            text: entry.isHead ? Tr.maybe(entry.modelData.heading) : ""
                             color: Theme.subtext
                             elide: Text.ElideRight
                         }
@@ -470,7 +471,7 @@ Item {
                                     }
 
                                     Tip {
-                                        text: sw.modelData.tip || ""
+                                        text: Tr.maybe(sw.modelData.tip || "")
                                     }
 
                                 }
@@ -485,7 +486,7 @@ Item {
                             x: entry.lead ? Theme.dp(42) : Theme.dp(12)
                             width: parent.width - x - Theme.dp(12) - (entry.isButtons ? buttons.width : trail.width)
                             role: "labelLarge"
-                            text: entry.modelData.label || ""
+                            text: Tr.maybe(entry.modelData.label || "")
                             color: entry.ink
                             elide: Text.ElideRight
                         }
@@ -507,7 +508,7 @@ Item {
                                 anchors.verticalCenter: parent.verticalCenter
                                 visible: !entry.modelData.sub && (entry.modelData.checked === undefined || entry.modelData.radio === true)
                                 role: "bodySmall"
-                                text: entry.modelData.hint || ""
+                                text: Tr.maybe(entry.modelData.hint || "")
                                 color: Theme.subtext
                             }
 
@@ -543,7 +544,7 @@ Item {
                                     onClicked: menu.press(modelData)
 
                                     Tip {
-                                        text: modelData.tip || ""
+                                        text: Tr.maybe(modelData.tip || "")
                                     }
 
                                 }

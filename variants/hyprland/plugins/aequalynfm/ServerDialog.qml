@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // connecting to another computer, as one card that changes as it goes: the
 // address (with the servers from before), the wait while the server answers,
@@ -294,7 +295,7 @@ Item {
             LText {
                 width: parent.width
                 role: "headlineSmall"
-                text: dlg.mode === "address" ? "Connect to server" : dlg.mode === "connecting" ? "Connecting to " + dlg.host : dlg.mode === "login" ? "Sign in to " + dlg.host : (dlg.lines[0] || "A question from " + dlg.host)
+                text: dlg.mode === "address" ? Tr.t("Connect to server") : dlg.mode === "connecting" ? Tr.t("Connecting to %1", [dlg.host]) : dlg.mode === "login" ? Tr.t("Sign in to %1", [dlg.host]) : (dlg.lines[0] || Tr.t("A question from %1", [dlg.host]))
                 color: Theme.text
                 wrapMode: Text.Wrap
                 maximumLineCount: 3
@@ -307,13 +308,13 @@ Item {
                 role: "bodyMedium"
                 text: {
                     if (dlg.mode === "address")
-                        return "Open a shared folder on another computer, a NAS or a server.";
+                        return Tr.t("Open a shared folder on another computer, a NAS or a server.");
 
                     if (dlg.mode === "connecting")
                         return dlg.uri;
 
                     if (dlg.mode === "login")
-                        return dlg.ev.retry ? "That didn't work. Check the name and password, and try again." : dlg.lines.slice(1).join(" ").replace(/:$/, "");
+                        return dlg.ev.retry ? Tr.t("That didn't work. Check the name and password, and try again.") : dlg.lines.slice(1).join(" ").replace(/:$/, "");
 
                     return dlg.body;
                 }
@@ -332,9 +333,9 @@ Item {
                 label: "Server address"
                 placeholder: dlg.kinds.indexOf("smb") !== -1 ? "smb://nas.local/share" : "sftp://user@server"
                 error: dlg.problem !== ""
-                supporting: dlg.problem !== "" ? dlg.problem : "Like " + dlg.kinds.slice(0, 3).map(function(k) {
+                supporting: dlg.problem !== "" ? dlg.problem : Tr.t("Like %1", [dlg.kinds.slice(0, 3).map(function(k) {
                     return k === "smb" ? "smb://server/share" : k === "sftp" ? "sftp://user@server" : k + "://server";
-                }).join(", ")
+                }).join(", ")])
                 onAccepted: dlg.accept()
                 onEscaped: dlg.cancel()
                 onTextEdited: dlg.problem = ""
@@ -345,7 +346,7 @@ Item {
                 width: parent.width
                 visible: dlg.mode === "address" && dlg.problem === "" && dlg.app.schemes.length > 0 && dlg.kinds.indexOf("smb") === -1
                 role: "bodySmall"
-                text: "Windows shares and most NAS drives (smb://) need the gvfs-smb package."
+                text: Tr.maybe("Windows shares and most NAS drives (smb://) need the gvfs-smb package.")
                 color: Theme.subtext
                 wrapMode: Text.Wrap
             }
@@ -359,7 +360,7 @@ Item {
                     width: parent.width
                     bottomPadding: Theme.dp(6)
                     role: "labelLarge"
-                    text: "Recent"
+                    text: Tr.maybe("Recent")
                     color: Theme.subtext
                 }
 
@@ -600,7 +601,7 @@ Item {
                         readonly property int choice: dlg.choices.length - 1 - index
 
                         variant: choice === 0 ? "filled" : "text"
-                        text: dlg.choices[choice] || ""
+                        text: Tr.maybe(dlg.choices[choice] || "")
                         onClicked: dlg.answer(choice)
                     }
 

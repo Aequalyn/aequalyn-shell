@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // a short note at the bottom of the window, with one action (usually undo)
 Rectangle {
@@ -60,7 +61,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: Math.min(implicitWidth, snack.parent.width - Theme.dp(200))
             role: "bodyMedium"
-            text: snack.message
+            text: Tr.maybe(snack.message)
             color: Theme.text
             elide: Text.ElideRight
         }
@@ -75,7 +76,7 @@ Rectangle {
 
                 anchors.centerIn: parent
                 role: "labelLarge"
-                text: snack.action
+                text: Tr.maybe(snack.action)
                 color: Theme.accent
             }
 

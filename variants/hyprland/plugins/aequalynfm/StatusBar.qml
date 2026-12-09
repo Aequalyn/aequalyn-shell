@@ -43,12 +43,12 @@ Item {
                     files++;
                 }
             }
-            return t.selCount + " of " + n + " selected" + (files > 0 ? " · " + foot.app.sizeText(bytes) : "");
+            return Tr.t("%1 of %2 selected", [t.selCount, n]) + (files > 0 ? " · " + foot.app.sizeText(bytes) : "");
         }
         if (t.searching)
-            return n + (n === 1 ? " result" : " results") + (t.searchDone ? (t.searchTruncated ? " (stopped at " + n + ")" : "") : " so far…");
+            return Tr.t(n === 1 ? "%1 result" : "%1 results", [n]) + (t.searchDone ? (t.searchTruncated ? " " + Tr.t("(stopped at %1)", [n]) : "") : " " + Tr.t("so far…"));
 
-        return n + (n === 1 ? " item" : " items") + (t.filter !== "" ? " match “" + t.filter + "”" : "") + (t.asAdmin ? " · As administrator" : "");
+        return (t.filter !== "" ? Tr.t(n === 1 ? "%1 item matches “%2”" : "%1 items match “%2”", [n, t.filter]) : Tr.t(n === 1 ? "%1 item" : "%1 items", [n])) + (t.asAdmin ? " · " + Tr.t("As administrator") : "");
     }
 
     implicitHeight: Theme.dp(36) + jobsCol.implicitHeight
@@ -90,7 +90,7 @@ Item {
                     anchors.topMargin: Theme.dp(3)
                     width: parent.width - Theme.dp(80)
                     role: "labelMedium"
-                    text: (modelData.mode === "copy" ? "Copying " : "Moving ") + (modelData.count === 1 && modelData.name ? "“" + modelData.name + "”" : modelData.count + " items") + " to " + foot.app.titleFor(modelData.dest) + (modelData.total > 0 ? " · " + foot.app.sizeText(modelData.done) + " of " + foot.app.sizeText(modelData.total) : "")
+                    text: (modelData.count === 1 && modelData.name ? Tr.t(modelData.mode === "copy" ? "Copying “%1” to %2" : "Moving “%1” to %2", [modelData.name, foot.app.titleFor(modelData.dest)]) : Tr.t(modelData.mode === "copy" ? "Copying %1 items to %2" : "Moving %1 items to %2", [modelData.count, foot.app.titleFor(modelData.dest)])) + (modelData.total > 0 ? " · " + Tr.t("%1 of %2", [foot.app.sizeText(modelData.done), foot.app.sizeText(modelData.total)]) : "")
                     color: Theme.text
                     elide: Text.ElideRight
                 }
@@ -165,7 +165,7 @@ Item {
         anchors.bottomMargin: Theme.dp(10)
         role: "labelMedium"
         visible: foot.tab !== null && !foot.tab.isSpecial && foot.tab.free.total > 0
-        text: foot.tab ? foot.app.sizeText(foot.tab.free.free) + " free" : ""
+        text: foot.tab ? Tr.t("%1 free", [foot.app.sizeText(foot.tab.free.free)]) : ""
         color: Theme.subtext
     }
 

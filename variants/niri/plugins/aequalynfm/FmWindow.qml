@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 import Quickshell
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // one aequalyn-fm window: the places on the left, a bar with the way back and the
 // path, tabs, and the folder itself in aequalyn's floating pane. every file action
@@ -132,8 +133,8 @@ FloatingWindow {
         var uri = win.app.uriOf(t.path + "/" + name);
         if (hit) {
             dialog.ask({
-                "title": "Replace “" + name + "”?",
-                "text": "There is already a file with this name in " + t.title + ". Saving puts the new one in its place.",
+                "title": Tr.t("Replace “%1”?", [name]),
+                "text": Tr.t("There is already a file with this name in %1. Saving puts the new one in its place.", [t.title]),
                 "confirm": "Replace",
                 "danger": true
             }, function(ok) {
@@ -175,7 +176,7 @@ FloatingWindow {
             if (kind === 1) {
                 var parts = pat.split("/");
                 if (parts[1] === "*")
-                    say = "All " + (kinds[parts[0]] || parts[0] + " files");
+                    say = kinds[parts[0]] ? Tr.t("All %1", [Tr.maybe(kinds[parts[0]])]) : Tr.t("All %1 files", [parts[0]]);
                 else
                     say = (parts[1] || pat).replace(/^(x-|vnd\.)/, "");
             } else {
@@ -718,7 +719,7 @@ FloatingWindow {
                 return ;
 
             if (!r.ok) {
-                win.say("Can't find “" + text + "”");
+                win.say(Tr.t("Can't find “%1”", [text]));
                 return ;
             }
             if (r.isDir) {
@@ -851,13 +852,13 @@ FloatingWindow {
                     })
                 };
                 win.app.pushUndo(entry);
-                win.say("Moved " + (done.length === 1 ? "“" + done[0].path.split("/").pop() + "”" : done.length + " items") + " to Trash", "Undo", entry);
+                win.say(done.length === 1 ? Tr.t("Moved “%1” to Trash", [done[0].path.split("/").pop()]) : Tr.t("Moved %1 items to Trash", [done.length]), "Undo", entry);
             }
             var failed = r.failed || [];
             if (failed.length > 0)
                 dialog.ask({
                 "title": "Delete permanently?",
-                "text": (failed.length === 1 ? "“" + decodeURIComponent(failed[0].uri.split("/").pop()) + "” can't go to the trash here" : failed.length + " items can't go to the trash here") + ". Deleting can't be undone.",
+                "text": failed.length === 1 ? Tr.t("“%1” can't go to the trash here. Deleting can't be undone.", [decodeURIComponent(failed[0].uri.split("/").pop())]) : Tr.t("%1 items can't go to the trash here. Deleting can't be undone.", [failed.length]),
                 "confirm": "Delete",
                 "danger": true
             }, function(ok) {
@@ -892,7 +893,7 @@ FloatingWindow {
         }, function(r) {
             var n = (r.done || []).length;
             if (n > 0)
-                win.say("Deleted " + (n === 1 ? "1 item" : n + " items"));
+                win.say(Tr.t(n === 1 ? "Deleted 1 item" : "Deleted %1 items", [n]));
 
             if ((r.failed || []).length > 0)
                 win.say(r.failed[0].error);
@@ -906,7 +907,7 @@ FloatingWindow {
             return ;
 
         dialog.ask({
-            "title": sel.length === 1 ? "Delete “" + sel[0].label + "” for good?" : "Delete " + sel.length + " items for good?",
+            "title": sel.length === 1 ? Tr.t("Delete “%1” for good?", [sel[0].label]) : Tr.t("Delete %1 items for good?", [sel.length]),
             "text": "They won't go to the trash, and this can't be undone.",
             "confirm": "Delete",
             "danger": true
@@ -924,14 +925,14 @@ FloatingWindow {
             "uris": win.selectionUris()
         }, function(r) {
             var n = (r.restored || []).length;
-            win.say(r.ok ? "Restored " + (n === 1 ? "“" + r.restored[0].split("/").pop() + "”" : n + " items") : (r.error || "Could not restore"));
+            win.say(r.ok ? (n === 1 ? Tr.t("Restored “%1”", [r.restored[0].split("/").pop()]) : Tr.t("Restored %1 items", [n])) : (r.error || "Could not restore"));
         });
     }
 
     function emptyTrash() {
         dialog.ask({
             "title": "Empty the trash?",
-            "text": "Everything in it (" + win.app.trashCount + (win.app.trashCount === 1 ? " item" : " items") + ") is deleted for good.",
+            "text": Tr.t(win.app.trashCount === 1 ? "Everything in it (%1 item) is deleted for good." : "Everything in it (%1 items) is deleted for good.", [win.app.trashCount]),
             "confirm": "Empty trash",
             "danger": true
         }, function(ok) {
@@ -959,7 +960,7 @@ FloatingWindow {
 
         win.cutSet = s;
         win.cutRev++;
-        win.say((uris.length === 1 ? "1 item" : uris.length + " items") + (cut ? " ready to move" : " copied"));
+        win.say(Tr.t(cut ? (uris.length === 1 ? "1 item ready to move" : "%1 items ready to move") : (uris.length === 1 ? "1 item copied" : "%1 items copied"), [uris.length]));
     }
 
     function paste(dest) {
@@ -1115,7 +1116,7 @@ FloatingWindow {
             dialog.ask({
                 "mode": "apps",
                 "title": "Open with",
-                "text": sel.length === 1 ? "“" + sel[0].label + "”" : sel.length + " items",
+                "text": sel.length === 1 ? "“" + sel[0].label + "”" : Tr.t("%1 items", [sel.length]),
                 "apps": r.apps,
                 "confirm": "Open"
             }, function(ok, v) {
@@ -1254,7 +1255,7 @@ FloatingWindow {
         }];
         dialog.ask({
             "mode": "info",
-            "title": sel.length + " items",
+            "title": Tr.t("%1 items", [sel.length]),
             "rows": rows,
             "glyph": {
                 "slot": dirs > 0 ? "folder" : "file",
@@ -1273,7 +1274,7 @@ FloatingWindow {
         win.app.call("clipText", {
             "text": paths.join("\n")
         });
-        win.say(paths.length === 1 ? "Path copied" : paths.length + " paths copied");
+        win.say(paths.length === 1 ? Tr.t("Path copied") : Tr.t("%1 paths copied", [paths.length]));
     }
 
     function unmount(v) {
@@ -1282,9 +1283,9 @@ FloatingWindow {
             "eject": v.canEject
         }, function(r) {
             if (v.remote)
-                win.say(r.ok ? "Disconnected from “" + v.label + "”" : (r.error || "Could not disconnect"));
+                win.say(r.ok ? Tr.t("Disconnected from “%1”", [v.label]) : (r.error || "Could not disconnect"));
             else
-                win.say(r.ok ? "“" + v.label + "” can be removed" : (r.error || "Could not eject it"));
+                win.say(r.ok ? Tr.t("“%1” can be removed", [v.label]) : (r.error || "Could not eject it"));
         });
     }
 
@@ -1343,7 +1344,7 @@ FloatingWindow {
                 t.rememberNext = "";
                 if (!r.ok) {
                     t.connectUri = uri;
-                    t.error = r.cancelled ? (t.locked ? "An administrator's password opens it." : "Not connected to " + win.app.hostOf(uri)) : (r.error || "Could not connect");
+                    t.error = r.cancelled ? (t.locked ? "An administrator's password opens it." : Tr.t("Not connected to %1", [win.app.hostOf(uri)])) : (r.error || "Could not connect");
                 }
             }
         });
@@ -1394,7 +1395,7 @@ FloatingWindow {
             return ;
 
         var s = win.app.sortOf(t.path);
-        win.say("Every folder now sorts like “" + t.title + "”", "Undo", win.app.sortEverywhere(s.key, s.desc));
+        win.say(Tr.t("Every folder now sorts like “%1”", [t.title]), "Undo", win.app.sortEverywhere(s.key, s.desc));
     }
 
     readonly property var zoomSteps: [24, 32, 40, 48, 56, 64, 72, 80, 96, 112, 128, 160, 192, 256]
@@ -1647,7 +1648,7 @@ FloatingWindow {
             win.app.call("bookmarkAdd", {
                 "path": one.path
             });
-            win.say("Added “" + one.label + "” to bookmarks");
+            win.say(Tr.t("Added “%1” to bookmarks", [one.label]));
             break;
         case "wallpaper":
             win.setWallpaper(one);
@@ -1702,7 +1703,7 @@ FloatingWindow {
         var s = win.app.sortOf(t.path), all = win.sortChoices(), out = [];
         if (heading)
             out.push({
-            "heading": t.searching ? "Sort results" : "Sort " + t.title
+            "heading": t.searching ? "Sort results" : Tr.t("Sort %1", [t.title])
         });
 
         for (var i = 0; i < all.length; i++) {
@@ -1908,7 +1909,7 @@ FloatingWindow {
             win.app.call("bookmarkAdd", {
                 "path": t.path
             });
-            win.say("Added “" + t.title + "” to bookmarks");
+            win.say(Tr.t("Added “%1” to bookmarks", [t.title]));
             break;
         case "propsHere":
             win.properties(null);
@@ -2018,7 +2019,7 @@ FloatingWindow {
             "uri": b.uri
         });
         win.app.setBookmarkColour(b.uri, "");
-        win.say("Removed “" + b.label + "” from bookmarks");
+        win.say(Tr.t("Removed “%1” from bookmarks", [b.label]));
     }
 
     // ctrl+d: the folder you are in, in the bookmarks or out of them again
@@ -2036,13 +2037,13 @@ FloatingWindow {
         if (t.path === win.app.home || win.app.places.some(function(p) {
             return p.path === t.path;
         })) {
-            win.say("“" + t.title + "” is in the sidebar already");
+            win.say(Tr.t("“%1” is in the sidebar already", [t.title]));
             return ;
         }
         win.app.call("bookmarkAdd", {
             "path": t.path
         });
-        win.say("Added “" + t.title + "” to bookmarks");
+        win.say(Tr.t("Added “%1” to bookmarks", [t.title]));
     }
 
     // a picture or a video the wallpaper strip could show
@@ -2061,7 +2062,7 @@ FloatingWindow {
             return ;
         }
         Quickshell.execDetached([win.app.home + "/.local/bin/aequalyn-wallpaper", it.path]);
-        win.say("“" + (it.label || it.path.split("/").pop()) + "” is your wallpaper");
+        win.say(Tr.t("“%1” is your wallpaper", [it.label || it.path.split("/").pop()]));
     }
 
     function driveMenu(v, x, y) {
@@ -2849,7 +2850,7 @@ FloatingWindow {
                     id: sortBtn
 
                     icon: "sort"
-                    tooltip: win.sortLabel() !== "" ? "Sort · " + win.sortLabel() : "Sort"
+                    tooltip: win.sortLabel() !== "" ? Tr.t("Sort") + " · " + Tr.maybe(win.sortLabel()) : "Sort"
 
                     Tip {
                     }
@@ -3694,7 +3695,7 @@ FloatingWindow {
                     visible: win.choosing && win.chooser.mode === "saveFiles"
                     anchors.verticalCenter: parent.verticalCenter
                     role: "bodyMedium"
-                    text: win.choosing && win.chooser.files.length > 0 ? (win.chooser.files.length === 1 ? "“" + win.chooser.files[0] + "” goes in the open folder" : win.chooser.files.length + " files go in the open folder") : ""
+                    text: win.choosing && win.chooser.files.length > 0 ? (win.chooser.files.length === 1 ? Tr.t("“%1” goes in the open folder", [win.chooser.files[0]]) : Tr.t("%1 files go in the open folder", [win.chooser.files.length])) : ""
                     color: Theme.subtext
                 }
 

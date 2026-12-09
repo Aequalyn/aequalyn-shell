@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // where the tab is, and the way to anywhere: a row of folders to click back to
 // (each one a drop target), or one field for both a path and a search. typed
@@ -430,7 +431,7 @@ Rectangle {
             anchors.rightMargin: Theme.dp(8)
             anchors.verticalCenter: parent.verticalCenter
             role: "titleSmall"
-            text: bar.searching ? "“" + bar.tab.searchQuery + "” everywhere" + (bar.tab.searchDone ? "" : "…") : ""
+            text: bar.searching ? Tr.t("“%1” everywhere", [bar.tab.searchQuery]) + (bar.tab.searchDone ? "" : "…") : ""
             color: Theme.text
             elide: Text.ElideRight
         }

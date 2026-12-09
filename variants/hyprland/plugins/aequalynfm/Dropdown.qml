@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // a material dropdown: a filled field that shows the choice, and the choices in
 // a menu hung off it, opening upward when there is no room below
@@ -133,7 +134,7 @@ Item {
             x: Theme.dp(16)
             y: Theme.dp(7)
             role: "bodySmall"
-            text: dd.label
+            text: Tr.maybe(dd.label)
             color: box.lit ? Theme.primary : Theme.subtext
         }
 
@@ -143,7 +144,7 @@ Item {
             width: box.width - Theme.dp(16 + 44)
             elide: Text.ElideRight
             role: "bodyLarge"
-            text: dd.choice ? dd.choice.label : ""
+            text: Tr.maybe(dd.choice ? dd.choice.label : "")
             color: Theme.text
         }
 

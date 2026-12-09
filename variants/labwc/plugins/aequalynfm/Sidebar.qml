@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell.Widgets
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // where to go: home, recent and trash, the home folders, bookmarks (gtk's own
 // list, shared with every other file manager), this computer and its drives.
@@ -736,20 +737,20 @@ Item {
             }
 
             Place {
-                label: "Home"
+                label: Tr.maybe("Home")
                 slot: "folder-home"
                 target: side.app.home
             }
 
             Place {
-                label: "Recent"
+                label: Tr.maybe("Recent")
                 slot: "recent"
                 target: "recent:///"
                 drop: false
             }
 
             Place {
-                label: "Trash"
+                label: Tr.maybe("Trash")
                 slot: side.app.trashCount > 0 ? "trash-full" : "trash"
                 target: "trash:///"
                 trailing: side.app.trashCount > 0 ? String(side.app.trashCount) : ""
@@ -759,7 +760,7 @@ Item {
             }
 
             Heading {
-                text: "Folders"
+                text: Tr.maybe("Folders")
                 visible: side.app.places.length > 0
             }
 
@@ -777,7 +778,7 @@ Item {
             }
 
             Heading {
-                text: "Bookmarks"
+                text: Tr.maybe("Bookmarks")
             }
 
             // none yet: how to make one
@@ -790,7 +791,7 @@ Item {
                 bottomPadding: Theme.dp(6)
                 role: "bodySmall"
                 wrapMode: Text.WordWrap
-                text: "Ctrl+D keeps the folder you're in here"
+                text: Tr.maybe("Ctrl+D keeps the folder you're in here")
                 color: Theme.subtext
             }
 
@@ -814,7 +815,7 @@ Item {
             }
 
             Heading {
-                text: "Devices"
+                text: Tr.maybe("Devices")
             }
 
             // the system's own drive first, then other disks, then what's plugged in
@@ -846,7 +847,7 @@ Item {
             }
 
             Heading {
-                text: "Network"
+                text: Tr.maybe("Network")
             }
 
             // shares connected to, then the computers nearby, then a new one
@@ -875,14 +876,14 @@ Item {
             // hidden, it must not hold the pill: an unseen row still sits under it
             Place {
                 visible: side.app.canDiscover
-                label: "Nearby"
+                label: Tr.maybe("Nearby")
                 slot: "network"
                 target: side.app.canDiscover ? "network:///" : ""
                 drop: false
             }
 
             Place {
-                label: "Connect to server"
+                label: Tr.maybe("Connect to server")
                 slot: "connect"
                 icon: "add_link"
                 drop: false

@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "root:/plugins/aequalynfm/compat"
+import "root:/i18n"
 
 // aequalyn-fm's process-wide side: the file daemon, its own settings file, the open
 // windows, transfers in flight and the undo list. aequalyn's prefs are only ever
@@ -644,10 +645,10 @@ Scope {
         var start = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
         var time = d.toLocaleTimeString(Qt.locale(), "hh:mm");
         if (d.getTime() >= start)
-            return "Today " + time;
+            return Tr.t("Today %1", [time]);
 
         if (d.getTime() >= start - day)
-            return "Yesterday " + time;
+            return Tr.t("Yesterday %1", [time]);
 
         if (d.getFullYear() === now.getFullYear())
             return d.toLocaleDateString(Qt.locale(), "d MMM");
@@ -713,11 +714,11 @@ Scope {
             var moved = m.moved || [], copied = m.copied || [];
             var verb = moved.length === 0 && (copied.length > 0 || cur.mode === "copy") ? "Copied" : "Moved";
             if (m.tag === "undo" && m.state === "done" && (m.errors || []).length === 0)
-                app.notice("Put back " + (made.length === 1 ? "“" + made[0].split("/").pop() + "”" : made.length + " items"), "", null);
+                app.notice(made.length === 1 ? Tr.t("Put back “%1”", [made[0].split("/").pop()]) : Tr.t("Put back %1 items", [made.length]), "", null);
             else if (m.state === "cancelled")
-                app.notice(verb.replace("ed", "ing") + " stopped", "", null);
+                app.notice(Tr.t(verb === "Copied" ? "Copying stopped" : "Moving stopped"), "", null);
             else if ((m.errors || []).length > 0)
-                app.notice((m.errors.length === 1 ? m.errors[0].error : m.errors.length + " items could not be " + verb.toLowerCase()), "", null);
+                app.notice((m.errors.length === 1 ? m.errors[0].error : Tr.t(verb === "Copied" ? "%1 items could not be copied" : "%1 items could not be moved", [m.errors.length])), "", null);
             else if (made.length > 0) {
                 var entry = {
                     "kind": "transfer",
@@ -725,7 +726,7 @@ Scope {
                     "copied": copied
                 };
                 app.pushUndo(entry);
-                app.notice(verb + " " + (made.length === 1 ? "“" + made[0].split("/").pop() + "”" : made.length + " items") + " to " + app.titleFor(cur.dest), "Undo", entry);
+                app.notice(made.length === 1 ? Tr.t(verb === "Copied" ? "Copied “%1” to %2" : "Moved “%1” to %2", [made[0].split("/").pop(), app.titleFor(cur.dest)]) : Tr.t(verb === "Copied" ? "Copied %1 items to %2" : "Moved %1 items to %2", [made.length, app.titleFor(cur.dest)]), "Undo", entry);
             }
         }
         app.jobs = j;
@@ -772,7 +773,7 @@ Scope {
             app.call("restore", {
                 "paths": e.paths
             }, function(r) {
-                app.notice(r.ok ? "Restored " + (r.restored.length === 1 ? "“" + r.restored[0].split("/").pop() + "”" : r.restored.length + " items") : (r.error || "Could not restore"), "", null);
+                app.notice(r.ok ? (r.restored.length === 1 ? Tr.t("Restored “%1”", [r.restored[0].split("/").pop()]) : Tr.t("Restored %1 items", [r.restored.length])) : (r.error || "Could not restore"), "", null);
             });
         } else if (e.kind === "rename") {
             app.call("rename", {

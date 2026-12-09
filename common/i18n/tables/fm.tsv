@@ -159,3 +159,76 @@ Remember the password	Ține minte parola	Wachtwoord onthouden	Mémoriser le mot 
 Bookmarks	Marcaje	Bladwijzers	Signets	Marcadores
 Ctrl+D keeps the folder you're in here	Ctrl+D păstrează aici dosarul în care ești	Ctrl+D bewaart hier de map waarin je zit	Ctrl+D garde ici le dossier où vous êtes	Ctrl+D guarda aquí la carpeta en la que estás
 Connect to server	Conectare la server	Verbinden met server	Se connecter à un serveur	Conectar a un servidor
+
+# Aequalyn FM: messages that name a file, a folder or a count
+%1 items	%1 elemente	%1 items	%1 éléments	%1 elementos
+%1 item	%1 element	%1 item	%1 élément	%1 elemento
+%1 item matches “%2”	%1 element se potrivește cu „%2”	%1 item komt overeen met “%2”	%1 élément correspond à « %2 »	%1 elemento coincide con «%2»
+%1 items match “%2”	%1 elemente se potrivesc cu „%2”	%1 items komen overeen met “%2”	%1 éléments correspondent à « %2 »	%1 elementos coinciden con «%2»
+%1 of %2 selected	%1 din %2 selectate	%1 van %2 geselecteerd	%1 sur %2 sélectionnés	%1 de %2 seleccionados
+%1 result	%1 rezultat	%1 resultaat	%1 résultat	%1 resultado
+%1 results	%1 rezultate	%1 resultaten	%1 résultats	%1 resultados
+(stopped at %1)	(oprit la %1)	(gestopt bij %1)	(arrêté à %1)	(detenido en %1)
+so far…	până acum…	tot nu toe…	pour l'instant…	por ahora…
+As administrator	Ca administrator	Als beheerder	En tant qu'administrateur	Como administrador
+%1 free	%1 liber	%1 vrij	%1 libres	%1 libres
+%1 of %2	%1 din %2	%1 van %2	%1 sur %2	%1 de %2
+Copying “%1” to %2	Se copiază „%1” în %2	Bezig met kopiëren van “%1” naar %2	Copie de « %1 » vers %2	Copiando «%1» a %2
+Moving “%1” to %2	Se mută „%1” în %2	Bezig met verplaatsen van “%1” naar %2	Déplacement de « %1 » vers %2	Moviendo «%1» a %2
+Copying %1 items to %2	Se copiază %1 elemente în %2	Bezig met kopiëren van %1 items naar %2	Copie de %1 éléments vers %2	Copiando %1 elementos a %2
+Moving %1 items to %2	Se mută %1 elemente în %2	Bezig met verplaatsen van %1 items naar %2	Déplacement de %1 éléments vers %2	Moviendo %1 elementos a %2
+Copied “%1” to %2	„%1” a fost copiat în %2	“%1” gekopieerd naar %2	« %1 » copié vers %2	«%1» copiado a %2
+Moved “%1” to %2	„%1” a fost mutat în %2	“%1” verplaatst naar %2	« %1 » déplacé vers %2	«%1» movido a %2
+Copied %1 items to %2	%1 elemente copiate în %2	%1 items gekopieerd naar %2	%1 éléments copiés vers %2	%1 elementos copiados a %2
+Moved %1 items to %2	%1 elemente mutate în %2	%1 items verplaatst naar %2	%1 éléments déplacés vers %2	%1 elementos movidos a %2
+Copying stopped	Copierea s-a oprit	Kopiëren gestopt	Copie arrêtée	Copia detenida
+Moving stopped	Mutarea s-a oprit	Verplaatsen gestopt	Déplacement arrêté	Movimiento detenido
+%1 items could not be copied	%1 elemente nu au putut fi copiate	%1 items konden niet worden gekopieerd	%1 éléments n'ont pas pu être copiés	No se pudieron copiar %1 elementos
+%1 items could not be moved	%1 elemente nu au putut fi mutate	%1 items konden niet worden verplaatst	%1 éléments n'ont pas pu être déplacés	No se pudieron mover %1 elementos
+Put back “%1”	„%1” a fost pus la loc	“%1” teruggezet	« %1 » remis en place	«%1» devuelto a su sitio
+Put back %1 items	%1 elemente puse la loc	%1 items teruggezet	%1 éléments remis en place	%1 elementos devueltos a su sitio
+Restored “%1”	„%1” a fost restaurat	“%1” teruggezet	« %1 » restauré	«%1» restaurado
+Restored %1 items	%1 elemente restaurate	%1 items teruggezet	%1 éléments restaurés	%1 elementos restaurados
+Today %1	Azi %1	Vandaag %1	Aujourd'hui %1	Hoy %1
+Yesterday %1	Ieri %1	Gisteren %1	Hier %1	Ayer %1
+Replace “%1”?	Înlocuiești „%1”?	“%1” vervangen?	Remplacer « %1 » ?	¿Reemplazar «%1»?
+There is already a file with this name in %1. Saving puts the new one in its place.	Există deja un fișier cu acest nume în %1. Salvarea îl pune pe cel nou în locul lui.	Er staat al een bestand met deze naam in %1. Bewaren zet het nieuwe ervoor in de plaats.	Il y a déjà un fichier de ce nom dans %1. Enregistrer met le nouveau à sa place.	Ya hay un archivo con este nombre en %1. Guardar pone el nuevo en su lugar.
+All %1	Toate %1	Alle %1	Tous les %1	Todos los %1
+All %1 files	Toate fișierele %1	Alle %1-bestanden	Tous les fichiers %1	Todos los archivos %1
+Can't find “%1”	Nu se găsește „%1”	Kan “%1” niet vinden	Impossible de trouver « %1 »	No se encuentra «%1»
+Moved “%1” to Trash	„%1” a fost mutat în coșul de gunoi	“%1” naar de prullenbak verplaatst	« %1 » placé dans la corbeille	«%1» movido a la papelera
+Moved %1 items to Trash	%1 elemente mutate în coșul de gunoi	%1 items naar de prullenbak verplaatst	%1 éléments placés dans la corbeille	%1 elementos movidos a la papelera
+“%1” can't go to the trash here. Deleting can't be undone.	„%1” nu poate ajunge în coș aici. Ștergerea nu se poate anula.	“%1” kan hier niet naar de prullenbak. Verwijderen kan niet ongedaan worden.	« %1 » ne peut pas aller à la corbeille ici. La suppression est irréversible.	«%1» no puede ir a la papelera aquí. Eliminar no se puede deshacer.
+%1 items can't go to the trash here. Deleting can't be undone.	%1 elemente nu pot ajunge în coș aici. Ștergerea nu se poate anula.	%1 items kunnen hier niet naar de prullenbak. Verwijderen kan niet ongedaan worden.	%1 éléments ne peuvent pas aller à la corbeille ici. La suppression est irréversible.	%1 elementos no pueden ir a la papelera aquí. Eliminar no se puede deshacer.
+Deleted 1 item	1 element șters	1 item verwijderd	1 élément supprimé	1 elemento eliminado
+Deleted %1 items	%1 elemente șterse	%1 items verwijderd	%1 éléments supprimés	%1 elementos eliminados
+Delete “%1” for good?	Ștergi definitiv „%1”?	“%1” definitief verwijderen?	Supprimer définitivement « %1 » ?	¿Eliminar «%1» para siempre?
+Delete %1 items for good?	Ștergi definitiv %1 elemente?	%1 items definitief verwijderen?	Supprimer définitivement %1 éléments ?	¿Eliminar %1 elementos para siempre?
+Everything in it (%1 item) is deleted for good.	Tot ce e în el (%1 element) se șterge definitiv.	Alles erin (%1 item) wordt definitief verwijderd.	Tout ce qu'elle contient (%1 élément) est supprimé définitivement.	Todo lo que contiene (%1 elemento) se elimina para siempre.
+Everything in it (%1 items) is deleted for good.	Tot ce e în el (%1 elemente) se șterge definitiv.	Alles erin (%1 items) wordt definitief verwijderd.	Tout ce qu'elle contient (%1 éléments) est supprimé définitivement.	Todo lo que contiene (%1 elementos) se elimina para siempre.
+1 item ready to move	1 element gata de mutat	1 item klaar om te verplaatsen	1 élément prêt à être déplacé	1 elemento listo para mover
+%1 items ready to move	%1 elemente gata de mutat	%1 items klaar om te verplaatsen	%1 éléments prêts à être déplacés	%1 elementos listos para mover
+1 item copied	1 element copiat	1 item gekopieerd	1 élément copié	1 elemento copiado
+%1 items copied	%1 elemente copiate	%1 items gekopieerd	%1 éléments copiés	%1 elementos copiados
+%1 paths copied	%1 căi copiate	%1 paden gekopieerd	%1 chemins copiés	%1 rutas copiadas
+Disconnected from “%1”	Deconectat de la „%1”	Verbinding met “%1” verbroken	Déconnecté de « %1 »	Desconectado de «%1»
+“%1” can be removed	„%1” poate fi scos	“%1” kan worden verwijderd	« %1 » peut être retiré	«%1» se puede retirar
+Not connected to %1	Nu e conectat la %1	Niet verbonden met %1	Non connecté à %1	No conectado a %1
+Every folder now sorts like “%1”	Fiecare dosar se sortează acum ca „%1”	Elke map sorteert nu zoals “%1”	Chaque dossier se trie maintenant comme « %1 »	Ahora todas las carpetas se ordenan como «%1»
+Added “%1” to bookmarks	„%1” a fost adăugat la marcaje	“%1” toegevoegd aan bladwijzers	« %1 » ajouté aux favoris	«%1» añadido a marcadores
+Removed “%1” from bookmarks	„%1” a fost scos din marcaje	“%1” verwijderd uit bladwijzers	« %1 » retiré des favoris	«%1» quitado de marcadores
+“%1” is in the sidebar already	„%1” e deja în bara laterală	“%1” staat al in de zijbalk	« %1 » est déjà dans la barre latérale	«%1» ya está en la barra lateral
+“%1” is your wallpaper	„%1” e acum fundalul tău	“%1” is je achtergrond	« %1 » est votre fond d'écran	«%1» es tu fondo de pantalla
+Sort %1	Sortează %1	%1 sorteren	Trier %1	Ordenar %1
+“%1” goes in the open folder	„%1” merge în dosarul deschis	“%1” komt in de geopende map	« %1 » va dans le dossier ouvert	«%1» va en la carpeta abierta
+%1 files go in the open folder	%1 fișiere merg în dosarul deschis	%1 bestanden komen in de geopende map	%1 fichiers vont dans le dossier ouvert	%1 archivos van en la carpeta abierta
+“%1” everywhere	„%1” peste tot	“%1” overal	« %1 » partout	«%1» en todas partes
+This folder belongs to %1	Acest dosar îi aparține lui %1	Deze map is van %1	Ce dossier appartient à %1	Esta carpeta pertenece a %1
+Nothing matches “%1”	Nimic nu se potrivește cu „%1”	Niets komt overeen met “%1”	Rien ne correspond à « %1 »	Nada coincide con «%1»
+Nothing here matches “%1”	Nimic de aici nu se potrivește cu „%1”	Niets hier komt overeen met “%1”	Rien ici ne correspond à « %1 »	Nada de aquí coincide con «%1»
+Searched every folder below %1.	S-a căutat în fiecare dosar din %1.	Elke map onder %1 doorzocht.	Tous les dossiers sous %1 ont été parcourus.	Se buscó en todas las carpetas bajo %1.
+Connecting to %1…	Se conectează la %1…	Bezig met verbinden met %1…	Connexion à %1…	Conectando a %1…
+Connecting to %1	Se conectează la %1	Bezig met verbinden met %1	Connexion à %1	Conectando a %1
+Sign in to %1	Autentifică-te la %1	Aanmelden bij %1	Se connecter à %1	Iniciar sesión en %1
+A question from %1	O întrebare de la %1	Een vraag van %1	Une question de %1	Una pregunta de %1
+Like %1	De exemplu %1	Zoals %1	Par exemple %1	Por ejemplo %1

@@ -265,7 +265,7 @@ Item {
                     LText {
                         width: parent.width
                         role: "titleMedium"
-                        text: prev.kind === "many" ? prev.items.length + " items" : prev.one ? prev.one.label : prev.folderSelf ? prev.tab.title : "Nothing to preview"
+                        text: prev.kind === "many" ? Tr.t("%1 items", [prev.items.length]) : prev.one ? prev.one.label : prev.folderSelf ? prev.tab.title : Tr.t("Nothing to preview")
                         color: Theme.text
                         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
                         maximumLineCount: 3
@@ -276,7 +276,7 @@ Item {
                         width: parent.width
                         visible: text !== ""
                         role: "bodyMedium"
-                        text: prev.kind === "none" ? "Pick something to see it here" : prev.kind === "many" ? "Selected" : prev.folderSelf ? "This folder" : ""
+                        text: Tr.maybe(prev.kind === "none" ? "Pick something to see it here" : prev.kind === "many" ? "Selected" : prev.folderSelf ? "This folder" : "")
                         color: Theme.subtext
                     }
 
@@ -298,7 +298,7 @@ Item {
 
                             LText {
                                 role: "labelMedium"
-                                text: modelData[0]
+                                text: Tr.maybe(modelData[0])
                                 color: Theme.subtext
                             }
 
