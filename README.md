@@ -278,9 +278,14 @@ there); apps keep following the system's language themselves.
   title stays as it is, and so does a key or a controller button's name in a hint.
 - Community items (Market or git plugins, themes, wallpapers, apps, cursors, looks) are not
   Aequalyn's to translate: the Store and the Bar page show their names and descriptions as
-  their creators wrote them, and a plugin's own windows say what it makes them say. A
-  creator who wants more languages reads `Tr.lang` (`import "root:/i18n"`) and shows its
-  own texts for it.
+  their creators wrote them, and a plugin's own windows say what it makes them say. That
+  holds for the shell's shared parts too: a `CcButton`, `CcRow` or `KitPanel` placed by a
+  file in `~/.local/share/aequalyn/plugins` keeps its words as they are. `Tr.ours(obj)`
+  tells, from the file the part is declared in; each shared part keeps it in `translated`
+  and shows its texts through `Tr.maybeIf(translated, text)`, and a shared part inside
+  another takes the outer one's `translated`, so a new shared part does the same. A
+  creator who wants more languages, Aequalyn's or any others, reads `Tr.lang`
+  (`import "root:/i18n"`) and shows its own texts; they stay inside that plugin.
 - A new text: write it in English as before, then add its row to a table and run
   `build.py`. Join sentences with `%1` (`Tr.t("Found on %1", [disk])`) rather than with
   `+`, so each language can order its words. A word the catalog knows means the same
