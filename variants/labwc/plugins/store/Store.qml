@@ -681,6 +681,9 @@ Scope {
         command: ["test", "-d", "/run/archiso"]
         onExited: code => root.liveIso = code === 0
     }
+    // a name or a description as it is shown: Aequalyn's own in the desktop's language, a
+    // community item's as its creator wrote it (its languages are the creator's to add)
+    function own(text, builtIn) { return builtIn ? Tr.maybe(text) : (text || ""); }
     function fromThemeRepo(source) { return /\/aequalyn-themes\/themes\/[^/]+\/?$/.test(String(source || "")); }
     function communityEntries(kind) {
         const glyph = (root.sections.find(s => s.key === kind) || {}).glyph || "\u{F0431}";
@@ -2563,7 +2566,7 @@ Scope {
                 RowLayout {
                     spacing: 8
                     Layout.fillWidth: true
-                    Text { text: Tr.maybe(row.modelData.label || row.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true }
+                    Text { text: root.own(row.modelData.label || row.modelData.id, root.fromThemeRepo(row.modelData.source)); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true }
                     Pill { visible: row.kind === "plugin"; text: row.pluginOn ? "Active" : "Inactive"; tone: row.pluginOn ? root.theme.accentGreen : root.theme.textMuted }
                     Pill { visible: row.kind === "appimage"; text: "AppImage"; tone: root.theme.accentPrimary }
                     Pill { visible: row.modelData.present === false; text: "Missing"; tone: root.theme.accentRed }
@@ -2713,7 +2716,7 @@ Scope {
                 spacing: 7
                 Text {
                     Layout.fillWidth: true
-                    text: Tr.maybe(card.modelData.label || card.modelData.id)
+                    text: root.own(card.modelData.label || card.modelData.id, card.builtIn)
                     color: root.theme.textPrimary
                     font.family: root.sans
                     font.pixelSize: 12
@@ -2729,7 +2732,7 @@ Scope {
             }
             Text {
                 Layout.fillWidth: true
-                text: Tr.maybe(card.info.about || card.modelData.about || card.modelData.source || "")
+                text: root.own(card.info.about || card.modelData.about || card.modelData.source || "", card.builtIn)
                 color: root.theme.textSecondary
                 font.family: root.sans
                 font.pixelSize: 11
@@ -2918,7 +2921,7 @@ Scope {
                 spacing: 7
                 Text {
                     Layout.fillWidth: true
-                    text: Tr.maybe(gcard.label)
+                    text: root.own(gcard.label, gcard.builtIn)
                     color: root.theme.textPrimary
                     font.family: root.sans
                     font.pixelSize: 12
@@ -2934,7 +2937,7 @@ Scope {
             }
             Text {
                 Layout.fillWidth: true
-                text: (gcard.entry.by ? Tr.t("by %1", [gcard.entry.by]) + " · " : "") + Tr.maybe(gcard.about)
+                text: (gcard.entry.by ? Tr.t("by %1", [gcard.entry.by]) + " · " : "") + root.own(gcard.about, gcard.builtIn)
                 color: root.theme.textSecondary
                 font.family: root.sans
                 font.pixelSize: 11
@@ -3575,10 +3578,10 @@ Scope {
                                             ColumnLayout {
                                                 Layout.fillWidth: true
                                                 spacing: 1
-                                                Text { text: Tr.maybe(capp.modelData.name || capp.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
+                                                Text { text: capp.modelData.name || capp.modelData.id; color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
                                                 Text {
                                                     Layout.fillWidth: true
-                                                    text: (capp.modelData.by ? Tr.t("by %1", [capp.modelData.by]) + " · " : "") + Tr.maybe(capp.modelData.about || "")
+                                                    text: (capp.modelData.by ? Tr.t("by %1", [capp.modelData.by]) + " · " : "") + (capp.modelData.about || "")
                                                     color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                                 }
                                             }
@@ -4364,7 +4367,7 @@ Scope {
                                                     spacing: 2
                                                     RowLayout {
                                                         spacing: 8
-                                                        Text { text: Tr.maybe(mrow.modelData.name || mrow.modelData.id); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
+                                                        Text { text: mrow.modelData.name || mrow.modelData.id; color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold }
                                                         Pill { text: mrow.modelData.kind; tone: root.theme.accentPrimary }
                                                         Pill {
                                                             visible: mrow.modelData.state !== "not installed"
@@ -4373,7 +4376,7 @@ Scope {
                                                             tone: mrow.modelData.state === "installed" ? root.theme.accentGreen : root.theme.accentOrange
                                                         }
                                                     }
-                                                    Text { text: Tr.maybe(mrow.modelData.about || ""); color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; wrapMode: Text.WordWrap; Layout.fillWidth: true }
+                                                    Text { text: mrow.modelData.about || ""; color: root.theme.textSecondary; font.family: root.sans; font.pixelSize: 11; wrapMode: Text.WordWrap; Layout.fillWidth: true }
                                                     Text {
                                                         text: (mrow.modelData.by ? Tr.t("by %1", [mrow.modelData.by]) + "  ·  " : "") + String(mrow.modelData.commit || "").slice(0, 12)
                                                               + (mrow.modelData.license ? "  ·  " + mrow.modelData.license : "") + "  ·  " + (mrow.modelData.repo || "")

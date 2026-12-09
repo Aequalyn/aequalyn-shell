@@ -12,6 +12,11 @@ import "root:/i18n"
 
 CcPage {
     id: page
+    // a widget's name: Aequalyn's own in the desktop's language, a community one's as its creator wrote it
+    function widgetName(id) {
+        const own = AequalynSettings.userWidgetLabels[id];
+        return own !== undefined ? own : Tr.maybe(AequalynSettings.pluginLabels[id] || id);
+    }
     title: "Bar"
     plugin: "bar"
     sub: "The strip along the top of the screen: how it looks and what it shows."
@@ -261,7 +266,7 @@ CcPage {
                                 anchors.rightMargin: 6
                                 spacing: 4
                                 Text {
-                                    text: Tr.maybe(AequalynSettings.pluginLabels[w.modelData] || w.modelData)
+                                    text: page.widgetName(w.modelData)
                                     color: Cc.theme.textPrimary
                                     font.family: Cc.sans
                                     font.pixelSize: 12
@@ -305,7 +310,7 @@ CcPage {
                 spacing: 10
                 Text {
                     Layout.preferredWidth: 150
-                    text: Tr.maybe(AequalynSettings.pluginLabels[qrow.modelData] || qrow.modelData)
+                    text: page.widgetName(qrow.modelData)
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
                     font.pixelSize: 12
@@ -457,7 +462,7 @@ CcPage {
         id: strip
         function shown(ids) { return (ids || []).filter(id => AequalynSettings.pluginVisible(id)); }
         function shortName(id) {
-            const n = AequalynSettings.pluginLabels[id] || id;
+            const n = page.widgetName(id);
             return n.replace(/ \(.*\)$/, "").replace(/ & .*$/, "");
         }
         implicitHeight: cols.implicitHeight + 24
@@ -520,7 +525,7 @@ CcPage {
         Text {
             id: pillText
             anchors.centerIn: parent
-            text: Tr.maybe(parent.label)
+            text: parent.label
             color: Cc.theme.textPrimary
             font.family: Cc.sans
             font.pixelSize: 11

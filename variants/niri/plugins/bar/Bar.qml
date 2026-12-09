@@ -347,7 +347,8 @@ Scope {
           dragPlugin = plugin
           hoverRegion = region
           hoverIndex = index
-          dragGhostLabel = AequalynSettings.pluginLabels[plugin] || plugin
+          dragGhostLabel = AequalynSettings.userWidgetLabels[plugin] !== undefined ? AequalynSettings.userWidgetLabels[plugin]
+            : Tr.maybe(AequalynSettings.pluginLabels[plugin] || plugin)
         }
         function trackDrag(slot, pos) {
           const p = slot.mapToItem(band, pos.x, pos.y)
@@ -402,7 +403,7 @@ Scope {
           Text {
             id: ghostText
             anchors.centerIn: parent
-            text: Tr.maybe(band.dragGhostLabel)
+            text: band.dragGhostLabel
             color: root.textColor
             font.pixelSize: 11
             font.family: root.font
