@@ -1222,6 +1222,12 @@ class Supervisor:
             # handler would relaunch it too, as a process outside our watch that
             # keeps the instance lock, so every later `qs -n` exits at once.
             env["QS_DISABLE_CRASH_HANDLER"] = "1"
+            # `qs ipc call ...` from the shell and its plugins (a bar button
+            # opening the launcher, the Control Center, the power menu) finds
+            # the shell by its config: without this it looks for the default
+            # ~/.config/quickshell, which is not the one running on labwc
+            # (quickshell-labwc) or niri, and the button does nothing.
+            env["QS_CONFIG_PATH"] = str(CONFIG_DIR)
             if unit.kind == "shell":
                 args = [QS_BIN, "-n", "-p", str(CONFIG_DIR)]
             else:

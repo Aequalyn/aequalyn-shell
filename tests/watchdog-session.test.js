@@ -33,6 +33,9 @@ try {
     ok(run("A", "start").status === 0, "it starts");
     sleep(1);
     ok(procs("aequalyn-watchdog", "A").length === 1 && procs("import time", "A").length === 1, "one supervisor, one shell");
+    // its `qs ipc call ...` find it by its config, not the default one (labwc, niri)
+    ok(procs("import time", "A").every(p => fs.readFileSync(`/proc/${p}/environ`, "utf8").includes("QS_CONFIG_PATH=" + config + "\0")),
+       "the shell knows its own config, so its qs ipc calls reach it");
     logout("A");
     sleep(7);
     ok(procs("aequalyn-watchdog", "A").length === 0, "the supervisor left with its session: " + procs("aequalyn-watchdog", "A"));
