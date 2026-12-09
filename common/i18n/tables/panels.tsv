@@ -35,3 +35,155 @@ This dock is full. Use a smaller icon size or fewer docks on this edge.	Acest do
 No room for another dock. Shrink icons or remove some apps first.	Nu e loc pentru alt dock. Micșorează pictogramele sau elimină întâi câteva aplicații.	Geen ruimte voor nog een dock. Verklein pictogrammen of verwijder eerst wat apps.	Pas de place pour un autre dock. Réduisez les icônes ou retirez d'abord des applications.	No hay sitio para otro dock. Reduce los iconos o quita antes algunas aplicaciones.
 The default icon size does not fit here. Remove some icons first.	Mărimea implicită a pictogramelor nu încape aici. Elimină întâi câteva pictograme.	De standaardgrootte van pictogrammen past hier niet. Verwijder eerst wat pictogrammen.	La taille d'icône par défaut ne tient pas ici. Retirez d'abord des icônes.	El tamaño de icono predeterminado no cabe aquí. Quita antes algunos iconos.
 The bar's ends need more room than this dock has. Remove some icons first.	Capetele barei au nevoie de mai mult loc decât are acest dock. Elimină întâi câteva pictograme.	De uiteinden van de balk hebben meer ruimte nodig dan dit dock heeft. Verwijder eerst wat pictogrammen.	Les extrémités de la barre demandent plus de place que ce dock n'en a. Retirez d'abord des icônes.	Los extremos de la barra necesitan más espacio del que tiene este dock. Quita antes algunos iconos.
+
+# Window layouts (Super + L) and switcher
+Halves	Jumătăți	Helften	Moitiés	Mitades
+Thirds	Treimi	Derden	Tiers	Tercios
+Quarters	Sferturi	Kwarten	Quarts	Cuartos
+Rails	Benzi	Banen	Rails	Franjas
+Gallery	Galerie	Galerij	Galerie	Galería
+Focus left	Accent la stânga	Focus links	Focus à gauche	Foco a la izquierda
+Focus right	Accent la dreapta	Focus rechts	Focus à droite	Foco a la derecha
+Focus top	Accent sus	Focus boven	Focus en haut	Foco arriba
+Focus bottom	Accent jos	Focus onder	Focus en bas	Foco abajo
+Center stage	Centrul scenei	Centraal podium	Au centre	Centro del escenario
+Master stack	Principal și stivă	Hoofdvenster en stapel	Principale et pile	Principal y pila
+Sidebar grid	Grilă cu bară laterală	Raster met zijbalk	Grille avec barre latérale	Cuadrícula con barra lateral
+Top strip	Bandă sus	Strook boven	Bande en haut	Franja superior
+Snap column (niri)	Aliniază coloana (niri)	Kolom uitlijnen (niri)	Aligner la colonne (niri)	Ajustar columna (niri)
+Expel	Scoate	Uitstoten	Expulser	Expulsar
+Consume	Absoarbe	Opnemen	Absorber	Absorber
+Narrower column	Coloană mai îngustă	Smallere kolom	Colonne plus étroite	Columna más estrecha
+Wider column	Coloană mai lată	Bredere kolom	Colonne plus large	Columna más ancha
+Screenshot screen	Captură a ecranului	Schermafbeelding van het scherm	Capture de l'écran	Captura de la pantalla
+Move window to next workspace	Mută fereastra pe spațiul de lucru următor	Venster naar de volgende werkruimte	Déplacer la fenêtre vers l'espace de travail suivant	Mover la ventana al siguiente espacio de trabajo
+Move window to previous workspace	Mută fereastra pe spațiul de lucru anterior	Venster naar de vorige werkruimte	Déplacer la fenêtre vers l'espace de travail précédent	Mover la ventana al espacio de trabajo anterior
+Page Up	Page Up	Page Up	Page préc.	Re Pág
+Page Down	Page Down	Page Down	Page suiv.	Av Pág
+Previous window in the layout	Fereastra anterioară din aranjament	Vorig venster in de indeling	Fenêtre précédente de la disposition	Ventana anterior de la disposición
+Glide	Alunecare	Glijden	Glissement	Deslizamiento
+Fold	Pliere	Vouwen	Pliage	Pliegue
+Instant	Instant	Direct	Instantané	Instantáneo
+A pale, frosted glass	O sticlă pală, mată	Bleek, mat glas	Un verre pâle et dépoli	Un cristal pálido y esmerilado
+# Bar, quick panels and pop-ups
+Warm colours	Culori calde	Warme kleuren	Couleurs chaudes	Colores cálidos
+Open clipboard history	Deschide istoricul clipboardului	Klembordgeschiedenis openen	Ouvrir l'historique du presse-papiers	Abrir el historial del portapapeles
+Glance face unlock	Deblocare facială Glance	Glance-gezichtsontgrendeling	Déverrouillage facial Glance	Desbloqueo facial Glance
+Module not installed	Modul neinstalat	Module niet geïnstalleerd	Module non installé	Módulo no instalado
+Hands-free at lock	Fără mâini la blocare	Handsfree bij vergrendelen	Mains libres au verrouillage	Manos libres al bloquear
+Indicator missing	Indicator lipsă	Indicator ontbreekt	Indicateur absent	Falta el indicador
+Indicator on, survives updates	Indicator activ, rezistă la actualizări	Indicator aan, blijft na updates	Indicateur actif, survit aux mises à jour	Indicador activo, sobrevive a las actualizaciones
+Scanning — look at the camera...	Se scanează — privește spre cameră...	Bezig met scannen — kijk naar de camera...	Analyse — regardez la caméra...	Escaneando — mira a la cámara...
+Nothing yet	Nimic încă	Nog niets	Rien pour l'instant	Nada aún
+Take region screenshot	Captură a unei zone	Schermafbeelding van een gebied	Capture d'une zone	Captura de una zona
+Quick settings	Setări rapide	Snelle instellingen	Réglages rapides	Ajustes rápidos
+Open Showcase desktop widgets	Deschide widgeturile Vitrinei	Etalage-bureaubladwidgets openen	Ouvrir les widgets de la Vitrine	Abrir los widgets del Escaparate
+No widgets yet	Încă niciun widget	Nog geen widgets	Pas encore de widgets	Aún no hay widgets
+No widgets yet · add one in Widgets	Încă niciun widget · adaugă unul în Widgeturi	Nog geen widgets · voeg er een toe in Widgets	Pas encore de widgets · ajoutez-en un dans Widgets	Aún no hay widgets · añade uno en Widgets
+Nothing yet. Add a widget below.	Nimic încă. Adaugă un widget mai jos.	Nog niets. Voeg hieronder een widget toe.	Rien pour l'instant. Ajoutez un widget ci-dessous.	Nada aún. Añade un widget abajo.
+All defaults	Toate implicite	Alles standaard	Tout par défaut	Todo predeterminado
+Out	Ieșire	Uit	Sortie	Salida
+In	Intrare	In	Entrée	Entrada
+Connecting…	Se conectează…	Bezig met verbinden…	Connexion…	Conectando…
+Disconnecting…	Se deconectează…	Bezig met verbreken…	Déconnexion…	Desconectando…
+Downloading…	Se descarcă…	Bezig met downloaden…	Téléchargement…	Descargando…
+Uploading…	Se încarcă…	Bezig met uploaden…	Envoi…	Subiendo…
+Running…	Rulează…	Bezig…	En cours…	En curso…
+No notifications saved	Nicio notificare salvată	Geen meldingen bewaard	Aucune notification enregistrée	No hay notificaciones guardadas
+Dismiss notification	Închide notificarea	Melding sluiten	Fermer la notification	Descartar la notificación
+Idle inhibitor active — screen will not sleep	Inhibitor de repaus activ — ecranul nu va intra în repaus	Slaapstandblokkering aan — het scherm gaat niet slapen	Inhibiteur de veille actif — l'écran ne se mettra pas en veille	Inhibidor de suspensión activo — la pantalla no se suspenderá
+Idle inhibitor inactive — normal sleep behavior	Inhibitor de repaus inactiv — repaus normal	Slaapstandblokkering uit — normale slaapstand	Inhibiteur de veille inactif — mise en veille normale	Inhibidor de suspensión inactivo — suspensión normal
+Breathe, then type	Respiră, apoi scrie	Adem in, typ dan	Respirez, puis tapez	Respira y luego escribe
+Unknown player	Player necunoscut	Onbekende speler	Lecteur inconnu	Reproductor desconocido
+Change style	Schimbă stilul	Stijl wijzigen	Changer de style	Cambiar el estilo
+Send	Trimite	Versturen	Envoyer	Enviar
+Time for a break	E timpul pentru o pauză	Tijd voor een pauze	C'est l'heure d'une pause	Hora de un descanso
+Back to it	Înapoi la treabă	Weer aan de slag	On s'y remet	De vuelta al trabajo
+Default AI tool	Unealta AI implicită	Standaard AI-tool	Outil d'IA par défaut	Herramienta de IA predeterminada
+Made in Plume	Făcut în Plume	Gemaakt in Plume	Fait dans Plume	Hecho en Plume
+No home folder to keep the cursor in.	Nu există un dosar personal în care să fie păstrat cursorul.	Geen thuismap om de cursor in te bewaren.	Aucun dossier personnel où garder le curseur.	No hay carpeta personal donde guardar el cursor.
+All settings are at their defaults	Toate setările sunt la valorile implicite	Alle instellingen staan op hun standaardwaarde	Tous les réglages sont à leurs valeurs par défaut	Todos los ajustes están en sus valores predeterminados
+Changes apply instantly	Modificările se aplică imediat	Wijzigingen gelden meteen	Les changements s'appliquent aussitôt	Los cambios se aplican al instante
+Unmark	Demarchează	Markering opheffen	Démarquer	Desmarcar
+What you set yourself	Ce setezi tu	Wat je zelf instelt	Ce que vous réglez vous-même	Lo que ajustas tú
+The theme's colours, live	Culorile temei, în timp real	De kleuren van het thema, live	Les couleurs du thème, en direct	Los colores del tema, en vivo
+Everyone their own look	Fiecare cu aspectul lui	Ieder zijn eigen uiterlijk	À chacun son apparence	Cada uno con su aspecto
+No dock to change	Niciun dock de schimbat	Geen dock om te wijzigen	Aucun dock à modifier	No hay dock que cambiar
+Hidden keeps Showcase working with no button. Open the settings with qs ipc call showcase aequalyn.showcase settings.	Ascuns păstrează Vitrina funcțională fără buton. Deschide setările cu qs ipc call showcase aequalyn.showcase settings.	Verborgen laat Etalage werken zonder knop. Open de instellingen met qs ipc call showcase aequalyn.showcase settings.	Masqué garde la Vitrine active sans bouton. Ouvrez les réglages avec qs ipc call showcase aequalyn.showcase settings.	Oculto mantiene el Escaparate funcionando sin botón. Abre los ajustes con qs ipc call showcase aequalyn.showcase settings.
+Search applications	Caută aplicații	Applicaties zoeken	Rechercher des applications	Buscar aplicaciones
+All options	Toate opțiunile	Alle opties	Toutes les options	Todas las opciones
+Search removable options	Caută opțiuni care pot fi eliminate	Verwijderbare opties zoeken	Rechercher les options à retirer	Buscar opciones que se pueden quitar
+Nothing removable by that name	Nimic de eliminat cu acest nume	Niets verwijderbaars met die naam	Rien à retirer sous ce nom	Nada que quitar con ese nombre
+The gaming console could not load	Consola de jocuri nu s-a putut încărca	De gameconsole kon niet laden	La console de jeux n'a pas pu se charger	La consola de juegos no pudo cargarse
+The desktop is shown instead. Super + Shift + E logs out.	Se arată desktopul în schimb. Super + Shift + E te deconectează.	In plaats daarvan wordt het bureaublad getoond. Super + Shift + E logt uit.	Le bureau s'affiche à la place. Super + Shift + E ferme la session.	Se muestra el escritorio en su lugar. Super + Shift + E cierra la sesión.
+# Gaming console
+Screen for the games	Ecranul pentru jocuri	Scherm voor de games	Écran pour les jeux	Pantalla para los juegos
+Apps on the other screen	Aplicații pe celălalt ecran	Apps op het andere scherm	Applications sur l'autre écran	Aplicaciones en la otra pantalla
+Add an app	Adaugă o aplicație	Een app toevoegen	Ajouter une application	Añadir una aplicación
+Remove an app	Elimină o aplicație	Een app verwijderen	Retirer une application	Quitar una aplicación
+Close it	Închide-l	Sluiten	Le fermer	Cerrarlo
+Close a game	Închide un joc	Een game sluiten	Fermer un jeu	Cerrar un juego
+On: A turns it off	Pornit: A îl oprește	Aan: A zet het uit	Activé : A le désactive	Activado: A lo desactiva
+On: the games here, the apps on the other screen (two screens)	Pornit: jocurile aici, aplicațiile pe celălalt ecran (două ecrane)	Aan: de games hier, de apps op het andere scherm (twee schermen)	Activé : les jeux ici, les applications sur l'autre écran (deux écrans)	Activado: los juegos aquí, las aplicaciones en la otra pantalla (dos pantallas)
+Launcher	Lansator	Starter	Lanceur	Lanzador
+# Calculator
+Calculator line	Linia calculatorului	Rekenregel	Ligne de calcul	Línea de cálculo
+A lone point	Un punct singur	Een losse punt	Un point seul	Un punto suelto
+Nothing to work out	Nimic de calculat	Niets om uit te rekenen	Rien à calculer	Nada que calcular
+There is no answer yet	Încă nu există un rezultat	Er is nog geen antwoord	Il n'y a pas encore de résultat	Aún no hay resultado
+A graph can't store a value	Un grafic nu poate stoca o valoare	Een grafiek kan geen waarde opslaan	Un graphique ne peut pas stocker de valeur	Una gráfica no puede guardar un valor
+# Files (Aequalyn FM)
+Path copied	Calea a fost copiată	Pad gekopieerd	Chemin copié	Ruta copiada
+Opened a copy: it's someone else's file, so changes stay in the copy	S-a deschis o copie: fișierul e al altcuiva, așa că modificările rămân în copie	Een kopie geopend: het bestand is van iemand anders, dus wijzigingen blijven in de kopie	Copie ouverte : le fichier appartient à quelqu'un d'autre, les modifications restent dans la copie	Se abrió una copia: el archivo es de otra persona, así que los cambios se quedan en la copia
+Name, A to Z	Nume, de la A la Z	Naam, A tot Z	Nom, de A à Z	Nombre, de la A a la Z
+Sort by	Sortează după	Sorteren op	Trier par	Ordenar por
+Move sidebar to the right	Mută bara laterală la dreapta	Zijbalk naar rechts	Déplacer la barre latérale à droite	Mover la barra lateral a la derecha
+This share isn't connected	Această partajare nu e conectată	Deze share is niet verbonden	Ce partage n'est pas connecté	Este recurso compartido no está conectado
+This folder can't be opened	Acest dosar nu poate fi deschis	Deze map kan niet worden geopend	Ce dossier ne peut pas être ouvert	Esta carpeta no se puede abrir
+Drop files here, or right-click to make something.	Trage fișiere aici sau fă clic dreapta ca să creezi ceva.	Zet hier bestanden neer, of klik met rechts om iets te maken.	Déposez des fichiers ici, ou faites un clic droit pour créer quelque chose.	Suelta archivos aquí o haz clic derecho para crear algo.
+Pick something to see it here	Alege ceva ca să-l vezi aici	Kies iets om het hier te zien	Choisissez quelque chose pour le voir ici	Elige algo para verlo aquí
+Pages	Pagini	Pagina's	Pages	Páginas
+Moved	Mutat	Verplaatst	Déplacé	Movido
+Up	Sus	Omhoog	Haut	Arriba
+# Store
+Package ready	Pachet pregătit	Pakket klaar	Paquet prêt	Paquete listo
+Open Plume	Deschide Plume	Plume openen	Ouvrir Plume	Abrir Plume
+Open Control Center	Deschide Centrul de control	Configuratiecentrum openen	Ouvrir le Centre de contrôle	Abrir el Centro de control
+The cursor designer ships with Aequalyn. Open it here and wear what you make.	Designerul de cursoare vine cu Aequalyn. Deschide-l aici și poartă ce creezi.	De cursorontwerper zit bij Aequalyn. Open hem hier en draag wat je maakt.	Le créateur de curseurs est livré avec Aequalyn. Ouvrez-le ici et portez ce que vous créez.	El diseñador de cursores viene con Aequalyn. Ábrelo aquí y lleva lo que crees.
+These ensembles ship with the shell. Open Control Center to wear one, then fine tune it.	Aceste ansambluri vin cu shellul. Deschide Centrul de control ca să porți unul, apoi ajustează-l.	Deze ensembles zitten bij de shell. Open het Configuratiecentrum om er een te dragen en stem het daarna af.	Ces ensembles sont livrés avec le shell. Ouvrez le Centre de contrôle pour en porter un, puis ajustez-le.	Estos conjuntos vienen con el shell. Abre el Centro de control para llevar uno y luego ajústalo.
+No web apps in this category.	Nicio aplicație web în această categorie.	Geen web-apps in deze categorie.	Aucune application web dans cette catégorie.	No hay aplicaciones web en esta categoría.
+No default set	Niciuna implicită	Geen standaard ingesteld	Aucune par défaut	Ninguna predeterminada
+Installed from elsewhere	Instalat din altă parte	Van elders geïnstalleerd	Installé d'ailleurs	Instalado desde otro sitio
+Everything is up to date: no source has a newer commit than the one you have.	Totul e la zi: nicio sursă nu are un commit mai nou decât cel pe care îl ai.	Alles is up-to-date: geen enkele bron heeft een nieuwere commit dan die van jou.	Tout est à jour : aucune source n'a de commit plus récent que le vôtre.	Todo está al día: ninguna fuente tiene un commit más reciente que el tuyo.
+Missing	Lipsește	Ontbreekt	Absent	Falta
+# Root actions (the approval window)
+Install Arch packages	Instalează pachete Arch	Arch-pakketten installeren	Installer des paquets Arch	Instalar paquetes de Arch
+Installs the staged package names with pacman (--needed --noconfirm).	Instalează cu pacman pachetele pregătite (--needed --noconfirm).	Installeert de klaargezette pakketten met pacman (--needed --noconfirm).	Installe les paquets préparés avec pacman (--needed --noconfirm).	Instala los paquetes preparados con pacman (--needed --noconfirm).
+Remove Arch packages	Elimină pachete Arch	Arch-pakketten verwijderen	Retirer des paquets Arch	Quitar paquetes de Arch
+Removes the staged package names with pacman (-Rns --noconfirm).	Elimină cu pacman pachetele pregătite (-Rns --noconfirm).	Verwijdert de klaargezette pakketten met pacman (-Rns --noconfirm).	Retire les paquets préparés avec pacman (-Rns --noconfirm).	Quita los paquetes preparados con pacman (-Rns --noconfirm).
+Publish the bar's colour to the browsers	Trimite culoarea barei către browsere	De kleur van de balk aan de browsers doorgeven	Transmettre la couleur de la barre aux navigateurs	Pasar el color de la barra a los navegadores
+Remove the browsers' colour policy	Elimină politica de culoare a browserelor	Het kleurbeleid van de browsers verwijderen	Retirer la politique de couleur des navigateurs	Quitar la política de color de los navegadores
+Install the login screen theme pack	Instalează pachetul de teme pentru ecranul de autentificare	Het themapakket voor het inlogscherm installeren	Installer le pack de thèmes de l'écran de connexion	Instalar el paquete de temas de la pantalla de inicio de sesión
+Set the login screen theme	Setează tema ecranului de autentificare	Het thema van het inlogscherm instellen	Définir le thème de l'écran de connexion	Establecer el tema de la pantalla de inicio de sesión
+Writes which theme SDDM shows at the login screen.	Scrie ce temă arată SDDM la ecranul de autentificare.	Schrijft welk thema SDDM op het inlogscherm toont.	Écrit quel thème SDDM affiche à l'écran de connexion.	Escribe qué tema muestra SDDM en la pantalla de inicio de sesión.
+Give the login screens the theme's colours	Dă ecranelor de autentificare culorile temei	De inlogschermen de kleuren van het thema geven	Donner aux écrans de connexion les couleurs du thème	Dar a las pantallas de inicio de sesión los colores del tema
+Turn autologin on or off	Pornește sau oprește autentificarea automată	Automatisch inloggen aan- of uitzetten	Activer ou désactiver la connexion automatique	Activar o desactivar el inicio de sesión automático
+Writes or removes the SDDM autologin configuration (boots straight into the session, no greeter).	Scrie sau elimină configurația SDDM de autentificare automată (pornește direct în sesiune, fără ecran de întâmpinare).	Schrijft of verwijdert de SDDM-configuratie voor automatisch inloggen (start meteen de sessie, zonder inlogscherm).	Écrit ou retire la configuration de connexion automatique de SDDM (démarre directement la session, sans écran d'accueil).	Escribe o quita la configuración de inicio automático de SDDM (arranca directamente la sesión, sin pantalla de bienvenida).
+Run the Aequalyn installer	Rulează instalatorul Aequalyn	Het Aequalyn-installatieprogramma starten	Lancer l'installateur d'Aequalyn	Ejecutar el instalador de Aequalyn
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland. The live ISO's 'Install Aequalyn' launcher.	Pornește asistentul de instalare (interfața lui Quickshell) ca root, pe Wayland-ul acestei sesiuni. Lansatorul „Instalează Aequalyn” al ISO-ului live.	Start de installatiewizard (zijn Quickshell-interface) als root, op de Wayland van deze sessie. De starter 'Aequalyn installeren' van de live-ISO.	Lance l'assistant d'installation (son interface Quickshell) en root, sur le Wayland de cette session. Le lanceur « Installer Aequalyn » de l'ISO live.	Inicia el asistente de instalación (su interfaz de Quickshell) como root, en el Wayland de esta sesión. El lanzador «Instalar Aequalyn» de la ISO live.
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland.	Pornește asistentul de instalare (interfața lui Quickshell) ca root, pe Wayland-ul acestei sesiuni.	Start de installatiewizard (zijn Quickshell-interface) als root, op de Wayland van deze sessie.	Lance l'assistant d'installation (son interface Quickshell) en root, sur le Wayland de cette session.	Inicia el asistente de instalación (su interfaz de Quickshell) como root, en el Wayland de esta sesión.
+Show a saved Wi-Fi password	Arată o parolă Wi-Fi salvată	Een bewaard wifiwachtwoord tonen	Afficher un mot de passe Wi-Fi enregistré	Mostrar una contraseña wifi guardada
+Reads the saved password of the selected network from NetworkManager so Settings can display it.	Citește din NetworkManager parola salvată a rețelei alese, ca Setările s-o poată afișa.	Leest het bewaarde wachtwoord van het gekozen netwerk uit NetworkManager zodat Instellingen het kan tonen.	Lit dans NetworkManager le mot de passe enregistré du réseau choisi pour que les Réglages puissent l'afficher.	Lee de NetworkManager la contraseña guardada de la red elegida para que Ajustes pueda mostrarla.
+List the system snapshots	Listează snapshot-urile sistemului	De snapshots van het systeem tonen	Lister les instantanés du système	Listar las instantáneas del sistema
+Reads Snapper's snapshot list, the Limine boot entries and the boot partition usage for the Backup page.	Citește lista de snapshot-uri Snapper, intrările de pornire Limine și ocuparea partiției de pornire pentru pagina Backup.	Leest de lijst met snapshots van Snapper, de opstartregels van Limine en het gebruik van de opstartpartitie voor de pagina Back-up.	Lit la liste des instantanés de Snapper, les entrées de démarrage de Limine et l'occupation de la partition de démarrage pour la page Sauvegarde.	Lee la lista de instantáneas de Snapper, las entradas de arranque de Limine y el uso de la partición de arranque para la página Copia de seguridad.
+Take a system snapshot	Fă un snapshot al sistemului	Een snapshot van het systeem maken	Prendre un instantané du système	Hacer una instantánea del sistema
+Creates a Snapper snapshot of the system with the description staged by the Backup page.	Creează un snapshot Snapper al sistemului, cu descrierea pregătită de pagina Backup.	Maakt een Snapper-snapshot van het systeem met de beschrijving die de pagina Back-up klaarzette.	Crée un instantané Snapper du système avec la description préparée par la page Sauvegarde.	Crea una instantánea de Snapper del sistema con la descripción preparada por la página Copia de seguridad.
+Delete system snapshots	Șterge snapshot-uri ale sistemului	Snapshots van het systeem verwijderen	Supprimer des instantanés du système	Eliminar instantáneas del sistema
+Deletes the Snapper snapshots selected in the Backup page and their Limine boot entries.	Șterge snapshot-urile Snapper alese în pagina Backup și intrările lor de pornire Limine.	Verwijdert de Snapper-snapshots die op de pagina Back-up zijn gekozen, met hun opstartregels in Limine.	Supprime les instantanés Snapper choisis dans la page Sauvegarde et leurs entrées de démarrage Limine.	Elimina las instantáneas de Snapper elegidas en la página Copia de seguridad y sus entradas de arranque de Limine.
+Restore the running snapshot	Restaurează snapshot-ul pornit	De draaiende snapshot terugzetten	Restaurer l'instantané en cours	Restaurar la instantánea en uso
+Restores the snapshot this session was booted from, replacing the system with its contents.	Restaurează snapshot-ul din care a pornit această sesiune, înlocuind sistemul cu conținutul lui.	Zet de snapshot terug waarvan deze sessie is opgestart, en vervangt het systeem door de inhoud ervan.	Restaure l'instantané depuis lequel cette session a démarré, en remplaçant le système par son contenu.	Restaura la instantánea desde la que arrancó esta sesión, reemplazando el sistema con su contenido.
+# niri and labwc
+These come from aequalyn-niri-keys; Super is niri's Mod on a TTY.	Acestea vin din aequalyn-niri-keys; Super e tasta Mod a lui niri într-un TTY.	Deze komen uit aequalyn-niri-keys; Super is de Mod van niri op een TTY.	Ils viennent d'aequalyn-niri-keys ; Super est la touche Mod de niri sur un TTY.	Vienen de aequalyn-niri-keys; Super es la tecla Mod de niri en un TTY.
+Run aequalyn-niri-keys again after updating Aequalyn to refresh the generated binds.	Rulează din nou aequalyn-niri-keys după ce actualizezi Aequalyn, ca să reîmprospătezi combinațiile generate.	Voer aequalyn-niri-keys opnieuw uit na het bijwerken van Aequalyn om de gemaakte sneltoetsen te vernieuwen.	Relancez aequalyn-niri-keys après une mise à jour d'Aequalyn pour actualiser les raccourcis générés.	Ejecuta de nuevo aequalyn-niri-keys tras actualizar Aequalyn para renovar los atajos generados.
+Use aequalyn-update for Aequalyn-managed components.	Folosește aequalyn-update pentru componentele gestionate de Aequalyn.	Gebruik aequalyn-update voor onderdelen die Aequalyn beheert.	Utilisez aequalyn-update pour les composants gérés par Aequalyn.	Usa aequalyn-update para los componentes que gestiona Aequalyn.
+Persistence disabled — the screens are set again at login by aequalyn-labwc-monitors restore.	Persistență dezactivată — ecranele sunt setate din nou la autentificare de aequalyn-labwc-monitors restore.	Bewaren uitgeschakeld — de schermen worden bij het inloggen opnieuw ingesteld door aequalyn-labwc-monitors restore.	Persistance désactivée — les écrans sont réglés de nouveau à la connexion par aequalyn-labwc-monitors restore.	Persistencia desactivada — las pantallas se vuelven a ajustar al iniciar sesión con aequalyn-labwc-monitors restore.

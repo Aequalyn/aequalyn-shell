@@ -238,3 +238,166 @@ Generated keys live in keys.kdl; aequalyn-niri-binds keeps your own in user-keys
 Atelier follows niri workspaces; colours are written to colors.kdl.	Atelier urmează spațiile de lucru niri; culorile sunt scrise în colors.kdl.	Atelier volgt de werkruimtes van niri; kleuren worden naar colors.kdl geschreven.	Atelier suit les espaces de travail de niri ; les couleurs sont écrites dans colors.kdl.	Atelier sigue los espacios de trabajo de niri; los colores se escriben en colors.kdl.
 Needs translucent windows; niri blurs the wallpaper behind them.	Necesită ferestre translucide; niri estompează fundalul din spatele lor.	Vereist doorschijnende vensters; niri vervaagt de achtergrond erachter.	Nécessite des fenêtres translucides ; niri floute le fond d'écran derrière elles.	Necesita ventanas translúcidas; niri desenfoca el fondo detrás de ellas.
 Measured with <a href="https://fast.com">fast.com</a>	Măsurat cu <a href="https://fast.com">fast.com</a>	Gemeten met <a href="https://fast.com">fast.com</a>	Mesuré avec <a href="https://fast.com">fast.com</a>	Medido con <a href="https://fast.com">fast.com</a>
+
+# Wallpaper page: how it changes
+Pick one	Alege unul	Kies er één	En choisir un	Elegir uno
+Static	Fix	Vast	Fixe	Fijo
+Theme set	Setul temei	Themaset	Jeu du thème	Set del tema
+Slideshow	Prezentare	Diavoorstelling	Diaporama	Presentación
+Time of day	Momentul zilei	Tijd van de dag	Moment de la journée	Hora del día
+Pick how wallpapers change. Each mode works from the picker, a keybind or the aequalyn-wallpaper command.	Alege cum se schimbă fundalurile. Fiecare mod merge din selector, dintr-o combinație de taste sau cu comanda aequalyn-wallpaper.	Kies hoe achtergronden wisselen. Elke modus werkt vanuit de kiezer, een sneltoets of het commando aequalyn-wallpaper.	Choisissez comment les fonds d'écran changent. Chaque mode marche depuis le sélecteur, un raccourci ou la commande aequalyn-wallpaper.	Elige cómo cambian los fondos. Cada modo funciona desde el selector, un atajo o el comando aequalyn-wallpaper.
+Videos (mp4, webm, mkv, mov) in this folder.	Videoclipuri (mp4, webm, mkv, mov) din acest dosar.	Video's (mp4, webm, mkv, mov) in deze map.	Les vidéos (mp4, webm, mkv, mov) de ce dossier.	Vídeos (mp4, webm, mkv, mov) de esta carpeta.
+Filmstrip	Bandă de film	Filmstrip	Pellicule	Tira de película
+Carousel	Carusel	Carrousel	Carrousel	Carrusel
+Grid	Grilă	Raster	Grille	Cuadrícula
+List	Listă	Lijst	Liste	Lista
+Icon	Pictogramă	Pictogram	Icône	Icono
+How Super + T lays out themes. Ctrl + 1 to 8 switches it while it is open.	Cum așază Super + T temele. Ctrl + 1 până la 8 îl schimbă cât e deschis.	Hoe Super + T de thema's toont. Ctrl + 1 tot 8 wisselt het zolang het open is.	Comment Super + T dispose les thèmes. Ctrl + 1 à 8 le change tant qu'il est ouvert.	Cómo muestra Super + T los temas. Ctrl + 1 a 8 lo cambia mientras está abierto.
+Card based layouts use their own placement.	Aranjamentele cu carduri își folosesc propria așezare.	Indelingen met kaarten gebruiken hun eigen plaatsing.	Les dispositions en cartes utilisent leur propre placement.	Las disposiciones con tarjetas usan su propia colocación.
+Nothing here yet	Nimic aici încă	Hier staat nog niets	Rien ici pour l'instant	Aún no hay nada aquí
+A theme brings its colours and wallpapers; the look stays.	O temă își aduce culorile și fundalurile; aspectul rămâne.	Een thema brengt zijn kleuren en achtergronden mee; het uiterlijk blijft.	Un thème apporte ses couleurs et ses fonds d'écran ; l'apparence reste.	Un tema trae sus colores y fondos; el aspecto se queda.
+# Search words of the Control Center's pages
+Choose a wallpaper	Alege un fundal	Kies een achtergrond	Choisir un fond d'écran	Elegir un fondo
+Wallpaper picker	Selectorul de fundaluri	Achtergrondkiezer	Sélecteur de fonds d'écran	Selector de fondos
+Wallpaper by time of day	Fundal după momentul zilei	Achtergrond naar tijd van de dag	Fond d'écran selon le moment de la journée	Fondo según la hora del día
+One wallpaper per workspace	Un fundal pentru fiecare spațiu de lucru	Eén achtergrond per werkruimte	Un fond d'écran par espace de travail	Un fondo por espacio de trabajo
+Moving wallpapers	Fundaluri animate	Bewegende achtergronden	Fonds d'écran animés	Fondos animados
+Choose a theme	Alege o temă	Kies een thema	Choisir un thème	Elegir un tema
+Apps use these colours	Aplicațiile folosesc aceste culori	Apps gebruiken deze kleuren	Les applications utilisent ces couleurs	Las aplicaciones usan estos colores
+Colour scheme	Schemă de culori	Kleurenschema	Palette de couleurs	Esquema de colores
+Light or dark	Luminos sau întunecat	Licht of donker	Clair ou sombre	Claro u oscuro
+A look for each theme	Un aspect pentru fiecare temă	Een uiterlijk per thema	Une apparence par thème	Un aspecto para cada tema
+Subpixel rendering	Randare subpixel	Subpixelweergave	Rendu sous-pixel	Renderizado de subpíxeles
+Aequalyn font	Fontul Aequalyn	Aequalyn-lettertype	Police Aequalyn	Fuente Aequalyn
+Bar shape	Forma barei	Vorm van de balk	Forme de la barre	Forma de la barra
+Bar look	Aspectul barei	Uiterlijk van de balk	Apparence de la barre	Aspecto de la barra
+Bar height	Înălțimea barei	Hoogte van de balk	Hauteur de la barre	Altura de la barra
+Bar see-through	Bară transparentă	Doorzichtige balk	Barre transparente	Barra transparente
+Widgets on the bar	Widgeturi pe bară	Widgets op de balk	Widgets sur la barre	Widgets en la barra
+Hide a widget	Ascunde un widget	Een widget verbergen	Masquer un widget	Ocultar un widget
+Dock position	Poziția dock-ului	Positie van het dock	Position du dock	Posición del dock
+Hide the dock	Ascunde dock-ul	Het dock verbergen	Masquer le dock	Ocultar el dock
+Dock icons	Pictogramele dock-ului	Pictogrammen van het dock	Icônes du dock	Iconos del dock
+Dock look	Aspectul dock-ului	Uiterlijk van het dock	Apparence du dock	Aspecto del dock
+Picker type	Tipul selectorului	Soort kiezer	Type de sélecteur	Tipo de selector
+Picker shape	Forma selectorului	Vorm van de kiezer	Forme du sélecteur	Forma del selector
+Picker position	Poziția selectorului	Positie van de kiezer	Position du sélecteur	Posición del selector
+Picker size	Mărimea selectorului	Grootte van de kiezer	Taille du sélecteur	Tamaño del selector
+Fastfetch logo	Logoul Fastfetch	Fastfetch-logo	Logo de Fastfetch	Logo de Fastfetch
+Terminal logo	Logoul din terminal	Logo in de terminal	Logo du terminal	Logo del terminal
+Logo colour	Culoarea logoului	Kleur van het logo	Couleur du logo	Color del logo
+Aequalyn wordmark	Numele Aequalyn	Aequalyn-woordmerk	Logotype Aequalyn	Logotipo de Aequalyn
+Arch Linux logo	Logoul Arch Linux	Arch Linux-logo	Logo d'Arch Linux	Logo de Arch Linux
+Logo as a picture	Logo ca imagine	Logo als afbeelding	Logo en image	Logo como imagen
+Idle animation	Animație în repaus	Animatie bij inactiviteit	Animation au repos	Animación en reposo
+Screensaver scene	Scena screensaverului	Scène van de schermbeveiliging	Scène de l'économiseur	Escena del salvapantallas
+Random scene	Scenă aleatorie	Willekeurige scène	Scène aléatoire	Escena aleatoria
+Screensaver colours	Culorile screensaverului	Kleuren van de schermbeveiliging	Couleurs de l'économiseur	Colores del salvapantallas
+Screensaver clock	Ceasul screensaverului	Klok van de schermbeveiliging	Horloge de l'économiseur	Reloj del salvapantallas
+Preview the screensaver	Previzualizează screensaverul	De schermbeveiliging bekijken	Aperçu de l'économiseur	Vista previa del salvapantallas
+SDDM theme	Tema SDDM	SDDM-thema	Thème SDDM	Tema de SDDM
+Login screen theme	Tema ecranului de autentificare	Thema van het inlogscherm	Thème de l'écran de connexion	Tema de la pantalla de inicio de sesión
+Login screen preview	Previzualizarea ecranului de autentificare	Voorbeeld van het inlogscherm	Aperçu de l'écran de connexion	Vista previa de la pantalla de inicio de sesión
+Layouts in Super + L	Aranjamentele din Super + L	Indelingen in Super + L	Dispositions dans Super + L	Disposiciones en Super + L
+Built-in arrangement	Aranjament inclus	Ingebouwde schikking	Disposition intégrée	Disposición incluida
+See-through windows	Ferestre transparente	Doorzichtige vensters	Fenêtres transparentes	Ventanas transparentes
+Blur behind panels	Estompare în spatele panourilor	Vervaging achter panelen	Flou derrière les panneaux	Desenfoque tras los paneles
+Colour of the blur	Culoarea estompării	Kleur van de vervaging	Couleur du flou	Color del desenfoque
+Switch windows	Comută între ferestre	Van venster wisselen	Changer de fenêtre	Cambiar de ventana
+Switcher layout	Aranjamentul comutatorului	Indeling van de wisselaar	Disposition du sélecteur	Disposición del selector
+Switcher backdrop	Fundalul comutatorului	Achtergrond van de wisselaar	Arrière-plan du sélecteur	Fondo del selector
+Switcher effects	Efectele comutatorului	Effecten van de wisselaar	Effets du sélecteur	Efectos del selector
+Design your own cursor	Desenează-ți propriul cursor	Ontwerp je eigen cursor	Dessinez votre propre curseur	Diseña tu propio cursor
+Cursor theme	Tema cursorului	Cursorthema	Thème du curseur	Tema del cursor
+Cursor size	Mărimea cursorului	Cursorgrootte	Taille du curseur	Tamaño del cursor
+Pointer trail	Urma cursorului	Spoor van de aanwijzer	Traînée du pointeur	Estela del puntero
+Shake to find the pointer	Scutură ca să găsești cursorul	Schudden om de aanwijzer te vinden	Secouer pour trouver le pointeur	Agitar para encontrar el puntero
+Hide the cursor	Ascunde cursorul	De cursor verbergen	Masquer le curseur	Ocultar el cursor
+Cursor looks	Aspectele cursorului	Cursorlooks	Styles du curseur	Estilos del cursor
+Cursor follows the theme	Cursorul urmează tema	Cursor volgt het thema	Le curseur suit le thème	El cursor sigue el tema
+Cursor follows the bar or dock	Cursorul urmează bara sau dock-ul	Cursor volgt de balk of het dock	Le curseur suit la barre ou le dock	El cursor sigue la barra o el dock
+Natural scrolling	Derulare naturală	Natuurlijk scrollen	Défilement naturel	Desplazamiento natural
+Go to a workspace	Mergi la un spațiu de lucru	Naar een werkruimte gaan	Aller à un espace de travail	Ir a un espacio de trabajo
+Take a screenshot	Fă o captură de ecran	Een schermafbeelding maken	Faire une capture d'écran	Hacer una captura de pantalla
+Open the app launcher	Deschide lansatorul de aplicații	De appstarter openen	Ouvrir le lanceur d'applications	Abrir el lanzador de aplicaciones
+Turn Wi-Fi on or off	Pornește sau oprește Wi-Fi	Wifi aan- of uitzetten	Activer ou désactiver le Wi-Fi	Activar o desactivar el wifi
+Connect to a network	Conectează-te la o rețea	Verbinden met een netwerk	Se connecter à un réseau	Conectarse a una red
+Forget a network	Uită o rețea	Een netwerk vergeten	Oublier un réseau	Olvidar una red
+Pair a device	Asociază un dispozitiv	Een apparaat koppelen	Associer un appareil	Vincular un dispositivo
+Forget a device	Uită un dispozitiv	Een apparaat vergeten	Oublier un appareil	Olvidar un dispositivo
+Headphones sound quality	Calitatea sunetului în căști	Geluidskwaliteit van de koptelefoon	Qualité du son du casque	Calidad de sonido de los auriculares
+Clear clipboard history	Golește istoricul clipboardului	Klembordgeschiedenis wissen	Effacer l'historique du presse-papiers	Borrar el historial del portapapeles
+Clipboard shortcut	Scurtătura clipboardului	Sneltoets voor het klembord	Raccourci du presse-papiers	Atajo del portapapeles
+Desktop widgets	Widgeturi pe desktop	Bureaubladwidgets	Widgets du bureau	Widgets del escritorio
+Arrange widgets	Aranjează widgeturile	Widgets schikken	Disposer les widgets	Organizar los widgets
+Widget looks	Aspectele widgeturilor	Widgetlooks	Styles des widgets	Estilos de los widgets
+Clock faces	Cadrane de ceas	Wijzerplaten	Cadrans d'horloge	Esferas de reloj
+System readings	Valori ale sistemului	Systeemwaarden	Relevés du système	Lecturas del sistema
+Widgets follow the theme	Widgeturile urmează tema	Widgets volgen het thema	Les widgets suivent le thème	Los widgets siguen el tema
+Widgets follow the bar or dock	Widgeturile urmează bara sau dock-ul	Widgets volgen de balk of het dock	Les widgets suivent la barre ou le dock	Los widgets siguen la barra o el dock
+Widget font	Fontul widgeturilor	Lettertype van de widgets	Police des widgets	Fuente de los widgets
+Music visualizer	Vizualizator muzical	Muziekvisualisatie	Visualiseur de musique	Visualizador de música
+Music controls	Controale pentru muzică	Muziekbediening	Commandes de musique	Controles de música
+Album cover	Coperta albumului	Albumhoes	Pochette d'album	Portada del álbum
+Media looks	Aspectele media	Medialooks	Styles des médias	Estilos multimedia
+Go to sleep	Intră în repaus	Gaan slapen	Mettre en veille	Suspender
+Check for updates	Caută actualizări	Op updates controleren	Rechercher des mises à jour	Buscar actualizaciones
+Delete snapshots	Șterge snapshot-uri	Snapshots verwijderen	Supprimer des instantanés	Eliminar instantáneas
+Restore snapshot	Restaurează un snapshot	Snapshot terugzetten	Restaurer un instantané	Restaurar una instantánea
+Window list	Lista ferestrelor	Vensterlijst	Liste des fenêtres	Lista de ventanas
+Titlebar buttons	Butoanele barei de titlu	Knoppen van de titelbalk	Boutons de la barre de titre	Botones de la barra de título
+Button order	Ordinea butoanelor	Volgorde van de knoppen	Ordre des boutons	Orden de los botones
+Button position	Poziția butoanelor	Positie van de knoppen	Position des boutons	Posición de los botones
+Button shape	Forma butoanelor	Vorm van de knoppen	Forme des boutons	Forma de los botones
+Titlebar colors	Culorile barei de titlu	Kleuren van de titelbalk	Couleurs de la barre de titre	Colores de la barra de título
+Button colors	Culorile butoanelor	Kleuren van de knoppen	Couleurs des boutons	Colores de los botones
+Desktop menu	Meniul desktopului	Bureaubladmenu	Menu du bureau	Menú del escritorio
+Menu items	Elementele meniului	Menu-items	Éléments du menu	Elementos del menú
+Autologin	Autentificare automată	Automatisch inloggen	Connexion automatique	Inicio de sesión automático
+Countdowns	Numărători inverse	Afteltimers	Comptes à rebours	Cuentas atrás
+Cards	Carduri	Kaarten	Cartes	Tarjetas
+Layouts	Aranjamente	Indelingen	Dispositions	Disposiciones
+Compositor	Compozitor	Compositor	Compositeur	Compositor
+Reorder	Reordonează	Herschikken	Réordonner	Reordenar
+# Control Center: setting descriptions
+Any edge of every screen. Its panels open on the windows' side of it; on the left or the right its widgets stack, with their readings shortened, and the window title runs along the bar.	Orice margine a fiecărui ecran. Panourile ei se deschid spre ferestre; la stânga sau la dreapta widgeturile se așază unul sub altul, cu valorile scurtate, iar titlul ferestrei merge de-a lungul barei.	Elke rand van elk scherm. De panelen gaan open aan de kant van de vensters; links of rechts stapelen de widgets zich, met ingekorte waarden, en loopt de venstertitel langs de balk.	N'importe quel bord de chaque écran. Ses panneaux s'ouvrent du côté des fenêtres ; à gauche ou à droite, ses widgets s'empilent, avec leurs valeurs raccourcies, et le titre de la fenêtre suit la barre.	Cualquier borde de cada pantalla. Sus paneles se abren hacia las ventanas; a la izquierda o a la derecha sus widgets se apilan, con las lecturas acortadas, y el título de la ventana recorre la barra.
+One colour for every logo but Fastfetch's own Arch Linux ones, which keep theirs. Theme is the theme's own accent; the others are the terminal's colours, which change with the theme too.	O culoare pentru fiecare logo, în afară de logourile Arch Linux ale Fastfetch, care o păstrează pe a lor. Temă este accentul temei; celelalte sunt culorile terminalului, care se schimbă și ele cu tema.	Eén kleur voor elk logo behalve de Arch Linux-logo's van Fastfetch zelf, die hun eigen kleur houden. Thema is het accent van het thema; de andere zijn de kleuren van de terminal, die ook met het thema veranderen.	Une couleur pour chaque logo sauf ceux d'Arch Linux de Fastfetch, qui gardent la leur. Thème est l'accent du thème ; les autres sont les couleurs du terminal, qui changent aussi avec le thème.	Un color para cada logo salvo los de Arch Linux propios de Fastfetch, que mantienen el suyo. Tema es el acento del tema; los demás son los colores del terminal, que también cambian con el tema.
+How the desktop looks behind this window, the theme and wallpaper pickers, the clipboard, the power menu, the launcher and Screens. Pick one and it plays behind this window; point at one to see it come and go.	Cum arată desktopul în spatele acestei ferestre, al selectoarelor de teme și fundaluri, al clipboardului, al meniului de alimentare, al lansatorului și al Ecranelor. Alege unul și rulează în spatele acestei ferestre; arată spre unul ca să-l vezi venind și plecând.	Hoe het bureaublad eruitziet achter dit venster, de thema- en achtergrondkiezer, het klembord, het aan/uit-menu, de starter en Schermen. Kies er een en het speelt achter dit venster; wijs er een aan om het te zien komen en gaan.	L'aspect du bureau derrière cette fenêtre, les sélecteurs de thème et de fond d'écran, le presse-papiers, le menu d'alimentation, le lanceur et Écrans. Choisissez-en un et il se joue derrière cette fenêtre ; pointez-en un pour le voir aller et venir.	Cómo se ve el escritorio detrás de esta ventana, los selectores de tema y fondo, el portapapeles, el menú de apagado, el lanzador y Pantallas. Elige uno y se reproduce tras esta ventana; señala uno para verlo ir y venir.
+The logo goes where it fits best.	Logoul merge unde se potrivește cel mai bine.	Het logo komt waar het het beste past.	Le logo va là où il tient le mieux.	El logo va donde mejor encaja.
+Text colour	Culoarea textului	Tekstkleur	Couleur du texte	Color del texto
+Back to one colour.	Din nou o singură culoare.	Weer één kleur.	De nouveau une seule couleur.	De nuevo un solo color.
+The name on its own, large, or beside the mark. Wide logos go above the details when the layout is automatic.	Numele singur, mare, sau lângă semn. Logourile late merg deasupra detaliilor când aranjamentul e automat.	De naam alleen, groot, of naast het beeldmerk. Brede logo's komen boven de details als de indeling automatisch is.	Le nom seul, en grand, ou à côté du symbole. Les logos larges passent au-dessus des détails quand la disposition est automatique.	El nombre solo, grande, o junto al símbolo. Los logos anchos van encima de los detalles cuando la disposición es automática.
+One key of yours	O tastă de-a ta	Een eigen toets	Une touche à vous	Una tecla tuya
+That key has no name to bind. Try another.	Tasta aceasta nu are un nume de legat. Încearcă alta.	Die toets heeft geen naam om te koppelen. Probeer een andere.	Cette touche n'a pas de nom à associer. Essayez-en une autre.	Esa tecla no tiene nombre para asignarla. Prueba otra.
+Say what the key should run.	Spune ce să ruleze tasta.	Zeg wat de toets moet uitvoeren.	Dites ce que la touche doit lancer.	Di qué debe ejecutar la tecla.
+Say which keys the shortcut should use.	Spune ce taste să folosească scurtătura.	Zeg welke toetsen de sneltoets gebruikt.	Dites quelles touches le raccourci doit utiliser.	Di qué teclas debe usar el atajo.
+That didn't work. Try again in a moment.	N-a mers. Încearcă din nou peste puțin timp.	Dat lukte niet. Probeer het zo meteen opnieuw.	Ça n'a pas marché. Réessayez dans un instant.	No funcionó. Vuelve a intentarlo en un momento.
+Your docks	Dock-urile tale	Je docks	Vos docks	Tus docks
+As much as fits	Cât încape	Zoveel als past	Autant que possible	Todo lo que quepa
+Dim only has no blur.	Doar întunecat nu are estompare.	Alleen dimmen heeft geen vervaging.	Assombrir seulement n'a pas de flou.	Solo oscurecer no tiene desenfoque.
+Not darker	Nu mai întunecat	Niet donkerder	Pas plus sombre	No más oscuro
+As each panel sets	Cum setează fiecare panou	Zoals elk paneel het instelt	Comme chaque panneau le règle	Como lo fije cada panel
+Show the key's password (if it has one)	Arată parola cheii (dacă are)	Het wachtwoord van de sleutel tonen (als die er een heeft)	Afficher le mot de passe de la clé (s'il y en a un)	Mostrar la contraseña de la clave (si tiene)
+Type the network's name first.	Scrie întâi numele rețelei.	Typ eerst de naam van het netwerk.	Saisissez d'abord le nom du réseau.	Escribe primero el nombre de la red.
+Nothing brought back.	Nu s-a adus nimic înapoi.	Niets teruggezet.	Rien n'a été restauré.	No se ha restaurado nada.
+Aequalyn is up to date	Aequalyn este la zi	Aequalyn is up-to-date	Aequalyn est à jour	Aequalyn está al día
+An update is ready	O actualizare e pregătită	Er staat een update klaar	Une mise à jour est prête	Hay una actualización lista
+Couldn't reach GitHub	GitHub nu a putut fi contactat	GitHub was niet bereikbaar	Impossible de joindre GitHub	No se pudo contactar con GitHub
+Updating in the terminal…	Se actualizează în terminal…	Bezig met bijwerken in de terminal…	Mise à jour dans le terminal…	Actualizando en el terminal…
+Install Aequalyn	Instalează Aequalyn	Aequalyn installeren	Installer Aequalyn	Instalar Aequalyn
+It is asking already: answer its approval window.	Întreabă deja: răspunde în fereastra lui de aprobare.	Het vraagt het al: beantwoord het goedkeuringsvenster.	Il le demande déjà : répondez à sa fenêtre d'approbation.	Ya lo está pidiendo: responde a su ventana de aprobación.
+The installer is open already.	Instalatorul e deja deschis.	Het installatieprogramma is al open.	L'installateur est déjà ouvert.	El instalador ya está abierto.
+Install Aequalyn denied	Instalarea Aequalyn a fost refuzată	Aequalyn installeren geweigerd	Installation d'Aequalyn refusée	Instalación de Aequalyn denegada
+Install Aequalyn failed	Instalarea Aequalyn a eșuat	Aequalyn installeren mislukt	L'installation d'Aequalyn a échoué	La instalación de Aequalyn falló
+The approval window was denied or timed out; nothing started.	Fereastra de aprobare a fost refuzată sau a expirat; nu a pornit nimic.	Het goedkeuringsvenster werd geweigerd of verliep; er is niets gestart.	La fenêtre d'approbation a été refusée ou a expiré ; rien n'a démarré.	La ventana de aprobación se denegó o caducó; no se inició nada.
+# Bar widgets by name (Bar page)
+Clock & date	Ceas și dată	Klok en datum	Horloge et date	Reloj y fecha
+CPU usage	Utilizare CPU	CPU-gebruik	Utilisation du processeur	Uso de CPU
+System tray	Zona de notificare	Systeemvak	Zone de notification	Bandeja del sistema
+Screen recorder	Înregistrare ecran	Schermrecorder	Enregistreur d'écran	Grabador de pantalla
+Apps menu (Arch)	Meniul de aplicații (Arch)	Appmenu (Arch)	Menu des applications (Arch)	Menú de aplicaciones (Arch)
+Clipscape (clipboard history)	Clipscape (istoricul clipboardului)	Clipscape (klembordgeschiedenis)	Clipscape (historique du presse-papiers)	Clipscape (historial del portapapeles)
+Showcase (desktop widgets)	Vitrină (widgeturi pe desktop)	Etalage (bureaubladwidgets)	Vitrine (widgets du bureau)	Escaparate (widgets del escritorio)
+Caffeine (idle inhibit)	Cafeină (fără repaus)	Cafeïne (geen slaapstand)	Caféine (pas de mise en veille)	Cafeína (sin suspensión)
+Cursor effects (Plume)	Efecte de cursor (Plume)	Cursoreffecten (Plume)	Effets de curseur (Plume)	Efectos del cursor (Plume)
+Window layout	Aranjarea ferestrelor	Vensterindeling	Disposition des fenêtres	Disposición de ventanas
