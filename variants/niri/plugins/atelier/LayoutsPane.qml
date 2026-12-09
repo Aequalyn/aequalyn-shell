@@ -148,6 +148,11 @@ Item {
                     readonly property var lay: LayoutService.find(LayoutService.layoutOf(ws))
                     implicitWidth: 58
                     implicitHeight: 40
+                    // narrower together when the row is tight, never under 44
+                    Layout.fillWidth: true
+                    Layout.preferredWidth: 58
+                    Layout.maximumWidth: 58
+                    Layout.minimumWidth: 44
                     radius: 8
                     color: on ? pane.theme.bgSelected : (wsArea.containsMouse ? pane.theme.bgHover : pane.theme.bgSurface)
                     border.width: on ? 2 : 1
@@ -188,8 +193,12 @@ Item {
                     }
                 }
             }
-            Item { Layout.fillWidth: true }
+            // the room left: the name and count, shortened before they push the row wider
             Text {
+                Layout.fillWidth: true
+                Layout.minimumWidth: 0
+                horizontalAlignment: Text.AlignRight
+                elide: Text.ElideRight
                 text: (pane.current ? Tr.maybe(pane.current.name) : "") + "  ·  " + Tr.t("%1 layouts", [pane.items.length])
                 color: pane.theme.textMuted
                 font.family: AequalynSettings.uiFont
