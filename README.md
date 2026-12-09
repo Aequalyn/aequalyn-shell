@@ -272,7 +272,10 @@ there); apps keep following the system's language themselves.
 - The Control Center's controls (`CcPage`, `CcSection`, `CcToggle`, `CcChoice`, `CcNote`,
   `CcButton`, `CcField`, `CcSlider`, `CcRow`, `CcCard`, `CcMore`) translate what they are
   given, so a page keeps writing plain English; its search matches the translated words too.
-  Plain `Text` items in the pages and plugins show `Tr.maybe(...)` of their text.
+  Plain `Text` items in the pages and plugins show `Tr.maybe(...)` of their text, and so do
+  the plugins' own text types (Aequalyn FM's `LText`, the `Txt` of Clipscape, Showcase and
+  Altscape): they do not translate by themselves. What shows a file name, a clip or a window
+  title stays as it is.
 - A new text: write it in English as before, then add its row to a table and run
   `build.py`. Join sentences with `%1` (`Tr.t("Found on %1", [disk])`) rather than with
   `+`, so each language can order its words. A word the catalog knows means the same
