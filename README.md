@@ -275,7 +275,12 @@ there); apps keep following the system's language themselves.
   Plain `Text` items in the pages and plugins show `Tr.maybe(...)` of their text, and so do
   the plugins' own text types (Aequalyn FM's `LText`, the `Txt` of Clipscape, Showcase and
   Altscape): they do not translate by themselves. What shows a file name, a clip or a window
-  title stays as it is.
+  title stays as it is, and so does a key or a controller button's name in a hint.
+- Community items (Market or git plugins, themes, wallpapers, apps, cursors, looks) are not
+  Aequalyn's to translate: the Store and the Bar page show their names and descriptions as
+  their creators wrote them, and a plugin's own windows say what it makes them say. A
+  creator who wants more languages reads `Tr.lang` (`import "root:/i18n"`) and shows its
+  own texts for it.
 - A new text: write it in English as before, then add its row to a table and run
   `build.py`. Join sentences with `%1` (`Tr.t("Found on %1", [disk])`) rather than with
   `+`, so each language can order its words. A word the catalog knows means the same

@@ -272,6 +272,10 @@ CcPage {
   shell's backdrop (`style/backdrop`), so it opens and closes like the others.
 - Quiet when idle. Draw nothing and run nothing that isn't needed: timers and
   processes only while they matter.
+- Languages. A built-in plugin's texts go through `Tr` and the tables (README,
+  "Languages"). A Store plugin's are its own: Aequalyn translates nothing of it, not its
+  name or description in the Store, nor its windows. To speak more languages, read
+  `Tr.lang` (`import "root:/i18n"`: `en`, `ro`, `nl`, `fr`, `es`) and show your own texts.
 
 ## Checklist
 
