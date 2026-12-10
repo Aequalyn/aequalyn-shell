@@ -21,6 +21,8 @@ import "root:/i18n"
 
 Scope {
     id: kp
+    // whose look it wears (Atelier -> Panels)
+    property string panelFamily: "keybinds"
     // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
     property bool translated: Tr.ours(kp)
     property var theme: null
@@ -145,10 +147,12 @@ Scope {
             anchors.centerIn: parent
             width: Math.min(kp.panelWidth, parent.width - 48)
             height: Math.min(kp.panelHeight, parent.height - 48)
-            radius: 16
-            color: kp.c_bg
-            border.width: 1
-            border.color: kp.c_border
+            // its look (Atelier -> Panels): the panels a key opens, "keybinds", or what all share
+            readonly property var panelLook: AequalynSettings.panelStyle(kp.panelFamily)
+            radius: panelLook.radius
+            color: Qt.alpha(kp.c_bg, panelLook.opacity / 100)
+            border.width: panelLook.border === "none" ? 0 : panelLook.borderWidth
+            border.color: panelLook.border === "accent" ? kp.c_accent : kp.c_border
             opacity: veil.progress
             scale: 0.97 + 0.03 * veil.progress
             MouseArea { anchors.fill: parent; onClicked: field.forceActiveFocus() }
