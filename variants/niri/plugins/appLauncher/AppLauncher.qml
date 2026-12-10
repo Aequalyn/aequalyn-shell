@@ -3,6 +3,7 @@
 // shown as a layer-shell panel. Opened/closed via IPC (target "launcher")
 // and keybinds (e.g. SUPER+D), and styled using the shared theme.
 
+import "root:/style"
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -195,6 +196,18 @@ Scope {
       }
     }
 
+    // the launcher's body, painted as the bar and the docks are, beside the box
+    PanelBody {
+      anchors.fill: launcherBox
+      anchors.topMargin: -glow
+      anchors.bottomMargin: -glow
+      anchors.leftMargin: -glow - reach
+      anchors.rightMargin: -glow - reach
+      look: launcherBox.panelLook
+      theme: root.theme
+      opacity: launcherBox.opacity
+      scale: launcherBox.scale
+    }
     // Centered launcher box
     Rectangle {
       id: launcherBox
@@ -203,10 +216,10 @@ Scope {
       scale: 0.97 + 0.03 * veil.progress
       width: 580
       height: 480
-      radius: 16
-      color: root.theme.bgBase
-      border.color: root.theme.bgBorder
-      border.width: 1
+      // its look (Control Center -> Look -> Panels): the launchers', or what all panels share
+      readonly property var panelLook: AequalynSettings.panelStyle("launchers")
+      radius: panelLook.radius
+      color: "transparent"
 
       ColumnLayout {
         anchors.fill: parent

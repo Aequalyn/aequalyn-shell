@@ -21,6 +21,7 @@ CcPage {
         { key: "all", label: "All panels" },
         { key: "quick", label: "Quick panel" },
         { key: "widgets", label: "Bar widget panels" },
+        { key: "launchers", label: "Launchers" },
         { key: "cc", label: "Control Center" },
         { key: "store", label: "Store" },
         { key: "keybinds", label: "Keybinds" },
