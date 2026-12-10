@@ -34,6 +34,9 @@ PopupWindow {
     property alias actions: actionsRow.data
     default property alias content: body.data
     property int panelWidth: 360
+    // whose look it wears (Atelier -> Panels): the bar widgets' panels, or the central "quick" one
+    property string family: "widgets"
+    readonly property var panelLook: AequalynSettings.panelStyle(family)
 
     implicitWidth: panelWidth
     implicitHeight: column.implicitHeight + 32
@@ -62,10 +65,10 @@ PopupWindow {
 
     Rectangle {
         anchors.fill: parent
-        radius: 16
-        color: Quick.theme.bgBase
-        border.color: Quick.theme.bgBorder
-        border.width: 1
+        radius: pop.panelLook.radius
+        color: Qt.alpha(Quick.theme.bgBase, pop.panelLook.opacity / 100)
+        border.color: pop.panelLook.border === "accent" ? Quick.theme.accentPrimary : Quick.theme.bgBorder
+        border.width: pop.panelLook.border === "none" ? 0 : pop.panelLook.borderWidth
         focus: true
         Keys.onEscapePressed: pop.dismissed()
 

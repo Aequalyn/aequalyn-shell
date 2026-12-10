@@ -27,6 +27,7 @@ import "root:/plugins/kit"
 import "root:/i18n"
 
 QuickPopup {
+    family: "quick"
     id: panel
     required property var bar
     readonly property var theme: bar.theme
