@@ -20,8 +20,12 @@ Canvas {
     } : null)
     // how far in its ends reach from each side (0 for rounded and square ends): the panel
     // grows by it, so what it holds always sits inside the shape, whatever the ends
-    readonly property int reach: ["rounded", "square"].indexOf(body.look.ends || "rounded") >= 0 ? 0
+    readonly property int reach: Math.max(body.endsReach, body.ornamentReach)
+    readonly property int endsReach: ["rounded", "square"].indexOf(body.look.ends || "rounded") >= 0 ? 0
         : Math.ceil(Paint.panelReach(body.look, 100000, Math.max(2, height - 2 * body.glow), body.endCap))
+    // ornaments that sit inside each end, as far in as they reach (parts/Ornaments.js), a
+    // share of the thickness they are sized by (endCap on a panel)
+    readonly property int ornamentReach: Math.ceil(body.endCap * ({ scrolls: 0.66, crown: 0.78, laurels: 1.0, chevrons: 0.46 }[body.look.ornaments] || 0))
     readonly property int endCap: 48
     readonly property string key: JSON.stringify([body.look, body.pal, width, height])
     onKeyChanged: requestPaint()
