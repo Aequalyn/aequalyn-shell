@@ -97,6 +97,13 @@ In `plugin.json` (a Store plugin):
   (files, programs, the internet, saved logins, code built from text, clipboard,
   screen, input, windows) and that it runs as the user; words glued out of tiny
   pieces are flagged as hiding. Write plainly: what your plugin does should show.
+- A `background` Store plugin runs behind a wall (bubblewrap + seccomp): an empty
+  home, no network, no D-Bus, Hyprland or shell IPC. Declare what it needs, and
+  only that is let through: `"needs": { "network": true, "notify": true,
+  "files": ["~/Music:read", "~/Notes:write"] }` (keys, logins, browsers and
+  Aequalyn's own folders are never given). Its own `~/.local/state/aequalyn/<id>/`
+  is always writable. `needs` on a `key`/`screen` plugin is refused: those run in
+  the shell. See `tools/watchdog/README.md`, "The wall".
 - The Store says all of this out loud while it checks your plugin, before
   anything is installed; the Store's plugin section badges the card with
   `runs as root`.

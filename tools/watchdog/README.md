@@ -252,7 +252,7 @@ A Store plugin is arbitrary code from a git repository, so the sandbox
 rules matter most there:
 
 * manifest `group: "background"` (the default) → sandboxed, its own
-  process, full failure policy;
+  process, full failure policy, **behind its wall** (below);
 * manifest `group: "key"` or `"screen"` → in-process (its panels must be
   embeddable by the shell), covered by the load-error auto-off and the
   shell's own supervision;
@@ -265,6 +265,42 @@ rules matter most there:
 * the supervisor watches the Store directory itself, so a plugin
   installed or removed takes effect within a second even if no setting
   changed.
+
+### The wall
+
+A Store plugin's own process is started inside bubblewrap
+(`wallStorePlugins`, on by default; a Store plugin never runs without it --
+no `bwrap`, no start). Aequalyn's own sandboxed built-ins are trusted like the
+shell and keep the system access they need.
+
+* **Files:** an empty home. Read-only: the shell's config, the plugin's own
+  folder, `~/.config/aequalyn`, `~/.cache/aequalyn`, fonts, icons and toolkit
+  themes. Writable: its own `~/.local/state/aequalyn/<id>/` only. `/usr`, `/etc`
+  and `/sys` read-only, a private `/tmp`.
+* **Processes:** its own pid namespace and session (no terminal to type into);
+  all capabilities dropped; no new privileges, so `sudo` cannot work in there.
+* **Runtime folder:** the Wayland socket, the watchdog's socket (a plugin may
+  only ask it for root) and an instance list of its own -- the main shell's IPC,
+  Hyprland's sockets, D-Bus and any agent are not there.
+* **Network:** none (its own network namespace).
+* **Environment:** a short allowlist; tokens in the session's environment stay out.
+* **System calls:** a seccomp filter (libseccomp, through ctypes) refuses new
+  namespaces, `ptrace` and `process_vm_*`, keyrings, `bpf`, `io_uring`, mounts,
+  modules, `perf_event_open`, `userfaultfd`, and `TIOCSTI`/`TIOCLINUX`.
+
+What it declares in `plugin.json` is let through, and nothing more:
+
+```json
+"needs": { "network": true, "notify": true, "files": ["~/Music:read", "~/Notes:write"] }
+```
+
+`notify` gets a session bus through `xdg-dbus-proxy` that talks to
+`org.freedesktop.Notifications` only. `files` are folders under the home; keys,
+logins, browsers, Aequalyn's own folders and the session's start-up files are
+never given (`HOME_NEVER`, the same list as `aequalyn-store`'s `NEEDS_NEVER`).
+The heartbeat reaches the host through its own instance list (a small bwrap that
+swaps it in), and the memory budget and the sudo tripwire count the whole tree,
+its own session included. Tested in `tests/watchdog-wall.test.js`.
 
 ## Failure classes, and who catches what
 
@@ -332,6 +368,10 @@ respawned), concurrent CLI calls, and a corrupted settings file
   killed nothing watches the desktop until it is started again (the
   shell itself spawns `aequalyn-watchdog start` on every load, and
   login runs it through `aequalyn-session-start`).
+* The wall covers a Store plugin's *own process*. A `key` or `screen` Store
+  plugin runs inside the shell, with the shell's rights; the Store says so before
+  installing it. Inside the wall the Wayland socket is still there: a plugin can
+  draw, and use what the compositor offers every client.
 * In-process plugins are covered by the shell's own budget and
   heartbeat, and a plugin that fails to *load* is turned off by
   `PluginManager` with a notification -- but a crash *inside* an

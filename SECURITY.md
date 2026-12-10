@@ -49,7 +49,9 @@ needs privileges.
   places (`CaptureQuick.shot` mode; `watchdogTest.persist` paths; theme/kitty color
   injection; app launcher runs desktop `Exec` via `sh -c`).
 - Store plugins are arbitrary code that runs as the user: key/screen group plugins run
-  in-process; background ones in their own process, with no file or network limit.
+  in-process, with the shell's rights; background ones in their own process behind a
+  wall (bubblewrap + seccomp: an empty home, no network, D-Bus, Hyprland or shell IPC,
+  only what `needs` declares; `tools/watchdog/README.md`, "The wall").
   The Store shows what a plugin can do, read from its code (`aequalyn-store powers`), and
   always says it runs as you before installing it; code can hide from that list.
 - IPC targets are unauthenticated locally (any local process can call
