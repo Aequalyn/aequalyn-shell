@@ -298,6 +298,8 @@ function draw(ctx, p, W, H) {
         along: function (inset, step, fn) { return Trace.walk(g.trace(inset), step, fn); },
         walkTrace: function (tr, step, fn) { return Trace.walk(tr, step, fn); }
     };
+    // what parts are sized by: the thickness, or a bar's on a panel (endCap)
+    g.S = endCap > 0 ? Math.min(T, endCap) : T;
 
     // a surface may shift the shape before it's filled (Keycap stands on its side)
     if (S.base) {
@@ -347,7 +349,18 @@ function draw(ctx, p, W, H) {
             ctx.save();
             outline(ctx, x0, y0, L, T, r, ends, edge, flat, dir, inner);
             ctx.clip();
-            S.inside(g);
+            if (S.tile && g.S < g.T) {
+                // a pattern made for a bar's thickness, in rows of it down a panel
+                var rows = Math.max(1, Math.round(g.T / g.S)), bt = g.T / rows;
+                for (var row = 0; row < rows; row++) {
+                    var gb = Object.create(g);
+                    gb.y0 = g.y0 + row * bt; gb.y1 = gb.y0 + bt; gb.T = bt; gb.seed = g.seed + row * 7;
+                    ctx.save();
+                    ctx.beginPath(); ctx.rect(g.x0 - 1, gb.y0, g.L + 2, bt); ctx.clip();
+                    S.inside(gb);
+                    ctx.restore();
+                }
+            } else S.inside(g);
             ctx.restore();
         }
         if (S.outside) S.outside(g);
@@ -392,8 +405,6 @@ function draw(ctx, p, W, H) {
     g.lwN = Math.max(1, lw);
     g.lineStyle = p.lineGrad && p.lineGrad.length > 1 ? angled(ctx, x0, y0, L, T, p.lineAngle, p.lineGrad) : p.line;
     // where lines along the long sides start and stop, clear of the ends
-    // what ornaments are sized by: the thickness, or a bar's on a panel (endCap)
-    g.S = endCap > 0 ? Math.min(T, endCap) : T;
     g.side0 = x0 + Math.max(r * 0.8, g.S * 0.3);
     g.side1 = x1 - Math.max(r * 0.8, g.S * 0.3);
     // the accent, for ornaments and the lines that use it (Rail), a gradient when lines fade

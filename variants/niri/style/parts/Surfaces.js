@@ -17,6 +17,8 @@
 //
 // drawing hooks, all optional, each gets g (see Paint.js):
 //   base(g)               before the fill. May move g.y0, g.T and g.y1
+//   tile                  true: inside(g) is drawn in rows a bar thick down a panel
+//   g.S                   what sizes a pattern: the thickness, at most a bar's on a panel
 //   fillStyle(g, style)   returns the style the shape is filled with
 //   afterFill(g)          right after the fill, not clipped
 //   inside(g)             details clipped to the shape
@@ -146,7 +148,7 @@ var list = [
         // wide diagonal stripes, like a candy cane
         ctx.fillStyle = ink;
         ctx.globalAlpha = 0.24;
-        var cs = Math.max(6, T * 0.45);
+        var cs = Math.max(6, g.S * 0.45);
         for (var cx0 = x0 - T; cx0 < x1 + T; cx0 += cs * 2) {
             ctx.beginPath();
             ctx.moveTo(cx0, y1); ctx.lineTo(cx0 + cs, y1); ctx.lineTo(cx0 + cs + T, y0); ctx.lineTo(cx0 + T, y0);
@@ -215,7 +217,7 @@ var list = [
         ctx.fillStyle = ink;
         ctx.lineWidth = 0.8;
         ctx.globalAlpha = 0.2;
-        var dd = Math.max(8, T * 0.5);
+        var dd = Math.max(8, g.S * 0.5);
         ctx.beginPath();
         for (var da = x0 - T; da < x1 + T; da += dd) {
             ctx.moveTo(da, y1); ctx.lineTo(da + T, y0);
@@ -223,8 +225,10 @@ var list = [
         }
         ctx.stroke();
         ctx.globalAlpha = 0.32;
-        for (var dx2 = x0 + dd / 2 - T / 2; dx2 < x1 + T; dx2 += dd)
-            { ctx.beginPath(); ctx.arc(dx2 + T / 2, y0 + T / 2, Math.max(0.8, T * 0.05), 0, Math.PI * 2, false); ctx.fill(); }
+        var dRows = g.S < T ? Math.ceil(T / dd) + 1 : 0;   // a panel: every row of diamonds
+        for (var dn = -dRows; dn <= dRows; dn++)
+            for (var dx2 = x0 + dd / 2 - T / 2 + (dn % 2 ? dd / 2 : 0); dx2 < x1 + T; dx2 += dd)
+                { ctx.beginPath(); ctx.arc(dx2 + T / 2, y0 + T / 2 + dn * dd / 2, Math.max(0.8, g.S * 0.05), 0, Math.PI * 2, false); ctx.fill(); }
         ctx.globalAlpha = 1;
     } },
     { key: "velvet", label: "Velvet", about: "Velvet has a soft sheen.", noGradient: true,
@@ -244,7 +248,7 @@ var list = [
         if (!(p.light)) return;
         ctx.fillStyle = p.light;
         ctx.globalAlpha = 0.5;
-        ctx.fillRect(x0, y0 + T * 0.48, L, 1);
+        if (g.S === T) ctx.fillRect(x0, y0 + T * 0.48, L, 1);
         ctx.globalAlpha = 1;
     } },
     { key: "marble", label: "Marble", about: "Marble has winding veins.", noTexture: true,
@@ -292,7 +296,7 @@ var list = [
         if (!ink) return;
         ctx.fillStyle = ink;
         ctx.globalAlpha = 0.35;
-        var bh = Math.max(2, T * 0.3);
+        var bh = Math.max(2, g.S * 0.3);
         ctx.fillRect(g.x0, g.y0 + (T - bh) / 2, g.L, bh);
         ctx.globalAlpha = 1;
     } },
@@ -319,7 +323,7 @@ var list = [
         ctx.lineWidth = 0.6;
         for (var wb = 0; wb < webs.length; wb++) {
             var wx = webs[wb][0], wy = webs[wb][1], sx2 = webs[wb][2], sy2 = webs[wb][3];
-            var reach = Math.min(T * 1.9, L * 0.45), spokes = 6;
+            var reach = Math.min(g.S * 1.9, L * 0.45), spokes = 6;
             ctx.globalAlpha = 0.5;
             ctx.beginPath();
             for (var sp = 0; sp <= spokes; sp++) {
@@ -359,8 +363,8 @@ var list = [
             ctx.lineWidth = 0.8;
             ctx.beginPath();
             for (var wx2 = x0 - 2; wx2 <= x1 + 2; wx2 += 3) {
-                var dk = (wx2 - knotX) / (T * 0.9);
-                var push = Math.exp(-dk * dk) * T * 0.28 * (baseY < knotY ? -1 : 1) * (1 - Math.min(1, Math.abs(baseY - knotY) / T));
+                var dk = (wx2 - knotX) / (g.S * 0.9);
+                var push = Math.exp(-dk * dk) * g.S * 0.28 * (baseY < knotY ? -1 : 1) * (1 - Math.min(1, Math.abs(baseY - knotY) / g.S));
                 var wy2 = baseY + Math.sin(wx2 / (9 + wr) + wr * 1.7 + seed) * 0.8 + push;
                 if (wx2 === x0 - 2) ctx.moveTo(wx2, wy2); else ctx.lineTo(wx2, wy2);
             }
@@ -368,7 +372,7 @@ var list = [
         }
         ctx.globalAlpha = 0.5;
         ctx.strokeStyle = p.dark || "rgba(0,0,0,0.3)";
-        ctx.beginPath(); ctx.arc(knotX, knotY, Math.max(1.2, T * 0.08), 0, Math.PI * 2, false); ctx.stroke();
+        ctx.beginPath(); ctx.arc(knotX, knotY, Math.max(1.2, g.S * 0.08), 0, Math.PI * 2, false); ctx.stroke();
         ctx.globalAlpha = 1;
     } },
     { key: "terrazzo", label: "Terrazzo", about: "Terrazzo has chips of stone.", noTexture: true,
@@ -487,7 +491,7 @@ var list = [
         ctx.fillStyle = vg2;
         ctx.fillRect(x0, y0, L, T);
     } },
-    { key: "stained", label: "Stained glass", about: "Stained glass has panes of color held by dark lead.",
+    { key: "stained", label: "Stained glass", about: "Stained glass has panes of color held by dark lead.", tile: true,
       inside: function (g) {
         var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.T,
             ink = g.ink, seed = g.seed;
