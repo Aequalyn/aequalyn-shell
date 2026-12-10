@@ -87,9 +87,28 @@ Singleton {
         };
     }
 
+    // A palette from a theme folder is data from whoever made the theme, and its colours go
+    // into commands (kwriteconfig6, the terminal, the borders): each one a #rrggbb(aa) or the
+    // theme has no palette to wear. Unknown keys are dropped.
+    readonly property var paletteKeys: ["bgBase", "bgSurface", "bgHover", "bgSelected", "bgBorder", "textPrimary",
+        "textSecondary", "textMuted", "accentPrimary", "accentCyan", "accentGreen", "accentOrange", "accentRed"]
+    function isHex(c) { return typeof c === "string" && /^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/.test(c); }
+    function cleanPalette(pal) {
+        if (!pal || typeof pal !== "object") return null;
+        const out = {};
+        for (const k of paletteKeys) {
+            if (!isHex(pal[k])) return null;
+            out[k] = pal[k];
+        }
+        if (Array.isArray(pal.borderColors)) {
+            const b = pal.borderColors.filter(c => isHex(c));
+            if (b.length) out.borderColors = b;
+        }
+        return out;
+    }
     function normaliseFolderTheme(t) {
-        let pal = t.palette;
-        if (!pal && t.colors) pal = paletteFromColors(t.colors);
+        let pal = cleanPalette(t.palette);
+        if (!pal && t.colors) pal = cleanPalette(paletteFromColors(t.colors));
         const out = {
             id: t.id, source: "folder", kind: t.kind, dir: t.dir,
             name: t.name, family: t.family, author: t.author || "",
