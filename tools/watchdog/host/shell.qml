@@ -139,7 +139,30 @@ ShellRoot {
         PanelWindow {
             id: boxWin
             required property string modelData          // the screen's name
-            property real dragD: 0                       // how far it has been dragged along the bar
+            // dragged: the window is the whole bar strip, the widget drawn where the pointer is
+            property bool wide: false
+            readonly property bool wideNow: wide && (host.box.vertical ? height > rect.h + 1 : width > rect.w + 1)
+            property real dragAt: 0                      // the pointer along the bar
+            property real grabAt: 0                      // where in the widget it was taken
+            property real pressAt: 0                     // where along the bar it was pressed
+            // the release can go unheard when the window changed size under a held button: while
+            // wide and no button is held, the drag ends and the window goes back to its slot
+            Timer {
+                interval: 250
+                repeat: true
+                running: boxWin.wide
+                onTriggered: if (!boxPoint.active) {
+                    if (boxPoint.dragging) {
+                        boxPoint.dragging = false
+                        host.dragTo(boxWin.rect, boxWin.dropPoint(), "end")
+                    }
+                    boxWin.wide = false
+                }
+            }
+            function dropPoint() {
+                return host.box.vertical ? Qt.point(boxWin.rect.x + boxWin.rect.w / 2, boxWin.dragAt)
+                                         : Qt.point(boxWin.dragAt, boxWin.rect.y + boxWin.rect.h / 2)
+            }
             readonly property var rect: (host.box.slots || []).find(s => s.screen === boxWin.modelData) || ({ x: 0, y: 0, w: 1, h: 1, screen: boxWin.modelData })
             readonly property string edge: host.box.position || "top"
             readonly property int thick: host.box.window || 0
@@ -151,19 +174,19 @@ ShellRoot {
             exclusionMode: ExclusionMode.Ignore
             color: "transparent"
             anchors {
-                top: boxWin.edge !== "bottom"
-                bottom: boxWin.edge === "bottom"
-                left: boxWin.edge !== "right"
-                right: boxWin.edge === "right"
+                top: boxWin.edge !== "bottom" || (boxWin.wide && host.box.vertical)
+                bottom: boxWin.edge === "bottom" || (boxWin.wide && host.box.vertical)
+                left: boxWin.edge !== "right" || (boxWin.wide && !host.box.vertical)
+                right: boxWin.edge === "right" || (boxWin.wide && !host.box.vertical)
             }
             margins {
-                top: boxWin.edge !== "bottom" ? boxWin.rect.y + (host.box.vertical ? boxWin.dragD : 0) : 0
-                bottom: boxWin.edge === "bottom" ? Math.max(0, boxWin.thick - boxWin.rect.y - boxWin.rect.h) : 0
-                left: boxWin.edge !== "right" ? Math.max(0, boxWin.rect.x + (host.box.vertical ? 0 : boxWin.dragD)) : 0
-                right: boxWin.edge === "right" ? Math.max(0, boxWin.thick - boxWin.rect.x - boxWin.rect.w) : 0
+                top: boxWin.wide && host.box.vertical ? 0 : (boxWin.edge !== "bottom" ? boxWin.rect.y : 0)
+                bottom: boxWin.wide && host.box.vertical ? 0 : (boxWin.edge === "bottom" ? Math.max(0, boxWin.thick - boxWin.rect.y - boxWin.rect.h) : 0)
+                left: boxWin.wide && !host.box.vertical ? 0 : (boxWin.edge !== "right" ? boxWin.rect.x : 0)
+                right: boxWin.wide && !host.box.vertical ? 0 : (boxWin.edge === "right" ? Math.max(0, boxWin.thick - boxWin.rect.x - boxWin.rect.w) : 0)
             }
-            implicitWidth: Math.max(1, boxWin.rect.w)
-            implicitHeight: Math.max(1, boxWin.rect.h)
+            implicitWidth: boxWin.wide && !host.box.vertical ? 0 : Math.max(1, boxWin.rect.w)
+            implicitHeight: boxWin.wide && host.box.vertical ? 0 : Math.max(1, boxWin.rect.h)
             // what a bar widget gets in the shell, so a widget made for the bar runs boxed as it is
             QtObject {
                 id: boxBar
@@ -203,33 +226,50 @@ ShellRoot {
                     acceptedButtons: Qt.LeftButton
                     property bool dragging: false
                     // the compositor stops telling a surface about the pointer once it leaves it, so
-                    // while dragged the widget's window travels with the pointer (it never leaves)
+                    // once dragged the widget's window widens to the whole bar strip (the pointer
+                    // stays in it, however fast it goes) and draws the widget under the pointer
+                    function along(pt) {
+                        // the pointer along the bar, in the bar's coordinates
+                        const v = host.box.vertical
+                        return boxWin.wideNow ? (v ? pt.y : pt.x) : (v ? boxWin.rect.y + pt.y : boxWin.rect.x + pt.x)
+                    }
                     onPointChanged: {
                         if (!boxPoint.active) return
                         const p = boxPoint.point.position, q = boxPoint.point.pressPosition
-                        const along = host.box.vertical ? p.y - q.y : p.x - q.x
-                        if (!boxPoint.dragging && Math.abs(along) < 10) return
-                        boxPoint.dragging = true
-                        if (host.box.vertical) boxWin.dragD += p.y - q.y
-                        else boxWin.dragD += p.x - q.x
-                        // where the pointer is, in the bar's coordinates
-                        const at = host.box.vertical ? Qt.point(boxWin.rect.x + p.x, boxWin.rect.y + boxWin.dragD + q.y)
-                                                     : Qt.point(boxWin.rect.x + boxWin.dragD + q.x, boxWin.rect.y + p.y)
-                        host.dragTo(boxWin.rect, at, "move")
+                        const v = host.box.vertical
+                        const at = along(p)
+                        if (!boxPoint.dragging) {
+                            if (Math.abs(at - boxWin.pressAt) < 10) return
+                            boxPoint.dragging = true
+                        }
+                        boxWin.dragAt = at
+                        host.dragTo(boxWin.rect, boxWin.dropPoint(), "move")
                     }
-                    onActiveChanged: if (!boxPoint.active && boxPoint.dragging) {
-                        boxPoint.dragging = false
-                        const q = boxPoint.point.pressPosition
-                        const at = host.box.vertical ? Qt.point(boxWin.rect.x + q.x, boxWin.rect.y + boxWin.dragD + q.y)
-                                                     : Qt.point(boxWin.rect.x + boxWin.dragD + q.x, boxWin.rect.y + q.y)
-                        boxWin.dragD = 0
-                        host.dragTo(boxWin.rect, at, "end")
+                    // pressed: the window widens to the strip at once, the widget drawn where it
+                    // was (a click still lands on it), so no quick hand can leave it before a drag
+                    onActiveChanged: {
+                        const v = host.box.vertical
+                        if (boxPoint.active) {
+                            const q = boxPoint.point.pressPosition
+                            boxWin.pressAt = v ? boxWin.rect.y + q.y : boxWin.rect.x + q.x
+                            boxWin.dragAt = boxWin.pressAt
+                            boxWin.grabAt = v ? q.y - (boxWin.rect.h - boxLoader.height) / 2 : q.x - (boxWin.rect.w - boxLoader.width) / 2
+                            boxWin.wide = true
+                            return
+                        }
+                        if (boxPoint.dragging) {
+                            boxPoint.dragging = false
+                            host.dragTo(boxWin.rect, boxWin.dropPoint(), "end")
+                        }
+                        boxWin.wide = false
                     }
                 }
             }
             Loader {
                 id: boxLoader
-                anchors.centerIn: parent
+                // in its slot: centred; dragged across the strip: under the pointer
+                x: boxWin.wideNow && !host.box.vertical ? boxWin.dragAt - boxWin.grabAt : (parent.width - width) / 2
+                y: boxWin.wideNow && host.box.vertical ? boxWin.dragAt - boxWin.grabAt : (parent.height - height) / 2
                 // its own size, for the bar to size its slot to it (size.json)
                 readonly property int itemW: item ? Math.ceil(item.implicitWidth > 0 ? item.implicitWidth : item.width) : 0
                 readonly property int itemH: item ? Math.ceil(item.implicitHeight > 0 ? item.implicitHeight : item.height) : 0
