@@ -711,7 +711,67 @@ Scope {
         }));
         return mine.concat(others);
     }
+    // ---- before a plugin is installed: what it can do ------------------------------------
+    // read from its code at the commit that would be installed (aequalyn-store powers). A
+    // guide, not a guarantee: the plain warning that it runs as you is always shown with it
+    property var asking: null          // { name, title, args }: the install waiting for a yes
+    property var askPowers: null       // { runs, powers: [{ key, text }], root: [labels] }
+    property int askCode: -2           // how the read ended: -2 still reading, 0 read
+    property string askFail: ""
+    readonly property var powerTexts: ({
+        files: "Reads or changes your files",
+        programs: "Starts programs",
+        anyProgram: "Starts programs it picks while running, not only fixed ones",
+        internet: "Uses the internet",
+        logins: "Uses your saved logins (GitHub, GitLab, keyring, SSH keys)",
+        localNet: "Talks to servers on this computer",
+        code: "Builds code from text while running",
+        clipboard: "Reads or changes the clipboard",
+        screen: "Takes screenshots or records the screen",
+        input: "Types or clicks for you",
+        hidden: "Builds words out of tiny pieces, a way to hide what it does from this list",
+        windows: "Controls windows and the desktop"
+    })
+    function askPlugin(name, installArgs, powersArgs) {
+        if (root.busy) return;
+        if (powersProc.running) powersProc.running = false;
+        root.asking = { name: name, title: "Installing " + name, args: installArgs };
+        root.askPowers = null;
+        root.askCode = -2;
+        root.askFail = "";
+        powersProc.command = ["aequalyn-store"].concat(powersArgs);
+        powersProc.running = true;
+    }
+    function answerAsk(yes) {
+        const a = root.asking;
+        root.asking = null;
+        if (powersProc.running) powersProc.running = false;
+        if (yes && a && root.askPowers) root.runJob(a.title, a.args);
+    }
+    Process {
+        id: powersProc
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const d = JSON.parse(text);
+                    if (d && d.ok && root.asking) root.askPowers = d;
+                } catch (e) {}
+            }
+        }
+        // the check's report: its FAIL line is why it cannot be installed
+        stderr: StdioCollector {
+            onStreamFinished: {
+                const fail = text.split("\n").filter(l => l.indexOf("FAIL ") === 0);
+                root.askFail = fail.length ? fail[fail.length - 1].slice(5) : "";
+            }
+        }
+        onExited: (code) => { root.askCode = code; }
+    }
     function installFromMarket(kind, entry) {
+        if (kind === "plugin") {
+            root.askPlugin(entry.label || entry.id, ["install-market", "plugin:" + entry.id], ["powers-market", "plugin:" + entry.id]);
+            return;
+        }
         if (kind === "app") {
             root.inTerminal("aequalyn-store install-market app:" + entry.id);
             return;
@@ -1658,7 +1718,8 @@ Scope {
         function install(kind: string, source: string): string {
             if (!root.kindWords[kind]) return "no kind " + kind;
             root.openSection(kind); root.open = true;
-            root.runJob("Installing " + source, ["install", kind, source]);
+            if (kind === "plugin") root.askPlugin(source, ["install", kind, source], ["powers", kind, source]);
+            else root.runJob("Installing " + source, ["install", kind, source]);
             return "ok";
         }
         // a setup step of the install chooser, in the live panel (it runs as you, like a terminal)
@@ -3095,8 +3156,11 @@ Scope {
                 text: "Install"
                 primary: true
                 enabled: !root.busy && urlField.text.trim() !== ""
-                onClicked: root.runJob("Installing " + urlField.text.trim(), ["install", ib.kind, urlField.text.trim()]
-                                       .concat(atField.text.trim() !== "" ? ["--at", atField.text.trim()] : []))
+                onClicked: {
+                    const src = urlField.text.trim(), at = atField.text.trim() !== "" ? ["--at", atField.text.trim()] : [];
+                    if (ib.kind === "plugin") root.askPlugin(src, ["install", ib.kind, src].concat(at), ["powers", ib.kind, src].concat(at));
+                    else root.runJob("Installing " + src, ["install", ib.kind, src].concat(at));
+                }
             }
         }
     }
@@ -5242,6 +5306,130 @@ Scope {
                                        ? "\nAllowed without asking again: " + Object.keys(AequalynSettings.rootAllowed[root.pluginPage]).join(", ")
                                        : "")
                             }
+                        }
+                    }
+                }
+            }
+            // before a plugin is installed: what it can do, and that it runs as you. Drawn
+            // inside this window for the same reason as the picker below
+            Rectangle {
+                id: askSheet
+                visible: root.asking !== null
+                anchors.fill: parent
+                z: 11
+                color: root.theme.bgBase
+                Accessible.role: Accessible.Dialog
+                Accessible.name: root.asking ? Tr.t("Before you install %1", [root.asking.name]) : ""
+                MouseArea { anchors.fill: parent }   // a click on the room around never leaves
+                Keys.onEscapePressed: root.answerAsk(false)
+                onVisibleChanged: if (visible) forceActiveFocus()
+
+                ColumnLayout {
+                    anchors.fill: parent
+                    anchors.margins: 18
+                    spacing: 10
+
+                    Text {
+                        text: root.asking ? Tr.t("Before you install %1", [root.asking.name]) : ""
+                        color: root.theme.textPrimary
+                        font.family: root.sans; font.pixelSize: 15; font.weight: Font.DemiBold
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                    }
+                    Text {
+                        text: Tr.maybe(root.askPowers ? "What it can do, read from its code:"
+                                       : root.askCode > 0 ? "It cannot be installed:" : "Reading what it can do\u2026")
+                        color: root.theme.textSecondary
+                        font.family: root.sans; font.pixelSize: 12
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                    }
+                    Text {
+                        visible: !root.askPowers && root.askCode > 0
+                        text: root.askFail || Tr.maybe("The plugin could not be read.")
+                        color: root.theme.accentRed
+                        font.family: root.mono; font.pixelSize: 11
+                        wrapMode: Text.Wrap
+                        Layout.fillWidth: true
+                    }
+                    Flickable {
+                        visible: root.askPowers !== null
+                        Layout.fillWidth: true
+                        Layout.fillHeight: true
+                        clip: true
+                        contentHeight: powerList.implicitHeight
+                        boundsBehavior: Flickable.StopAtBounds
+                        ColumnLayout {
+                            id: powerList
+                            width: parent.width
+                            spacing: 6
+                            Text {
+                                text: "\u{F0493}  " + Tr.maybe(root.askPowers && root.askPowers.runs === "own"
+                                                              ? "Runs in its own process" : "Runs inside the shell")
+                                color: root.theme.textPrimary
+                                font.family: root.sans; font.pixelSize: 12
+                                wrapMode: Text.Wrap
+                                Layout.fillWidth: true
+                            }
+                            Repeater {
+                                model: root.askPowers ? root.askPowers.powers : []
+                                delegate: Text {
+                                    required property var modelData
+                                    text: (modelData.key === "hidden" ? "\u{F0026}  " : "\u{F012C}  ")
+                                          + Tr.maybe(root.powerTexts[modelData.key] || modelData.text)
+                                    color: modelData.key === "hidden" ? root.theme.accentRed : root.theme.textPrimary
+                                    font.family: root.sans; font.pixelSize: 12
+                                    wrapMode: Text.Wrap
+                                    Layout.fillWidth: true
+                                }
+                            }
+                            Text {
+                                visible: root.askPowers !== null && root.askPowers.powers.length === 0
+                                text: "\u{F012C}  " + Tr.maybe("Nothing more than show itself")
+                                color: root.theme.textPrimary
+                                font.family: root.sans; font.pixelSize: 12
+                                Layout.fillWidth: true
+                            }
+                            Text {
+                                visible: root.askPowers !== null && root.askPowers.root.length > 0
+                                text: "\u{F033E}  " + Tr.t("Asks for root, each time through the approval window: %1",
+                                                            [root.askPowers ? root.askPowers.root.join(", ") : ""])
+                                color: root.theme.textPrimary
+                                font.family: root.sans; font.pixelSize: 12
+                                wrapMode: Text.Wrap
+                                Layout.fillWidth: true
+                            }
+                        }
+                    }
+                    Item { visible: root.askPowers === null; Layout.fillHeight: true }
+                    // always: the list is read from the code, and code can hide what it does
+                    Rectangle {
+                        Layout.fillWidth: true
+                        implicitHeight: warnText.implicitHeight + 20
+                        radius: 8
+                        color: Qt.rgba(root.theme.accentOrange.r, root.theme.accentOrange.g, root.theme.accentOrange.b, 0.12)
+                        border.width: 1
+                        border.color: root.theme.accentOrange
+                        Text {
+                            id: warnText
+                            anchors.fill: parent
+                            anchors.margins: 10
+                            text: Tr.maybe("Like every plugin, it runs as you: it can do anything you can, whatever this list says. Install only what you trust.")
+                            color: root.theme.textPrimary
+                            font.family: root.sans; font.pixelSize: 12
+                            wrapMode: Text.Wrap
+                        }
+                    }
+                    RowLayout {
+                        Layout.fillWidth: true
+                        spacing: 8
+                        Item { Layout.fillWidth: true }
+                        Btn { text: "Cancel"; onClicked: root.answerAsk(false) }
+                        Btn {
+                            text: "Install"
+                            primary: true
+                            enabled: root.askPowers !== null
+                            onClicked: root.answerAsk(true)
                         }
                     }
                 }
