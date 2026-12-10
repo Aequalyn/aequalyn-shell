@@ -162,6 +162,13 @@ qs ipc call quickLooks bar               # bar | dock | lock | login | cursor | 
 
 ### Adding a layout
 
+**Panels** (Control Center -> Look -> Panels) set how panels look: corners, opacity, border
+and its width, for all panels at once or per family (the quick panel, the bar widgets'
+panels, the Control Center, the Store, panels opened by keys, the welcome page, the
+installer). `settings.json` keeps it as `panelLook` (`{"all": {...}, "<family>": {...}}`); a
+panel reads `AequalynSettings.panelStyle("<family>")`: `QuickPopup` (`family`), `KitPanel`
+(`panelFamily`), and the frames of the Control Center, Store and welcome page.
+
 A layout of the picker is one file in `plugins/atelier/layouts/` taking `theme`, `font`, `items`
 and `currentIndex`, exposing `columns` (for Up / Down) and emitting
 `hovered(index)` and `picked(index)`. Add it to `layouts/qmldir`, to `layoutKeys` in
