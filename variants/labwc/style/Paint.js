@@ -78,23 +78,50 @@ function endForm(kind, side, dir, inner) {
 }
 
 // the points of one end form (left end, bottom to top). rt / rb: top and bottom radius
-// On a shape thicker than endCap (a panel, not a bar) the form is drawn endCap thick and
-// split at its middle: its top half in the top corner, its bottom half in the bottom one.
+// On a shape whose end would reach in further than endCap (a panel, not a bar) the form keeps
+// its whole height, as its picture shows it, and is narrowed to endCap: an arrow still points
+// from the whole side, a capsule's ends are still round.
 var endCap = 0;
-function endPoints(form, T, L, rt, rb) {
-    var f = Ends.forms[form] || Ends.forms.round;
-    if (!(endCap > 0 && T > endCap)) return f(T, L, rt, rb);
-    var e = f(endCap, L, rt, rb), half = endCap / 2, grow = T - endCap;
-    function at(q) { return [q[0], q[1] <= half ? q[1] : q[1] + grow]; }
+function squash(e, k) {
+    function at(q) { return [q[0] * k, q[1]]; }
     return {
         pts: e.pts.map(at),
-        links: e.links.map(function (k) {
-            if (!k) return k;
-            var o = {};
-            for (var n in k) o[n] = n === "q" || n === "arc" ? at(k[n]) : k[n];
-            return o;
+        links: e.links.map(function (l) {
+            if (!l) return l;
+            if (l.arc) return { q: at(l.arc) };      // a squeezed round corner: its curve
+            if (l.q) return { q: at(l.q) };
+            return l;
         })
     };
+}
+function reachOf(e) {
+    var m = 0;
+    e.pts.forEach(function (q) { m = Math.max(m, q[0]); });
+    e.links.forEach(function (l) { if (l && (l.q || l.arc)) m = Math.max(m, (l.q || l.arc)[0]); });
+    return m;
+}
+function endPoints(form, T, L, rt, rb) {
+    var f = Ends.forms[form] || Ends.forms.round;
+    var e = f(T, L, rt, rb);
+    if (!(endCap > 0)) return e;
+    var m = reachOf(e);
+    return m > endCap ? squash(e, endCap / m) : e;
+}
+// how far in from each side a panel's ends reach (with endCap): what its content stays clear of
+function panelReach(look, W, H, cap) {
+    var T = H, L = W, r = Math.max(0, Math.min(Style_radius(look, T), T / 2, L / 2));
+    var dir = look.pointing === "left" || look.pointing === "both" ? look.pointing : "right";
+    var out = 0;
+    ["L", "R"].forEach(function (side) {
+        var e = (Ends.forms[endForm(look.ends || "rounded", side, dir, "end")] || Ends.forms.round)(T, L, r, r);
+        out = Math.max(out, Math.min(cap, reachOf(e)));
+    });
+    return out;
+}
+function Style_radius(look, T) {
+    if (look.ends === "capsule") return T / 2;
+    if (look.ends === "rounded") return typeof look.radius === "number" ? look.radius : 16;
+    return 0;
 }
 
 // the outline of the shape, as a path on ctx
