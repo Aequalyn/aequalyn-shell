@@ -61,8 +61,8 @@ Item {
   // along the bar: the widget's own size and some room; across it: the whole band
   readonly property real itemW: loader.item ? (loader.item.implicitWidth > 0 ? loader.item.implicitWidth : (loader.item.width > 0 ? loader.item.width : 24)) : 24
   readonly property real itemH: loader.item ? (loader.item.implicitHeight > 0 ? loader.item.implicitHeight : (loader.item.height > 0 ? loader.item.height : 24)) : 24
-  width: bar.vertical ? band.width : (slot.boxed > 0 ? slot.boxed + 8 : (loader.item ? itemW + 8 : 32))
-  height: bar.vertical ? (slot.boxed > 0 ? slot.boxed + 8 : (loader.item ? itemH + 8 : 32)) : band.height
+  width: bar.vertical ? band.width : (slot.boxed > 0 ? slot.boxedW + 8 : (loader.item ? itemW + 8 : 32))
+  height: bar.vertical ? (slot.boxed > 0 ? slot.boxedW + 8 : (loader.item ? itemH + 8 : 32)) : band.height
   opacity: beingDragged ? 0.35 : (AequalynSettings.pluginVisible(modelData) ? 1.0 : 0.0)
   // a widget with nothing to show (`wanted: false`) or an unknown id takes no room and gets no shape
   visible: ((file !== "" || boxed > 0 || (userFile !== "" && loader.status !== Loader.Error)) && pluginOn && AequalynSettings.pluginVisible(modelData) && !(loader.item && loader.item.wanted === false))
@@ -89,25 +89,56 @@ Item {
     }
   }
 
-  // a boxed slot says where it is on its screen, while it shows (the bar writes it down)
+  // a boxed slot says where it is on its screen while it shows, settled and wholly in view:
+  // moving (a scroll of its section, a drag, the bar re-laid out) or clipped, its widget hides
+  // (another process draws it, and could only follow a moment late)
   property string boxedAt: ""
+  property string boxSeen: ""
+  property int boxStill: 0
+  // its widget's own size, as its host measured it (size.json): the slot is that wide, at most `boxed`
+  property int boxW: 0
+  readonly property int boxedW: boxed > 0 ? Math.max(16, Math.min(boxed, boxW > 0 ? boxW : boxed)) : 0
+  function boxViewport() {
+    for (let p = slot.parent; p; p = p.parent) if (p.contentWidth !== undefined && p.clip) return p;
+    return null;
+  }
+  function boxRect() {
+    if (!(slot.boxed > 0 && slot.visible && slot.screen && !slot.beingDragged)) return null;
+    const vp = slot.boxViewport();
+    if (vp) {
+      const a = slot.mapToItem(vp, 0, 0);
+      if (a.x < -0.5 || a.y < -0.5 || a.x + slot.width > vp.width + 0.5 || a.y + slot.height > vp.height + 0.5) return null;
+    }
+    const p = slot.mapToItem(null, 0, 0);
+    const key = slot.screen.name;
+    return slot.bar.vertical
+      ? { screen: key, x: Math.round(p.x), y: Math.round(p.y + 4), w: Math.round(slot.width), h: slot.boxedW }
+      : { screen: key, x: Math.round(p.x + 4), y: Math.round(p.y), w: slot.boxedW, h: Math.round(slot.height) };
+  }
   function reportBox() {
-    const shown = slot.boxed > 0 && slot.visible && slot.screen && !slot.beingDragged;
     const key = slot.screen ? slot.screen.name : "";
-    if (!shown) {
+    const r = slot.boxRect();
+    const s = r ? JSON.stringify(r) : "";
+    if (s !== slot.boxSeen) {
+      // it moved: hide now, show again once it is still
+      slot.boxSeen = s;
+      slot.boxStill = 0;
       if (slot.boxedAt !== "") { slot.bar.reportBox(slot.modelData, key, null); slot.boxedAt = ""; }
       return;
     }
-    const p = slot.mapToItem(null, 0, 0);
-    const r = slot.bar.vertical
-      ? { screen: key, x: Math.round(p.x), y: Math.round(p.y + 4), w: Math.round(slot.width), h: slot.boxed }
-      : { screen: key, x: Math.round(p.x + 4), y: Math.round(p.y), w: slot.boxed, h: Math.round(slot.height) };
-    const s = JSON.stringify(r);
-    if (s === slot.boxedAt) return;
+    if (++slot.boxStill < 2 || s === slot.boxedAt) return;
     slot.boxedAt = s;
     slot.bar.reportBox(slot.modelData, key, r);
   }
-  Timer { interval: 700; repeat: true; triggeredOnStart: true; running: slot.boxed > 0; onTriggered: slot.reportBox() }
+  Timer { interval: 100; repeat: true; triggeredOnStart: true; running: slot.boxed > 0; onTriggered: slot.reportBox() }
+  FileView {
+    path: slot.boxed > 0 ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
+                           + "/aequalyn/" + slot.modelData + "/size.json" : ""
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: { try { const d = JSON.parse(text()); slot.boxW = Math.round(Number(slot.bar.vertical ? d.h : d.w)) || 0; } catch (e) {} }
+  }
 
   // a boxed widget is dragged on its own surface: its host writes where the pointer is
   // (drag.json, in the plugin's folder) and the bar moves it as it moves any widget. Only
