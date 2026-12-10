@@ -1525,7 +1525,11 @@ class Supervisor:
                 host = ensure_host_dir(unit.name)
                 args = [QS_BIN, "-n", "-p", str(host)]
                 env["AEQUALYN_PLUGIN_ID"] = unit.name
-                env["AEQUALYN_PLUGIN_SOURCE"] = unit.source
+                # a Store plugin lives outside the config: as a file URL, its own folders
+                # (import "core") resolve against its folder, as they do in the shell
+                env["AEQUALYN_PLUGIN_SOURCE"] = (Path(unit.source).as_uri()
+                                                 if Path(unit.source).is_absolute()
+                                                 and STORE_DIR in Path(unit.source).parents else unit.source)
                 # a boxed widget: the host draws it over the slot the bar keeps for it
                 widget = store_widget(unit.name)
                 if widget:
@@ -1548,6 +1552,16 @@ class Supervisor:
                 bus_addr = env.get("DBUS_SESSION_BUS_ADDRESS", "")
                 env = wall_env(env)
                 env["AEQUALYN_PLUGIN_WALLED"] = "1"
+                # a declared GitHub login: just its token, asked of gh out here (it may live in
+                # the keyring, which a plugin never reaches), handed to this plugin alone
+                if "github" in store_needs(unit.name).get("logins", []) and shutil.which("gh"):
+                    try:
+                        tok = subprocess.run(["gh", "auth", "token"], capture_output=True, text=True,
+                                             timeout=5).stdout.strip()
+                        if re.fullmatch(r"[A-Za-z0-9_]{20,255}", tok):
+                            env["GH_TOKEN"] = tok
+                    except (OSError, subprocess.SubprocessError):
+                        pass
                 unit.helpers = []
                 wall, fds = wall_args(unit.name, host, env, bus_addr, logf, unit.helpers)
                 args = wall + args
