@@ -57,6 +57,24 @@ CcPage {
             value: page.cur.opacity
             onCommitted: v => page.set("opacity", v)
         }
+        CcSlider {
+            title: "Surface opacity"
+            from: 0; to: 100; step: 5; unit: "%"
+            value: page.cur.surfaceOpacity
+            onCommitted: v => page.set("surfaceOpacity", v)
+        }
+        CcSlider {
+            title: "Lines and border opacity"
+            from: 0; to: 100; step: 5; unit: "%"
+            value: page.cur.linesOpacity
+            onCommitted: v => page.set("linesOpacity", v)
+        }
+        CcSlider {
+            title: "Ornament opacity"
+            from: 0; to: 100; step: 5; unit: "%"
+            value: page.cur.ornamentOpacity
+            onCommitted: v => page.set("ornamentOpacity", v)
+        }
     }
 
     CcSection {

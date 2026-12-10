@@ -36,7 +36,11 @@ Canvas {
         if (width > 2 * body.glow && height > 2 * body.glow)
         {
             const p = Style.params(body.look, body.pal, width, height, body.glow, { edge: "bottom" });
-            p.endCap = body.endCap;   // ends keep their whole height, narrowed to endCap
+            p.endCap = body.endCap;
+            // how strong each part is (Control Center -> Look -> Panels)
+            p.surfaceAlpha = (body.look.surfaceOpacity ?? 100) / 100;
+            p.linesAlpha = (body.look.linesOpacity ?? 100) / 100;
+            p.ornamentAlpha = (body.look.ornamentOpacity ?? 100) / 100;   // ends keep their whole height, narrowed to endCap
             Paint.paint(ctx, p);
         }
     }

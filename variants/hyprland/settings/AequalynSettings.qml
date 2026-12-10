@@ -177,6 +177,9 @@ QtObject {
         const out = Style.clean(raw);
         out.radius = n(raw.radius, 0, 32, 16);
         out.opacity = n(raw.opacity, 40, 100, 100);
+        out.surfaceOpacity = n(raw.surfaceOpacity, 0, 100, 100);
+        out.linesOpacity = n(raw.linesOpacity, 0, 100, 100);
+        out.ornamentOpacity = n(raw.ornamentOpacity, 0, 100, 100);
         return out;
     }
     // a change for every panel (family "all") or for one family; key null takes that key back

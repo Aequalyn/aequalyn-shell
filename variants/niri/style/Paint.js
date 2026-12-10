@@ -357,13 +357,13 @@ function draw(ctx, p, W, H) {
                     gb.y0 = g.y0 + row * bt; gb.y1 = gb.y0 + bt; gb.T = bt; gb.seed = g.seed + row * 7;
                     ctx.save();
                     ctx.beginPath(); ctx.rect(g.x0 - 1, gb.y0, g.L + 2, bt); ctx.clip();
-                    S.inside(gb);
+                    faded(gb, p.surfaceAlpha, function () { S.inside(gb); });
                     ctx.restore();
                 }
-            } else S.inside(g);
+            } else faded(g, p.surfaceAlpha, function () { S.inside(g); });
             ctx.restore();
         }
-        if (S.outside) S.outside(g);
+        if (S.outside) faded(g, p.surfaceAlpha, function () { S.outside(g); });
 
         // texture, depth and accent caps all stay inside the shape
         var inside = (p.pattern && p.patternColor) || (p.depth === "raised" || p.depth === "sunken") || (p.cap && p.capColor);
@@ -410,10 +410,32 @@ function draw(ctx, p, W, H) {
     // the accent, for ornaments and the lines that use it (Rail), a gradient when lines fade
     g.mw = Math.max(1, num(p.markWidth, 2));
     g.markStyle = p.markGrad && p.markGrad.length > 1 ? angled(ctx, x0, y0, L, T, p.lineAngle, p.markGrad) : p.mark;
-    if (Ln.draw) Ln.draw(g);
+    if (Ln.draw) faded(g, p.linesAlpha, function () { Ln.draw(g); });
 
     // ornaments
-    if (O.draw) O.draw(g);
-    // an end that decorates itself, unless the ornament already did
-    if (E.onTop && orn !== "scrolls") E.onTop(g);
+    faded(g, p.ornamentAlpha, function () {
+        if (O.draw) O.draw(g);
+        // an end that decorates itself, unless the ornament already did
+        if (E.onTop && orn !== "scrolls") E.onTop(g);
+    });
+}
+
+// draw `fn` with everything it paints `k` (0..1) as strong as it would be: the parts set
+// their own alpha as they go, so g.ctx multiplies whatever they set by k (the panel look's
+// surface, lines and ornament opacity). k missing or 1: as it is
+function faded(g, k, fn) {
+    if (!(typeof k === "number" && k < 1)) { fn(); return; }
+    var real = g.ctx;
+    k = Math.max(0, k);
+    real.save();
+    real.globalAlpha = real.globalAlpha * k;
+    g.ctx = new Proxy(real, {
+        get: function (t, n) {
+            if (n === "globalAlpha") return t.globalAlpha / (k || 1);
+            var x = t[n];
+            return typeof x === "function" ? x.bind(t) : x;
+        },
+        set: function (t, n, val) { t[n] = n === "globalAlpha" ? val * k : val; return true; }
+    });
+    try { fn(); } finally { g.ctx = real; real.restore(); }
 }
