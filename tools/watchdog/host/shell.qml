@@ -71,6 +71,28 @@ ShellRoot {
         try { it[name](); return "ok" } catch (e) { return "failed: " + e }
     }
     property var box: ({ slots: [] })
+    // a drag of the widget, for the bar: the newest position, written at most every 40 ms,
+    // the end at once
+    property var dragNext: null
+    function dragAt(slot, pos, phase) {
+        host.dragNext = { phase: phase, screen: slot.screen, x: Math.round(slot.x + pos.x), y: Math.round(slot.y + pos.y) }
+        if (phase === "end") dragWrite.flush()
+        else if (!dragWrite.running) dragWrite.start()
+    }
+    Timer {
+        id: dragWrite
+        interval: 40
+        function flush() { dragWrite.stop(); if (host.dragNext) dragFile.setText(JSON.stringify(host.dragNext)); host.dragNext = null }
+        onTriggered: flush()
+    }
+    FileView {
+        id: dragFile
+        path: host.widgetSource !== "" && host.pluginId !== ""
+              ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/" + host.pluginId + "/drag.json"
+              : ""
+        atomicWrites: true
+        printErrors: false
+    }
     // the bar's palette as colours (slots.json carries them as text)
     readonly property var themeColors: {
         const t = host.box.theme || {}, out = {}
@@ -140,6 +162,20 @@ ShellRoot {
                 }
                 function inked(ink, own) { return ink && ink.a > 0 ? ink : own }
                 function call(name) { return host.callEntry(name) }
+            }
+            // dragged like any bar widget: past the drag threshold this takes the pointer
+            // from the widget (a click stays the widget's) and writes where it is, in the
+            // bar's coordinates, for the bar to move its slot (drag.json, this plugin's folder)
+            Item {
+                anchors.fill: parent
+                z: 1
+                DragHandler {
+                    id: boxDrag
+                    target: null
+                    grabPermissions: PointerHandler.CanTakeOverFromAnything
+                    onActiveChanged: host.dragAt(boxWin.modelData, boxDrag.centroid.position, boxDrag.active ? "move" : "end")
+                    onCentroidChanged: if (boxDrag.active) host.dragAt(boxWin.modelData, boxDrag.centroid.position, "move")
+                }
             }
             Loader {
                 anchors.centerIn: parent
