@@ -743,6 +743,7 @@ Scope {
         if (!w) return [];
         const out = [Tr.maybe(w.network ? "The internet" : "No internet")];
         if (w.notify) out.push(Tr.maybe("Notifications"));
+        for (const l of (w.logins || [])) out.push(Tr.t("Your %1 login, to read (it acts as you there)", [l === "github" ? "GitHub" : "GitLab"]));
         for (const f of (w.files || [])) out.push(Tr.t(f.write ? "%1, to read and change" : "%1, to read", [f.path]));
         if (!(w.files || []).length) out.push(Tr.maybe("None of your files, only its own folder"));
         return out;
