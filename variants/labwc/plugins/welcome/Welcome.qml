@@ -5,6 +5,7 @@
 // It opens at the first login, and at every login while "Show at login" is ticked (kept in
 // ~/.local/state/aequalyn/welcome: "always", or "done"); any time with `qs ipc call welcome
 // open` (Super + Alt + H). Escape or the cross closes it.
+import "root:/style"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -194,6 +195,17 @@ Scope {
             }
         }
 
+        // the frame's body, painted as the bar and the docks are (ends, surface, lines,
+        // ornaments, shadow), beside it so the frame's clip never cuts its shadow
+        PanelBody {
+            anchors.fill: frame
+            anchors.margins: -glow
+            look: frame.panelLook
+            theme: root.theme
+            visible: frame.visible
+            opacity: frame.opacity
+            scale: frame.scale
+        }
         Rectangle {
             id: frame
             anchors.centerIn: parent
@@ -202,9 +214,8 @@ Scope {
             // its look (Atelier -> Panels): the "welcome" family, or what all panels share
             readonly property var panelLook: AequalynSettings.panelStyle("welcome")
             radius: panelLook.radius
-            color: Qt.alpha(root.c_bg, panelLook.opacity / 100)
-            border.color: panelLook.border === "accent" ? root.c_accent : root.c_border
-            border.width: panelLook.border === "none" ? 0 : panelLook.borderWidth
+            color: "transparent"
+            border.width: 0
             clip: true
             focus: true
             opacity: veil.progress

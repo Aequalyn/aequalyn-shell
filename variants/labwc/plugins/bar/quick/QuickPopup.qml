@@ -14,6 +14,7 @@
 //
 // Its parts are in this folder (QuickRound, QuickTile, QuickLevel, QuickWide, QuickCard,
 // QuickLabel), the same the gear's quick panel is made of.
+import "root:/style"
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -66,9 +67,16 @@ PopupWindow {
     Rectangle {
         anchors.fill: parent
         radius: pop.panelLook.radius
-        color: Qt.alpha(Quick.theme.bgBase, pop.panelLook.opacity / 100)
-        border.color: pop.panelLook.border === "accent" ? Quick.theme.accentPrimary : Quick.theme.bgBorder
-        border.width: pop.panelLook.border === "none" ? 0 : pop.panelLook.borderWidth
+        color: "transparent"
+        border.width: 0
+        // painted as the bar and the docks are: ends, surface, lines, ornaments, shadow
+        PanelBody {
+            anchors.fill: parent
+            anchors.margins: 0
+            z: -1
+            look: pop.panelLook
+            theme: Quick.theme
+        }
         focus: true
         Keys.onEscapePressed: pop.dismissed()
 

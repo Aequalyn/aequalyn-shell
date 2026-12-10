@@ -9,6 +9,7 @@
 // `columns` above 0 shows the items as a grid of tiles instead (each its `glyph`, or its
 // icon, large): the arrows move across and down, and the line under the grid names
 // the tile you are on (its title and sub).
+import "root:/style"
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -142,6 +143,17 @@ Scope {
             Backdrop { id: veil; open: kp.open; screen: kp.screen; theme: kp.theme; tintAlpha: kp.theme ? kp.theme.bgOverlay.a : 0.35 }
         }
 
+        // the frame's body, painted as the bar and the docks are (ends, surface, lines,
+        // ornaments, shadow), beside it so the frame's clip never cuts its shadow
+        PanelBody {
+            anchors.fill: card
+            anchors.margins: -glow
+            look: card.panelLook
+            theme: kp.theme
+            visible: card.visible
+            opacity: card.opacity
+            scale: card.scale
+        }
         Rectangle {
             id: card
             anchors.centerIn: parent
@@ -150,9 +162,8 @@ Scope {
             // its look (Atelier -> Panels): the panels a key opens, "keybinds", or what all share
             readonly property var panelLook: AequalynSettings.panelStyle(kp.panelFamily)
             radius: panelLook.radius
-            color: Qt.alpha(kp.c_bg, panelLook.opacity / 100)
-            border.width: panelLook.border === "none" ? 0 : panelLook.borderWidth
-            border.color: panelLook.border === "accent" ? kp.c_accent : kp.c_border
+            color: "transparent"
+            border.width: 0
             opacity: veil.progress
             scale: 0.97 + 0.03 * veil.progress
             MouseArea { anchors.fill: parent; onClicked: field.forceActiveFocus() }

@@ -18,6 +18,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../style/BarLooks.js" as BarLooks
+import "../style/Style.js" as Style
 import "center/LockDesigns.js" as LockDesigns
 import "../plugins/bar/widgets/Widgets.js" as Widgets
 
@@ -155,7 +156,13 @@ QtObject {
     // changes only those keys: the central quick panel, the bar widgets' panels, the Control
     // Center, the Store, the keybinds, the welcome page and the installer.
     readonly property var panelFamilies: ["quick", "widgets", "cc", "store", "keybinds", "welcome", "installer"]
-    readonly property var panelLookDefaults: ({ radius: 16, opacity: 100, border: "subtle", borderWidth: 1 })
+    // what a panel is made of, as the bar and the docks are (style/Style.js): its ends,
+    // surface, fill, lines, border, ornaments, shadow... and its corners and opacity. The
+    // defaults are the panels as they always were: solid, a subtle border, a soft shadow.
+    readonly property var panelLookDefaults: ({ ends: "rounded", surface: "filled", fill: "solid", lines: "solid",
+                                                border: "subtle", borderWidth: 1, ornaments: "none", shadow: "none",
+                                                pattern: "none", depth: "flat", gradientTo: "accent",
+                                                outlineGradient: false, radius: 16, opacity: 100 })
     property var panelLookCfg: ({ all: {} })
     // the style family `f` wears: the defaults, then "all", then its own
     function panelStyle(f) {
@@ -164,12 +171,13 @@ QtObject {
     }
     function cleanPanelLook(l) {
         const n = (v, lo, hi, d) => { const x = Number(v); return isFinite(x) ? Math.max(lo, Math.min(hi, Math.round(x))) : d; };
-        return {
-            radius: n(l.radius, 0, 32, 16),
-            opacity: n(l.opacity, 40, 100, 100),
-            border: ["none", "subtle", "accent"].indexOf(l.border) >= 0 ? l.border : "subtle",
-            borderWidth: n(l.borderWidth, 1, 4, 1)
-        };
+        const raw = Object.assign({}, l);
+        // the first panel looks (border: none | subtle | accent) read on
+        if (raw.border === "none") { raw.lines = "none"; raw.border = "subtle"; }
+        const out = Style.clean(raw);
+        out.radius = n(raw.radius, 0, 32, 16);
+        out.opacity = n(raw.opacity, 40, 100, 100);
+        return out;
     }
     // a change for every panel (family "all") or for one family; key null takes that key back
     function setPanelLook(f, key, value) {

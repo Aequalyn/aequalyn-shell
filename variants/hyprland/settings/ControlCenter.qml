@@ -17,6 +17,7 @@
 // Keys: type to search (Ctrl+K or / from anywhere), ← → between the square rail
 // and the page list, ↑ ↓ in the one you are on, Page Up / Page Down between
 // categories, Esc closes.
+import "root:/style"
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
@@ -371,6 +372,17 @@ Scope {
                 Backdrop { id: veil; open: root.panelVisible; theme: root.theme; tintAlpha: 0.35 }
             }
 
+            // the frame's body, painted as the bar and the docks are (ends, surface, lines,
+            // ornaments, shadow), beside it so the frame's clip never cuts its shadow
+            PanelBody {
+                anchors.fill: card
+                anchors.margins: -glow
+                look: card.panelLook
+                theme: Cc.theme
+                visible: card.visible
+                opacity: card.opacity
+                scale: card.scale
+            }
             Rectangle {
                 id: card
                 anchors.centerIn: parent
@@ -381,9 +393,8 @@ Scope {
                 // its look (Atelier -> Panels): the "cc" family, or what all panels share
                 readonly property var panelLook: AequalynSettings.panelStyle("cc")
                 radius: panelLook.radius
-                color: Qt.alpha(Cc.theme.bgBase, panelLook.opacity / 100)
-                border.color: panelLook.border === "accent" ? Cc.theme.accentPrimary : Cc.theme.bgBorder
-                border.width: panelLook.border === "none" ? 0 : panelLook.borderWidth
+                color: "transparent"
+                border.width: 0
                 clip: true
                 MouseArea { anchors.fill: parent; onClicked: keys.forceActiveFocus() }
 

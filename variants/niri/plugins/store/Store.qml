@@ -13,6 +13,7 @@
 // every plugin), the same two fonts (words in a plain sans, numbers, paths and icons
 // in the shell's mono), the same rail, footer and rise between sections. Every action
 // runs aequalyn-store, and its report shows live under the page.
+import "root:/style"
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Effects
@@ -3218,6 +3219,17 @@ Scope {
             Backdrop { id: veil; open: root.open; theme: root.theme; tintAlpha: 0.35 }
         }
 
+        // the frame's body, painted as the bar and the docks are (ends, surface, lines,
+        // ornaments, shadow), beside it so the frame's clip never cuts its shadow
+        PanelBody {
+            anchors.fill: card
+            anchors.margins: -glow
+            look: card.panelLook
+            theme: root.theme
+            visible: card.visible
+            opacity: card.opacity
+            scale: card.scale
+        }
         Rectangle {
             id: card
             anchors.centerIn: parent
@@ -3226,9 +3238,8 @@ Scope {
             // its look (Atelier -> Panels): the "store" family, or what all panels share
             readonly property var panelLook: AequalynSettings.panelStyle("store")
             radius: panelLook.radius
-            color: Qt.alpha(root.theme.bgBase, panelLook.opacity / 100)
-            border.color: panelLook.border === "accent" ? root.theme.accentPrimary : root.theme.bgBorder
-            border.width: panelLook.border === "none" ? 0 : panelLook.borderWidth
+            color: "transparent"
+            border.width: 0
             clip: true
             opacity: veil.progress
             scale: 0.97 + 0.03 * veil.progress
