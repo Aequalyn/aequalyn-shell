@@ -866,6 +866,22 @@ def store_widget(pid: str) -> str:
     return f.resolve().as_uri() if f and f.is_file() else ""
 
 
+def clear_box_slots() -> None:
+    """The shell is gone: every boxed widget hides (its slots are no more), instead of
+    floating where a bar was. The bar writes them again when it is back."""
+    for mf in STORE_DIR.glob("*/plugin.json"):
+        pid = mf.parent.name
+        d = STATE_HOME / "aequalyn" / pid
+        if not store_widget(pid) or not d.is_dir():
+            continue
+        try:
+            tmp = d / ".slots.json.tmp"
+            tmp.write_text('{"slots": []}')
+            tmp.replace(d / "slots.json")
+        except OSError:
+            pass
+
+
 def walled(unit: "Unit", conf: dict) -> bool:
     return (unit.kind == "plugin" and conf.get("wallStorePlugins", True) is not False
             and (STORE_DIR / unit.name / "plugin.json").is_file())
@@ -1596,6 +1612,8 @@ class Supervisor:
         unit.stopping = True
         pid = unit.current_pid
         log(f"stopping {unit.name} (pid {pid}){': ' + reason if reason else ''}")
+        if unit.kind == "shell":
+            clear_box_slots()
         if unit.walled:
             # bwrap ends its sandbox at once: the plugin inside is asked first
             for child in reversed(descendants(pid)):
@@ -1645,6 +1663,8 @@ class Supervisor:
             unit.pid = 0
             unit.ever_started = False
             self.end_helpers(unit)          # its gatekeeper goes with it
+            if unit.kind == "shell":
+                clear_box_slots()
             if unit.stopping:
                 unit.stopping = False
                 log(f"{unit.name} stopped as asked (exit {code})")
