@@ -379,7 +379,7 @@ var list = [
       inside: function (g) {
         var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, L = g.L, T = g.T, seed = g.seed, tone = g.tone;
         // chips of stone in a few tones, scattered over the shape
-        var chips = Math.round(L * T / 45);
+        var chips = Math.round(L * T / 180);
         var tones = [tone, p.light || "rgba(255,255,255,0.4)", p.dark || "rgba(0,0,0,0.4)", p.second || tone];
         for (var cz = 0; cz < chips; cz++) {
             var cx2 = x0 + g.hash(cz * 3 + 1, seed) * L, cy2 = y0 + g.hash(cz * 3 + 2, seed) * T;
