@@ -1312,6 +1312,7 @@ var strings = {
 "Ends at %1": "Eindigt om %1",
 "Ends, surface, lines and ornaments, shared with the bar": "Uiteinden, oppervlak, lijnen en versieringen, gedeeld met de balk",
 "Ends, surface, lines and ornaments: the same parts the docks are made of.": "Uiteinden, oppervlak, lijnen en versieringen: dezelfde onderdelen als de docks.",
+"Ends, surface, lines, ornaments, fill, border and shadow, as the bar and the docks have them.": "Uiteinden, oppervlak, lijnen, versieringen, vulling, rand en schaduw, zoals de balk en de docks ze hebben.",
 "Engine": "Engine",
 "English (UK)": "Engels (VK)",
 "English (US)": "Engels (VS)",

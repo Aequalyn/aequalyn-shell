@@ -1312,6 +1312,7 @@ var strings = {
 "Ends at %1": "Se termine à %1",
 "Ends, surface, lines and ornaments, shared with the bar": "Extrémités, surface, lignes et ornements, partagés avec la barre",
 "Ends, surface, lines and ornaments: the same parts the docks are made of.": "Extrémités, surface, lignes et ornements : les mêmes pièces que les docks.",
+"Ends, surface, lines, ornaments, fill, border and shadow, as the bar and the docks have them.": "Extrémités, surface, lignes, ornements, remplissage, bordure et ombre, comme la barre et les docks.",
 "Engine": "Moteur",
 "English (UK)": "Anglais (R.-U.)",
 "English (US)": "Anglais (É.-U.)",

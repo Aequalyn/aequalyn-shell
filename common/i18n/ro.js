@@ -1312,6 +1312,7 @@ var strings = {
 "Ends at %1": "Se termină la %1",
 "Ends, surface, lines and ornaments, shared with the bar": "Capete, suprafață, linii și ornamente, comune cu bara",
 "Ends, surface, lines and ornaments: the same parts the docks are made of.": "Capete, suprafață, linii și ornamente: aceleași părți din care sunt făcute dock-urile.",
+"Ends, surface, lines, ornaments, fill, border and shadow, as the bar and the docks have them.": "Capete, suprafață, linii, ornamente, umplere, margine și umbră, ca la bară și docuri.",
 "Engine": "Motor",
 "English (UK)": "Engleză (UK)",
 "English (US)": "Engleză (SUA)",
