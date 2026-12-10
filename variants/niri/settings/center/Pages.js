@@ -12,7 +12,7 @@
 // of the one chosen (two levels, so neither list ever grows long). Home stands apart.
 // (Apps -- default apps, web apps, packages, AI tools -- live in the Store, not here.)
 var categories = [
-    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens"] },
+    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens"] },
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "media", "clipboard", "showcase"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
@@ -118,6 +118,9 @@ var pages = {
     updates:   { label: "Updates", icon: "\u{F06B0}", file: "Updates",
                  words: ["Check for updates", "Update now"],
                  also: "upgrade version new" },
+    panels:    { label: "Panels", icon: "\u{F05FD}", file: "Panels",
+                 words: ["Panel corners", "Panel opacity", "Panel border", "Quick panel look"],
+                 also: "panels panel look corners radius opacity border quick panel control center store keybinds welcome installer" },
     firewall:  { label: "Firewall", icon: "\u{F0582}", file: "Firewall",
                  words: ["Block connections from outside", "Let in from your own network"],
                  also: "firewall nftables ports incoming security network block" },
