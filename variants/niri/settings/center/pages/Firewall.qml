@@ -28,7 +28,8 @@ CcPage {
 
     // what the switches say, saved to settings.json, then put in place through the gate
     function change(patch) {
-        const next = Object.assign({ on: false, allow: {}, ports: [] }, page.choice, patch)
+        // nothing chosen here yet (the installer turned it on): start from how it is
+        const next = Object.assign({ on: page.status !== null && page.status.on, allow: {}, ports: [] }, page.choice, patch)
         page.result = ""
         page.failed = false
         saveProc.command = ["aequalyn-settings", "set", ".firewall", JSON.stringify(next)]
