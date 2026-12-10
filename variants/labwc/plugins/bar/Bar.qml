@@ -309,44 +309,56 @@ Scope {
     if (rect) mine[key] = rect; else delete mine[key];
     all[id] = mine;
     root.boxSlots = all;
-    boxWrite.restart();
+    Qt.callLater(root.writeBoxes);      // at once: the widget follows its slot within a frame or two
   }
-  onThemeChanged: boxWrite.restart()
+  onThemeChanged: Qt.callLater(root.writeBoxes)
   // and when its colours change inside the same theme object
   readonly property string boxThemeKey: theme ? [theme.bgBase, theme.bgSurface, theme.textPrimary, theme.textMuted,
                                                  theme.accentPrimary, theme.bgSelected, chipColor, textColor].join() : ""
-  onBoxThemeKeyChanged: boxWrite.restart()
+  onBoxThemeKeyChanged: Qt.callLater(root.writeBoxes)
   // a new bar: every boxed widget hides until its slot is laid out again (no widget left
   // over a place where something else now is); called when the bar is made
   function resetBoxes() {
     const all = {};
     for (const p of UserPlugins.list) if (p.boxed) all[p.id] = {};
     root.boxSlots = all;
-    root.writeBoxes();
+    root.boxSent = ({});
+    Qt.callLater(root.writeBoxes);
   }
-  Timer { id: boxWrite; interval: 250; onTriggered: root.writeBoxes() }
+  readonly property string boxBase: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/"
+  // one writer per boxed plugin, written in place (its folder is its own, made by its wall)
+  property var boxSent: ({})
   function writeBoxes() {
-    if (boxProc.running) { boxWrite.restart(); return; }
     const t = root.theme || {};
     const pal = {};
     for (const k of ["bgBase", "bgSurface", "bgHover", "bgSelected", "bgBorder", "textPrimary", "textSecondary",
                      "textMuted", "accentPrimary", "accentCyan", "accentGreen", "accentOrange", "accentRed"])
       if (t[k] !== undefined) pal[k] = String(t[k]);
-    const args = [];
-    for (const id in root.boxSlots) {
-      if (!/^[a-z][a-z0-9-]{1,39}$/.test(id)) continue;
-      args.push(id, JSON.stringify({ slots: Object.values(root.boxSlots[id]), theme: pal, position: root.position,
-                                     vertical: root.vertical, thickness: root.bandThickness, window: root.windowThickness,
-                                     iconFont: root.iconFont, chipAcross: root.chipAcross, barSize: root.barSize,
-                                     chipColor: String(root.chipColor), textColor: String(root.textColor) }));
+    const sent = Object.assign({}, root.boxSent);
+    for (let i = 0; i < boxWriters.count; i++) {
+      const w = boxWriters.objectAt(i);
+      if (!w || !(w.pluginId in root.boxSlots)) continue;
+      const doc = JSON.stringify({ slots: Object.values(root.boxSlots[w.pluginId]), theme: pal, position: root.position,
+                                   vertical: root.vertical, thickness: root.bandThickness, window: root.windowThickness,
+                                   iconFont: root.iconFont, chipAcross: root.chipAcross, barSize: root.barSize,
+                                   chipColor: String(root.chipColor), textColor: String(root.textColor) });
+      if (sent[w.pluginId] === doc) continue;
+      sent[w.pluginId] = doc;
+      w.setText(doc);
     }
-    if (!args.length) return;
-    const base = (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn";
-    boxProc.command = ["sh", "-c", 'b="$1"; shift; while [ $# -gt 1 ]; do d="$b/$1"; mkdir -p "$d" && printf "%s" "$2" > "$d/.slots.json.tmp" && mv -f "$d/.slots.json.tmp" "$d/slots.json"; shift 2; done',
-                       "sh", base].concat(args);
-    boxProc.running = true;
+    root.boxSent = sent;
   }
-  Process { id: boxProc }
+  Instantiator {
+    id: boxWriters
+    model: UserPlugins.list.filter(p => p.boxed && /^[a-z][a-z0-9-]{1,39}$/.test(p.id)).map(p => p.id)
+    delegate: FileView {
+      required property string modelData
+      readonly property string pluginId: modelData
+      path: root.boxBase + modelData + "/slots.json"
+      atomicWrites: true
+      printErrors: false
+    }
+  }
 
   // ---- windows (one bar per screen) --------------------------------------
   Variants {
