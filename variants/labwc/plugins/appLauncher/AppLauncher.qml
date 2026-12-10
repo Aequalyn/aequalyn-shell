@@ -458,13 +458,17 @@ Scope {
 
           Rectangle {
             id: installAppsButton
-            width: installAppsLabel.implicitWidth + 16
-            height: 20
+            implicitWidth: installAppsLabel.implicitWidth + 16
+            Layout.maximumWidth: 240
+            clip: true
+            implicitHeight: 20
             radius: 6
             color: installAppsArea.containsMouse ? root.theme.bgHover : root.theme.bgSurface
             Text {
               id: installAppsLabel
               anchors.centerIn: parent
+              width: Math.min(implicitWidth, parent.width - 12)
+              elide: Text.ElideRight
               text: Tr.maybe("Install apps…")
               color: root.theme.accentPrimary
               font.pixelSize: 10
