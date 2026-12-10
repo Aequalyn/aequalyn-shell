@@ -672,9 +672,10 @@ def sandbox_builtins() -> set[str]:
 
 
 def sandbox_store() -> dict[str, str]:
-    """Store plugins whose manifest group is background: {id: entry source}.
-    A manifest that sits on a built-in's id is ignored (UserPlugins refuses
-    it too; this is the second lock)."""
+    """Store plugins whose manifest group is background: {id: entry source}; and the
+    worker half of a split screen/key plugin ("worker": "Worker.qml"): {id: worker
+    source}, its display half staying in the shell. A manifest that sits on a
+    built-in's id is ignored (UserPlugins refuses it too; this is the second lock)."""
     builtin = set(builtin_sources())
     out: dict[str, str] = {}
     for mf in sorted(STORE_DIR.glob("*/plugin.json")):
@@ -686,7 +687,13 @@ def sandbox_store() -> dict[str, str]:
             continue
         group = d.get("group")
         if group in ("screen", "key"):
-            continue  # has UI the shell must embed; keep it in-process
+            # has UI the shell must embed: that half stays in-process, and its worker
+            # (when it has one) runs here, behind the wall
+            worker = d.get("worker", "")
+            if (isinstance(worker, str) and re.fullmatch(r"[A-Za-z0-9_-]+\.qml", worker)
+                    and (mf.parent / worker).is_file()):
+                out[pid] = str((mf.parent / worker).resolve())
+            continue
         out[pid] = str((mf.parent / entry).resolve())
     return out
 

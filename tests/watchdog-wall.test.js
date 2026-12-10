@@ -12,6 +12,18 @@ fs.writeFileSync(store + "/good/plugin.json", manifest({ network: true, notify: 
 fs.writeFileSync(store + "/greedy/plugin.json", manifest({ network: "yes", files: ["~/.ssh:read", "~/.config:read", "/etc:read",
     "~/../other:read", "~/.config/aequalyn/watchdog.json:write", "~/.local/bin:write", "~:read", "~/ok"] }));
 fs.writeFileSync(store + "/plain/plugin.json", manifest(undefined));
+// split plugins: a display half in the shell, a worker behind the wall
+const split = (id, worker, file) => {
+    fs.mkdirSync(store + "/" + id, { recursive: true });
+    fs.writeFileSync(store + "/" + id + "/Main.qml", "");
+    if (file) fs.writeFileSync(store + "/" + id + "/" + file, "");
+    fs.writeFileSync(store + "/" + id + "/plugin.json", JSON.stringify({ id, label: id, version: "1", entry: "Main.qml",
+        group: "key", worker }));
+};
+split("halves", "Worker.qml", "Worker.qml");
+split("oldstyle", undefined, null);
+split("sneaky", "../../evil.qml", null);
+split("missing", "Gone.qml", null);
 
 // the watchdog is a script: load it as a module, with this home, and ask it
 const py = `
@@ -53,6 +65,7 @@ if fd is not None and shutil.which("bwrap"):
                         "--seccomp", str(fd), "--", "sh", "-c", "echo plain; unshare -U true 2>&1 || echo refused"],
                        pass_fds=[fd], capture_output=True, text=True, timeout=20)
     out["seccomp"] = r.stdout
+out["store"] = {k: v.rsplit("/", 1)[-1] for k, v in wd.sandbox_store().items()}
 print(json.dumps(out))
 `;
 try {
@@ -89,6 +102,9 @@ try {
         ok(o.seccomp === "none" || (o.seccomp.includes("plain") && o.seccomp.includes("refused")),
            "the seccomp filter lets plain work through and refuses a new namespace: " + o.seccomp);
         ok(a.includes("--seccomp "), "the wall carries the seccomp filter");
+        ok(JSON.stringify(o.store) === JSON.stringify({ halves: "Worker.qml" }),
+           "a split plugin's worker runs walled; an in-shell plugin, a worker path that leaves its folder or is missing, do not: "
+           + JSON.stringify(o.store));
         ok(o.walled.join() === "true,false,false,false", "Store plugins are walled, unless turned off; built-ins and the shell are not: " + o.walled);
     }
 
