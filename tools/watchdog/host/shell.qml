@@ -23,6 +23,12 @@ import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
+// what plugin widgets and panels build on, made known here so a plugin loaded from its own
+// folder finds them as it does in the shell (Quickshell maps only what its config imports)
+import "root:/plugins/bar" as AqBar
+import "root:/plugins/bar/quick" as AqQuick
+import "root:/plugins/kit" as AqKit
+import "root:/settings/center" as AqCenter
 
 ShellRoot {
     id: host
@@ -43,7 +49,12 @@ ShellRoot {
             // and the watchdog decides (restart now, turn off if repeated)
             Qt.quit()
         }
-        onLoaded: console.info("sandbox: plugin loaded:", host.pluginId)
+        onLoaded: {
+            console.info("sandbox: plugin loaded:", host.pluginId)
+            // the theme, as the shell's plugin manager gives it (the bar's colours, from slots.json)
+            if (item && item.theme !== undefined && host.widgetSource !== "")
+                item.theme = Qt.binding(() => host.themeColors)
+        }
     }
 
     // ---- a boxed widget: drawn here, over the slot the bar keeps for it -----
@@ -60,6 +71,12 @@ ShellRoot {
         try { it[name](); return "ok" } catch (e) { return "failed: " + e }
     }
     property var box: ({ slots: [] })
+    // the bar's palette as colours (slots.json carries them as text)
+    readonly property var themeColors: {
+        const t = host.box.theme || {}, out = {}
+        for (const k in t) out[k] = Qt.lighter(t[k], 1.0)
+        return out
+    }
     FileView {
         path: host.widgetSource !== "" && host.pluginId !== ""
               ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/" + host.pluginId + "/slots.json"
@@ -105,7 +122,7 @@ ShellRoot {
             QtObject {
                 id: boxBar
                 readonly property bool boxed: true
-                readonly property var theme: host.box.theme || ({})
+                readonly property var theme: host.themeColors
                 readonly property bool vertical: !!host.box.vertical
                 readonly property string position: boxWin.edge
                 readonly property int thickness: host.box.thickness || 0
