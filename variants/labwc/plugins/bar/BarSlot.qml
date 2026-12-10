@@ -38,7 +38,7 @@ Item {
   // app icons, Media with colours of its own) keep theirs and aren't counted in the
   // pattern, so it never shows a step that isn't there.
   property int inkStart: 0
-  readonly property bool inkable: !!loader.item && loader.item.ink !== undefined
+  readonly property bool inkable: boxed > 0 || (!!loader.item && loader.item.ink !== undefined)
   // its place among the widgets here that take a colour and show
   readonly property int inkOrder: {
     if (!parent) return -1;
@@ -89,48 +89,60 @@ Item {
     }
   }
 
-  // a boxed slot says where it is on its screen while it shows, settled and wholly in view:
-  // moving (a scroll of its section, a drag, the bar re-laid out) or clipped, its widget hides
-  // (another process draws it, and could only follow a moment late)
+  // a boxed slot says where it is on its screen, the moment it moves (a scroll of its
+  // section, the row shifting, the slot itself), so its widget follows it there; scrolled
+  // partly out of view, or not shown, it says it is nowhere and the widget hides
   property string boxedAt: ""
-  property string boxSeen: ""
-  property int boxStill: 0
   // its widget's own size, as its host measured it (size.json): the slot is that wide, at most `boxed`
   property int boxW: 0
   readonly property int boxedW: boxed > 0 ? Math.max(16, Math.min(boxed, boxW > 0 ? boxW : boxed)) : 0
-  function boxViewport() {
+  readonly property var boxViewport: {
     for (let p = slot.parent; p; p = p.parent) if (p.contentWidth !== undefined && p.clip) return p;
     return null;
   }
   function boxRect() {
     if (!(slot.boxed > 0 && slot.visible && slot.screen && !slot.beingDragged)) return null;
-    const vp = slot.boxViewport();
+    const vp = slot.boxViewport;
     if (vp) {
       const a = slot.mapToItem(vp, 0, 0);
       if (a.x < -0.5 || a.y < -0.5 || a.x + slot.width > vp.width + 0.5 || a.y + slot.height > vp.height + 0.5) return null;
     }
     const p = slot.mapToItem(null, 0, 0);
     const key = slot.screen.name;
+    const ink = slot.tone.a > 0 ? String(slot.tone) : "";
     return slot.bar.vertical
-      ? { screen: key, x: Math.round(p.x), y: Math.round(p.y + 4), w: Math.round(slot.width), h: slot.boxedW }
-      : { screen: key, x: Math.round(p.x + 4), y: Math.round(p.y), w: slot.boxedW, h: Math.round(slot.height) };
+      ? { screen: key, x: Math.round(p.x), y: Math.round(p.y + 4), w: Math.round(slot.width), h: slot.boxedW, ink: ink }
+      : { screen: key, x: Math.round(p.x + 4), y: Math.round(p.y), w: slot.boxedW, h: Math.round(slot.height), ink: ink };
   }
   function reportBox() {
+    // being dragged by its own surface: that surface stays where it is until the drop (hiding
+    // it would end the drag under the pointer)
+    if (slot.boxDragging || slot.boxed <= 0) return;
     const key = slot.screen ? slot.screen.name : "";
     const r = slot.boxRect();
     const s = r ? JSON.stringify(r) : "";
-    if (s !== slot.boxSeen) {
-      // it moved: hide now, show again once it is still
-      slot.boxSeen = s;
-      slot.boxStill = 0;
-      if (slot.boxedAt !== "") { slot.bar.reportBox(slot.modelData, key, null); slot.boxedAt = ""; }
-      return;
-    }
-    if (++slot.boxStill < 2 || s === slot.boxedAt) return;
+    if (s === slot.boxedAt) return;
     slot.boxedAt = s;
     slot.bar.reportBox(slot.modelData, key, r);
   }
-  Timer { interval: 100; repeat: true; triggeredOnStart: true; running: slot.boxed > 0; onTriggered: slot.reportBox() }
+  onXChanged: reportBox()
+  onYChanged: reportBox()
+  onWidthChanged: reportBox()
+  onVisibleChanged: reportBox()
+  Connections {
+    target: slot.boxed > 0 ? slot.boxViewport : null
+    function onContentXChanged() { slot.reportBox(); }
+    function onContentYChanged() { slot.reportBox(); }
+    function onWidthChanged() { slot.reportBox(); }
+    function onXChanged() { slot.reportBox(); }
+  }
+  Connections {
+    target: slot.boxed > 0 ? slot.parent : null
+    function onXChanged() { slot.reportBox(); }
+    function onYChanged() { slot.reportBox(); }
+  }
+  // and now and then, for what moves it without a signal here (the bar's own window)
+  Timer { interval: 500; repeat: true; triggeredOnStart: true; running: slot.boxed > 0; onTriggered: slot.reportBox() }
   FileView {
     path: slot.boxed > 0 ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
                            + "/aequalyn/" + slot.modelData + "/size.json" : ""
