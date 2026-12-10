@@ -93,6 +93,22 @@ ShellRoot {
         atomicWrites: true
         printErrors: false
     }
+    // the widget's size, as it says it is
+    property string sizeSent: ""
+    function reportSize(w, h) {
+        const t = JSON.stringify({ w: w, h: h })
+        if (w <= 0 || t === host.sizeSent) return
+        host.sizeSent = t
+        sizeFile.setText(t)
+    }
+    FileView {
+        id: sizeFile
+        path: host.widgetSource !== "" && host.pluginId !== ""
+              ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/" + host.pluginId + "/size.json"
+              : ""
+        atomicWrites: true
+        printErrors: false
+    }
     // the bar's palette as colours (slots.json carries them as text)
     readonly property var themeColors: {
         const t = host.box.theme || {}, out = {}
@@ -170,7 +186,7 @@ ShellRoot {
             // bar's coordinates, for the bar to move its slot (drag.json, this plugin's folder)
             Item {
                 anchors.fill: parent
-                z: 1
+                // the widget's parent: a click reaches the widget first, a drag is taken over
                 DragHandler {
                     id: boxDrag
                     target: null
@@ -178,11 +194,17 @@ ShellRoot {
                     onActiveChanged: host.dragAt(boxWin.modelData, boxDrag.centroid.position, boxDrag.active ? "move" : "end")
                     onCentroidChanged: if (boxDrag.active) host.dragAt(boxWin.modelData, boxDrag.centroid.position, "move")
                 }
-            }
             Loader {
+                id: boxLoader
                 anchors.centerIn: parent
+                // its own size, for the bar to size its slot to it (size.json)
+                readonly property int itemW: item ? Math.ceil(item.implicitWidth > 0 ? item.implicitWidth : item.width) : 0
+                readonly property int itemH: item ? Math.ceil(item.implicitHeight > 0 ? item.implicitHeight : item.height) : 0
+                onItemWChanged: host.reportSize(itemW, itemH)
+                onItemHChanged: host.reportSize(itemW, itemH)
                 Component.onCompleted: setSource(host.widgetSource, { bar: boxBar })
                 onStatusChanged: if (status === Loader.Error) console.error("sandbox: boxed widget failed to load:", host.pluginId)
+            }
             }
         }
     }
