@@ -78,9 +78,23 @@ function endForm(kind, side, dir, inner) {
 }
 
 // the points of one end form (left end, bottom to top). rt / rb: top and bottom radius
+// On a shape thicker than endCap (a panel, not a bar) the form is drawn endCap thick and
+// split at its middle: its top half in the top corner, its bottom half in the bottom one.
+var endCap = 0;
 function endPoints(form, T, L, rt, rb) {
     var f = Ends.forms[form] || Ends.forms.round;
-    return f(T, L, rt, rb);
+    if (!(endCap > 0 && T > endCap)) return f(T, L, rt, rb);
+    var e = f(endCap, L, rt, rb), half = endCap / 2, grow = T - endCap;
+    function at(q) { return [q[0], q[1] <= half ? q[1] : q[1] + grow]; }
+    return {
+        pts: e.pts.map(at),
+        links: e.links.map(function (k) {
+            if (!k) return k;
+            var o = {};
+            for (var n in k) o[n] = n === "q" || n === "arc" ? at(k[n]) : k[n];
+            return o;
+        })
+    };
 }
 
 // the outline of the shape, as a path on ctx
@@ -199,7 +213,9 @@ function paint(ctx, p) {
     if (W <= 0 || H <= 0) return;
     ctx.save();
     if (p.keep) ctx.translate(num(p.ox, 0), num(p.oy, 0));
+    endCap = num(p.endCap, 0);
     draw(ctx, p, W, H);
+    endCap = 0;
     ctx.restore();
 }
 
