@@ -730,7 +730,10 @@ QtObject {
 
     // Write the JSON and re-apply the Hyprland half. It's written next to settings.json and
     // moved over it, so the watcher below never reads a half-written file.
+    // inside a plugin's wall (its widgets read settings here too) nothing is written or applied
+    readonly property bool walled: Quickshell.env("AEQUALYN_PLUGIN_WALLED") === "1"
     function save() {
+        if (root.walled) return
         // a write still running would swallow this one: it is made right after
         if (root.writeProc.running) { root.writeAgain = true; root.applyHyprland(); return }
         root.writeAgain = false
@@ -746,6 +749,7 @@ QtObject {
     }
 
     function applyHyprland() {
+        if (root.walled) return
         hyprProc.command = ["aequalyn-hypr-apply"]
         hyprProc.running = true
     }
@@ -753,6 +757,7 @@ QtObject {
     // Regenerate ~/.config/aequalyn/hypridle.conf from the power settings and
     // restart hypridle (it has no live reload).
     function applyIdle() {
+        if (root.walled) return
         // Absolute path: the Settings UI must keep working even when
         // ~/.local/bin is not on PATH (e.g. a shell started outside the
         // session's autostart environment).
