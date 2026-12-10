@@ -4,5 +4,6 @@ singleton KitFollow 1.0 KitFollow.qml
 singleton KitMatch 1.0 KitMatch.qml
 KitPanel 1.0 KitPanel.qml
 KitStore 1.0 KitStore.qml
+KitChannel 1.0 KitChannel.qml
 KitRun 1.0 KitRun.qml
 KitTabs 1.0 KitTabs.qml
