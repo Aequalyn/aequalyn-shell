@@ -1,11 +1,14 @@
-// Panels: how every panel looks (its corners, how see-through, its border), all at once,
-// or one kind of panel on its own. The style lives in settings.json, "panelLook".
+// Panels: how every panel looks, the way the bar and the docks do (ends, surface, lines,
+// ornaments, fill, border and shadow, the Atelier's StyleEditor), plus its corners and
+// opacity: all at once, or one kind of panel on its own. The style lives in settings.json, "panelLook".
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import "root:/settings"
 import ".."
 import "root:/i18n"
+import "root:/plugins/atelier"
+import "root:/style/Colors.js" as Colors
 
 CcPage {
     id: page
@@ -56,18 +59,14 @@ CcPage {
     }
 
     CcSection {
-        title: "Border"
-        CcSegments {
-            options: [{ key: "none", label: "None" }, { key: "subtle", label: "Subtle" }, { key: "accent", label: "Accent" }]
-            current: page.cur.border
-            onChosen: key => page.set("border", key)
-        }
-        CcSlider {
-            visible: page.cur.border !== "none"
-            title: "Width"
-            from: 1; to: 4; step: 1; unit: " px"
-            value: page.cur.borderWidth
-            onCommitted: v => page.set("borderWidth", v)
+        title: "Every part"
+        hint: "Ends, surface, lines, ornaments, fill, border and shadow, as the bar and the docks have them."
+        StyleEditor {
+            Layout.fillWidth: true
+            theme: Cc.theme
+            look: page.cur
+            pal: Colors.fromTheme(Cc.theme)
+            onChanged: changes => { for (const k in changes) page.set(k, changes[k]); }
         }
     }
 
