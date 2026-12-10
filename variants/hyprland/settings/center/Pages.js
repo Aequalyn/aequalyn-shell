@@ -16,7 +16,7 @@ var categories = [
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "media", "clipboard", "showcase"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
-    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["sleep", "clock", "language", "updates", "backup", "about"] }
+    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
 ];
 // the same, as the flat groups other parts of the shell read
 var groups = [{ title: "", pages: ["home"] }].concat(categories.map(function (c) { return { title: c.title, pages: c.pages }; }));
@@ -115,6 +115,9 @@ var pages = {
     updates:   { label: "Updates", icon: "\u{F06B0}", file: "Updates",
                  words: ["Check for updates", "Update now"],
                  also: "upgrade version new" },
+    firewall:  { label: "Firewall", icon: "\u{F0582}", file: "Firewall",
+                 words: ["Block connections from outside", "Let in from your own network"],
+                 also: "firewall nftables ports incoming security network block" },
     backup:    { label: "Backup", icon: "\u{F0193}", file: "Backup",
                  words: ["Save my setup", "Bring a setup back", "System snapshots", "Take a snapshot",
                          "Delete snapshots", "Restore snapshot"],

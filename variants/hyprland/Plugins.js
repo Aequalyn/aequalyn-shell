@@ -103,6 +103,9 @@ var list = [
         { "id": "snapshot-delete", "label": "Delete system snapshots",
           "about": "Deletes the Snapper snapshots selected in the Backup page and their Limine boot entries.",
           "command": ["/usr/local/bin/aequalyn-snapshot-manager", "gate-delete"] },
+        { "id": "firewall-apply", "label": "Change the firewall",
+          "about": "Turns the firewall on or off, with the apps the Firewall page lets in, as staged by that page.",
+          "command": ["/usr/local/bin/aequalyn-firewall", "gate-apply"] },
         { "id": "snapshot-restore", "label": "Restore the running snapshot",
           "about": "Restores the snapshot this session was booted from, replacing the system with its contents.",
           "command": ["/usr/local/bin/aequalyn-snapshot-manager", "gate-restore"] }
