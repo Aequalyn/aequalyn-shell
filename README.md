@@ -162,8 +162,10 @@ qs ipc call quickLooks bar               # bar | dock | lock | login | cursor | 
 
 ### Adding a layout
 
-**Panels** (Control Center -> Look -> Panels) set how panels look: corners, opacity, border
-and its width, for all panels at once or per family (the quick panel, the bar widgets'
+**Panels** (Control Center -> Look -> Panels) set how panels look, with every part the bar
+and the docks have (ends, surface, lines, ornaments, fill, border, shadow; the Atelier's
+`StyleEditor`, painted by `style/PanelBody.qml` through `Paint.js` with ends kept bar-sized),
+plus corners and opacity, for all panels at once or per family (the quick panel, the bar widgets'
 panels, the Control Center, the Store, panels opened by keys, the welcome page, the
 installer). `settings.json` keeps it as `panelLook` (`{"all": {...}, "<family>": {...}}`); a
 panel reads `AequalynSettings.panelStyle("<family>")`: `QuickPopup` (`family`), `KitPanel`
