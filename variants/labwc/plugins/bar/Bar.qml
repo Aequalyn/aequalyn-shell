@@ -323,7 +323,9 @@ Scope {
     for (const id in root.boxSlots) {
       if (!/^[a-z][a-z0-9-]{1,39}$/.test(id)) continue;
       args.push(id, JSON.stringify({ slots: Object.values(root.boxSlots[id]), theme: pal, position: root.position,
-                                     vertical: root.vertical, thickness: root.bandThickness, window: root.windowThickness }));
+                                     vertical: root.vertical, thickness: root.bandThickness, window: root.windowThickness,
+                                     iconFont: root.iconFont, chipAcross: root.chipAcross, barSize: root.barSize,
+                                     chipColor: String(root.chipColor), textColor: String(root.textColor) }));
     }
     if (!args.length) return;
     const base = (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn";

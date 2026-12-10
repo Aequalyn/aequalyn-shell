@@ -101,12 +101,32 @@ ShellRoot {
             }
             implicitWidth: Math.max(1, boxWin.modelData.w)
             implicitHeight: Math.max(1, boxWin.modelData.h)
+            // what a bar widget gets in the shell, so a widget made for the bar runs boxed as it is
+            QtObject {
+                id: boxBar
+                readonly property bool boxed: true
+                readonly property var theme: host.box.theme || ({})
+                readonly property bool vertical: !!host.box.vertical
+                readonly property string position: boxWin.edge
+                readonly property int thickness: host.box.thickness || 0
+                readonly property int barSize: host.box.barSize || 32
+                readonly property int chipAcross: host.box.chipAcross || 22
+                readonly property string iconFont: host.box.iconFont || "monospace"
+                readonly property color chipColor: host.box.chipColor || "transparent"
+                readonly property color textColor: host.box.textColor || (boxBar.theme.textPrimary || "white")
+                property string widgetPopup: ""
+                property var popupScreen: null
+                function toggleWidgetPopup(id, scr, byKey) {
+                    const open = !(boxBar.widgetPopup === id && boxBar.popupScreen === scr)
+                    boxBar.popupScreen = scr
+                    boxBar.widgetPopup = open ? id : ""
+                }
+                function inked(ink, own) { return ink && ink.a > 0 ? ink : own }
+                function call(name) { return host.callEntry(name) }
+            }
             Loader {
                 anchors.centerIn: parent
-                // the widget gets what a bar widget gets: the colours and which way the bar runs
-                Component.onCompleted: setSource(host.widgetSource, { bar: {
-                    theme: host.box.theme || {}, vertical: !!host.box.vertical, position: boxWin.edge,
-                    thickness: host.box.thickness || 0, boxed: true, call: name => host.callEntry(name) } })
+                Component.onCompleted: setSource(host.widgetSource, { bar: boxBar })
                 onStatusChanged: if (status === Loader.Error) console.error("sandbox: boxed widget failed to load:", host.pluginId)
             }
         }
