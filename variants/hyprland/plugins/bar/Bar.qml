@@ -76,6 +76,7 @@ Scope {
 
   // every quick panel takes the bar's palette and font
   Component.onCompleted: {
+    root.resetBoxes();
     Quick.theme = Qt.binding(() => root.theme);
     Quick.mono = Qt.binding(() => root.monoFont);
     Quick.sans = Qt.binding(() => root.font);
@@ -308,6 +309,14 @@ Scope {
     boxWrite.restart();
   }
   onThemeChanged: boxWrite.restart()
+  // a new bar: every boxed widget hides until its slot is laid out again (no widget left
+  // over a place where something else now is); called when the bar is made
+  function resetBoxes() {
+    const all = {};
+    for (const p of UserPlugins.list) if (p.boxed) all[p.id] = {};
+    root.boxSlots = all;
+    root.writeBoxes();
+  }
   Timer { id: boxWrite; interval: 250; onTriggered: root.writeBoxes() }
   function writeBoxes() {
     if (boxProc.running) { boxWrite.restart(); return; }
