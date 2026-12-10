@@ -41,7 +41,7 @@ PanelWindow {
     visible: panel.shown
     screen: panel.slot ? (Quickshell.screens.find(s => s.name === panel.slot.screen) || null) : null
     color: "transparent"
-    WlrLayershell.namespace: "aequalyn-plugin-" + panel.pluginId + "-panel"
+    WlrLayershell.namespace: "plugin-" + panel.pluginId + "-panel"
     WlrLayershell.layer: WlrLayer.Top
     WlrLayershell.keyboardFocus: panel.shown ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
     exclusionMode: ExclusionMode.Ignore
