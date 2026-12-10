@@ -12,6 +12,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
 import "root:/style/backdrop"
+import "root:/style"
 import "root:/plugins/clipboard"
 import "root:/i18n"
 
@@ -51,16 +52,29 @@ Scope {
                 }
             }
 
+            // the clipboard's body, painted as the bar and the docks are, beside the box
+            PanelBody {
+                anchors.fill: clipCard
+                anchors.topMargin: -glow
+                anchors.bottomMargin: -glow
+                anchors.leftMargin: -glow - reach
+                anchors.rightMargin: -glow - reach
+                look: clipCard.panelLook
+                theme: root.theme
+                opacity: clipCard.opacity
+                scale: clipCard.scale
+            }
             Rectangle {
+                id: clipCard
                 anchors.centerIn: parent
                 opacity: veil.progress
                 scale: 0.97 + 0.03 * veil.progress
                 width: Math.min(760, parent.width * 0.9)
                 height: Math.min(620, parent.height * 0.9)
-                radius: 16
-                color: root.theme.bgBase
-                border.color: root.theme.bgBorder
-                border.width: 1
+                // its look (Control Center -> Look -> Panels): the panels keys open, or all panels'
+                readonly property var panelLook: AequalynSettings.panelStyle("keybinds")
+                radius: panelLook.radius
+                color: "transparent"
                 MouseArea { anchors.fill: parent; onClicked: {} }
 
                 ColumnLayout {

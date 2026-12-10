@@ -7,6 +7,8 @@ import ".."
 import "picker"
 import "controls"
 import "root:/style/backdrop"
+import "root:/style"
+import "root:/settings"
 import "root:/i18n"
 
 // Clipscape's picker on Super+Ctrl+V, opened through the service singleton. Drawn like
@@ -155,13 +157,17 @@ Item {
 
             MouseArea { anchors.fill: parent; acceptedButtons: Qt.AllButtons }   // clicks on the card stay here
 
-            // the Applications menu's frame
-            Rectangle {
+            // its frame, painted as the bar and the docks are, in the look of the panels keys
+            // open (Control Center -> Look -> Panels); it reaches out by its ends and shadow
+            PanelBody {
                 anchors.fill: parent
-                radius: 16
-                color: root.theme ? root.theme.bgBase : root.ui.surface
-                border.width: 1
-                border.color: root.theme ? root.theme.bgBorder : root.ui.tint(0.14)
+                anchors.topMargin: -glow
+                anchors.bottomMargin: -glow
+                anchors.leftMargin: -glow - reach
+                anchors.rightMargin: -glow - reach
+                z: -1
+                look: AequalynSettings.panelStyle("keybinds")
+                theme: root.theme
             }
 
             ClipView {
