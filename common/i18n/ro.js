@@ -4594,6 +4594,7 @@ var strings = {
 "You can unplug the charger.": "Poți scoate încărcătorul.",
 "You can't open this folder": "Nu poți deschide acest dosar",
 "You step away": "Pleci de la calculator",
+"Your %1 login, to read (it acts as you there)": "Autentificarea ta %1, pentru citire (acționează în numele tău acolo)",
 "Your XCursor theme and size (no pointer effects on labwc).": "Tema și mărimea XCursor (fără efecte de indicator pe labwc).",
 "Your XCursor theme and size (no pointer effects on niri).": "Tema și mărimea XCursor (fără efecte de indicator pe niri).",
 "Your apps at the edges of the screen.": "Aplicațiile tale la marginile ecranului.",

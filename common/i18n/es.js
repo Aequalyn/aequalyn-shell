@@ -4594,6 +4594,7 @@ var strings = {
 "You can unplug the charger.": "Puedes desenchufar el cargador.",
 "You can't open this folder": "No puedes abrir esta carpeta",
 "You step away": "Te alejas",
+"Your %1 login, to read (it acts as you there)": "Tu inicio de sesión de %1, para leer (actúa como tú allí)",
 "Your XCursor theme and size (no pointer effects on labwc).": "Tu tema XCursor y su tamaño (sin efectos de puntero en labwc).",
 "Your XCursor theme and size (no pointer effects on niri).": "Tu tema XCursor y su tamaño (sin efectos de puntero en niri).",
 "Your apps at the edges of the screen.": "Tus aplicaciones en los bordes de la pantalla.",

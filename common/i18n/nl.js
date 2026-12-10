@@ -4594,6 +4594,7 @@ var strings = {
 "You can unplug the charger.": "Je kunt de lader loskoppelen.",
 "You can't open this folder": "Je kunt deze map niet openen",
 "You step away": "Je loopt weg",
+"Your %1 login, to read (it acts as you there)": "Je %1-aanmelding, om te lezen (het handelt daar als jou)",
 "Your XCursor theme and size (no pointer effects on labwc).": "Je XCursor-thema en -grootte (geen aanwijzereffecten op labwc).",
 "Your XCursor theme and size (no pointer effects on niri).": "Je XCursor-thema en -grootte (geen aanwijzereffecten op niri).",
 "Your apps at the edges of the screen.": "Je apps aan de randen van het scherm.",
