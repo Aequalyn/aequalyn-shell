@@ -733,7 +733,11 @@ Scope {
         windows: "Controls windows and the desktop"
     })
     // a walled plugin's declared needs (aequalyn-store powers), as lines to show
-    readonly property var askWall: root.askPowers && root.askPowers.runs === "own" ? (root.askPowers.needs || null) : null
+    readonly property var askWall: root.askPowers && (root.askPowers.runs === "own" || root.askPowers.runs === "split")
+                                   ? (root.askPowers.needs || null) : null
+    // a plugin that runs inside the shell has full access: installed only after a clear yes
+    readonly property bool askFull: root.askPowers !== null && root.askPowers.runs === "shell"
+    property bool askConsent: false
     readonly property var askWallLines: {
         const w = root.askWall;
         if (!w) return [];
@@ -748,6 +752,7 @@ Scope {
         if (powersProc.running) powersProc.running = false;
         root.asking = { name: name, title: "Installing " + name, args: installArgs };
         root.askPowers = null;
+        root.askConsent = false;
         root.askCode = -2;
         root.askFail = "";
         powersProc.command = ["aequalyn-store"].concat(powersArgs);
@@ -757,7 +762,7 @@ Scope {
         const a = root.asking;
         root.asking = null;
         if (powersProc.running) powersProc.running = false;
-        if (yes && a && root.askPowers) root.runJob(a.title, a.args);
+        if (yes && a && root.askPowers && (!root.askFull || root.askConsent)) root.runJob(a.title, a.args);
     }
     Process {
         id: powersProc
@@ -2783,6 +2788,13 @@ Scope {
                     font.pixelSize: 12
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                // a Store plugin that runs inside the shell, not split: it has full access
+                Pill {
+                    visible: !card.builtIn && card.here && !!card.info.user
+                             && (card.info.group === "screen" || card.info.group === "key") && !card.info.worker
+                    text: "Full access"
+                    tone: root.theme.accentOrange
                 }
                 Rectangle {
                     Layout.preferredWidth: 6
@@ -5375,8 +5387,10 @@ Scope {
                             width: parent.width
                             spacing: 6
                             Text {
-                                text: "\u{F0493}  " + Tr.maybe(root.askPowers && root.askPowers.runs === "own"
-                                                              ? "Runs in its own process, behind a wall" : "Runs inside the shell")
+                                text: "\u{F0493}  " + Tr.maybe(!root.askPowers ? ""
+                                                              : root.askPowers.runs === "own" ? "Runs in its own process, behind a wall"
+                                                              : root.askPowers.runs === "split" ? "Split: shows in the shell (checked to only display), works behind a wall"
+                                                              : "Runs inside the shell, with full access")
                                 color: root.theme.textPrimary
                                 font.family: root.sans; font.pixelSize: 12
                                 wrapMode: Text.Wrap
@@ -5453,15 +5467,61 @@ Scope {
                             wrapMode: Text.Wrap
                         }
                     }
+                    // full access: a yes of its own, ticked by hand
+                    Rectangle {
+                        visible: root.askFull
+                        Layout.fillWidth: true
+                        implicitHeight: consentText.implicitHeight + 16
+                        radius: 8
+                        color: consentArea.containsMouse ? root.theme.bgHover : "transparent"
+                        Accessible.role: Accessible.CheckBox
+                        Accessible.name: consentText.text
+                        Accessible.checked: root.askConsent
+                        RowLayout {
+                            anchors.fill: parent
+                            anchors.margins: 8
+                            spacing: 8
+                            Rectangle {
+                                Layout.preferredWidth: 16
+                                Layout.preferredHeight: 16
+                                radius: 4
+                                border.width: 1
+                                border.color: root.askConsent ? root.theme.accentOrange : root.theme.bgBorder
+                                color: root.askConsent ? root.theme.accentOrange : "transparent"
+                                Text {
+                                    anchors.centerIn: parent
+                                    visible: root.askConsent
+                                    text: "\u{F012C}"
+                                    color: root.theme.bgBase
+                                    font.family: root.mono; font.pixelSize: 11
+                                }
+                            }
+                            Text {
+                                id: consentText
+                                Layout.fillWidth: true
+                                text: Tr.maybe("I trust it with full access to my files and my session")
+                                color: root.theme.textPrimary
+                                font.family: root.sans; font.pixelSize: 12
+                                wrapMode: Text.Wrap
+                            }
+                        }
+                        MouseArea {
+                            id: consentArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            cursorShape: Qt.PointingHandCursor
+                            onClicked: root.askConsent = !root.askConsent
+                        }
+                    }
                     RowLayout {
                         Layout.fillWidth: true
                         spacing: 8
                         Item { Layout.fillWidth: true }
                         Btn { text: "Cancel"; onClicked: root.answerAsk(false) }
                         Btn {
-                            text: "Install"
+                            text: root.askFull ? "Install with full access" : "Install"
                             primary: true
-                            enabled: root.askPowers !== null
+                            enabled: root.askPowers !== null && (!root.askFull || root.askConsent)
                             onClicked: root.answerAsk(true)
                         }
                     }

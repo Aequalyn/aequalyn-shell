@@ -76,7 +76,11 @@ for m in sorted(pathlib.Path(sys.argv[1]).glob('*/plugin.json')):
                     'info': {'icon': str(d.get('icon', '')), 'group': g, 'keys': str(d.get('keys', '')),
                              'page': '', 'about': str(d.get('about', '')), 'user': True,
                              'preview': str(d.get('preview') or d.get('image') or d.get('screenshot') or pv),
-                             'needsRoot': nr}})
+                             'needsRoot': nr,
+                             # split: a display half here, a worker behind the wall
+                             'worker': bool(g in ('screen', 'key') and isinstance(d.get('worker'), str)
+                                            and re.match(r'^[A-Za-z0-9_-]+\\.qml$', d.get('worker'))
+                                            and (m.parent / d.get('worker')).is_file())}})
     except Exception:
         pass
 print(json.dumps(out))
