@@ -392,8 +392,10 @@ function draw(ctx, p, W, H) {
     g.lwN = Math.max(1, lw);
     g.lineStyle = p.lineGrad && p.lineGrad.length > 1 ? angled(ctx, x0, y0, L, T, p.lineAngle, p.lineGrad) : p.line;
     // where lines along the long sides start and stop, clear of the ends
-    g.side0 = x0 + Math.max(r * 0.8, T * 0.3);
-    g.side1 = x1 - Math.max(r * 0.8, T * 0.3);
+    // what ornaments are sized by: the thickness, or a bar's on a panel (endCap)
+    g.S = endCap > 0 ? Math.min(T, endCap) : T;
+    g.side0 = x0 + Math.max(r * 0.8, g.S * 0.3);
+    g.side1 = x1 - Math.max(r * 0.8, g.S * 0.3);
     // the accent, for ornaments and the lines that use it (Rail), a gradient when lines fade
     g.mw = Math.max(1, num(p.markWidth, 2));
     g.markStyle = p.markGrad && p.markGrad.length > 1 ? angled(ctx, x0, y0, L, T, p.lineAngle, p.markGrad) : p.mark;

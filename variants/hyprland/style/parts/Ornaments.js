@@ -8,11 +8,12 @@
 //   about          one sentence for the settings hint
 //   draw(g)        draws it, on top of the surface and the lines, in g.p.mark (the
 //                  accent). Ornaments that share their drawing point at the same function
+//   g.S sizes an ornament (the thickness; on a panel at most a bar's), g.T places it
 
 // rosettes in the corners, diamonds in the middle of the long sides, or both with a
 // fine inner frame (filigree)
 function rosettes(g) {
-    var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.T, r = g.r,
+    var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.S, H = g.T, r = g.r,
         orn = g.orn;
     if (!(p.mark)) return;
     var fi = 3;
@@ -23,7 +24,7 @@ function rosettes(g) {
     ctx.globalAlpha = 0.75;
     // filigree: a fine inner frame as well
     if (orn === "filigree") {
-        g.outline(x0 + fi, y0 + fi, L - 2 * fi, T - 2 * fi, Math.max(0, r - fi));
+        g.outline(x0 + fi, y0 + fi, L - 2 * fi, H - 2 * fi, Math.max(0, r - fi));
         ctx.stroke();
     }
     if (orn !== "diamonds") {
@@ -53,12 +54,12 @@ function rosettes(g) {
 // small marks that stay inside the shape: crosses, stars, fleurons, rivets,
 // chevrons, a flourish, pearls and fans
 function decor(g) {
-    var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.T, r = g.r,
+    var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.S, H = g.T, r = g.r,
         orn = g.orn, side0 = g.side0, side1 = g.side1;
     if (!(p.mark)) return;
     ctx.save();
     // they all stay inside the shape
-    g.outline(x0, y0, L, T, r);
+    g.outline(x0, y0, L, H, r);
     ctx.clip();
     ctx.strokeStyle = p.mark;
     ctx.fillStyle = p.mark;
@@ -121,9 +122,9 @@ function decor(g) {
             for (var cn = 0; cn < 2; cn++) {
                 var bx = chx[ci2] - chs[ci2] * cn * ch * 0.7;
                 ctx.beginPath();
-                ctx.moveTo(bx - chs[ci2] * ch * 0.5, y0 + T / 2 - ch);
-                ctx.lineTo(bx + chs[ci2] * ch * 0.5, y0 + T / 2);
-                ctx.lineTo(bx - chs[ci2] * ch * 0.5, y0 + T / 2 + ch);
+                ctx.moveTo(bx - chs[ci2] * ch * 0.5, y0 + H / 2 - ch);
+                ctx.lineTo(bx + chs[ci2] * ch * 0.5, y0 + H / 2);
+                ctx.lineTo(bx - chs[ci2] * ch * 0.5, y0 + H / 2 + ch);
                 ctx.globalAlpha = cn === 0 ? 0.9 : 0.5;
                 ctx.stroke();
             }
@@ -172,18 +173,18 @@ function decor(g) {
 // a curl inside each end, like the scroll at the top of an old column. The icons
 // move in to clear them (Style.endRoom)
 function scrolls(g) {
-    var T = g.T, p = g.p;
+    var T = g.S, H = g.T, p = g.p;
     if (!(p.mark || p.frameColors) || g.L <= T) return;
     var color = p.frameColors && p.frameColors.length === 4 && g.lines === "gilded" ? p.frameColors[1] : p.mark;
-    g.volute(g.x0 + T * 0.38, g.y0 + T / 2, T * 0.25, 1, color);
-    g.volute(g.x1 - T * 0.38, g.y0 + T / 2, T * 0.25, -1, color);
+    g.volute(g.x0 + T * 0.38, g.y0 + H / 2, T * 0.25, 1, color);
+    g.volute(g.x1 - T * 0.38, g.y0 + H / 2, T * 0.25, -1, color);
 }
 
 var list = [
     { key: "none", label: "None" },
     { key: "studs", label: "Studs", about: "Studs sit in the corners.",
       draw: function (g) {
-        var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, T = g.T, r = g.r;
+        var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, T = g.S, H = g.T, r = g.r;
         if (!(p.mark)) return;
         // four little studs, one in each corner
         var sr = Math.max(1.5, Math.min(2.5, T / 10));
@@ -202,7 +203,7 @@ var list = [
     { key: "stars", label: "Stars", about: "Stars sparkle in the corners.", draw: decor },
     { key: "brackets", label: "Brackets", about: "Brackets mark the corners.",
       draw: function (g) {
-        var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.T,
+        var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.S, H = g.T,
             markStyle = g.markStyle, mw = g.mw;
         if (!(p.mark)) return;
         var b = Math.max(3, Math.min(g.num(p.bracket, 6), L / 2, T));
@@ -226,11 +227,11 @@ var list = [
     { key: "fans", label: "Fans", about: "Fans open in the corners.", draw: decor },
     { key: "deco", label: "Deco", about: "Deco steps three lines into each corner, the way the twenties did it.",
       draw: function (g) {
-        var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.T, r = g.r;
+        var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, x1 = g.x1, y1 = g.y1, L = g.L, T = g.S, H = g.T, r = g.r;
         if (!p.mark) return;
         var w = Math.max(0.8, T / 30), step = Math.max(1.8, T * 0.09), arm = Math.min(T * 0.42, L / 8), oi = 2 + r * 0.25;
         ctx.save();
-        g.outline(x0, y0, L, T, r);
+        g.outline(x0, y0, L, H, r);
         ctx.clip();
         ctx.fillStyle = g.markStyle || p.mark;
         var cs = [[x0 + oi, y0 + oi, 1, 1], [x1 - oi, y0 + oi, -1, 1], [x1 - oi, y1 - oi, -1, -1], [x0 + oi, y1 - oi, 1, -1]];
@@ -247,9 +248,9 @@ var list = [
     } },
     { key: "crown", label: "Crown", about: "Crown sets a little crown inside each end, and the icons move in to clear it.",
       draw: function (g) {
-        var ctx = g.ctx, p = g.p, L = g.L, T = g.T;
+        var ctx = g.ctx, p = g.p, L = g.L, T = g.S, H = g.T;
         if (!p.mark || L < T * 1.6) return;
-        var k = Math.max(2.2, T * 0.17), my = g.y0 + T / 2 + k * 0.15;
+        var k = Math.max(2.2, T * 0.17), my = g.y0 + H / 2 + k * 0.15;
         ctx.save();
         ctx.fillStyle = g.markStyle || p.mark;
         var xs = [g.x0 + Math.max(T * 0.5, g.r * 0.6 + k * 1.4), g.x1 - Math.max(T * 0.5, g.r * 0.6 + k * 1.4)];
@@ -270,9 +271,9 @@ var list = [
     } },
     { key: "laurels", label: "Laurels", about: "Laurels hold the dock between two half wreaths, and the icons move in to clear them.",
       draw: function (g) {
-        var ctx = g.ctx, p = g.p, T = g.T, L = g.L;
+        var ctx = g.ctx, p = g.p, T = g.S, H = g.T, L = g.L;
         if (!p.mark || L < T * 1.6) return;
-        var rad = T * 0.36, my = g.y0 + T / 2;
+        var rad = T * 0.36, my = g.y0 + H / 2;
         var lx = Math.max(1.6, T * 0.1), ly = Math.max(0.8, T * 0.045);
         ctx.save();
         ctx.fillStyle = g.markStyle || p.mark;
