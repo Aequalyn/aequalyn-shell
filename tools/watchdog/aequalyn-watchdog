@@ -895,9 +895,35 @@ def start_bus_proxy(unit_name: str, addr: str, logf) -> int | None:
     return r
 
 
-def wall_args(unit_name: str, host: Path, env: dict, bus_addr: str, logf) -> tuple[list[str], list[int]]:
+WAYLAND_WALL = os.environ.get("AEQUALYN_WAYLAND_WALL") or shutil.which("aequalyn-wayland-wall")
+
+
+def start_wayland_wall(unit_name: str, logf, helpers: list) -> Path | None:
+    """The plugin's own Wayland socket, served by its gatekeeper; None when it cannot start."""
+    if not WAYLAND_WALL:
+        log(f"{unit_name}: aequalyn-wayland-wall is missing")
+        return None
+    sock = wall_private(unit_name) / "wayland"
+    try:
+        p = subprocess.Popen([WAYLAND_WALL, str(sock), "--until-idle"], stdout=subprocess.PIPE,
+                             stderr=logf, text=True, start_new_session=True)
+    except OSError as e:
+        log(f"{unit_name}: its Wayland gatekeeper could not start: {e}")
+        return None
+    ready, _, _ = select.select([p.stdout], [], [], 5)
+    if not ready or p.stdout.readline().strip() != "ready":
+        p.kill()
+        log(f"{unit_name}: its Wayland gatekeeper did not come up")
+        return None
+    helpers.append(p)
+    return sock
+
+
+def wall_args(unit_name: str, host: Path, env: dict, bus_addr: str, logf,
+              helpers: list | None = None) -> tuple[list[str], list[int]]:
     """bwrap's arguments around `qs -n -p host`, and the fds it must be handed."""
     needs = store_needs(unit_name)
+    helpers = helpers if helpers is not None else []
     home, rt = Path.home(), Path(env.get("XDG_RUNTIME_DIR") or RUNTIME)
     private = wall_private(unit_name)
     shutil.rmtree(private / "quickshell", ignore_errors=True)
@@ -924,7 +950,12 @@ def wall_args(unit_name: str, host: Path, env: dict, bus_addr: str, logf) -> tup
     # the runtime folder: the display, the watchdog (plugins may only ask it for root),
     # and an instance list of its own, so the main shell's IPC is out of reach
     disp = env.get("WAYLAND_DISPLAY") or "wayland-0"
-    a += ["--tmpfs", str(rt), "--ro-bind", str(rt / disp), str(rt / disp),
+    # its display is its gatekeeper (aequalyn-wayland-wall), never the compositor itself:
+    # ordinary windows, and bar or panel surfaces that cannot cover, grab or pretend
+    gate = start_wayland_wall(unit_name, logf, helpers)
+    if gate is None:
+        raise OSError("its Wayland gatekeeper (aequalyn-wayland-wall) did not start: a plugin never gets the real display")
+    a += ["--tmpfs", str(rt), "--ro-bind", str(gate), str(rt / disp),
           "--ro-bind-try", str(SOCK_PATH), str(SOCK_PATH),
           "--bind", str(private / "quickshell"), str(rt / "quickshell")]
     fds = []
@@ -1223,6 +1254,7 @@ class Unit:
     stopping: bool = False          # a stop we asked for: not a failure
     disabled_reason: str = ""
     walled: bool = False            # this start runs behind bubblewrap (a Store plugin)
+    helpers: list = field(default_factory=list)   # what runs beside it (its Wayland gatekeeper)
     planned: bool = False           # starting because of a planned restart
                                    # (restart-all, what an update calls):
                                    # demos that ask on enable stay quiet
@@ -1493,7 +1525,8 @@ class Supervisor:
                 bus_addr = env.get("DBUS_SESSION_BUS_ADDRESS", "")
                 env = wall_env(env)
                 env["AEQUALYN_PLUGIN_WALLED"] = "1"
-                wall, fds = wall_args(unit.name, host, env, bus_addr, logf)
+                unit.helpers = []
+                wall, fds = wall_args(unit.name, host, env, bus_addr, logf, unit.helpers)
                 args = wall + args
             # children always start from $HOME, whatever directory the daemon
             # itself was started from: an update replaces the config folder
@@ -1549,6 +1582,17 @@ class Supervisor:
             except OSError:
                 pass
         unit.hb_misses = unit.ram_over = 0
+        self.end_helpers(unit)
+
+    @staticmethod
+    def end_helpers(unit: "Unit") -> None:
+        for h in unit.helpers:
+            try:
+                h.kill()
+                h.wait(timeout=2)
+            except (OSError, subprocess.SubprocessError):
+                pass
+        unit.helpers = []
 
     # -------------------------------------------------------- policies ----
 
@@ -1563,6 +1607,7 @@ class Supervisor:
             code = unit.popen.poll() if unit.popen is not None else None
             unit.pid = 0
             unit.ever_started = False
+            self.end_helpers(unit)          # its gatekeeper goes with it
             if unit.stopping:
                 unit.stopping = False
                 log(f"{unit.name} stopped as asked (exit {code})")

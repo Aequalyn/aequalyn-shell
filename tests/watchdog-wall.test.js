@@ -36,6 +36,7 @@ loader.exec_module(wd)
 wd.log = lambda m: None
 wd.BWRAP = "/usr/bin/bwrap"
 wd.start_bus_proxy = lambda name, addr, logf: (99 if addr else None)
+wd.start_wayland_wall = lambda name, logf, helpers: wd.wall_private(name) / "wayland"
 out = {}
 for pid in ("good", "greedy", "plain"):
     n = wd.store_needs(pid)
@@ -50,6 +51,15 @@ for pid, bus in (("good", "unix:path=/b"), ("plain", "unix:path=/b")):
     out["args_" + pid] = args
     out["fds_" + pid] = fds
     out["bus_" + pid] = e.get("DBUS_SESSION_BUS_ADDRESS", "")
+# no gatekeeper, no wall: a plugin never gets the real display
+real_gate = wd.start_wayland_wall
+wd.start_wayland_wall = lambda name, logf, helpers: None
+try:
+    wd.wall_args("plain", wd.HOSTS_DIR / "plain", wd.wall_env(env), "", None)
+    out["nogate"] = "started"
+except OSError as e:
+    out["nogate"] = str(e)
+wd.start_wayland_wall = real_gate
 class U: pass
 u = U(); u.kind = "plugin"; u.name = "good"
 out["walled"] = [wd.walled(u, {}), wd.walled(u, {"wallStorePlugins": False})]
@@ -95,6 +105,9 @@ try {
         ok(a.includes("--unshare-all") && a.includes("--share-net") && !b.includes("--share-net"), "network only when declared");
         ok(a.includes("--sync-fd 99") && o.fds_good[0] === 99 && !o.fds_plain.includes(99) && o.bus_good.endsWith("/run/bus") && o.bus_plain === "",
            "a filtered bus only when notifications are declared");
+        ok(a.includes(`--ro-bind ${tmp}/run/aequalyn-sandbox/good/wayland ${tmp}/run/wayland-1`)
+           && !a.includes(`--ro-bind ${tmp}/run/wayland-1 `), "its display is its gatekeeper, never the compositor's own socket");
+        ok(String(o.nogate).includes("gatekeeper"), "without its gatekeeper it does not start: " + o.nogate);
         ok(a.includes(`--bind ${tmp}/run/aequalyn-sandbox/good/quickshell ${tmp}/run/quickshell`),
            "its own instance list: the main shell's IPC is out of reach");
         ok(!b.includes("/.ssh") && !b.includes("hypr") && b.includes("--cap-drop ALL") && b.includes("--new-session"),
