@@ -74,8 +74,8 @@ ShellRoot {
     // a drag of the widget, for the bar: the newest position, written at most every 40 ms,
     // the end at once
     property var dragNext: null
-    function dragAt(slot, pos, phase) {
-        host.dragNext = { phase: phase, screen: slot.screen, x: Math.round(slot.x + pos.x), y: Math.round(slot.y + pos.y) }
+    function dragTo(slot, at, phase) {
+        host.dragNext = { phase: phase, screen: slot.screen, x: Math.round(at.x), y: Math.round(at.y) }
         if (phase === "end") dragWrite.flush()
         else if (!dragWrite.running) dragWrite.start()
     }
@@ -113,8 +113,10 @@ ShellRoot {
     readonly property var themeColors: {
         const t = host.box.theme || {}, out = {}
         for (const k in t) out[k] = Qt.lighter(t[k], 1.0)
-        return out
+        // until the bar has said, the bar's own defaults (never a colour that is not there)
+        return Object.keys(out).length ? out : fallbackTheme
     }
+    AqBar.DefaultTheme { id: fallbackTheme }
     FileView {
         path: host.widgetSource !== "" && host.pluginId !== ""
               ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/" + host.pluginId + "/slots.json"
@@ -129,15 +131,21 @@ ShellRoot {
             } catch (e) {}
         }
     }
+    // the screens it has a slot on: one window each, kept and moved (never made anew when its
+    // slot moves, which would flash and replay the compositor's opening animation)
+    readonly property var boxScreens: host.widgetSource !== "" ? (host.box.slots || []).map(s => s.screen).filter((n, i, a) => a.indexOf(n) === i) : []
     Variants {
-        model: host.widgetSource !== "" ? host.box.slots : []
+        model: host.boxScreens
         PanelWindow {
             id: boxWin
-            required property var modelData
+            required property string modelData          // the screen's name
+            property real dragD: 0                       // how far it has been dragged along the bar
+            readonly property var rect: (host.box.slots || []).find(s => s.screen === boxWin.modelData) || ({ x: 0, y: 0, w: 1, h: 1, screen: boxWin.modelData })
             readonly property string edge: host.box.position || "top"
             readonly property int thick: host.box.window || 0
-            screen: Quickshell.screens.find(s => s.name === boxWin.modelData.screen) || null
-            WlrLayershell.namespace: "aequalyn-plugin-" + host.pluginId
+            screen: Quickshell.screens.find(s => s.name === boxWin.modelData) || null
+            // not aequalyn-*: the compositor's rules for the shell's own surfaces (blur) are not a plugin's
+            WlrLayershell.namespace: "plugin-" + host.pluginId
             WlrLayershell.layer: WlrLayer.Top
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
             exclusionMode: ExclusionMode.Ignore
@@ -149,13 +157,13 @@ ShellRoot {
                 right: boxWin.edge === "right"
             }
             margins {
-                top: boxWin.edge !== "bottom" ? boxWin.modelData.y : 0
-                bottom: boxWin.edge === "bottom" ? Math.max(0, boxWin.thick - boxWin.modelData.y - boxWin.modelData.h) : 0
-                left: boxWin.edge !== "right" ? boxWin.modelData.x : 0
-                right: boxWin.edge === "right" ? Math.max(0, boxWin.thick - boxWin.modelData.x - boxWin.modelData.w) : 0
+                top: boxWin.edge !== "bottom" ? boxWin.rect.y + (host.box.vertical ? boxWin.dragD : 0) : 0
+                bottom: boxWin.edge === "bottom" ? Math.max(0, boxWin.thick - boxWin.rect.y - boxWin.rect.h) : 0
+                left: boxWin.edge !== "right" ? Math.max(0, boxWin.rect.x + (host.box.vertical ? 0 : boxWin.dragD)) : 0
+                right: boxWin.edge === "right" ? Math.max(0, boxWin.thick - boxWin.rect.x - boxWin.rect.w) : 0
             }
-            implicitWidth: Math.max(1, boxWin.modelData.w)
-            implicitHeight: Math.max(1, boxWin.modelData.h)
+            implicitWidth: Math.max(1, boxWin.rect.w)
+            implicitHeight: Math.max(1, boxWin.rect.h)
             // what a bar widget gets in the shell, so a widget made for the bar runs boxed as it is
             QtObject {
                 id: boxBar
@@ -184,16 +192,41 @@ ShellRoot {
             // dragged like any bar widget: past the drag threshold this takes the pointer
             // from the widget (a click stays the widget's) and writes where it is, in the
             // bar's coordinates, for the bar to move its slot (drag.json, this plugin's folder)
+            // above the widget, it only watches the pointer: the press goes on to the widget (its
+            // clicks are its own) and nothing takes the pointer from anything. Held and moved past
+            // 10 px, it is a drag, told to the bar until the button is let go
             Item {
                 anchors.fill: parent
-                // the widget's parent: a click reaches the widget first, a drag is taken over
-                DragHandler {
-                    id: boxDrag
-                    target: null
-                    grabPermissions: PointerHandler.CanTakeOverFromAnything
-                    onActiveChanged: host.dragAt(boxWin.modelData, boxDrag.centroid.position, boxDrag.active ? "move" : "end")
-                    onCentroidChanged: if (boxDrag.active) host.dragAt(boxWin.modelData, boxDrag.centroid.position, "move")
+                z: 1
+                PointHandler {
+                    id: boxPoint
+                    acceptedButtons: Qt.LeftButton
+                    property bool dragging: false
+                    // the compositor stops telling a surface about the pointer once it leaves it, so
+                    // while dragged the widget's window travels with the pointer (it never leaves)
+                    onPointChanged: {
+                        if (!boxPoint.active) return
+                        const p = boxPoint.point.position, q = boxPoint.point.pressPosition
+                        const along = host.box.vertical ? p.y - q.y : p.x - q.x
+                        if (!boxPoint.dragging && Math.abs(along) < 10) return
+                        boxPoint.dragging = true
+                        if (host.box.vertical) boxWin.dragD += p.y - q.y
+                        else boxWin.dragD += p.x - q.x
+                        // where the pointer is, in the bar's coordinates
+                        const at = host.box.vertical ? Qt.point(boxWin.rect.x + p.x, boxWin.rect.y + boxWin.dragD + q.y)
+                                                     : Qt.point(boxWin.rect.x + boxWin.dragD + q.x, boxWin.rect.y + p.y)
+                        host.dragTo(boxWin.rect, at, "move")
+                    }
+                    onActiveChanged: if (!boxPoint.active && boxPoint.dragging) {
+                        boxPoint.dragging = false
+                        const q = boxPoint.point.pressPosition
+                        const at = host.box.vertical ? Qt.point(boxWin.rect.x + q.x, boxWin.rect.y + boxWin.dragD + q.y)
+                                                     : Qt.point(boxWin.rect.x + boxWin.dragD + q.x, boxWin.rect.y + q.y)
+                        boxWin.dragD = 0
+                        host.dragTo(boxWin.rect, at, "end")
+                    }
                 }
+            }
             Loader {
                 id: boxLoader
                 anchors.centerIn: parent
@@ -203,8 +236,14 @@ ShellRoot {
                 onItemWChanged: host.reportSize(itemW, itemH)
                 onItemHChanged: host.reportSize(itemW, itemH)
                 Component.onCompleted: setSource(host.widgetSource, { bar: boxBar })
+                // the colour the bar's pattern gives this place, as a widget in the shell gets it
+                Binding {
+                    target: boxLoader.item
+                    property: "ink"
+                    value: boxWin.rect.ink ? Qt.lighter(boxWin.rect.ink, 1.0) : "transparent"
+                    when: !!boxLoader.item && boxLoader.item.ink !== undefined
+                }
                 onStatusChanged: if (status === Loader.Error) console.error("sandbox: boxed widget failed to load:", host.pluginId)
-            }
             }
         }
     }
