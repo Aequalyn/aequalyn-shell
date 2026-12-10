@@ -927,9 +927,84 @@ def wall_args(unit_name: str, host: Path, env: dict, bus_addr: str, logf) -> tup
         env["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path={rt / 'bus'}"
         fds.append(keep)
     a += ["--unshare-all", "--die-with-parent", "--new-session", "--cap-drop", "ALL"]
+    filt = seccomp_filter()
+    if filt is not None:
+        a += ["--seccomp", str(filt)]
+        fds.append(filt)
     if needs["network"]:
         a += ["--share-net", "--ro-bind-try", "/run/systemd/resolve", "/run/systemd/resolve"]
     return [BWRAP] + a + ["--"], fds
+
+
+# System calls a plugin never needs, and that attacks on the kernel or on the wall use:
+# new namespaces, looking into other processes, kernel keyrings, BPF, io_uring, mounts,
+# modules. Refused with EPERM, as a missing permission, so a library that tries one
+# carries on. Plus clone() asking for a new user namespace, clone3 (ENOSYS, so libc
+# falls back to clone, which can be checked), and typing into a terminal (TIOCSTI).
+SECCOMP_DENY = ("ptrace", "process_vm_readv", "process_vm_writev", "perf_event_open", "bpf", "userfaultfd",
+                "keyctl", "add_key", "request_key", "mount", "umount2", "pivot_root", "chroot", "move_mount",
+                "open_tree", "fsopen", "fsconfig", "fsmount", "fspick", "mount_setattr", "unshare", "setns",
+                "kexec_load", "kexec_file_load", "init_module", "finit_module", "delete_module", "acct",
+                "swapon", "swapoff", "syslog", "quotactl", "open_by_handle_at", "name_to_handle_at",
+                "lookup_dcookie", "fanotify_init", "io_uring_setup", "io_uring_enter", "io_uring_register",
+                "uselib", "vhangup")
+
+
+def seccomp_filter() -> int | None:
+    """The filter above, compiled by libseccomp into a memfd for bwrap --seccomp; None
+    (and a log line) when libseccomp cannot be used here."""
+    import ctypes
+    import ctypes.util
+    try:
+        lib = ctypes.CDLL(ctypes.util.find_library("seccomp") or "libseccomp.so.2", use_errno=True)
+    except OSError as e:
+        log(f"no seccomp filter for the wall: libseccomp is missing ({e})")
+        return None
+
+    class Arg(ctypes.Structure):
+        _fields_ = [("arg", ctypes.c_uint), ("op", ctypes.c_int),
+                    ("datum_a", ctypes.c_uint64), ("datum_b", ctypes.c_uint64)]
+
+    lib.seccomp_init.restype = ctypes.c_void_p
+    lib.seccomp_init.argtypes = [ctypes.c_uint32]
+    lib.seccomp_syscall_resolve_name.argtypes = [ctypes.c_char_p]
+    lib.seccomp_rule_add_array.argtypes = [ctypes.c_void_p, ctypes.c_uint32, ctypes.c_int, ctypes.c_uint,
+                                           ctypes.POINTER(Arg)]
+    lib.seccomp_export_bpf.argtypes = [ctypes.c_void_p, ctypes.c_int]
+    lib.seccomp_release.argtypes = [ctypes.c_void_p]
+    allow, masked_eq = 0x7FFF0000, 7
+    errno_ = lambda e: 0x00050000 | (e & 0xFFFF)
+    ctx = lib.seccomp_init(allow)
+    if not ctx:
+        log("no seccomp filter for the wall: libseccomp would not start one")
+        return None
+    try:
+        def rule(name: str, action: int, *args: tuple[int, int, int]) -> None:
+            nr = lib.seccomp_syscall_resolve_name(name.encode())
+            if nr < 0:
+                return                   # not on this architecture
+            arr = (Arg * max(1, len(args)))(*[Arg(a, masked_eq, m, v) for a, m, v in args])
+            rc = lib.seccomp_rule_add_array(ctx, action, nr, len(args), arr)
+            if rc < 0:
+                raise OSError(-rc, f"seccomp rule for {name}")
+        for name in SECCOMP_DENY:
+            rule(name, errno_(errno.EPERM))
+        rule("clone", errno_(errno.EPERM), (0, 0x10000000, 0x10000000))      # CLONE_NEWUSER
+        rule("clone3", errno_(errno.ENOSYS))
+        for req in (0x5412, 0x541C):                                          # TIOCSTI, TIOCLINUX
+            rule("ioctl", errno_(errno.EPERM), (1, 0xFFFFFFFF, req))
+        fd = os.memfd_create("aequalyn-wall-seccomp")
+        rc = lib.seccomp_export_bpf(ctx, fd)
+        if rc < 0:
+            os.close(fd)
+            raise OSError(-rc, "seccomp export")
+        os.lseek(fd, 0, os.SEEK_SET)
+        return fd
+    except OSError as e:
+        log(f"no seccomp filter for the wall: {e}")
+        return None
+    finally:
+        lib.seccomp_release(ctx)
 
 
 def descendants(pid: int) -> list[int]:

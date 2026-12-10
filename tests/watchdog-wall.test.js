@@ -43,6 +43,16 @@ u = U(); u.kind = "plugin"; u.name = "good"
 out["walled"] = [wd.walled(u, {}), wd.walled(u, {"wallStorePlugins": False})]
 u.name = "nightLight"; out["walled"].append(wd.walled(u, {}))
 u.kind = "shell"; u.name = "good"; out["walled"].append(wd.walled(u, {}))
+# the seccomp filter, tried for real: plain work runs, a new namespace does not
+import os, shutil, subprocess
+fd = wd.seccomp_filter()
+out["seccomp"] = "none"
+if fd is not None and shutil.which("bwrap"):
+    r = subprocess.run(["bwrap", "--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib",
+                        "--symlink", "usr/lib", "/lib64", "--proc", "/proc", "--dev", "/dev", "--unshare-all", "--die-with-parent",
+                        "--seccomp", str(fd), "--", "sh", "-c", "echo plain; unshare -U true 2>&1 || echo refused"],
+                       pass_fds=[fd], capture_output=True, text=True, timeout=20)
+    out["seccomp"] = r.stdout
 print(json.dumps(out))
 `;
 try {
@@ -70,12 +80,15 @@ try {
         ok(a.includes(`--ro-bind-try ${home}/Music ${home}/Music`) && a.includes(`--bind-try ${home}/Notes ${home}/Notes`),
            "its declared folders, as declared");
         ok(a.includes("--unshare-all") && a.includes("--share-net") && !b.includes("--share-net"), "network only when declared");
-        ok(a.includes("--sync-fd 99") && o.fds_good.join() === "99" && o.bus_good.endsWith("/run/bus") && o.bus_plain === "",
+        ok(a.includes("--sync-fd 99") && o.fds_good[0] === 99 && !o.fds_plain.includes(99) && o.bus_good.endsWith("/run/bus") && o.bus_plain === "",
            "a filtered bus only when notifications are declared");
         ok(a.includes(`--bind ${tmp}/run/aequalyn-sandbox/good/quickshell ${tmp}/run/quickshell`),
            "its own instance list: the main shell's IPC is out of reach");
         ok(!b.includes("/.ssh") && !b.includes("hypr") && b.includes("--cap-drop ALL") && b.includes("--new-session"),
            "no keys, no Hyprland, no capabilities, no terminal to type into");
+        ok(o.seccomp === "none" || (o.seccomp.includes("plain") && o.seccomp.includes("refused")),
+           "the seccomp filter lets plain work through and refuses a new namespace: " + o.seccomp);
+        ok(a.includes("--seccomp "), "the wall carries the seccomp filter");
         ok(o.walled.join() === "true,false,false,false", "Store plugins are walled, unless turned off; built-ins and the shell are not: " + o.walled);
     }
 
