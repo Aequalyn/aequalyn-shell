@@ -104,6 +104,19 @@ In `plugin.json` (a Store plugin):
   Aequalyn's own folders are never given). Its own `~/.local/state/aequalyn/<id>/`
   is always writable. `needs` on a `key`/`screen` plugin is refused: those run in
   the shell. See `tools/watchdog/README.md`, "The wall".
+- **Split plugins** (a `screen` or `key` plugin behind a wall): name a worker in
+  `plugin.json`, `"worker": "Worker.qml"` (plus anything in a `worker/` folder). The
+  worker runs in its own walled process with its `needs`, as a background plugin does;
+  the rest is the display half, loaded in the shell and checked to only show things:
+  it imports QtQuick, Quickshell's window types, `root:/plugins/kit` and `root:/i18n`
+  only, and uses no `Process`, `FileView`, `execDetached`, network, environment,
+  `KitHost`/`KitStore`/`KitRun`, `Hyprland`, code built from text, nor a `source`
+  made while it runs. The halves talk through `KitChannel` (same `pluginId` on both):
+  the worker calls `publish(obj)` and gets `onCommand: (name, args)`; the display reads
+  `state` and calls `send(name, args)`. Checked, not walled: the worker is the wall.
+- A `screen`/`key` Store plugin that is not split runs inside the shell with full
+  access: the Store badges it **Full access** and installs or updates it only after a
+  ticked "I trust it with full access to my files and my session".
 - The Store says all of this out loud while it checks your plugin, before
   anything is installed; the Store's plugin section badges the card with
   `runs as root`.

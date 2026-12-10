@@ -268,6 +268,9 @@ rules matter most there:
 
 ### The wall
 
+(A split `screen`/`key` Store plugin -- `"worker": "Worker.qml"` -- gets the same: its
+worker runs here, walled, as unit `<id>`, while its display half stays in the shell.)
+
 A Store plugin's own process is started inside bubblewrap
 (`wallStorePlugins`, on by default; a Store plugin never runs without it --
 no `bwrap`, no start). Aequalyn's own sandboxed built-ins are trusted like the
@@ -368,9 +371,10 @@ respawned), concurrent CLI calls, and a corrupted settings file
   killed nothing watches the desktop until it is started again (the
   shell itself spawns `aequalyn-watchdog start` on every load, and
   login runs it through `aequalyn-session-start`).
-* The wall covers a Store plugin's *own process*. A `key` or `screen` Store
-  plugin runs inside the shell, with the shell's rights; the Store says so before
-  installing it. Inside the wall the Wayland socket is still there: a plugin can
+* The wall covers a Store plugin's *own process*: a background plugin, or a split
+  plugin's worker. A `key` or `screen` Store plugin that is not split runs inside the
+  shell, with the shell's rights; the Store badges it Full access and asks for a clear
+  yes before installing it. Inside the wall the Wayland socket is still there: a plugin can
   draw, and use what the compositor offers every client.
 * In-process plugins are covered by the shell's own budget and
   heartbeat, and a plugin that fails to *load* is turned off by
