@@ -104,6 +104,21 @@ In `plugin.json` (a Store plugin):
   Aequalyn's own folders are never given). Its own `~/.local/state/aequalyn/<id>/`
   is always writable. `needs` on a `key`/`screen` plugin is refused: those run in
   the shell. See `tools/watchdog/README.md`, "The wall".
+- **Boxed plugins** (the way to anything you can imagine, safely): a `background` plugin
+  runs whole behind its wall, and still shows itself anywhere a plugin belongs:
+  - *a bar widget:* `"widget": "Widget.qml", "slot": {"width": 96}`. The bar keeps a slot
+    that wide and writes where it is (and the theme's colours) to the plugin's folder; the
+    plugin's own process draws `Widget.qml` over it. The widget gets `bar` with `theme`,
+    `vertical`, `position`, `thickness` and `call(name)`. Any QML: animations, shaders,
+    canvases. A crash leaves an empty slot, never a broken bar.
+  - *a quick panel:* `KitBoxPanel { pluginId: "<id>"; implicitWidth: 320; implicitHeight: 240 }`
+    in the main file opens under the slot, on that screen, whichever edge the bar is on.
+  - *a keybind:* `aequalyn-watchdog plugin-call <id> <function>` calls a function of the
+    main file (`function toggle() { panel.toggle() }`); bind it in Control Center ->
+    Keybinds. The widget calls the same with `bar.call("toggle")`.
+  Its only Wayland connection is its gatekeeper (`aequalyn-wayland-wall`): ordinary
+  windows and bar/panel surfaces, never the overlay layer, an exclusive keyboard, a
+  surface over the whole screen, screen capture, or typing and clicking for you.
 - **Split plugins** (a `screen` or `key` plugin behind a wall): name a worker in
   `plugin.json`, `"worker": "Worker.qml"` (plus anything in a `worker/` folder). The
   worker runs in its own walled process with its `needs`, as a background plugin does;

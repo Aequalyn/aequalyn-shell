@@ -291,6 +291,14 @@ shell and keep the system access they need.
   namespaces, `ptrace` and `process_vm_*`, keyrings, `bpf`, `io_uring`, mounts,
   modules, `perf_event_open`, `userfaultfd`, and `TIOCSTI`/`TIOCLINUX`.
 
+* **Display:** its own Wayland gatekeeper (`aequalyn-wayland-wall`, core), never the
+  compositor's socket; no gatekeeper, no start. It offers only what the compositor
+  offers sandboxed apps (security-context-v1; a fixed allow list where there is none),
+  never shortcut inhibiting, plus layer shell held to rules: top layer at most, no
+  exclusive keyboard, never stretched both ways, never reserving space. A boxed
+  widget's surface sits over its bar slot (`slots.json`, written by the bar);
+  `aequalyn-watchdog plugin-call <id> <fn>` reaches its main file for keybinds.
+
 What it declares in `plugin.json` is let through, and nothing more:
 
 ```json
