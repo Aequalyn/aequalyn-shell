@@ -193,3 +193,25 @@ A password manager	Un manager de parole	Een wachtwoordbeheerder	Un gestionnaire 
 Team chat	Chat de echipă	Teamchat	Discussion d'équipe	Chat de equipo
 Video meetings	Întâlniri video	Videovergaderingen	Réunions vidéo	Reuniones por vídeo
 Build and test APIs	Construiește și testează API-uri	API's bouwen en testen	Concevoir et tester des API	Crear y probar API
+Before you install %1	Înainte să instalezi %1	Voordat je %1 installeert	Avant d'installer %1	Antes de instalar %1
+What it can do, read from its code:	Ce poate face, citit din codul lui:	Wat het kan, gelezen uit de code:	Ce qu'il peut faire, lu dans son code :	Lo que puede hacer, leído de su código:
+It cannot be installed:	Nu poate fi instalat:	Het kan niet worden geïnstalleerd:	Il ne peut pas être installé :	No se puede instalar:
+Reading what it can do…	Se citește ce poate face…	Lezen wat het kan…	Lecture de ce qu'il peut faire…	Leyendo lo que puede hacer…
+The plugin could not be read.	Pluginul nu a putut fi citit.	De plug-in kon niet worden gelezen.	Le plugin n'a pas pu être lu.	No se pudo leer el complemento.
+Runs in its own process	Rulează în propriul proces	Draait in een eigen proces	S'exécute dans son propre processus	Se ejecuta en su propio proceso
+Runs inside the shell	Rulează în interiorul shell-ului	Draait binnen de shell	S'exécute dans le shell	Se ejecuta dentro del shell
+Reads or changes your files	Citește sau modifică fișierele tale	Leest of wijzigt je bestanden	Lit ou modifie vos fichiers	Lee o cambia tus archivos
+Starts programs	Pornește programe	Start programma's	Lance des programmes	Inicia programas
+Starts programs it picks while running, not only fixed ones	Pornește programe alese în timp ce rulează, nu doar unele fixe	Start programma's die het tijdens het draaien kiest, niet alleen vaste	Lance des programmes choisis pendant qu'il tourne, pas seulement des programmes fixes	Inicia programas que elige mientras se ejecuta, no solo unos fijos
+Uses the internet	Folosește internetul	Gebruikt het internet	Utilise Internet	Usa internet
+Uses your saved logins (GitHub, GitLab, keyring, SSH keys)	Folosește autentificările tale salvate (GitHub, GitLab, keyring, chei SSH)	Gebruikt je opgeslagen aanmeldingen (GitHub, GitLab, sleutelbos, SSH-sleutels)	Utilise vos connexions enregistrées (GitHub, GitLab, trousseau, clés SSH)	Usa tus inicios de sesión guardados (GitHub, GitLab, llavero, claves SSH)
+Talks to servers on this computer	Comunică cu servere de pe acest calculator	Praat met servers op deze computer	Communique avec des serveurs sur cet ordinateur	Se comunica con servidores de este ordenador
+Builds code from text while running	Construiește cod din text în timp ce rulează	Bouwt code uit tekst tijdens het draaien	Construit du code à partir de texte pendant qu'il tourne	Construye código a partir de texto mientras se ejecuta
+Reads or changes the clipboard	Citește sau modifică clipboard-ul	Leest of wijzigt het klembord	Lit ou modifie le presse-papiers	Lee o cambia el portapapeles
+Takes screenshots or records the screen	Face capturi sau înregistrează ecranul	Maakt schermafbeeldingen of neemt het scherm op	Fait des captures ou enregistre l'écran	Hace capturas o graba la pantalla
+Types or clicks for you	Tastează sau dă clic în locul tău	Typt of klikt voor je	Tape ou clique à votre place	Escribe o hace clic por ti
+Builds words out of tiny pieces, a way to hide what it does from this list	Construiește cuvinte din bucăți mici, un mod de a ascunde ce face de această listă	Bouwt woorden uit kleine stukjes, een manier om voor deze lijst te verbergen wat het doet	Construit des mots à partir de petits morceaux, une façon de cacher ce qu'il fait à cette liste	Construye palabras con trocitos, una forma de ocultar lo que hace a esta lista
+Controls windows and the desktop	Controlează ferestrele și desktopul	Bestuurt vensters en het bureaublad	Contrôle les fenêtres et le bureau	Controla las ventanas y el escritorio
+Nothing more than show itself	Nimic mai mult decât să se afișeze	Niets meer dan zichzelf tonen	Rien de plus que s'afficher	Nada más que mostrarse
+Asks for root, each time through the approval window: %1	Cere root, de fiecare dată prin fereastra de aprobare: %1	Vraagt om root, telkens via het goedkeuringsvenster: %1	Demande root, à chaque fois via la fenêtre d'approbation : %1	Pide root, cada vez a través de la ventana de aprobación: %1
+Like every plugin, it runs as you: it can do anything you can, whatever this list says. Install only what you trust.	Ca orice plugin, rulează ca tine: poate face orice poți face tu, indiferent ce spune această listă. Instalează doar ceea ce îți inspiră încredere.	Zoals elke plug-in draait het als jou: het kan alles wat jij kunt, wat deze lijst ook zegt. Installeer alleen wat je vertrouwt.	Comme tout plugin, il s'exécute en votre nom : il peut faire tout ce que vous pouvez faire, quoi que dise cette liste. N'installez que ce en quoi vous avez confiance.	Como todo complemento, se ejecuta como tú: puede hacer todo lo que tú puedes, diga lo que diga esta lista. Instala solo lo que te dé confianza.
