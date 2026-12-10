@@ -733,6 +733,17 @@ Scope {
         hidden: "Builds words out of tiny pieces, a way to hide what it does from this list",
         windows: "Controls windows and the desktop"
     })
+    // a walled plugin's declared needs (aequalyn-store powers), as lines to show
+    readonly property var askWall: root.askPowers && root.askPowers.runs === "own" ? (root.askPowers.needs || null) : null
+    readonly property var askWallLines: {
+        const w = root.askWall;
+        if (!w) return [];
+        const out = [Tr.maybe(w.network ? "The internet" : "No internet")];
+        if (w.notify) out.push(Tr.maybe("Notifications"));
+        for (const f of (w.files || [])) out.push(Tr.t(f.write ? "%1, to read and change" : "%1, to read", [f.path]));
+        if (!(w.files || []).length) out.push(Tr.maybe("None of your files, only its own folder"));
+        return out;
+    }
     function askPlugin(name, installArgs, powersArgs) {
         if (root.busy) return;
         if (powersProc.running) powersProc.running = false;
@@ -5376,7 +5387,7 @@ Scope {
                             spacing: 6
                             Text {
                                 text: "\u{F0493}  " + Tr.maybe(root.askPowers && root.askPowers.runs === "own"
-                                                              ? "Runs in its own process" : "Runs inside the shell")
+                                                              ? "Runs in its own process, behind a wall" : "Runs inside the shell")
                                 color: root.theme.textPrimary
                                 font.family: root.sans; font.pixelSize: 12
                                 wrapMode: Text.Wrap
@@ -5400,6 +5411,26 @@ Scope {
                                 color: root.theme.textPrimary
                                 font.family: root.sans; font.pixelSize: 12
                                 Layout.fillWidth: true
+                            }
+                            // a walled plugin: what its own process can reach, and nothing else
+                            Text {
+                                visible: root.askWall !== null
+                                Layout.topMargin: 6
+                                text: Tr.maybe("What its wall lets through:")
+                                color: root.theme.textSecondary
+                                font.family: root.sans; font.pixelSize: 12
+                                Layout.fillWidth: true
+                            }
+                            Repeater {
+                                model: root.askWall ? root.askWallLines : []
+                                delegate: Text {
+                                    required property var modelData
+                                    text: "\u{F0E1E}  " + modelData
+                                    color: root.theme.textPrimary
+                                    font.family: root.sans; font.pixelSize: 12
+                                    wrapMode: Text.Wrap
+                                    Layout.fillWidth: true
+                                }
                             }
                             Text {
                                 visible: root.askPowers !== null && root.askPowers.root.length > 0
@@ -5425,7 +5456,9 @@ Scope {
                             id: warnText
                             anchors.fill: parent
                             anchors.margins: 10
-                            text: Tr.maybe("Like every plugin, it runs as you: it can do anything you can, whatever this list says. Install only what you trust.")
+                            text: Tr.maybe(root.askWall !== null
+                                           ? "Its wall holds it to what is listed above, whatever its code tries. Install only what you trust."
+                                           : "Like every plugin, it runs as you: it can do anything you can, whatever this list says. Install only what you trust.")
                             color: root.theme.textPrimary
                             font.family: root.sans; font.pixelSize: 12
                             wrapMode: Text.Wrap
