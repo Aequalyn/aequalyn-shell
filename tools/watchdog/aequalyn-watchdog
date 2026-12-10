@@ -325,6 +325,7 @@ DEFAULTS = {
                                 # shared Qt pages count per process), so the
                                 # budget must sit well above that
     "pluginRamMbById": {},      # {"<id>": MB, ...}
+    "boxedRamMb": 512,          # a plugin with a boxed bar widget (a whole interface, in its wall)
     "heartbeatSeconds": 20,     # ping every plugin/shell this often
     "heartbeatGraceSeconds": 20, # a fresh process may be slow to answer
     "heartbeatTimeoutSeconds": 6,
@@ -1333,7 +1334,12 @@ class Supervisor:
         if unit.kind == "shell":
             return int(self.conf["shellRamMb"])
         by_id = self.conf.get("pluginRamMbById", {})
-        return int(by_id.get(unit.name, self.conf["pluginRamMb"]))
+        if unit.name in by_id:
+            return int(by_id[unit.name])
+        # a plugin that draws a widget and its panel runs a whole interface, not a bare host
+        if unit.kind == "plugin" and store_widget(unit.name):
+            return max(int(self.conf["pluginRamMb"]), int(self.conf.get("boxedRamMb", 512)))
+        return int(self.conf["pluginRamMb"])
 
     def failures_in_window(self, name: str) -> int:
         dq = self.failures.setdefault(name, deque())
