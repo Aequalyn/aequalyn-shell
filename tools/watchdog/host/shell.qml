@@ -51,6 +51,14 @@ ShellRoot {
     // (slots.json). One surface per slot: top layer, no keyboard, reserving nothing,
     // held there by the plugin's Wayland gatekeeper whatever the widget's code asks.
     readonly property string widgetSource: Quickshell.env("AEQUALYN_PLUGIN_WIDGET") || ""
+    // a function of the plugin's main file, by name: what a keybind (aequalyn-watchdog
+    // plugin-call) and the plugin's own widget use to open its panel or act
+    function callEntry(name) {
+        const it = loader.item
+        if (!/^[A-Za-z][A-Za-z0-9_]{0,40}$/.test(String(name))) return "not a function name"
+        if (!it || typeof it[name] !== "function") return "no function " + name
+        try { it[name](); return "ok" } catch (e) { return "failed: " + e }
+    }
     property var box: ({ slots: [] })
     FileView {
         path: host.widgetSource !== "" && host.pluginId !== ""
@@ -98,7 +106,7 @@ ShellRoot {
                 // the widget gets what a bar widget gets: the colours and which way the bar runs
                 Component.onCompleted: setSource(host.widgetSource, { bar: {
                     theme: host.box.theme || {}, vertical: !!host.box.vertical, position: boxWin.edge,
-                    thickness: host.box.thickness || 0, boxed: true } })
+                    thickness: host.box.thickness || 0, boxed: true, call: name => host.callEntry(name) } })
                 onStatusChanged: if (status === Loader.Error) console.error("sandbox: boxed widget failed to load:", host.pluginId)
             }
         }
@@ -139,6 +147,9 @@ ShellRoot {
             store.set(key, v)
             return "ok"
         }
+
+        // a keybind's call (aequalyn-watchdog plugin-call <id> <function>)
+        function call(name: string): string { return host.callEntry(name) }
 
         // a clean stop, when the plugin is being turned off
         function stop(): string { Qt.quit(); return "ok" }

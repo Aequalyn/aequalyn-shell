@@ -2794,6 +2794,30 @@ def cmd_stop(args) -> int:
     return 0 if out.get("ok") else 1
 
 
+def cmd_plugin_call(args) -> int:
+    """Call a function of a sandboxed plugin's main file (a keybind's command). A walled
+    plugin is reached through its own instance list, the way its heartbeat is."""
+    pid, fn = args.id, args.function
+    if not re.fullmatch(r"[a-z][a-z0-9-]{1,39}", pid) or not re.fullmatch(r"[A-Za-z][A-Za-z0-9_]{0,40}", fn):
+        print("not a plugin id or function name", file=sys.stderr)
+        return 2
+    host = HOSTS_DIR / pid
+    priv = wall_private(pid) / "quickshell"
+    env = dict(os.environ)
+    env.pop("QS_CONFIG_PATH", None)
+    call = [QS_BIN, "ipc", "--path", str(host), "call", "sandbox", "call", fn]
+    argv = ([BWRAP or "bwrap", "--dev-bind", "/", "/", "--bind", str(priv), str(RUNTIME / "quickshell"),
+             "--die-with-parent"] + call) if priv.is_dir() else call
+    try:
+        r = subprocess.run(argv, capture_output=True, text=True, timeout=8, env=env)
+    except (OSError, subprocess.SubprocessError) as e:
+        print(f"could not reach {pid}: {e}", file=sys.stderr)
+        return 1
+    out = (r.stdout or r.stderr).strip()
+    print(out)
+    return 0 if r.returncode == 0 and out == "ok" else 1
+
+
 def cmd_status(args) -> int:
     if not daemon_alive():
         print("aequalyn-watchdog is not running (start it: aequalyn-watchdog start)")
@@ -3013,6 +3037,10 @@ def main() -> int:
     p.add_argument("--kill", action="store_true", help="also stop the supervised processes")
     p.set_defaults(fn=cmd_stop)
 
+    p = sub.add_parser("plugin-call", help="call a function of a sandboxed plugin (for keybinds)")
+    p.add_argument("id")
+    p.add_argument("function")
+    p.set_defaults(fn=cmd_plugin_call)
     p = sub.add_parser("status", help="shell + sandboxed plugin state")
     p.add_argument("--json", action="store_true", help="machine-readable")
     p.set_defaults(fn=cmd_status)
