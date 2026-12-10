@@ -337,6 +337,7 @@ DEFAULTS = {
     "backoffMaxSeconds": 30,    # cap for the 2s, 4s, 8s... restart delay
     "forceSandbox": [],         # ids to sandbox even when not marked
     "noSandbox": [],            # ids to never sandbox (wins over everything)
+    "wallStorePlugins": True,   # a Store plugin's own process runs behind bubblewrap
     "escalationTimeoutSeconds": 120,   # how long the approval window waits
     "escalationCommandTimeoutSeconds": 300,  # how long a sanctioned root command may run
 }
@@ -533,15 +534,19 @@ def proc_session(pid: int) -> int | None:
     except (OSError, ValueError, IndexError):
         return None
 
-def tree_processes(pid: int, cap: int = 512, root_session: int | None = None) -> list[tuple[int, list[str]]]:
+def tree_processes(pid: int, cap: int = 512, root_session: int | None = None,
+                   all_sessions: bool = False) -> list[tuple[int, list[str]]]:
     """The pid and argv of a process and every descendant (a plugin's
     `sh -c` helpers included). Reads /proc only; nothing is spawned.
 
     When root_session is given, only processes in that session are returned:
     a child that called setsid() (a detached terminal -- the user's own
     console) and its whole subtree are pruned, because they stepped out of
-    the supervised tree by design. None means "no filter" (back-compat)."""
-    if root_session is None:
+    the supervised tree by design. all_sessions keeps the whole tree (a walled
+    plugin starts its own session: everything in it is the plugin's)."""
+    if all_sessions:
+        root_session = None
+    elif root_session is None:
         root_session = proc_session(pid)
     out: list[tuple[int, list[str]]] = []
     seen: set[int] = set()
@@ -786,15 +791,167 @@ def ensure_host_dir(plugin_id: str) -> Path:
     return d
 
 
+# ------------------------------------------------------------- the wall ----
+# A Store plugin's own process runs behind bubblewrap: an empty home with only
+# its own folders, its own process numbers, no network, no D-Bus, no Hyprland
+# socket and none of the main shell's IPC -- unless its plugin.json declares a
+# need ("needs": {"network": true, "notify": true, "files": ["~/Music:read"]}).
+# Aequalyn's own sandboxed built-ins are trusted like the shell: their process
+# of their own is there for crashes, and they keep the system access they need.
+
+BWRAP = shutil.which("bwrap")
+DBUS_PROXY = shutil.which("xdg-dbus-proxy")
+WALL_DIR = RUNTIME / "aequalyn-sandbox"
+STATE_HOME = Path(os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local" / "state")))
+# never handed to a plugin, whatever it declares: keys, logins, browsers, and what
+# would let it change Aequalyn, the session or its own wall
+HOME_NEVER = (".ssh", ".gnupg", ".pki", ".password-store", ".local/share/keyrings", ".aws", ".kube",
+              ".docker", ".netrc", ".mozilla", ".config/google-chrome", ".config/chromium",
+              ".config/BraveSoftware", ".config/vivaldi", ".config/microsoft-edge", ".librewolf",
+              ".config/aequalyn", ".config/quickshell", ".config/quickshell-niri", ".config/quickshell-labwc",
+              ".local/share/aequalyn", ".local/state", ".config/hypr", ".config/niri", ".config/labwc",
+              ".config/systemd", ".config/autostart", ".config/environment.d", ".local/bin", ".config/gh",
+              ".config/glab-cli", ".bashrc", ".bash_profile", ".profile", ".zshrc", ".zprofile", ".config/fish")
+WALL_ENV_KEYS = {"HOME", "USER", "LOGNAME", "PATH", "LANG", "LANGUAGE", "TZ", "XDG_RUNTIME_DIR",
+                 "XDG_SESSION_TYPE", "XDG_CURRENT_DESKTOP", "XDG_SESSION_DESKTOP", "XDG_CONFIG_HOME",
+                 "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "XDG_DATA_DIRS", "XDG_CONFIG_DIRS",
+                 "WAYLAND_DISPLAY", "LD_LIBRARY_PATH"}
+WALL_ENV_PREFIXES = ("QT_", "QS_", "AEQUALYN_", "LC_", "XCURSOR_", "XKB_")
+
+
+def store_needs(pid: str) -> dict:
+    """What a Store plugin declares it needs: {"network", "notify", "files": [(Path, write)]}.
+    A file need is a folder or file under the home, never one of HOME_NEVER."""
+    d = read_json(STORE_DIR / pid / "plugin.json", None)
+    raw = d.get("needs") if isinstance(d, dict) else None
+    raw = raw if isinstance(raw, dict) else {}
+    home = Path.home()
+    files = []
+    for item in raw.get("files", []) if isinstance(raw.get("files"), list) else []:
+        m = re.match(r"^~/([^:]+?)(?::(read|write))?$", str(item))
+        if not m:
+            log(f"{pid}: file need {item!r} ignored (it must be ~/path, ~/path:read or ~/path:write)")
+            continue
+        path = Path(os.path.normpath(home / m.group(1)))
+        rel = path.relative_to(home).as_posix() if path.is_relative_to(home) else ""
+        if not rel or rel == "." or rel.startswith("..") or any(rel == n or rel.startswith(n + "/") or n.startswith(rel + "/")
+                                                                  for n in HOME_NEVER):
+            log(f"{pid}: file need {item!r} refused (outside the home, or a place no plugin is given)")
+            continue
+        files.append((path, m.group(2) == "write"))
+    return {"network": raw.get("network") is True, "notify": raw.get("notify") is True, "files": files[:16]}
+
+
+def walled(unit: "Unit", conf: dict) -> bool:
+    return (unit.kind == "plugin" and conf.get("wallStorePlugins", True) is not False
+            and (STORE_DIR / unit.name / "plugin.json").is_file())
+
+
+def wall_env(env: dict) -> dict:
+    """Only what a desktop program needs: tokens and agents in the session's environment stay out."""
+    out = {k: v for k, v in env.items() if k in WALL_ENV_KEYS or k.startswith(WALL_ENV_PREFIXES)}
+    out["PATH"] = "/usr/local/bin:/usr/bin"
+    return out
+
+
+def wall_private(unit_name: str) -> Path:
+    """The host's own runtime folder: its Quickshell instance list, and its D-Bus proxy."""
+    return WALL_DIR / unit_name
+
+
+def start_bus_proxy(unit_name: str, addr: str, logf) -> int | None:
+    """A session bus that lets through notifications only. Returns the fd that keeps it
+    alive (bwrap holds it while the sandbox runs), or None when there is no bus or proxy."""
+    if not DBUS_PROXY or not addr:
+        return None
+    sock = wall_private(unit_name) / "bus"
+    try:
+        sock.unlink()
+    except OSError:
+        pass
+    r, w = os.pipe()
+    try:
+        subprocess.Popen([DBUS_PROXY, f"--fd={w}", addr, str(sock), "--filter",
+                          "--talk=org.freedesktop.Notifications"],
+                         pass_fds=[w], stdout=logf, stderr=subprocess.STDOUT, start_new_session=True)
+    except OSError as e:
+        os.close(r)
+        os.close(w)
+        log(f"{unit_name}: the notification proxy could not start: {e}")
+        return None
+    os.close(w)
+    ready, _, _ = select.select([r], [], [], 5)
+    if not ready or os.read(r, 1) != b"x":
+        os.close(r)
+        log(f"{unit_name}: the notification proxy did not come up")
+        return None
+    return r
+
+
+def wall_args(unit_name: str, host: Path, env: dict, bus_addr: str, logf) -> tuple[list[str], list[int]]:
+    """bwrap's arguments around `qs -n -p host`, and the fds it must be handed."""
+    needs = store_needs(unit_name)
+    home, rt = Path.home(), Path(env.get("XDG_RUNTIME_DIR") or RUNTIME)
+    private = wall_private(unit_name)
+    shutil.rmtree(private / "quickshell", ignore_errors=True)
+    (private / "quickshell").mkdir(parents=True, exist_ok=True, mode=0o700)
+    own_state = STATE_HOME / "aequalyn" / unit_name
+    own_state.mkdir(parents=True, exist_ok=True)
+    a = ["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/bin", "/sbin",
+         "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib", "/lib64", "--ro-bind", "/etc", "/etc",
+         "--ro-bind", "/sys", "/sys", "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp",
+         "--ro-bind-try", "/var/cache/fontconfig", "/var/cache/fontconfig",
+         "--ro-bind-try", "/var/lib/dbus/machine-id", "/var/lib/dbus/machine-id"]
+    for dev in ("/dev/dri", "/dev/nvidiactl", "/dev/nvidia0", "/dev/nvidia-modeset", "/dev/nvidia-uvm"):
+        a += ["--dev-bind-try", dev, dev]
+    # the home: empty, with what drawing needs, read-only, and the plugin's own folders
+    a += ["--tmpfs", str(home)]
+    for p in (CONFIG_DIR, host, STORE_DIR / unit_name, home / ".config" / "aequalyn",
+              home / ".cache" / "aequalyn", home / ".local" / "share" / "fonts", home / ".fonts",
+              home / ".local" / "share" / "icons", home / ".icons", home / ".config" / "fontconfig",
+              home / ".config" / "qt6ct", home / ".config" / "gtk-3.0", home / ".config" / "gtk-4.0"):
+        a += ["--ro-bind-try", str(p.resolve()), str(p)]
+    a += ["--bind", str(own_state), str(own_state)]
+    for path, write in needs["files"]:
+        a += ["--bind-try" if write else "--ro-bind-try", str(path), str(path)]
+    # the runtime folder: the display, the watchdog (plugins may only ask it for root),
+    # and an instance list of its own, so the main shell's IPC is out of reach
+    disp = env.get("WAYLAND_DISPLAY") or "wayland-0"
+    a += ["--tmpfs", str(rt), "--ro-bind", str(rt / disp), str(rt / disp),
+          "--ro-bind-try", str(SOCK_PATH), str(SOCK_PATH),
+          "--bind", str(private / "quickshell"), str(rt / "quickshell")]
+    fds = []
+    keep = start_bus_proxy(unit_name, bus_addr, logf) if needs["notify"] else None
+    if keep is not None:
+        a += ["--ro-bind", str(private / "bus"), str(rt / "bus"), "--sync-fd", str(keep)]
+        env["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path={rt / 'bus'}"
+        fds.append(keep)
+    a += ["--unshare-all", "--die-with-parent", "--new-session", "--cap-drop", "ALL"]
+    if needs["network"]:
+        a += ["--share-net", "--ro-bind-try", "/run/systemd/resolve", "/run/systemd/resolve"]
+    return [BWRAP] + a + ["--"], fds
+
+
+def descendants(pid: int) -> list[int]:
+    out, stack = [], [pid]
+    while stack:
+        for c in children_of(stack.pop()):
+            out.append(c)
+            stack.append(c)
+    return out
+
+
 # ----------------------------------------------------------------- ram -----
 
-def tree_rss_kb(pid: int, root_session: int | None = None) -> int:
+def tree_rss_kb(pid: int, root_session: int | None = None, all_sessions: bool = False) -> int:
     """RSS of a process and all its descendants, in KB (a plugin's `sh -c`
     helpers count against it). Reads /proc only; nothing is spawned.
 
     Detached consoles (setsid) are pruned when root_session is given, so a
     terminal the user opened does not count against the shell's budget."""
-    if root_session is None:
+    if all_sessions:
+        root_session = None
+    elif root_session is None:
         root_session = proc_session(pid)
     total, seen, stack = 0, set(), [pid]
     while stack:
@@ -983,6 +1140,7 @@ class Unit:
     last_error: str = ""
     stopping: bool = False          # a stop we asked for: not a failure
     disabled_reason: str = ""
+    walled: bool = False            # this start runs behind bubblewrap (a Store plugin)
     planned: bool = False           # starting because of a planned restart
                                    # (restart-all, what an update calls):
                                    # demos that ask on enable stay quiet
@@ -1245,20 +1403,34 @@ class Supervisor:
                     # the plugin starts, but nothing user-facing asked for it
                     env["AEQUALYN_PLUGIN_PLANNED"] = "1"
             env["QS_NO_RELOAD_POPUP"] = "1"
+            fds: list[int] = []
+            unit.walled = walled(unit, self.conf)
+            if unit.walled:
+                if not BWRAP:
+                    raise OSError("bubblewrap (bwrap) is missing: a Store plugin never runs without its wall")
+                bus_addr = env.get("DBUS_SESSION_BUS_ADDRESS", "")
+                env = wall_env(env)
+                env["AEQUALYN_PLUGIN_WALLED"] = "1"
+                wall, fds = wall_args(unit.name, host, env, bus_addr, logf)
+                args = wall + args
             # children always start from $HOME, whatever directory the daemon
             # itself was started from: an update replaces the config folder
             # (rm -rf + mv), and a child spawned with a cwd inside it is born
             # with a deleted working directory -- half-broken, in ways a
             # heartbeat cannot see
-            unit.popen = subprocess.Popen(args, stdout=logf, stderr=subprocess.STDOUT, env=env,
-                                          cwd=str(Path.home()), umask=CHILD_UMASK)
+            try:
+                unit.popen = subprocess.Popen(args, stdout=logf, stderr=subprocess.STDOUT, env=env,
+                                              cwd=str(Path.home()), umask=CHILD_UMASK, pass_fds=fds)
+            finally:
+                for fd in fds:          # bwrap holds them now: the proxy lives as long as it
+                    os.close(fd)
             unit.pid = 0
             unit.started_at = time.time()
             unit.ever_started = True
             unit.stopping = False
             unit.planned = False      # the env was set for this start only
             unit.hb_misses = unit.ram_over = 0
-            log(f"started {unit.name} (pid {unit.popen.pid})")
+            log(f"started {unit.name} (pid {unit.popen.pid}){' behind its wall' if unit.walled else ''}")
         except OSError as e:
             log(f"could not start {unit.name}: {e}")
             self.record_failure(unit, "start-failed", str(e))
@@ -1272,6 +1444,16 @@ class Supervisor:
         unit.stopping = True
         pid = unit.current_pid
         log(f"stopping {unit.name} (pid {pid}){': ' + reason if reason else ''}")
+        if unit.walled:
+            # bwrap ends its sandbox at once: the plugin inside is asked first
+            for child in reversed(descendants(pid)):
+                try:
+                    os.kill(child, signal.SIGTERM)
+                except OSError:
+                    pass
+            deadline = time.time() + 3
+            while time.time() < deadline and any(proc_alive(c) for c in descendants(pid)):
+                time.sleep(0.1)
         try:
             os.kill(pid, signal.SIGTERM)
         except OSError:
@@ -1349,7 +1531,9 @@ class Supervisor:
             pid = unit.current_pid
             if not pid:
                 continue
-            unit.ram_kb = tree_rss_kb(pid, proc_session(pid))
+            # a walled plugin starts its own session (bwrap --new-session): all of it counts,
+            # nothing in there can be a terminal the user opened
+            unit.ram_kb = tree_rss_kb(pid, proc_session(pid), all_sessions=unit.walled)
             budget = self.budget_mb(unit) * 1024
             if unit.ram_kb > budget:
                 unit.ram_over += 1
@@ -1384,6 +1568,13 @@ class Supervisor:
                 # config, so a bare `qs ipc call` would ping nothing.
                 if unit.kind == "shell":
                     args = [QS_BIN, "ipc", "--pid", str(pid), "call", "watchdog", "ping"]
+                elif unit.walled:
+                    # its instance list is its own: seen the way it sees it, and its
+                    # pid there is not this one
+                    priv = wall_private(unit.name) / "quickshell"
+                    args = [BWRAP or "bwrap", "--dev-bind", "/", "/", "--bind", str(priv), str(RUNTIME / "quickshell"),
+                            "--die-with-parent", QS_BIN, "ipc", "--path", str(HOSTS_DIR / unit.name),
+                            "call", "sandbox", "ping"]
                 else:
                     args = [QS_BIN, "ipc", "--pid", str(pid), "call", "sandbox", "ping"]
                 # Instance selection via --pid excludes config selection; a
@@ -1976,7 +2167,7 @@ class Supervisor:
             pid = unit.current_pid
             if not pid:
                 continue
-            for epid, eargv in tree_processes(pid, root_session=proc_session(pid)):
+            for epid, eargv in tree_processes(pid, root_session=proc_session(pid), all_sessions=unit.walled):
                 if not looks_like_escalation(eargv):
                     continue
                 cmd = " ".join(eargv)[:300]

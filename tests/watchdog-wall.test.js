@@ -1,0 +1,96 @@
+// node tests/watchdog-wall.test.js -- a Store plugin's process runs behind its wall (bubblewrap)
+const fs = require("fs"), os = require("os"), path = require("path"), cp = require("child_process");
+const wd = path.join(__dirname, "../tools/watchdog/aequalyn-watchdog");
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "aqwall"));
+let fails = 0;
+const ok = (c, what) => { if (!c) { fails++; console.log("FAIL", what); } };
+const home = tmp + "/home", store = home + "/.local/share/aequalyn/plugins";
+for (const d of ["run", "home/.config/quickshell", "home/.config/aequalyn", store + "/good", store + "/greedy", store + "/plain"])
+    fs.mkdirSync(d.startsWith("/") ? d : path.join(tmp, d), { recursive: true });
+const manifest = needs => JSON.stringify({ id: "x", label: "x", version: "1", entry: "Main.qml", group: "background", needs });
+fs.writeFileSync(store + "/good/plugin.json", manifest({ network: true, notify: true, files: ["~/Music:read", "~/Notes:write"] }));
+fs.writeFileSync(store + "/greedy/plugin.json", manifest({ network: "yes", files: ["~/.ssh:read", "~/.config:read", "/etc:read",
+    "~/../other:read", "~/.config/aequalyn/watchdog.json:write", "~/.local/bin:write", "~:read", "~/ok"] }));
+fs.writeFileSync(store + "/plain/plugin.json", manifest(undefined));
+
+// the watchdog is a script: load it as a module, with this home, and ask it
+const py = `
+import importlib.machinery, importlib.util, json, sys
+loader = importlib.machinery.SourceFileLoader("wd", ${JSON.stringify(wd)})
+spec = importlib.util.spec_from_loader("wd", loader)
+wd = importlib.util.module_from_spec(spec)
+sys.modules["wd"] = wd
+loader.exec_module(wd)
+wd.log = lambda m: None
+wd.BWRAP = "/usr/bin/bwrap"
+wd.start_bus_proxy = lambda name, addr, logf: (99 if addr else None)
+out = {}
+for pid in ("good", "greedy", "plain"):
+    n = wd.store_needs(pid)
+    out[pid] = {"network": n["network"], "notify": n["notify"], "files": [[str(p), w] for p, w in n["files"]]}
+env = {"HOME": ${JSON.stringify(home)}, "PATH": "/x", "GITHUB_TOKEN": "t", "SSH_AUTH_SOCK": "/s", "DISPLAY": ":0",
+       "HYPRLAND_INSTANCE_SIGNATURE": "h", "QT_SCALE_FACTOR": "1", "WAYLAND_DISPLAY": "wayland-1",
+       "XDG_RUNTIME_DIR": ${JSON.stringify(tmp + "/run")}, "DBUS_SESSION_BUS_ADDRESS": "unix:path=/b"}
+out["env"] = sorted(wd.wall_env(env))
+for pid, bus in (("good", "unix:path=/b"), ("plain", "unix:path=/b")):
+    e = wd.wall_env(env)
+    args, fds = wd.wall_args(pid, wd.HOSTS_DIR / pid, e, bus, None)
+    out["args_" + pid] = args
+    out["fds_" + pid] = fds
+    out["bus_" + pid] = e.get("DBUS_SESSION_BUS_ADDRESS", "")
+class U: pass
+u = U(); u.kind = "plugin"; u.name = "good"
+out["walled"] = [wd.walled(u, {}), wd.walled(u, {"wallStorePlugins": False})]
+u.name = "nightLight"; out["walled"].append(wd.walled(u, {}))
+u.kind = "shell"; u.name = "good"; out["walled"].append(wd.walled(u, {}))
+print(json.dumps(out))
+`;
+try {
+    const r = cp.spawnSync("python3", ["-c", py], { encoding: "utf8", timeout: 60000,
+        env: { PATH: process.env.PATH, HOME: home, XDG_RUNTIME_DIR: tmp + "/run", XDG_STATE_HOME: home + "/.local/state",
+               XDG_CONFIG_HOME: home + "/.config", XDG_DATA_HOME: home + "/.local/share" } });
+    let o = {};
+    try { o = JSON.parse(r.stdout); } catch (e) { ok(false, "the watchdog answers: " + (r.stderr || "").slice(-400)); }
+    if (o.good) {
+        ok(o.good.network && o.good.notify, "declared network and notifications are kept");
+        ok(JSON.stringify(o.good.files) === JSON.stringify([[home + "/Music", false], [home + "/Notes", true]]),
+           "declared folders, read or write: " + JSON.stringify(o.good.files));
+        ok(!o.greedy.network, "only true is a yes");
+        ok(o.greedy.files.length === 1 && o.greedy.files[0][0] === home + "/ok" && o.greedy.files[0][1] === false,
+           "keys, a folder holding them, outside the home, Aequalyn's own and the whole home are never given: " + JSON.stringify(o.greedy.files));
+        ok(!o.plain.network && !o.plain.notify && o.plain.files.length === 0, "nothing declared, nothing given");
+        ok(JSON.stringify(o.env) === JSON.stringify(["HOME", "PATH", "QT_SCALE_FACTOR", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR"]),
+           "tokens, agents, X11, Hyprland and the real bus stay out: " + o.env);
+        const a = o.args_good.join(" "), b = o.args_plain.join(" ");
+        ok(o.args_good[0] === "/usr/bin/bwrap" && o.args_good[o.args_good.length - 1] === "--", "bwrap first, the host after --");
+        ok(a.includes("--tmpfs " + home + " ") && a.indexOf("--tmpfs " + home + " ") < a.indexOf(store + "/good"),
+           "an empty home, its own folders put back on it");
+        ok(a.includes(`--ro-bind-try ${store}/good ${store}/good`) && a.includes(`--bind ${home}/.local/state/aequalyn/good`),
+           "its code read-only, its storage writable");
+        ok(a.includes(`--ro-bind-try ${home}/Music ${home}/Music`) && a.includes(`--bind-try ${home}/Notes ${home}/Notes`),
+           "its declared folders, as declared");
+        ok(a.includes("--unshare-all") && a.includes("--share-net") && !b.includes("--share-net"), "network only when declared");
+        ok(a.includes("--sync-fd 99") && o.fds_good.join() === "99" && o.bus_good.endsWith("/run/bus") && o.bus_plain === "",
+           "a filtered bus only when notifications are declared");
+        ok(a.includes(`--bind ${tmp}/run/aequalyn-sandbox/good/quickshell ${tmp}/run/quickshell`),
+           "its own instance list: the main shell's IPC is out of reach");
+        ok(!b.includes("/.ssh") && !b.includes("hypr") && b.includes("--cap-drop ALL") && b.includes("--new-session"),
+           "no keys, no Hyprland, no capabilities, no terminal to type into");
+        ok(o.walled.join() === "true,false,false,false", "Store plugins are walled, unless turned off; built-ins and the shell are not: " + o.walled);
+    }
+
+    // and for real, when bubblewrap is here: a walled process sees none of the home
+    if (fs.existsSync("/usr/bin/bwrap")) {
+        fs.mkdirSync(home + "/.ssh", { recursive: true });
+        fs.writeFileSync(home + "/.ssh/id_test", "secret");
+        const r2 = cp.spawnSync("bwrap", ["--ro-bind", "/usr", "/usr", "--symlink", "usr/bin", "/bin", "--symlink", "usr/lib", "/lib",
+            "--symlink", "usr/lib", "/lib64", "--proc", "/proc", "--dev", "/dev", "--tmpfs", home, "--unshare-all", "--new-session",
+            "--die-with-parent", "--cap-drop", "ALL", "--", "sh", "-c", `cat ${home}/.ssh/id_test 2>/dev/null || echo hidden`],
+            { encoding: "utf8", timeout: 20000 });
+        ok(r2.stdout.trim() === "hidden", "behind the wall the keys are not there: " + (r2.stdout + r2.stderr).slice(-200));
+    }
+} finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+}
+console.log(`watchdog wall: ${fails} failures`);
+process.exit(fails ? 1 : 0);
