@@ -93,6 +93,10 @@ In `plugin.json` (a Store plugin):
 - `command` is a fixed argv, run through `sudo -S` by the watchdog itself: no
   shell, no arguments you make up at run time, no `sudo` inside it (the gate
   adds sudo). At most 8 actions, 64 words, and 512 characters a word.
+- Before installing a plugin, the Store shows what it can do, read from its code
+  (files, programs, the internet, saved logins, code built from text, clipboard,
+  screen, input, windows) and that it runs as the user; words glued out of tiny
+  pieces are flagged as hiding. Write plainly: what your plugin does should show.
 - The Store says all of this out loud while it checks your plugin, before
   anything is installed; the Store's plugin section badges the card with
   `runs as root`.

@@ -48,7 +48,10 @@ needs privileges.
 - QML uses `Quickshell.execDetached(["sh","-c", ...])` with string interpolation in
   places (`CaptureQuick.shot` mode; `watchdogTest.persist` paths; theme/kitty color
   injection; app launcher runs desktop `Exec` via `sh -c`).
-- Store plugins are arbitrary code; key/screen group plugins run in-process.
+- Store plugins are arbitrary code that runs as the user: key/screen group plugins run
+  in-process; background ones in their own process, with no file or network limit.
+  The Store shows what a plugin can do, read from its code (`aequalyn-store powers`), and
+  always says it runs as you before installing it; code can hide from that list.
 - IPC targets are unauthenticated locally (any local process can call
   `qs ipc call ...`).
 - Escalation password handling relies on a pipe.
