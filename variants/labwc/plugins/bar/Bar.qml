@@ -312,6 +312,10 @@ Scope {
     boxWrite.restart();
   }
   onThemeChanged: boxWrite.restart()
+  // and when its colours change inside the same theme object
+  readonly property string boxThemeKey: theme ? [theme.bgBase, theme.bgSurface, theme.textPrimary, theme.textMuted,
+                                                 theme.accentPrimary, theme.bgSelected, chipColor, textColor].join() : ""
+  onBoxThemeKeyChanged: boxWrite.restart()
   // a new bar: every boxed widget hides until its slot is laid out again (no widget left
   // over a place where something else now is); called when the bar is made
   function resetBoxes() {
