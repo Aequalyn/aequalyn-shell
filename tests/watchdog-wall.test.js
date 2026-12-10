@@ -8,7 +8,8 @@ const home = tmp + "/home", store = home + "/.local/share/aequalyn/plugins";
 for (const d of ["run", "home/.config/quickshell", "home/.config/aequalyn", store + "/good", store + "/greedy", store + "/plain"])
     fs.mkdirSync(d.startsWith("/") ? d : path.join(tmp, d), { recursive: true });
 const manifest = needs => JSON.stringify({ id: "x", label: "x", version: "1", entry: "Main.qml", group: "background", needs });
-fs.writeFileSync(store + "/good/plugin.json", manifest({ network: true, notify: true, files: ["~/Music:read", "~/Notes:write"] }));
+fs.writeFileSync(store + "/good/plugin.json", manifest({ network: true, notify: true, files: ["~/Music:read", "~/Notes:write"],
+                                                       logins: ["github", "facebook"] }));
 fs.writeFileSync(store + "/greedy/plugin.json", manifest({ network: "yes", files: ["~/.ssh:read", "~/.config:read", "/etc:read",
     "~/../other:read", "~/.config/aequalyn/watchdog.json:write", "~/.local/bin:write", "~:read", "~/ok"] }));
 fs.writeFileSync(store + "/plain/plugin.json", manifest(undefined));
@@ -103,6 +104,9 @@ try {
         ok(a.includes(`--ro-bind-try ${home}/Music ${home}/Music`) && a.includes(`--bind-try ${home}/Notes ${home}/Notes`),
            "its declared folders, as declared");
         ok(a.includes("--unshare-all") && a.includes("--share-net") && !b.includes("--share-net"), "network only when declared");
+        ok(a.includes(`--ro-bind-try ${home}/.config/gh ${home}/.config/gh`) && !a.includes("facebook")
+           && !a.includes(`--bind-try ${home}/.config/gh`) && !b.includes(".config/gh"),
+           "a declared login is read-only, an unknown one is ignored, none when not declared");
         ok(a.includes("--sync-fd 99") && o.fds_good[0] === 99 && !o.fds_plain.includes(99) && o.bus_good.endsWith("/run/bus") && o.bus_plain === "",
            "a filtered bus only when notifications are declared");
         ok(a.includes(`--ro-bind ${tmp}/run/aequalyn-sandbox/good/wayland ${tmp}/run/wayland-1`)

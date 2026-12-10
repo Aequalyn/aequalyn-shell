@@ -826,6 +826,10 @@ WALL_ENV_KEYS = {"HOME", "USER", "LOGNAME", "PATH", "LANG", "LANGUAGE", "TZ", "X
 WALL_ENV_PREFIXES = ("QT_", "QS_", "AEQUALYN_", "LC_", "XCURSOR_", "XKB_")
 
 
+# the logins a plugin may ask to read: the command-line tool's own login folder, nothing else
+LOGINS = {"github": ".config/gh", "gitlab": ".config/glab-cli"}
+
+
 def store_needs(pid: str) -> dict:
     """What a Store plugin declares it needs: {"network", "notify", "files": [(Path, write)]}.
     A file need is a folder or file under the home, never one of HOME_NEVER."""
@@ -846,7 +850,10 @@ def store_needs(pid: str) -> dict:
             log(f"{pid}: file need {item!r} refused (outside the home, or a place no plugin is given)")
             continue
         files.append((path, m.group(2) == "write"))
-    return {"network": raw.get("network") is True, "notify": raw.get("notify") is True, "files": files[:16]}
+    # a login it acts with, read-only, by name: the one way past HOME_NEVER, said out loud by the Store
+    logins = [l for l in raw.get("logins", []) if l in LOGINS] if isinstance(raw.get("logins"), list) else []
+    return {"network": raw.get("network") is True, "notify": raw.get("notify") is True, "files": files[:16],
+            "logins": logins}
 
 
 def store_widget(pid: str) -> str:
@@ -957,6 +964,8 @@ def wall_args(unit_name: str, host: Path, env: dict, bus_addr: str, logf,
     a += ["--bind", str(own_state), str(own_state)]
     for path, write in needs["files"]:
         a += ["--bind-try" if write else "--ro-bind-try", str(path), str(path)]
+    for login in needs.get("logins", []):
+        a += ["--ro-bind-try", str(home / LOGINS[login]), str(home / LOGINS[login])]
     # the runtime folder: the display, the watchdog (plugins may only ask it for root),
     # and an instance list of its own, so the main shell's IPC is out of reach
     disp = env.get("WAYLAND_DISPLAY") or "wayland-0"
