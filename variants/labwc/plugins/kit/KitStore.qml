@@ -11,6 +11,8 @@ Item {
     property var defaults: ({})
     property var values: ({})
     property bool loaded: false
+    // an id and a file name, never a path: anything else gets no file at all
+    readonly property bool valid: /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(pluginId) && /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/.test(fileName)
     readonly property string dir: (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/" + pluginId
     readonly property string path: dir + "/" + fileName
 
@@ -22,17 +24,17 @@ Item {
         saveTimer.restart()
     }
 
-    Timer { id: saveTimer; interval: 300; onTriggered: file.setText(JSON.stringify(store.values, null, 2) + "\n") }
+    Timer { id: saveTimer; interval: 300; onTriggered: if (store.valid) file.setText(JSON.stringify(store.values, null, 2) + "\n") }
     Process {
         id: mkdir
         command: ["mkdir", "-p", store.dir]
         onExited: file.reload()
     }
-    Component.onCompleted: if (pluginId !== "") mkdir.running = true
-    Component.onDestruction: if (saveTimer.running) file.setText(JSON.stringify(store.values, null, 2) + "\n")
+    Component.onCompleted: if (store.valid) mkdir.running = true
+    Component.onDestruction: if (saveTimer.running && store.valid) file.setText(JSON.stringify(store.values, null, 2) + "\n")
     FileView {
         id: file
-        path: store.pluginId !== "" ? store.path : ""
+        path: store.valid ? store.path : ""
         printErrors: false
         // another part of the shell may write it too (the Store's plugin section)
         watchChanges: true

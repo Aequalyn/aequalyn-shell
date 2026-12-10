@@ -21,7 +21,9 @@ Item {
     readonly property bool worker: Quickshell.env("AEQUALYN_PLUGIN_WALLED") === "1"
     // the worker's last published state, as the display sees it
     property var state: ({})
-    readonly property bool ready: ch.pluginId !== "" && dirMade
+    // a plugin id, never a path
+    readonly property bool valid: /^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(ch.pluginId)
+    readonly property bool ready: ch.valid && dirMade
     // a command from the display, delivered to the worker
     signal command(string name, var args)
 
@@ -48,7 +50,7 @@ Item {
         command: ["mkdir", "-p", ch.dir]
         onExited: ch.dirMade = true
     }
-    Component.onCompleted: if (pluginId !== "") mkdir.running = true
+    Component.onCompleted: if (ch.valid) mkdir.running = true
 
     FileView {
         id: stateFile
