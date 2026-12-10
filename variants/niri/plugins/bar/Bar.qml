@@ -300,13 +300,38 @@ Scope {
   // Each slot says where it is on its screen; the bar writes them, with the colours to
   // draw in, to the plugin's own folder (slots.json): the one file its process reads.
   property var boxSlots: ({})          // id -> { screen name: rect }
+  property int boxSerials: 0
+  function nextBoxSerial() { return ++root.boxSerials; }
   function reportBox(id, key, rect) {
     const all = Object.assign({}, root.boxSlots);
     const mine = Object.assign({}, all[id] || {});
     if (rect) mine[key] = rect; else delete mine[key];
     all[id] = mine;
     root.boxSlots = all;
+    root.boxSeen[id + "|" + key] = Date.now();
     Qt.callLater(root.writeBoxes);      // at once: the widget follows its slot within a frame or two
+  }
+  // a live slot says it is still there twice a second; a place no slot has confirmed for
+  // 1.5 s (a slot gone without its goodbye) is dropped, so no widget is left somewhere old
+  property var boxSeen: ({})
+  // still there: true when the bar still has its place (false: say it again)
+  function touchBox(id, key) {
+    root.boxSeen[id + "|" + key] = Date.now();
+    return !!(root.boxSlots[id] && root.boxSlots[id][key]);
+  }
+  Timer {
+    interval: 1000; repeat: true; running: true
+    onTriggered: {
+      const now = Date.now();
+      let gone = false;
+      const all = Object.assign({}, root.boxSlots);
+      for (const id in all) {
+        const mine = Object.assign({}, all[id]);
+        for (const key in mine) if (!(now - (root.boxSeen[id + "|" + key] || 0) < 1500)) { delete mine[key]; gone = true; }
+        all[id] = mine;
+      }
+      if (gone) { root.boxSlots = all; Qt.callLater(root.writeBoxes); }
+    }
   }
   onThemeChanged: Qt.callLater(root.writeBoxes)
   // and when its colours change inside the same theme object

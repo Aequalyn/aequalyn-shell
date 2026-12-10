@@ -93,6 +93,11 @@ Item {
   // section, the row shifting, the slot itself), so its widget follows it there; scrolled
   // partly out of view, or not shown, it says it is nowhere and the widget hides
   property string boxedAt: ""
+  // this slot's own key: the bar makes a new slot when a widget moves to another section, and
+  // the old one's goodbye must not erase the new one's place
+  readonly property string boxKey: (slot.screen ? slot.screen.name : "") + "#" + slot.boxSerial
+  property int boxSerial: 0               // taken once, when the slot is made
+  Component.onCompleted: boxSerial = slot.bar.nextBoxSerial()
   // its widget's own size, as its host measured it (size.json): the slot is that wide, at most `boxed`
   property int boxW: 0
   readonly property int boxedW: boxed > 0 ? Math.max(16, Math.min(boxed, boxW > 0 ? boxW : boxed)) : 0
@@ -117,11 +122,15 @@ Item {
   function reportBox() {
     // being dragged by its own surface: that surface stays where it is until the drop (hiding
     // it would end the drag under the pointer)
-    if (slot.boxDragging || slot.boxed <= 0) return;
-    const key = slot.screen ? slot.screen.name : "";
+    // not before it has its key (a report made sooner would leave a place behind under key 0)
+    if (slot.boxed <= 0 || slot.boxSerial === 0) return;
+    // dragged: it stays where it was, and says it is still there
+    if (slot.boxDragging) { slot.bar.touchBox(slot.modelData, slot.boxKey); return; }
+    const key = slot.boxKey;
     const r = slot.boxRect();
     const s = r ? JSON.stringify(r) : "";
-    if (s === slot.boxedAt) return;
+    // unchanged: it says it is still there; were its place dropped meanwhile, it is said again
+    if (s === slot.boxedAt && (!r || slot.bar.touchBox(slot.modelData, key))) return;
     slot.boxedAt = s;
     slot.bar.reportBox(slot.modelData, key, r);
   }
@@ -156,6 +165,15 @@ Item {
   // (drag.json, in the plugin's folder) and the bar moves it as it moves any widget. Only
   // its own place can be changed this way.
   property bool boxDragging: false
+  function endBoxDrag() {
+    boxDragTimeout.stop();
+    slot.boxDragging = false;
+    // the drop may destroy this slot (its section's list changed): the slot that holds the
+    // widget now reports itself
+    slot.band.finishDrag();
+  }
+  // a drag whose end never came (its plugin restarted mid-drag): it ends where it is
+  Timer { id: boxDragTimeout; interval: 2000; onTriggered: if (slot.boxDragging) slot.endBoxDrag() }
   FileView {
     path: slot.boxed > 0 ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state")
                            + "/aequalyn/" + slot.modelData + "/drag.json" : ""
@@ -168,15 +186,19 @@ Item {
       if (!d || !slot.screen || d.screen !== slot.screen.name) return;
       const x = Number(d.x), y = Number(d.y);
       if (!isFinite(x) || !isFinite(y)) return;
+      // along the bar only: off the bar is how a widget is taken off it, never by a wobble
+      const along = slot.mapFromItem(null, x, y);
+      if (slot.bar.vertical) along.x = slot.width / 2; else along.y = slot.height / 2;
       if (d.phase === "move") {
         if (!slot.boxDragging) {
           slot.boxDragging = true;
           slot.band.startDrag(slot, slot.region, slot.index, slot.modelData);
         }
-        slot.band.trackDrag(slot, slot.mapFromItem(null, x, y));
+        slot.band.trackDrag(slot, along);
+        boxDragTimeout.restart();
       } else if (slot.boxDragging) {
-        slot.boxDragging = false;
-        slot.band.finishDrag();
+        slot.band.trackDrag(slot, along);
+        slot.endBoxDrag();
       }
     }
   }
@@ -185,7 +207,7 @@ Item {
   // going away mid-drag (its region's widget list changed): let go of the drag
   Component.onDestruction: {
     if (band.dragSlot === slot) band.dragSlot = null;
-    if (slot.boxedAt !== "" && slot.screen) slot.bar.reportBox(slot.modelData, slot.screen.name, null);
+    if (slot.boxedAt !== "") slot.bar.reportBox(slot.modelData, slot.boxKey, null);
   }
   DragHandler {
     id: drag
