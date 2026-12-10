@@ -200,10 +200,12 @@ Scope {
             anchors.centerIn: parent
             width: Math.min(parent.width - 48, 1336)
             height: Math.min(parent.height - 48, 752)
-            radius: 16
-            color: root.c_bg
-            border.width: 1
-            border.color: root.c_border
+            // its look (Atelier -> Panels): the "welcome" family, or what all panels share
+            readonly property var panelLook: AequalynSettings.panelStyle("welcome")
+            radius: panelLook.radius
+            color: Qt.alpha(root.c_bg, panelLook.opacity / 100)
+            border.color: panelLook.border === "accent" ? root.c_accent : root.c_border
+            border.width: panelLook.border === "none" ? 0 : panelLook.borderWidth
             clip: true
             focus: true
             opacity: veil.progress

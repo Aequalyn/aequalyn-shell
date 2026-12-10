@@ -3223,10 +3223,12 @@ Scope {
             anchors.centerIn: parent
             width: Math.min(1320, parent.width * 0.9)
             height: Math.min(900, parent.height * 0.9)
-            radius: 20
-            color: root.theme.bgBase
-            border.width: 1
-            border.color: root.theme.bgBorder
+            // its look (Atelier -> Panels): the "store" family, or what all panels share
+            readonly property var panelLook: AequalynSettings.panelStyle("store")
+            radius: panelLook.radius
+            color: Qt.alpha(root.theme.bgBase, panelLook.opacity / 100)
+            border.color: panelLook.border === "accent" ? root.theme.accentPrimary : root.theme.bgBorder
+            border.width: panelLook.border === "none" ? 0 : panelLook.borderWidth
             clip: true
             opacity: veil.progress
             scale: 0.97 + 0.03 * veil.progress

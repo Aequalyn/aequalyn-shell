@@ -379,10 +379,12 @@ Scope {
                 scale: 0.97 + 0.03 * veil.progress
                 width: Math.min(1320, parent.width * 0.9)
                 height: Math.min(900, parent.height * 0.9)
-                radius: 20
-                color: Cc.theme.bgBase
-                border.color: Cc.theme.bgBorder
-                border.width: 1
+                // its look (Atelier -> Panels): the "cc" family, or what all panels share
+                readonly property var panelLook: AequalynSettings.panelStyle("cc")
+                radius: panelLook.radius
+                color: Qt.alpha(Cc.theme.bgBase, panelLook.opacity / 100)
+                border.color: panelLook.border === "accent" ? Cc.theme.accentPrimary : Cc.theme.bgBorder
+                border.width: panelLook.border === "none" ? 0 : panelLook.borderWidth
                 clip: true
                 MouseArea { anchors.fill: parent; onClicked: keys.forceActiveFocus() }
 
