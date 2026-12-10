@@ -39,8 +39,9 @@ PopupWindow {
     property string family: "widgets"
     readonly property var panelLook: AequalynSettings.panelStyle(family)
 
-    implicitWidth: panelWidth
-    implicitHeight: column.implicitHeight + 32
+    // the panel grows by the room its shape needs (its ends, its shadow): content stays inside
+    implicitWidth: panelWidth + 2 * (pbody.reach + pbody.glow)
+    implicitHeight: column.implicitHeight + 32 + 2 * pbody.glow
     color: "transparent"
     grabFocus: !Quick.byKey
     visible: open
@@ -71,8 +72,8 @@ PopupWindow {
         border.width: 0
         // painted as the bar and the docks are: ends, surface, lines, ornaments, shadow
         PanelBody {
+            id: pbody
             anchors.fill: parent
-            anchors.margins: 0
             z: -1
             look: pop.panelLook
             theme: Quick.theme
@@ -82,8 +83,8 @@ PopupWindow {
 
         ColumnLayout {
             id: column
-            x: 16; y: 16
-            width: parent.width - 32
+            x: 16 + pbody.reach + pbody.glow; y: 16 + pbody.glow
+            width: pop.panelWidth - 32
             spacing: 12
 
             // ---- its header ------------------------------------------------------------

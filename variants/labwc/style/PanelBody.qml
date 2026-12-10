@@ -1,7 +1,7 @@
 // A panel's body, painted the way the bar and the docks are (Style.js, Paint.js): its ends,
 // surface, fill, lines, border, ornaments and shadow, as the panel look says (Control Center
-// -> Look -> Panels, AequalynSettings.panelStyle(family)). It fills the panel's frame and
-// paints inward by the room its shadow and ornaments need, at most 12 px.
+// -> Look -> Panels, AequalynSettings.panelStyle(family)). Its owner sets it glow (shadow
+// room, at most 12 px) beyond the frame, and reach beyond each side, where the ends are.
 import QtQuick
 import "Style.js" as Style
 import "Paint.js" as Paint
@@ -18,6 +18,11 @@ Canvas {
         accentGreen: body.theme.accentGreen, accentOrange: body.theme.accentOrange,
         accentRed: body.theme.accentRed, borderColors: body.theme.borderColors
     } : null)
+    // how far in its ends reach from each side (0 for rounded and square ends): the panel
+    // grows by it, so what it holds always sits inside the shape, whatever the ends
+    readonly property int reach: ["rounded", "square"].indexOf(body.look.ends || "rounded") >= 0 ? 0
+        : Math.ceil(Paint.panelReach(body.look, 100000, Math.max(2, height - 2 * body.glow), body.endCap))
+    readonly property int endCap: 48
     readonly property string key: JSON.stringify([body.look, body.pal, width, height])
     onKeyChanged: requestPaint()
     onVisibleChanged: if (visible) requestPaint()
@@ -27,7 +32,7 @@ Canvas {
         if (width > 2 * body.glow && height > 2 * body.glow)
         {
             const p = Style.params(body.look, body.pal, width, height, body.glow, { edge: "bottom" });
-            p.endCap = 64;   // ends and corners the size they are on a bar, not stretched to the panel
+            p.endCap = body.endCap;   // ends keep their whole height, narrowed to endCap
             Paint.paint(ctx, p);
         }
     }

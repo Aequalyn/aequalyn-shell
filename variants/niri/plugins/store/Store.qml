@@ -3223,7 +3223,10 @@ Scope {
         // ornaments, shadow), beside it so the frame's clip never cuts its shadow
         PanelBody {
             anchors.fill: card
-            anchors.margins: -glow
+            anchors.topMargin: -glow
+            anchors.bottomMargin: -glow
+            anchors.leftMargin: -glow - reach
+            anchors.rightMargin: -glow - reach
             look: card.panelLook
             theme: root.theme
             visible: card.visible

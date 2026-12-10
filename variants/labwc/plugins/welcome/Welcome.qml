@@ -199,7 +199,10 @@ Scope {
         // ornaments, shadow), beside it so the frame's clip never cuts its shadow
         PanelBody {
             anchors.fill: frame
-            anchors.margins: -glow
+            anchors.topMargin: -glow
+            anchors.bottomMargin: -glow
+            anchors.leftMargin: -glow - reach
+            anchors.rightMargin: -glow - reach
             look: frame.panelLook
             theme: root.theme
             visible: frame.visible
