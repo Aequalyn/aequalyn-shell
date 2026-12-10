@@ -156,6 +156,8 @@ ShellRoot {
                 property string widgetPopup: ""
                 property var popupScreen: null
                 function toggleWidgetPopup(id, scr, byKey) {
+                    // opened by a key, not a click: no keyboard grab (the compositor gives one only after a click)
+                    AqQuick.Quick.byKey = byKey === true
                     const open = !(boxBar.widgetPopup === id && boxBar.popupScreen === scr)
                     boxBar.popupScreen = scr
                     boxBar.widgetPopup = open ? id : ""
