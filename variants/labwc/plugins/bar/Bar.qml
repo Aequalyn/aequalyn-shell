@@ -297,6 +297,42 @@ Scope {
   // ---- screen corners and frame, from the bar's look ----------------------
   ScreenDecor { theme: root.theme }
 
+  // ---- boxed widgets --------------------------------------------------------------
+  // A Store plugin's widget is drawn by its own walled process, over a slot kept here.
+  // Each slot says where it is on its screen; the bar writes them, with the colours to
+  // draw in, to the plugin's own folder (slots.json): the one file its process reads.
+  property var boxSlots: ({})          // id -> { screen name: rect }
+  function reportBox(id, key, rect) {
+    const all = Object.assign({}, root.boxSlots);
+    const mine = Object.assign({}, all[id] || {});
+    if (rect) mine[key] = rect; else delete mine[key];
+    all[id] = mine;
+    root.boxSlots = all;
+    boxWrite.restart();
+  }
+  onThemeChanged: boxWrite.restart()
+  Timer { id: boxWrite; interval: 250; onTriggered: root.writeBoxes() }
+  function writeBoxes() {
+    if (boxProc.running) { boxWrite.restart(); return; }
+    const t = root.theme || {};
+    const pal = {};
+    for (const k of ["bgBase", "bgSurface", "bgHover", "bgSelected", "bgBorder", "textPrimary", "textSecondary",
+                     "textMuted", "accentPrimary", "accentCyan", "accentGreen", "accentOrange", "accentRed"])
+      if (t[k] !== undefined) pal[k] = String(t[k]);
+    const args = [];
+    for (const id in root.boxSlots) {
+      if (!/^[a-z][a-z0-9-]{1,39}$/.test(id)) continue;
+      args.push(id, JSON.stringify({ slots: Object.values(root.boxSlots[id]), theme: pal, position: root.position,
+                                     vertical: root.vertical, thickness: root.bandThickness, window: root.windowThickness }));
+    }
+    if (!args.length) return;
+    const base = (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn";
+    boxProc.command = ["sh", "-c", 'b="$1"; shift; while [ $# -gt 1 ]; do d="$b/$1"; mkdir -p "$d" && printf "%s" "$2" > "$d/.slots.json.tmp" && mv -f "$d/.slots.json.tmp" "$d/slots.json"; shift 2; done',
+                       "sh", base].concat(args);
+    boxProc.running = true;
+  }
+  Process { id: boxProc }
+
   // ---- windows (one bar per screen) --------------------------------------
   Variants {
     model: Quickshell.screens

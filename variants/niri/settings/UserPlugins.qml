@@ -20,6 +20,11 @@ Singleton {
     function byId(id) { return root.list.find(p => p.id === id) || null; }
     // the bar widget of plugin `id` (its manifest's "widget": a file beside plugin.json), a
     // file URL; "" for none. On the bar it goes by the plugin's id, never a built-in's.
+    // a boxed widget's width on the bar (its walled process draws it), 0 when it has none
+    function boxedOf(id) {
+        const p = root.byId(id);
+        return p && p.boxed ? p.boxed : 0;
+    }
     function widgetOf(id) {
         const p = root.byId(id);
         return p && p.widget && Widgets.fileFor(id) === "" ? p.widget : "";
@@ -68,10 +73,18 @@ for m in sorted(pathlib.Path(sys.argv[1]).glob('*/plugin.json')):
         pv = next((str(p) for p in [m.parent / 'preview.png', m.parent / 'preview.jpg',
                                     m.parent / 'preview.webp', m.parent / 'preview.mp4',
                                     m.parent / 'preview.webm'] if p.is_file()), '')
-        # a background plugin runs in its sandbox: nothing of it on the bar
+        # a background plugin runs in its sandbox: nothing of its code on the bar. Its
+        # widget, if it has one, is drawn by its own walled process over a slot the bar
+        # keeps for it ("slot": {"width": N}): boxed
+        bx = 0
+        bw = d.get('widget', '')
+        if g == 'background' and isinstance(bw, str) and re.match(r'^[A-Za-z0-9_-]+\\.qml$', bw) and (m.parent / bw).is_file():
+            sl = d.get('slot') if isinstance(d.get('slot'), dict) else {}
+            sw = sl.get('width', 32)
+            bx = max(16, min(400, sw)) if isinstance(sw, int) else 32
         w = d.get('widget', '') if g != 'background' else ''
         w = (m.parent / w).as_uri() if isinstance(w, str) and re.match(r'^[A-Za-z0-9_-]+\\.qml$', w) and (m.parent / w).is_file() else ''
-        out.append({'id': i, 'label': str(d.get('label', i)), 'source': (m.parent / e).as_uri(), 'widget': w,
+        out.append({'id': i, 'label': str(d.get('label', i)), 'source': (m.parent / e).as_uri(), 'widget': w, 'boxed': bx,
                     'version': str(d.get('version', '')),
                     'info': {'icon': str(d.get('icon', '')), 'group': g, 'keys': str(d.get('keys', '')),
                              'page': '', 'about': str(d.get('about', '')), 'user': True,

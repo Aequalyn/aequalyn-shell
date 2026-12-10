@@ -19,6 +19,9 @@ Item {
   readonly property string file: Widgets.fileFor(modelData)
   // or the widget of a plugin from the Store, by the plugin's id
   readonly property string userFile: file === "" ? UserPlugins.widgetOf(modelData) : ""
+  // or a boxed one: drawn by the plugin's own walled process over this slot, nothing of
+  // its code here; its width along the bar, 0 for every other widget
+  readonly property int boxed: file === "" && userFile === "" ? UserPlugins.boxedOf(modelData) : 0
   // a widget of a plugin that is off is not loaded at all (Widgets.js: plugins)
   readonly property string plugin: userFile !== "" ? modelData : Widgets.pluginFor(modelData)
   readonly property bool pluginOn: plugin === "" || AequalynSettings.enabledPlugins.indexOf(plugin) >= 0
@@ -56,11 +59,11 @@ Item {
   // along the bar: the widget's own size and some room; across it: the whole band
   readonly property real itemW: loader.item ? (loader.item.implicitWidth > 0 ? loader.item.implicitWidth : (loader.item.width > 0 ? loader.item.width : 24)) : 24
   readonly property real itemH: loader.item ? (loader.item.implicitHeight > 0 ? loader.item.implicitHeight : (loader.item.height > 0 ? loader.item.height : 24)) : 24
-  width: bar.vertical ? band.width : (loader.item ? itemW + 8 : 32)
-  height: bar.vertical ? (loader.item ? itemH + 8 : 32) : band.height
+  width: bar.vertical ? band.width : (slot.boxed > 0 ? slot.boxed + 8 : (loader.item ? itemW + 8 : 32))
+  height: bar.vertical ? (slot.boxed > 0 ? slot.boxed + 8 : (loader.item ? itemH + 8 : 32)) : band.height
   opacity: beingDragged ? 0.35 : (AequalynSettings.pluginVisible(modelData) ? 1.0 : 0.0)
   // a widget with nothing to show (`wanted: false`) or an unknown id takes no room and gets no shape
-  visible: ((file !== "" || (userFile !== "" && loader.status !== Loader.Error)) && pluginOn && AequalynSettings.pluginVisible(modelData) && !(loader.item && loader.item.wanted === false))
+  visible: ((file !== "" || boxed > 0 || (userFile !== "" && loader.status !== Loader.Error)) && pluginOn && AequalynSettings.pluginVisible(modelData) && !(loader.item && loader.item.wanted === false))
            || beingDragged
 
   Loader {
@@ -84,9 +87,32 @@ Item {
     }
   }
 
+  // a boxed slot says where it is on its screen, while it shows (the bar writes it down)
+  property string boxedAt: ""
+  function reportBox() {
+    const shown = slot.boxed > 0 && slot.visible && slot.screen && !slot.beingDragged;
+    const key = slot.screen ? slot.screen.name : "";
+    if (!shown) {
+      if (slot.boxedAt !== "") { slot.bar.reportBox(slot.modelData, key, null); slot.boxedAt = ""; }
+      return;
+    }
+    const p = slot.mapToItem(null, 0, 0);
+    const r = slot.bar.vertical
+      ? { screen: key, x: Math.round(p.x), y: Math.round(p.y + 4), w: Math.round(slot.width), h: slot.boxed }
+      : { screen: key, x: Math.round(p.x + 4), y: Math.round(p.y), w: slot.boxed, h: Math.round(slot.height) };
+    const s = JSON.stringify(r);
+    if (s === slot.boxedAt) return;
+    slot.boxedAt = s;
+    slot.bar.reportBox(slot.modelData, key, r);
+  }
+  Timer { interval: 700; repeat: true; triggeredOnStart: true; running: slot.boxed > 0; onTriggered: slot.reportBox() }
+
   readonly property bool dragActive: drag.active
   // going away mid-drag (its region's widget list changed): let go of the drag
-  Component.onDestruction: if (band.dragSlot === slot) band.dragSlot = null
+  Component.onDestruction: {
+    if (band.dragSlot === slot) band.dragSlot = null;
+    if (slot.boxedAt !== "" && slot.screen) slot.bar.reportBox(slot.modelData, slot.screen.name, null);
+  }
   DragHandler {
     id: drag
     target: null

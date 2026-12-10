@@ -21,6 +21,7 @@
 
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 import QtQuick
 
 ShellRoot {
@@ -43,6 +44,64 @@ ShellRoot {
             Qt.quit()
         }
         onLoaded: console.info("sandbox: plugin loaded:", host.pluginId)
+    }
+
+    // ---- a boxed widget: drawn here, over the slot the bar keeps for it -----
+    // The bar writes where its slots are, and the colours, to this plugin's own folder
+    // (slots.json). One surface per slot: top layer, no keyboard, reserving nothing,
+    // held there by the plugin's Wayland gatekeeper whatever the widget's code asks.
+    readonly property string widgetSource: Quickshell.env("AEQUALYN_PLUGIN_WIDGET") || ""
+    property var box: ({ slots: [] })
+    FileView {
+        path: host.widgetSource !== "" && host.pluginId !== ""
+              ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/" + host.pluginId + "/slots.json"
+              : ""
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: {
+            try {
+                const d = JSON.parse(text())
+                if (d && Array.isArray(d.slots)) host.box = d
+            } catch (e) {}
+        }
+    }
+    Variants {
+        model: host.widgetSource !== "" ? host.box.slots : []
+        PanelWindow {
+            id: boxWin
+            required property var modelData
+            readonly property string edge: host.box.position || "top"
+            readonly property int thick: host.box.window || 0
+            screen: Quickshell.screens.find(s => s.name === boxWin.modelData.screen) || null
+            WlrLayershell.namespace: "aequalyn-plugin-" + host.pluginId
+            WlrLayershell.layer: WlrLayer.Top
+            WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+            exclusionMode: ExclusionMode.Ignore
+            color: "transparent"
+            anchors {
+                top: boxWin.edge !== "bottom"
+                bottom: boxWin.edge === "bottom"
+                left: boxWin.edge !== "right"
+                right: boxWin.edge === "right"
+            }
+            margins {
+                top: boxWin.edge !== "bottom" ? boxWin.modelData.y : 0
+                bottom: boxWin.edge === "bottom" ? Math.max(0, boxWin.thick - boxWin.modelData.y - boxWin.modelData.h) : 0
+                left: boxWin.edge !== "right" ? boxWin.modelData.x : 0
+                right: boxWin.edge === "right" ? Math.max(0, boxWin.thick - boxWin.modelData.x - boxWin.modelData.w) : 0
+            }
+            implicitWidth: Math.max(1, boxWin.modelData.w)
+            implicitHeight: Math.max(1, boxWin.modelData.h)
+            Loader {
+                anchors.centerIn: parent
+                // the widget gets what a bar widget gets: the colours and which way the bar runs
+                Component.onCompleted: setSource(host.widgetSource, { bar: {
+                    theme: host.box.theme || {}, vertical: !!host.box.vertical, position: boxWin.edge,
+                    thickness: host.box.thickness || 0, boxed: true } })
+                onStatusChanged: if (status === Loader.Error) console.error("sandbox: boxed widget failed to load:", host.pluginId)
+            }
+        }
     }
 
     // ---- what the watchdog can call ---------------------------------------

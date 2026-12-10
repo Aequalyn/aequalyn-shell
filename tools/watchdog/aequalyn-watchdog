@@ -849,6 +849,16 @@ def store_needs(pid: str) -> dict:
     return {"network": raw.get("network") is True, "notify": raw.get("notify") is True, "files": files[:16]}
 
 
+def store_widget(pid: str) -> str:
+    """A background Store plugin's bar widget, as a file URL ("" when it has none)."""
+    d = read_json(STORE_DIR / pid / "plugin.json", None)
+    if not isinstance(d, dict) or d.get("group") not in (None, "background"):
+        return ""
+    w = d.get("widget")
+    f = STORE_DIR / pid / w if isinstance(w, str) and re.fullmatch(r"[A-Za-z0-9_-]+\.qml", w) else None
+    return f.resolve().as_uri() if f and f.is_file() else ""
+
+
 def walled(unit: "Unit", conf: dict) -> bool:
     return (unit.kind == "plugin" and conf.get("wallStorePlugins", True) is not False
             and (STORE_DIR / unit.name / "plugin.json").is_file())
@@ -1507,6 +1517,10 @@ class Supervisor:
                 args = [QS_BIN, "-n", "-p", str(host)]
                 env["AEQUALYN_PLUGIN_ID"] = unit.name
                 env["AEQUALYN_PLUGIN_SOURCE"] = unit.source
+                # a boxed widget: the host draws it over the slot the bar keeps for it
+                widget = store_widget(unit.name)
+                if widget:
+                    env["AEQUALYN_PLUGIN_WIDGET"] = widget
                 # each host registers with the portals as itself, instead of
                 # fighting the main shell over the shared quickshell app id
                 env["QS_APP_ID"] = "org.aequalyn.sandbox." + unit.name
