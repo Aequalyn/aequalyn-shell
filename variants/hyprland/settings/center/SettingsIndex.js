@@ -159,6 +159,7 @@ var entries = [
     {"page": "sleep", "title": "Go to sleep when I'm away", "kind": "toggle", "sub": "Saves the battery. Off: only the screen turns off.", "group": "Sleep", "setting": "suspendEnabled"},
     {"page": "sleep", "title": "After", "kind": "slider", "group": "Sleep", "setting": "suspendMinutes", "from": 1.0, "to": 240.0, "step": 1.0, "unit": " min"},
     {"page": "updates", "title": "Update anyway", "kind": "button"},
+    {"page": "updates", "title": "Channel", "kind": "choice", "setting": "updateChannel", "options": [{"key": "stable", "label": "Stable"}, {"key": "edge", "label": "Edge (every change)"}]},
     {"page": "backup", "title": "Save my setup", "kind": "row", "sub": "Settings, theme, bar, docks, layouts, pinned apps and the list of installed apps, in one file in your home folder."},
     {"page": "backup", "title": "Bring a setup back", "kind": "row", "sub": "From a file you saved before."},
     {"page": "backup", "title": "Running from a snapshot", "kind": "group", "sub": "This session boots a copy of the system. Restore it to keep what you do here, then reboot."},
