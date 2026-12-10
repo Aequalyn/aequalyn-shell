@@ -150,6 +150,36 @@ QtObject {
         mic: true, media: true, actions: true
     })
     property var quickPanelCfg: quickPanelDefaults
+    // ---- the look of panels (Atelier -> Panels) ------------------------------
+    // One style for every panel ("all"), and, by choice, one of its own per family that
+    // changes only those keys: the central quick panel, the bar widgets' panels, the Control
+    // Center, the Store, the keybinds, the welcome page and the installer.
+    readonly property var panelFamilies: ["quick", "widgets", "cc", "store", "keybinds", "welcome", "installer"]
+    readonly property var panelLookDefaults: ({ radius: 16, opacity: 100, border: "subtle", borderWidth: 1 })
+    property var panelLookCfg: ({ all: {} })
+    // the style family `f` wears: the defaults, then "all", then its own
+    function panelStyle(f) {
+        const c = root.panelLookCfg || {};
+        return root.cleanPanelLook(Object.assign({}, root.panelLookDefaults, c.all || {}, (f && c[f]) || {}));
+    }
+    function cleanPanelLook(l) {
+        const n = (v, lo, hi, d) => { const x = Number(v); return isFinite(x) ? Math.max(lo, Math.min(hi, Math.round(x))) : d; };
+        return {
+            radius: n(l.radius, 0, 32, 16),
+            opacity: n(l.opacity, 40, 100, 100),
+            border: ["none", "subtle", "accent"].indexOf(l.border) >= 0 ? l.border : "subtle",
+            borderWidth: n(l.borderWidth, 1, 4, 1)
+        };
+    }
+    // a change for every panel (family "all") or for one family; key null takes that key back
+    function setPanelLook(f, key, value) {
+        const c = Object.assign({ all: {} }, root.panelLookCfg || {});
+        const mine = Object.assign({}, c[f] || {});
+        if (value === null || value === undefined) delete mine[key]; else mine[key] = value;
+        c[f] = mine;
+        root.panelLookCfg = c;
+        root.save();
+    }
     property var backdropCfg: backdropDefaults
     property var wallpaperCfg: wallpaperDefaults
     property var paletteCfg: paletteDefaults
@@ -658,6 +688,7 @@ QtObject {
             atelier: root.atelierCfg,
             backdrop: root.backdropCfg,
             quickPanel: root.quickPanelCfg,
+            panelLook: root.panelLookCfg,
             wifi: {
                 allowRestricted: root.wifiAllowRestricted
             },
@@ -960,6 +991,7 @@ QtObject {
         root.atelierCfg = root._merge(root.atelierDefaults, d.atelier)
         root.backdropCfg = root._merge(root.backdropDefaults, d.backdrop)
         root.quickPanelCfg = root._merge(root.quickPanelDefaults, d.quickPanel)
+        root.panelLookCfg = d.panelLook && typeof d.panelLook === "object" && !Array.isArray(d.panelLook) ? d.panelLook : ({ all: {} })
         // the plugins: worked out whole and set once (every change rebuilds them all)
         {
             // plugins renamed since: the old id stands for the new one
