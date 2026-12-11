@@ -117,9 +117,33 @@ In `plugin.json` (a Store plugin):
     Dragged, it takes the whole strip and no clicks: the drop lands where the pointer is,
     however fast, at an end of the bar when let go past the screen's end, never before the
     logo, and never opens its panel.
+  - *the bar's panel look:* every bar widget, boxed or not, gets `bar.panelLook`, the look
+    Atelier -> Panels gives the bar widgets' panels (ends, surface, lines, ornaments,
+    shadow; `null` from a bar too old to say). To wear it, paint it behind the panel with
+    `PanelBody` (`import "root:/style"`) and keep the content inside its ends and shadow:
+    ```qml
+    PopupWindow {
+        id: popup
+        readonly property bool wearing: !!bar.panelLook        // or a setting of your own
+        readonly property int insetX: wearing ? body.reach + body.glow : 0
+        readonly property int insetY: wearing ? body.glow : 0
+        implicitWidth: 400 + 2 * insetX
+        implicitHeight: 300 + 2 * insetY
+        color: "transparent"
+        PanelBody { id: body; anchors.fill: parent; visible: popup.wearing
+                    look: bar.panelLook || ({}); theme: bar.theme }
+        Item { anchors.fill: parent; anchors.leftMargin: popup.insetX; anchors.rightMargin: popup.insetX
+               anchors.topMargin: popup.insetY; anchors.bottomMargin: popup.insetY
+               /* the content, without a background of its own while wearing it */ }
+    }
+    ```
+    The look follows Atelier live. Offer it as a switch, the way Dev stats does (Look ->
+    Panel -> Follow the bar's panels), so people can keep the plugin's own frame.
   - *a quick panel:* `KitBoxPanel { pluginId: "<id>"; implicitWidth: 320; implicitHeight: 240 }`
     in the main file opens under the slot, on that screen, whichever edge the bar is on,
-    and never past either end of the screen.
+    and never past either end of the screen. With `followBar: true` it wears the bar
+    widgets' panel look; keep its content `insetX` / `insetY` in and grow its size by twice
+    those.
   - *a keybind:* `aequalyn-watchdog plugin-call <id> <function>` calls a function of the
     main file (`function toggle() { panel.toggle() }`); bind it in Control Center ->
     Keybinds. The widget calls the same with `bar.call("toggle")`.
