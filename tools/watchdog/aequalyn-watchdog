@@ -326,6 +326,8 @@ DEFAULTS = {
                                 # budget must sit well above that
     "pluginRamMbById": {},      # {"<id>": MB, ...}
     "boxedRamMb": 512,          # a plugin with a boxed bar widget (a whole interface, in its wall)
+    "pluginCpuPercent": 50,     # a walled plugin's CPU, at most (% of one core; 0: no scope)
+    "pluginTasksMax": 256,      # its processes and threads, at most
     "heartbeatSeconds": 20,     # ping every plugin/shell this often
     "heartbeatGraceSeconds": 20, # a fresh process may be slow to answer
     "heartbeatTimeoutSeconds": 6,
@@ -808,6 +810,35 @@ def ensure_host_dir(plugin_id: str) -> Path:
 # of their own is there for crashes, and they keep the system access they need.
 
 BWRAP = shutil.which("bwrap")
+SYSTEMD_RUN = shutil.which("systemd-run")
+_SCOPE_OK = None
+
+
+def scope_ok(env: dict) -> bool:
+    """Whether the user's systemd can hold a process in a scope of its own (its cgroup, with
+    CPU, task and memory limits): asked once, with the environment a walled plugin starts in."""
+    global _SCOPE_OK
+    if _SCOPE_OK is None:
+        _SCOPE_OK = False
+        if SYSTEMD_RUN:
+            try:
+                _SCOPE_OK = subprocess.run([SYSTEMD_RUN, "--user", "--scope", "--quiet", "--collect",
+                                            "-p", "CPUQuota=50%", "true"], env=env, timeout=10,
+                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+            except (OSError, subprocess.SubprocessError):
+                _SCOPE_OK = False
+    return _SCOPE_OK
+
+
+def scope_args(unit_name: str, ram_mb: int, conf: dict) -> list[str]:
+    """systemd-run's arguments that hold a walled plugin to its share, by the kernel: at most
+    pluginCpuPercent of one core, pluginTasksMax processes and threads (no fork bomb), and a
+    hard memory ceiling at twice its budget (the watchdog's own check acts first, at the budget)."""
+    cpu = max(5, min(400, int(conf.get("pluginCpuPercent", 50))))
+    tasks = max(32, int(conf.get("pluginTasksMax", 256)))
+    return [SYSTEMD_RUN, "--user", "--scope", "--quiet", "--collect",
+            f"--description=Aequalyn plugin {unit_name}",
+            "-p", f"CPUQuota={cpu}%", "-p", f"TasksMax={tasks}", "-p", f"MemoryMax={max(64, ram_mb) * 2}M", "--"]
 DBUS_PROXY = shutil.which("xdg-dbus-proxy")
 WALL_DIR = RUNTIME / "aequalyn-sandbox"
 STATE_HOME = Path(os.environ.get("XDG_STATE_HOME", str(Path.home() / ".local" / "state")))
@@ -1587,6 +1618,11 @@ class Supervisor:
                 unit.helpers = []
                 wall, fds = wall_args(unit.name, host, env, bus_addr, logf, unit.helpers)
                 args = wall + args
+                # and held by the kernel to its share of the machine (a scope of its own)
+                if self.conf.get("pluginCpuPercent", 50) and scope_ok(env):
+                    args = scope_args(unit.name, self.budget_mb(unit), self.conf) + args
+                else:
+                    log(f"{unit.name}: no systemd scope, so no CPU or task limit (RAM budget only)")
             # children always start from $HOME, whatever directory the daemon
             # itself was started from: an update replaces the config folder
             # (rm -rf + mv), and a child spawned with a cwd inside it is born
