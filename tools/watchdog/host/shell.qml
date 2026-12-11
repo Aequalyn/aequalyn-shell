@@ -211,6 +211,8 @@ ShellRoot {
                 property string widgetPopup: ""
                 property var popupScreen: null
                 function toggleWidgetPopup(id, scr, byKey) {
+                    // the release that ends a drag is not a click
+                    if (boxPoint.dragging) return
                     // opened by a key, not a click: no keyboard grab (the compositor gives one only after a click)
                     AqQuick.Quick.byKey = byKey === true
                     const open = !(boxBar.widgetPopup === id && boxBar.popupScreen === scr)
@@ -246,15 +248,19 @@ ShellRoot {
                         const p = boxPoint.point.position, q = boxPoint.point.pressPosition
                         const v = host.box.vertical
                         const at = along(p)
+                        // moved at all (still inside it): the window widens to the strip, so a quick
+                        // hand cannot leave it; a click never does, so a panel it opens stays put
+                        if (!boxWin.wide && Math.abs(at - boxWin.pressAt) >= 3) boxWin.wide = true
                         if (!boxPoint.dragging) {
                             if (Math.abs(at - boxWin.pressAt) < 10) return
                             boxPoint.dragging = true
+                            // a drag closes its panel: it would stay where the widget was
+                            boxBar.widgetPopup = ""
                         }
                         boxWin.dragAt = at
                         host.dragTo(boxWin.rect, boxWin.dropPoint(), "move")
                     }
-                    // pressed: the window widens to the strip at once, the widget drawn where it
-                    // was (a click still lands on it), so no quick hand can leave it before a drag
+                    // pressed: where, for a drag to come (the window widens once the pointer moves)
                     onActiveChanged: {
                         const v = host.box.vertical
                         if (boxPoint.active) {
@@ -262,7 +268,6 @@ ShellRoot {
                             boxWin.pressAt = v ? boxWin.rect.y + q.y : boxWin.rect.x + q.x
                             boxWin.dragAt = boxWin.pressAt
                             boxWin.grabAt = v ? q.y - (boxWin.rect.h - boxLoader.height) / 2 : q.x - (boxWin.rect.w - boxLoader.width) / 2
-                            boxWin.wide = true
                             return
                         }
                         if (boxPoint.dragging) {
@@ -275,6 +280,9 @@ ShellRoot {
             }
             Loader {
                 id: boxLoader
+                // while dragged the widget takes nothing: its press is called off, so letting go
+                // where it was dropped never clicks it (and never opens its panel)
+                enabled: !boxPoint.dragging
                 // in its slot: centred; dragged across the strip: under the pointer
                 x: boxWin.wideNow && !host.box.vertical ? boxWin.dragAt - boxWin.grabAt : (parent.width - width) / 2
                 y: boxWin.wideNow && host.box.vertical ? boxWin.dragAt - boxWin.grabAt : (parent.height - height) / 2
