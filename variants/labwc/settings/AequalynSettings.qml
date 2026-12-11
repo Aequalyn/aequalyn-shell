@@ -19,6 +19,7 @@ import Quickshell
 import Quickshell.Io
 import "../style/BarLooks.js" as BarLooks
 import "../style/Style.js" as Style
+import "../style/parts/Community.js" as Community
 import "center/LockDesigns.js" as LockDesigns
 import "../plugins/bar/widgets/Widgets.js" as Widgets
 
@@ -169,6 +170,7 @@ QtObject {
     // the style family `f` wears: the defaults, then "all", then one look everywhere, then its own
     function panelStyle(f) {
         const c = root.panelLookCfg || {};
+        void root.partsRev;   // looked at again when community parts come or go
         return root.cleanPanelLook(Object.assign({}, root.panelLookDefaults, c.all || {}, root.panelLookOver || {}, (f && c[f]) || {}));
     }
     function cleanPanelLook(l) {
@@ -921,7 +923,33 @@ QtObject {
             root.applyIdle()
     }
 
+    // ---- community parts (looks' ends, surfaces and ornaments as data) --------------------
+    // read before the settings, so a look's part chosen in them is known when they are
+    // checked (an unknown one would fall back, and be saved so); read again when it changes
+    property int partsRev: 0
+    property FileView partsFile: FileView {
+        path: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share") + "/aequalyn/parts.json"
+        blockLoading: true
+        watchChanges: true
+        printErrors: false
+        onFileChanged: { reload(); root.loadParts() }
+        // gone (the last look with parts removed): no community parts at all
+        onLoadFailed: { root.partsGone = true; root.loadParts() }
+        onLoaded: root.partsGone = false
+    }
+    property bool partsGone: false
+    function loadParts() {
+        let doc = null
+        if (!root.partsGone)
+            try { doc = JSON.parse(root.partsFile.text() || "null") } catch (e) {}
+        Community.load(doc)
+        root.partsRev++
+    }
+    // a look about to be worn: its parts, if it was installed a moment ago
+    function refreshParts() { root.partsFile.reload(); root.loadParts() }
+
     function load(raw) {
+        if (root.partsRev === 0) root.loadParts()
         const wasReady = root.ready
         root._loading = true
         if (!raw || raw.trim() === "") {

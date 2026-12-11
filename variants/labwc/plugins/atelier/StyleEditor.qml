@@ -56,7 +56,8 @@ ColumnLayout {
         visible: ed.current && ed.current[2] !== null
         spacing: 8
         Repeater {
-            model: ed.current && ed.current[2] ? ed.current[2].options : []
+            // a fresh list when community parts come or go (AequalynSettings.partsRev)
+            model: AequalynSettings.partsRev >= 0 && ed.current && ed.current[2] ? ed.current[2].options.slice() : []
             delegate: StyleTile {
                 required property string modelData
                 theme: ed.theme

@@ -244,6 +244,7 @@ Scope {
             let v = null;
             try { v = JSON.parse(json); } catch (e) { return "not a look"; }
             if (!v || typeof v !== "object" || Array.isArray(v)) return "not a look";
+            AequalynSettings.refreshParts();
             if (piece === "bar") {
                 const next = BarLooks.fromLook(AequalynSettings.barStyleCfg, v);
                 if (!next) return "not a look";
