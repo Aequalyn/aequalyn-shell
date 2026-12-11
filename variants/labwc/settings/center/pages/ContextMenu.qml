@@ -42,6 +42,17 @@ CcPage {
 
     actions: [ CcButton { text: "Apply"; icon: "\u{F0459}"; primary: true; onClicked: page.regenerate() } ]
 
+    // drawn by the shell in the panel look (plugins/desktopMenu), or labwc's own menu
+    CcSection {
+        title: "How it looks"
+        CcToggle {
+            title: "In the panel look"
+            sub: "Drawn by Aequalyn in the look Atelier gives it (Panels: Context menu). Off: labwc's own menu."
+            checked: page.labCfg().contextMenuShell !== false
+            onToggled: v => { AequalynSettings.setIn("labwc", "contextMenuShell", v); page.regenerate() }
+        }
+    }
+
     // current items: each editable (label + command) with reorder + remove
     Repeater {
         model: page.ctxItems
