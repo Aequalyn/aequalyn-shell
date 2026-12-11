@@ -83,7 +83,10 @@ The bar is painted behind its widgets and the docks are painted by the same engi
 in five families (Calm, Isles, Pebbles, Glow, Crafted); 8 ensembles dress the bar and every
 dock in one click. Most widgets open a quick panel under them, on the click you choose.
 The bell counts the notifications that came since you last looked and opens the latest in
-its own quick panel, with Do not disturb and the whole history.
+its own quick panel, with Do not disturb and the whole history. Notifications pop up where
+Control Center -> Desktop -> Notifications says (`appearance.notificationPosition`: a
+corner, the middle of the top or bottom, or the middle of a side), always clear of the bar
+and of every dock on screen on that edge, reserving space or not (`DocksService.edgeSpan`).
 Right-click any dock for its settings.
 
 | Battery | Clipboard |
