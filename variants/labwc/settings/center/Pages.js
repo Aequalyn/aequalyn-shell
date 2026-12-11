@@ -13,7 +13,7 @@
 // (Apps -- default apps, web apps, packages, AI tools -- live in the Store, not here.)
 var categories = [
     { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens"] },
-    { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "media", "clipboard", "showcase", "contextmenu"] },
+    { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher", "windowdecorations"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
     { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["labwc", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
@@ -48,6 +48,9 @@ var pages = {
     bar:       { label: "Bar", icon: "\u{F10AB}", file: "Bar",
                  words: ["Bar shape", "Bar look", "Bar height", "Bar see-through", "Widgets on the bar", "Hide a widget", "Bar and docks together"],
                  also: "top panel taskbar widgets opacity size pills islands pebbles" },
+    notifications: { label: "Notifications", icon: "\u{F009A}", file: "Notifications",
+                 words: ["Notification position", "Where notifications pop up"],
+                 also: "notifications popups position place corner top bottom left right middle toast" },
     dock:      { label: "Dock", icon: "\u{F10A9}", file: "Dock",
                  words: ["Add a dock", "Dock position", "Hide the dock", "Dock icons", "Dock look"],
                  also: "launcher pinned apps taskbar autohide" },
