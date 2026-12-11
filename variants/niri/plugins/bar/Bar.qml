@@ -463,6 +463,9 @@ Scope {
                     : region === "center" ? AequalynSettings.barCenter.length : AequalynSettings.barRight.length
           hoverRegion = region
           hoverIndex = Math.max(0, Math.min(len, idx))
+          // the logo (the apps menu) opens the bar: nothing else is dropped before it
+          if (region === "left" && hoverIndex === 0 && dragPlugin !== "appsmenu" && AequalynSettings.barLeft[0] === "appsmenu")
+            hoverIndex = 1
         }
         function finishDrag() {
           const from = dragRegion, fromIndex = dragIndex, to = hoverRegion, toIndex = hoverIndex
