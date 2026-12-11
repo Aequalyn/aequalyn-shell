@@ -16,6 +16,7 @@ import QtQuick
 import "root:/settings"
 import "root:/style"
 import "root:/i18n"
+import "root:/plugins/bar/quick"
 import Quickshell.Hyprland
 
 Scope {
@@ -151,8 +152,14 @@ Scope {
             anchors { top: true; bottom: true; left: true; right: true }
             MouseArea {
                 anchors.fill: parent
-                acceptedButtons: Qt.RightButton
-                onPressed: mouse => root.showAt(desk.modelData.x + mouse.x, desk.modelData.y + mouse.y)
+                // any click here is a click on the desktop: it closes the bar's quick panels,
+                // which the compositor does not do for a layer of the shell's own
+                acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                onPressed: mouse => {
+                    Quick.closeAll()
+                    if (mouse.button === Qt.RightButton)
+                        root.showAt(desk.modelData.x + mouse.x, desk.modelData.y + mouse.y)
+                }
             }
         }
     }

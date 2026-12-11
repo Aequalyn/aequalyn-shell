@@ -39,6 +39,13 @@ Scope {
     if (open) root.quickPanelVisible = false;
   }
   onQuickPanelVisibleChanged: if (quickPanelVisible) root.widgetPopup = ""
+  Connections {
+    target: Quick
+    function onCloseAll() {
+      root.widgetPopup = "";
+      root.quickPanelVisible = false;
+    }
+  }
   // what a click on widget `id` does, as you chose (Bar page): "quick" (its quick panel),
   // "main" (its own thing), "right" (its own right click) or "middle". The click its
   // quick panel takes from the left button moves the main thing to the right one.

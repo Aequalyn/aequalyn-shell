@@ -18,5 +18,8 @@ Singleton {
     // keyboard only after a click, so then it opens without taking it (closed by the same
     // key or command, or a click on its widget)
     property bool byKey: false
+    // close every quick panel on every screen: a click on the shell's own desktop layer
+    // (plugins/desktopMenu) is not "outside" to the compositor, so it says so here
+    signal closeAll()
     function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 }
