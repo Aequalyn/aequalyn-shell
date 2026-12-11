@@ -91,6 +91,9 @@ Scope {
   // widgets keep their own chips unless every widget already sits in a pill
   readonly property bool chips: !styled || (look.shape !== "widgets" && AequalynSettings.barStyleCfg.chips !== false)
   readonly property color chipColor: chips ? theme.bgSurface : "transparent"
+  // the look the bar widgets' panels wear (Atelier -> Panels): a widget's own panel can wear
+  // it too, painted with PanelBody (root:/style); boxed widgets get it through slots.json
+  readonly property var panelLook: AequalynSettings.panelStyle("widgets")
   readonly property int floatGap: styled ? Shapes.floatGapFor(look) : 0
   readonly property int bandThickness: styled ? Shapes.thicknessFor(barSize, look) : barSize
   readonly property int windowThickness: bandThickness + floatGap
@@ -341,6 +344,7 @@ Scope {
   readonly property string boxThemeKey: theme ? [theme.bgBase, theme.bgSurface, theme.textPrimary, theme.textMuted,
                                                  theme.accentPrimary, theme.bgSelected, chipColor, textColor].join() : ""
   onBoxThemeKeyChanged: Qt.callLater(root.writeBoxes)
+  onPanelLookChanged: Qt.callLater(root.writeBoxes)
   // a new bar: every boxed widget hides until its slot is laid out again (no widget left
   // over a place where something else now is); called when the bar is made
   function resetBoxes() {
@@ -361,6 +365,8 @@ Scope {
                      "textMuted", "accentPrimary", "accentCyan", "accentGreen", "accentOrange", "accentRed",
                      "urgencyLow", "urgencyNormal", "urgencyCritical", "batteryGood", "batteryWarning", "batteryCritical"])
       if (t[k] !== undefined) pal[k] = String(t[k]);
+    // a theme's own gradient, for the lines of a panel that wears the bar's look
+    if (t.borderColors && t.borderColors.length) pal.borderColors = Array.from(t.borderColors).map(c => String(c));
     const sent = Object.assign({}, root.boxSent);
     for (let i = 0; i < boxWriters.count; i++) {
       const w = boxWriters.objectAt(i);
@@ -368,7 +374,8 @@ Scope {
       const doc = JSON.stringify({ slots: Object.values(root.boxSlots[w.pluginId]), theme: pal, position: root.position,
                                    vertical: root.vertical, thickness: root.bandThickness, window: root.windowThickness,
                                    iconFont: root.iconFont, chipAcross: root.chipAcross, barSize: root.barSize,
-                                   chipColor: String(root.chipColor), textColor: String(root.textColor) });
+                                   chipColor: String(root.chipColor), textColor: String(root.textColor),
+                                   panelLook: root.panelLook });
       if (sent[w.pluginId] === doc) continue;
       sent[w.pluginId] = doc;
       w.setText(doc);

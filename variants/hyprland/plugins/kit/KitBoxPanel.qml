@@ -7,12 +7,19 @@
 //   function toggle() { panel.toggle() }            // aequalyn-watchdog plugin-call weather toggle
 //   (in Widget.qml)  MouseArea { anchors.fill: parent; onClicked: bar.call("toggle") }
 //
+// To wear the look of the bar widgets' panels (Atelier -> Panels: ends, surface, lines,
+// ornaments, shadow) instead of a frame of its own, set `followBar: true` and keep what it
+// holds `insetX` from the sides and `insetY` from the top and bottom (the look's ends and
+// shadow), growing implicitWidth by 2 * insetX and implicitHeight by 2 * insetY.
+//
 // Whatever it asks, the plugin's Wayland gatekeeper holds it to the top layer, a keyboard
 // only while it is clicked into, and no bigger than a panel.
 import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Wayland
+import "root:/style"
+import "root:/plugins/bar/quick" as AqQuick
 
 PanelWindow {
     id: panel
@@ -28,6 +35,12 @@ PanelWindow {
     readonly property string edge: box.position || "top"
     readonly property int thick: box.window || 0
     readonly property int gap: 6
+    // the bar widgets' panel look, as the bar said it (slots.json); null from a bar too old to say
+    property bool followBar: false
+    readonly property var panelLook: box.panelLook && typeof box.panelLook === "object" ? box.panelLook : null
+    readonly property bool wearing: panel.followBar && panel.panelLook !== null
+    readonly property int insetX: panel.wearing ? body.reach + body.glow : 0
+    readonly property int insetY: panel.wearing ? body.glow : 0
     FileView {
         path: /^[a-z][a-z0-9-]{1,39}$/.test(panel.pluginId)
               ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/" + panel.pluginId + "/slots.json"
@@ -66,6 +79,14 @@ PanelWindow {
         bottom: panel.edge === "bottom" ? panel.thick + panel.gap : 0
         left: panel.edge === "left" ? panel.thick + panel.gap : (panel.edge === "right" ? 0 : panel.along)
         right: panel.edge === "right" ? panel.thick + panel.gap : 0
+    }
+    PanelBody {
+        id: body
+        anchors.fill: parent
+        z: -1
+        visible: panel.wearing
+        look: panel.panelLook || ({})
+        theme: AqQuick.Quick.theme
     }
     // Escape closes it, once it has the keyboard
     Item {

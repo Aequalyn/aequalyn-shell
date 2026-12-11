@@ -118,6 +118,8 @@ ShellRoot {
     readonly property var themeColors: {
         const t = host.box.theme || {}, out = {}
         for (const k of host.themeKeys) out[k] = t[k] !== undefined ? Qt.lighter(t[k], 1.0) : fallbackTheme[k]
+        // a theme's own gradient, when it has one (PanelBody's lines)
+        if (Array.isArray(t.borderColors) && t.borderColors.length) out.borderColors = t.borderColors.filter(c => typeof c === "string" && /^#[0-9a-fA-F]{6,8}$/.test(c))
         return out
     }
     AqBar.DefaultTheme { id: fallbackTheme }
@@ -220,6 +222,8 @@ ShellRoot {
                 readonly property string iconFont: host.box.iconFont || "monospace"
                 readonly property color chipColor: host.box.chipColor || "transparent"
                 readonly property color textColor: host.box.textColor || (boxBar.theme.textPrimary || "white")
+                // the look of the bar widgets' panels, as the bar said it (null from a bar too old to say)
+                readonly property var panelLook: host.box.panelLook && typeof host.box.panelLook === "object" ? host.box.panelLook : null
                 property string widgetPopup: ""
                 property var popupScreen: null
                 function toggleWidgetPopup(id, scr, byKey) {
