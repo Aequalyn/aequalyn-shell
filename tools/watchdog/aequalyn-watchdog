@@ -2876,13 +2876,15 @@ def cmd_status(args) -> int:
         print(json.dumps(st, indent=2))
         return 0
     sh = st.get("shell", {})
+    # the name column fits the longest plugin id, so the state never runs into it
+    w = max([len("shell")] + [len(p["id"]) for p in st.get("plugins", [])]) + 1
     state = "up" if sh.get("running") else "DOWN"
-    print(f"shell    {state:<6} pid {sh.get('pid') or '-':<8} "
+    print(f"{'shell':<{w}}{state:<6} pid {sh.get('pid') or '-':<8} "
           f"ram {sh.get('rssMiB', 0):>7.1f} MiB / {sh.get('budgetMiB')} MiB   "
           f"failures {sh.get('failures')}")
     for p in st.get("plugins", []):
         state = "up" if p.get("running") else "DOWN"
-        print(f"{p['id']:<9}{state:<6} pid {p.get('pid') or '-':<8} "
+        print(f"{p['id']:<{w}}{state:<6} pid {p.get('pid') or '-':<8} "
               f"ram {p.get('rssMiB', 0):>7.1f} MiB / {p.get('budgetMiB')} MiB   "
               f"failures {p.get('failures')}"
               + (f"   [test: {p['test']}]" if p.get("test") else ""))
