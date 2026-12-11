@@ -51,12 +51,16 @@ PanelWindow {
         left: panel.edge !== "right"
         right: panel.edge === "right"
     }
-    // next to its slot, beyond the bar; centred on the slot along the bar
-    readonly property int along: panel.slot
-        ? (panel.edge === "left" || panel.edge === "right"
-           ? Math.max(0, panel.slot.y + panel.slot.h / 2 - panel.implicitHeight / 2)
-           : Math.max(0, panel.slot.x + panel.slot.w / 2 - panel.implicitWidth / 2))
-        : 0
+    // next to its slot, beyond the bar; centred on the slot along the bar, and never past
+    // either end of the screen
+    readonly property int along: {
+        if (!panel.slot) return 0
+        const side = panel.edge === "left" || panel.edge === "right"
+        const size = side ? panel.implicitHeight : panel.implicitWidth
+        const room = panel.screen ? (side ? panel.screen.height : panel.screen.width) : 100000
+        const want = side ? panel.slot.y + panel.slot.h / 2 - size / 2 : panel.slot.x + panel.slot.w / 2 - size / 2
+        return Math.max(0, Math.min(want, room - size))
+    }
     margins {
         top: panel.edge === "top" ? panel.thick + panel.gap : (panel.edge === "bottom" ? 0 : panel.along)
         bottom: panel.edge === "bottom" ? panel.thick + panel.gap : 0
