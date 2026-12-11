@@ -110,9 +110,13 @@ In `plugin.json` (a Store plugin):
     that wide and writes where it is (and the theme's colours) to the plugin's folder; the
     plugin's own process draws `Widget.qml` over it. The widget gets `bar` with `theme`,
     `vertical`, `position`, `thickness` and `call(name)`. Any QML: animations, shaders,
-    canvases. A crash leaves an empty slot, never a broken bar.
+    canvases. A crash leaves an empty slot, never a broken bar. Its panels wear the
+    distro's theme as the shell's do: `Cc.theme` and `Quick.theme` are the whole palette
+    the bar uses (or keep colours of your own, your choice). Dragged, the widget takes no
+    clicks, so a drop never opens its panel.
   - *a quick panel:* `KitBoxPanel { pluginId: "<id>"; implicitWidth: 320; implicitHeight: 240 }`
-    in the main file opens under the slot, on that screen, whichever edge the bar is on.
+    in the main file opens under the slot, on that screen, whichever edge the bar is on,
+    and never past either end of the screen.
   - *a keybind:* `aequalyn-watchdog plugin-call <id> <function>` calls a function of the
     main file (`function toggle() { panel.toggle() }`); bind it in Control Center ->
     Keybinds. The widget calls the same with `bar.call("toggle")`.
