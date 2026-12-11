@@ -185,8 +185,8 @@ ShellRoot {
             exclusionMode: ExclusionMode.Ignore
             color: "transparent"
             anchors {
-                top: boxWin.edge !== "bottom" || host.box.vertical
-                bottom: boxWin.edge === "bottom" || host.box.vertical
+                top: boxWin.edge !== "bottom" || !!host.box.vertical
+                bottom: boxWin.edge === "bottom" || !!host.box.vertical
                 left: boxWin.edge !== "right" || !host.box.vertical
                 right: boxWin.edge === "right" || !host.box.vertical
             }
