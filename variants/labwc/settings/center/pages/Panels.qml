@@ -25,6 +25,7 @@ CcPage {
         { key: "notifications", label: "Notifications" },
         { key: "osd", label: "On-screen display" },
         { key: "power", label: "Power menu" },
+        { key: "contextmenu", label: "Context menu" },
         { key: "dialogs", label: "Dialogs" },
         { key: "cc", label: "Control Center" },
         { key: "store", label: "Store" },
