@@ -12,6 +12,7 @@ import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
 import "root:/style/backdrop"
+import "root:/style"
 import "root:/i18n"
 
 Scope {
@@ -81,16 +82,28 @@ Scope {
                 }
             }
 
+            // its body, painted as the bar and the docks are (Control Center -> Look -> Panels)
+            PanelBody {
+                anchors.fill: powerCard
+                anchors.topMargin: -glow
+                anchors.bottomMargin: -glow
+                anchors.leftMargin: -glow - reach
+                anchors.rightMargin: -glow - reach
+                look: powerCard.panelLook
+                theme: root.theme
+                opacity: powerCard.opacity
+                scale: powerCard.scale
+            }
             Rectangle {
+                id: powerCard
                 anchors.centerIn: parent
                 opacity: veil.progress
                 scale: 0.97 + 0.03 * veil.progress
                 width: 360
                 height: col.implicitHeight + 32
-                radius: 16
-                color: root.theme.bgBase
-                border.color: root.theme.bgBorder
-                border.width: 1
+                readonly property var panelLook: AequalynSettings.panelStyle("power")
+                radius: panelLook.radius
+                color: "transparent"
                 MouseArea { anchors.fill: parent; onClicked: {} }
 
                 ColumnLayout {

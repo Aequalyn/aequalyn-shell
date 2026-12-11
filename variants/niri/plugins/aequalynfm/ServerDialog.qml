@@ -1,6 +1,8 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
 import "root:/i18n"
+import "root:/settings"
+import "root:/style"
 
 // connecting to another computer, as one card that changes as it goes: the
 // address (with the servers from before), the wait while the server answers,
@@ -236,14 +238,27 @@ Item {
 
     }
 
+    // its body, painted as the bar and the docks are (Control Center -> Look -> Panels, Dialogs)
+    PanelBody {
+        anchors.fill: card
+        anchors.topMargin: -glow
+        anchors.bottomMargin: -glow
+        anchors.leftMargin: -glow - reach
+        anchors.rightMargin: -glow - reach
+        look: AequalynSettings.panelStyle("dialogs")
+        theme: Theme.t
+        visible: card.visible
+        opacity: card.opacity
+        scale: card.scale
+    }
     Rectangle {
         id: card
 
         anchors.centerIn: parent
         width: Math.min(parent.width - Theme.dp(36), Theme.dp(440))
         height: body.implicitHeight + Theme.dp(36)
-        radius: 12
-        color: Theme.bgHigh
+        radius: AequalynSettings.panelStyle("dialogs").radius
+        color: "transparent"
         opacity: dlg.shown ? 1 : 0
         scale: dlg.shown ? 1 : 0.94
         focus: dlg.shown

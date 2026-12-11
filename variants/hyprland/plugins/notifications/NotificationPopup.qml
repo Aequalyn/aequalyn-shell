@@ -12,6 +12,7 @@ import Quickshell.Services.Notifications
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/style"
 import "root:/i18n"
 
 Scope {
@@ -113,12 +114,20 @@ Scope {
 
                         Layout.fillWidth: true
                         Layout.preferredHeight: cardContent.implicitHeight + 24
-                        radius: 12
-                        color: root.theme.bgBase
-                        border.color: modelData.urgency === NotificationUrgency.Critical ? root.theme.urgencyCritical :
-                                      modelData.urgency === NotificationUrgency.Low     ? root.theme.urgencyLow     : root.theme.bgBorder
-                        border.width: 1
+                        // painted as the bar and the docks are (Control Center -> Look -> Panels); a
+                        // critical one keeps its urgent border over it
+                        radius: notifBody.look.radius
+                        color: "transparent"
+                        border.color: modelData.urgency === NotificationUrgency.Critical ? root.theme.urgencyCritical : "transparent"
+                        border.width: modelData.urgency === NotificationUrgency.Critical ? 1 : 0
                         clip: true
+                        PanelBody {
+                            id: notifBody
+                            anchors.fill: parent
+                            z: -1
+                            look: AequalynSettings.panelStyle("notifications")
+                            theme: root.theme
+                        }
 
                         Accessible.role: Accessible.StaticText
                         Accessible.name: (modelData.urgency === NotificationUrgency.Critical ? "[Critical] " :
@@ -153,8 +162,8 @@ Scope {
                         ColumnLayout {
                             id: cardContent
                             anchors.fill: parent
-                            anchors.leftMargin: 16
-                            anchors.rightMargin: 12
+                            anchors.leftMargin: 16 + notifBody.reach + notifBody.glow
+                            anchors.rightMargin: 12 + notifBody.reach + notifBody.glow
                             anchors.topMargin: 12
                             anchors.bottomMargin: 12
                             spacing: 6

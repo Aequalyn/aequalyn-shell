@@ -155,7 +155,7 @@ QtObject {
     // One style for every panel ("all"), and, by choice, one of its own per family that
     // changes only those keys: the central quick panel, the bar widgets' panels, the Control
     // Center, the Store, the keybinds, the welcome page and the installer.
-    readonly property var panelFamilies: ["quick", "widgets", "launchers", "cc", "store", "keybinds", "welcome", "installer"]
+    readonly property var panelFamilies: ["quick", "widgets", "launchers", "notifications", "osd", "power", "dialogs", "cc", "store", "keybinds", "welcome", "installer"]
     // what a panel is made of, as the bar and the docks are (style/Style.js): its ends,
     // surface, fill, lines, border, ornaments, shadow... and its corners and opacity. The
     // defaults are the panels as they always were: solid, a subtle border, a soft shadow.

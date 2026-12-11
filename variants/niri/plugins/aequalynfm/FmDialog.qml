@@ -1,6 +1,8 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
 import "root:/i18n"
+import "root:/settings"
+import "root:/style"
 
 // one modal card for everything aequalyn-fm asks: confirm, name a thing, pick an app,
 // show a file's details. ask(opts, cb) calls back cb(accepted, value)
@@ -126,14 +128,27 @@ Item {
 
     }
 
+    // its body, painted as the bar and the docks are (Control Center -> Look -> Panels, Dialogs)
+    PanelBody {
+        anchors.fill: card
+        anchors.topMargin: -glow
+        anchors.bottomMargin: -glow
+        anchors.leftMargin: -glow - reach
+        anchors.rightMargin: -glow - reach
+        look: AequalynSettings.panelStyle("dialogs")
+        theme: Theme.t
+        visible: card.visible
+        opacity: card.opacity
+        scale: card.scale
+    }
     Rectangle {
         id: card
 
         anchors.centerIn: parent
         width: Math.min(parent.width - Theme.dp(48), dlg.mode === "info" ? Theme.dp(460) : Theme.dp(420))
         height: body.implicitHeight + Theme.dp(48)
-        radius: 12
-        color: Theme.bgHigh
+        radius: AequalynSettings.panelStyle("dialogs").radius
+        color: "transparent"
         opacity: dlg.shown ? 1 : 0
         scale: dlg.shown ? 1 : 0.94
         focus: dlg.shown && dlg.mode !== "input"

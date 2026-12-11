@@ -10,6 +10,7 @@ import Quickshell.Services.Pipewire
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/style"
 import "root:/i18n"
 
 Scope {
@@ -140,9 +141,19 @@ Scope {
           width: 36
           height: 200
           radius: 25
-          color: root.theme.bgBase
-          border.color: root.theme.bgBorder
-          border.width: 1
+          color: "transparent"
+          // painted as the bar and the docks are, along its height (Control Center -> Look -> Panels)
+          PanelBody {
+              anchors.fill: parent
+              anchors.leftMargin: -glow
+              anchors.rightMargin: -glow
+              anchors.topMargin: -glow - reach
+              anchors.bottomMargin: -glow - reach
+              z: -1
+              vertical: true
+              look: AequalynSettings.panelStyle("osd")
+              theme: root.theme
+          }
           opacity: root.showVolume ? 1 : 0
 
           Behavior on opacity { NumberAnimation { duration: 150 } }
@@ -210,9 +221,19 @@ Scope {
           width: 36
           height: 200
           radius: 25
-          color: root.theme.bgBase
-          border.color: root.theme.bgBorder
-          border.width: 1
+          color: "transparent"
+          // painted as the bar and the docks are, along its height (Control Center -> Look -> Panels)
+          PanelBody {
+              anchors.fill: parent
+              anchors.leftMargin: -glow
+              anchors.rightMargin: -glow
+              anchors.topMargin: -glow - reach
+              anchors.bottomMargin: -glow - reach
+              z: -1
+              vertical: true
+              look: AequalynSettings.panelStyle("osd")
+              theme: root.theme
+          }
           opacity: root.showBrightness ? 1 : 0
 
           Behavior on opacity { NumberAnimation { duration: 150 } }
