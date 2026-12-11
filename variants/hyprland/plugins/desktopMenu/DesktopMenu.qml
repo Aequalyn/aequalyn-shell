@@ -143,7 +143,9 @@ Scope {
             screen: desk.modelData
             color: "transparent"
             WlrLayershell.layer: WlrLayer.Bottom
-            WlrLayershell.namespace: "aequalyn-desktop-menu"
+            // no "aequalyn-" / "quickshell-": Hyprland's blur rules for those would blur the whole
+            // wallpaper under this clear layer, and updates leave window-rules.lua as it is
+            WlrLayershell.namespace: "desktop-click-catcher"
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
             exclusionMode: ExclusionMode.Ignore
             anchors { top: true; bottom: true; left: true; right: true }
@@ -162,7 +164,8 @@ Scope {
         color: "transparent"
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: win.visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
-        WlrLayershell.namespace: "aequalyn-context-menu"
+        // quickshell-*: blurred only behind the card (window-rules.lua ignore_alpha), never full-screen
+        WlrLayershell.namespace: "quickshell-context-menu"
         exclusionMode: ExclusionMode.Ignore
         anchors { top: true; bottom: true; left: true; right: true }
 
