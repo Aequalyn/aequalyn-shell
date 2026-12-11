@@ -11,6 +11,9 @@ Canvas {
     id: body
     property var look: ({})
     property var theme: null
+    // a tall thin shape (an on-screen display pill): painted along its height, its ends at the
+    // top and the bottom, and `reach` then counts from those
+    property bool vertical: false
     readonly property int glow: Math.min(12, Style.marginFor(body.look))
     readonly property var pal: Colors.fromTheme(body.theme ? {
         bgBase: body.theme.bgBase, textPrimary: body.theme.textPrimary,
@@ -22,12 +25,12 @@ Canvas {
     // grows by it, so what it holds always sits inside the shape, whatever the ends
     readonly property int reach: Math.max(body.endsReach, body.ornamentReach)
     readonly property int endsReach: ["rounded", "square"].indexOf(body.look.ends || "rounded") >= 0 ? 0
-        : Math.ceil(Paint.panelReach(body.look, 100000, Math.max(2, height - 2 * body.glow), body.endCap))
+        : Math.ceil(Paint.panelReach(body.look, 100000, Math.max(2, (body.vertical ? width : height) - 2 * body.glow), body.endCap))
     // ornaments that sit inside each end, as far in as they reach (parts/Ornaments.js), a
     // share of the thickness they are sized by (endCap on a panel)
     readonly property int ornamentReach: Math.ceil(body.endCap * ({ scrolls: 0.66, crown: 0.78, laurels: 1.0, chevrons: 0.46 }[body.look.ornaments] || 0))
     readonly property int endCap: 48
-    readonly property string key: JSON.stringify([body.look, body.pal, width, height])
+    readonly property string key: JSON.stringify([body.look, body.pal, width, height, body.vertical])
     onKeyChanged: requestPaint()
     onVisibleChanged: if (visible) requestPaint()
     onPaint: {
@@ -37,6 +40,7 @@ Canvas {
         {
             const p = Style.params(body.look, body.pal, width, height, body.glow, { edge: "bottom" });
             p.endCap = body.endCap;
+            p.vertical = body.vertical;
             // how strong each part is (Control Center -> Look -> Panels)
             p.surfaceAlpha = (body.look.surfaceOpacity ?? 100) / 100;
             p.linesAlpha = (body.look.linesOpacity ?? 100) / 100;
