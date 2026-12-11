@@ -88,6 +88,12 @@ Control Center -> Desktop -> Notifications says (`appearance.notificationPositio
 corner, the middle of the top or bottom, or the middle of a side), always clear of the bar
 and of every dock on screen on that edge, reserving space or not (`DocksService.edgeSpan`).
 Right-click any dock for its settings.
+The desktop's right-click menu (`plugins/desktopMenu`) wears the panel look (Atelier ->
+Panels -> Context menu) and lists the items Control Center -> Desktop -> Context menu keeps.
+On labwc it replaces labwc's own menu unless that page says otherwise (`labwc.contextMenu*`).
+On Hyprland and niri it is off until that page turns it on (`desktopMenu.enabled`, `.items`);
+then a transparent layer under the windows takes the desktop's right click. From a key or a
+script: `aequalyn-qs-ipc call contextmenu open`.
 
 | Battery | Clipboard |
 | --- | --- |
