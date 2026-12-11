@@ -285,6 +285,18 @@ Scope {
     return zone;
   }
 
+  // how far in from that edge of that monitor the docks on screen reach, reserving or not
+  // (the bar beside them included): what a notification keeps clear of
+  function edgeSpan(mon, edge) {
+    let span = 0;
+    for (let i = 0; i < docks.length; i++) {
+      const d = docks[i];
+      if (d.edge === edge && monOf(d) === mon && (!d.autohide || shown[i] === true))
+        span = Math.max(span, barOffset(mon, edge) + dockThick(d) + marginOf(edge));
+    }
+    return span;
+  }
+
   // changes
   function patch(i, key, value) {
     const n = docks.slice();

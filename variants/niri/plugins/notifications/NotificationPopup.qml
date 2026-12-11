@@ -14,6 +14,7 @@ import QtQuick.Layouts
 import "root:/settings"
 import "root:/style"
 import "root:/i18n"
+import "root:/plugins/atelier"
 
 Scope {
     id: root
@@ -84,9 +85,32 @@ Scope {
 
             exclusionMode: ExclusionMode.Ignore
 
+            // where they pop up (Control Center -> Notifications), and never over the bar or a
+            // dock: each edge keeps clear of what is on it there, reserving space or not
+            readonly property string place: AequalynSettings.notificationPosition
+            readonly property bool atTop: place.indexOf("top") === 0
+            readonly property bool atBottom: place.indexOf("bottom") === 0
+            readonly property bool atLeft: place.indexOf("left") > 0
+            readonly property bool atRight: place.indexOf("right") > 0
+            readonly property var docks: AtelierHost.docks
+            function clear(edge) {
+                const mon = notifWindow.screen ? notifWindow.screen.name : ""
+                const bar = notifWindow.docks ? notifWindow.docks.barOffset(mon, edge)
+                          : (AequalynSettings.barPosition === edge ? AequalynSettings.barHeight : 0)
+                return Math.max(bar, notifWindow.docks ? notifWindow.docks.edgeSpan(mon, edge) : 0)
+            }
+
             anchors {
-                top: true
-                right: true
+                top: notifWindow.atTop
+                bottom: notifWindow.atBottom
+                left: notifWindow.atLeft
+                right: notifWindow.atRight
+            }
+            margins {
+                top: notifWindow.atTop ? notifWindow.clear("top") : 0
+                bottom: notifWindow.atBottom ? notifWindow.clear("bottom") : 0
+                left: notifWindow.atLeft ? notifWindow.clear("left") : 0
+                right: notifWindow.atRight ? notifWindow.clear("right") : 0
             }
 
             implicitWidth: 380
@@ -94,10 +118,8 @@ Scope {
 
             ColumnLayout {
                 id: notifColumn
-                anchors.top: parent.top
-                anchors.right: parent.right
-                anchors.topMargin: 10
-                anchors.rightMargin: 10
+                x: 10
+                y: 10
                 width: 360
                 spacing: 8
 

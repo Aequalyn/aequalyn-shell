@@ -39,6 +39,10 @@ QtObject {
     property int barHeight: 32
     // the screen edge the bar sits on: "top", "bottom", "left" or "right"
     property string barPosition: "top"
+    // where notifications pop up (Control Center -> Notifications), always clear of the bar and docks
+    readonly property var notificationPlaces: ["top-left", "top-center", "top-right", "middle-left", "middle-right",
+                                               "bottom-left", "bottom-center", "bottom-right"]
+    property string notificationPosition: "top-right"
     property int barOpacity: 100
     // widest the bar's regions get before they scroll, in % of the bar's width, so it's the
     // same on every screen (never into the next region); 33 = equal thirds, 0 = as wide as fits
@@ -678,6 +682,7 @@ QtObject {
                 barRight: root.barRight,
                 barHeight: root.barHeight,
                 barPosition: root.barPosition,
+                notificationPosition: root.notificationPosition,
                 barOpacity: root.barOpacity,
                 barSidePercent: root.barSidePercent,
                 barClicks: root.barClicks,
@@ -980,6 +985,7 @@ QtObject {
         root.themeBrowser = pick(a.themeBrowser, root.themeBrowser)
         root.barHeight = pick(a.barHeight, root.barHeight)
         root.barPosition = ["bottom", "left", "right"].indexOf(a.barPosition) >= 0 ? a.barPosition : "top"
+        root.notificationPosition = root.notificationPlaces.indexOf(a.notificationPosition) >= 0 ? a.notificationPosition : "top-right"
         root.barOpacity = pick(a.barOpacity, root.barOpacity)
         root.barSidePercent = Math.max(0, Math.min(100, Math.round(Number(pick(a.barSidePercent, root.barSidePercent)) || 0)))
         root.barClicks = a.barClicks && typeof a.barClicks === "object" && !Array.isArray(a.barClicks) ? a.barClicks : ({})
