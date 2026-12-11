@@ -6,6 +6,7 @@ import QtQuick
 import "Style.js" as Style
 import "Paint.js" as Paint
 import "Colors.js" as Colors
+import "parts/Surfaces.js" as Surfaces
 
 Canvas {
     id: body
@@ -30,22 +31,37 @@ Canvas {
     // share of the thickness they are sized by (endCap on a panel)
     readonly property int ornamentReach: Math.ceil(body.endCap * ({ scrolls: 0.66, crown: 0.78, laurels: 1.0, chevrons: 0.46 }[body.look.ornaments] || 0))
     readonly property int endCap: 48
-    readonly property string key: JSON.stringify([body.look, body.pal, width, height, body.vertical])
+    // the readability guard: a panel holds words, so no surface or glass leaves its fill thinner
+    // than 60% of the opacity chosen for it; one with no fill at all (clear) is frosted instead
+    readonly property var worn: {
+        const l = Object.assign({}, body.look);
+        const S = Surfaces.byKey[l.surface] || {};
+        let k = typeof S.fill === "number" ? S.fill : 1;
+        if (l.fill === "glass") k *= 0.55;
+        if (k <= 0) { l.surface = "frost"; k = 1; }
+        if (k < 0.6) l.opacity = (typeof l.opacity === "number" ? l.opacity : 100) * 0.6 / k;
+        return l;
+    }
+    readonly property string key: JSON.stringify([body.worn, body.pal, width, height, body.vertical])
+    // the speed guard: painted when what it shows changes, never again just for being shown
+    // (a heavy surface on a big panel takes a while to paint)
+    property string paintedKey: ""
     onKeyChanged: requestPaint()
-    onVisibleChanged: if (visible) requestPaint()
+    onVisibleChanged: if (visible && body.paintedKey !== body.key) requestPaint()
     onPaint: {
         const ctx = getContext("2d");
         ctx.reset();
         if (width > 2 * body.glow && height > 2 * body.glow)
         {
-            const p = Style.params(body.look, body.pal, width, height, body.glow, { edge: "bottom" });
-            p.endCap = body.endCap;
+            const p = Style.params(body.worn, body.pal, width, height, body.glow, { edge: "bottom" });
+            p.endCap = body.endCap;   // ends keep their whole height, narrowed to endCap
             p.vertical = body.vertical;
             // how strong each part is (Control Center -> Look -> Panels)
             p.surfaceAlpha = (body.look.surfaceOpacity ?? 100) / 100;
             p.linesAlpha = (body.look.linesOpacity ?? 100) / 100;
-            p.ornamentAlpha = (body.look.ornamentOpacity ?? 100) / 100;   // ends keep their whole height, narrowed to endCap
+            p.ornamentAlpha = (body.look.ornamentOpacity ?? 100) / 100;
             Paint.paint(ctx, p);
+            body.paintedKey = body.key;
         }
     }
 }
