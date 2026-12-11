@@ -164,12 +164,22 @@ qs ipc call quickLooks bar               # bar | dock | lock | login | cursor | 
 
 **Panels** (Control Center -> Look -> Panels) set how panels look, with every part the bar
 and the docks have (ends, surface, lines, ornaments, fill, border, shadow; the Atelier's
-`StyleEditor`, painted by `style/PanelBody.qml` through `Paint.js` with ends kept bar-sized),
-plus corners and opacity, for all panels at once or per family (the quick panel, the bar widgets'
-panels, the Control Center, the Store, panels opened by keys, the welcome page, the
-installer). `settings.json` keeps it as `panelLook` (`{"all": {...}, "<family>": {...}}`); a
-panel reads `AequalynSettings.panelStyle("<family>")`: `QuickPopup` (`family`), `KitPanel`
-(`panelFamily`), and the frames of the Control Center, Store and welcome page.
+`StyleEditor`, painted by `style/PanelBody.qml` through `Paint.js`, ends and patterns kept
+bar-sized), plus corners and opacity of the panel, its surface, lines and ornaments: for
+all panels at once or per family (quick panel, bar widgets' panels, launchers,
+notifications, OSD, power menu, dialogs, Control Center, Store, keybinds and clipboard,
+welcome, installer). `settings.json` keeps it as `panelLook` (`{"all": {...}, "<family>":
+{...}}`); a panel reads `AequalynSettings.panelStyle("<family>")`: the defaults, then
+`all`, then one look everywhere (Theme -> "The panels join", `panelLookOver` from
+`KitFollow`), then the family's own. A panel grows by what its ends and ornaments need, so
+what it holds stays inside; guards keep it readable (no surface or glass thins its fill
+below 60% of its opacity; `clear` is frosted) and paint it only when it changes.
+
+Looks carry it too: a community look's `panels` piece (`aequalyn-store apply-look <id>
+--piece panels`), and its `parts`, new ends, surfaces and ornaments as data that
+`style/parts/Community.js` draws, read from `~/.local/share/aequalyn/parts.json` (written
+by the Store) before the settings, so a chosen part is never cleaned away. A part whose
+look is removed falls back to the default.
 
 A layout of the picker is one file in `plugins/atelier/layouts/` taking `theme`, `font`, `items`
 and `currentIndex`, exposing `columns` (for Up / Down) and emitting
