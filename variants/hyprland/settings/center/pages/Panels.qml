@@ -25,13 +25,14 @@ CcPage {
         { key: "notifications", label: "Notifications" },
         { key: "osd", label: "On-screen display" },
         { key: "power", label: "Power menu" },
+        { key: "contextmenu", label: "Context menu" },
         { key: "dialogs", label: "Dialogs" },
         { key: "cc", label: "Control Center" },
         { key: "store", label: "Store" },
         { key: "keybinds", label: "Keybinds" },
         { key: "welcome", label: "Welcome" },
         { key: "installer", label: "Installer" }
-    ]
+    ].filter(f => f.key !== "contextmenu" || (AequalynSettings.desktopMenuCfg || {}).enabled === true)   // the desktop menu's, while it is on
     readonly property var cur: AequalynSettings.panelStyle(page.family === "all" ? null : page.family)
     readonly property var own: (AequalynSettings.panelLookCfg || {})[page.family] || ({})
     readonly property bool hasOwn: page.family !== "all" && Object.keys(page.own).length > 0

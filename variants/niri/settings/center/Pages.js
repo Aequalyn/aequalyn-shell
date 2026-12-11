@@ -13,7 +13,7 @@
 // (Apps -- default apps, web apps, packages, AI tools -- live in the Store, not here.)
 var categories = [
     { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens"] },
-    { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase"] },
+    { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
     { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["niri", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
@@ -103,6 +103,9 @@ var pages = {
                  words: ["Clear clipboard cache", "Clear clipboard history", "Clipboard shortcut", "Super + Ctrl + V",
                          "Clips kept", "Paste with", "Never keep copies from", "Bar button shows"],
                  also: "clipscape clips copy paste history cache clear keybind super ctrl v pins privacy images picker colors appearance window bar" },
+    contextmenu: { label: "Context menu", icon: "\u{F0141}", file: "ContextMenu",
+                 words: ["Right click", "Desktop menu", "Menu items", "Reorder", "Add item", "Separator"],
+                 also: "right click desktop menu context menu reorder add remove separator" },
     showcase:  { label: "Showcase", icon: "\u{F0E6B}", file: "Showcase",
                  words: ["Desktop widgets", "Arrange widgets", "Widget looks", "Clock faces", "System readings", "Now playing", "Notes", "Countdowns", "Cards", "Widgets follow the theme", "Widgets follow the bar or dock", "Widget font"],
                  also: "showcase desktop widgets wallpaper display case clocks dates system readings music notes looks cards arrange" },
