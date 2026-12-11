@@ -51,7 +51,8 @@ needs privileges.
 - Store plugins are arbitrary code that runs as the user: key/screen group plugins run
   in-process, with the shell's rights; background ones in their own process behind a
   wall (bubblewrap + seccomp: an empty home, no network, D-Bus, Hyprland or shell IPC,
-  only what `needs` declares; `tools/watchdog/README.md`, "The wall"). A split key/screen
+  only what `needs` declares; `tools/watchdog/README.md`, "The wall"), held by the kernel
+  to a share of the machine (its own cgroup: half a core, 256 tasks, a memory ceiling). A split key/screen
   plugin puts its work in a walled worker and keeps a display half in the shell, checked
   (not walled) to only show things; one that is not split is badged Full access and
   installed only after an explicit yes.

@@ -208,6 +208,12 @@ its manifest for everyone to read, and a person pressing a button.
 
 ## Configuration
 
+A walled plugin also runs in a systemd scope of its own (`systemd-run --user --scope`), so
+the kernel holds it to its share: at most `pluginCpuPercent` of one core, `pluginTasksMax`
+processes and threads (no fork bomb), and memory at twice its RAM budget (the watchdog's
+own check acts first, at the budget). `pluginCpuPercent: 0`, or no user systemd, leaves the
+RAM budget alone (the log says so).
+
 Everything has a working default; `~/.config/aequalyn/watchdog.json`
 overrides any of it (create the file; it is read at `start`):
 
@@ -216,6 +222,9 @@ overrides any of it (create the file; it is read at `start`):
   "shellRamMb": 2048,
   "pluginRamMb": 256,
   "pluginRamMbById": { "weather": 512 },
+  "boxedRamMb": 512,
+  "pluginCpuPercent": 50,
+  "pluginTasksMax": 256,
   "heartbeatSeconds": 20,
   "heartbeatGraceSeconds": 20,
   "heartbeatTimeoutSeconds": 6,
