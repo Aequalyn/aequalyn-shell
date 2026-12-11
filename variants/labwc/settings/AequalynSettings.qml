@@ -164,10 +164,12 @@ QtObject {
                                                 pattern: "none", depth: "flat", gradientTo: "accent",
                                                 outlineGradient: false, radius: 16, opacity: 100 })
     property var panelLookCfg: ({ all: {} })
-    // the style family `f` wears: the defaults, then "all", then its own
+    // the leading look, while the panels join one look everywhere (KitFollow; never saved)
+    property var panelLookOver: null
+    // the style family `f` wears: the defaults, then "all", then one look everywhere, then its own
     function panelStyle(f) {
         const c = root.panelLookCfg || {};
-        return root.cleanPanelLook(Object.assign({}, root.panelLookDefaults, c.all || {}, (f && c[f]) || {}));
+        return root.cleanPanelLook(Object.assign({}, root.panelLookDefaults, c.all || {}, root.panelLookOver || {}, (f && c[f]) || {}));
     }
     function cleanPanelLook(l) {
         const n = (v, lo, hi, d) => { const x = Number(v); return isFinite(x) ? Math.max(lo, Math.min(hi, Math.round(x))) : d; };
@@ -228,7 +230,7 @@ QtObject {
     // theme that has none yet. font: the UI font from before Showcase's was put on.
     readonly property var matchDefaults: ({
         on: false, lead: "last", now: "bar", nowDock: 0,
-        bar: true, dock: true, showcase: true, cursor: true, text: true, colors: true,
+        bar: true, dock: true, showcase: true, cursor: true, text: true, colors: true, panels: false,
         perTheme: "off", fontBefore: "", fontSet: ""
     })
     property var matchCfg: matchDefaults
@@ -236,7 +238,7 @@ QtObject {
     readonly property var matchKeys: Object.keys(BarLooks.styleOf(BarLooks.defaults())).filter(k => k !== "style").concat(["colorMode", "barTint", "paletteUse", "outlineGradientDir", "shadowDir", "accentCap"])
     function cleanMatch(m) {
         const out = root._merge(root.matchDefaults, m)
-        for (const k of ["on", "bar", "dock", "showcase", "cursor", "text", "colors"]) out[k] = out[k] === true
+        for (const k of ["on", "bar", "dock", "showcase", "cursor", "text", "colors", "panels"]) out[k] = out[k] === true
         if (out.lead !== "last" && root.matchLeads.indexOf(out.lead) < 0) out.lead = "last"
         if (root.matchLeads.indexOf(out.now) < 0) out.now = "bar"
         out.nowDock = Math.max(0, Math.min(15, Math.round(Number(out.nowDock) || 0)))

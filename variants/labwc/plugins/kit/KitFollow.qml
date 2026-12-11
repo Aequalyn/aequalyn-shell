@@ -63,6 +63,17 @@ Singleton {
     readonly property var matchColors: root.match.colors ? root.leadColorCfg : null
     readonly property var barOver: root.joins("bar") ? Follow.bar(root.leadSource, root.matchColors) : null
     Binding { target: AequalynSettings; property: "barStyleOver"; value: root.barOver }
+    // the panels: the parts of the leading look a panel is made of (its own opacity stays, so
+    // what it holds stays readable)
+    readonly property var panelOver: {
+        if (!(root.match.on && root.match.panels === true)) return null
+        const s = root.leadSource.style, out = {}
+        for (const k of ["ends", "surface", "fill", "gradientTo", "pattern", "depth", "lines", "border", "borderWidth",
+                         "outlineGradient", "ornaments", "shadow", "radius"])
+            if (s[k] !== undefined) out[k] = s[k]
+        return out
+    }
+    Binding { target: AequalynSettings; property: "panelLookOver"; value: root.panelOver }
     readonly property var dockLook: root.match.on && root.match.dock ? Follow.dock(root.leadSource, root.matchColors) : null
     // what dock i wears over its own settings, or null
     function dockOver(i) { return !root.dockLook || (root.lead === "dock" && i === root.leadDock) ? null : root.dockLook }

@@ -85,6 +85,7 @@ CcPage {
         Repeater {
             model: [{ key: "bar", title: "The bar joins" }, { key: "dock", title: "The docks join" }, { key: "showcase", title: "Showcase joins" },
                     { key: "cursor", title: "The cursor joins", sub: "The one made in Plume." },
+                    { key: "panels", title: "The panels join", sub: "Every panel wears the leading look; a kind of panel set on its own in Panels keeps what you set for it." },
                     { key: "text", title: "The text joins", sub: "One font: Showcase is in the UI font, or the UI font is Showcase's while Showcase leads." },
                     { key: "colors", title: "Their colours too", sub: "Off: only the look; each keeps its own colours." }]
             delegate: CcToggle {
