@@ -65,6 +65,14 @@ memory than it protects. The rule above is the balance: background
 work and third-party code get a process each; the visual shell stays
 whole.
 
+A boxed plugin's bar widget is the exception that still draws on the bar:
+its host (`host/shell.qml`) keeps one layer-shell window per screen that
+spans the whole bar strip and never changes size, so the compositor has
+nothing to animate under the pointer. Its input region is the slot the bar
+reserved (`slots.json`); once the widget is dragged it grows to the strip,
+and the host writes the pointer's place along the bar to `drag.json` for
+the bar to move the slot.
+
 ## The CLI
 
 ```
