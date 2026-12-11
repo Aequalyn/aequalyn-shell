@@ -156,6 +156,10 @@ QtObject {
         mic: true, media: true, actions: true
     })
     property var quickPanelCfg: quickPanelDefaults
+    // the desktop's right-click menu (plugins/desktopMenu), off until it is turned on in
+    // Control Center -> Context menu; no items: the menu's own defaults
+    readonly property var desktopMenuDefaults: ({ enabled: false, items: [] })
+    property var desktopMenuCfg: desktopMenuDefaults
     // ---- the look of panels (Atelier -> Panels) ------------------------------
     // One style for every panel ("all"), and, by choice, one of its own per family that
     // changes only those keys: the central quick panel, the bar widgets' panels, the Control
@@ -729,6 +733,7 @@ QtObject {
             atelier: root.atelierCfg,
             backdrop: root.backdropCfg,
             quickPanel: root.quickPanelCfg,
+            desktopMenu: root.desktopMenuCfg,
             panelLook: root.panelLookCfg,
             wifi: {
                 allowRestricted: root.wifiAllowRestricted
@@ -1059,6 +1064,7 @@ QtObject {
         root.atelierCfg = root._merge(root.atelierDefaults, d.atelier)
         root.backdropCfg = root._merge(root.backdropDefaults, d.backdrop)
         root.quickPanelCfg = root._merge(root.quickPanelDefaults, d.quickPanel)
+        root.desktopMenuCfg = root._merge(root.desktopMenuDefaults, d.desktopMenu)
         root.panelLookCfg = d.panelLook && typeof d.panelLook === "object" && !Array.isArray(d.panelLook) ? d.panelLook : ({ all: {} })
         // the plugins: worked out whole and set once (every change rebuilds them all)
         {
