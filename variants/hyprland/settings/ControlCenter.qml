@@ -250,6 +250,8 @@ Scope {
                 AequalynSettings.setBarStyle(Object.assign(next, { chips: AequalynSettings.barStyleCfg.chips }));
                 return "ok";
             }
+            if (piece === "panels")
+                return AequalynSettings.wearPanelLook(v) ? "ok" : "not a look";
             if (piece === "sleep") {
                 for (const k of ["lockEnabled", "screenOffEnabled", "suspendEnabled"])
                     if (typeof v[k] === "boolean") AequalynSettings.apply(k, v[k]);

@@ -184,6 +184,27 @@ QtObject {
         out.ornamentOpacity = n(raw.ornamentOpacity, 0, 100, 100);
         return out;
     }
+    // a look's panels piece (a community look, `aequalyn-store look-apply <id> panels`): either
+    // one flat set of parts for every panel, or { "all": {...}, "<family>": {...} }. It
+    // replaces the panel look whole, so nothing of the last one lingers. false: not a piece
+    function wearPanelLook(v) {
+        if (!v || typeof v !== "object" || Array.isArray(v)) return false;
+        const known = ["all"].concat(root.panelFamilies);
+        const keys = Object.keys(v);
+        const flat = o => o && typeof o === "object" && !Array.isArray(o)
+                          && Object.keys(o).every(k => ["string", "number", "boolean"].indexOf(typeof o[k]) >= 0);
+        let next;
+        if (keys.length > 0 && keys.every(k => known.indexOf(k) >= 0)) {
+            if (!keys.every(k => flat(v[k]))) return false;
+            next = {};
+            for (const k of keys) next[k] = Object.assign({}, v[k]);
+            if (!next.all) next.all = {};
+        } else if (flat(v)) next = { all: Object.assign({}, v) };
+        else return false;
+        root.panelLookCfg = next;
+        root.save();
+        return true;
+    }
     // a change for every panel (family "all") or for one family; key null takes that key back
     function setPanelLook(f, key, value) {
         const c = Object.assign({ all: {} }, root.panelLookCfg || {});
