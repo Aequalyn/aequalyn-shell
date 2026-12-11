@@ -43,11 +43,38 @@ PopupWindow {
     implicitWidth: panelWidth + 2 * (pbody.reach + pbody.glow)
     implicitHeight: column.implicitHeight + 32 + 2 * pbody.glow
     color: "transparent"
-    grabFocus: !Quick.byKey
-    visible: open
+    grabFocus: !Quick.byKey && !(pop.warming && !pop.open)
+    visible: open || warmShow
+    // A window shown for the first time sets up its drawing (and its look's effects) then:
+    // the first open would wait for that, every later one not. So each one is shown once,
+    // unseen (nearly clear, no input, no focus), a few seconds after the shell starts,
+    // spread out, and the first click is as quick as the next.
+    property bool warming: false
+    property bool warmed: false
+    property bool warmShow: false      // shown only once warming is set: no grab is asked for
+    Region { id: noInput }
+    mask: pop.warming && !pop.open ? noInput : null
+    Timer {
+        running: !pop.warmed
+        interval: 3000 + Math.floor(Math.random() * 5000)
+        onTriggered: {
+            if (pop.open) { pop.warmed = true; return }
+            if (!pop.anchorItem || !pop.anchorItem.visible) { restart(); return }
+            pop.warmed = true
+            pop.warming = true
+            Qt.callLater(() => { if (pop.warming) pop.warmShow = true })
+            warmEnd.start()
+        }
+    }
+    Timer { id: warmEnd; interval: 250; onTriggered: { pop.warmShow = false; pop.warming = false } }
     // closed from outside (a click elsewhere): the owner is told, and `visible` follows
     // `open` again
-    onVisibleChanged: if (!visible && open) { pop.dismissed(); pop.visible = Qt.binding(() => pop.open) }
+    onVisibleChanged: if (!visible && (open || warmShow)) {
+        const was = pop.open
+        pop.warmShow = false
+        if (was) pop.dismissed()
+        pop.visible = Qt.binding(() => pop.open || pop.warmShow)
+    }
 
     anchor.item: anchorItem
     // on the windows' side of the widget: under it on a top bar, over it on a bottom bar,
@@ -67,6 +94,8 @@ PopupWindow {
 
     Rectangle {
         anchors.fill: parent
+        // drawn, so all of it is set up, but not to be seen
+        opacity: pop.warming && !pop.open ? 0.01 : 1
         radius: pop.panelLook.radius
         color: "transparent"
         border.width: 0
