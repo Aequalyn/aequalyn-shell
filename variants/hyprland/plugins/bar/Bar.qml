@@ -353,8 +353,10 @@ Scope {
   function writeBoxes() {
     const t = root.theme || {};
     const pal = {};
-    for (const k of ["bgBase", "bgSurface", "bgHover", "bgSelected", "bgBorder", "textPrimary", "textSecondary",
-                     "textMuted", "accentPrimary", "accentCyan", "accentGreen", "accentOrange", "accentRed"])
+    // the whole palette (DefaultTheme's colours): a boxed plugin's panels wear the theme as the shell's do
+    for (const k of ["bgBase", "bgSurface", "bgOverlay", "bgHover", "bgSelected", "bgBorder", "textPrimary", "textSecondary",
+                     "textMuted", "accentPrimary", "accentCyan", "accentGreen", "accentOrange", "accentRed",
+                     "urgencyLow", "urgencyNormal", "urgencyCritical", "batteryGood", "batteryWarning", "batteryCritical"])
       if (t[k] !== undefined) pal[k] = String(t[k]);
     const sent = Object.assign({}, root.boxSent);
     for (let i = 0; i < boxWriters.count; i++) {

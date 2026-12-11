@@ -110,13 +110,21 @@ ShellRoot {
         printErrors: false
     }
     // the bar's palette as colours (slots.json carries them as text)
+    // every colour of the palette: the bar's, and the bar's own defaults for any it has not said
+    // (never a colour that is not there)
+    readonly property var themeKeys: ["bgBase", "bgSurface", "bgOverlay", "bgHover", "bgSelected", "bgBorder",
+        "textPrimary", "textSecondary", "textMuted", "accentPrimary", "accentCyan", "accentGreen", "accentOrange",
+        "accentRed", "urgencyLow", "urgencyNormal", "urgencyCritical", "batteryGood", "batteryWarning", "batteryCritical"]
     readonly property var themeColors: {
         const t = host.box.theme || {}, out = {}
-        for (const k in t) out[k] = Qt.lighter(t[k], 1.0)
-        // until the bar has said, the bar's own defaults (never a colour that is not there)
-        return Object.keys(out).length ? out : fallbackTheme
+        for (const k of host.themeKeys) out[k] = t[k] !== undefined ? Qt.lighter(t[k], 1.0) : fallbackTheme[k]
+        return out
     }
     AqBar.DefaultTheme { id: fallbackTheme }
+    // the distro's theme for what a plugin's panels are made of, as in the shell: the Control
+    // Center's parts (Cc) and the quick panels (Quick)
+    Binding { target: AqCenter.Cc; property: "theme"; value: host.themeColors }
+    Binding { target: AqQuick.Quick; property: "theme"; value: host.themeColors }
     FileView {
         path: host.widgetSource !== "" && host.pluginId !== ""
               ? (Quickshell.env("XDG_STATE_HOME") || Quickshell.env("HOME") + "/.local/state") + "/aequalyn/" + host.pluginId + "/slots.json"
