@@ -1158,6 +1158,7 @@ var strings = {
 "Device": "Dispozitiv",
 "Devices": "Dispozitive",
 "Diagonal": "Diagonal",
+"Dialogs": "Dialoguri",
 "Diamond": "Caro",
 "Diamonds": "Romburi",
 "Diamonds in the middle of the long sides.": "Romburi la mijlocul laturilor lungi.",

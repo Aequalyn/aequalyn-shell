@@ -1158,6 +1158,7 @@ var strings = {
 "Device": "Appareil",
 "Devices": "Appareils",
 "Diagonal": "Diagonale",
+"Dialogs": "Boîtes de dialogue",
 "Diamond": "Carreau",
 "Diamonds": "Losanges",
 "Diamonds in the middle of the long sides.": "Des losanges au milieu des grands côtés.",

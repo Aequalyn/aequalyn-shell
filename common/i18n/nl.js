@@ -1158,6 +1158,7 @@ var strings = {
 "Device": "Apparaat",
 "Devices": "Apparaten",
 "Diagonal": "Diagonaal",
+"Dialogs": "Dialoogvensters",
 "Diamond": "Ruiten",
 "Diamonds": "Ruiten",
 "Diamonds in the middle of the long sides.": "Ruiten midden op de lange zijden.",
