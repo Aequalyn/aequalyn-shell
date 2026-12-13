@@ -1,41 +1,16 @@
-// Idle inhibitor ("caffeine") window/badge.
-// Holds the actual Wayland IdleInhibitor on an always-mapped overlay window
-// (required for inhibition to remain active) and shows a transient badge on
-// state changes. State/persistence/IPC live in CaffeineService.
+// Idle inhibitor ("caffeine") host window.
+// Holds the actual Wayland IdleInhibitor on an always-mapped, invisible 1x1
+// layer surface (required for inhibition to remain active). There is no
+// on-screen badge or button: caffeine shows only in the bar widget
+// (plugins/bar/widgets/Caffeine.qml) and the quick-panel tile, and the
+// empty input region means clicks pass straight through, e.g. to a
+// fullscreen video under the corner this surface sits in.
+// State/persistence/IPC live in CaffeineService.
 import Quickshell
-import Quickshell.Io
 import Quickshell.Wayland
 import QtQuick
-import "root:/settings"
-import "root:/i18n"
 
 Scope {
-  id: root
-  property var theme: null
-  property string font: AequalynSettings.monoFont
-  property bool showBadge: false
-
-  readonly property color cBg: (theme && theme.bgBase) ? theme.bgBase : "#1e1e2e"
-  readonly property color cBorder: (theme && theme.bgBorder) ? theme.bgBorder : "#45475a"
-  readonly property color cOrange: (theme && theme.accentOrange) ? theme.accentOrange : "#fab387"
-  readonly property color cMuted: (theme && theme.textMuted) ? theme.textMuted : "#6c7086"
-
-  Connections {
-    target: CaffeineService
-    function onActiveChanged() {
-      if (!CaffeineService.restoring) {
-        root.showBadge = true
-        hideTimer.restart()
-      }
-    }
-  }
-
-  Timer {
-    id: hideTimer
-    interval: 2000
-    onTriggered: root.showBadge = false
-  }
-
   PanelWindow {
     id: host
     // Always mapped — the Wayland idle inhibitor only holds while this
@@ -49,54 +24,19 @@ Scope {
     WlrLayershell.namespace: "quickshell-idle-inhibitor"
 
     exclusionMode: ExclusionMode.Ignore
-    mask: Region { item: badge }
+    // No input region: nothing here can be clicked, or block a click.
+    mask: Region {}
 
     anchors {
       bottom: true
       right: true
     }
-    margins {
-      bottom: 8
-      right: 8
-    }
-    implicitWidth: 40
-    implicitHeight: 40
+    implicitWidth: 1
+    implicitHeight: 1
 
     IdleInhibitor {
       enabled: CaffeineService.active
       window: host
-    }
-
-    Rectangle {
-      id: badge
-      anchors.centerIn: parent
-      width: 32
-      height: 32
-      radius: 16
-      color: root.cBg
-      border.color: CaffeineService.active ? root.cOrange : root.cBorder
-      border.width: 1
-      opacity: root.showBadge ? 1 : 0
-
-      Behavior on border.color { ColorAnimation { duration: 150 } }
-      Behavior on opacity { NumberAnimation { duration: 150 } }
-
-      Accessible.role: Accessible.Indicator
-      Accessible.name: CaffeineService.active ? "Idle inhibitor active — screen will not sleep" : "Idle inhibitor inactive — normal sleep behavior"
-
-      Text {
-        anchors.centerIn: parent
-        text: Tr.maybe(CaffeineService.active ? "" : "")
-        color: CaffeineService.active ? root.cOrange : root.cMuted
-        font.pixelSize: 16
-        font.family: root.font
-      }
-
-      MouseArea {
-        anchors.fill: parent
-        cursorShape: Qt.PointingHandCursor
-        onClicked: CaffeineService.toggle()
-      }
     }
   }
 }
