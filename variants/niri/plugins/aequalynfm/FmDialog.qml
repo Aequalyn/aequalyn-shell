@@ -16,6 +16,13 @@ Item {
     property string confirmLabel: "OK"
     property string cancelLabel: "Cancel"
     property bool danger: false
+    // a third button between cancel and confirm (a name taken where a copy
+    // lands: keep both), and a tick box under the text for the same answer
+    // to every one like it (apply to all). picked is what was chosen:
+    // "replace" | "keepboth" | "skip"
+    property string thirdLabel: ""
+    property string checkLabel: ""
+    property string picked: "replace"
     property var taken: []
     property var apps: []
     property int appPick: -1
@@ -50,6 +57,9 @@ Item {
         dlg.confirmLabel = opts.confirm || "OK";
         dlg.cancelLabel = opts.cancel || "Cancel";
         dlg.danger = opts.danger === true;
+        dlg.thirdLabel = opts.third || "";
+        dlg.checkLabel = opts.check || "";
+        dlg.picked = "replace";
         dlg.taken = opts.taken || [];
         dlg.apps = opts.apps || [];
         dlg.appPick = dlg.apps.length > 0 ? 0 : -1;
@@ -93,7 +103,10 @@ Item {
         var value = dlg.mode === "input" ? field.text.trim() : dlg.mode === "apps" ? {
             "app": dlg.appPick >= 0 ? dlg.apps[dlg.appPick] : null,
             "always": dlg.always
-        } : null;
+        } : {
+            "action": dlg.picked,
+            "all": dlg.checkLabel !== "" && dlg.always
+        };
         dlg.shown = false;
         dlg.callback = null;
         if (cb)
@@ -114,7 +127,10 @@ Item {
         MouseArea {
             anchors.fill: parent
             acceptedButtons: Qt.AllButtons
-            onClicked: dlg.finish(false)
+            onClicked: {
+                dlg.picked = "skip";
+                dlg.finish(false);
+            }
             onWheel: (wheel) => {
             }
         }
@@ -152,7 +168,10 @@ Item {
         opacity: dlg.shown ? 1 : 0
         scale: dlg.shown ? 1 : 0.94
         focus: dlg.shown && dlg.mode !== "input"
-        Keys.onEscapePressed: dlg.finish(false)
+        Keys.onEscapePressed: {
+            dlg.picked = "skip";
+            dlg.finish(false);
+        }
         Keys.onReturnPressed: dlg.finish(true)
         Keys.onEnterPressed: dlg.finish(true)
 
@@ -371,6 +390,52 @@ Item {
 
             }
 
+            // the same answer to every conflict like this one in the transfer
+            Item {
+                width: parent.width
+                height: visible ? Theme.dp(44) : 0
+                visible: dlg.checkLabel !== "" && dlg.mode === "confirm"
+
+                Rectangle {
+                    id: checkBox
+
+                    anchors.verticalCenter: parent.verticalCenter
+                    x: Theme.dp(4)
+                    width: Theme.dp(20)
+                    height: Theme.dp(20)
+                    radius: Theme.dp(6)
+                    color: dlg.always ? Theme.accent : "transparent"
+                    border.width: dlg.always ? 0 : Theme.dp(2)
+                    border.color: Theme.subtext
+
+                    Icon {
+                        anchors.centerIn: parent
+                        visible: dlg.always
+                        name: "check"
+                        size: Theme.dp(16)
+                        color: Theme.fgAccent
+                    }
+
+                }
+
+                LText {
+                    anchors.left: checkBox.right
+                    anchors.leftMargin: Theme.dp(12)
+                    anchors.right: parent.right
+                    anchors.verticalCenter: parent.verticalCenter
+                    role: "bodyMedium"
+                    text: Tr.maybe(dlg.checkLabel)
+                    color: Theme.text
+                    wrapMode: Text.Wrap
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: dlg.always = !dlg.always
+                }
+
+            }
+
             Row {
                 anchors.right: parent.right
                 spacing: Theme.dp(8)
@@ -379,7 +444,20 @@ Item {
                     visible: dlg.mode !== "info"
                     variant: "text"
                     text: Tr.maybe(dlg.cancelLabel)
-                    onClicked: dlg.finish(false)
+                    onClicked: {
+                        dlg.picked = "skip";
+                        dlg.finish(false);
+                    }
+                }
+
+                Button {
+                    visible: dlg.thirdLabel !== "" && dlg.mode !== "info"
+                    variant: "text"
+                    text: Tr.maybe(dlg.thirdLabel)
+                    onClicked: {
+                        dlg.picked = "keepboth";
+                        dlg.finish(true);
+                    }
                 }
 
                 Button {
@@ -387,7 +465,10 @@ Item {
                     danger: dlg.danger
                     disabled: dlg.problem !== "" || (dlg.mode === "apps" && dlg.appPick < 0)
                     text: Tr.maybe(dlg.mode === "info" ? "Close" : dlg.confirmLabel)
-                    onClicked: dlg.finish(dlg.mode !== "info")
+                    onClicked: {
+                        dlg.picked = "replace";
+                        dlg.finish(dlg.mode !== "info");
+                    }
                 }
 
             }

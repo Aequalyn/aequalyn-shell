@@ -1124,6 +1124,12 @@ class Fm:
             job.cancel.cancel()
         return {}
 
+    def op_conflictAnswer(self, req):
+        job = self.jobs.get(req.get("job"))
+        if job:
+            job.answer(req.get("seq"), req.get("action"), req.get("all"))
+        return {}
+
     # -- properties
 
     def op_info(self, req):
@@ -1837,7 +1843,8 @@ class Thumbs(dk.Thumbs):
 
 
 class Job(threading.Thread):
-    """a copy or a move, in its own thread; never over an existing name"""
+    """a copy or a move, in its own thread; over an existing name only when
+    the person was asked and said replace (two folders merge instead)"""
 
     def __init__(self, jid, mode, uris, dest, tag=""):
         super().__init__(daemon=True)
@@ -1854,6 +1861,79 @@ class Job(threading.Thread):
         self.current = ""
         # told when the job is over, on the daemon's own thread
         self.ended = None
+        # a name taken in the destination, put to the window and waited on:
+        # {"seq", "event", "action", "all"} while one is open
+        self.seq = 0
+        self.pending = None
+        # a ticked "apply to all": {(src is a folder, what's there is one): action}
+        self.apply_all = {}
+        # top-level conflicts still ahead of this job, so a dialog knows
+        # whether "apply to all" is worth offering
+        self.conflicts_left = 0
+        # while a folder merges into one already there: the [(from, to)] it
+        # actually placed, for the undo. only the new copies are the job's to
+        # take back; what was in the folder first stays
+        self.placed = None
+        # while a move's tree is placed: the sources left where they were
+        # (a skip), so taking the original away keeps them
+        self.skipped = None
+
+    def ask_conflict(self, name, dst_dir, src_is_dir, dst_is_dir):
+        """someone already has this name there: ask, and hold the job here
+        until the window answers (or the job is stopped)"""
+        self.seq += 1
+        pend = {"seq": self.seq, "event": threading.Event(), "action": "skip", "all": False}
+        self.pending = pend
+        more = self.conflicts_left > 1
+        self.conflicts_left = max(0, self.conflicts_left - 1)
+        send({"ev": "conflict", "job": self.jid, "seq": self.seq, "name": name, "dest": dst_dir,
+              "srcIsDir": src_is_dir, "dstIsDir": dst_is_dir, "mode": self.mode, "more": more})
+        while not pend["event"].wait(0.2):
+            if self.cancel.is_cancelled():
+                break
+        if self.pending is pend:
+            self.pending = None
+        return pend["action"], pend["all"]
+
+    def answer(self, seq, action, apply_all):
+        pend = self.pending
+        if pend and pend["seq"] == seq:
+            if action in ("replace", "keepboth", "skip"):
+                pend["action"] = action
+            pend["all"] = apply_all is True
+            pend["event"].set()
+
+    def resolve(self, spath, dst_dir, base, merge_ok=True):
+        """where spath lands in dst_dir, as (path, lands-inside-an-existing-folder):
+        the name itself when it's free or the person said replace (what was
+        there goes first), a free "(2)" name for keep-both, None to leave
+        this one. two folders merge. itself, and an undo's and a duplicate's
+        copies, keep both without asking: nobody meant those as a replacement"""
+        cand = os.path.join(dst_dir, base)
+        if not os.path.lexists(cand):
+            return cand, False
+        if self.tag in ("undo", "duplicate") or os.path.realpath(cand) == os.path.realpath(spath):
+            return os.path.join(dst_dir, dk.free_name(dst_dir, base)), False
+        src_dir = os.path.isdir(spath) and not os.path.islink(spath)
+        dst_is_dir = os.path.isdir(cand) and not os.path.islink(cand)
+        if merge_ok and src_dir and dst_is_dir:
+            return cand, True
+        key = (src_dir, dst_is_dir)
+        action = self.apply_all.get(key)
+        if action is None:
+            action, every = self.ask_conflict(base, dst_dir, src_dir, dst_is_dir)
+            if every:
+                self.apply_all[key] = action
+        if action == "skip":
+            return None, False
+        if action == "keepboth":
+            return os.path.join(dst_dir, dk.free_name(dst_dir, base)), False
+        # replace: what is there goes, folder and all if it has to
+        if dst_is_dir:
+            shutil.rmtree(cand)
+        else:
+            os.remove(cand)
+        return cand, False
 
     def report(self, state="running", force=False, **extra):
         now = time.time()
@@ -1899,6 +1979,22 @@ class Job(threading.Thread):
                             continue
                     how = "rename" if fast else ("copy" if self.mode == "auto" else "move-copy")
                 plan.append((spath, how))
+            # how many top-level names are already taken where they're going,
+            # for a conflict dialog's "apply to all": anything resolve() would
+            # settle without asking (itself, a duplicate, an undo, two folders
+            # merging) doesn't count
+            if self.tag not in ("undo", "duplicate"):
+                for spath, how in plan:
+                    base = Gio.File.new_for_uri(spath).get_basename() if how.startswith("admin") else os.path.basename(spath)
+                    cand = os.path.join(self.dest, base)
+                    if not base or not os.path.lexists(cand):
+                        continue
+                    if not how.startswith("admin") and os.path.isdir(spath) and not os.path.islink(spath) and \
+                            os.path.isdir(cand) and not os.path.islink(cand):
+                        continue
+                    if not how.startswith("admin") and os.path.realpath(cand) == os.path.realpath(spath):
+                        continue
+                    self.conflicts_left += 1
             # sizes first, so the bar can tell how far along it is
             for spath, how in plan:
                 if how == "rename":
@@ -1922,10 +2018,26 @@ class Job(threading.Thread):
                 if self.cancel.is_cancelled():
                     break
                 base = Gio.File.new_for_uri(spath).get_basename() if how.startswith("admin") else os.path.basename(spath)
-                name = dk.free_name(self.dest, base)
-                target = os.path.join(self.dest, name)
                 self.current = base
+                placed = None
                 try:
+                    target, merge = self.resolve(spath, self.dest, base, merge_ok=not how.startswith("admin"))
+                    if target is None:
+                        self.report()
+                        continue
+                    if merge:
+                        # into a folder already there: what the copy actually
+                        # puts in it is the undo's, not the folder itself
+                        placed = []
+                        self.placed = placed
+                        if how == "rename":
+                            # a rename can't land inside a folder that's there:
+                            # copy in and take the original away, sizes counted now
+                            how = "move-copy"
+                            for root, _d, fnames in self.walk(spath):
+                                for f in fnames:
+                                    with contextlib.suppress(OSError):
+                                        self.total += os.lstat(os.path.join(root, f)).st_size
                     if how.startswith("admin"):
                         src = Gio.File.new_for_uri(spath)
                         self.copy_gio(src, target)
@@ -1951,20 +2063,28 @@ class Job(threading.Thread):
                                     with contextlib.suppress(OSError):
                                         self.total += os.lstat(os.path.join(root, f)).st_size
                     if how != "rename":
+                        if how == "move-copy":
+                            self.skipped = []
                         self.copy_tree(spath, target)
                         if how == "move-copy" and not self.cancel.is_cancelled():
-                            if os.path.isdir(spath) and not os.path.islink(spath):
-                                shutil.rmtree(spath)
-                            else:
-                                os.remove(spath)
+                            # the original goes, except what was skipped inside it
+                            self.remove_moved(spath, set(self.skipped or []))
                     made.append(target)
-                    if how in ("rename", "move-copy"):
+                    if merge:
+                        if how in ("rename", "move-copy"):
+                            moved.extend([s, d] for s, d in placed)
+                        else:
+                            copied.extend(d for _s, d in placed)
+                    elif how in ("rename", "move-copy"):
                         moved.append([spath, target])
                     else:
                         copied.append(target)
                 except (OSError, GLib.Error) as e:
                     errors.append({"uri": spath if "://" in spath else Gio.File.new_for_path(spath).get_uri(),
                                    "error": str(getattr(e, "message", e))})
+                finally:
+                    self.placed = None
+                    self.skipped = None
                 self.report()
         except (OSError, GLib.Error) as e:
             errors.append({"uri": "", "error": str(getattr(e, "message", e))})
@@ -2045,16 +2165,26 @@ class Job(threading.Thread):
         self.files += 1
 
     def copy_tree(self, src, dst):
+        # dst is exactly where src lands: made here, or already there when a
+        # folder merges into one. everything inside goes through resolve(),
+        # so a name taken inside is asked about too, never taken silently
         if os.path.islink(src):
             os.symlink(os.readlink(src), dst)
             self.files += 1
+            if self.placed is not None:
+                self.placed.append((src, dst))
             return
         if not os.path.isdir(src):
             self.copy_file(src, dst)
+            if self.placed is not None:
+                self.placed.append((src, dst))
             return
-        os.makedirs(dst)
+        existed = os.path.isdir(dst)
+        os.makedirs(dst, exist_ok=True)
         try:
-            shutil.copystat(src, dst, follow_symlinks=False)
+            if not existed:
+                # a folder that's already there keeps its own dates and modes
+                shutil.copystat(src, dst, follow_symlinks=False)
         except OSError:
             # a share that keeps no dates or modes of its own
             pass
@@ -2062,7 +2192,28 @@ class Job(threading.Thread):
             if self.cancel.is_cancelled():
                 return
             self.current = entry.name
-            self.copy_tree(entry.path, os.path.join(dst, entry.name))
+            target, _merge = self.resolve(entry.path, dst, entry.name)
+            if target is None:
+                if self.skipped is not None:
+                    self.skipped.append(entry.path)
+                continue
+            self.copy_tree(entry.path, target)
+
+    def remove_moved(self, path, keep):
+        """take a moved original away, leaving what keep names (and the
+        folders holding it) where they were. true when anything stayed"""
+        if path in keep:
+            return True
+        if os.path.isdir(path) and not os.path.islink(path):
+            kept = False
+            for entry in os.scandir(path):
+                kept = self.remove_moved(entry.path, keep) or kept
+            if kept:
+                return True
+            os.rmdir(path)
+            return False
+        os.remove(path)
+        return False
 
 
 def main():

@@ -78,6 +78,12 @@ Scope {
     // the app took its open or save dialog back
     signal chooserClosed(int id)
     signal notice(string text, string action, var undo)
+    // a name a copy or move is about to land on is already taken there: the
+    // daemon's job is holding for an answer, one at a time, shown by the
+    // window at conflictOwner (the focused one, or any that is open)
+    property var _conflictQueue: []
+    property var conflictCurrent: null
+    property var conflictOwner: null
     // a server wants a password, or an answer, for a connection being made
     signal askEvent(var ev)
     signal askCloseEvent(int connect)
@@ -174,6 +180,9 @@ Scope {
             break;
         case "job":
             app.onJob(m);
+            break;
+        case "conflict":
+            app.onConflict(m);
             break;
         }
     }
@@ -668,14 +677,15 @@ Scope {
 
     // ---- transfers
 
-    function transfer(mode, uris, dest, label) {
+    function transfer(mode, uris, dest, label, tag) {
         if (!uris || uris.length === 0 || !dest)
             return ;
 
         app.call("transfer", {
             "mode": mode,
             "uris": uris,
-            "dest": dest
+            "dest": dest,
+            "tag": tag || ""
         }, function(r) {
             if (r.job === undefined)
                 return ;
@@ -739,6 +749,62 @@ Scope {
         app.call("cancelJob", {
             "job": id
         });
+    }
+
+    // ---- a name taken where a transfer lands: the job waits for the answer
+
+    function onConflict(m) {
+        app._conflictQueue = app._conflictQueue.concat([m]);
+        app.pumpConflicts();
+    }
+
+    function pumpConflicts() {
+        if (app.conflictCurrent !== null || app._conflictQueue.length === 0)
+            return ;
+
+        var w = app.focusedWindow && app.focusedWindow.visible && !app.focusedWindow.choosing ? app.focusedWindow : null;
+        if (!w) {
+            for (var i = 0; i < windowList.count; i++) {
+                var o = windowList.objectAt(i);
+                if (o && o.visible && !o.choosing) {
+                    w = o;
+                    break;
+                }
+            }
+        }
+        if (!w)
+            return ;
+
+        app.conflictOwner = w;
+        app.conflictCurrent = app._conflictQueue[0];
+    }
+
+    function answerConflict(ev, action, all) {
+        app._conflictQueue = app._conflictQueue.filter(function(e) {
+            return e !== ev;
+        });
+        if (app.conflictCurrent === ev) {
+            app.conflictCurrent = null;
+            app.conflictOwner = null;
+        }
+        app.call("conflictAnswer", {
+            "job": ev.job,
+            "seq": ev.seq,
+            "action": action,
+            "all": all === true
+        });
+        app.pumpConflicts();
+    }
+
+    // the window showing a conflict went away with it unanswered: it stays
+    // at the head of the queue for the next window to be asked in
+    function conflictGone(win) {
+        if (app.conflictOwner !== win)
+            return ;
+
+        app.conflictOwner = null;
+        app.conflictCurrent = null;
+        app.pumpConflicts();
     }
 
     // ---- undo

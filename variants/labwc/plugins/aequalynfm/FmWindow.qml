@@ -993,6 +993,36 @@ FloatingWindow {
         });
     }
 
+    // the conflict this window is showing, while it shows one
+    property var conflictEv: null
+
+    // a transfer is holding because a name is taken where it lands: this
+    // window was picked to ask in. waits its turn behind a dialog already up
+    function tryShowConflict() {
+        var ev = win.app.conflictCurrent;
+        if (!ev || win.app.conflictOwner !== win || win.conflictEv === ev)
+            return ;
+
+        if (dialog.shown || server.shown || menu.shown)
+            return ;
+
+        win.conflictEv = ev;
+        var body = ev.dstIsDir ? Tr.t("There is already a folder with this name in %1. Replacing it deletes the folder and everything in it.", [win.app.titleFor(ev.dest)]) : ev.srcIsDir ? Tr.t("There is already a file with this name in %1. Replacing it deletes that file.", [win.app.titleFor(ev.dest)]) : Tr.t("There is already a file with this name in %1. Replacing puts the new one in its place, and the file there now is lost.", [win.app.titleFor(ev.dest)]);
+        dialog.ask({
+            "title": Tr.t("Replace “%1”?", [ev.name]),
+            "text": body,
+            "confirm": "Replace",
+            "cancel": "Skip",
+            "third": "Keep both",
+            "danger": true,
+            "check": ev.more ? "Apply to every other conflict in this transfer" : ""
+        }, function(ok, value) {
+            win.conflictEv = null;
+            var action = !ok ? "skip" : value && value.action === "keepboth" ? "keepboth" : "replace";
+            win.app.answerConflict(ev, action, value && value.all);
+        });
+    }
+
     function renameSelection() {
         var sel = win.tab.selectedItems();
         if (sel.length !== 1 || win.tab.isSpecial)
@@ -1607,7 +1637,8 @@ FloatingWindow {
             win.renameSelection();
             break;
         case "duplicate":
-            win.app.transfer("copy", win.selectionUris(), t.path);
+            // a duplicate is itself the keep-both answer: no asking
+            win.app.transfer("copy", win.selectionUris(), t.path, "", "duplicate");
             break;
         case "link":
             win.app.call("link", {
@@ -2274,15 +2305,20 @@ FloatingWindow {
             win.app.closeWindow(win.winId);
     }
     onIsActiveChanged: {
-        if (win.isActive)
+        if (win.isActive) {
             win.app.focusedWindow = win;
+            // a transfer may be holding for an answer with no window open
+            win.app.pumpConflicts();
+        }
 
     }
+    Component.onDestruction: win.app.conflictGone(win)
     Component.onCompleted: {
         // torn off another window: just that tab, with its history
         if (win.carryData !== "") {
             win.adoptTab(JSON.parse(win.carryData), 0);
             win.app.focusedWindow = win;
+            win.app.pumpConflicts();
             folderPane.takeFocus();
             Qt.callLater(function() {
                 tabStrip.ready = true;
@@ -2314,6 +2350,7 @@ FloatingWindow {
         var more = win.morePaths === "" ? [] : win.morePaths.split("\n");
         for (var i = more.length - 1; i >= 0; i--) win.newTab(more[i], true, true)
         win.app.focusedWindow = win;
+        win.app.pumpConflicts();
         folderPane.takeFocus();
         Qt.callLater(function() {
             tabStrip.ready = true;
@@ -2400,6 +2437,12 @@ FloatingWindow {
             win.eachTab(function(t) {
                 t.onThumb(uri, thumb);
             });
+        }
+
+        // a transfer is holding on a name taken where it lands, and this
+        // window was picked to ask in (or stopped being picked)
+        function onConflictCurrentChanged() {
+            win.tryShowConflict();
         }
 
         // a server asks for a login, or an answer, for a connection this window made
@@ -3792,6 +3835,9 @@ FloatingWindow {
                 if (!menu.shown && !dialog.shown && !server.shown)
                     folderPane.takeFocus();
 
+                if (!menu.shown)
+                    win.tryShowConflict();
+
             }
         }
 
@@ -3804,6 +3850,9 @@ FloatingWindow {
             onShownChanged: {
                 if (!dialog.shown && !server.shown)
                     folderPane.takeFocus();
+
+                if (!dialog.shown)
+                    win.tryShowConflict();
 
             }
         }
@@ -3819,6 +3868,9 @@ FloatingWindow {
             onShownChanged: {
                 if (!server.shown && !dialog.shown)
                     folderPane.takeFocus();
+
+                if (!server.shown)
+                    win.tryShowConflict();
 
             }
         }

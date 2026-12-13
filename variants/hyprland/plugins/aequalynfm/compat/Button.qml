@@ -45,7 +45,9 @@ Item {
     readonly property color content: {
         if (btn.contentOverride.a > 0) return btn.contentOverride;
         if (btn.disabled) return Theme.disabledContent;
-        if (btn.danger) return (btn.variant === "filled" || btn.variant === "tonal") ? Theme.fgErrorContainer : Theme.error;
+        // filled danger sits on the error colour itself: its label is the
+        // on-error colour, not the error-container one (the same red)
+        if (btn.danger) return btn.variant === "filled" ? Theme.fgError : btn.variant === "tonal" ? Theme.fgErrorContainer : Theme.error;
         if (btn.checkable && btn.checked && btn.variant === "outlined") return Theme.fgInverseSurface;
         if (btn.variant === "filled") return Theme.fgAccent;
         if (btn.variant === "tonal") return Theme.text;
