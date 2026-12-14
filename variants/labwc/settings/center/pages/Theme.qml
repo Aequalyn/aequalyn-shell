@@ -227,7 +227,7 @@ CcPage {
         CcToggle {
             setting: "themeApps"
             title: "Apps use these colours too"
-            sub: "Files, settings windows and other GTK apps match your desktop. Off leaves them as they come."
+            sub: "Files, settings windows, editors and Discord match your desktop. Off leaves them as they come."
         }
         CcToggle {
             title: "Show each theme on the whole desktop while choosing"

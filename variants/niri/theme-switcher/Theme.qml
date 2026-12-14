@@ -343,6 +343,19 @@ Singleton {
         paletteProc.running = true;
     }
 
+    // Vesktop / Zed / VS Code follow the same palette. Called directly (not
+    // only via aequalyn-apply-palette) so a stale packaged
+    // aequalyn-apply-palette shadowing ~/.local/bin on PATH cannot skip the
+    // editor fan-out; aequalyn-app-themes gates on themeApps itself, skips
+    // apps that are not installed, and writes only on change.
+    function applyAppThemes(t) {
+        appThemesProc.command = ["sh", "-c",
+            'printf \'%s\' "$1" | aequalyn-app-themes - >/dev/null 2>&1 || true',
+            "sh", JSON.stringify(t)];
+        appThemesProc.running = true;
+    }
+    Process { id: appThemesProc; running: false }
+
     // the colours the lock screen designs are drawn in (bin/aequalyn-lockscreen), and the
     // chosen design made again with them
     function applyLockScreen(t) {
@@ -392,6 +405,7 @@ Singleton {
         applyKittyTheme(t);
         applyLockScreen(t);
         applyTerminalPalette(t);
+        applyAppThemes(t);
         applySystemColorScheme(!isLightColor(t.bgBase));
         applyHyprlandBorders(t);
         applyNiriBorders(t);

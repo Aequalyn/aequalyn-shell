@@ -221,7 +221,7 @@ Flickable {
         Toggle {
             theme: pane.theme; font: pane.font
             label: "Theme third-party apps"
-            sublabel: "GTK 3 and GTK 4 colours generated with the palette. Off leaves GTK apps stock."
+            sublabel: "Generated GTK, editor and Discord colours from the palette. Off leaves those apps as they come."
             checked: AequalynSettings.themeApps
             onToggled: v => AequalynSettings.apply("themeApps", v)
         }
