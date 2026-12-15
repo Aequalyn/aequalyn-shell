@@ -38,14 +38,15 @@ Most of the Control Center is shared, but some pages are compositor-specific:
 
 ### Can I install only one compositor? How do I add another later?
 
-Yes — that is how the installer works. Its **Desktop** choice is mandatory and exactly one
-of Hyprland, niri or labwc is installed; the computer boots into that one. The
+Yes — that is how the installer works. Its **Desktop** choice is mandatory: Hyprland, niri
+and labwc are installed only when chosen (at least one must be), and the computer boots
+into the first chosen one, in Hyprland, niri, labwc order. The
 **Aequalyn Gaming** session is a separate, optional choice: it is only installed when
 selected, and because it runs on Hyprland it brings the Hyprland packages with it when
 another compositor is your daily one.
 
-Nothing else needs picking again to add one later. Every runner's configs and shell are
-already on the system, so:
+Nothing else needs picking again to add one later: its configs and shell are staged into
+your home by the same command, so:
 
 ```sh
 sudo aequalyn install compositor <hyprland|niri|labwc|gaming>
