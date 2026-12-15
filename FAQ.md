@@ -61,6 +61,27 @@ ISO-installed one only once another compositor is the boot session. A gaming-onl
 is never reachable — a daily compositor always remains. Its files in your
 home are backed up to `~/.local/state/aequalyn/` and removed too.
 
+### I somehow removed everything. How do I get back to a working system?
+
+From a text login (Ctrl+Alt+F2, log in as yourself), put every session's files back and
+reboot:
+
+```sh
+AEQUALYN_COMPOSITORS="hyprland niri labwc" AEQUALYN_GAMING_SESSION=true /usr/share/aequalyn/install.sh
+```
+
+That restages the shell and compositor configs for Hyprland, niri, labwc and Gaming into
+your home (your settings are kept). If the compositor programs themselves are gone too,
+reinstall them from Arch (`sudo pacman -S hyprland niri labwc gamescope python-evdev wtype`)
+or pull them one at a time with `sudo aequalyn install compositor <name>`, which also
+restores the login entry. Then reboot and pick a session at the login screen.
+
+Your settings before the last install.sh run are backed up in
+`~/.local/state/aequalyn/backups/` (`before-update-<date>.tar.gz`, the last five kept):
+restore one with `tar -xzf ~/.local/state/aequalyn/backups/before-update-<date>.tar.gz -C ~/`.
+Sessions removed with `aequalyn remove compositor` left their own backups next to them,
+`removed-<name>-<date>.tar.gz` in the same folder.
+
 ### Where are my settings stored? Can I edit or back them up by hand?
 
 Yes. The main settings file is **`~/.config/aequalyn/settings.json`**, shared by all three
