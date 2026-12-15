@@ -57,7 +57,8 @@ the session autologin boots into. It needs the internet (the packages come from 
 mirrors), and until they land nothing changes. Pick the new entry at the login screen to
 try it. To undo it, `sudo aequalyn remove compositor <name>` removes the packages and
 entry again — but never the session you boot into, never the last daily one left, and the
-ISO-installed one only once another compositor is the boot session.
+ISO-installed one only once another compositor is the boot session. Its files in your
+home are backed up to `~/.local/state/aequalyn/` and removed too.
 
 ### Where are my settings stored? Can I edit or back them up by hand?
 
