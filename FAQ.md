@@ -55,7 +55,9 @@ sudo aequalyn install compositor <hyprland|niri|labwc|gaming>
 installs that runner's packages and login entry; for a daily compositor it also makes it
 the session autologin boots into. It needs the internet (the packages come from the Arch
 mirrors), and until they land nothing changes. Pick the new entry at the login screen to
-try it.
+try it. To undo it, `sudo aequalyn remove compositor <name>` removes the packages and
+entry again — but never the session you boot into, never the last daily one left, and the
+ISO-installed one only once another compositor is the boot session.
 
 ### Where are my settings stored? Can I edit or back them up by hand?
 
