@@ -361,7 +361,7 @@ Singleton {
         paletteProc.running = true;
     }
 
-    // Vesktop / Zed / VS Code follow the same palette. Called directly (not
+    // Vesktop / Discord / Zed / VS Code follow the same palette. Called directly (not
     // only via aequalyn-apply-palette) so a stale packaged
     // aequalyn-apply-palette shadowing ~/.local/bin on PATH cannot skip the
     // editor fan-out; aequalyn-app-themes gates on themeApps itself, skips

@@ -15,7 +15,7 @@ Store's install pipeline, see the `aequalyn` core repo and `aequalyn-themes`.
 - `applyTheme(t)` propagates to kitty, lock screen, terminal palette, system colour
   scheme, Hyprland borders (`colors.lua`), KDE (if integration), Nautilus palette,
   browser policy, and — via `aequalyn-apply-palette` → `aequalyn-app-themes` —
-  Vesktop, Zed and VS Code (gated by `appearance.themeApps`). Because the
+  Vesktop, Discord, Zed and VS Code (gated by `appearance.themeApps`). Because the
   editor/Discord fan-out lives in `bin/`, every shell variant gets it without
   per-variant QML.
 
