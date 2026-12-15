@@ -36,6 +36,26 @@ Most of the Control Center is shared, but some pages are compositor-specific:
 - **System** starts with a compositor page on niri and labwc; Hyprland has none. Those
   pages are read-only and link to the pages where the settings actually live.
 
+### Can I install only one compositor? How do I add another later?
+
+Yes — that is how the installer works. Its **Desktop** choice is mandatory and exactly one
+of Hyprland, niri or labwc is installed; the computer boots into that one. The
+**Aequalyn Gaming** session is a separate, optional choice: it is only installed when
+selected, and because it runs on Hyprland it brings the Hyprland packages with it when
+another compositor is your daily one.
+
+Nothing else needs picking again to add one later. Every runner's configs and shell are
+already on the system, so:
+
+```sh
+sudo aequalyn install compositor <hyprland|niri|labwc|gaming>
+```
+
+installs that runner's packages and login entry; for a daily compositor it also makes it
+the session autologin boots into. It needs the internet (the packages come from the Arch
+mirrors), and until they land nothing changes. Pick the new entry at the login screen to
+try it.
+
 ### Where are my settings stored? Can I edit or back them up by hand?
 
 Yes. The main settings file is **`~/.config/aequalyn/settings.json`**, shared by all three
