@@ -3816,6 +3816,8 @@ var strings = {
 "Takes screenshots or records the screen": "Maakt schermafbeeldingen of neemt het scherm op",
 "Talks to servers on this computer": "Praat met servers op deze computer",
 "Talon": "Klauw",
+"Tap to click on the touchpad": "Tikken om te klikken op het touchpad",
+"Tap with one finger to click, with two fingers to right-click.": "Tik met één vinger om te klikken, met twee voor een rechtermuisklik.",
 "Target": "Doel",
 "Teal": "Blauwgroen",
 "Team chat": "Teamchat",

@@ -60,6 +60,7 @@
     "~/.config/niri/aequalyn/look.kdl",
     "~/.config/niri/aequalyn/colors.kdl",
     "~/.config/niri/aequalyn/cursor.kdl",
+    "~/.config/niri/aequalyn/input.kdl",
     "~/.config/aequalyn/niri/theme.resolved.json"
   ],
   "validator": "niri validate --config ~/.config/niri/config.kdl",

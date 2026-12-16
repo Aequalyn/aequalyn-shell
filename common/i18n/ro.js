@@ -3816,6 +3816,8 @@ var strings = {
 "Takes screenshots or records the screen": "Face capturi sau înregistrează ecranul",
 "Talks to servers on this computer": "Comunică cu servere de pe acest calculator",
 "Talon": "Gheară",
+"Tap to click on the touchpad": "Apasă ușor pentru clic pe touchpad",
+"Tap with one finger to click, with two fingers to right-click.": "Atinge cu un deget pentru clic, cu două pentru clic dreapta.",
 "Target": "Țintă",
 "Teal": "Turcoaz",
 "Team chat": "Chat de echipă",

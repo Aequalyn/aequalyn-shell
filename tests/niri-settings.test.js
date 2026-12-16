@@ -22,12 +22,12 @@ const niriSection = new Function("root", "return " + settings.slice(a + "niri: "
 // A root whose every property has a value of its own, so a key reading another
 // key's property, or the disk value, shows up.
 const OWNED = ["gaps", "borderSize", "rounding", "activeOpacity", "inactiveOpacity",
-               "animationsEnabled", "kbLayout", "naturalScroll"];
+               "animationsEnabled", "kbLayout", "naturalScroll", "tapToClick"];
 const root = {
     gapsIn: "gapsIn", borderSize: "borderSize", rounding: "rounding",
     activeOpacity: "activeOpacity", inactiveOpacity: "inactiveOpacity",
     animationsEnabled: "animationsEnabled", layout: "layout", kbLayout: "kbLayout",
-    naturalScroll: "naturalScroll", rawSettings: {}
+    naturalScroll: "naturalScroll", tapToClick: "tapToClick", rawSettings: {}
 };
 // no section yet: what is written is what the shell holds
 let out = niriSection(root);

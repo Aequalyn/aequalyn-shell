@@ -611,6 +611,7 @@ QtObject {
     property bool animationsEnabled: true
     property string layout: "dwindle"
     property bool naturalScroll: true
+    property bool tapToClick: true
     property string kbLayout: "us"
     property int followMouse: 1
     property int sensitivity: 0
@@ -776,6 +777,7 @@ QtObject {
                 animationsEnabled: root.animationsEnabled,
                 layout: root.layout,
                 naturalScroll: root.naturalScroll,
+                tapToClick: root.tapToClick,
                 kbLayout: root.kbLayout,
                 followMouse: root.followMouse,
                 sensitivity: root.sensitivity
@@ -1118,6 +1120,7 @@ QtObject {
         root.animationsEnabled = pick(h.animationsEnabled, root.animationsEnabled)
         root.layout = pick(h.layout, root.layout)
         root.naturalScroll = pick(h.naturalScroll, root.naturalScroll)
+        root.tapToClick = pick(h.tapToClick, root.tapToClick)
         root.kbLayout = pick(h.kbLayout, root.kbLayout)
         root.followMouse = pick(h.followMouse, root.followMouse)
         root.sensitivity = pick(h.sensitivity, root.sensitivity)

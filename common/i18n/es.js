@@ -3816,6 +3816,8 @@ var strings = {
 "Takes screenshots or records the screen": "Hace capturas o graba la pantalla",
 "Talks to servers on this computer": "Se comunica con servidores de este ordenador",
 "Talon": "Garra",
+"Tap to click on the touchpad": "Tocar para hacer clic en el panel táctil",
+"Tap with one finger to click, with two fingers to right-click.": "Toca con un dedo para hacer clic, con dos para el clic derecho.",
 "Target": "Objetivo",
 "Teal": "Verde azulado",
 "Team chat": "Chat de equipo",

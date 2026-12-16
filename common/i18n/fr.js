@@ -3816,6 +3816,8 @@ var strings = {
 "Takes screenshots or records the screen": "Fait des captures ou enregistre l'écran",
 "Talks to servers on this computer": "Communique avec des serveurs sur cet ordinateur",
 "Talon": "Serre",
+"Tap to click on the touchpad": "Toucher pour cliquer sur le pavé tactile",
+"Tap with one finger to click, with two fingers to right-click.": "Touche avec un doigt pour cliquer, avec deux pour un clic droit.",
 "Target": "Cible",
 "Teal": "Sarcelle",
 "Team chat": "Discussion d'équipe",

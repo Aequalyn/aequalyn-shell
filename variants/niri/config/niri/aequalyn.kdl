@@ -12,6 +12,7 @@ include optional=true "aequalyn/user-keys.kdl"
 include optional=true "aequalyn/altscape.kdl"
 include optional=true "aequalyn/outputs.kdl"
 include optional=true "aequalyn/cursor.kdl"
+include optional=true "aequalyn/input.kdl"
 
 environment {
     QT_QPA_PLATFORMTHEME "gtk3"

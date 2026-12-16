@@ -26,4 +26,9 @@ CcPage {
         title: "Natural scrolling on the touchpad"
         sub: "The page moves the way your fingers do, like on a phone."
     }
+    CcToggle {
+        setting: "tapToClick"
+        title: "Tap to click on the touchpad"
+        sub: "Tap with one finger to click, with two fingers to right-click."
+    }
 }
