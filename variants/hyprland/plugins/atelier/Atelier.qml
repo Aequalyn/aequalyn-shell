@@ -226,18 +226,27 @@ Scope {
 
     // Live preview: the whole shell takes the colours of the theme under the
     // cursor until you pick one or close the picker.
+    // It waits until you rest on one: recolouring every bar, dock and widget takes a moment,
+    // which at each step held up the picker itself while you moved through the themes.
     function preview() {
         if (surface === "" || !root.theme || collection !== "themes" || !livePreview) return;
-        // Read items directly: currentItem may not have re-evaluated yet
-        // when this runs from onCurrentIndexChanged.
-        const it = items[currentIndex];
-        root.theme.previewPalette = it && it.palette ? it.palette : null;
+        previewTimer.restart();
+    }
+    Timer {
+        id: previewTimer
+        interval: 190       // just past the cards' own glide
+        onTriggered: {
+            if (root.surface === "" || !root.theme || root.collection !== "themes" || !root.livePreview) return;
+            const it = root.items[root.currentIndex];
+            root.theme.previewPalette = it && it.palette ? it.palette : null;
+        }
     }
 
     function apply(index, closeAfter) {
         const it = items[index];
         if (!it) return;
         currentIndex = index;
+        previewTimer.stop();
         noteRecent(it);
         const t = root.theme;
         switch (it.kind) {

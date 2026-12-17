@@ -141,7 +141,7 @@ Item {
 
                     // counted once, when its picture is in (or has none, or failed)
                     readonly property bool near: Math.abs(rel) <= 3
-                    readonly property bool loaded: pic.status === Image.Ready || pic.status === Image.Error || pic.source == ""
+                    readonly property bool loaded: art.item !== null && art.item.done
                     property bool counted: false
                     function count() { if (near && loaded && !counted) { counted = true; root.loadedNear++; } }
                     onLoadedChanged: count()
@@ -156,99 +156,109 @@ Item {
                     readonly property real x2: root.vertical ? width : width - k
                     readonly property real y2: root.vertical ? height - k : height
 
-                    // the picture, cut to the shape
-                    Rectangle {
-                        id: plain
+                    // Only the slices that can be seen are drawn: with a few hundred themes or
+                    // wallpapers, a mask, an effect and a picture for each took hundreds of MB.
+                    Loader {
+                        id: art
                         anchors.fill: parent
-                        visible: false
-                        color: slice.modelData && slice.modelData.palette ? slice.modelData.palette.bgBase : root.background
-                    }
-                    Image {
-                        id: pic
-                        anchors.fill: parent
-                        visible: false
-                        // only the slices that can be seen load their picture: a folder of
-                        // hundreds of wallpapers decoded at once froze the picker and ran the
-                        // shell out of memory
-                        source: Math.abs(slice.rel) <= 16 && slice.modelData && slice.modelData.image
-                                ? "file://" + slice.modelData.image : ""
-                        sourceSize: Qt.size(root.expandedWidth, root.expandedHeight)
-                        fillMode: Image.PreserveAspectCrop
-                        asynchronous: true
-                    }
-                    Canvas {
-                        id: shapedMask
-                        anchors.fill: parent
-                        visible: false
-                        layer.enabled: true
-                        readonly property var key: [width, height, root.ends, root.dir, root.cornerR, root.custom, root.vertical, slice.chosen]
-                        onKeyChanged: requestPaint()
-                        onPaint: {
-                            const ctx = getContext("2d");
-                            ctx.reset();
-                            if (!root.custom || width <= 0 || height <= 0) return;
-                            ctx.fillStyle = "#ffffff";
-                            root.outlineOn(ctx, width, height, !slice.chosen);
-                            ctx.fill();
-                        }
-                    }
-                    Shape {
-                        id: mask
-                        anchors.fill: parent
-                        visible: false
-                        layer.enabled: true
-                        preferredRendererType: Shape.CurveRenderer
-                        ShapePath {
-                            fillColor: "white"
-                            strokeWidth: -1
-                            startX: slice.x0; startY: slice.y0
-                            PathLine { x: slice.width; y: 0 }
-                            PathLine { x: slice.x2; y: slice.y2 }
-                            PathLine { x: 0; y: slice.height }
-                            PathLine { x: slice.x0; y: slice.y0 }
-                        }
-                    }
-                    MultiEffect {
-                        anchors.fill: parent
-                        source: pic.status === Image.Ready ? pic : plain
-                        maskEnabled: true
-                        maskSource: root.custom ? shapedMask : mask
-                        maskThresholdMin: 0.3
-                        maskSpreadAtMin: 0.3
-                    }
-                    // the others are dimmed; the chosen one has an accent edge
-                    Canvas {
-                        anchors.fill: parent
-                        visible: root.custom
-                        readonly property var key: [width, height, root.ends, root.dir, root.cornerR, root.custom, root.vertical, slice.chosen,
-                                                    String(root.accent), String(root.background), String(root.foreground)]
-                        onKeyChanged: requestPaint()
-                        onPaint: {
-                            const ctx = getContext("2d");
-                            ctx.reset();
-                            if (!root.custom || width <= 0 || height <= 0) return;
-                            const rgba = (c, a) => "rgba(" + Math.round(c.r * 255) + "," + Math.round(c.g * 255) + "," + Math.round(c.b * 255) + "," + a + ")";
-                            root.outlineOn(ctx, width, height, !slice.chosen);
-                            if (!slice.chosen) { ctx.fillStyle = rgba(root.background, 0.42); ctx.fill(); }
-                            ctx.strokeStyle = slice.chosen ? rgba(root.accent, 1) : rgba(root.foreground, 0.28);
-                            ctx.lineWidth = slice.chosen ? 3 : 1;
-                            ctx.stroke();
-                        }
-                    }
-                    Shape {
-                        visible: !root.custom
-                        anchors.fill: parent
-                        preferredRendererType: Shape.CurveRenderer
-                        ShapePath {
-                            fillColor: Qt.rgba(root.background.r, root.background.g, root.background.b, slice.chosen ? 0 : 0.42)
-                            strokeColor: slice.chosen ? root.accent : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.28)
-                            strokeWidth: slice.chosen ? 3 : 1
-                            joinStyle: ShapePath.MiterJoin
-                            startX: slice.x0; startY: slice.y0
-                            PathLine { x: slice.width; y: 0 }
-                            PathLine { x: slice.x2; y: slice.y2 }
-                            PathLine { x: 0; y: slice.height }
-                            PathLine { x: slice.x0; y: slice.y0 }
+                        active: slice.visible
+                        sourceComponent: Item {
+                            readonly property bool done: pic.status === Image.Ready || pic.status === Image.Error || pic.source == ""
+                            // the picture, cut to the shape
+                            Rectangle {
+                                id: plain
+                                anchors.fill: parent
+                                visible: false
+                                color: slice.modelData && slice.modelData.palette ? slice.modelData.palette.bgBase : root.background
+                            }
+                            Image {
+                                id: pic
+                                anchors.fill: parent
+                                visible: false
+                                // only the slices that can be seen load their picture: a folder of
+                                // hundreds of wallpapers decoded at once froze the picker and ran the
+                                // shell out of memory
+                                source: slice.modelData && slice.modelData.image
+                                        ? "file://" + slice.modelData.image : ""
+                                sourceSize: Qt.size(root.expandedWidth, root.expandedHeight)
+                                fillMode: Image.PreserveAspectCrop
+                                asynchronous: true
+                            }
+                            Canvas {
+                                id: shapedMask
+                                anchors.fill: parent
+                                visible: false
+                                layer.enabled: true
+                                readonly property var key: [width, height, root.ends, root.dir, root.cornerR, root.custom, root.vertical, slice.chosen]
+                                onKeyChanged: requestPaint()
+                                onPaint: {
+                                    const ctx = getContext("2d");
+                                    ctx.reset();
+                                    if (!root.custom || width <= 0 || height <= 0) return;
+                                    ctx.fillStyle = "#ffffff";
+                                    root.outlineOn(ctx, width, height, !slice.chosen);
+                                    ctx.fill();
+                                }
+                            }
+                            Shape {
+                                id: mask
+                                anchors.fill: parent
+                                visible: false
+                                layer.enabled: true
+                                preferredRendererType: Shape.CurveRenderer
+                                ShapePath {
+                                    fillColor: "white"
+                                    strokeWidth: -1
+                                    startX: slice.x0; startY: slice.y0
+                                    PathLine { x: slice.width; y: 0 }
+                                    PathLine { x: slice.x2; y: slice.y2 }
+                                    PathLine { x: 0; y: slice.height }
+                                    PathLine { x: slice.x0; y: slice.y0 }
+                                }
+                            }
+                            MultiEffect {
+                                anchors.fill: parent
+                                source: pic.status === Image.Ready ? pic : plain
+                                maskEnabled: true
+                                maskSource: root.custom ? shapedMask : mask
+                                maskThresholdMin: 0.3
+                                maskSpreadAtMin: 0.3
+                            }
+                            // the others are dimmed; the chosen one has an accent edge
+                            Canvas {
+                                anchors.fill: parent
+                                visible: root.custom
+                                readonly property var key: [width, height, root.ends, root.dir, root.cornerR, root.custom, root.vertical, slice.chosen,
+                                                            String(root.accent), String(root.background), String(root.foreground)]
+                                onKeyChanged: requestPaint()
+                                onPaint: {
+                                    const ctx = getContext("2d");
+                                    ctx.reset();
+                                    if (!root.custom || width <= 0 || height <= 0) return;
+                                    const rgba = (c, a) => "rgba(" + Math.round(c.r * 255) + "," + Math.round(c.g * 255) + "," + Math.round(c.b * 255) + "," + a + ")";
+                                    root.outlineOn(ctx, width, height, !slice.chosen);
+                                    if (!slice.chosen) { ctx.fillStyle = rgba(root.background, 0.42); ctx.fill(); }
+                                    ctx.strokeStyle = slice.chosen ? rgba(root.accent, 1) : rgba(root.foreground, 0.28);
+                                    ctx.lineWidth = slice.chosen ? 3 : 1;
+                                    ctx.stroke();
+                                }
+                            }
+                            Shape {
+                                visible: !root.custom
+                                anchors.fill: parent
+                                preferredRendererType: Shape.CurveRenderer
+                                ShapePath {
+                                    fillColor: Qt.rgba(root.background.r, root.background.g, root.background.b, slice.chosen ? 0 : 0.42)
+                                    strokeColor: slice.chosen ? root.accent : Qt.rgba(root.foreground.r, root.foreground.g, root.foreground.b, 0.28)
+                                    strokeWidth: slice.chosen ? 3 : 1
+                                    joinStyle: ShapePath.MiterJoin
+                                    startX: slice.x0; startY: slice.y0
+                                    PathLine { x: slice.width; y: 0 }
+                                    PathLine { x: slice.x2; y: slice.y2 }
+                                    PathLine { x: 0; y: slice.height }
+                                    PathLine { x: slice.x0; y: slice.y0 }
+                                }
+                            }
                         }
                     }
                     MouseArea {
