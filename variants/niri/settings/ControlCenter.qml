@@ -43,9 +43,10 @@ Scope {
     property bool warm: false
     Timer {
         running: root.panelVisible && !root.warm
-        interval: 400
+        interval: 700
         onTriggered: root.warm = true
     }
+    onPanelVisibleChanged: if (!root.panelVisible) root.warm = false
 
     // Lock Screens page is only shown when the user opted into the (optional)
     // SDDM theme pack during install/update. The marker is created by
@@ -780,11 +781,16 @@ Scope {
                                 else restTimer.restart();
                             }
                             NumberAnimation { id: enterAnim; target: pageLoader; property: "enter"; from: 0; to: 1; duration: 170; easing.type: Easing.OutCubic }
-                            // made when first shown, or, for a kept page, in the background soon
-                            // after the control center opens (a bit at a time, so nothing stalls),
-                            // so it is ready the first time you go to it; a kept page then stays made
+                            // made when first shown, or, for a kept page of the category you are in,
+                            // in the background (a bit at a time, so nothing stalls), so it is ready
+                            // when you go to it. A kept page stays made while the control center is
+                            // open, and goes with it: kept past that, all of them painted their
+                            // pictures again at the next opening, which froze the shell for over a
+                            // second, and held a few hundred MB for nothing.
                             property bool made: false
-                            active: (current && root.panelVisible) || (kept && (made || root.warm))
+                            readonly property bool near: root.warm && root.category !== "" && Pages.categoryOf(modelData) === root.category
+                            active: (root.panelVisible || veil.shown) && (current || (kept && (made || near)))
+                            onActiveChanged: if (!active) { made = false; resting = false }
                             // the page you go to is made at once; the others in the background
                             asynchronous: !current
                             onLoaded: {

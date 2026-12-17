@@ -5,7 +5,7 @@
 // settings on the page, shown as search results; `also` are other words people may
 // type for it. A plugin's page will be added here from its plugin.json.
 //
-// Pages with live pictures are kept once made (on their first visit), so they show at
+// Pages with live pictures are kept once made, until the window closes, so they show at
 // once after that; the rest are made when shown and dropped when left, so their scans
 // and timers only run while you look at them.
 // Six categories, each a few pages: the window lists the categories, then the pages
@@ -219,5 +219,5 @@ function counts(query, tr) {
     return n;
 }
 
-// the pages kept once built: no timers or scans run on them while hidden
+// the pages kept while the window is open: no timers or scans run on them while hidden
 var kept = ["home", "wallpaper", "theme", "bar", "dock", "picker", "lockscreens", "windows", "sleep"];
