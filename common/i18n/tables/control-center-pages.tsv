@@ -673,3 +673,19 @@ Right-click menu	Meniu la clic dreapta	Rechtsklikmenu	Menu du clic droit	Menú d
 Desktop right-click menu	Meniu la clic dreapta pe desktop	Rechtsklikmenu op het bureaublad	Menu du clic droit sur le bureau	Menú del clic derecho en el escritorio
 A right click on the desktop opens this menu, in the look Atelier gives it (Panels: Context menu).	Un clic dreapta pe desktop deschide acest meniu, în aspectul pe care i-l dă Atelier (Panouri: Meniu contextual).	Een rechtsklik op het bureaublad opent dit menu, in de stijl die Atelier het geeft (Panelen: Contextmenu).	Un clic droit sur le bureau ouvre ce menu, dans le style qu'Atelier lui donne (Panneaux : Menu contextuel).	Un clic derecho en el escritorio abre este menú, con el aspecto que le da Atelier (Paneles: Menú contextual).
 Reload Hyprland	Reîncarcă Hyprland	Hyprland herladen	Recharger Hyprland	Recargar Hyprland
+# The time zone and the time (Clock)
+Your time zone, and how the time shows on the bar.	Fusul tău orar și cum apare ora pe bară.	Je tijdzone, en hoe de tijd op de balk staat.	Votre fuseau horaire, et l'affichage de l'heure sur la barre.	Tu zona horaria y cómo se muestra la hora en la barra.
+Now %1 (%2).	Acum %1 (%2).	Nu %1 (%2).	Actuellement %1 (%2).	Ahora %1 (%2).
+Search a city, or an offset such as UTC+2	Caută un oraș sau un decalaj, de ex. UTC+2	Zoek een stad, of een verschil zoals UTC+2	Cherchez une ville, ou un décalage comme UTC+2	Busca una ciudad o un desfase como UTC+2
+No time zone by that name. Try a larger city near you.	Niciun fus orar cu acest nume. Încearcă un oraș mai mare din apropiere.	Geen tijdzone met die naam. Probeer een grotere stad in de buurt.	Aucun fuseau horaire de ce nom. Essayez une plus grande ville proche.	No hay ninguna zona horaria con ese nombre. Prueba con una ciudad más grande cercana.
+Waiting for your approval…	Se așteaptă aprobarea ta…	Wacht op je goedkeuring…	En attente de votre accord…	Esperando tu aprobación…
+It could not be changed: %1	Nu s-a putut schimba: %1	Het kon niet worden gewijzigd: %1	Modification impossible : %1	No se pudo cambiar: %1
+the approval was not given	aprobarea nu a fost dată	er is geen goedkeuring gegeven	l'accord n'a pas été donné	no se dio la aprobación
+Setting the time	Setarea orei	De tijd instellen	Réglage de l'heure	Ajuste de la hora
+Set the time from the internet	Setează ora de pe internet	De tijd van internet halen	Régler l'heure par internet	Ajustar la hora por internet
+The clock is right to the second.	Ceasul este exact la secundă.	De klok loopt op de seconde gelijk.	L'horloge est juste à la seconde près.	El reloj va exacto al segundo.
+Set it yourself	Setează-o manual	Zelf instellen	La régler vous-même	Ajustarla a mano
+A time of your own; the internet's is then turned off.	O oră aleasă de tine; cea de pe internet este atunci oprită.	Een eigen tijd; die van internet gaat dan uit.	Une heure de votre choix ; celle d'internet est alors désactivée.	Una hora a tu gusto; la de internet se desactiva.
+Set the time	Setează ora	Tijd instellen	Régler l'heure	Ajustar la hora
+24 hours	24 de ore	24 uur	24 heures	24 horas
+12 hours	12 ore	12 uur	12 heures	12 horas

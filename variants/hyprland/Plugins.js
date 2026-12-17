@@ -106,6 +106,9 @@ var list = [
         { "id": "firewall-apply", "label": "Change the firewall",
           "about": "Turns the firewall on or off, with the apps the Firewall page lets in, as staged by that page.",
           "command": ["/usr/local/bin/aequalyn-firewall", "gate-apply"] },
+        { "id": "clock-apply", "label": "Change the time or the time zone",
+          "about": "Sets the time zone, the time, or whether the internet sets it, as staged by the Clock page.",
+          "command": ["/usr/local/bin/aequalyn-clock", "gate-apply"] },
         { "id": "snapshot-restore", "label": "Restore the running snapshot",
           "about": "Restores the snapshot this session was booted from, replacing the system with its contents.",
           "command": ["/usr/local/bin/aequalyn-snapshot-manager", "gate-restore"] }
