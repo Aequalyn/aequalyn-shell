@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/plugins/bar/quick"
 import "root:/plugins/wifi"
+import "root:/plugins/vpn"
 import "root:/i18n"
 
 QuickPopup {
@@ -41,6 +42,30 @@ QuickPopup {
         on: WifiService.wifiEnabled
         enabled: WifiService.available
         onToggled: WifiService.toggleWifi()
+    }
+
+    // the VPNs you have (added on the VPN page)
+    Repeater {
+        model: VpnService.vpns.slice(0, 3)
+        delegate: QuickTile {
+            required property var modelData
+            glyph: "\u{F0582}"
+            title: modelData.name
+            named: true
+            sub: "VPN · " + Tr.t(modelData.state === "on" ? "On" : modelData.state === "starting" || VpnService.busyUuid === modelData.uuid ? "Connecting…" : "Off")
+            on: modelData.state === "on"
+            enabled: !VpnService.busy
+            onToggled: VpnService.toggle(modelData)
+        }
+    }
+    Text {
+        visible: VpnService.failed && VpnService.message !== "" && VpnService.vpns.length > 0
+        Layout.fillWidth: true
+        text: VpnService.message
+        color: Quick.theme.accentRed
+        font.family: Quick.mono
+        font.pixelSize: 11
+        wrapMode: Text.WordWrap
     }
 
     // a password, for a network that needs one and isn't known yet
@@ -117,6 +142,7 @@ QuickPopup {
                     required property var modelData
                     glyph: q.glyph(modelData)
                     title: modelData.name || "Hidden network"
+                    named: !!modelData.name
                     sub: (modelData.connected ? Tr.t("Connected") + " · " : modelData.known ? Tr.t("Known") + " · " : "")
                         + q.pct(modelData) + "% · " + WifiService.securityText(modelData.security)
                     on: !!modelData.connected

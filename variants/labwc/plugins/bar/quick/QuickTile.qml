@@ -8,6 +8,8 @@ import "root:/i18n"
 Rectangle {
     id: tile
     property string glyph: ""
+    // the title is a name someone gave (a network, a VPN): shown as it is, never translated
+    property bool named: false
     property string title: ""
     property string sub: ""
     property bool on: false
@@ -50,7 +52,7 @@ Rectangle {
             Layout.fillWidth: true
             spacing: 0
             Text {
-                text: Tr.maybe(tile.title)
+                text: tile.named ? tile.title : Tr.maybe(tile.title)
                 color: tile.ink
                 font.family: Quick.sans
                 font.pixelSize: 12

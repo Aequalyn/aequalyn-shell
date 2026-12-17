@@ -3,6 +3,7 @@ import Quickshell
 import QtQuick.Layouts
 import QtQuick.Controls
 import "root:/plugins/wifi"
+import "root:/plugins/vpn"
 import ".."
 import "root:/i18n"
 
@@ -34,6 +35,14 @@ Rectangle {
       }
       color: SystemInfo.networkType === "disconnected" ? bar.theme.textMuted : bar.inked(ink, bar.theme.accentGreen)
       font.pixelSize: 14
+      font.family: bar.iconFont
+    }
+    // a VPN is on
+    Text {
+      visible: VpnService.on
+      text: "\u{F099D}"
+      color: bar.inked(ink, bar.theme.accentGreen)
+      font.pixelSize: 12
       font.family: bar.iconFont
     }
     Text {

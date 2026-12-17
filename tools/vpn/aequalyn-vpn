@@ -1,0 +1,384 @@
+#!/usr/bin/env python3
+"""VPN connections, through NetworkManager: WireGuard and OpenVPN.
+
+  aequalyn-vpn status                the VPNs this account has, and which are on, as JSON
+  aequalyn-vpn check FILE            what a provider's file is and what it still needs, as JSON
+  aequalyn-vpn add                   add one; a JSON object on stdin, so that a password
+                                     never shows up in the process list:
+                                       {"file": "/abs/nl1.conf", "name": "", "username": "", "password": ""}
+  aequalyn-vpn up UUID | down UUID   turn one on or off; `up` waits until it is on
+  aequalyn-vpn auto UUID on|off      turn it on by itself (WireGuard only: NetworkManager
+                                     never starts another kind on its own)
+  aequalyn-vpn remove UUID           forget it
+
+A .conf file with [Interface] and [Peer] is WireGuard, which NetworkManager and the kernel
+do themselves. An .ovpn file is OpenVPN, which needs networkmanager-vpn-plugin-openvpn; without it the
+answer is {"ok": false, "need": "networkmanager-vpn-plugin-openvpn"}.
+
+The profiles belong to the account that adds them (no administrator needed); NetworkManager
+keeps their keys where only root can read them. Commands in a file (PostUp, up, down ...)
+are never run: the answer names them in "ignored".
+"""
+import base64
+import ipaddress
+import json
+import os
+import pwd
+import re
+import subprocess
+import sys
+
+MAX_FILE = 1 << 20
+WG_COMMANDS = ("preup", "postup", "predown", "postdown")
+UUID = re.compile(r"[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}")
+
+
+def emit(obj):
+    print(json.dumps(obj, ensure_ascii=False), flush=True)
+    sys.exit(0 if obj.get("ok") else 1)
+
+
+def fail(message, **more):
+    emit(dict({"ok": False, "error": message}, **more))
+
+
+def account():
+    return pwd.getpwuid(os.getuid()).pw_name
+
+
+def read_file(path):
+    if not isinstance(path, str) or not os.path.isabs(path):
+        fail("choose a file first")
+    try:
+        if os.path.getsize(path) > MAX_FILE:
+            fail("that file is too large to be a VPN setup")
+        with open(path, encoding="utf-8-sig") as f:
+            return f.read()
+    except (OSError, UnicodeDecodeError):
+        fail("that file can't be read")
+
+
+def kind_of(text):
+    if re.search(r"^\s*\[Interface\]", text, re.M | re.I) and re.search(r"^\s*PrivateKey\s*=", text, re.M | re.I):
+        return "wireguard"
+    if re.search(r"^\s*(client\s*$|remote\s+\S+)", text, re.M) and re.search(r"^\s*(dev\s+\S+|<?ca\b)", text, re.M):
+        return "openvpn"
+    return ""
+
+
+# ---- WireGuard -------------------------------------------------------------------------
+def key(value, what):
+    try:
+        if len(base64.b64decode(value, validate=True)) == 32:
+            return value
+    except ValueError:
+        pass
+    raise ValueError(f"its {what} is not a WireGuard key")
+
+
+def parse_wireguard(text):
+    """a wg-quick file as a plain dict; ValueError says what is wrong with it"""
+    me = {"addresses": [], "dns": [], "search": [], "port": 0, "mtu": 0, "fwmark": 0, "key": ""}
+    peers, ignored, at = [], [], None
+    for raw in text.splitlines():
+        line = raw.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("["):
+            at = line.strip("[] ").lower()
+            if at == "peer":
+                peers.append({"key": "", "psk": "", "endpoint": "", "allowed": [], "keepalive": 0})
+            elif at != "interface":
+                raise ValueError(f"it has a part that isn't WireGuard's: {line}")
+            continue
+        if "=" not in line or at is None:
+            raise ValueError("it has a line that can't be read")
+        name, value = (x.strip() for x in line.split("=", 1))
+        name = name.lower()
+        many = [v.strip() for v in value.split(",") if v.strip()]
+        if at == "interface":
+            if name == "privatekey":
+                me["key"] = key(value, "private key")
+            elif name == "address":
+                me["addresses"] += [str(ipaddress.ip_interface(v)) for v in many]
+            elif name == "dns":
+                for v in many:
+                    try:
+                        me["dns"].append(str(ipaddress.ip_address(v)))
+                    except ValueError:
+                        me["search"].append(v)
+            elif name == "listenport":
+                me["port"] = int(value)
+            elif name == "mtu":
+                me["mtu"] = int(value)
+            elif name == "fwmark":
+                me["fwmark"] = 0 if value.lower() == "off" else int(value, 0)
+            elif name in WG_COMMANDS or name in ("table", "saveconfig"):
+                ignored.append(line.split("=", 1)[0].strip())
+        else:
+            p = peers[-1]
+            if name == "publickey":
+                p["key"] = key(value, "public key")
+            elif name == "presharedkey":
+                p["psk"] = key(value, "preshared key")
+            elif name == "endpoint":
+                p["endpoint"] = value
+            elif name == "allowedips":
+                p["allowed"] += [str(ipaddress.ip_network(v, strict=False)) for v in many]
+            elif name == "persistentkeepalive":
+                p["keepalive"] = 0 if value.lower() == "off" else int(value)
+    if not me["key"]:
+        raise ValueError("it has no private key")
+    if not me["addresses"]:
+        raise ValueError("it has no address")
+    if not peers or not all(p["key"] for p in peers):
+        raise ValueError("it has no server")
+    everything = any(a in ("0.0.0.0/0", "::/0") for p in peers for a in p["allowed"])
+    return {"me": me, "peers": peers, "ignored": sorted(set(ignored)), "everything": everything}
+
+
+def interface_name(path, taken):
+    base = re.sub(r"[^A-Za-z0-9_-]", "", os.path.splitext(os.path.basename(path))[0])[:12] or "wg"
+    name, n = base, 1
+    while name in taken:
+        name, n = f"{base}{n}", n + 1
+    return name
+
+
+def wireguard_connection(NM, wg, name, ifname):
+    conn = NM.SimpleConnection.new()
+    s = NM.SettingConnection.new()
+    s.props.id, s.props.uuid, s.props.type = name, NM.utils_uuid_generate(), NM.SETTING_WIREGUARD_SETTING_NAME
+    s.props.interface_name, s.props.autoconnect = ifname, False
+    s.add_permission("user", account(), None)
+    conn.add_setting(s)
+    w, me = NM.SettingWireGuard.new(), wg["me"]
+    w.props.private_key = me["key"]
+    w.props.listen_port, w.props.mtu, w.props.fwmark = me["port"], me["mtu"], me["fwmark"]
+    for p in wg["peers"]:
+        peer = NM.WireGuardPeer.new()
+        peer.set_public_key(p["key"], False)
+        if p["psk"]:
+            peer.set_preshared_key(p["psk"], False)
+            peer.set_preshared_key_flags(NM.SettingSecretFlags.NONE)
+        if p["endpoint"] and not peer.set_endpoint(p["endpoint"], False):
+            raise ValueError("its server's address can't be read")
+        for a in p["allowed"]:
+            peer.append_allowed_ip(a, False)
+        peer.set_persistent_keepalive(p["keepalive"])
+        peer.seal()
+        peer.is_valid(True, True)
+        w.append_peer(peer)
+    conn.add_setting(w)
+    for version, setting in ((4, NM.SettingIP4Config.new()), (6, NM.SettingIP6Config.new())):
+        mine = [ipaddress.ip_interface(a) for a in me["addresses"] if ipaddress.ip_interface(a).version == version]
+        setting.props.method = "manual" if mine else "disabled"
+        for a in mine:
+            setting.add_address(NM.IPAddress.new(2 if version == 4 else 10, str(a.ip), a.network.prefixlen))
+        if mine:
+            for d in me["dns"]:
+                if ipaddress.ip_address(d).version == version:
+                    setting.add_dns(d)
+            for d in me["search"]:
+                setting.add_dns_search(d)
+            if me["dns"] and wg["everything"]:       # all names are asked through the VPN, none beside it
+                setting.add_dns_search("~")
+                setting.props.dns_priority = -50
+        conn.add_setting(setting)
+    conn.verify()
+    return conn
+
+
+# ---- OpenVPN ---------------------------------------------------------------------------
+def openvpn_plugin(NM):
+    for info in NM.VpnPluginInfo.list_load():
+        if info.get_name() == "openvpn":
+            try:
+                return info.load_editor_plugin()
+            except Exception:
+                return None
+    return None
+
+
+def wants_login(text):
+    return bool(re.search(r"^\s*auth-user-pass\b", text, re.M))
+
+
+def openvpn_connection(NM, path, name, username, password):
+    plugin = openvpn_plugin(NM)
+    if plugin is None:
+        fail("OpenVPN needs one more package", need="networkmanager-vpn-plugin-openvpn")
+    try:
+        conn = plugin.import_(path)
+    except Exception as e:
+        fail("that file can't be used: %s" % getattr(e, "message", e))
+    s = conn.get_setting_connection()
+    if s is None:
+        s = NM.SettingConnection.new()
+        conn.add_setting(s)
+    s.props.id, s.props.uuid, s.props.type = name, NM.utils_uuid_generate(), NM.SETTING_VPN_SETTING_NAME
+    s.props.autoconnect = False
+    s.add_permission("user", account(), None)
+    vpn = conn.get_setting_vpn()
+    if username:
+        vpn.add_data_item("username", username)
+    if password:
+        vpn.add_data_item("password-flags", "0")
+        vpn.add_secret("password", password)
+    conn.normalize()
+    return conn
+
+
+# ---- NetworkManager --------------------------------------------------------------------
+def network_manager():
+    try:
+        import gi
+        gi.require_version("NM", "1.0")
+        from gi.repository import GLib, NM
+        return GLib, NM
+    except (ImportError, ValueError):
+        fail("NetworkManager's Python library is missing (python-gobject, libnm)")
+
+
+def client_of(NM):
+    try:
+        client = NM.Client.new(None)
+    except Exception:
+        client = None
+    if client is None or not client.get_nm_running():
+        fail("NetworkManager is not running")
+    return client
+
+
+def is_vpn(c):
+    return c.get_connection_type() in ("vpn", "wireguard")
+
+
+def cmd_status():
+    _, NM = network_manager()
+    client = client_of(NM)
+    on = {}
+    for a in client.get_active_connections():
+        on[a.get_uuid()] = a.get_state()
+    S = NM.ActiveConnectionState
+    rows = []
+    for c in client.get_connections():
+        if not is_vpn(c):
+            continue
+        vpn, state = c.get_setting_vpn(), on.get(c.get_uuid())
+        kind = "wireguard" if vpn is None else str(vpn.get_service_type() or "").rsplit(".", 1)[-1]
+        rows.append({"uuid": c.get_uuid(), "name": c.get_id(), "kind": kind,
+                     "state": "on" if state == S.ACTIVATED else "starting" if state == S.ACTIVATING else "off",
+                     "auto": kind == "wireguard" and c.get_setting_connection().get_autoconnect()})
+    rows.sort(key=lambda r: r["name"].lower())
+    emit({"ok": True, "vpns": rows, "openvpn": openvpn_plugin(NM) is not None})
+
+
+def look(path):
+    text = read_file(path)
+    kind = kind_of(text)
+    if not kind:
+        fail("that is not a WireGuard or OpenVPN file")
+    wg = None
+    if kind == "wireguard":
+        try:
+            wg = parse_wireguard(text)
+        except ValueError as e:
+            fail("that file can't be used: %s" % e)
+    return kind, text, wg
+
+
+def cmd_check(path):
+    kind, text, wg = look(path)
+    need = ""
+    if kind == "openvpn":
+        _, NM = network_manager()
+        need = "" if openvpn_plugin(NM) else "networkmanager-vpn-plugin-openvpn"
+    emit({"ok": True, "kind": kind, "name": os.path.splitext(os.path.basename(path))[0],
+          "login": kind == "openvpn" and wants_login(text), "need": need,
+          "ignored": wg["ignored"] if wg else []})
+
+
+def cmd_add(dry=False):
+    try:
+        raw = json.loads(sys.stdin.read(1 << 16))
+        assert isinstance(raw, dict)
+    except (ValueError, AssertionError):
+        fail("nothing to add")
+    path = raw.get("file")
+    kind, _text, wg = look(path)
+    texts = {k: raw.get(k) or "" for k in ("name", "username", "password")}
+    if any(not isinstance(v, str) or len(v) > 512 or "\n" in v or "\0" in v for v in texts.values()):
+        fail("the name, user name or password can't be used")
+    name = texts["name"].strip() or os.path.splitext(os.path.basename(path))[0]
+    GLib, NM = network_manager()
+    client = None if dry else client_of(NM)
+    if kind == "wireguard":
+        taken = {c.get_interface_name() for c in client.get_connections()} if client else set()
+        taken |= set(os.listdir("/sys/class/net"))
+        try:
+            conn = wireguard_connection(NM, wg, name, interface_name(path, taken))
+        except Exception as e:
+            fail("that file can't be used: %s" % getattr(e, "message", e))
+    else:
+        conn = openvpn_connection(NM, path, name, texts["username"], texts["password"])
+    ignored = wg["ignored"] if wg else []
+    if dry:
+        emit({"ok": True, "dryRun": True, "kind": kind, "name": name, "ignored": ignored,
+              "valid": conn.verify(), "interface": conn.get_interface_name(),
+              "profile": json.loads(json.dumps(conn.to_dbus(NM.ConnectionSerializationFlags.NO_SECRETS).unpack(), default=str))})
+    loop, result = GLib.MainLoop(), {}
+
+    def done(c, res, _data):
+        try:
+            result["new"] = c.add_connection_finish(res)
+        except Exception as e:
+            result["error"] = getattr(e, "message", str(e))
+        loop.quit()
+    client.add_connection_async(conn, True, None, done, None)
+    GLib.timeout_add_seconds(30, loop.quit)
+    loop.run()
+    if "new" not in result:
+        fail(result.get("error", "NetworkManager did not answer"))
+    emit({"ok": True, "uuid": conn.get_uuid(), "kind": kind, "name": name, "ignored": ignored})
+
+
+def nmcli(*args):
+    r = subprocess.run(["nmcli", *args], capture_output=True, text=True, timeout=90,
+                       env=dict(os.environ, LC_ALL="C.UTF-8"))
+    if r.returncode != 0:
+        said = (r.stderr or r.stdout).strip().splitlines()
+        said = re.sub(r"^Error: (Connection activation failed: )?", "", said[0]) if said else "it did not work"
+        fail("connect to the internet first" if "source connection" in said else said[:200])
+    emit({"ok": True})
+
+
+def main(argv):
+    cmd, rest = (argv[0] if argv else ""), argv[1:]
+    if cmd == "status":
+        cmd_status()
+    elif cmd == "check" and len(rest) == 1:
+        cmd_check(rest[0])
+    elif cmd == "add" and rest in ([], ["--dry-run"]):
+        cmd_add(bool(rest))
+    elif cmd in ("up", "down", "remove", "auto") and rest and UUID.fullmatch(rest[0]):
+        _, NM = network_manager()
+        c = client_of(NM).get_connection_by_uuid(rest[0])
+        if c is None or not is_vpn(c):          # never another connection: this is not a Wi-Fi switch
+            fail("there is no such VPN")
+        if cmd == "up":
+            nmcli("--wait", "45", "connection", "up", "uuid", rest[0])
+        elif cmd == "down":
+            nmcli("--wait", "15", "connection", "down", "uuid", rest[0])
+        elif cmd == "remove":
+            nmcli("connection", "delete", "uuid", rest[0])
+        elif rest[1:] in (["on"], ["off"]):
+            nmcli("connection", "modify", "uuid", rest[0], "connection.autoconnect", "yes" if rest[1] == "on" else "no")
+        fail("on or off")
+    else:
+        print(__doc__.strip())
+        sys.exit(0 if cmd in ("", "-h", "--help", "help") else 2)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

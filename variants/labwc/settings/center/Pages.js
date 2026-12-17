@@ -15,7 +15,7 @@ var categories = [
     { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens"] },
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher", "windowdecorations"] },
-    { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi"] },
+    { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn"] },
     { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["labwc", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
 ];
 // the same, as the flat groups other parts of the shell read
@@ -96,6 +96,9 @@ var pages = {
     wifi:      { label: "Wi-Fi", icon: "\u{F05A9}", file: "Wifi",
                  words: ["Turn Wi-Fi on or off", "Connect to a network", "Forget a network"],
                  also: "wifi wireless network internet" },
+    vpn:       { label: "VPN", icon: "\u{F0582}", file: "Vpn",
+                 words: ["Turn a VPN on or off", "Add a VPN", "Forget a VPN"],
+                 also: "vpn wireguard openvpn ovpn tunnel private network provider mullvad proton nordvpn work" },
     bluetooth: { label: "Bluetooth", icon: "\u{F00AF}", file: "Bluetooth",
                  words: ["Pair a device", "Connect headphones", "Forget a device", "Headphones sound quality"],
                  also: "headphones headset speaker mouse keyboard pair audio profile" },
