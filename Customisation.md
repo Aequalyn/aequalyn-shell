@@ -21,7 +21,7 @@ A page or control with no tag is the same in all three variants.
 - [Windows](#windows)
   - [Arrange](#arrange) · [Window look](#window-look) · [Window switcher (Altscape)](#window-switcher-altscape) · [Window decorations (L)](#window-decorations-l)
 - [Devices](#devices)
-  - [Screens](#screens) · [Sound](#sound) · [Input](#input) · [Keybinds](#keybinds) · [Bluetooth](#bluetooth) · [Wi-Fi](#wi-fi)
+  - [Screens](#screens) · [Sound](#sound) · [Input](#input) · [Keybinds](#keybinds) · [Bluetooth](#bluetooth) · [Wi-Fi](#wi-fi) · [VPN](#vpn)
 - [System](#system)
   - [niri (N)](#niri-n) · [labwc (L)](#labwc-l) · [Lock and sleep](#lock-and-sleep) · [Clock](#clock) · [Language](#language) · [Updates](#updates) · [Backup](#backup) · [Firewall](#firewall) · [About](#about)
 - [Appendix A — Style parts and options](#appendix-a--style-parts-and-options)
@@ -493,7 +493,7 @@ turn autologin on (boots straight into Hyprland, no greeter) or preview one for 
 seconds."* In **N** the subtitle says niri; in **L** labwc. Actions call `aequalyn-sddm`.
 
 - Stage/preview area: shows "Current: <theme>" or "No theme set".
-- **Installed SDDM themes** section: tiles from `aequalyn-sddm list`; screenshots tried at `/usr/share/sddm/themes/<theme>/{screenshot.png,bg.png,screenshot.jpg,<theme>.jpg,<theme>.png,abstractdark-sddm-theme.png,preview.png,assets/screenshots/Screenshot_1.png,screenshots/hi_IN.png}`. Current tile shows "(current)" and an **Applied** button; others have **Apply**. Clicking a tile previews it live for 10 seconds (`aequalyn-sddm preview <name> 10`, detached with display env). Empty note: "No SDDM themes found. Install some into /usr/share/sddm/themes first."
+- **Installed SDDM themes** section: tiles from `aequalyn-sddm list` (the ten Aequalyn ones, and any you put there); screenshots tried at `/usr/share/sddm/themes/<theme>/{screenshot.png,bg.png,screenshot.jpg,<theme>.jpg,<theme>.png,preview.png,assets/screenshots/Screenshot_1.png,screenshots/hi_IN.png}`. Current tile shows "(current)" and an **Applied** button; others have **Apply**. Clicking a tile previews it live for 10 seconds (`aequalyn-sddm preview <name> 10`, detached with display env). Empty note: "No SDDM themes found. Install some into /usr/share/sddm/themes first."
 - **Apply** section: hint "Selected: <name>" or "Pick a theme above to preview and apply it." Buttons **Apply selected** (`aequalyn-sddm apply <name>` via root approval gate; status "Applying %1…", "Applied %1.", "Apply failed: …"), **Preview selected (10s)** (status "Previewing %1 for 10 seconds…"), **Refresh list**.
 - **Use my theme's colours** toggle (`aequalyn-sddm palette status/on/off`, default on): Aequalyn login screens take the picked theme's colours and follow changes; one login screen serves everyone. Status line reports result.
 - **SDDM autologin** toggle (`aequalyn-sddm autologin status/on/off`): when on SDDM is skipped and boot goes straight into the variant's compositor; login theme is not shown.
@@ -1824,6 +1824,20 @@ and its password when it has one." Visible when Wi-Fi is enabled. Uses the same
 - **Join** button. Status messages: "Type the network's name first." / "Joining %1…" /
   "Joined." (clears the name field) / helper error or "Could not join it."
 
+### VPN
+
+*Page: VPN — the VPNs of this account, live from NetworkManager through `aequalyn-vpn`; nothing
+is kept in `settings.json`.*
+
+- **Your VPNs**: one row each with its kind, an on / off switch, a switch to turn a WireGuard VPN
+  on by itself whenever you are online, and a button to forget it.
+- **Add this VPN**: **Add from a file** takes a WireGuard `.conf` or an OpenVPN `.ovpn`, a name,
+  and a user name and password when the file needs them. Commands in the file are never run, and
+  the page names what it left out. OpenVPN needs `networkmanager-vpn-plugin-openvpn`, part of new
+  installs; **Install OpenVPN support** adds it where it is missing.
+- **How to get one**: where a provider, a router or work gives you such a file.
+- The Wi-Fi quick panel has a tile for each VPN, and the network widget a lock while one is on.
+
 ---
 
 ## System
@@ -1975,7 +1989,7 @@ hyprlock designs drawn by `bin/aequalyn-lockscreen`):
 
 ### Clock
 
-*Page: Clock — "How the time shows on the bar."* Live preview card shows the current time
+*Page: Clock — "Your time zone, and how the time shows on the bar."* Live preview card shows the current time
 in the selected 24/12-hour + seconds format and the current date.
 
 | Section / control | Key / options | Default | Effect |
@@ -1987,6 +2001,14 @@ in the selected 24/12-hour + seconds format and the current date.
 | **Clock clicks** → left | `clockLeftClick`: `calendar` Left click opens the calendar (default), `clock-settings` Left click opens clock settings, `nothing` Left click does nothing | `calendar` | Left-click action on bar clock |
 | **Clock clicks** → right | `clockRightClick`: `clock-settings` Right click opens clock settings (default), `calendar` Right click opens the calendar, `nothing` Right click does nothing | `clock-settings` | Right-click action |
 | **Clock on the bar** | `showClock` boolean | `true` | Show/hide bar clock widget |
+
+The time zone and the clock itself belong to the system, not to `settings.json`: the page asks
+`aequalyn-clock`, and a change goes through the root gate (`clock-apply`).
+
+- **Time zone**: the main cities, a search over every zone ("No time zone by that name. Try a
+  larger city near you." when nothing matches), or an offset of your own (UTC±N).
+- **Setting the time** → **Set the time from the internet** toggle, and **Set it yourself**: a
+  date and a time, which turns the internet's off.
 
 Clock widget options on the bar are also reachable via **What it shows → Their quick
 panels** for the click actions.
@@ -2020,6 +2042,10 @@ Center."*
   change). Hint: Stable gets the newest published version (shows `latest` when known);
   edge gets every change as soon as pushed. Before a first stable release they are the
   same. Changing channel triggers `u.check()`.
+- The update runs in a terminal inside the page, the Store's own, with its tabs.
+- **Memory for installs** (`tasks.memory`, default `"auto"`): how much memory an install or a
+  build from the Store may use. One that needs more is stopped, so it can't slow the whole
+  desktop down. The update itself has no limit.
 - Note: "Updating opens a terminal that asks for your password, gets the newest Aequalyn
   and its shell, puts your settings back in place and restarts the shell. Your settings,
   themes and wallpapers stay as they are."
@@ -2098,8 +2124,7 @@ Changing any switch first saves with `aequalyn-settings set .firewall <json>` th
 
 ### About
 
-*Page: About — version, update channel, compositor, colours, settings location and optional
-SDDM login theme pack.*
+*Page: About — version, update channel, compositor, colours and settings location.*
 
 - Centered Aequalyn wordmark (tinted with theme accent) and line:
   `<VERSION or 0.0> · <edge|stable> · Arch Linux, <compositor> and Quickshell`, where
@@ -2111,13 +2136,6 @@ SDDM login theme pack.*
 - **Colours** row: "Made from your wallpaper by matugen, or taken from a theme."
 - **Your settings** row: sub `~/.config/aequalyn/settings.json`; action **Open the folder**
   runs `xdg-open ~/.config/aequalyn`.
-- **Login screens** section:
-  - Hint when installed: "SDDM theme pack installed."; when not: "Optional SDDM login
-    themes (~400 MB download)."
-  - Button **Install login screens** (only when not installed) runs `setsid sh -c
-    "aequalyn-sddm install"`; status "Installing…".
-  - On success status: "Login screens installed. Choose one in Look › Login screen."; on
-    failure: "Install failed (exit <code>)." (`lockscreensMarker` is reloaded).
 
 ---
 

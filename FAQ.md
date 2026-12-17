@@ -274,13 +274,15 @@ hex colours — and direction. The page can run Fastfetch in a terminal so you c
 
 Look → Login screen lists the SDDM themes installed in `/usr/share/sddm/themes`. Clicking
 a tile previews it live for 10 seconds before you commit; **Apply selected** applies it
-through the approval window. **Use my theme's colours** (on by default) makes Aequalyn
-login screens take your theme's colours and follow changes to it.
+through the approval window. There are ten, all Aequalyn's own, and **Use my theme's colours**
+(on by default) makes them take your theme's colours and follow changes to it.
 
 **SDDM autologin** skips the greeter entirely and boots straight into your compositor;
-the login theme is not shown in that case. If no themes are listed, install some into
-`/usr/share/sddm/themes` first. The optional login screen pack (~400 MB) can be installed
-from System → About when it is not present.
+the login screen is not shown in that case.
+
+Up to 0.1.0.0 Aequalyn also came with some fifty login screens made by others. The update takes
+them away (about 900 MB), except the one you were using. One of your own goes into
+`/usr/share/sddm/themes`, where this page finds it, and updates leave it alone.
 
 ## Desktop
 
@@ -489,14 +491,16 @@ profile is one choice per device.
 Devices → Wi-Fi scans while the page is open. Turn on **Allow restricted networks** first
 (it is off by default): that gates captive-portal sign-ins (hotel, café and similar
 "sign in to get internet" pages) and enterprise networks such as eduroam, which support
-PEAP, TTLS, TLS certificates and PWD, with anonymous identity and server-domain checks.
+PEAP, TTLS, TLS certificates and PWD, with anonymous identity and server-domain checks. If your
+school gives out a setup file (`.eap-config`, from cat.eduroam.org), choose that: it fills in the
+rest. When joining fails, the page says why.
 
 Hidden networks that do not broadcast their name can be joined from **Join a hidden
 network** at the bottom of the page; the password is passed privately, never on the
 command line. Saved networks keep per-network settings — autoconnect, hidden, metered,
 priority, fixed IPv4 address and gateway, DNS servers, band, MAC address handling, IPv6
-and MTU — applied when the network reconnects. Each network's details include a speed
-test (download and upload gauges).
+and MTU — applied when the network reconnects. **Speed test** opens in the middle of the screen
+with the download and upload gauges.
 
 ## System
 
@@ -529,7 +533,9 @@ wallpaper can be your current one, your theme's, or a solid colour.
 
 System → Clock sets 24-hour (default) or 12-hour time, optional seconds, whether the
 date shows on the bar, and the date format (short, long, day-first, month-first or ISO),
-with what left and right clicks on the bar clock do.
+with what left and right clicks on the bar clock do. **Time zone**, on the same page, has the
+main cities, a search over every zone and a plain UTC offset; **Setting the time** takes it from
+the internet, or lets you set it yourself.
 
 System → Language picks the desktop's language — English, Romanian, Dutch, French or
 Spanish — or **Auto**, which follows the system's `LANG` (the language chosen when
@@ -540,11 +546,11 @@ translation yet shows in English.
 
 System → Updates checks for new versions. The **Channel** decides what an update gets:
 
-- **Stable** (the default) — the newest published version.
-- **Edge** — every change as soon as it is pushed.
+- **Stable** (the default) — the newest release. The first one is 0.1.0.0.
+- **Edge** — every change as soon as it is pushed, bugs included.
 
-Before the first stable release the two are the same. Updating opens a terminal that asks
-for your password, installs the newest Aequalyn and shell, puts your settings back in
+You can go back from edge to stable at any time: your settings return to how they were when you
+left stable. Updating opens a terminal in the page that asks for your password, installs the newest Aequalyn and shell, puts your settings back in
 place and restarts the shell; your settings, themes and wallpapers stay as they are.
 
 ### How do I back up my setup, and what are system snapshots?
@@ -580,9 +586,34 @@ and links to Screens, Keybinds and Wallpaper. Hyprland has no such page. All edi
 on the linked pages.
 
 System → About shows the installed version and update channel, the compositor, where your
-colours come from, and where your settings live (with a button to open the folder). It is
-also where the optional SDDM login screen pack (~400 MB) is installed from, when it is
-not already present.
+colours come from, and where your settings live (with a button to open the folder).
+
+### How do I use a VPN?
+
+Devices → VPN → **Add from a file**. Your provider's site, your router or your work gives you a
+WireGuard (`.conf`) or OpenVPN (`.ovpn`) file for Linux; choose it, and type the user name and
+password if it asks for them. After that it is a switch, there and in the Wi-Fi quick panel,
+and the bar shows a lock while it is on. A WireGuard VPN can also turn itself on whenever you
+are online. Commands inside such a file are never run; the page names what it left out.
+
+### Starting takes long. Can it be faster?
+
+`aequalyn-boot status` shows the last starts, phase by phase, against their targets, and
+`aequalyn-boot tune --dry-run` what could be done about it on your computer. `sudo aequalyn-boot
+tune` does it and `sudo aequalyn-boot undo` takes it back. The firmware's part is your
+computer's own: look in its setup for a fast boot option.
+
+### sudo refuses my password, though it is right
+
+After ten wrong tries the account is locked out of sudo for two minutes; a script that asks
+for the password with nobody there to type it counts too. Wait, or clear it with
+`faillock --user $USER --reset`, and try again in a new terminal.
+
+### An install from the Store stopped halfway
+
+A package built on your computer (most of the AUR) can need more memory than there is to spare.
+It is then stopped, so the desktop keeps running. System → Updates → **Memory for installs**
+gives it more; closing a browser or a game helps as well.
 
 ## Shortcuts mentioned above
 

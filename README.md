@@ -40,8 +40,8 @@ can and cannot do. What each session is like to use is in aequalyn's
 | **Look** | Wallpaper (pick one, or change it over time), theme and colours, the theme picker, text, cursor, login screen |
 | **Desktop** | Bar, dock, media, clipboard, showcase |
 | **Windows** | 38 layouts for any workspace, window look, window switcher |
-| **Devices** | Screens, sound, keyboard and mouse, keyboard shortcuts, Bluetooth, Wi-Fi |
-| **System** | Lock and sleep, clock, updates, backup, about |
+| **Devices** | Screens, sound, keyboard and mouse, keyboard shortcuts, Bluetooth, Wi-Fi, VPN |
+| **System** | Lock and sleep, clock and time zone, language, updates, backup, firewall, about |
 
 Backup keeps your setup in one file, and also lists the system snapshots Limine can
 start: take one, pick several and delete them, or restore the one this session booted
@@ -60,13 +60,23 @@ press Show or Refresh.
 System → Updates checks GitHub and runs `aequalyn-update`; its **Channel** picks what an
 update gets (`updateChannel` in settings.json): **Stable**, the newest published version
 (`vA.B.C.D-N`, see the core repository's VERSIONING.md), or **Edge**, every change as soon
-as it is pushed. System → About shows the version installed and the channel.
+as it is pushed. The update runs in a terminal inside the page, and **Memory for installs**
+there says how much memory an install or a build from the Store may use, so that a large one is
+stopped before it takes the desktop with it. System → About shows the version installed and the
+channel.
+
+Devices → Wi-Fi joins captive portals, hidden and enterprise networks (eduroam, also from the
+`.eap-config` file a school gives out) and tests the speed in a panel of its own. Devices → VPN
+adds a WireGuard or OpenVPN file from a provider, a router or work (`tools/vpn/aequalyn-vpn`,
+through NetworkManager); the Wi-Fi quick panel has a switch for each, and the bar a lock while
+one is on.
 
 ## Themes and wallpapers
 
 `Super + T` and `Super + W` open the picker. The whole shell previews the theme
-under the cursor; each collection remembers its layout, of eight: slices, showcase, carousel,
-grid, filmstrip, radial, list and spotlight.
+you rest on; each collection remembers its layout, of eight: slices, showcase, carousel,
+grid, filmstrip, radial, list and spotlight. Live wallpapers show as a picture of their first
+frame, with a play mark.
 
 | Grid | List | Radial |
 | --- | --- | --- |
