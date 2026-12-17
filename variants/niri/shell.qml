@@ -27,6 +27,7 @@ import "plugins/powerMenu"
 import "plugins/docks"
 import "plugins/watchdog"
 import "plugins/desktopMenu"
+import "root:/plugins/wifi"
 import "root:/settings"
 
 // Root scope: instantiates every UI module once and shares a single active
@@ -63,6 +64,11 @@ Scope {
   // the desktop's right-click menu, in the panel look: off until Control Center ->
   // Context menu turns it on
   DesktopMenu {
+    theme: ts.theme
+  }
+
+  // the internet speed test's panel, made the first time it is opened
+  SpeedTest {
     theme: ts.theme
   }
 }

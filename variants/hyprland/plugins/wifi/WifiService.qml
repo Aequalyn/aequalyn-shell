@@ -228,6 +228,21 @@ QtObject {
     property real speedUpload: 0
     property string speedPhase: ""
     property bool speedRunning: false
+    // its panel (SpeedTest.qml), in the middle of the screen
+    property bool speedOpen: false
+    readonly property string speedText: speedPhase === "download" ? Tr.t("Downloading…")
+        : speedPhase === "upload" ? Tr.t("Uploading…")
+        : speedPhase === "done" ? Tr.t("Done")
+        : speedPhase.indexOf("error") === 0 ? Tr.t("The test did not finish. Check your connection and try again.")
+        : speedRunning ? Tr.t("Finding the nearest server…") : ""
+    function openSpeedTest() {
+        root.speedOpen = true
+        root.runSpeedTest()
+    }
+    function closeSpeedTest() {
+        root.speedOpen = false
+        root.stopSpeedTest()
+    }
 
     function runSpeedTest() {
         if (root.speedProc.running) return false
@@ -264,6 +279,7 @@ QtObject {
                     root.speedUpload = Number(d.upload) || 0
                 } else if (d.error) {
                     root.speedPhase = "error: " + d.error
+                    console.warn("Wi-Fi speed:", d.error)
                 }
             }
         }

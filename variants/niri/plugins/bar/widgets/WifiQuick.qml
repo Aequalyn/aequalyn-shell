@@ -26,6 +26,10 @@ QuickPopup {
     onSettingsClicked: { q.dismissed(); q.bar.openPage("wifi") }
     actions: [
         QuickRound {
+            small: true; glyph: "\u{F04C5}"; tip: "Speed test"
+            onClicked: { q.dismissed(); WifiService.openSpeedTest() }
+        },
+        QuickRound {
             small: true; glyph: WifiService.scanning ? "\u{F0453}" : "\u{F0450}"; tip: "Look again"
             enabled: WifiService.wifiEnabled; onClicked: WifiService.scan()
         }
@@ -83,7 +87,8 @@ QuickPopup {
     // is on the Wi-Fi page
     function signIn(net) {
         WifiService.signInFor = net.name || ""
-        Quickshell.execDetached(["qs", "ipc", "call", "aequalyn", "wifi"])
+        q.dismissed()
+        q.bar.openPage("wifi")
     }
     function join() {
         if (!q.asking || psk.text.length < 8) return

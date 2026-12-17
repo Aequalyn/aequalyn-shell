@@ -17,3 +17,8 @@ the network is out of reach	rețeaua nu este în raza de acțiune	het netwerk is
 signed in, but the network gave no address	autentificat, dar rețeaua nu a oferit nicio adresă	aangemeld, maar het netwerk gaf geen adres	connecté, mais le réseau n'a donné aucune adresse	acceso correcto, pero la red no dio ninguna dirección
 this is not an eduroam setup file	acesta nu este un fișier de configurare eduroam	dit is geen eduroam-installatiebestand	ce n'est pas un fichier de configuration eduroam	este no es un archivo de configuración de eduroam
 the setup file has no sign-in method this desktop supports	fișierul de configurare nu are nicio metodă de autentificare acceptată aici	het installatiebestand heeft geen aanmeldmethode die hier werkt	le fichier de configuration n'a aucune méthode de connexion prise en charge ici	el archivo de configuración no tiene ningún método de acceso compatible aquí
+# The speed test's panel
+Speed test	Test de viteză	Snelheidstest	Test de vitesse	Prueba de velocidad
+Test again	Testează din nou	Opnieuw testen	Tester à nouveau	Probar de nuevo
+Finding the nearest server…	Se caută cel mai apropiat server…	De dichtstbijzijnde server zoeken…	Recherche du serveur le plus proche…	Buscando el servidor más cercano…
+The test did not finish. Check your connection and try again.	Testul nu s-a încheiat. Verifică conexiunea și încearcă din nou.	De test is niet afgerond. Controleer je verbinding en probeer het opnieuw.	Le test ne s'est pas terminé. Vérifiez votre connexion et réessayez.	La prueba no terminó. Comprueba tu conexión e inténtalo de nuevo.

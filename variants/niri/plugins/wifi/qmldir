@@ -1,1 +1,2 @@
 singleton WifiService 1.0 WifiService.qml
+SpeedTest 1.0 SpeedTest.qml

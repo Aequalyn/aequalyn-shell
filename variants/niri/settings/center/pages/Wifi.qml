@@ -47,9 +47,6 @@ CcPage {
     readonly property bool selectedKnown: !!page.selectedNetwork && !!page.selectedNetwork.known
     readonly property bool selectedEnterprise: !!page.selectedNetwork
         && WifiService.isEnterprise(page.selectedNetwork.security)
-    readonly property real speedScale: Math.max(100,
-        Math.ceil(Math.max(WifiService.speedDownload, WifiService.speedUpload) / 100) * 100)
-
     function selectNetwork(net) {
         const ssid = net ? (net.name || "") : ""
         page.selectedSsid = page.selectedSsid === ssid ? "" : ssid
@@ -228,48 +225,10 @@ CcPage {
             text: Tr.t("Saved password: %1", [WifiService.revealedPassword])
         }
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 10
-            CcButton {
-                text: WifiService.speedRunning ? "Stop test" : "Run speed test"
-                primary: !WifiService.speedRunning
-                onClicked: WifiService.speedRunning ? WifiService.stopSpeedTest() : WifiService.runSpeedTest()
-            }
-            Text {
-                text: Tr.maybe(WifiService.speedPhase === "download" ? "Downloading…"
-                    : WifiService.speedPhase === "upload" ? "Uploading…"
-                    : WifiService.speedPhase === "done" ? "Done"
-                    : WifiService.speedPhase.indexOf("error") === 0 ? WifiService.speedPhase : "")
-                color: Cc.theme.textMuted
-                font.family: Cc.sans
-                font.pixelSize: 10
-                Layout.fillWidth: true
-            }
-        }
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 12
-            SpeedGauge {
-                label: "DOWNLOAD"
-                value: WifiService.speedDownload
-                maxValue: page.speedScale
-                color: Cc.theme.accentCyan
-            }
-            SpeedGauge {
-                label: "UPLOAD"
-                value: WifiService.speedUpload
-                maxValue: page.speedScale
-                color: Cc.theme.accentGreen
-            }
-        }
-        Text {
-            text: Tr.maybe('Measured with <a href="https://fast.com">fast.com</a>')
-            color: Cc.theme.textMuted
-            font.family: Cc.sans
-            font.pixelSize: 9
-            textFormat: Text.RichText
-            onLinkActivated: Quickshell.execDetached(["xdg-open", "https://fast.com"])
+        // the test has a panel of its own, in the middle of the screen (plugins/wifi/SpeedTest.qml)
+        CcButton {
+            text: "Run speed test"
+            onClicked: { Cc.close(); WifiService.openSpeedTest() }
         }
     }
 

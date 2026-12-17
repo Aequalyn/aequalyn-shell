@@ -14,6 +14,7 @@ const read = f => fs.readFileSync(path.join(root, "variants/hyprland", f), "utf8
 const page = read("settings/center/pages/Wifi.qml");
 const service = read("plugins/wifi/WifiService.qml");
 const gauge = read("settings/center/SpeedGauge.qml");
+const panel = read("plugins/wifi/SpeedTest.qml");
 const qmldir = read("settings/center/qmldir");
 const plugins = read("Plugins.js");
 
@@ -68,7 +69,9 @@ for (const marker of [
     "aequalyn-wifi-speed",
     // shown in the desktop's language when it has a translation (i18n/Tr.qml)
     'text: Tr.maybe(\'Measured with <a href="https://fast.com">fast.com</a>\')'
-]) ok(service.includes(marker) || page.includes(marker), "speed test wires " + marker);
+]) ok(service.includes(marker) || panel.includes(marker), "speed test wires " + marker);
+ok(!page.includes("SpeedGauge {") && page.includes("WifiService.openSpeedTest()"), "the Wi-Fi page opens the test's own panel");
+ok(panel.includes("KitPanel {") && read("shell.qml").includes("SpeedTest {"), "it is a central panel over the blurred desktop");
 
 for (const marker of [
     "property real value: 0",
@@ -76,7 +79,7 @@ for (const marker of [
     "ctx.arc(cx, cy, r, Math.PI, Math.PI + Math.PI * gauge.ratio)",
     "label: \"DOWNLOAD\"",
     "label: \"UPLOAD\""
-]) ok(gauge.includes(marker) || page.includes(marker), "gauges render " + marker);
+]) ok(gauge.includes(marker) || panel.includes(marker), "gauges render " + marker);
 ok(qmldir.includes("SpeedGauge 1.0 SpeedGauge.qml"), "the gauge type is registered in qmldir");
 
 const speed = path.join(root, "tools/wifi/aequalyn-wifi-speed");

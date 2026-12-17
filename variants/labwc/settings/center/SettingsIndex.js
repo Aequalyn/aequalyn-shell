@@ -144,6 +144,7 @@ var entries = [
     {"page": "wifi", "title": "Apply details", "kind": "button", "group": "Network details"},
     {"page": "wifi", "title": "Reveal password", "kind": "button", "group": "Network details"},
     {"page": "wifi", "title": "Forget", "kind": "button", "group": "Network details"},
+    {"page": "wifi", "title": "Run speed test", "kind": "button", "group": "Network details"},
     {"page": "wifi", "title": "Cancel", "kind": "button"},
     {"page": "wifi", "title": "Networks around you", "kind": "group"},
     {"page": "bluetooth", "title": "Bluetooth", "kind": "toggle"},
