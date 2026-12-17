@@ -161,6 +161,8 @@ var entries = [
     {"page": "clipboard", "title": "Open the clipboard history", "kind": "row", "sub": "Super + Ctrl + V", "group": "Shortcut"},
     {"page": "clipboard", "title": "Start over", "kind": "more"},
     {"page": "contextmenu", "title": "Apply", "kind": "button"},
+    {"page": "contextmenu", "title": "How it looks", "kind": "group"},
+    {"page": "contextmenu", "title": "In the panel look", "kind": "toggle", "sub": "Drawn by Aequalyn in the look Atelier gives it (Panels: Context menu). Off: labwc's own menu.", "group": "How it looks"},
     {"page": "contextmenu", "title": "↑", "kind": "button"},
     {"page": "contextmenu", "title": "↓", "kind": "button"},
     {"page": "contextmenu", "title": "remove", "kind": "button"},

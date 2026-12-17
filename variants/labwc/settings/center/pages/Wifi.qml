@@ -26,10 +26,17 @@ CcPage {
     // the network credentials are being typed for, and which form to show
     property string askingFor: ""
     property bool askingEnterprise: false
+    property bool askingHidden: false
     // the enterprise sign-in's own settings; PEAP with MSCHAPv2 is what most eduroam networks use
     property bool eapMore: false
     property string eapMethod: "peap"
     property string eapPhase2: "mschapv2"
+    // what the server's certificate is checked against: system | file | none
+    property string eapCheck: "system"
+    property bool eapLegacy: false
+    readonly property bool eapFromFile: eapConfig.text.trim() !== ""
+    // a certificate of your own instead of a password (a setup file may ask for one too)
+    readonly property bool eapOwnCert: page.eapMore && (page.eapFromFile || page.eapMethod === "tls")
     readonly property var eapPhase2Options: eapMethod === "ttls"
         ? [{ key: "pap", label: "PAP" }, { key: "mschapv2", label: "MSCHAPv2" }, { key: "mschap", label: "MSCHAP" }, { key: "chap", label: "CHAP" }, { key: "gtc", label: "GTC" }]
         : [{ key: "mschapv2", label: "MSCHAPv2" }, { key: "gtc", label: "GTC" }]
@@ -66,7 +73,21 @@ CcPage {
     }
 
     function scan() { WifiService.scan(); stopScan.restart(); }
-    Component.onCompleted: scan()
+    Component.onCompleted: { scan(); takeSignIn() }
+    // the bar's Wi-Fi panel sends enterprise networks here
+    function takeSignIn() {
+        if (WifiService.signInFor === "") return
+        page.askingHidden = false
+        page.askingEnterprise = true
+        page.askingFor = WifiService.signInFor
+        WifiService.signInFor = ""
+    }
+    Connections {
+        target: WifiService
+        function onSignInForChanged() { page.takeSignIn() }
+        // the form stays as it was typed until the network has let us in
+        function onEapDone(ok) { if (ok && page.askingEnterprise) page.cancel() }
+    }
     Timer { id: stopScan; interval: 3000; onTriggered: WifiService.setScanning(false) }
     Timer { interval: 5000; repeat: true; running: true; onTriggered: WifiService.scan() }
 
@@ -277,6 +298,16 @@ CcPage {
                 font.pixelSize: 14
                 font.weight: Font.DemiBold
             }
+            CcNote {
+                visible: page.askingEnterprise && WifiService.eapStatus !== ""
+                text: WifiService.eapStatus
+            }
+            CcField {
+                id: eapConfig
+                visible: page.askingEnterprise
+                Layout.fillWidth: true
+                placeholder: "Your school's setup file (optional): the .eap-config from cat.eduroam.org fills in the rest"
+            }
             CcField {
                 id: eapIdentity
                 visible: page.askingEnterprise
@@ -296,7 +327,7 @@ CcPage {
                 }
             }
             CcSegments {
-                visible: page.askingEnterprise && page.eapMore
+                visible: page.askingEnterprise && page.eapMore && !page.eapFromFile
                 options: [{ key: "peap", label: "PEAP" }, { key: "ttls", label: "TTLS" }, { key: "tls", label: "TLS (certificate)" }, { key: "pwd", label: "PWD" }]
                 current: page.eapMethod
                 onChosen: key => {
@@ -305,7 +336,7 @@ CcPage {
                 }
             }
             CcSegments {
-                visible: page.askingEnterprise && page.eapMore && (page.eapMethod === "peap" || page.eapMethod === "ttls")
+                visible: page.askingEnterprise && page.eapMore && !page.eapFromFile && (page.eapMethod === "peap" || page.eapMethod === "ttls")
                 options: page.eapPhase2Options
                 current: page.eapPhase2
                 onChosen: key => page.eapPhase2 = key
@@ -316,33 +347,56 @@ CcPage {
                 Layout.fillWidth: true
                 placeholder: "Anonymous identity, e.g. anonymous@example.edu (if your network asks for one)"
             }
+            Text {
+                visible: page.askingEnterprise && page.eapMore && !page.eapFromFile
+                text: Tr.maybe("How to check that the network is the real one")
+                color: Cc.theme.textSecondary; font.family: Cc.sans; font.pixelSize: 12
+                wrapMode: Text.WordWrap; Layout.fillWidth: true
+            }
+            CcSegments {
+                visible: page.askingEnterprise && page.eapMore && !page.eapFromFile
+                options: [{ key: "system", label: "System certificates" }, { key: "file", label: "A certificate file" }, { key: "none", label: "Don't check" }]
+                current: page.eapCheck
+                onChosen: key => page.eapCheck = key
+            }
+            CcNote {
+                visible: page.askingEnterprise && page.eapMore && !page.eapFromFile && page.eapCheck === "none"
+                text: "Not safe: someone who copies this network's name can read your password. Only for a network that gives out no certificate."
+            }
             CcField {
                 id: eapDomain
-                visible: page.askingEnterprise && page.eapMore
+                visible: page.askingEnterprise && page.eapMore && page.eapCheck !== "none"
                 Layout.fillWidth: true
                 placeholder: "Server domain, e.g. example.edu (checks you reach the real network)"
             }
             CcField {
                 id: eapCa
+                visible: page.askingEnterprise && page.eapMore && !page.eapFromFile && page.eapCheck === "file"
+                Layout.fillWidth: true
+                placeholder: "CA certificate file, e.g. ~/Downloads/ca.pem"
+            }
+            RowLayout {
                 visible: page.askingEnterprise && page.eapMore
                 Layout.fillWidth: true
-                placeholder: "CA certificate file (optional; without one, the system's certificates are used)"
+                spacing: 8
+                CcSwitch { scale: 0.8; checked: page.eapLegacy; onToggled: v => page.eapLegacy = v }
+                Text {
+                    text: Tr.maybe("Allow old encryption (TLS 1.0 and 1.1), for a sign-in server that has nothing newer")
+                    color: Cc.theme.textSecondary; font.family: Cc.sans; font.pixelSize: 12
+                    wrapMode: Text.WordWrap; Layout.fillWidth: true
+                }
             }
             CcField {
                 id: eapClientCert
-                visible: page.askingEnterprise && page.eapMore && page.eapMethod === "tls"
+                visible: page.askingEnterprise && page.eapOwnCert
                 Layout.fillWidth: true
                 placeholder: "Your certificate file, e.g. /home/you/eduroam.pem"
             }
             CcField {
                 id: eapKey
-                visible: page.askingEnterprise && page.eapMore && page.eapMethod === "tls"
+                visible: page.askingEnterprise && page.eapOwnCert
                 Layout.fillWidth: true
                 placeholder: "Your private key file"
-            }
-            CcNote {
-                visible: page.askingEnterprise && !WifiService.allowRestricted
-                text: "Turn on “Allow restricted networks” above to join enterprise networks."
             }
             Rectangle {
                 Layout.fillWidth: true
@@ -363,6 +417,14 @@ CcPage {
                     echoMode: show.checked ? TextInput.Normal : TextInput.Password
                     onAccepted: page.join()
                     Keys.onEscapePressed: event => { page.cancel(); event.accepted = true; }
+                    Text {
+                        anchors.fill: parent
+                        verticalAlignment: Text.AlignVCenter
+                        visible: password.text === ""
+                        text: Tr.maybe("Password")
+                        color: Cc.theme.textMuted; font.family: Cc.sans; font.pixelSize: 12
+                        elide: Text.ElideRight
+                    }
                 }
             }
             RowLayout {
@@ -378,10 +440,9 @@ CcPage {
                     text: page.askingEnterprise ? "Sign in" : "Join"
                     primary: true
                     enabled: page.askingEnterprise
-                        ? (WifiService.allowRestricted && eapIdentity.text.length > 0
-                           && (page.eapMore && page.eapMethod === "tls"
-                               ? (eapClientCert.text.length > 0 && eapKey.text.length > 0)
-                               : password.text.length > 0))
+                        ? (!WifiService.eapBusy && eapIdentity.text.length > 0
+                           && ((page.eapOwnCert && eapClientCert.text.length > 0 && eapKey.text.length > 0)
+                               || (password.text.length > 0 && (page.eapFromFile || !page.eapOwnCert))))
                         : password.text.length > 0
                     onClicked: page.join()
                 }
@@ -389,19 +450,26 @@ CcPage {
         }
     }
     function join() {
-        const net = WifiService.networkForSsid(page.askingFor);
+        const net = page.askingHidden ? { name: page.askingFor } : WifiService.networkForSsid(page.askingFor);
         if (net) {
-            if (page.askingEnterprise)
-                WifiService.connectWithEap(net, eapIdentity.text, password.text, page.eapMore ? eapCa.text : "",
-                    page.eapMore ? { eap: page.eapMethod, phase2: page.eapPhase2, anonymousIdentity: eapAnon.text,
-                                     domain: eapDomain.text, clientCert: eapClientCert.text, privateKey: eapKey.text } : {});
-            else
+            if (page.askingEnterprise) {
+                const file = page.eapFromFile;
+                const own = !page.eapMore ? {} : { anonymousIdentity: eapAnon.text, domain: eapDomain.text, legacyTls: page.eapLegacy,
+                                                       clientCert: page.eapOwnCert ? eapClientCert.text : "", privateKey: page.eapOwnCert ? eapKey.text : "" };
+                if (page.eapMore && !file) Object.assign(own, { eap: page.eapMethod, phase2: page.eapPhase2,
+                    noServerCheck: page.eapCheck === "none" });
+                WifiService.connectWithEap(net, eapIdentity.text, password.text,
+                    page.eapMore && !file && page.eapCheck === "file" ? eapCa.text : "",
+                    Object.assign(own, { eapConfig: eapConfig.text.trim(), hidden: page.askingHidden }));
+                return;   // the form closes once the network has let us in
+            } else
                 WifiService.connectWithPsk(net, password.text);
         }
         cancel();
     }
     function cancel() {
-        password.text = ""; eapIdentity.text = ""; eapCa.text = "";
+        password.text = ""; eapIdentity.text = ""; eapCa.text = ""; eapConfig.text = "";
+        page.eapCheck = "system"; page.eapLegacy = false; page.askingHidden = false;
         eapAnon.text = ""; eapDomain.text = ""; eapClientCert.text = ""; eapKey.text = "";
         page.eapMore = false; page.eapMethod = "peap"; page.eapPhase2 = "mschapv2";
         page.askingFor = ""; page.askingEnterprise = false;
@@ -451,5 +519,8 @@ CcPage {
         }
     }
 
-    WifiHidden { visible: WifiService.wifiEnabled }
+    WifiHidden {
+        visible: WifiService.wifiEnabled
+        onSignIn: ssid => { page.askingHidden = true; page.askingEnterprise = true; page.askingFor = ssid }
+    }
 }

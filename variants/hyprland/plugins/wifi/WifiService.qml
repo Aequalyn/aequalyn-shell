@@ -53,6 +53,11 @@ QtObject {
     property bool portalHandled: false
     property string eapStatus: ""
     property string eapPending: ""
+    readonly property bool eapBusy: root.eapProc.running
+    // a sign-in ended: true when the network let this machine in
+    signal eapDone(bool ok)
+    // the enterprise network another place (the bar's panel) wants the sign-in form opened for
+    property string signInFor: ""
 
     function openCaptivePortal() {
         if (!root.allowRestricted) return false
@@ -83,18 +88,22 @@ QtObject {
 
     function isEnterprise(security) {
         return security === WifiSecurityType.WpaEap || security === WifiSecurityType.Wpa2Eap
+            || security === WifiSecurityType.Wpa3SuiteB192
     }
 
     // options (all optional): eap (peap | ttls | tls | pwd), phase2, anonymousIdentity,
-    // domain, clientCert, privateKey, privateKeyPassword (see tools/wifi/aequalyn-wifi-eap)
+    // domain, clientCert, privateKey, privateKeyPassword, eapConfig (the school's setup file),
+    // noServerCheck, legacyTls, hidden (see tools/wifi/aequalyn-wifi-eap)
     function connectWithEap(network, identity, password, caCert, options) {
-        if (!network || !root.allowRestricted) return false
+        if (!network || root.eapBusy) return false
+        // signing in to one is asking for them: no second switch to find first
+        if (!root.allowRestricted) AequalynSettings.apply("wifiAllowRestricted", true)
         const ssid = String(network.name || "")
         const o = options || {}
         const tls = o.eap === "tls"
         if (!ssid || !String(identity || "")) return false
         if (tls ? !(o.clientCert && o.privateKey) : !String(password || "")) return false
-        root.eapStatus = "Connecting to " + ssid + "…"
+        root.eapStatus = Tr.t("Connecting to %1…", [ssid])
         // what is not set stays undefined, and JSON.stringify leaves it out
         root.eapPending = JSON.stringify({
             ssid: ssid,
@@ -105,11 +114,24 @@ QtObject {
             phase2: o.phase2 || undefined,
             anonymousIdentity: o.anonymousIdentity || undefined,
             domain: o.domain || undefined,
+            eapConfig: o.eapConfig || undefined,
+            noServerCheck: o.noServerCheck || undefined,
+            legacyTls: o.legacyTls || undefined,
+            hidden: o.hidden || undefined,
+            security: network.security === WifiSecurityType.Wpa3SuiteB192 ? "wpa-eap-suite-b-192" : undefined,
             clientCert: o.clientCert || undefined,
             privateKey: o.privateKey || undefined,
             privateKeyPassword: tls && password ? String(password) : undefined
         })
-        root.eapProc.running = false
+        root.eapProc.running = true
+        return true
+    }
+    // new sign-in details for a saved enterprise network: its method and certificates stay
+    function updateEap(ssid, identity, password, caCert) {
+        if (!ssid || root.eapBusy) return false
+        root.eapStatus = Tr.t("Connecting to %1…", [ssid])
+        root.eapPending = JSON.stringify({ ssid: String(ssid), update: true, identity: String(identity || ""),
+                                           password: String(password || ""), caCert: String(caCert || "") })
         root.eapProc.running = true
         return true
     }
@@ -126,7 +148,9 @@ QtObject {
                 root.eapProc.write(root.eapPending)
                 root.eapPending = ""
             }
+            root.eapProc.stdinEnabled = false   // the helper reads to the end of its input
         }
+        onExited: root.eapProc.stdinEnabled = true
         stdout: StdioCollector {
             onStreamFinished: {
                 let res
@@ -135,8 +159,9 @@ QtObject {
                     root.eapStatus = "Connected. Checking internet access…"
                     root.recheckConnectivity()
                 } else {
-                    root.eapStatus = Tr.t("Could not join: %1", [(res && res.error) || Tr.t("helper failed")])
+                    root.eapStatus = Tr.t("Could not join: %1", [(res && res.error) ? Tr.t(res.error) : Tr.t("helper failed")])
                 }
+                root.eapDone(!!(res && res.ok))
             }
         }
         stderr: StdioCollector {
@@ -188,11 +213,10 @@ QtObject {
     function updateCredentials(ssid, identity, password, caCert) {
         const net = root.networkForSsid(ssid)
         const list = net ? net.nmSettings : null
-        if (!net || !list || !list.length || !password) return false
-        const patch = root.isEnterprise(net.security)
-            ? { "802-1x": Object.assign({ identity: String(identity || ""), password: String(password) },
-                caCert ? { "ca-cert": String(caCert) } : {}) }
-            : { "802-11-wireless-security": { psk: String(password) } }
+        if (!net || !password) return false
+        if (root.isEnterprise(net.security)) return root.updateEap(ssid, identity, password, caCert)
+        if (!list || !list.length) return false
+        const patch = { "802-11-wireless-security": { psk: String(password) } }
         try {
             list[0].write(patch)
             net.connectWithSettings(list[0])

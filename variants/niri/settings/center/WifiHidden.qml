@@ -13,11 +13,14 @@ CcSection {
     hint: "One that does not show in the list: its name, and its password when it has one."
     property string security: "wpa-psk"
     property string status: ""
+    // a hidden network with a username and password (or a certificate): the page has its form
+    signal signIn(string ssid)
     readonly property string tool: Quickshell.env("HOME") + "/.config/quickshell/tools/wifi/aequalyn-wifi-profile"
 
     function join() {
         const ssid = name.text.trim()
         if (ssid === "") { box.status = "Type the network's name first."; return }
+        if (box.security === "wpa-eap") { box.status = ""; box.signIn(ssid); return }
         box.status = Tr.t("Joining %1…", [ssid])
         joiner.pending = box.security === "wpa-psk" ? password.text : ""
         password.text = ""
@@ -44,7 +47,7 @@ CcSection {
         spacing: 10
         CcField { id: name; Layout.fillWidth: true; placeholder: "Network name" }
         CcChoice {
-            options: [{ key: "wpa-psk", label: "Password" }, { key: "open", label: "Open" }]
+            options: [{ key: "wpa-psk", label: "Password" }, { key: "wpa-eap", label: "Account" }, { key: "open", label: "Open" }]
             current: box.security
             onChosen: k => box.security = k
         }

@@ -13,34 +13,54 @@ shows up in the process list. Only ssid and identity are always needed:
    "caCert": "/absolute/path/to/ca.pem",
    "systemCa": true,            check the server against the system's certificates
                                 (the default when there is no caCert)
-   "domain": "example.edu",     the server's name must end in this (domain-suffix-match)
+   "noServerCheck": false,      do not check the server's certificate at all. Anyone can
+                                then pose as the network and read the password: only for a
+                                network that gives out no certificate
+   "legacyTls": false,          allow TLS 1.0 and 1.1, which old sign-in servers still need
+   "security": "wpa-eap",       or wpa-eap-suite-b-192 (WPA3-Enterprise, 192 bit)
+   "eapConfig": "/abs/eduroam.eap-config",
+                                the institution's setup file (cat.eduroam.org): its methods,
+                                certificates, server names and outer identity are used
+   "update": false,             change the sign-in of the saved profile and keep the rest
+   "domain": "example.edu",     the server's name must end in this (domain-suffix-match);
+                                several are separated by ;
    "hidden": false,             the network does not announce its name
    "clientCert": "/abs/client.pem", "privateKey": "/abs/key.pem",
    "privateKeyPassword": "..."} for tls, which signs in with a certificate, not a password
 
-The profile is private to the account that runs this (no administrator needed)
-and replaces an enterprise profile this account already has for the same
-network, so a second try never leaves two behind. It is created and activated in
-one NetworkManager D-Bus call through libnm. A successful run prints
-{"ok": true, "uuid": "..."}; a failed one prints {"ok": false, "error": "..."}
-and exits non-zero.
+The profile is private to the account that runs this (no administrator needed).
+It is created and activated in one NetworkManager D-Bus call through libnm, and
+this waits until the network has really let the account in. Then an enterprise
+profile this account already had for the same network is removed, so there are
+never two. When the sign-in fails the new profile is removed instead and the
+earlier one stays. A successful run prints {"ok": true, "uuid": "..."}; a failed
+one prints {"ok": false, "error": "..."} and exits non-zero.
 
 Pass "dryRun": true (or --dry-run) to only validate and print the profile
 that would be created, with the secrets redacted. No NetworkManager call is
 made in that mode, which makes it safe to use in tests.
 """
 
+import base64
+import hashlib
 import json
 import os
 import pwd
+import re
 import sys
+import textwrap
 
 
 LIMITS = {"ssid": 32, "identity": 256, "password": 512, "caCert": 4096, "anonymousIdentity": 256,
-          "domain": 255, "clientCert": 4096, "privateKey": 4096, "privateKeyPassword": 512}
+          "domain": 1024, "eapConfig": 4096, "clientCert": 4096, "privateKey": 4096, "privateKeyPassword": 512}
 EAPS = ("peap", "ttls", "tls", "pwd")
 PHASE2 = {"peap": ("mschapv2", "gtc", "md5"), "ttls": ("mschapv2", "pap", "mschap", "chap", "gtc", "md5")}
 PATHS = ("caCert", "clientCert", "privateKey")
+SECURITY = ("wpa-eap", "wpa-eap-suite-b-192")
+# IANA EAP types, and the non-EAP inner methods of the eap-config format
+EAP_TYPES = {"13": "tls", "21": "ttls", "25": "peap", "52": "pwd"}
+INNER_EAP = {"26": "mschapv2", "6": "gtc", "4": "md5"}
+INNER_PLAIN = {"1": "pap", "2": "chap", "3": "mschap", "4": "mschapv2"}
 SECRETS = ("password", "private-key-password")
 
 
@@ -78,6 +98,74 @@ def flag(payload, key, default):
     return value
 
 
+def local_path(value):
+    """a path as people paste it: file://..., ~/..."""
+    if value.startswith("file://"):
+        from urllib.parse import unquote
+        value = unquote(value[7:])
+    return os.path.expanduser(value) if value.startswith("~") else value
+
+
+def read_eap_config(path, ssid):
+    """the sign-in settings in an institution's .eap-config file (the first method we know)"""
+    import xml.etree.ElementTree as ET
+
+    try:
+        with open(path, "rb") as f:
+            raw = f.read(1 << 20)
+    except OSError as e:
+        fail("could not read the setup file: %s" % e.strerror)
+    if b"<!DOCTYPE" in raw or b"<!ENTITY" in raw:
+        fail("this is not an eduroam setup file")
+    try:
+        tree = ET.fromstring(raw)
+    except ET.ParseError:
+        fail("this is not an eduroam setup file")
+
+    def text(node, where):
+        found = node.find(where)
+        return (found.text or "").strip() if found is not None else ""
+
+    for method in tree.iter("AuthenticationMethod"):
+        eap = EAP_TYPES.get(text(method, "EAPMethod/Type"))
+        if not eap:
+            continue
+        out = {"eap": eap, "phase2": ""}
+        if eap in PHASE2:
+            out["phase2"] = (INNER_EAP.get(text(method, "InnerAuthenticationMethod/EAPMethod/Type"))
+                             or INNER_PLAIN.get(text(method, "InnerAuthenticationMethod/NonEAPAuthMethod/Type")) or "")
+            if out["phase2"] not in PHASE2[eap]:
+                continue
+        out["domain"] = ";".join(n.text.strip() for n in method.findall("ServerSideCredential/ServerID") if n.text)
+        out["anonymousIdentity"] = text(method, "ClientSideCredential/OuterIdentity")
+        pems = []
+        for ca in method.findall("ServerSideCredential/CA"):
+            try:
+                der = base64.b64decode(re.sub(r"\s+", "", ca.text or ""), validate=True)
+            except ValueError:
+                fail("the setup file has a broken certificate")
+            if der:
+                pems.append("-----BEGIN CERTIFICATE-----\n%s\n-----END CERTIFICATE-----\n"
+                            % "\n".join(textwrap.wrap(base64.b64encode(der).decode(), 64)))
+        out["pem"] = "".join(pems)
+        return out
+    fail("the setup file has no sign-in method this desktop supports")
+
+
+def keep_certificates(pem):
+    """NetworkManager reads the certificates each time it connects, so they need a place to stay"""
+    base = os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share")
+    folder = os.path.join(base, "aequalyn", "wifi")
+    path = os.path.join(folder, hashlib.sha256(pem.encode()).hexdigest()[:24] + ".pem")
+    try:
+        os.makedirs(folder, mode=0o700, exist_ok=True)
+        with open(path, "w") as f:
+            f.write(pem)
+    except OSError as e:
+        fail("could not save the certificates: %s" % e.strerror)
+    return path
+
+
 def validate(payload):
     clean = {}
     for key, limit in LIMITS.items():
@@ -89,6 +177,18 @@ def validate(payload):
         if "\0" in value or len(value.encode("utf-8")) > limit:
             fail("%s is empty, contains NUL, or is too long" % key)
         clean[key] = value
+    for key in PATHS + ("eapConfig",):
+        clean[key] = local_path(clean[key])
+    clean["update"] = flag(payload, "update", False)
+    clean["pem"] = ""
+    if clean["eapConfig"]:
+        if not clean["eapConfig"].startswith("/"):
+            fail("eapConfig must be an absolute path")
+        found = read_eap_config(clean["eapConfig"], clean["ssid"])
+        payload = dict(payload, eap=found["eap"], phase2=found["phase2"])
+        clean["pem"] = "" if clean["caCert"] else found["pem"]
+        for key in ("domain", "anonymousIdentity"):
+            clean[key] = clean[key] or found[key]
     eap = payload.get("eap") or "peap"
     phase2 = payload.get("phase2") or "mschapv2"
     if eap not in EAPS:
@@ -98,9 +198,9 @@ def validate(payload):
     clean["eap"], clean["phase2"] = eap, phase2 if eap in PHASE2 else ""
     if not clean["ssid"]:
         fail("ssid is required")
-    if not clean["identity"]:
+    if not clean["identity"] and not clean["update"]:
         fail("identity is required")
-    if eap == "tls":
+    if eap == "tls" and not clean["update"]:
         if not clean["clientCert"] or not clean["privateKey"]:
             fail("tls needs clientCert and privateKey")
     elif not clean["password"]:
@@ -108,11 +208,21 @@ def validate(payload):
     for key in PATHS:
         if clean[key] and not clean[key].startswith("/"):
             fail("%s must be an absolute path" % key)
-    clean["systemCa"] = flag(payload, "systemCa", not clean["caCert"])
+    clean["noServerCheck"] = flag(payload, "noServerCheck", False)
+    clean["systemCa"] = (flag(payload, "systemCa", not (clean["caCert"] or clean["pem"]))
+                         and not clean["noServerCheck"])
+    if clean["noServerCheck"]:
+        clean["caCert"] = clean["pem"] = clean["domain"] = ""
+    clean["legacyTls"] = flag(payload, "legacyTls", False)
+    clean["security"] = payload.get("security") or "wpa-eap"
+    if clean["security"] not in SECURITY:
+        fail("security must be one of: %s" % ", ".join(SECURITY))
     clean["hidden"] = flag(payload, "hidden", False)
     dry = flag(payload, "dryRun", False)
     if "--dry-run" in sys.argv[1:]:
         dry = True
+    if clean["pem"]:
+        clean["caCert"] = "<from the setup file>" if dry else keep_certificates(clean["pem"])
     return clean, dry
 
 
@@ -129,6 +239,8 @@ def profile(request):
         eap["ca-cert"] = request["caCert"]
     if request["systemCa"]:
         eap["system-ca-certs"] = True
+    if request["legacyTls"]:
+        eap["phase1-auth-flags"] = ["tls-1-0-enable", "tls-1-1-enable"]
     if request["domain"]:
         eap["domain-suffix-match"] = request["domain"]
     if request["eap"] == "tls":
@@ -142,7 +254,7 @@ def profile(request):
     return {
         "connection": {"id": request["ssid"], "autoconnect": True, "permissions": ["user:" + account()]},
         "802-11-wireless": wireless,
-        "802-11-wireless-security": {"key-mgmt": "wpa-eap"},
+        "802-11-wireless-security": {"key-mgmt": request["security"]},
         "802-1x": eap,
     }
 
@@ -184,6 +296,111 @@ def run_async(loop, start, seconds=15):
     return box.get("args", ())
 
 
+def why(NM, reason):
+    """what went wrong, in words, from the reason the device gives"""
+    R = NM.DeviceStateReason
+    try:
+        reason = R(int(reason))
+    except (TypeError, ValueError):
+        pass
+    refused = "the network refused the sign-in: check the username (often with @your-school) and the password"
+    return {
+        R.NO_SECRETS: refused,
+        R.SUPPLICANT_DISCONNECT: refused + ", and the certificate settings",
+        R.SUPPLICANT_FAILED: "the sign-in failed: check the method and the certificate settings",
+        R.SUPPLICANT_CONFIG_FAILED: "these settings were not accepted: check the method and the certificates",
+        R.SUPPLICANT_TIMEOUT: "the network did not answer the sign-in in time",
+        R.SSID_NOT_FOUND: "the network is out of reach",
+        R.IP_CONFIG_UNAVAILABLE: "signed in, but the network gave no address",
+        R.IP_CONFIG_EXPIRED: "signed in, but the network gave no address",
+    }.get(reason, "the network did not let this device in (%s)" % getattr(reason, "value_nick", reason))
+
+
+def wait_until_in(GLib, NM, loop, device, active, seconds=50):
+    """None once the connection is up, else the reason it is not"""
+    S = NM.ActiveConnectionState
+    box = {}
+
+    def look(*_):
+        state = active.get_state()
+        if state == S.ACTIVATED:
+            box["up"] = True
+        elif state in (S.DEACTIVATED, S.DEACTIVATING):
+            box.setdefault("error", why(NM, device.get_state_reason()))
+        else:
+            return True
+        loop.quit()
+        return False
+
+    def late():
+        box["late"] = True
+        box.setdefault("error", "the network did not answer the sign-in in time")
+        loop.quit()
+        return False
+
+    # the device forgets its reason as it starts over, so it is kept as it fails
+    def changed(_device, new, _old, reason):
+        if int(new) == int(NM.DeviceState.FAILED):
+            box["error"] = why(NM, reason)
+
+    watch = device.connect("state-changed", changed)
+    active.connect("notify::state", look)
+    if look():
+        timer = GLib.timeout_add_seconds(seconds, late)
+        loop.run()
+        if not box.get("late"):
+            GLib.source_remove(timer)
+    device.disconnect(watch)
+    return None if box.get("up") else box.get("error", "the sign-in failed")
+
+
+def update(GLib, NM, client, device, request, mine):
+    """new sign-in details in the saved profile; its method and certificates stay"""
+    if not mine:
+        fail("there is no saved profile to change for this network")
+    remote = mine[0]
+    auth = remote.get_setting_802_1x()
+    if auth is None:
+        fail("the saved profile has no sign-in settings")
+    if request["identity"]:
+        auth.props.identity = request["identity"]
+    if request["password"]:
+        auth.props.password = request["password"]
+    if request["caCert"]:
+        auth.set_ca_cert(request["caCert"], NM.Setting8021xCKScheme.PATH, NM.Setting8021xCKFormat.UNKNOWN)
+    loop, result = GLib.MainLoop(), {}
+
+    def saved(conn, res, *_):
+        try:
+            conn.commit_changes_finish(res)
+            client.activate_connection_async(conn, device, None, None, started, None)
+        except Exception as e:
+            result["error"] = str(e)
+            loop.quit()
+
+    def started(c, res, *_):
+        try:
+            result["active"] = c.activate_connection_finish(res)
+        except Exception as e:
+            result["error"] = str(e)
+        loop.quit()
+
+    def late():
+        result.update(error="NetworkManager did not answer", late=True)
+        loop.quit()
+        return False
+
+    remote.commit_changes_async(True, None, saved, None)
+    timer = GLib.timeout_add_seconds(30, late)
+    loop.run()
+    if not result.get("late"):
+        GLib.source_remove(timer)
+    error = result.get("error") if "active" not in result else wait_until_in(GLib, NM, loop, device, result["active"])
+    if error:
+        fail(error)
+    emit({"ok": True, "uuid": remote.get_uuid()})
+
+
 def activate(request, settings):
     for key in PATHS:
         if request[key] and not os.path.isfile(request[key]):
@@ -210,6 +427,23 @@ def activate(request, settings):
     except Exception as e:
         fail("could not reach NetworkManager: %s" % e)
 
+    # this account's enterprise profiles for the network, and one with no owner (what
+    # earlier versions of this helper made)
+    me, mine = account(), []
+    for old in client.get_connections():
+        try:
+            w, s, c = old.get_setting_wireless(), old.get_setting_wireless_security(), old.get_setting_connection()
+            if not (w and s and c) or s.props.key_mgmt not in SECURITY:
+                continue
+            ssid = w.props.ssid.get_data().decode("utf-8", "replace") if w.props.ssid else ""
+            users = [e.split(":")[1] for e in (c.props.permissions or []) if e.startswith("user:")]  # "user:name:"
+            if ssid == request["ssid"] and (not users or me in users):
+                mine.append(old)
+        except Exception:
+            continue
+    if request["update"]:
+        update(GLib, NM, client, device, request, mine)
+
     try:
         conn = NM.SimpleConnection.new()
         basic = NM.SettingConnection.new()
@@ -226,7 +460,9 @@ def activate(request, settings):
         conn.add_setting(wifi)
 
         security = NM.SettingWirelessSecurity.new()
-        security.props.key_mgmt = "wpa-eap"
+        security.props.key_mgmt = request["security"]
+        if request["security"] != "wpa-eap":
+            security.props.pmf = NM.SettingWirelessSecurityPmf.REQUIRED
         conn.add_setting(security)
 
         auth = NM.Setting8021x.new()
@@ -245,6 +481,9 @@ def activate(request, settings):
             auth.set_ca_cert(x["ca-cert"], path, unknown)
         if x.get("system-ca-certs"):
             auth.props.system_ca_certs = True
+        if "phase1-auth-flags" in x:
+            F = NM.Setting8021xAuthFlags
+            auth.props.phase1_auth_flags = int(F.TLS_1_0_ENABLE) | int(F.TLS_1_1_ENABLE)
         if "domain-suffix-match" in x:
             auth.props.domain_suffix_match = x["domain-suffix-match"]
         if "client-cert" in x:
@@ -257,31 +496,11 @@ def activate(request, settings):
         fail("could not build the connection profile: %s" % e)
 
     loop = GLib.MainLoop()
-    # an earlier profile for the same enterprise network is replaced, not doubled: this
-    # account's own, and one with no owner (what earlier versions of this helper made)
-    me = account()
-    for old in client.get_connections():
-        try:
-            w, s, c = old.get_setting_wireless(), old.get_setting_wireless_security(), old.get_setting_connection()
-            if not (w and s and c) or s.props.key_mgmt != "wpa-eap":
-                continue
-            ssid = w.props.ssid.get_data().decode("utf-8", "replace") if w.props.ssid else ""
-            users = [e.split(":")[1] for e in (c.props.permissions or []) if e.startswith("user:")]  # "user:name:"
-            if ssid == request["ssid"] and (not users or me in users):
-                run_async(loop, lambda done, o=old: o.delete_async(None, done, None))
-        except Exception:
-            continue  # one that cannot go (another account's, no right to) stays; NM picks ours
-
     result = {}
 
     def finished(_client, async_result, _user_data):
         try:
-            active = client.add_and_activate_connection_finish(async_result)
-            result["ok"] = True
-            try:
-                result["uuid"] = active.get_connection().get_uuid()
-            except Exception:
-                result["uuid"] = conn.get_uuid()
+            result["active"] = client.add_and_activate_connection_finish(async_result)
         except Exception as e:
             result["error"] = str(e)
         loop.quit()
@@ -300,9 +519,19 @@ def activate(request, settings):
     except Exception as e:
         fail("could not activate the connection: %s" % e)
 
-    if result.get("ok"):
-        emit({"ok": True, "uuid": result.get("uuid", "")})
-    fail(result.get("error", "unknown NetworkManager error"))
+    if "active" not in result:
+        fail(result.get("error", "unknown NetworkManager error"))
+    error = wait_until_in(GLib, NM, loop, device, result["active"])
+    new = client.get_connection_by_uuid(conn.get_uuid())
+    # in: the earlier profiles go. Not in: the new one goes, and what worked before stays
+    for old in ([new] if error and new else [] if error else mine):
+        try:
+            run_async(loop, lambda done, o=old: o.delete_async(None, done, None))
+        except Exception:
+            continue  # one that cannot go (no right to) stays; NM picks ours
+    if error:
+        fail(error)
+    emit({"ok": True, "uuid": conn.get_uuid()})
 
 
 def main():

@@ -63,7 +63,7 @@ for (const marker of [
     "WifiService.isEnterprise(modelData.security)",
     'placeholder: "Username, e.g. user@example.edu"',
     'placeholder: "CA certificate file (optional)"',
-    "WifiService.connectWithEap(net, eapIdentity.text, password.text, page.eapMore ? eapCa.text : \"\",",
+    "WifiService.connectWithEap(net, eapIdentity.text, password.text,",
     'text: page.askingEnterprise ? "Sign in" : "Join"'
 ]) ok(page.includes(marker), "Wi-Fi page offers " + marker);
 
@@ -113,6 +113,36 @@ ok(dry({ ...base, eap: "peap", phase2: "pap" }).status !== 0, "an inner method t
 ok(dry({ ssid: "x", identity: "me", eap: "tls" }).status !== 0, "TLS without a certificate is refused");
 ok(JSON.parse(dry(base).stdout).settings.connection.permissions.length === 1, "the profile belongs to the account that made it");
 ok(source.includes("delete_async"), "an earlier profile for the same network is replaced, not doubled");
+
+// -- the school's setup file, unchecked servers, old TLS, saved profiles --------
+const tmp = fs.mkdtempSync(path.join(require("os").tmpdir(), "eap-"));
+const setup = (type, inner, extra) => {
+    const f = path.join(tmp, "x.eap-config");
+    fs.writeFileSync(f, `<?xml version="1.0"?>${extra || ""}<EAPIdentityProviderList><EAPIdentityProvider><AuthenticationMethods><AuthenticationMethod>`
+        + `<EAPMethod><Type>${type}</Type></EAPMethod><ServerSideCredential><CA format="X.509" encoding="base64">AAAA</CA>`
+        + `<ServerID>r1.example.edu</ServerID><ServerID>r2.example.edu</ServerID></ServerSideCredential><ClientSideCredential>`
+        + `<OuterIdentity>anon@example.edu</OuterIdentity></ClientSideCredential><InnerAuthenticationMethod>${inner}</InnerAuthenticationMethod>`
+        + `</AuthenticationMethod></AuthenticationMethods></EAPIdentityProvider></EAPIdentityProviderList>`);
+    return f;
+};
+x = JSON.parse(dry({ ...base, eapConfig: setup(21, "<NonEAPAuthMethod><Type>1</Type></NonEAPAuthMethod>") }).stdout).settings["802-1x"];
+ok(x.eap[0] === "ttls" && x["phase2-auth"] === "pap", "a setup file gives the methods");
+ok(x["domain-suffix-match"] === "r1.example.edu;r2.example.edu" && x["anonymous-identity"] === "anon@example.edu", "and the servers and outer identity");
+ok(x["ca-cert"] && !x["system-ca-certs"], "and the certificates, instead of the system's");
+x = JSON.parse(dry({ ...base, eapConfig: "file://" + setup(25, "<EAPMethod><Type>26</Type></EAPMethod>") }).stdout).settings["802-1x"];
+ok(x.eap[0] === "peap" && x["phase2-auth"] === "mschapv2", "PEAP from a setup file given as a file:// address");
+ok(dry({ ...base, eapConfig: setup(25, "", '<!DOCTYPE a [<!ENTITY b "c">]>') }).status !== 0, "a file with entities is refused");
+ok(dry({ ...base, eapConfig: setup(99, "") }).status !== 0, "a file with no method we know is refused");
+fs.rmSync(tmp, { recursive: true });
+x = JSON.parse(dry({ ...base, noServerCheck: true, domain: "example.edu", legacyTls: true }).stdout).settings["802-1x"];
+ok(!x["system-ca-certs"] && !x["domain-suffix-match"], "an unchecked server is only made when asked for");
+ok(x["phase1-auth-flags"].length === 2, "old TLS versions are allowed when asked for");
+x = JSON.parse(dry({ ...base, security: "wpa-eap-suite-b-192" }).stdout).settings;
+ok(x["802-11-wireless-security"]["key-mgmt"] === "wpa-eap-suite-b-192", "WPA3-Enterprise");
+ok(source.includes("wait_until_in("), "joined means signed in, not just started");
+ok(service.includes("update: true") && service.includes("WifiSecurityType.Wpa3SuiteB192"), "saved profiles are changed through the helper");
+ok(read("plugins/bar/widgets/WifiQuick.qml").includes("WifiService.isEnterprise(modelData.security)"),
+    "the bar's panel sends enterprise networks to the sign-in form, never asks them a Wi-Fi password");
 
 // -- installs link the helper on PATH (optional: sibling repos) --------------
 const installer = path.join(path.dirname(root), "aequalyn/install.sh");

@@ -79,6 +79,12 @@ QuickPopup {
             QuickWide { label: "Connect"; on: true; enabled: psk.text.length >= 8; onClicked: q.join() }
         }
     }
+    // a network that wants an account (eduroam) has more to fill in than fits here: its form
+    // is on the Wi-Fi page
+    function signIn(net) {
+        WifiService.signInFor = net.name || ""
+        Quickshell.execDetached(["qs", "ipc", "call", "aequalyn", "wifi"])
+    }
     function join() {
         if (!q.asking || psk.text.length < 8) return
         WifiService.connectWithPsk(q.asking, psk.text)
@@ -111,6 +117,7 @@ QuickPopup {
                     on: !!modelData.connected
                     onToggled: {
                         if (modelData.connected) WifiService.disconnectNetwork(modelData)
+                        else if (WifiService.isEnterprise(modelData.security) && !modelData.known) q.signIn(modelData)
                         else if (WifiService.requiresCredentials(modelData.security) && !modelData.known) q.asking = modelData
                         else WifiService.connectNetwork(modelData)
                     }
