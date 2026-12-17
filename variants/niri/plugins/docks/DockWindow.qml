@@ -891,7 +891,13 @@ PanelWindow {
             id: choiceMa
             anchors.fill: parent
             hoverEnabled: true
-            onClicked: { win.addOpen = false; win.svc.addApp(win.idx, choice.modelData.id); }
+            // closing empties choices and destroys this delegate at once, so capture
+            // what the add needs before closing, not after
+            onClicked: {
+              const appId = choice.modelData.id, svc = win.svc, idx = win.idx;
+              win.addOpen = false;
+              svc.addApp(idx, appId);
+            }
           }
         }
       }
