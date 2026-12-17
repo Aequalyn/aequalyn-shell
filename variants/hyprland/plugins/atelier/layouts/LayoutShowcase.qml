@@ -308,7 +308,8 @@ Item {
         property bool small: false
         signal clicked()
         readonly property var pal: (item && item.palette) || root.theme
-        readonly property bool hasImage: !!(item && item.image)
+        readonly property string shot: item && item.image ? AtelierService.still(item.image) : ""
+        readonly property bool hasImage: shot !== ""
 
         Item {
             id: content
@@ -324,7 +325,7 @@ Item {
             Image {
                 anchors.fill: parent
                 visible: card.hasImage
-                source: card.hasImage ? "file://" + card.item.image : ""
+                source: card.hasImage ? "file://" + card.shot : ""
                 fillMode: Image.PreserveAspectCrop
                 sourceSize.width: card.big ? 1280 : (card.small ? 200 : 480)
                 asynchronous: true
@@ -429,6 +430,18 @@ Item {
                     border.width: 1; border.color: Qt.rgba(0, 0, 0, 0.35)
                 }
             }
+        }
+
+        // a live wallpaper among the theme's backgrounds
+        Rectangle {
+            visible: card.small && !!(card.item && AtelierService.isLive(card.item.image))
+            anchors.right: parent.right
+            anchors.bottom: parent.bottom
+            anchors.rightMargin: parent.width * 0.14
+            anchors.bottomMargin: parent.height * 0.1
+            width: Math.max(12, parent.height * 0.32); height: width; radius: width / 2
+            color: Qt.rgba(0, 0, 0, 0.6)
+            Text { anchors.centerIn: parent; text: "▶"; color: "#ffffff"; font.family: root.font; font.pixelSize: Math.max(6, parent.height * 0.5) }
         }
 
         // badges: favourite, video, light / dark, the item's own

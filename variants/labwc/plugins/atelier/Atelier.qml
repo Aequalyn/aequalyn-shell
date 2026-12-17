@@ -75,7 +75,7 @@ Scope {
         const dynamic = [{
             key: "wallpaper", kind: "wallpaper", title: "Wallpaper colours",
             subtitle: "Made from whatever wallpaper is on",
-            image: wp && !/\.(mp4|webm|mkv|mov)$/i.test(wp) ? wp : "",
+            image: wp || "",
             palette: t.wallpaperTheme && t.wallpaperTheme.bgBase ? t.wallpaperTheme : null,
             active: t.wallpaperMode
         }];

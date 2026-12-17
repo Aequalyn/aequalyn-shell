@@ -33,6 +33,45 @@ Singleton {
         return modes[0];
     }
 
+    // ---- live wallpapers as pictures ---------------------------------------
+    // An Image cannot open a video: still(path) is the picture to show for a wallpaper,
+    // for a live one its first frame (aequalyn-wallpaper keeps it), "" until that is there.
+    // Only what is on screen is asked for, so many themes cost nothing.
+    property var stills: ({})
+    property var _asked: ({})
+    property var _wanted: []
+    function isLive(path) { return /\.(mp4|webm|mkv|mov)$/i.test(path || ""); }
+    function still(path) {
+        if (!path) return "";
+        if (!isLive(path)) return path;
+        const found = root.stills[path];
+        if (!found && !_asked[path]) {
+            _asked[path] = true;
+            _wanted.push(path);
+            Qt.callLater(_nextStills);
+        }
+        return found || "";
+    }
+    function _nextStills() {
+        if (stillProc.running || _wanted.length === 0) return;
+        stillProc.command = ["sh", "-c", 'for f; do printf "%s\\t%s\\n" "$f" "$(aequalyn-wallpaper thumb "$f")"; done', "sh"].concat(_wanted.splice(0));
+        stillProc.running = true;
+    }
+    Process {
+        id: stillProc
+        running: false
+        stdout: SplitParser {
+            onRead: line => {
+                const at = line.lastIndexOf("\t");
+                if (at <= 0 || at === line.length - 1) return;
+                const all = Object.assign({}, root.stills);
+                all[line.slice(0, at)] = line.slice(at + 1);
+                root.stills = all;
+            }
+        }
+        onExited: Qt.callLater(root._nextStills)
+    }
+
     // ---- command queue ---------------------------------------------------
     // One Process runs at a time; later calls wait their turn instead of
     // being dropped while an earlier one is still running.

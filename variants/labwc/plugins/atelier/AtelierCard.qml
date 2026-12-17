@@ -35,7 +35,8 @@ Item {
     signal doubleClicked()
     signal entered()
 
-    readonly property bool hasImage: !!(item && item.image)
+    readonly property string shot: item && item.image ? AtelierService.still(item.image) : ""
+    readonly property bool hasImage: shot !== ""
     readonly property real r: round ? Math.min(width, height) / 2 : 12
 
     Rectangle {
@@ -98,7 +99,7 @@ Item {
             Image {
                 anchors.fill: parent
                 visible: card.hasImage
-                source: card.hasImage ? "file://" + card.item.image : ""
+                source: card.hasImage ? "file://" + card.shot : ""
                 fillMode: Image.PreserveAspectCrop
                 sourceSize.width: card.imageWidth
                 asynchronous: true

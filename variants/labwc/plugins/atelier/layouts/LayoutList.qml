@@ -71,14 +71,14 @@ Item {
                         border.color: root.theme.bgBorder
                         Image {
                             anchors.fill: parent
-                            visible: !!row.modelData.image
-                            source: row.modelData.image ? "file://" + row.modelData.image : ""
+                            visible: !!AtelierService.still(row.modelData.image)
+                            source: AtelierService.still(row.modelData.image) ? "file://" + AtelierService.still(row.modelData.image) : ""
                             sourceSize.width: 92
                             fillMode: Image.PreserveAspectCrop
                             asynchronous: true
                         }
                         Rectangle {
-                            visible: !row.modelData.image && !!row.modelData.palette
+                            visible: !AtelierService.still(row.modelData.image) && !!row.modelData.palette
                             anchors.centerIn: parent
                             width: 12; height: 12; radius: 6
                             color: row.modelData.palette ? row.modelData.palette.accentPrimary : "transparent"

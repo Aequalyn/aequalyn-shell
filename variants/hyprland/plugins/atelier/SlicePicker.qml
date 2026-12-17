@@ -178,8 +178,8 @@ Item {
                                 // only the slices that can be seen load their picture: a folder of
                                 // hundreds of wallpapers decoded at once froze the picker and ran the
                                 // shell out of memory
-                                source: slice.modelData && slice.modelData.image
-                                        ? "file://" + slice.modelData.image : ""
+                                source: slice.modelData && AtelierService.still(slice.modelData.image)
+                                        ? "file://" + AtelierService.still(slice.modelData.image) : ""
                                 sourceSize: Qt.size(root.expandedWidth, root.expandedHeight)
                                 fillMode: Image.PreserveAspectCrop
                                 asynchronous: true

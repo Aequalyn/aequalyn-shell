@@ -20,8 +20,9 @@ Item {
     Image {
         id: full
         anchors.fill: parent
-        visible: !!root.cur.image
-        source: root.cur.image ? "file://" + root.cur.image : ""
+        readonly property string shot: AtelierService.still(root.cur.image)
+        visible: shot !== ""
+        source: shot ? "file://" + shot : ""
         fillMode: Image.PreserveAspectCrop
         sourceSize.width: 2560
         asynchronous: true
@@ -30,7 +31,7 @@ Item {
     }
     PaletteMock {
         anchors.fill: parent
-        visible: !root.cur.image && !!root.cur.palette
+        visible: !AtelierService.still(root.cur.image) && !!root.cur.palette
         colors: root.cur.palette || ({})
     }
     MouseArea {

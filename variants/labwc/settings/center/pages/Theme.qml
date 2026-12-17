@@ -159,7 +159,8 @@ CcPage {
                         x: 8; y: 8
                         width: parent.width - 16
                         height: 96
-                        source: "file://" + (tile.modelData.preview || tile.modelData.backgrounds[0])
+                        readonly property string still: AtelierService.still(tile.modelData.preview || tile.modelData.backgrounds[0])
+                        source: still ? "file://" + still : ""
                         sourceSize: Qt.size(400, 240)
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true
