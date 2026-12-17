@@ -1904,6 +1904,7 @@ var strings = {
 "Installed Size": "Tamaño instalado",
 "Installed from elsewhere": "Instalado desde otro sitio",
 "Installed packages matching \"%1\".": "Paquetes instalados que coinciden con «%1».",
+"Installed · %1": "Instalado · %1",
 "Installer": "Instalador",
 "Installing": "Instalar",
 "Installing %1": "Instalando %1",

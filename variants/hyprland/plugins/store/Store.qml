@@ -1023,7 +1023,12 @@ Scope {
             }
         }
     }
-    // the plugin grids hold fifteen tiles per page, in rows of five
+    // How many cards stand side by side: five on a wide window, fewer where five would be too
+    // narrow for their own buttons (a small screen, or a large desktop scale).
+    property real cardRoom: 1055
+    readonly property int cols: Math.max(1, Math.min(5, Math.floor((root.cardRoom + 10) / 190)))
+    readonly property int cardRows: Math.ceil(15 / root.cols)
+    // the plugin grids hold fifteen tiles per page
     function pluginAt(count, page) {
         return Math.min(page, Math.max(0, Math.ceil(count / 15) - 1)) * 15;
     }
@@ -1031,9 +1036,9 @@ Scope {
         const at = root.pluginAt(items.length, page);
         const shown = items.slice(at, at + 15);
         const rows = [];
-        for (let i = 0; i < shown.length; i += 5) rows.push(shown.slice(i, i + 5));
+        for (let i = 0; i < shown.length; i += root.cols) rows.push(shown.slice(i, i + root.cols));
         // three rows on every page only where there are pages: the arrows stay put
-        while (items.length > 15 && rows.length < 3) rows.push([]);
+        while (items.length > 15 && rows.length < root.cardRows) rows.push([]);
         return rows;
     }
     function pluginInfoOf(item, builtIn) {
@@ -1450,13 +1455,13 @@ Scope {
     function setWebFilter(id) { root.webFilter = id; root.webPage = 0; }
     // a category filter keeps the same card grid even when only a few apps match
     readonly property bool webUseCards: root.webShown.length > 0 &&
-        (root.webFilter !== "all" || root.webShown.length > 5)
+        (root.webFilter !== "all" || root.webShown.length > root.cols)
     readonly property int webAt: Math.min(root.webPage, Math.max(0, Math.ceil(root.webShown.length / 15) - 1)) * 15
     function webRows() {
         const shown = root.webShown.slice(root.webAt, root.webAt + 15);
         const rows = [];
-        for (let i = 0; i < shown.length; i += 5) rows.push(shown.slice(i, i + 5));
-        while (rows.length < 3) rows.push([]);
+        for (let i = 0; i < shown.length; i += root.cols) rows.push(shown.slice(i, i + root.cols));
+        while (rows.length < root.cardRows) rows.push([]);
         return rows;
     }
     function loadWebapps() {
@@ -1508,8 +1513,8 @@ Scope {
     function aiRows() {
         const shown = root.aiTools.slice(root.aiAt, root.aiAt + root.aiPerPage);
         const rows = [];
-        for (let i = 0; i < shown.length; i += 5) rows.push(shown.slice(i, i + 5));
-        while (rows.length < 3) rows.push([]);
+        for (let i = 0; i < shown.length; i += root.cols) rows.push(shown.slice(i, i + root.cols));
+        while (rows.length < root.cardRows) rows.push([]);
         return rows;
     }
     function loadAi() { root.aiError = ""; if (!aiProc.running) aiProc.running = true; }
@@ -1569,8 +1574,8 @@ Scope {
     function importedRows() {
         const shown = root.importedApps.slice(root.importedAt, root.importedAt + root.importedPerPage);
         const rows = [];
-        for (let i = 0; i < shown.length; i += 5) rows.push(shown.slice(i, i + 5));
-        while (rows.length < Math.ceil(root.importedPerPage / 5)) rows.push([]);
+        for (let i = 0; i < shown.length; i += root.cols) rows.push(shown.slice(i, i + root.cols));
+        while (rows.length < root.cardRows) rows.push([]);
         return rows;
     }
     function checkHandler() { if (!mimeProc.running) mimeProc.running = true; }
@@ -1784,6 +1789,9 @@ Scope {
         // from the words' own width, so a button the layout makes narrower shrinks them instead
         readonly property real iconRoom: btnIcon.visible ? btnIcon.implicitWidth + row.spacing : 0
         implicitWidth: iconRoom + btnLabel.implicitWidth + 16
+        Layout.minimumWidth: 0
+        // a button narrower than its words gives up its edges first, then the words shrink
+        readonly property real pad: Math.max(6, Math.min(16, width - iconRoom - btnLabel.implicitWidth))
         radius: 6
         color: primary ? root.theme.accentPrimary
              : danger && ma.containsMouse ? Cc.alpha(root.theme.accentRed, 0.10)
@@ -1802,7 +1810,7 @@ Scope {
             anchors.centerIn: parent
             spacing: 5
             Text { id: btnIcon; visible: btn.icon !== ""; text: Tr.maybe(btn.icon); color: btn.ink; font.family: root.mono; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
-            Text { id: btnLabel; visible: btn.text !== ""; width: Math.min(implicitWidth, Math.max(0, btn.width - 16 - btn.iconRoom)); elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); text: Tr.maybe(btn.text); color: btn.ink; opacity: btn.primary ? 1 : 0.85; font.family: root.sans; font.pixelSize: 11; font.weight: btn.primary ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
+            Text { id: btnLabel; visible: btn.text !== ""; width: Math.min(implicitWidth, Math.max(0, btn.width - btn.pad - btn.iconRoom)); elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); text: Tr.maybe(btn.text); color: btn.ink; opacity: btn.primary ? 1 : 0.85; font.family: root.sans; font.pixelSize: 11; font.weight: btn.primary ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: btn.clicked() }
     }
@@ -1900,14 +1908,18 @@ Scope {
             }
         }
     }
+    // as wide as its words, and never wider than the room its card has for it
     component Pill: Rectangle {
         property string text: ""
+        Layout.fillWidth: true
+        Layout.minimumWidth: 0
+        Layout.maximumWidth: implicitWidth
         property color tone: root.theme.accentGreen
         implicitWidth: pt.implicitWidth + 16
         implicitHeight: 20
         radius: 4
         color: Cc.alpha(tone, 0.14)
-        Text { id: pt; anchors.centerIn: parent; text: Tr.maybe(parent.text); color: parent.tone; font.family: root.mono; font.pixelSize: 10; font.weight: Font.DemiBold }
+        Text { id: pt; anchors.centerIn: parent; width: Math.min(implicitWidth, Math.max(0, parent.width - Math.max(6, Math.min(16, parent.width - implicitWidth)))); elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 8; text: Tr.maybe(parent.text); color: parent.tone; font.family: root.mono; font.pixelSize: 10; font.weight: Font.DemiBold }
     }
 
     // ‹ and ›, as the control center steps its choices
@@ -1980,7 +1992,7 @@ Scope {
                         visible: !bicon.visible
                         Text {
                             anchors.centerIn: parent
-                            text: Tr.maybe(bcard.initials)
+                            text: bcard.initials
                             color: "#ffffff"
                             font.family: root.sans
                             font.pixelSize: 12
@@ -1992,7 +2004,7 @@ Scope {
                     spacing: 1
                     Layout.fillWidth: true
                     Text {
-                        text: Tr.maybe(bcard.modelData.name)
+                        text: bcard.modelData.name || ""
                         color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
                         elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                     }
@@ -2014,7 +2026,7 @@ Scope {
                 visible: bcard.installedHere
                 Layout.fillWidth: true
                 spacing: 4
-                Pill { text: "Installed"; tone: root.theme.accentGreen }
+                Pill { text: Tr.t("Installed · %1", [bcard.modelData.source]); tone: root.theme.accentGreen }
                 RowLayout {
                     Layout.fillWidth: true
                     spacing: 6
@@ -2038,10 +2050,11 @@ Scope {
                 visible: !bcard.installedHere
                 Layout.fillWidth: true
                 spacing: 6
-                Pill { visible: bcard.have; text: "Installed"; tone: root.theme.accentGreen }
-                Item { Layout.fillWidth: true }
+                Pill { visible: bcard.have; text: Tr.t("Installed · %1", [bcard.modelData.source]); tone: root.theme.accentGreen }
+                Item { Layout.fillWidth: true; Layout.preferredWidth: 0 }
                 Btn {
                     visible: !bcard.have
+                    Layout.maximumWidth: bcard.width - 20
                     implicitHeight: 26
                     text: bcard.ready ? "Install" : Tr.t(bcard.modelData.source === "AUR" ? "Needs the AUR" : bcard.modelData.source === "Flatpak" ? "Needs Flathub" : "Needs Snap")
                     primary: bcard.ready
@@ -2066,8 +2079,8 @@ Scope {
         readonly property var rows: {
             const shown = (grid.model || []).slice(grid.at, grid.at + grid.step);
             const out = [];
-            for (let i = 0; i < shown.length; i += 5) out.push(shown.slice(i, i + 5));
-            while (out.length < 3) out.push([]);
+            for (let i = 0; i < shown.length; i += root.cols) out.push(shown.slice(i, i + root.cols));
+            while (out.length < root.cardRows) out.push([]);
             return out;
         }
         Layout.fillWidth: true
@@ -2090,7 +2103,7 @@ Scope {
                     }
                 }
                 Repeater {
-                    model: 5 - cardRow.modelData.length
+                    model: root.cols - cardRow.modelData.length
                     delegate: Item { Layout.fillWidth: true; Layout.preferredWidth: 203 }
                 }
             }
@@ -2173,7 +2186,7 @@ Scope {
                         visible: !tileIcon.visible
                         Text {
                             anchors.centerIn: parent
-                            text: Tr.maybe(tile.initials)
+                            text: tile.initials
                             color: "#ffffff"
                             font.family: root.sans
                             font.pixelSize: 13
@@ -2185,12 +2198,12 @@ Scope {
                     spacing: 1
                     Layout.fillWidth: true
                     Text {
-                        text: Tr.maybe(tile.modelData.name)
+                        text: tile.modelData.name || ""
                         color: root.theme.textPrimary; font.family: root.sans
                         font.pixelSize: 13; font.weight: Font.DemiBold
                         elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true
                     }
-                    Pill { visible: tile.via !== ""; text: Tr.t("Installed") + " · " + tile.via; tone: root.theme.accentGreen }
+                    Pill { visible: tile.via !== ""; text: Tr.t("Installed · %1", [tile.via]); tone: root.theme.accentGreen }
                 }
             }
             Text {
@@ -2255,8 +2268,8 @@ Scope {
         readonly property var rows: {
             const shown = sourceGrid.items.slice(sourceGrid.at, sourceGrid.at + sourceGrid.step);
             const out = [];
-            for (let i = 0; i < shown.length; i += 5) out.push(shown.slice(i, i + 5));
-            while (out.length < 3) out.push([]);
+            for (let i = 0; i < shown.length; i += root.cols) out.push(shown.slice(i, i + root.cols));
+            while (out.length < root.cardRows) out.push([]);
             return out;
         }
         Layout.fillWidth: true
@@ -2279,7 +2292,7 @@ Scope {
                     }
                 }
                 Repeater {
-                    model: 5 - sourceRow.modelData.length
+                    model: root.cols - sourceRow.modelData.length
                     delegate: Item { Layout.fillWidth: true; Layout.preferredWidth: 203 }
                 }
             }
@@ -2360,7 +2373,7 @@ Scope {
                     visible: !cardIcon.visible
                     Text {
                         anchors.centerIn: parent
-                        text: Tr.maybe(card.initials)
+                        text: card.initials
                         color: "#ffffff"
                         font.family: root.sans
                         font.pixelSize: 19
@@ -2370,7 +2383,7 @@ Scope {
             }
             Text {
                 Layout.fillWidth: true
-                text: Tr.maybe(card.label)
+                text: card.label
                 color: root.theme.textPrimary
                 font.family: root.sans; font.pixelSize: 12; font.weight: Font.DemiBold
                 horizontalAlignment: Text.AlignHCenter
@@ -2438,7 +2451,7 @@ Scope {
         readonly property bool conflict: !!modelData.launcherConflict
         readonly property string label: modelData.name || modelData.id || ""
         readonly property string stateText: installedHere
-            ? Tr.t("Installed") + " · " + (modelData.version || modelData.command)
+            ? Tr.t("Installed · %1", [modelData.version || modelData.command])
             : systemManaged ? Tr.t("System") + " · " + (modelData.systemId || modelData.availablePath)
             : elsewhere ? Tr.t("Available") + " · " + (modelData.availablePath || modelData.command)
             : conflict ? "Command in use" : "Not installed"
@@ -2493,7 +2506,7 @@ Scope {
                         visible: !aiIcon.visible
                         Text {
                             anchors.centerIn: parent
-                            text: Tr.maybe(card.initials)
+                            text: card.initials
                             color: "#ffffff"
                             font.family: root.sans
                             font.pixelSize: 12
@@ -2505,7 +2518,7 @@ Scope {
                     Layout.fillWidth: true
                     spacing: 1
                     Text {
-                        text: Tr.maybe(card.label)
+                        text: card.label
                         color: root.theme.textPrimary
                         font.family: root.sans
                         font.pixelSize: 12; font.weight: Font.DemiBold
@@ -2612,7 +2625,7 @@ Scope {
                     visible: row.kind === "appimage" && !rowIcon.visible
                     Text {
                         anchors.centerIn: parent
-                        text: Tr.maybe(row.initials)
+                        text: row.initials
                         color: "#ffffff"
                         font.family: root.sans
                         font.pixelSize: 11
@@ -2912,7 +2925,7 @@ Scope {
                         }
                     }
                     Repeater {
-                        model: 5 - pluginRow.modelData.length
+                        model: root.cols - pluginRow.modelData.length
                         delegate: Item {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 180
@@ -3123,7 +3136,7 @@ Scope {
                         }
                     }
                     Repeater {
-                        model: 5 - getRow.modelData.length
+                        model: root.cols - getRow.modelData.length
                         delegate: Item {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 180
@@ -3492,42 +3505,61 @@ Scope {
                             font.family: root.mono
                             font.pixelSize: 11
                         }
-                        Repeater {
-                            model: root.sectionNavItems
-                            delegate: Rectangle {
-                                id: navItem
-                                required property var modelData
-                                readonly property var info: modelData
-                                readonly property bool on: root.navIsOn(modelData)
-                                Layout.fillWidth: true
-                                Layout.preferredHeight: 38
-                                radius: 8
-                                color: navItem.on ? root.theme.bgSelected : navMa.containsMouse ? root.theme.bgSurface : "transparent"
-                                border.width: root.navSide === "sections" && sectionNav.visible && !root.queryActive && !root.pickOpen && !root.appPage ? 1 : 0
-                                border.color: Cc.alpha(root.theme.accentPrimary, 0.28)
-                                Rectangle {
-                                    visible: navItem.on
-                                    width: 3; height: 20; radius: 2
-                                    anchors.left: parent.left
-                                    anchors.leftMargin: 2
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    color: root.theme.accentPrimary
+                        // a window too short for the whole list scrolls it, and the arrows bring
+                        // the chosen section into view
+                        Flickable {
+                            id: navFlick
+                            Layout.fillWidth: true
+                            Layout.fillHeight: true
+                            contentHeight: navCol.implicitHeight
+                            boundsBehavior: Flickable.StopAtBounds
+                            clip: true
+                            function show(item) {
+                                const most = Math.max(0, contentHeight - height)
+                                contentY = Math.max(0, Math.min(most, Math.max(item.y + item.height - height, Math.min(contentY, item.y))))
+                            }
+                            ColumnLayout {
+                                id: navCol
+                                width: navFlick.width
+                                spacing: 2
+                                Repeater {
+                                    model: root.sectionNavItems
+                                    delegate: Rectangle {
+                                        id: navItem
+                                        required property var modelData
+                                        readonly property var info: modelData
+                                        readonly property bool on: root.navIsOn(modelData)
+                                        onOnChanged: if (on) navFlick.show(navItem)
+                                        Layout.fillWidth: true
+                                        Layout.preferredHeight: 38
+                                        radius: 8
+                                        color: navItem.on ? root.theme.bgSelected : navMa.containsMouse ? root.theme.bgSurface : "transparent"
+                                        border.width: root.navSide === "sections" && sectionNav.visible && !root.queryActive && !root.pickOpen && !root.appPage ? 1 : 0
+                                        border.color: Cc.alpha(root.theme.accentPrimary, 0.28)
+                                        Rectangle {
+                                            visible: navItem.on
+                                            width: 3; height: 20; radius: 2
+                                            anchors.left: parent.left
+                                            anchors.leftMargin: 2
+                                            anchors.verticalCenter: parent.verticalCenter
+                                            color: root.theme.accentPrimary
+                                        }
+                                        Text {
+                                            // the name alone, centered; the list is wide enough for every language
+                                            anchors.centerIn: parent
+                                            width: Math.min(implicitWidth, navItem.width - 24)
+                                            elide: Text.ElideRight
+                                            text: Tr.maybe(navItem.info.label || "")
+                                            color: navItem.on ? root.theme.textPrimary : root.theme.textSecondary
+                                            font.family: root.sans
+                                            font.pixelSize: 13
+                                            font.weight: navItem.on ? Font.DemiBold : Font.Normal
+                                        }
+                                        MouseArea { id: navMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openNav(modelData) }
+                                    }
                                 }
-                                Text {
-                                    // the name alone, centered; the list is wide enough for every language
-                                    anchors.centerIn: parent
-                                    width: Math.min(implicitWidth, navItem.width - 24)
-                                    elide: Text.ElideRight
-                                    text: Tr.maybe(navItem.info.label || "")
-                                    color: navItem.on ? root.theme.textPrimary : root.theme.textSecondary
-                                    font.family: root.sans
-                                    font.pixelSize: 13
-                                    font.weight: navItem.on ? Font.DemiBold : Font.Normal
-                                }
-                                MouseArea { id: navMa; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: root.openNav(modelData) }
                             }
                         }
-                        Item { Layout.fillHeight: true }
                     }
                     Rectangle { visible: root.categoryNow !== null; Layout.preferredWidth: 1; Layout.fillHeight: true; color: root.theme.bgBorder }
 
@@ -3553,6 +3585,7 @@ Scope {
                                 NumberAnimation { id: pageIn; target: pageCol; property: "enter"; from: 0; to: 1; duration: 170; easing.type: Easing.OutCubic }
                                 x: 20; y: 20
                                 width: parent.width - 40
+                                onWidthChanged: if (width > 0) root.cardRoom = width
                                 spacing: 12
 
                                 // Home
@@ -3737,9 +3770,11 @@ Scope {
                                             }
                                         }
                                     }
-                                    RowLayout {
+                                    GridLayout {
                                         Layout.fillWidth: true
-                                        spacing: 6
+                                        columns: root.cardRoom < 600 ? 3 : 6
+                                        columnSpacing: 6
+                                        rowSpacing: 6
                                         Repeater {
                                             model: ["All", "Installed", "Arch", "AUR", "Flatpak", "Snap"]
                                             delegate: Btn {
@@ -3750,7 +3785,7 @@ Scope {
                                                 Layout.fillWidth: true
                                                 Layout.preferredWidth: 0
                                                 Layout.minimumWidth: 0
-                                                text: modelData + "  " + count + (root.foundErrors[modelData] ? "  ⚠" : "")
+                                                text: (modelData === "All" || modelData === "Installed" ? Tr.t(modelData) : modelData) + "  " + count + (root.foundErrors[modelData] ? "  ⚠" : "")
                                                 primary: root.foundSource === modelData
                                                 implicitHeight: 26
                                                 onClicked: {
@@ -3891,7 +3926,7 @@ Scope {
                                                     RowLayout {
                                                         spacing: 8
                                                         Layout.fillWidth: true
-                                                        Text { text: Tr.maybe(wrow.modelData.name); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true }
+                                                        Text { text: wrow.modelData.name || ""; color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; font.weight: Font.DemiBold; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); Layout.fillWidth: true }
                                                         Pill { visible: !!wrow.modelData.categoryLabel; text: wrow.modelData.categoryLabel; tone: root.theme.accentPrimary }
                                                         Pill { visible: !!wrow.modelData.shortcut; text: wrow.modelData.shortcut; tone: root.theme.textMuted }
                                                         Item { Layout.fillWidth: true }
@@ -3951,7 +3986,7 @@ Scope {
                                                 }
                                             }
                                             Repeater {
-                                                model: 5 - webRow.modelData.length
+                                                model: root.cols - webRow.modelData.length
                                                 delegate: Item { Layout.fillWidth: true; Layout.preferredWidth: 203 }
                                             }
                                         }
@@ -4062,7 +4097,7 @@ Scope {
                                     }
                                     GridLayout {
                                         Layout.fillWidth: true
-                                        columns: 4
+                                        columns: Math.max(1, Math.min(4, Math.floor((root.cardRoom + 8) / 248)))
                                         columnSpacing: 8
                                         rowSpacing: 8
                                         Repeater {
@@ -4260,7 +4295,7 @@ Scope {
                                                 }
                                             }
                                             Repeater {
-                                                model: 5 - aiRow.modelData.length
+                                                model: root.cols - aiRow.modelData.length
                                                 delegate: Item { Layout.fillWidth: true; Layout.preferredWidth: 203 }
                                             }
                                         }
@@ -4311,16 +4346,16 @@ Scope {
                                           : "Remove takes one out of the launcher and out of this list. Its file is kept where it is, never deleted: delete it yourself when you truly want it gone."
                                     // a few: the plain list; more: cards, six to a page
                                     Repeater {
-                                        visible: root.importedApps.length <= 5
-                                        model: root.section === "appimage" && root.importedApps.length <= 5 ? root.importedApps : []
+                                        visible: root.importedApps.length <= root.cols
+                                        model: root.section === "appimage" && root.importedApps.length <= root.cols ? root.importedApps : []
                                         delegate: ItemRow {}
                                     }
                                     // five to a row (a RowLayout shares its width out,
                                     // a positioner's own children never size it), three
                                     // rows to a page
                                     Repeater {
-                                        visible: root.importedApps.length > 5
-                                        model: root.section === "appimage" && root.importedApps.length > 5
+                                        visible: root.importedApps.length > root.cols
+                                        model: root.section === "appimage" && root.importedApps.length > root.cols
                                                ? root.importedRows() : []
                                         delegate: RowLayout {
                                             id: cardRow
@@ -4344,7 +4379,7 @@ Scope {
                                             // page does not show holds a fifth unseen, and a short
                                             // page sits its cards top-left instead of stretching them
                                             Repeater {
-                                                model: 5 - cardRow.modelData.length
+                                                model: root.cols - cardRow.modelData.length
                                                 delegate: Item { Layout.fillWidth: true; Layout.preferredWidth: 203 }
                                             }
                                         }

@@ -1904,6 +1904,7 @@ var strings = {
 "Installed Size": "Mărime instalată",
 "Installed from elsewhere": "Instalat din altă parte",
 "Installed packages matching \"%1\".": "Pachete instalate care se potrivesc cu „%1”.",
+"Installed · %1": "Instalat · %1",
 "Installer": "Instalator",
 "Installing": "Instalare",
 "Installing %1": "Se instalează %1",

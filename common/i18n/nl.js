@@ -1904,6 +1904,7 @@ var strings = {
 "Installed Size": "Geïnstalleerde grootte",
 "Installed from elsewhere": "Van elders geïnstalleerd",
 "Installed packages matching \"%1\".": "Geïnstalleerde pakketten die passen bij \"%1\".",
+"Installed · %1": "Geïnstalleerd · %1",
 "Installer": "Installatieprogramma",
 "Installing": "Installeren",
 "Installing %1": "Bezig met installeren van %1",
