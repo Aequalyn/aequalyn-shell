@@ -100,7 +100,8 @@ const apply = path.join(path.dirname(root), "aequalyn-installer/lib/apply.sh");
 if (fs.existsSync(installer)) {
     const text = fs.readFileSync(installer, "utf8");
     for (const f of ["aequalyn-wifi-speed", "aequalyn-wifi-eap", "aequalyn-wifi-secrets"])
-        ok(text.includes(f), "install.sh ships " + f);
+        // the shell's tools/ goes along whole, every helper in it made executable by one rule
+        ok(text.includes(f) || /find "\$dest\/tools" -type f -name 'aequalyn-\*' -exec chmod 755/.test(text), "install.sh ships " + f);
 }
 if (fs.existsSync(apply)) {
     const text = fs.readFileSync(apply, "utf8");
