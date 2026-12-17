@@ -18,15 +18,11 @@ function plain(g) {
     var ctx = g.ctx, p = g.p, x0 = g.x0, y0 = g.y0, L = g.L, T = g.T, r = g.r, lines = g.lines,
         lineStyle = g.lineStyle, lw = g.lw;
     if (!(lw > 0 && p.line)) return;
-    if (lines === "glow") {
-        ctx.shadowBlur = Math.max(4, g.num(p.shadowBlur, 8));
-        ctx.shadowColor = p.line;
-    }
+    g.outline(x0 + lw / 2, y0 + lw / 2, L - lw, T - lw, Math.max(0, r - lw / 2));
+    if (lines === "glow") g.halo(p.line, lw, Math.max(4, g.num(p.shadowBlur, 8)));
     ctx.strokeStyle = lineStyle;
     ctx.lineWidth = lw;
-    g.outline(x0 + lw / 2, y0 + lw / 2, L - lw, T - lw, Math.max(0, r - lw / 2));
     ctx.stroke();
-    ctx.shadowBlur = 0;
     // double: a thinner second line just inside
     if (lines === "double" && L > 4 * lw + 6 && T > 4 * lw + 6) {
         var gap = lw + 2;
@@ -88,14 +84,12 @@ var list = [
         if (!(p.line)) return;
         // a glowing tube: a wide soft glow, then a thin bright core
         var nw = Math.max(1, lw);
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = p.line;
+        g.outline(x0 + nw, y0 + nw, L - 2 * nw, T - 2 * nw, Math.max(0, r - nw));
+        g.halo(p.line, nw + 1, 12, 2);
         ctx.strokeStyle = lineStyle;
         ctx.lineWidth = nw + 1;
-        g.outline(x0 + nw, y0 + nw, L - 2 * nw, T - 2 * nw, Math.max(0, r - nw));
         ctx.stroke();
         ctx.stroke();
-        ctx.shadowBlur = 0;
         ctx.strokeStyle = "rgba(255,255,255,0.75)";
         ctx.lineWidth = Math.max(0.6, nw / 2);
         ctx.stroke();

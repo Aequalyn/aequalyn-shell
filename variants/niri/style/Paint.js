@@ -283,6 +283,7 @@ function draw(ctx, p, W, H) {
         seed: Math.round(L) % 97 + Math.round(T),
         tone: ink || "rgba(255,255,255,0.4)",
         num: num, hash: hash,
+        halo: function (color, w, blur, times) { halo(g.ctx, color, w, blur, times); },
         outline: function (x, y, l, t, rr) { outline(ctx, x, y, l, t, rr, ends, edge, flat, dir, inner); },
         volute: function (cx, cy, rmax, side, color) { volute(ctx, cx, cy, rmax, side, color); },
         texture: function (kind, color, x, y, l, t) { texture(ctx, kind, color, x, y, l, t); },
@@ -310,7 +311,16 @@ function draw(ctx, p, W, H) {
     // fill, with its shadow
     var fills = S.noFill !== true;
     if (fills) {
-        if (num(p.shadowBlur, 0) > 0 && p.shadow) {
+        // a panel's shadow is drawn as soft strokes; a bar's or a dock's is small enough to blur
+        var drawn = num(p.shadowBlur, 0) > 0 && p.shadow && !p.keep && !edge && L * T > 60000;
+        if (drawn) {
+            var shiftBy = num(p.shadowShift, 0);
+            ctx.save();
+            if (shiftBy) ctx.translate(0, shiftBy);
+            outline(ctx, x0, y0, L, T, r, ends, edge, flat, dir, inner);
+            shade(ctx, p.shadow, p.shadowBlur, S.fillStyle ? 1 : alphaOf(p.fill));
+            ctx.restore();
+        } else if (num(p.shadowBlur, 0) > 0 && p.shadow) {
             ctx.shadowBlur = p.shadowBlur;
             ctx.shadowColor = p.shadow;
             // shadow offsets ignore the flip, so move it on the real axis
@@ -418,6 +428,64 @@ function draw(ctx, p, W, H) {
         // an end that decorates itself, unless the ornament already did
         if (E.onTop && orn !== "scrolls") E.onTop(g);
     });
+}
+
+// the light round a line of width `w`, blurred by `blur` px, for the path that is on ctx now:
+// soft strokes, the widest first, that add up to what a blurred one shows. Never the canvas's
+// own shadowBlur: Qt blurs it pixel by pixel on the thread that answers the desktop, which
+// froze it for three seconds each time a big panel opened. `times`: as if drawn so often
+function halo(ctx, color, w, blur, times) {
+    if (!color || !(blur > 0)) return;
+    var sigma = blur * 0.55, reach = Math.ceil(w / 2 + sigma * 2.2), n = Math.max(1, num(times, 1));
+    // how strong a blurred line still is at d from its middle (a logistic stand-in for erf)
+    function cdf(x) { return 1 / (1 + Math.exp(-1.702 * x / sigma)); }
+    function at(d) { return 1 - Math.pow(1 - (cdf(d + w / 2) - cdf(d - w / 2)), n); }
+    var was = ctx.globalAlpha, left = 1;       // left: what still shines through so far
+    ctx.save();
+    ctx.strokeStyle = color;
+    ctx.lineJoin = "round";
+    for (var d = reach; d >= 1; d--) {
+        var want = 1 - at(d - 0.5), a = 1 - want / left;
+        if (a < 0.002) continue;
+        ctx.globalAlpha = was * a;
+        ctx.lineWidth = 2 * d;
+        ctx.stroke();
+        left = want;
+    }
+    ctx.restore();
+}
+
+// how opaque a css color is
+function alphaOf(c) {
+    var m = /^rgba\((?:[^,]*,){3}\s*([\d.]+)\s*\)$/.exec(String(c || "")) || [];
+    if (m.length) return Math.min(1, Number(m[1]));
+    return /^#[0-9a-f]{8}$/i.test(c) ? parseInt(String(c).slice(1, 3), 16) / 255 : 1;
+}
+
+// the soft shadow of the shape that is on ctx now, the same way (see halo): strokes outside
+// it, then the even middle. `k`: how opaque what casts it is
+function shade(ctx, color, blur, k) {
+    var sigma = blur * 0.55, c = Math.max(0, Math.min(1, alphaOf(color) * k)), left = 1, full = alphaOf(color);
+    if (!(c > 0)) return;
+    ctx.strokeStyle = color;
+    ctx.lineJoin = "round";
+    for (var d = Math.ceil(sigma * 2.2); d >= 1; d--) {
+        var want = 1 - c / (1 + Math.exp(1.702 * (d - 0.5) / sigma)), a = (1 - want / left) / full;
+        if (a < 0.001) continue;
+        ctx.globalAlpha = Math.min(1, a);
+        ctx.lineWidth = 2 * d;
+        ctx.stroke();
+        left = want;
+    }
+    // the strokes reach inside too: cleared, so a see-through fill has no darker rim
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "destination-out";
+    ctx.fillStyle = "#000000";
+    ctx.fill();
+    ctx.globalCompositeOperation = "source-over";
+    ctx.globalAlpha = c / full;
+    ctx.fillStyle = color;
+    ctx.fill();
 }
 
 // draw `fn` with everything it paints `k` (0..1) as strong as it would be: the parts set
