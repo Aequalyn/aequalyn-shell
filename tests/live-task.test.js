@@ -11,7 +11,7 @@ for (const v of ["hyprland", "niri", "labwc"]) {
     const dir = path.join(root, "variants", v, "plugins");
     const read = f => fs.readFileSync(path.join(dir, f), "utf8");
     const src = read("store/LiveText.js").replace(".pragma library", "");
-    const L = new Function(src + "; return { create, feed, all, asksSecret, quote };")();
+    const L = new Function(src + "; return { create, feed, all, fresh, latest, asksSecret, quote };")();
 
     let s = L.create();
     L.feed(s, "\x1b[1;32m::\x1b[0m Synchronizing\n core  10%\r core 100%\n");
@@ -25,8 +25,28 @@ for (const v of ["hyprland", "niri", "labwc"]) {
     ok(!L.asksSecret(s), v + ": a question is answered in the open");
     ok(L.quote("it's") === "'it'\\''s'", v + ": words are quoted for sh");
 
-    const task = read("store/LiveTask.qml");
-    ok(task.includes('["script", "-qefc", tr.command, "/dev/null"]'), v + ": the command runs in a pseudo-terminal");
+    // a build prints for an hour: only what is new is added, and what can't be shown isn't kept
+    s = L.create();
+    L.feed(s, "a\nb\n");
+    ok(L.fresh(s, 1).join() === "b" && L.fresh(s, 2).length === 0, v + ": only the new lines are added to the log");
+    for (let i = 0; i < 4000; i++) L.feed(s, "line " + i + "\n");
+    ok(s.lines.length === 3000 && s.total === 4002 && L.fresh(s, 4000).length === 2, v + ": the oldest lines go, the count goes on");
+    L.feed(s, "x".repeat(50000));
+    ok(s.cur.length === 2000, v + ": an endless line is cut");
+    ok(L.latest("y\n".repeat(1000000)).length <= 200000, v + ": a flood of output keeps its end only");
+    const t0 = Date.now(); s = L.create();
+    for (let i = 0; i < 200; i++) L.feed(s, ("[ 12%] Building CXX object src/CMakeFiles/app.dir/file.cpp.o\n").repeat(200));
+    ok(Date.now() - t0 < 1500, v + ": forty thousand lines are read in well under a second or so: " + (Date.now() - t0));
+
+    const runner = fs.readFileSync(path.join(root, "tools/live/aequalyn-live-run"), "utf8");
+    const runs = read("store/LiveRuns.qml"), view = read("store/LiveView.qml");
+    const task = read("store/LiveTask.qml") + runs + view;
+    ok(runner.includes('script -qefc "$1" /dev/null'), v + ": the command runs in a pseudo-terminal");
+    ok(runner.includes("setsid -f") && runs.includes('"list"') && runs.includes(".attach()"), v + ": it outlives a restart of the shell, which finds it again");
+    ok(runner.includes("MemoryMax=") && runs.includes("AequalynSettings.taskMemory"), v + ": it has a memory limit of its own, as chosen");
+    ok(runs.includes('aequalyn-update\\b/.test(tr.command) ? "none"'), v + ": the update, which starts the new desktop, has none");
+    const up = fs.readFileSync(path.join(root, "variants", v, "settings/center/pages/Updates.qml"), "utf8");
+    ok(up.includes("LiveView {") && up.includes('setting: "taskMemory"'), v + ": the Control Center shows the update's terminal and the limit");
     ok(task.includes("stdinEnabled: true") && task.includes("proc.write(text"), v + ": what is typed goes to the command");
     ok(task.includes('splitMarker: ""'), v + ": output is shown as it comes, not line by line");
     ok(task.includes('"Try again"') && task.includes('"Open in a terminal"') && task.includes('"Copy the log"'),

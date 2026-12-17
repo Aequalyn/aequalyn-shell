@@ -1,8 +1,10 @@
 // Updates: whether GitHub has a newer Aequalyn, and the update itself.
 import QtQuick
 import QtQuick.Layouts
+import QtQuick.Window
 import Quickshell
 import "root:/settings"
+import "root:/plugins/store"
 import ".."
 import "root:/i18n"
 
@@ -28,9 +30,31 @@ CcPage {
         onActivated2: page.u.check()
     }
     CcButton {
-        visible: !page.ready
+        visible: !page.ready && !page.run
         text: "Update anyway"
         onClicked: page.u.update()
+    }
+    // the update's own terminal: what it prints, and the field its password goes in
+    readonly property var run: page.u ? page.u.run : null
+    readonly property bool showing: page.run !== null && page.visible && page.Window.window !== null && page.Window.window.visible
+    onShowingChanged: LiveRuns.inPage += page.showing ? 1 : -1
+    Component.onDestruction: if (page.showing) LiveRuns.inPage--
+    CcSection {
+        visible: page.run !== null
+        title: "The update"
+        hint: LiveRuns.stateText(page.run)
+        Rectangle {
+            Layout.fillWidth: true
+            implicitHeight: 340
+            radius: 10
+            color: Cc.theme.bgSurface
+            LiveView {
+                anchors.fill: parent
+                anchors.margins: 10
+                theme: Cc.theme
+                run: page.run
+            }
+        }
     }
     CcSection {
         title: "Channel"
@@ -46,7 +70,16 @@ CcPage {
         target: AequalynSettings
         function onUpdateChannelChanged() { if (page.u) page.u.check(); }
     }
+    CcSection {
+        title: "Memory for installs"
+        hint: "How much memory an install or a build from the Store may use. One that needs more is stopped, so it can't slow the whole desktop down. The update itself has no limit."
+        CcChoice {
+            setting: "taskMemory"
+            options: [{ key: "low", label: "A quarter" }, { key: "auto", label: "Half (recommended)" },
+                { key: "high", label: "Three quarters" }, { key: "none", label: "No limit" }]
+        }
+    }
     CcNote {
-        text: "Updating opens a terminal that asks for your password, gets the newest Aequalyn and its shell, puts your settings back in place and restarts the shell. Your settings, themes and wallpapers stay as they are."
+        text: "Updating asks for your password here, gets the newest Aequalyn and its shell, puts your settings back in place and restarts the shell. Your settings, themes and wallpapers stay as they are."
     }
 }

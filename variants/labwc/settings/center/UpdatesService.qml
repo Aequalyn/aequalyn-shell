@@ -11,6 +11,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "root:/settings"
+import "root:/plugins/store"
+import "root:/i18n"
 
 QtObject {
     id: svc
@@ -27,7 +29,7 @@ QtObject {
         : state === "same" ? "Aequalyn is up to date"
         : state === "behind" ? "An update is ready"
         : state === "failed" ? "Couldn't reach GitHub"
-        : state === "running" ? "Updating in the terminal…"
+        : state === "running" ? "Updating…"
         : "Not checked yet"
 
     function refresh() { if (!commitProc.running) commitProc.running = true; }
@@ -37,17 +39,20 @@ QtObject {
         if (!checkProc.running) checkProc.running = true;
     }
 
-    // The update needs your password (the clones belong to root), so it runs in a
-    // terminal you can type it into. Started detached: aequalyn-update restarts this
-    // shell at the end, which would take a terminal started as its child down with it.
+    // The update needs your password (the clones belong to root), so it runs in the live
+    // panel's terminal, shown on the Updates page, which asks for it. It runs apart from this
+    // shell, which it restarts at the end; the new one finds it again (LiveRuns.qml).
+    readonly property string command: "aequalyn-update"
     function update() {
         state = "running";
-        Quickshell.execDetached(["sh", "-c",
-            't=kitty; command -v kitty >/dev/null 2>&1 || t=foot; '
-            + 'exec "$t" --title "Aequalyn update" sh -c \'aequalyn-update; s=$?; echo; '
-            + 'if [ $s -eq 0 ]; then echo "Aequalyn is up to date."; else echo "The update failed (exit $s)."; fi; '
-            + 'printf "Press Enter to close. "; read _\'']);
+        LiveRuns.run(Tr.t("Aequalyn update"), svc.command);
     }
+    readonly property var run: LiveRuns.tasks.find(t => t.command === svc.command) || null
+    readonly property Connections runEnds: Connections {
+        target: LiveRuns
+        function onFinished(command, code) { if (command === svc.command) svc.check() }
+    }
+    onRunChanged: if (run && run.phase !== "done") state = "running"
 
     property Process commitProc: Process {
         // one line per clone: short hash | commit date
