@@ -5,15 +5,17 @@ description: Develop the Aequalyn QuickShell desktop under shell/ (QML, Hyprland
 
 # Aequalyn Shell Development
 
-Read this before editing the QuickShell desktop under `shell/` (or the installed copy at `/usr/share/aequalyn/shell/` and `~/.config/quickshell/`).
+Read this before editing the QuickShell desktop under `variants/hyprland`, `variants/niri` or `variants/labwc` of `aequalyn-shell` (or the installed copy at `/usr/share/aequalyn/shell/` and `~/.config/quickshell/`).
 
-The QuickShell desktop runs as a single long-running process. Hyprland autostart launches it via `qs`; do not start additional standalone Quickshell instances for individual components. Run `aequalyn-shell-restart` (or restart `qs`) after editing QML.
+The QuickShell desktop runs as a single long-running process. The session starts it through `aequalyn-session-start`, under `aequalyn-watchdog`; do not start additional standalone Quickshell instances for individual components. Run `aequalyn-shell-restart` (or restart `qs`) after editing QML.
 
 ## Layout
 
-- First-party plugins live under `shell/plugins/` (bar widgets, docks, atelier, settings, app launcher).
-- Bar widgets: `shell/plugins/bar/widgets/`. The bar is per-screen (`Variants` over `Quickshell.screens`); widgets receive `bar` (the shared root Scope) and, where needed, `screen`.
-- Settings pages: `shell/settings/center/pages/`. Persistent state: `~/.config/aequalyn/settings.json` via `AequalynSettings`.
+Paths are inside a variant; a change common to the desktops goes into all three (`PORTING.md`).
+
+- First-party plugins live under `plugins/` (bar widgets, docks, atelier, settings, app launcher).
+- Bar widgets: `plugins/bar/widgets/`. The bar is per-screen (`Variants` over `Quickshell.screens`); widgets receive `bar` (the shared root Scope) and, where needed, `screen`.
+- Settings pages: `settings/center/pages/`. Persistent state: `~/.config/aequalyn/settings.json` via `AequalynSettings`.
 - Web apps: managed by `aequalyn-webapp` (in the `aequalyn` repo, `bin/aequalyn-webapp`); state in `~/.config/aequalyn/webapps.json`.
 
 ## Conventions

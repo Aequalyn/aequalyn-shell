@@ -51,6 +51,10 @@ QML file.
 | `watchdogTest` | `plugins/watchdogTest/WatchdogTest.qml` | Watchdog self-test |
 | `rootTest` | `plugins/rootTest/RootTest.qml` | Root gate self-test |
 | `lock` | `plugins/lock/Lock.qml` | Lock screen |
+| `screensaver` | `plugins/screensaver/Screensaver.qml` | Screensaver |
+| `welcome` | `plugins/welcome/Welcome.qml` | Welcome |
+| `osk` | `plugins/osk/Osk.qml` | On-screen keyboard |
+| `console` | `plugins/console/Console.qml` | Gaming console |
 | `store` | `plugins/store/Store.qml` | Store |
 | `settings` | `settings/ControlCenter.qml` | Control center |
 

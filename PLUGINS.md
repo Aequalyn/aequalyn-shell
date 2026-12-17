@@ -194,8 +194,9 @@ Process {
 
 What the user sees, every time: a window naming your plugin, the action and
 the exact command, with the password field that feeds sudo. No answer in two
-minutes is a denial. "Always allow this" only remembers consent -- the
-password is asked again on the next run. The exit code is the command's own;
+minutes is a denial. "Always allow this" is for the
+desktop's own commands (`aequalyn-gate-rules` has the list); a Store plugin's
+keeps asking for the password on every run. The exit code is the command's own;
 a denial answers `{"ok": false, "error": "denied by the user"}` with exit
 126.
 

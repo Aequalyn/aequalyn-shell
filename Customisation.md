@@ -17,7 +17,7 @@ A page or control with no tag is the same in all three variants.
 - [Look](#look)
   - [Wallpaper](#wallpaper) · [Theme](#theme) · [Panels](#panels) · [Picker / Theme picker](#picker--theme-picker) · [Text](#text) · [Fastfetch](#fastfetch) · [Screensaver](#screensaver) · [Cursor (Plume)](#cursor-plume) · [Login screen](#login-screen)
 - [Desktop](#desktop)
-  - [Bar](#bar) · [Dock](#dock) · [Notifications](#notifications) · [Media](#media) · [Clipboard (Clipscape)](#clipboard-clipscape) · [Showcase](#showcase) · [Context menu (H)](#context-menu-h)
+  - [Bar](#bar) · [Dock](#dock) · [Notifications](#notifications) · [Media](#media) · [Clipboard (Clipscape)](#clipboard-clipscape) · [Showcase](#showcase) · [Context menu](#context-menu)
 - [Windows](#windows)
   - [Arrange](#arrange) · [Window look](#window-look) · [Window switcher (Altscape)](#window-switcher-altscape) · [Window decorations (L)](#window-decorations-l)
 - [Devices](#devices)
@@ -26,7 +26,7 @@ A page or control with no tag is the same in all three variants.
   - [niri (N)](#niri-n) · [labwc (L)](#labwc-l) · [Lock and sleep](#lock-and-sleep) · [Clock](#clock) · [Language](#language) · [Updates](#updates) · [Backup](#backup) · [Firewall](#firewall) · [About](#about)
 - [Appendix A — Style parts and options](#appendix-a--style-parts-and-options)
 - [Appendix B — Built-in bar, dock and ensemble looks](#appendix-b--built-in-bar-dock-and-ensemble-looks)
-- [Appendix C — Window layouts catalogue](#appendix-c--window-layouts-catalogue)
+- [Appendix C — Built-in window layouts (38)](#appendix-c--built-in-window-layouts-38)
 
 ---
 
@@ -66,14 +66,14 @@ Sidebar categories and pages (`settings/center/Pages.js`):
 | Category | Pages |
 |---|---|
 | **Look** | Wallpaper, Theme, Panels, Picker (Theme picker), Text, Fastfetch, Screensaver, Cursor, Login screen |
-| **Desktop** | Bar, Dock, Notifications, Media, Clipboard, Showcase, Context menu **(H only)** |
+| **Desktop** | Bar, Dock, Notifications, Media, Clipboard, Showcase, Context menu |
 | **Windows** | Arrange, Window look, Window switcher; **L** also Window decorations |
-| **Devices** | Screens, Sound, Input, Keybinds, Bluetooth, Wi-Fi |
+| **Devices** | Screens, Sound, Input, Keybinds, Bluetooth, Wi-Fi, VPN |
 | **System** | **N** starts with `niri`; **L** starts with `labwc`; **H** has no compositor page. Then Lock and sleep, Clock, Language, Updates, Backup, Firewall, About |
 
 Differences inside shared pages:
 
-- **Context menu** exists only in **H**. In N and L the default right-click desktop menu comes from the compositor/shell without the Hyprland "Reload Hyprland" item.
+- **Context menu** is off in **H** and **N** until its page turns it on (`desktopMenu`). In **L** it replaces labwc's own menu (`labwc.contextMenu*`). Only H's items have **Reload Hyprland**, and only L's **Reconfigure labwc**.
 - **Cursor (Plume)** hides its "Hiding" controls (`hideAfter`, `hideTyping`) in **L**, because labwc cannot hide the pointer by itself. Everything else matches.
 - **Panels** in **H** hides the **Context menu** family while `desktopMenu.enabled` is off; **N/L** always list it.
 - **Input** in **H** has an extra row linking to keyboard shortcuts; N/L omit it.
@@ -695,8 +695,8 @@ Other core bar/workspace/clock defaults in `AequalynSettings`: `showClock true`,
   - **Quick actions** (`quickPanel.actions`, default true) — screenshot, recording, colour picker, clipboard, calculator, keyboard shortcuts while plugins are on.
 - **The Themes and Layouts buttons** (CcMore):
   - **Themes button** (sub "A click opens the theme picker.") and **Layouts button** (sub "A click opens Arranging windows.").
-  - Each has **Show the name beside the icon** (`atelier.themesShowName` / `atelier.layoutsShowName`, default true).
-  - Right-click and middle-click choices (`atelier.themesRightClick`, `themesMiddleClick`, `layoutsRightClick`, `layoutsMiddleClick`): `next-layout`, `prev-layout`, `next-wallpaper`, `random-wallpaper`, `themes`, `quick` Its quick panel, `none`. Defaults: Themes right = `quick`, middle = `random-wallpaper`; Layouts right = `next-layout`, middle = `prev-layout`.
+  - Each has **Show the name beside the icon** (`atelier.atelierShowName` / `atelier.layoutsShowName`, default true).
+  - Right-click and middle-click choices (`atelier.atelierRightClick`, `atelierMiddleClick`, `layoutsRightClick`, `layoutsMiddleClick`): `next-layout`, `prev-layout`, `next-wallpaper`, `random-wallpaper`, `themes`, `quick` Its quick panel, `none`. Defaults: Themes right = `next-wallpaper`, middle = `random-wallpaper`; Layouts right = `next-layout`, middle = `prev-layout`.
 
 ### Dock
 
@@ -1172,11 +1172,13 @@ All Lines rows shown when `followStyle = own` and frame ≠ none (with sub-condi
 | Panel tint | `surfaceTint` | 0–30 step 1 | `0` | Accent wash over panel background |
 | Panel opacity | `panelOpacity` | 50–100 step 2 | `96` | Panel background opacity |
 
-### Context menu (H)
+### Context menu
 
-*Hyprland only: page Context menu (alias `contextmenu`). In **N** and **L** there is no
-such page; the desktop menu comes from the compositor/shell and the default item list
-omits **Reload Hyprland** (`hyprctl reload`).* Stored in `settings.json → desktopMenu`
+*Page: Context menu (alias `contextmenu`), in all three. In **L** it edits labwc's menu instead:
+`labwc.contextMenu` in `settings.json`, written to `~/.config/labwc/menu.xml` by
+`aequalyn-labwc-apply`, with the choice of the shell's panel look or labwc's own, and **Apply**.
+What follows is **H** and **N**, whose items differ only in **Reload Hyprland**
+(`hyprctl reload`).* Stored in `settings.json → desktopMenu`
 (`enabled`, `items`); drawn by `plugins/desktopMenu/DesktopMenu.qml` in the panel look
 (Atelier → Panels → Context menu).
 

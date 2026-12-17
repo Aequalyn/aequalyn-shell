@@ -5,7 +5,7 @@ description: Develop the Aequalyn QuickShell desktop (QML, Hyprland integration,
 
 # Aequalyn Shell — development skill
 
-Read this before editing the QuickShell desktop under `shell/` (or the installed copy at
+Read this before editing the QuickShell desktop (or the installed copy at
 `/usr/share/aequalyn/shell/` and `~/.config/quickshell/`).
 
 The QuickShell desktop runs as a single long-running process. Hyprland autostart launches
@@ -67,7 +67,7 @@ Paths below are inside a variant tree: `variants/hyprland/`, `variants/niri/` or
 
 - Supervisor/sandbox: `tools/watchdog/aequalyn-watchdog` (Python) runs shell + sandboxed plugins as separate QuickShell instances; RAM budgets, heartbeat, failure turn-off; refuses to run as root. Docs: `tools/watchdog/README.md`. In-shell side: `plugins/watchdog/Watchdog.qml` + `EscalationWindow.qml`.
 - Sandbox set: built-ins with `sandbox:true` (`batteryGuard`, `breaks`, `diskWatch`, `nightLight`, `watchdogTest`, `rootTest`); Store plugins with group `background`; `forceSandbox`/`noSandbox` from `~/.config/aequalyn/watchdog.json`.
-- Root gate: only door to root. Plugins declare `needsRoot` actions with pinned argv in manifest/`Plugins.js`; `aequalyn-watchdog exec-root <actionId>`; caller pinned via `SO_PEERCRED` + `/proc` ancestors; escalation window names plugin + exact command; password fed to `sudo -S` on a pipe (never argv/log); 2-min timeout = denial; "always allow" remembers consent only. Tripwire scans process trees for `sudo/pkexec/su/doas` (direct, shell args, env/timeout pass-throughs) and kills + counts as failure. First-party flows (browser theme, SDDM, store packages, installer) use same gate.
+- Root gate: only door to root. Plugins declare `needsRoot` actions with pinned argv in manifest/`Plugins.js`; `aequalyn-watchdog exec-root <actionId>`; caller pinned via `SO_PEERCRED` + `/proc` ancestors; escalation window names plugin + exact command; password fed to `sudo -S` on a pipe (never argv/log); 2-min timeout = denial; "always allow" on a command of `aequalyn-gate-rules`' fixed list writes a sudoers rule for that argv; everything else keeps asking. Tripwire scans process trees for `sudo/pkexec/su/doas` (direct, shell args, env/timeout pass-throughs) and kills + counts as failure. First-party flows (browser theme, SDDM, store packages, installer) use same gate.
 - Honest limits: 3 s `/proc` sampling can miss short runs; static QML check bans words but not string construction; same-user code can do anything user can. Gate = consent/audit, not hard wall.
 - Risk hotspots: QML uses `Quickshell.execDetached(["sh","-c", ...])` with string interpolation in places (`CaptureQuick.shot` mode; `watchdogTest.persist` paths; theme/kitty color injection; app launcher runs desktop `Exec` via `sh -c`); Store plugins are arbitrary code; key/screen group plugins run in-process; IPC targets unauthenticated locally.
 - Mitigations: atomic settings write (tmp + mv); Store id/entry validation; built-in id collision refusal; watchdog config validation (`clean_root_actions` argv limits); escalation password not in argv/log.
