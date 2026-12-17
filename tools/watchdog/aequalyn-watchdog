@@ -331,6 +331,7 @@ DEFAULTS = {
     "heartbeatSeconds": 20,     # ping every plugin/shell this often
     "heartbeatGraceSeconds": 20, # a fresh process may be slow to answer
     "heartbeatTimeoutSeconds": 6,
+    "heartbeatExcusedMax": 9,   # misses forgiven in a row while the machine is short of memory
     "ramCheckSeconds": 3,       # sample /proc this often (a runaway leak can
                                 # grow far inside one sampling period, so
                                 # keep this short)
@@ -1153,6 +1154,30 @@ def tree_rss_kb(pid: int, root_session: int | None = None, all_sessions: bool = 
             continue
     return total
 
+def short_of_memory(pressure: str = "/proc/pressure/memory", meminfo: str = "/proc/meminfo") -> bool:
+    """Whether the machine itself is stalling for memory: the kernel's own measure (some task
+    waited for it a fifth of the last ten seconds), or next to nothing left to give out."""
+    try:
+        with open(pressure, encoding="utf-8") as f:
+            for line in f:
+                if line.startswith("some"):
+                    if float(line.split("avg10=", 1)[1].split()[0]) >= 20:
+                        return True
+                    break
+    except (OSError, ValueError, IndexError):
+        pass
+    try:
+        got = {}
+        with open(meminfo, encoding="utf-8") as f:
+            for line in f:
+                key, _, rest = line.partition(":")
+                if key in ("MemTotal", "MemAvailable"):
+                    got[key] = int(rest.split()[0])
+        return got["MemAvailable"] < got["MemTotal"] * 0.03
+    except (OSError, ValueError, IndexError, KeyError):
+        return False
+
+
 def proc_alive(pid: int) -> bool:
     try:
         with open(f"/proc/{pid}/stat", encoding="utf-8") as f:
@@ -1315,6 +1340,7 @@ class Unit:
     test_mode: str = ""             # "" | "leak" | "crash" (self-tests)
     ever_started: bool = False      # False until the first successful spawn
     hb_misses: int = 0
+    hb_excused: int = 0          # misses in a row forgiven while the machine is short of memory
     ram_over: int = 0
     ram_kb: int = 0
     last_error: str = ""
@@ -1639,7 +1665,7 @@ class Supervisor:
             unit.ever_started = True
             unit.stopping = False
             unit.planned = False      # the env was set for this start only
-            unit.hb_misses = unit.ram_over = 0
+            unit.hb_misses = unit.hb_excused = unit.ram_over = 0
             log(f"started {unit.name} (pid {unit.popen.pid}){' behind its wall' if unit.walled else ''}")
         except OSError as e:
             log(f"could not start {unit.name}: {e}")
@@ -1678,7 +1704,7 @@ class Supervisor:
                 os.kill(pid, signal.SIGKILL)
             except OSError:
                 pass
-        unit.hb_misses = unit.ram_over = 0
+        unit.hb_misses = unit.hb_excused = unit.ram_over = 0
         self.end_helpers(unit)
 
     @staticmethod
@@ -1724,7 +1750,7 @@ class Supervisor:
                     unit.started_at = time.time()
                     unit.stopping = False
                     unit.ever_started = True
-                    unit.hb_misses = unit.ram_over = 0
+                    unit.hb_misses = unit.hb_excused = unit.ram_over = 0
                     log(f"adopted the running shell, pid {outside} "
                         f"(our own spawn had refused its duplicate)")
                     continue
@@ -1816,7 +1842,15 @@ class Supervisor:
             except (OSError, subprocess.SubprocessError):
                 continue
             if ok:
-                unit.hb_misses = 0
+                unit.hb_misses = unit.hb_excused = 0
+                continue
+            # A machine out of memory answers nobody in time, the shell least of all. Killing
+            # and starting it then only asks for more memory: it is given time instead, and
+            # counts as hung only when it stays silent long after.
+            if short_of_memory() and unit.hb_excused < int(self.conf["heartbeatExcusedMax"]):
+                unit.hb_excused += 1
+                log(f"{unit.name} heartbeat missed while the machine is short of memory: waiting "
+                    f"({unit.hb_excused}/{self.conf['heartbeatExcusedMax']})")
                 continue
             unit.hb_misses += 1
             log(f"{unit.name} heartbeat missed ({unit.hb_misses}/2)")
