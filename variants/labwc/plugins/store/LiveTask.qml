@@ -1,33 +1,27 @@
 // The live install panel: what each install or removal prints, as it prints it, at the bottom
 // of the screen, whether the Store is open or not. Every command runs in a pseudo-terminal
 // (util-linux `script`), so it behaves as in a terminal: progress bars, questions, sudo's
-// password. What you type in the field goes to the tab in front.
+// password. What you type in the field goes to the tab in front. The runs themselves are in
+// LiveRuns.qml, the log and the field in LiveView.qml.
 //
-// Several can be asked for at once, each in its own tab. Those that share a package manager
-// (pacman and the AUR, Flatpak, Snap) take turns: one waits, named so, until the one before
-// it is through, as two pacman runs would fight over its lock. The panel can be made small
-// (its tabs only, out of the way) or large (more of the log), and back again. When a run
-// fails, it can be tried again, opened in a real terminal or its log copied.
+// Several can be asked for at once, each in its own tab. The panel can be made small (its tabs
+// only, out of the way) or large (more of the log), and back again. When a run fails, it can be
+// tried again, opened in a real terminal or its log copied.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Io
 import Quickshell.Wayland
 import "root:/settings"
-import "LiveText.js" as LiveText
 import "root:/i18n"
 
 PanelWindow {
     id: task
     property var theme: null
-    property var tasks: []           // every run in a tab, oldest first
-    property int current: 0          // the tab in front
-    property bool wanted: false      // the panel is on screen
-    property string size: "normal"   // small | normal | large
-    property int _serial: 0
-    // anything still to do: running, or waiting its turn
-    readonly property bool running: task.tasks.some(t => t.phase !== "done")
-    readonly property var front: task.tasks[Math.min(task.current, task.tasks.length - 1)] || null
+    readonly property var tasks: LiveRuns.tasks      // every run in a tab, oldest first
+    readonly property int current: LiveRuns.current  // the tab in front
+    readonly property string size: LiveRuns.size     // small | normal | large
+    readonly property var front: LiveRuns.front
+    function run(label, cmd, done) { return LiveRuns.run(label, cmd, done) }
 
     readonly property color c_bg: theme ? theme.bgSurface : "#141f22"
     readonly property color c_base: theme ? theme.bgBase : "#0e1718"
@@ -40,144 +34,13 @@ PanelWindow {
     readonly property string iconFont: AequalynSettings.monoFont
     function tint(c, a) { return Qt.rgba(c.r, c.g, c.b, a) }
 
-    // which package manager a command uses: runs of the same one take turns
-    function laneOf(cmd) {
-        const c = String(cmd)
-        if (/\b(pacman|yay|paru|makepkg|exec-root|aequalyn-ai-tool|install-market)\b/.test(c)) return "pacman"
-        if (/\bflatpak\b/.test(c)) return "flatpak"
-        if (/\bsnap\b/.test(c)) return "snap"
-        return ""
-    }
     function stateColor(t) {
         return !t ? task.c_muted : t.phase === "waiting" ? task.c_orange : t.phase === "running" ? task.c_accent
              : t.code === 0 ? task.c_green : task.c_red
     }
-    function stateText(t) {
-        return !t ? "" : t.phase === "waiting" ? Tr.t("Waiting for %1 to be free", [t.lane]) : t.phase === "running" ? "Running…"
-             : t.code === 0 ? Tr.t("Done") : Tr.t("Failed (%1)", [t.code])
-    }
 
-    // run a shell command in a new tab; `done(code, lines)` is called when it ends. The same
-    // command already running or waiting is brought to the front instead of asked twice.
-    function run(label, cmd, done) {
-        const same = task.tasks.findIndex(t => t.command === cmd && t.phase !== "done")
-        if (same >= 0) { task.show(same); return false }
-        const t = taskRun.createObject(holder, {
-            serial: ++task._serial, title: label || cmd, command: cmd,
-            lane: task.laneOf(cmd), done: done || null })
-        task.tasks = task.tasks.concat([t])
-        task.show(task.tasks.length - 1)
-        task.pump()
-        return true
-    }
-    function show(i) {
-        task.current = i
-        task.wanted = true
-        if (task.size === "small") task.size = "normal"
-    }
-    // start every run whose package manager is free
-    function pump() {
-        const busy = {}
-        task.tasks.forEach(t => { if (t.phase === "running" && t.lane !== "") busy[t.lane] = true })
-        task.tasks.forEach(t => {
-            if (t.phase !== "waiting" || (t.lane !== "" && busy[t.lane])) return
-            if (t.lane !== "") busy[t.lane] = true
-            t.start()
-        })
-    }
-    function closeTab(t) {
-        if (!t || t.phase === "running") return
-        const i = task.tasks.indexOf(t)
-        if (i < 0) return
-        const rest = task.tasks.slice()
-        rest.splice(i, 1)
-        task.tasks = rest
-        if (task.current >= i && task.current > 0) task.current--
-        t.destroy()
-        if (rest.length === 0) task.wanted = false
-        task.pump()
-    }
-    function inTerminal(t) {
-        if (!t) return
-        Quickshell.execDetached(["sh", "-c",
-            'cmd="$1; echo; read -rp \\"Done. Press Enter to close \\" _"; '
-            + 'if command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec sh -c "$cmd"; '
-            + 'elif command -v kitty >/dev/null 2>&1; then exec kitty sh -c "$cmd"; '
-            + 'elif command -v foot >/dev/null 2>&1; then exec foot sh -c "$cmd"; fi', "sh", t.command])
-    }
-    function copyLog(t) {
-        if (!t) return
-        Quickshell.execDetached(["sh", "-c", 'printf "%s\\n" "$1" | wl-copy', "sh",
-            "$ " + t.command + "\n" + t.lines.join("\n")])
-    }
-
-    // one run: its own pseudo-terminal, its own log
-    Component {
-        id: taskRun
-        Item {
-            id: tr
-            property int serial: 0
-            property string title: ""
-            property string command: ""
-            property string lane: ""
-            property var done: null
-            property string phase: "waiting"     // waiting | running | done
-            property int code: -1
-            property var lines: []
-            property bool secret: false
-            property var _text: LiveText.create()
-
-            function start() {
-                tr.phase = "running"
-                proc.command = ["script", "-qefc", tr.command, "/dev/null"]
-                proc.running = true
-            }
-            function send(text) { if (proc.running) proc.write(text + "\n") }
-            function stop() {
-                if (proc.running) proc.signal(15)
-                else if (tr.phase === "waiting") { tr.phase = "done"; tr.code = 130; tr.lines = ["Taken back before it started."] }
-            }
-            function again() {
-                if (tr.phase !== "done") return
-                tr._text = LiveText.create()
-                tr.lines = []
-                tr.code = -1
-                tr.phase = "waiting"
-                task.pump()
-            }
-
-            Process {
-                id: proc
-                stdinEnabled: true
-                environment: ({ TERM: "xterm-256color", COLUMNS: "110", LINES: "40", PAGER: "cat", SYSTEMD_PAGER: "" })
-                stdout: SplitParser {
-                    splitMarker: ""   // every chunk as it comes: progress bars redraw within a line
-                    onRead: data => {
-                        tr._text = LiveText.feed(tr._text, data)
-                        tr.lines = LiveText.all(tr._text)
-                        tr.secret = LiveText.asksSecret(tr._text)
-                    }
-                }
-                onExited: code => {
-                    tr.code = code
-                    tr.secret = false
-                    tr.lines = LiveText.all(tr._text)
-                    tr.phase = "done"
-                    if (tr.done) tr.done(code, tr.lines)
-                    task.pump()
-                    if (code === 0) closeLater.restart()
-                }
-            }
-            // a success stays long enough to read its last lines, then its tab goes
-            Timer {
-                id: closeLater
-                interval: 8000
-                onTriggered: if (tr.phase === "done" && tr.code === 0 && !(task.front === tr && hover.hovered)) task.closeTab(tr)
-            }
-        }
-    }
-
-    visible: wanted && tasks.length > 0
+    // a page that shows the runs itself (Updates) needs no panel over it
+    visible: LiveRuns.wanted && LiveRuns.inPage === 0 && tasks.length > 0
     color: "transparent"
     anchors.bottom: true
     margins.bottom: 24
@@ -213,7 +76,8 @@ PanelWindow {
         border.width: 1
         border.color: task.front && task.front.code > 0 ? task.c_red : task.tint(task.c_text, 0.12)
         HoverHandler { id: hover }
-        Item { id: holder; visible: false }   // the runs live here
+        // a finished one under the pointer stays
+        Binding { target: task.front; when: task.front !== null; property: "held"; value: hover.hovered }
 
         ColumnLayout {
             anchors.fill: parent
@@ -253,7 +117,7 @@ PanelWindow {
                                     anchors.fill: parent
                                     hoverEnabled: true
                                     cursorShape: Qt.PointingHandCursor
-                                    onClicked: task.show(tab.index)
+                                    onClicked: LiveRuns.show(tab.index)
                                 }
                                 Rectangle {  // waiting, running, done or failed
                                     id: tabDot
@@ -297,7 +161,7 @@ PanelWindow {
                                         hoverEnabled: true
                                         cursorShape: Qt.PointingHandCursor
                                         // a waiting one is taken back; a finished one goes
-                                        onClicked: tab.modelData.phase === "waiting" ? tab.modelData.stop() : task.closeTab(tab.modelData)
+                                        onClicked: tab.modelData.phase === "waiting" ? tab.modelData.stop() : LiveRuns.closeTab(tab.modelData)
                                     }
                                 }
                             }
@@ -306,122 +170,28 @@ PanelWindow {
                 }
                 Text {
                     visible: task.size !== "small"
-                    text: Tr.maybe(task.stateText(task.front))
+                    text: Tr.maybe(LiveRuns.stateText(task.front))
                     color: task.stateColor(task.front)
                     font.pixelSize: 12
                 }
                 Knob {
                     glyph: task.size === "small" ? "\u{F0143}" : "\u{F05B0}"
                     tip: task.size === "small" ? "Show the log" : "Make it small"
-                    onClicked: task.size = task.size === "small" ? "normal" : "small"
+                    onClicked: LiveRuns.size = task.size === "small" ? "normal" : "small"
                 }
                 Knob {
                     visible: task.size !== "small"
                     glyph: task.size === "large" ? "\u{F05B2}" : "\u{F05AF}"
                     tip: task.size === "large" ? "Make it smaller" : "Make it larger"
-                    onClicked: task.size = task.size === "large" ? "normal" : "large"
+                    onClicked: LiveRuns.size = task.size === "large" ? "normal" : "large"
                 }
             }
 
-            Rectangle {
+            LiveView {
                 visible: task.size !== "small"
                 Layout.fillWidth: true
                 Layout.fillHeight: true
-                radius: 8
-                color: task.c_base
-                clip: true
-                ListView {
-                    id: log
-                    anchors.fill: parent
-                    anchors.margins: 8
-                    model: task.front ? task.front.lines : []
-                    boundsBehavior: Flickable.StopAtBounds
-                    delegate: Text {
-                        required property string modelData
-                        width: log.width
-                        text: Tr.maybe(modelData === "" ? " " : modelData)
-                        color: /error|failed|fatal|not found|denied/i.test(modelData) ? task.c_red : task.c_text
-                        font.family: "monospace"
-                        font.pixelSize: 11
-                        wrapMode: Text.WrapAnywhere
-                        textFormat: Text.PlainText
-                    }
-                    onCountChanged: positionViewAtEnd()
-                    onModelChanged: positionViewAtEnd()
-                }
-                Text {
-                    anchors.centerIn: parent
-                    visible: !!task.front && task.front.phase === "waiting"
-                    text: Tr.t("Starts when the %1 run before it is through", [task.front ? task.front.lane : ""])
-                    color: task.c_muted
-                    font.pixelSize: 12
-                }
-            }
-
-            RowLayout {
-                visible: task.size !== "small"
-                Layout.fillWidth: true
-                spacing: 8
-                Rectangle {  // what the command asks: an answer, a choice, a password
-                    readonly property bool live: !!task.front && task.front.phase === "running"
-                    Layout.fillWidth: true
-                    height: 32
-                    radius: 8
-                    color: task.c_base
-                    border.width: 1
-                    border.color: field.activeFocus ? task.c_accent : task.tint(task.c_text, 0.12)
-                    opacity: live ? 1 : 0.5
-                    TextInput {
-                        id: field
-                        anchors.fill: parent
-                        anchors.leftMargin: 10; anchors.rightMargin: 10
-                        verticalAlignment: TextInput.AlignVCenter
-                        enabled: parent.live
-                        color: task.c_text
-                        font.pixelSize: 12
-                        clip: true
-                        echoMode: task.front && task.front.secret ? TextInput.Password : TextInput.Normal
-                        onAccepted: { if (task.front) task.front.send(text); text = "" }
-                        Text {
-                            anchors.fill: parent
-                            verticalAlignment: Text.AlignVCenter
-                            visible: !field.text && !field.activeFocus
-                            text: Tr.maybe(task.front && task.front.secret ? "Type the password and press Enter" : "Answer here and press Enter (y, n, a number…)")
-                            color: task.c_muted; font.pixelSize: 12
-                            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
-                        }
-                    }
-                }
-                Repeater {
-                    model: !task.front ? []
-                         : task.front.phase !== "done" ? [["Stop", "stop"]]
-                         : task.front.code > 0 ? [["Try again", "again"], ["Open in a terminal", "term"], ["Copy the log", "copy"], ["Close", "close"]]
-                         : [["Copy the log", "copy"], ["Close", "close"]]
-                    delegate: Rectangle {
-                        required property var modelData
-                        height: 32
-                        width: label.implicitWidth + 22
-                        radius: 8
-                        color: area.containsMouse ? task.tint(task.c_accent, 0.18) : task.c_base
-                        border.width: 1
-                        border.color: task.tint(task.c_text, 0.12)
-                        Text { id: label; anchors.centerIn: parent; text: Tr.maybe(modelData[0]); color: task.c_text; font.pixelSize: 12 }
-                        MouseArea {
-                            id: area
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            cursorShape: Qt.PointingHandCursor
-                            onClicked: {
-                                const a = modelData[1], t = task.front
-                                if (a === "stop") t.stop()
-                                else if (a === "again") t.again()
-                                else if (a === "term") task.inTerminal(t)
-                                else if (a === "copy") task.copyLog(t)
-                                else task.closeTab(t)
-                            }
-                        }
-                    }
-                }
+                theme: task.theme
             }
         }
     }

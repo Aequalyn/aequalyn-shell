@@ -21,6 +21,7 @@
     "userWidgets": true,
     "match": true,
     "wifi": true,
+    "tasks": true,
     "pluginsKnown": true,
     "noSandboxPlugins": true,
     "rootAllowed": true,

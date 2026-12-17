@@ -106,6 +106,9 @@ QtObject {
     // NetworkManager is an explicit choice, not something done for every open
     // hotspot the machine happens to see.
     property bool wifiAllowRestricted: false
+    // how much memory an install, a build or an update of the live panel may use:
+    // low | auto | high (a quarter, a half, three quarters) | none
+    property string taskMemory: "auto"
 
     // ---- Wallpaper rotation, palette and the Atelier picker ---------------
     // Kept as plain objects: aequalyn-wallpaper / aequalyn-theme read the same
@@ -740,6 +743,9 @@ QtObject {
             wifi: {
                 allowRestricted: root.wifiAllowRestricted
             },
+            tasks: {
+                memory: root.taskMemory
+            },
             uiFont: root.uiFont,
             monoFont: root.monoFont,
             fontSize: root.fontSize,
@@ -984,6 +990,8 @@ QtObject {
         root.updateChannel = d.updateChannel === "edge" ? "edge" : "stable"
 
         root.wifiAllowRestricted = pick(w.allowRestricted, false) === true
+        const tk = d.tasks && typeof d.tasks === "object" ? d.tasks : {}
+        root.taskMemory = ["low", "auto", "high", "none"].indexOf(tk.memory) >= 0 ? tk.memory : "auto"
 
         root.themeMode = pick(a.themeMode, root.themeMode)
         root.themeApps = pick(a.themeApps, root.themeApps)

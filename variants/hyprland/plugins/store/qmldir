@@ -1,1 +1,3 @@
 LiveTask 1.0 LiveTask.qml
+LiveView 1.0 LiveView.qml
+singleton LiveRuns 1.0 LiveRuns.qml

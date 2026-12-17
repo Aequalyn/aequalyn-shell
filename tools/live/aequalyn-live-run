@@ -1,0 +1,109 @@
+#!/bin/bash
+# aequalyn-live-run -- a command of the desktop's live panel (an install, a build, an
+# update), run apart from the shell that shows it.
+#
+#   run ID SHARE TITLE COMMAND   start it and follow it (see attach)
+#   attach ID                    print what it printed (the last of it) and what follows; lines
+#                                on stdin go to the command; exits as the command did
+#   stop ID                      end it
+#   list                         the runs nobody has seen the end of: ID, title and command, by tabs
+#   forget ID                    remove what is kept of a finished one
+#
+# It has a session and a pseudo-terminal (util-linux `script`) of its own, so the shell may be
+# restarted, by the update itself or by the watchdog, without ending it: the new shell
+# attaches again. It also has a memory limit of its own (SHARE), so a large build that runs out
+# of memory ends itself, not the desktop:
+#   low | auto | high   a quarter, a half, three quarters of the memory      none  no limit
+# Exit 137 with the line "aequalyn-live-run: out of memory" means it reached that limit.
+set -u
+base="${XDG_CACHE_HOME:-$HOME/.cache}/aequalyn/live"
+verb=${1:-}; id=${2:-}
+[[ $verb == list || $id =~ ^[A-Za-z0-9._-]+$ ]] || { echo "aequalyn-live-run: run|attach|stop|forget ID, or list" >&2; exit 2; }
+dir="$base/$id"
+
+share_mb() {
+    local total pct
+    total=$(awk '/^MemTotal/{print int($2/1024)}' /proc/meminfo)
+    case $1 in low) pct=25 ;; high) pct=75 ;; none) echo 0; return ;; *) pct=50 ;; esac
+    local mb=$((total * pct / 100))
+    echo $((mb < 1024 ? 1024 : mb))
+}
+
+case $verb in
+run)
+    share=${3:-auto}; title=${4:-}; command=${5:-}
+    [[ -n $command ]] || exit 2
+    mkdir -p "$base" && chmod 700 "$base"
+    # what finished long ago and was never looked at goes
+    find "$base" -mindepth 1 -maxdepth 1 -type d -mmin +1440 -exec sh -c '[ -e "$1/exit" ] && rm -rf "$1"' _ {} \; 2>/dev/null
+    rm -rf "$dir"; mkdir -p "$dir" || exit 1
+    mkfifo -m 600 "$dir/in" || exit 1
+    : > "$dir/log"
+    printf '%s' "$title" | tr '\t\n' '  ' > "$dir/title"
+    printf '%s' "$command" > "$dir/command"
+    setsid -f bash "$0" _body "$id" "$share" < /dev/null > /dev/null 2>&1
+    for _ in {1..100}; do [[ -s $dir/pid ]] && break; sleep 0.02; done
+    exec bash "$0" attach "$id"
+    ;;
+_body)
+    echo $$ > "$dir/pid"
+    exec 3<> "$dir/in"               # held open, so the command never reads an end of input
+    mb=$(share_mb "${3:-auto}"); box=()
+    if ((mb > 0)) && systemd-run --user --scope -q true 2>/dev/null; then
+        box=(systemd-run --user --scope -q --collect -p "MemoryHigh=$((mb * 9 / 10))M" -p "MemoryMax=${mb}M"
+             -p "MemorySwapMax=${mb}M" -p OOMPolicy=continue -p CPUWeight=40 -p IOWeight=40 --)
+    fi
+    # inside the limit: the command in a terminal of its own, then whether the limit ended any of it
+    "${box[@]}" bash -c '
+        script -qefc "$1" /dev/null; code=$?
+        if [[ $2 == boxed ]]; then
+            group=$(sed -n "s/^0:://p" /proc/self/cgroup)
+            if [[ $code -ne 0 ]] && grep -qE "^oom_kill [1-9]" "/sys/fs/cgroup$group/memory.events" 2>/dev/null; then
+                printf "\naequalyn-live-run: out of memory\n"; code=137
+            fi
+        fi
+        exit $code' _ "$(cat "$dir/command")" "$([[ ${#box[@]} -gt 0 ]] && echo boxed)" <&3 >> "$dir/log" 2>&1 &
+    echo $! > "$dir/job"
+    wait $!
+    echo $? > "$dir/exit.new"; mv "$dir/exit.new" "$dir/exit"
+    ;;
+attach)
+    [[ -d $dir ]] || exit 127
+    exec 4<&0
+    pid=$(cat "$dir/pid" 2>/dev/null || echo 0)
+    if [[ ! -e $dir/exit ]] && kill -0 "$pid" 2>/dev/null; then
+        cat <&4 > "$dir/in" &
+        writer=$!
+        trap 'kill $writer $reader 2>/dev/null' EXIT
+        tail -c 200000 -s 0.2 -f --pid="$pid" "$dir/log" &
+        reader=$!
+        trap 'exit 143' TERM INT HUP
+        wait $reader
+        # it still runs: whoever was reading is gone (the shell restarts), and it is found again
+        [[ ! -e $dir/exit ]] && kill -0 "$pid" 2>/dev/null && exit 143
+    else
+        tail -c 200000 "$dir/log"
+    fi
+    code=$(cat "$dir/exit" 2>/dev/null || echo 143)     # no exit code: it was ended from outside
+    rm -rf "$dir"
+    exit "$code"
+    ;;
+stop)
+    # what runs in its terminal first, then the rest of its session
+    job=$(cat "$dir/job" 2>/dev/null) || exit 0
+    tree() { local c; for c in $(cat "/proc/$1/task/$1/children" 2>/dev/null); do tree "$c"; done; echo "$1"; }
+    # shellcheck disable=SC2046
+    kill -TERM $(tree "$job") 2>/dev/null
+    exit 0
+    ;;
+forget) rm -rf "$dir" ;;
+list)
+    for d in "$base"/*/; do
+        [[ -f ${d}command ]] || continue
+        # ended from outside (a reboot), with nothing to tell
+        if [[ ! -e ${d}exit ]] && ! kill -0 "$(cat "${d}pid" 2>/dev/null || echo 0)" 2>/dev/null; then rm -rf "$d"; continue; fi
+        printf '%s\t%s\t%s\n' "$(basename "$d")" "$(cat "${d}title")" "$(tr '\n\t' '  ' < "${d}command")"
+    done
+    ;;
+*) exit 2 ;;
+esac
