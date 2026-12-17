@@ -404,11 +404,11 @@ Scope {
   property var missingSince: ({})
   property int goneAfter: 20000
   function pruneUninstalled() {
-    const list = DesktopEntries.applications.values;
+    const list = AppEntries.apps;
     if (!list || list.length < 5 || docks.length === 0) return;
     const now = Date.now(), since = {}, gone = [];
     for (const d of docks) for (const id of d.apps) {
-      if (DesktopEntries.byId(id)) continue;
+      if (AppEntries.byId(id)) continue;
       since[id] = missingSince[id] || now;
       if (now - since[id] >= goneAfter && gone.indexOf(id) < 0) gone.push(id);
     }

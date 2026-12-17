@@ -7,6 +7,7 @@ import  "../../style/Style.js" as Style
 import "root:/settings"
 import  "../../style/Paint.js" as Paint
 import "DockFit.js" as DockFit
+import "root:/settings/AppList.js" as AppList
 import "root:/i18n"
 
 PanelWindow {
@@ -26,10 +27,11 @@ PanelWindow {
     const pinnedSet = new Set(pinned.map(norm));
     const out = pinned.slice();
     if (!win.primary || AequalynSettings.dockUnpinned !== "primary") return out;
+    AppEntries.rev;
     try {
       for (const t of ToplevelManager.toplevels.values) {
         if (!t || !t.appId) continue;
-        const e = DesktopEntries.heuristicLookup(t.appId);
+        const e = AppEntries.lookup(t.appId);
         if (!e || !e.id || e.noDisplay) continue;
         const key = norm(e.id);
         if (pinnedSet.has(key)) continue;
@@ -207,11 +209,13 @@ PanelWindow {
     const id = raw.replace(/\.desktop$/, "");
     const last = id.split(".").pop();
     const sc = (e.startupClass || "").toLowerCase();
+    const also = AppList.aliases(id);
     return ToplevelManager.toplevels.values.filter(t => {
       const a = (t.appId || "").toLowerCase();
       if (!a) return false;
       if (a === raw || a === id || a === sc) return true;
       if (last && last !== id && a === last) return true;
+      if (also.indexOf(a) >= 0) return true;   // a snap
       return false;
     });
   }
@@ -228,7 +232,7 @@ PanelWindow {
   readonly property bool anyUrgent: {
     if (cfg.attention === "off") return false;
     for (let k = 0; k < shownApps.length; k++) {
-      const ws = windowsOf((DesktopEntries.applications.values, DesktopEntries.byId(shownApps[k])));
+      const ws = windowsOf((AppEntries.rev, AppEntries.byId(shownApps[k])));
       for (let j = 0; j < ws.length; j++) if (isUrgent(ws[j])) return true;
     }
     return false;
@@ -421,8 +425,8 @@ PanelWindow {
           id: slot
           required property string modelData
           required property int index
-          // reading .values re-runs this when quickshell rescans entries, so it never goes stale
-          readonly property var entry: { DesktopEntries.applications.values; return DesktopEntries.byId(modelData); }
+          // reading rev re-runs this when the apps change, so it never goes stale
+          readonly property var entry: { AppEntries.rev; return AppEntries.byId(modelData); }
           readonly property var wins: win.windowsOf(entry)
           readonly property color tone: win.toneFor(entry)
           readonly property bool attention: win.cfg.attention !== "off" && wins.some(t => win.isUrgent(t))
@@ -807,10 +811,8 @@ PanelWindow {
   PopupWindow {
     id: addPop
     grabFocus: true
-    readonly property var choices: DesktopEntries.applications.values
-      .filter(e => !e.noDisplay && win.shownApps.indexOf(e.id) < 0
-        && e.name.toLowerCase().indexOf(search.text.toLowerCase()) >= 0)
-      .sort((a, b) => a.name.localeCompare(b.name))
+    readonly property var choices: win.addOpen
+      ? AppList.find(AppEntries.apps, search.text).filter(e => win.shownApps.indexOf(e.id) < 0) : []
     visible: win.addOpen
     anchor.item: addBtn
     anchor.edges: win.popEdge

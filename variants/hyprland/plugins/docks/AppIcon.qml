@@ -1,6 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Widgets
+import "root:/settings"
 
 // An app's icon, found the way the dock finds it: the desktop entry's icon name in the
 // active theme, then image files outside the theme (pixmaps, hicolor, AdwaitaLegacy), then
@@ -24,11 +25,32 @@ Item {
   property int iconTick: 0
   property int iconCandidateIndex: 0
 
+  // What the name resolves to straight away: a path the entry gives, the icon theme, or
+  // where an earlier search found it. Nearly every icon ends here; the long search below
+  // is only made for the rest, and once per name (AppEntries.icons).
+  readonly property string memoKey: "i" + iconName + "|" + (entry ? entry.id || "" : "")
+  readonly property string quickSrc: {
+    root.iconTick; AppEntries.rev;
+    const known = AppEntries.icons[memoKey];
+    if (known !== undefined) return known;
+    if (iconName === "") return "";
+    if (iconName.startsWith("/")) return "file://" + iconName;
+    if (/\.(png|svg|xpm|jpg|jpeg|webp)$/i.test(iconName)) return "";
+    return String(Quickshell.iconPath(iconName, true) || "");
+  }
+  property bool searching: quickSrc === ""
+  onQuickSrcChanged: searching = quickSrc === ""
+  function remember(src) {
+    if (AppEntries.icons[memoKey] === src) return;
+    AppEntries.icons[memoKey] = src;   // in place: the rows already drawn need no new look
+  }
+
   // Try desktop-entry icon names, then image files shipped outside the icon theme.
   // Some entries use a filename such as "tlauncher.png" even when that file is
   // installed directly in /usr/share/icons rather than in a theme directory.
   readonly property var iconCandidates: {
     root.iconTick;
+    if (!root.searching) return [];
     const cands = [];
     const add = (value) => {
       const s = String(value || "").trim();
@@ -123,20 +145,24 @@ Item {
     iconCandidatesKey = key;
     iconCandidateIndex = 0;
   }
-  readonly property string iconSrc: iconCandidateIndex < iconCandidates.length
-    ? iconCandidates[iconCandidateIndex] : ""
+  readonly property string iconSrc: !searching ? quickSrc
+    : iconCandidateIndex < iconCandidates.length ? iconCandidates[iconCandidateIndex] : ""
   // A missing local file fails synchronously, so stepping to the next candidate inside the
   // status handler re-enters the iconSrc binding; Qt breaks that loop and leaves the slot on
   // a failed candidate, showing the letter tile. Step on the next event loop turn instead.
   function nextIcon() {
-    if (img.status === Image.Error && iconCandidateIndex < iconCandidates.length - 1)
-      iconCandidateIndex++;
+    if (img.status !== Image.Error) return;
+    if (!searching) searching = true;
+    else if (iconCandidateIndex < iconCandidates.length - 1) iconCandidateIndex++;
   }
-  // icon theme can change (theme switch, app install), so retry every few seconds while nothing resolves
+  // the icon theme can change (theme switch, app install), so look again while nothing
+  // resolves: after 3 seconds, then ever less often, as some apps simply have no icon
+  property int retries: 0
   Timer {
-    interval: 3000; repeat: true
-    running: root.iconSrc === "" || img.status === Image.Error
+    interval: 3000 * Math.pow(2, Math.min(root.retries, 7)); repeat: true
+    running: root.visible && (root.iconSrc === "" || img.status === Image.Error)
     onTriggered: {
+      root.retries++;
       root.iconTick++;
       if (root.iconCandidateIndex === 0) Qt.callLater(root.nextIcon);
       else root.iconCandidateIndex = 0;
@@ -149,6 +175,9 @@ Item {
     implicitSize: root.size
     visible: !root.missing
     source: root.iconSrc
-    onStatusChanged: if (status === Image.Error) Qt.callLater(root.nextIcon)
+    onStatusChanged: {
+      if (status === Image.Error) Qt.callLater(root.nextIcon);
+      else if (status === Image.Ready && root.searching) root.remember(root.iconSrc);
+    }
   }
 }

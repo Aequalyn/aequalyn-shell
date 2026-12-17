@@ -12,6 +12,7 @@ import "root:/plugins/docks"
 import "root:/plugins/kit"
 import "root:/style/backdrop"
 import "root:/settings"
+import "root:/settings/AppList.js" as AppList
 import "root:/i18n"
 
 Scope {
@@ -31,6 +32,7 @@ Scope {
     function toggle(): void {
       root.open = !root.open
       if (root.open) {
+        AppEntries.scan()
         if (!cliPrograms.length) cliScan.running = true
         aiToolScan.running = true
         root.activeCategory = "All"
@@ -96,65 +98,37 @@ Scope {
     return "Applications";
   }
 
-  function allEntries() {
-    const seen = new Set();
-    const apps = [...DesktopEntries.applications.values].filter(e => {
-      const key = String(e.name || e.id || "").trim().toLowerCase();
-      if (!key || seen.has(key)) return false;
-      seen.add(key);
-      return true;
-    });
-    const present = new Set(apps.map(e => String(e.name || "").toLowerCase()));
+  // the apps and the command-line programs, each with its category: worked out once when
+  // either changes, not on every key press
+  readonly property var entries: {
+    const own = r => Object.assign({}, r, { category: root.categoryFor(r) });
+    const apps = AppEntries.apps.map(own);
+    if (!cliPrograms.length) return apps;
+    const present = new Set(apps.map(e => e.low));
+    const cli = [];
     for (const name of cliPrograms) {
       if (present.has(name.toLowerCase())) continue;
-      apps.push({ id: "cli-" + name, name,
+      cli.push(own(AppList.index({ id: "cli-" + name, name,
         genericName: name === root.defaultAiCommand ? "Default AI tool" : "Command line program",
         isDefaultAiTool: name === root.defaultAiCommand,
-        isCli: true, icon: "utilities-terminal" });
+        isCli: true, icon: "utilities-terminal" })));
     }
-    return apps;
+    return AppList.sort(apps.concat(cli));
   }
-
-  function categoriesFor(entries) {
-    return ["All", ...[...new Set(entries.map(categoryFor))].sort((a, b) => a.localeCompare(b))];
-  }
+  readonly property var categories: ["All", ...[...new Set(root.entries.map(e => e.category))].sort((a, b) => a.localeCompare(b))]
 
   function stepCategory(delta) {
-    const categories = root.categoriesFor(root.allEntries());
+    const categories = root.categories;
     if (!categories.length) return;
     const current = Math.max(0, categories.indexOf(root.activeCategory));
     root.activeCategory = categories[(current + delta + categories.length) % categories.length];
     root.selectedIndex = -1;
   }
 
-  // 1 for a command-line program (a terminal app), 0 for the rest: they always list last
-  function cliRank(d) { return (d.isCli === true || d.runInTerminal === true) ? 1 : 0; }
-
   // A plain array model is intentional here. ScriptModel reorders rows as the
   // query changes; Qt 6.12's DelegateModel can crash while applying those moves.
-  readonly property var filteredApps: {
-    const all = root.allEntries();
-    const q = searchInput.text.trim().toLowerCase();
-    const categoryItems = root.activeCategory === "All" ? all : all.filter(d => root.categoryFor(d) === root.activeCategory);
-    if (q === "") return categoryItems.sort((a, b) => root.cliRank(a) - root.cliRank(b) || a.name.localeCompare(b.name));
-    return categoryItems.filter(d =>
-      (d.name && d.name.toLowerCase().includes(q)) ||
-      (d.genericName && d.genericName.toLowerCase().includes(q)) ||
-      (d.keywords && d.keywords.some(k => k.toLowerCase().includes(q))) ||
-      (d.categories && d.categories.some(c => c.toLowerCase().includes(q)))
-    ).sort((a, b) => {
-      // command-line programs after the apps, whatever matches better
-      const cli = root.cliRank(a) - root.cliRank(b);
-      if (cli !== 0) return cli;
-      const an = a.name.toLowerCase();
-      const bn = b.name.toLowerCase();
-      const aStarts = an.startsWith(q);
-      const bStarts = bn.startsWith(q);
-      if (aStarts && !bStarts) return -1;
-      if (!aStarts && bStarts) return 1;
-      return an.localeCompare(bn);
-    });
-  }
+  readonly property var filteredApps: AppList.find(
+    root.activeCategory === "All" ? root.entries : root.entries.filter(d => d.category === root.activeCategory), searchInput.text)
 
   function launchApp(entry) {
     if (entry.isCli) Quickshell.execDetached(["sh", "-c", "if command -v xdg-terminal-exec >/dev/null 2>&1; then exec xdg-terminal-exec " + entry.name + "; elif command -v kitty >/dev/null 2>&1; then exec kitty -e " + entry.name + "; elif command -v foot >/dev/null 2>&1; then exec foot " + entry.name + "; elif command -v alacritty >/dev/null 2>&1; then exec alacritty -e " + entry.name + "; elif command -v ghostty >/dev/null 2>&1; then exec ghostty -e " + entry.name + "; fi"]);
@@ -322,7 +296,7 @@ Scope {
           Layout.fillWidth: true
           theme: root.theme
           font: root.font
-          options: root.categoriesFor(root.allEntries())
+          options: root.categories
           current: root.activeCategory
           onChosen: key => {
             root.activeCategory = key
