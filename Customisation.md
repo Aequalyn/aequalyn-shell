@@ -1597,6 +1597,7 @@ The keys themselves are on their own page."*
 | **Keyboard layout** | `kbLayout`: `us` English (US), `gb` English (UK), `ro` Romanian, `de` German, `fr` French | `us` | System keyboard layout |
 | **Natural scrolling on the touchpad** | `naturalScroll` boolean | `true` | Sub "The page moves the way your fingers do, like on a phone." |
 | **Tap to click on the touchpad** | `tapToClick` boolean | `true` | Sub "Tap with one finger to click, with two fingers to right-click." |
+| **Two-finger click on the touchpad** | `clickfingerBehavior` boolean | `false` | Sub "Press with two fingers anywhere for a right-click, three for a middle-click." Off keeps the corner-button areas: press the bottom-right corner for a right-click. |
 
 **H only:** extra row **Keyboard shortcuts** — sub "Every key Hyprland uses, changed by
 pressing your own. Super + Alt + K.", action **Open** navigates to Keybinds. **N** and

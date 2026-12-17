@@ -128,6 +128,7 @@ var entries = [
     {"page": "input", "title": "Keyboard layout", "kind": "choice", "setting": "kbLayout", "options": [{"key": "us", "label": "English (US)"}, {"key": "gb", "label": "English (UK)"}, {"key": "ro", "label": "Romanian"}, {"key": "de", "label": "German"}, {"key": "fr", "label": "French"}]},
     {"page": "input", "title": "Natural scrolling on the touchpad", "kind": "toggle", "sub": "The page moves the way your fingers do, like on a phone.", "setting": "naturalScroll"},
     {"page": "input", "title": "Tap to click on the touchpad", "kind": "toggle", "sub": "Tap with one finger to click, with two fingers to right-click.", "setting": "tapToClick"},
+    {"page": "input", "title": "Two-finger click on the touchpad", "kind": "toggle", "sub": "Press with two fingers anywhere for a right-click, three for a middle-click.", "setting": "clickfingerBehavior"},
     {"page": "keybinds", "title": "The KDL files", "kind": "group", "sub": "Generated keys live in keys.kdl; aequalyn-niri-binds keeps your own in user-keys.kdl."},
     {"page": "keybinds", "title": "Open the niri config folder", "kind": "row", "group": "The KDL files"},
     {"page": "keybinds", "title": "Apply the keys now", "kind": "row", "sub": "Reload niri after editing user-keys.kdl.", "group": "The KDL files"},

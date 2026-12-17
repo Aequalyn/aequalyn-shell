@@ -124,6 +124,7 @@ var entries = [
     {"page": "input", "title": "Keyboard layout", "kind": "choice", "setting": "kbLayout", "options": [{"key": "us", "label": "English (US)"}, {"key": "gb", "label": "English (UK)"}, {"key": "ro", "label": "Romanian"}, {"key": "de", "label": "German"}, {"key": "fr", "label": "French"}]},
     {"page": "input", "title": "Natural scrolling on the touchpad", "kind": "toggle", "sub": "The page moves the way your fingers do, like on a phone.", "setting": "naturalScroll"},
     {"page": "input", "title": "Tap to click on the touchpad", "kind": "toggle", "sub": "Tap with one finger to click, with two fingers to right-click.", "setting": "tapToClick"},
+    {"page": "input", "title": "Two-finger click on the touchpad", "kind": "toggle", "sub": "Press with two fingers anywhere for a right-click, three for a middle-click.", "setting": "clickfingerBehavior"},
     {"page": "keybinds", "title": "Edit this shortcut", "kind": "group", "sub": "Keys may be written labwc-style (W-A-k) or in words (Super + Alt + K)."},
     {"page": "keybinds", "title": "Save", "kind": "button", "group": "Edit this shortcut"},
     {"page": "keybinds", "title": "Reset to default", "kind": "button", "group": "Edit this shortcut"},

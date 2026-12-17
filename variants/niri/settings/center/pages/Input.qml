@@ -31,4 +31,9 @@ CcPage {
         title: "Tap to click on the touchpad"
         sub: "Tap with one finger to click, with two fingers to right-click."
     }
+    CcToggle {
+        setting: "clickfingerBehavior"
+        title: "Two-finger click on the touchpad"
+        sub: "Press with two fingers anywhere for a right-click, three for a middle-click."
+    }
 }
