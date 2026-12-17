@@ -206,12 +206,11 @@ Scope {
     // browsing, so it previews nothing, and you're put back on your item once the list settles.
     property string currentKey: ""
     property bool settling: false
-    Timer { id: previewTimer; interval: 140; onTriggered: root.preview() }
     onCurrentIndexChanged: {
         if (settling) return;
         const it = items[currentIndex];
         currentKey = it ? it.key : "";
-        previewTimer.restart();
+        preview();
     }
     onItemsChanged: {
         if (currentIndex >= items.length) currentIndex = Math.max(0, items.length - 1);
