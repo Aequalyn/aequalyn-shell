@@ -267,6 +267,15 @@ Scope {
     shown = n;
   }
 
+  // index -> how thick that dock is drawn, thinner than its setting when its icons had to
+  // shrink (see DockWindow); the space it holds follows
+  property var drawn: ({})
+  function setThick(i, v) {
+    if (drawn[i] === v) return;
+    drawn = Object.assign({}, drawn, { [i]: v });
+  }
+  function drawnThick(i) { return drawn[i] > 0 ? drawn[i] : dockThick(docks[i]); }
+
   // a visible dock holds its space. with auto-hide it gives it back while hidden,
   // the setting itself doesn't change
   function reserving(i) {
@@ -280,7 +289,7 @@ Scope {
     for (let i = 0; i < docks.length; i++) {
       const d = docks[i];
       if (d.edge === edge && monOf(d) === mon && reserving(i))
-        zone = Math.max(zone, dockThick(d) + marginOf(edge));
+        zone = Math.max(zone, drawnThick(i) + marginOf(edge));
     }
     return zone;
   }
@@ -292,7 +301,7 @@ Scope {
     for (let i = 0; i < docks.length; i++) {
       const d = docks[i];
       if (d.edge === edge && monOf(d) === mon && (!d.autohide || shown[i] === true))
-        span = Math.max(span, barOffset(mon, edge) + dockThick(d) + marginOf(edge));
+        span = Math.max(span, barOffset(mon, edge) + drawnThick(i) + marginOf(edge));
     }
     return span;
   }

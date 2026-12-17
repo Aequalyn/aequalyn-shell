@@ -7,6 +7,7 @@ import  "../../style/Effects.js" as Fx
 import  "../../style/Style.js" as Style
 import "root:/settings"
 import  "../../style/Paint.js" as Paint
+import "DockFit.js" as DockFit
 import "root:/i18n"
 
 PanelWindow {
@@ -64,17 +65,23 @@ PanelWindow {
   readonly property bool hz: cfg.edge === "top" || cfg.edge === "bottom"
   // popup edges: the accent when the dock's line is in the accent, else a plain line
   function edgeColor(base) { return cfg.border === "accent" ? Qt.alpha(pal.ac, 0.8) : Qt.alpha(pal.fg, base) }
-  readonly property int pad: 8
-  readonly property int cell: cfg.size + 12
-  readonly property int step: cell + 6
-  readonly property int thick: cell + pad * 2
+  // the size the settings ask for, or the biggest one that keeps every icon inside the dock:
+  // a bigger desktop scale or more open apps than there is room for shrink them (DockFit.js)
+  readonly property var fit: DockFit.fit(cfg.size, shownApps.length + 1, svc.slotLen(svc.docks, idx),
+                                         (thick, pad) => Style.endRoom(cfg, thick, pad))
+  readonly property int pad: fit.pad
+  readonly property int gap: fit.gap
+  readonly property int cell: fit.cell
+  readonly property int step: cell + gap
+  readonly property int thick: fit.thick
+  onThickChanged: svc.setThick(idx, thick)
   // the icons can be bigger or smaller than the dock's size, but never past its outline:
   // at most the slot they sit in, a pixel short on each side
-  readonly property int iconPx: Math.max(6, Math.min(cell - 2, Math.round(cfg.size * cfg.iconScale / 100)))
+  readonly property int iconPx: DockFit.icon(fit, cfg.iconScale, cfg.ends, cfg.radius)
   // pointed or curled ends reach in: the icons start this much further along
-  readonly property int endRoom: svc.endRoom(cfg)
+  readonly property int endRoom: Style.endRoom(cfg, thick, pad)
   readonly property int padAlong: pad + endRoom
-  readonly property int along: (shownApps.length + 1) * step - 6 + padAlong * 2
+  readonly property int along: DockFit.length(fit, shownApps.length + 1, endRoom)
   // room past the dock's inner side for its shadow, glow and ornaments
   readonly property int glow: Style.marginFor(cfg)
 
@@ -157,8 +164,8 @@ PanelWindow {
 
   // tell the service if we're on screen (auto-hide docks only reserve while visible)
   onOpenChanged: { svc.setShown(idx, open); animateHide(); }
-  onCfgChanged: svc.setShown(idx, open)
-  Component.onCompleted: { hideT = open ? 0 : 1; svc.setShown(idx, open); }
+  onCfgChanged: { svc.setShown(idx, open); svc.setThick(idx, thick); }
+  Component.onCompleted: { hideT = open ? 0 : 1; svc.setShown(idx, open); svc.setThick(idx, thick); }
   Component.onDestruction: svc.setShown(idx, false)
 
   anchors {
@@ -407,7 +414,7 @@ PanelWindow {
     Grid {
       id: grid
       columns: win.hz ? 1000 : 1
-      spacing: 6
+      spacing: win.gap
       function place(free) {
         return win.cfg.align === "start" ? win.padAlong : win.cfg.align === "end" ? free - win.padAlong : free / 2;
       }
@@ -630,7 +637,7 @@ PanelWindow {
           anchors.centerIn: parent
           text: Tr.maybe(win.full ? "⋯" : "+")
           color: win.pal.fg
-          font.pixelSize: win.cfg.size * 0.6
+          font.pixelSize: win.fit.size * 0.6
         }
         MouseArea {
           id: addMa
