@@ -172,7 +172,7 @@ line, and counted as a failure like any other fault (three in ten minutes
 turns the plugin off). The gate's own sudo is a child of the supervisor,
 never of a unit, so it is never mistaken for a bypass. There are no
 excused callers: the first-party flows (the browser colour policy, the
-SDDM lock screen, the theme pack's install, the Store's Arch packages)
+SDDM login screen, the Store's Arch packages)
 ride the same gate -- their actions are declared on their built-in's line
 in `Plugins.js` (`settings`, `store`), their commands pinned to the
 root-owned copies in `/usr/local/bin`, and their scripts stage what

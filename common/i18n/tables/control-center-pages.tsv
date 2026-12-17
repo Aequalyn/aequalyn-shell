@@ -211,7 +211,6 @@ Inactive border.	Marginea inactivă.	Inactieve rand.	Bordure inactive.	Borde ina
 Inactive colour	Culoarea inactivă	Inactieve kleur	Couleur inactive	Color inactivo
 Inactive opacity	Opacitatea inactivă	Dekking van inactieve vensters	Opacité inactive	Opacidad inactiva
 Inactive title text.	Textul titlului inactiv.	Tekst van de inactieve titel.	Texte du titre inactif.	Texto del título inactivo.
-Install login screens	Instalează ecrane de autentificare	Inlogschermen installeren	Installer des écrans de connexion	Instalar pantallas de inicio de sesión
 Installed SDDM themes	Teme SDDM instalate	Geïnstalleerde SDDM-thema's	Thèmes SDDM installés	Temas SDDM instalados
 Instant uses the blur strength of see-through windows (Windows tab).	Instant folosește intensitatea estompării ferestrelor transparente (fila Ferestre).	Direct gebruikt de vervagingssterkte van doorzichtige vensters (tabblad Vensters).	Instantané utilise l'intensité du flou des fenêtres transparentes (onglet Fenêtres).	Instantáneo usa la intensidad de desenfoque de las ventanas transparentes (pestaña Ventanas).
 It hides its name	Își ascunde numele	Het verbergt zijn naam	Il masque son nom	Oculta su nombre
@@ -337,7 +336,6 @@ Open the folder	Deschide dosarul	De map openen	Ouvrir le dossier	Abrir la carpet
 Open the labwc config folder	Deschide dosarul de configurare labwc	De configuratiemap van labwc openen	Ouvrir le dossier de configuration de labwc	Abrir la carpeta de configuración de labwc
 Open the niri config folder	Deschide dosarul de configurare niri	De configuratiemap van niri openen	Ouvrir le dossier de configuration de niri	Abrir la carpeta de configuración de niri
 Open the themes folder	Deschide dosarul de teme	De themamap openen	Ouvrir le dossier des thèmes	Abrir la carpeta de temas
-Optional SDDM login themes (~400 MB download).	Teme SDDM opționale pentru autentificare (~400 MB de descărcat).	Optionele SDDM-inlogthema's (~400 MB downloaden).	Thèmes de connexion SDDM facultatifs (~400 Mo à télécharger).	Temas de inicio de sesión SDDM opcionales (~400 MB de descarga).
 Other windows	Alte ferestre	Andere vensters	Autres fenêtres	Otras ventanas
 Others see this computer while you look for devices.	Ceilalți văd acest calculator cât timp cauți dispozitive.	Anderen zien deze computer zolang je apparaten zoekt.	Les autres voient cet ordinateur pendant que vous cherchez des appareils.	Los demás ven este equipo mientras buscas dispositivos.
 PEAP	PEAP	PEAP	PEAP	PEAP
@@ -397,7 +395,6 @@ Rounded corners	Colțuri rotunjite	Afgeronde hoeken	Coins arrondis	Esquinas redo
 Run speed test	Rulează testul de viteză	Snelheidstest uitvoeren	Lancer le test de vitesse	Ejecutar prueba de velocidad
 Running from a snapshot	Rulează dintr-un snapshot	Draait vanaf een snapshot	Lancé depuis un instantané	Ejecutándose desde una instantánea
 SDDM autologin	Autentificare automată SDDM	Automatisch inloggen met SDDM	Connexion automatique SDDM	Inicio de sesión automático de SDDM
-SDDM theme pack installed.	Pachetul de teme SDDM e instalat.	SDDM-themapakket geïnstalleerd.	Pack de thèmes SDDM installé.	Paquete de temas SDDM instalado.
 Same font for UI and mono	Același font pentru interfață și mono	Hetzelfde lettertype voor interface en mono	Même police pour l'interface et la chasse fixe	Misma fuente para la interfaz y la monoespaciada
 Saturation	Saturație	Verzadiging	Saturation	Saturación
 Save	Salvează	Bewaren	Enregistrer	Guardar

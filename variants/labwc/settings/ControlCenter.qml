@@ -48,12 +48,8 @@ Scope {
     }
     onPanelVisibleChanged: if (!root.panelVisible) root.warm = false
 
-    // Lock Screens page is only shown when the user opted into the (optional)
-    // SDDM theme pack during install/update. The marker is created by
-    // aequalyn-sddm / the installer when themes are actually installed.
-    readonly property bool lockscreensInstalled: AequalynSettings.lockscreensInstalled
-    readonly property var filteredOrder: root.lockscreensInstalled ? Pages.order : Pages.order.filter(p => p !== "lockscreens")
-    // the categories as shown (Login screen only when its themes are installed), and the one the page is in
+    readonly property var filteredOrder: Pages.order
+    // the categories as shown, and the one the page is in
     // The pages list is as wide as the longest page name in any of the five languages, so
     // it is the same in every category and every language (never under 214), and a name
     // keeps its size and is never cut.
@@ -196,7 +192,7 @@ Scope {
         root.panelVisible = true;
     }
     function pageItem(name) {
-        // the loaders follow filteredOrder (Login screen may be left out): look it up there
+        // the loaders follow filteredOrder: look it up there
         const i = root.filteredOrder.indexOf(name);
         const l = i >= 0 ? pageLoaders.itemAt(i) : null;
         return l && l.status === Loader.Ready ? l.item : null;
