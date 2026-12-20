@@ -18,7 +18,7 @@ CcPage {
     readonly property var _defaultItems: [
         {"label":"Terminal","command":"kitty","separator":false},
         {"label":"Files","command":"nautilus --new-window","separator":false},
-        {"label":"Browser","command":"chromium","separator":false},
+        {"label":"Browser","command":"aequalyn-browser","separator":false},
         {"separator":true},
         {"label":"App launcher","command":"aequalyn-qs-ipc call launcher toggle","separator":false},
         {"label":"Control center","command":"aequalyn-qs-ipc call aequalyn settings","separator":false},

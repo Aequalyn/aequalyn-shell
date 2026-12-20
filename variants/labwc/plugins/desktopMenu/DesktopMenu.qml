@@ -26,7 +26,7 @@ Scope {
     readonly property var defaults: [
         { label: "Terminal", command: "kitty" },
         { label: "Files", command: "nautilus --new-window" },
-        { label: "Browser", command: "chromium" },
+        { label: "Browser", command: "aequalyn-browser" },
         { separator: true },
         { label: "App launcher", command: "aequalyn-qs-ipc call launcher toggle" },
         { label: "Control center", command: "aequalyn-qs-ipc call aequalyn settings" },

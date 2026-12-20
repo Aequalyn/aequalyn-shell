@@ -1197,7 +1197,7 @@ What follows is **H** and **N**, whose items differ only in **Reload Hyprland**
 - Default item list (`desktopMenuDefaults.items` is empty, so the page supplies these):
   1. Terminal — `kitty`
   2. Files — `nautilus --new-window`
-  3. Browser — `chromium`
+  3. Browser — `aequalyn-browser`
   4. — separator —
   5. App launcher — `aequalyn-qs-ipc call launcher toggle`
   6. Control center — `aequalyn-qs-ipc call aequalyn settings`
