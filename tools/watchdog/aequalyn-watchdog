@@ -1347,7 +1347,11 @@ def end_stale_shells() -> None:
 COMPOSITOR_EVERY = 0.25           # seconds between two looks
 COMPOSITOR_RATE = 5               # actions a second, at most, per plugin
 COMPOSITOR_FRESH = 3.0            # an action only this soon after the display half's last command
-COMPOSITOR_ACTIONS = ("focus", "move", "workspace", "launch")
+COMPOSITOR_ACTIONS = ("focus", "move", "workspace", "launch", "close", "launcher", "order", "place")
+# what each desktop can do: Hyprland numbers its workspaces and tiles on its own, so the
+# order of workspaces and of a workspace's windows is niri's alone
+COMPOSITOR_CAN = {"hyprland": ("focus", "move", "workspace", "launch", "close", "launcher"),
+                  "niri": COMPOSITOR_ACTIONS}
 APP_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
 
 
@@ -1384,7 +1388,9 @@ def compositor_look(runner: str) -> dict:
         for w in sorted(ws, key=lambda w: w.get("id", 0)):
             if not isinstance(w.get("id"), int) or w["id"] < 0:
                 continue          # special workspaces (the scratchpad) stay out
-            out["workspaces"].append({"id": w["id"], "name": str(w.get("name", w["id"])), "output": str(w.get("monitor", "")),
+            mon = str(w.get("monitor", ""))
+            out["workspaces"].append({"id": w["id"], "name": str(w.get("name", w["id"])), "output": mon,
+                                      "index": 1 + sum(1 for x in out["workspaces"] if x["output"] == mon),
                                       "active": w["id"] == active, "windows": int(w.get("windows", 0))})
         for c in cl:
             wsid = (c.get("workspace") or {}).get("id")
@@ -1392,25 +1398,28 @@ def compositor_look(runner: str) -> dict:
                 continue
             at, size = c.get("at") or [0, 0], c.get("size") or [0, 0]
             out["windows"].append({"id": str(c.get("address", "")), "app": str(c.get("class") or c.get("initialClass") or ""),
-                                   "title": str(c.get("title", "")), "workspace": wsid, "focused": c.get("address") == faddr,
+                                   "title": str(c.get("title", "")), "workspace": wsid, "focused": c.get("address") == faddr, "urgent": False,
                                    "floating": bool(c.get("floating")), "x": at[0], "y": at[1], "w": size[0], "h": size[1]})
         out["available"] = True
     elif runner == "niri":
+        niri_socket()
         ws, wins = _run_json(["niri", "msg", "--json", "workspaces"]), _run_json(["niri", "msg", "--json", "windows"])
         if not isinstance(ws, list) or not isinstance(wins, list):
             return out
         for w in sorted(ws, key=lambda w: (str(w.get("output", "")), w.get("idx", 0))):
             out["workspaces"].append({"id": w.get("id"), "name": str(w.get("name") or w.get("idx", "")), "output": str(w.get("output", "")),
+                                      "index": w.get("idx"),
                                       "active": bool(w.get("is_active")), "windows": sum(1 for x in wins if x.get("workspace_id") == w.get("id"))})
         for x in wins:
             lay = x.get("layout") or {}
             size = lay.get("window_size") or [0, 0]
             pos = lay.get("tile_pos_in_workspace_view") or [0, 0]
             out["windows"].append({"id": str(x.get("id")), "app": str(x.get("app_id") or ""), "title": str(x.get("title") or ""),
-                                   "workspace": x.get("workspace_id"), "focused": bool(x.get("is_focused")),
+                                   "workspace": x.get("workspace_id"), "focused": bool(x.get("is_focused")), "urgent": bool(x.get("is_urgent")),
                                    "floating": bool(x.get("is_floating")), "x": pos[0] if pos else 0, "y": pos[1] if pos else 0,
                                    "w": size[0], "h": size[1]})
         out["available"] = True
+    out["can"] = list(COMPOSITOR_CAN.get(runner, ())) if out["available"] else []
     return out
 
 
@@ -1428,19 +1437,64 @@ def desktop_apps() -> dict:
     return apps
 
 
-def compositor_act(runner: str, look: dict, req: dict) -> str:
-    """Carry out one checked request; "" when done, else why it was refused."""
+def niri_socket() -> str:
+    """niri's socket, found in the runtime folder when this daemon was started without it."""
+    path = os.environ.get("NIRI_SOCKET", "")
+    if path and Path(path).exists():
+        return path
+    run = Path(os.environ.get("XDG_RUNTIME_DIR") or f"/run/user/{os.getuid()}")
+    try:
+        found = sorted(run.glob("niri.*.sock"), key=lambda p: p.stat().st_mtime, reverse=True)
+    except OSError:
+        found = []
+    if found:
+        os.environ["NIRI_SOCKET"] = str(found[0])    # `niri msg` reads it too
+        return str(found[0])
+    return path
+
+
+def niri_request(req: dict) -> bool:
+    """One request on niri's own socket, for what `niri msg` cannot name by id."""
+    path = niri_socket()
+    if not path:
+        return False
+    try:
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as s:
+            s.settimeout(2)
+            s.connect(path)
+            s.sendall((json.dumps(req) + "\n").encode())
+            reply = s.makefile("r").readline()
+        return "Ok" in json.loads(reply or "{}")
+    except (OSError, ValueError):
+        return False
+
+
+def compositor_act(runner: str, look: dict, req: dict, open_launcher=None) -> str:
+    """Carry out one checked request; "" when done, else why it was refused.
+    open_launcher opens the shell's own app launcher (the user picks the app)."""
     action = req.get("action")
     if action not in COMPOSITOR_ACTIONS:
         return "unknown action"
+    if action not in COMPOSITOR_CAN.get(runner, ()):
+        return "this desktop has no way to do that"
     wins = {w["id"]: w for w in look.get("windows", [])}
     wss = {w["id"]: w for w in look.get("workspaces", [])}
     win = str(req.get("window", ""))
     wsid = req.get("workspace")
-    if action in ("focus", "move") and win not in wins:
+    if action in ("focus", "move", "close", "place") and win not in wins:
         return "no such window"
-    if action in ("move", "workspace", "launch") and wsid not in wss:
+    if action in ("move", "workspace", "launch", "launcher", "order") and wsid not in wss:
         return "no such workspace"
+    index = req.get("index")
+    if action in ("order", "place"):
+        if isinstance(index, bool) or not isinstance(index, int):
+            return "no such place"
+        if action == "order":
+            room = sum(1 for w in look["workspaces"] if w["output"] == wss[wsid]["output"])
+        else:
+            room = sum(1 for w in look["windows"] if w["workspace"] == wins[win]["workspace"])
+        if not 1 <= index <= room:
+            return "no such place"
     if action == "launch":
         app = str(req.get("app", ""))
         f = desktop_apps().get(app) if APP_ID_RE.fullmatch(app) else None
@@ -1455,6 +1509,8 @@ def compositor_act(runner: str, look: dict, req: dict) -> str:
         d = lambda lua: run(["hyprctl", "dispatch", lua])
         if action == "focus":
             ok = d('hl.dsp.focus({ window = "address:%s" })' % win)
+        elif action == "close":
+            ok = d('hl.dsp.window.close({ window = "address:%s" })' % win)
         elif action == "move":
             ok = d('hl.dsp.focus({ window = "address:%s" })' % win) and d('hl.dsp.window.move({ workspace = "%d" })' % wsid)
         else:
@@ -1467,6 +1523,13 @@ def compositor_act(runner: str, look: dict, req: dict) -> str:
             idx = [w["id"] for w in same].index(wsid) + 1
         if action == "focus":
             ok = run(["niri", "msg", "action", "focus-window", "--id", win])
+        elif action == "close":
+            ok = run(["niri", "msg", "action", "close-window", "--id", win])
+        elif action == "order":
+            ok = niri_request({"Action": {"MoveWorkspaceToIndex": {"index": index, "reference": {"Id": wsid}}}})
+        elif action == "place":
+            ok = (run(["niri", "msg", "action", "focus-window", "--id", win])
+                  and run(["niri", "msg", "action", "move-column-to-index", str(index)]))
         elif action == "move":
             ok = run(["niri", "msg", "action", "move-window-to-workspace", "--window-id", win, "--focus", "false", str(idx)])
         else:
@@ -1475,6 +1538,9 @@ def compositor_act(runner: str, look: dict, req: dict) -> str:
         return "this desktop has no way to do that"
     if ok and action == "launch":
         ok = run(["gio", "launch", str(f)])
+    if ok and action == "launcher":
+        time.sleep(0.2)          # the workspace first, so the app opens there
+        ok = bool(open_launcher and open_launcher())
     return "" if ok else "the desktop refused it"
 
 
@@ -1502,6 +1568,14 @@ class CompositorBroker(threading.Thread):
             if n.get("compositor"):
                 out[u.name] = n
         return out
+
+    def open_launcher(self) -> bool:
+        cmd = [QS_BIN, "ipc", "--any-display", "--path", str(CONFIG_DIR), "call", "launcher", "open"]
+        env = {k: v for k, v in os.environ.items() if k not in ("QS_CONFIG_NAME", "QS_CONFIG_PATH")}
+        try:
+            return subprocess.run(cmd, capture_output=True, timeout=4, env=env).returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            return False
 
     def folder(self, pid: str) -> Path:
         return STATE_HOME / "aequalyn" / pid / "compositor"
@@ -1556,7 +1630,7 @@ class CompositorBroker(threading.Thread):
             elif len(times) == COMPOSITOR_RATE and now - times[0] < 1.0:
                 why = "too many at once"
             else:
-                why = compositor_act(runner, look, r)
+                why = compositor_act(runner, look, r, self.open_launcher)
                 if why in ("", "the desktop refused it"):
                     times.append(now)        # what reached the desktop counts; a refusal costs it nothing
             if why:

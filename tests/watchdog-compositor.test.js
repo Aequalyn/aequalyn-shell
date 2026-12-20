@@ -113,6 +113,37 @@ calls.write_text("")
 wd.compositor_act("niri", out["niri"], {"action": "move", "window": "41", "workspace": 9})
 wd.compositor_act("niri", out["niri"], {"action": "workspace", "workspace": 9})
 out["niri_calls"] = calls.read_text().strip().splitlines()
+# the rest of what a minimap does: close, the launcher, and niri's order
+calls.write_text("")
+opened = []
+out["more"] = {
+  "close": wd.compositor_act("hyprland", look, {"action": "close", "window": "0xa1"}),
+  "h_order": wd.compositor_act("hyprland", look, {"action": "order", "workspace": 1, "index": 2}),
+  "launcher": wd.compositor_act("hyprland", look, {"action": "launcher", "workspace": 2}, lambda: opened.append(1) or True),
+  "no_launcher": wd.compositor_act("hyprland", look, {"action": "launcher", "workspace": 2}),
+}
+out["more_calls"] = calls.read_text().strip().splitlines()
+out["opened"] = len(opened)
+import socket as so, threading as th
+sock = str(Path(os.environ["XDG_RUNTIME_DIR"]) / "niri.sock")
+srv = so.socket(so.AF_UNIX, so.SOCK_STREAM); srv.bind(sock); srv.listen(1)
+got = []
+def serve():
+    c, _ = srv.accept(); got.append(json.loads(c.makefile("r").readline())); c.sendall(b'{"Ok":"Handled"}\\n'); c.close()
+t = th.Thread(target=serve); t.start()
+os.environ["NIRI_SOCKET"] = sock
+calls.write_text("")
+n = out["niri"]
+out["more"].update({
+  "n_order": wd.compositor_act("niri", n, {"action": "order", "workspace": 9, "index": 1}),
+  "n_close": wd.compositor_act("niri", n, {"action": "close", "window": "41"}),
+  "n_place": wd.compositor_act("niri", n, {"action": "place", "window": "41", "index": 1}),
+  "n_far": wd.compositor_act("niri", n, {"action": "place", "window": "41", "index": 5}),
+  "n_bad": wd.compositor_act("niri", n, {"action": "order", "workspace": 9, "index": "1"}),
+})
+t.join(3)
+out["niri_sock"] = got
+out["niri_more"] = calls.read_text().strip().splitlines()
 out["labwc"] = wd.compositor_look("labwc")
 print(json.dumps(out))
 `;
@@ -151,6 +182,20 @@ ok(o.display.includes('hyprctl dispatch hl.dsp.focus({ window = "address:0xa1" }
 ok(o.niri.available && o.niri.workspaces.length === 2 && o.niri.windows[0].app === "kitty", "niri is read too");
 ok(o.niri_calls.includes("niri msg action move-window-to-workspace --window-id 41 --focus false 2")
    && o.niri_calls.includes("niri msg action focus-workspace 2"), "and acted on, by the workspace's place on its output");
+ok(o.look.can.includes("close") && !o.look.can.includes("order") && o.niri.can.includes("order"),
+   "each desktop says what it can do");
+ok(o.look.workspaces.map(w => w.index).join() === "1,2" && o.niri.workspaces[1].index === 2 && o.look.windows[0].urgent === false,
+   "places and urgency are told");
+ok(o.more.close === "" && o.more_calls.includes('hyprctl dispatch hl.dsp.window.close({ window = "address:0xa1" })'), "close a window");
+ok(o.more.h_order === "this desktop has no way to do that", "no order on Hyprland, said plainly");
+ok(o.more.launcher === "" && o.opened === 1 && o.more_calls.includes('hyprctl dispatch hl.dsp.focus({ workspace = "2" })'),
+   "the launcher opens on the workspace");
+ok(o.more.no_launcher !== "", "no launcher to open: refused");
+ok(o.more.n_order === "" && JSON.stringify(o.niri_sock[0]) === '{"Action":{"MoveWorkspaceToIndex":{"index":1,"reference":{"Id":9}}}}',
+   "niri reorders a workspace by its id");
+ok(o.more.n_close === "" && o.niri_more.includes("niri msg action close-window --id 41"), "niri closes a window");
+ok(o.more.n_place === "" && o.niri_more.includes("niri msg action move-column-to-index 1"), "niri places a window's column");
+ok(o.more.n_far === "no such place" && o.more.n_bad === "no such place", "a place that is not there is refused");
 ok(o.labwc.available === false, "labwc cannot be read: plugins are told so, nothing is made up");
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(fails ? `compositor: ${fails} failed` : "compositor: ok");

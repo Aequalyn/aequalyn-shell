@@ -163,8 +163,10 @@ In `plugin.json` (a Store plugin):
 - **Windows and workspaces** (`"needs": { "compositor": "read" }` or `"manage"`, plus
   `"titles": true` for window titles): `KitCompositor { pluginId: "<id>" }`, in the worker
   or the display half, gives `available`, `workspaces`, `windows`, `focusedWindow`,
-  `activeWorkspaces` and `windowsOn(id)`; with `manage`, `focus(id)`, `move(id, ws)`,
-  `showWorkspace(ws)` and `launch(app, ws)`. The watchdog holds the compositor and acts
+  `activeWorkspaces`, `windowsOn(id)` and `can(action)`; with `manage`, `focus(id)`,
+  `move(id, ws)`, `close(id)`, `showWorkspace(ws)`, `launch(app, ws)`, `openLauncher(ws)`
+  (the shell's app launcher on that workspace) and, on niri, `orderWorkspace(ws, index)` and
+  `place(id, index)`. The watchdog holds the compositor and acts
   for the plugin, after checking each request: at most 5 a second, and only within 3
   seconds of the user touching the display half. Hyprland and niri; not labwc.
 - A `screen`/`key` Store plugin that is not split runs inside the shell with full

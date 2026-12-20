@@ -25,6 +25,10 @@ Scope {
   IpcHandler {
     target: "launcher"
 
+    // open it, never close it (a plugin's "open the apps here")
+    function open(): void {
+      if (!root.open) toggle()
+    }
     function toggle(): void {
       root.open = !root.open
       if (root.open) {

@@ -750,7 +750,7 @@ Scope {
         if (!(w.files || []).length) out.push(Tr.maybe("None of your files, only its own folder"));
         if (w.compositor) out.push(Tr.maybe(w.titles ? "Your workspaces and open apps, with their window titles"
                                                      : "Your workspaces and open apps (not their window titles)"));
-        if (w.compositor === "manage") out.push(Tr.maybe("To focus and move your windows, show a workspace and open your apps, when you use it"));
+        if (w.compositor === "manage") out.push(Tr.maybe("To focus, move, arrange and close your windows, show a workspace and open apps there, when you use it"));
         return out;
     }
     function askPlugin(name, installArgs, powersArgs) {

@@ -5,13 +5,16 @@
 // (~/.local/state/aequalyn/<id>/compositor/). Works in either half of a split plugin.
 //
 //   KitCompositor { id: desk; pluginId: "minimap" }
-//   Repeater { model: desk.workspaces; ... }          // { id, name, output, active, windows }
-//   desk.windowsOn(ws.id)                             // { id, app, workspace, focused, floating, x, y, w, h[, title] }
+//   Repeater { model: desk.workspaces; ... }          // { id, name, output, index, active, windows }
+//   desk.windowsOn(ws.id)                             // { id, app, workspace, focused, urgent, floating, x, y, w, h[, title] }
 //   desk.focus(win.id)  desk.move(win.id, ws.id)  desk.showWorkspace(ws.id)  desk.launch("firefox", ws.id)
+//   desk.close(win.id)  desk.openLauncher(ws.id)  desk.orderWorkspace(ws.id, 2)  desk.place(win.id, 1)
+//   desk.can("order")                                 // what this desktop does: order and place are niri's
 //
-// The four actions are carried out only for "manage", only within three seconds of a command
+// The actions are carried out only for "manage", only within three seconds of a command
 // from the plugin's display half (someone using it), at most five a second, and only on
-// windows, workspaces and installed apps that are there: anything else is refused.
+// windows, workspaces, places and installed apps that are there: anything else is refused.
+// openLauncher shows the workspace and opens Aequalyn's own app launcher: the user picks.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -28,11 +31,17 @@ Item {
     readonly property var focusedWindow: windows.find(w => w.focused) || null
     readonly property var activeWorkspaces: workspaces.filter(w => w.active)
     function windowsOn(workspaceId) { return windows.filter(w => w.workspace === workspaceId) }
+    function can(action) { return Array.isArray(state.can) && state.can.indexOf(action) >= 0 }
 
     function focus(windowId) { ask({ action: "focus", window: String(windowId) }) }
     function move(windowId, workspaceId) { ask({ action: "move", window: String(windowId), workspace: workspaceId }) }
     function showWorkspace(workspaceId) { ask({ action: "workspace", workspace: workspaceId }) }
     function launch(appId, workspaceId) { ask({ action: "launch", app: String(appId), workspace: workspaceId }) }
+    function close(windowId) { ask({ action: "close", window: String(windowId) }) }
+    function openLauncher(workspaceId) { ask({ action: "launcher", workspace: workspaceId }) }
+    // places count from 1: a workspace's place on its output, a window's column on its workspace
+    function orderWorkspace(workspaceId, index) { ask({ action: "order", workspace: workspaceId, index: Math.round(index) }) }
+    function place(windowId, index) { ask({ action: "place", window: String(windowId), index: Math.round(index) }) }
 
     property var state: ({})
     // The display half's requests go where the worker's wall cannot reach (the session's runtime

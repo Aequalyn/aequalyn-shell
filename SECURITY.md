@@ -57,8 +57,9 @@ needs privileges.
   (not walled) to only show things; one that is not split is badged Full access and
   installed only after an explicit yes. A plugin that declares `compositor` sees windows
   and workspaces through the watchdog, never the compositor's socket; with `manage` it
-  can ask to focus, move and open apps, each request checked, rate-limited and honoured
-  only right after the user used its display half. The worst it does is move windows.
+  can ask to focus, move, arrange and close windows and open apps, each request checked,
+  rate-limited and honoured only right after the user used its display half. The worst it
+  does is close a window right after you used it, the same polite close as its own × (most apps ask to save).
   The Store shows what a plugin can do, read from its code (`aequalyn-store powers`), and
   always says it runs as you before installing it; code can hide from that list.
 - IPC targets are unauthenticated locally (any local process can call

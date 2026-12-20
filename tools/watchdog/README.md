@@ -338,7 +338,9 @@ asked for). A `manage` plugin's requests come from its worker
 (`compositor/requests.json`) or its display half
 (`$XDG_RUNTIME_DIR/aequalyn/compositor/<id>.json`, out of the worker's reach). Each
 one is checked (the window or workspace is on screen, the app is an installed
-desktop file, the action is one of focus, move, workspace and launch), carried out
+desktop file, the action is one of focus, move, close, workspace, launch, launcher (the shell's
+own app launcher, through its IPC), and on niri order and place, by id over niri's
+socket), carried out
 by the supervisor only within 3 seconds of the display half being used (its stamp
 in `$XDG_RUNTIME_DIR/aequalyn/acted/`, which the worker cannot write) and at most 5
 a second; refusals are logged. labwc has no way in: `available` is false. Tested in
