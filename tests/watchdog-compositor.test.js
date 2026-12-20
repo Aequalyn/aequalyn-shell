@@ -179,6 +179,9 @@ for (const why of ["no such window", "no such workspace", "no such app", "unknow
 ok(o.burst === 5, `at most five a second (${o.burst})`);
 ok(o.replay.filter(c => c.includes("dispatch")).length === 1, "a new request after an old one runs once");
 ok(o.display.includes('hyprctl dispatch hl.dsp.focus({ window = "address:0xa1" })'), "the display half's own requests run");
+{ const at = o.display.indexOf('hyprctl dispatch hl.dsp.focus({ window = "address:0xa1" })');
+  ok(at >= 0 && o.display.slice(at + 1).includes("hyprctl -j clients"),
+     "after an action the desktop is read again, so the next request is checked against it as it is"); }
 ok(o.niri.available && o.niri.workspaces.length === 2 && o.niri.windows[0].app === "kitty", "niri is read too");
 ok(o.niri_calls.includes("niri msg action move-window-to-workspace --window-id 41 --focus false 2")
    && o.niri_calls.includes("niri msg action focus-workspace 2"), "and acted on, by the workspace's place on its output");

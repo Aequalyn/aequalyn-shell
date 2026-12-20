@@ -1633,6 +1633,10 @@ class CompositorBroker(threading.Thread):
                 why = compositor_act(runner, look, r, self.open_launcher)
                 if why in ("", "the desktop refused it"):
                     times.append(now)        # what reached the desktop counts; a refusal costs it nothing
+                if not why:
+                    # the desktop has changed: the next request is checked against it as it is now
+                    # (a window just moved is on its new workspace when it is given its place there)
+                    look = compositor_look(runner)
             if why:
                 log(f"{pid}: compositor request {r.get('action')!r} refused: {why}")
         self.seen[key] = last
