@@ -19,7 +19,8 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 
-Item {
+// A Scope, not an Item: an Item's own `focus` property would hide focus() below.
+Scope {
     id: desk
     property string pluginId: ""
     // what the watchdog wrote: false on a desktop it cannot read (labwc), or before the first look

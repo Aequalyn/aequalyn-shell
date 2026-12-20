@@ -199,6 +199,14 @@ ok(o.more.n_order === "" && JSON.stringify(o.niri_sock[0]) === '{"Action":{"Move
 ok(o.more.n_close === "" && o.niri_more.includes("niri msg action close-window --id 41"), "niri closes a window");
 ok(o.more.n_place === "" && o.niri_more.includes("niri msg action move-column-to-index 1"), "niri places a window's column");
 ok(o.more.n_far === "no such place" && o.more.n_bad === "no such place", "a place that is not there is refused");
+// the QML side: an Item's own focus/state/visible... would hide functions of the same name
+for (const v of ["hyprland", "niri", "labwc"]) {
+    const qml = fs.readFileSync(`${__dirname}/../variants/${v}/plugins/kit/KitCompositor.qml`, "utf8");
+    ok(/^Scope \{/m.test(qml) && !/^Item \{/m.test(qml), `${v}: KitCompositor is a Scope, so focus() is its own`);
+    const fns = [...qml.matchAll(/^\s*function (\w+)\(/gm)].map(m => m[1]);
+    ok(["focus", "move", "close", "launch", "place", "showWorkspace", "openLauncher", "orderWorkspace"].every(f => fns.includes(f)),
+       `${v}: every action is there`);
+}
 ok(o.labwc.available === false, "labwc cannot be read: plugins are told so, nothing is made up");
 fs.rmSync(tmp, { recursive: true, force: true });
 console.log(fails ? `compositor: ${fails} failed` : "compositor: ok");
