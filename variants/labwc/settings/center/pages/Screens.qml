@@ -78,7 +78,7 @@ CcPage {
                     Layout.bottomMargin: 8
                     spacing: 4
                     Repeater {
-                        model: [0.5, 0.75, 1.0, 1.25, 1.5, 1.8, 2.0, 2.5, 3.0]
+                        model: [0.25, 0.5, 0.75, 1.0, 1.2, 1.25, 1.33, 1.5, 1.6, 1.66, 1.8, 2.0, 2.25, 2.5, 3.0, 4.0]
                         delegate: Rectangle {
                             id: scaleBtn
                             required property real modelData
