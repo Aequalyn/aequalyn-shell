@@ -279,7 +279,7 @@ Item {
         spacing: 4
 
         Repeater {
-          model: [0.5, 0.75, 1.0, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]
+          model: [0.5, 0.75, 1.0, 1.25, 1.5, 1.8, 2.0, 2.5, 3.0]
           Rectangle {
             required property real modelData
             width: 38; height: 26; radius: 6
