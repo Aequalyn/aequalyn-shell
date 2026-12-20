@@ -43,11 +43,20 @@ Item {
         const seq = Date.now() * 1000 + (ch.sent.length % 1000)
         ch.sent = ch.sent.concat([{ seq: seq, name: String(name), args: args === undefined ? {} : args }]).slice(-32)
         commandsFile.setText(JSON.stringify({ commands: ch.sent }) + "\n")
+        // someone used the plugin: stamped where its worker's wall cannot reach (KitCompositor reads it)
+        actedFile.setText(String(Date.now()) + "\n")
     }
 
+    readonly property string runDir: (Quickshell.env("XDG_RUNTIME_DIR") || "/run/user/" + Quickshell.env("UID")) + "/aequalyn"
+    FileView {
+        id: actedFile
+        path: ch.ready && !ch.worker ? ch.runDir + "/acted/" + ch.pluginId : ""
+        atomicWrites: true
+        printErrors: false
+    }
     Process {
         id: mkdir
-        command: ["mkdir", "-p", ch.dir]
+        command: ch.worker ? ["mkdir", "-p", ch.dir] : ["mkdir", "-p", ch.dir, ch.runDir + "/acted"]
         onExited: ch.dirMade = true
     }
     Component.onCompleted: if (ch.valid) mkdir.running = true

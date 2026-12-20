@@ -55,7 +55,10 @@ needs privileges.
   to a share of the machine (its own cgroup: half a core, 256 tasks, a memory ceiling). A split key/screen
   plugin puts its work in a walled worker and keeps a display half in the shell, checked
   (not walled) to only show things; one that is not split is badged Full access and
-  installed only after an explicit yes.
+  installed only after an explicit yes. A plugin that declares `compositor` sees windows
+  and workspaces through the watchdog, never the compositor's socket; with `manage` it
+  can ask to focus, move and open apps, each request checked, rate-limited and honoured
+  only right after the user used its display half. The worst it does is move windows.
   The Store shows what a plugin can do, read from its code (`aequalyn-store powers`), and
   always says it runs as you before installing it; code can hide from that list.
 - IPC targets are unauthenticated locally (any local process can call

@@ -885,8 +885,11 @@ def store_needs(pid: str) -> dict:
         files.append((path, m.group(2) == "write"))
     # a login it acts with, read-only, by name: the one way past HOME_NEVER, said out loud by the Store
     logins = [l for l in raw.get("logins", []) if l in LOGINS] if isinstance(raw.get("logins"), list) else []
+    # the desktop's windows, through the watchdog (never the compositor's own socket): "read"
+    # sees them, "manage" may also focus and move them; titles only when asked for apart
+    comp = raw.get("compositor") if raw.get("compositor") in ("read", "manage") else ""
     return {"network": raw.get("network") is True, "notify": raw.get("notify") is True, "files": files[:16],
-            "logins": logins}
+            "logins": logins, "compositor": comp, "titles": bool(comp) and raw.get("titles") is True}
 
 
 def store_widget(pid: str) -> str:
@@ -1328,6 +1331,252 @@ def end_stale_shells() -> None:
 
 
 # ---------------------------------------------------------------- units ----
+
+# ------------------------------------------------------- the compositor ----
+# A walled plugin never gets the compositor's socket: whoever holds it can read every window's
+# title, close anything and (Hyprland) run any program, which is the wall gone. A Store plugin
+# that declares "needs": {"compositor": "read" | "manage"} gets, instead, what this broker hands
+# it through its own folder (~/.local/state/aequalyn/<id>/compositor/, the one place its wall
+# lets it write): state.json, the workspaces and windows, and, for "manage", requests.json, the
+# few things it may ask for: focus a window, move a window to a workspace, show a workspace,
+# open an installed app on a workspace. Each is checked against what is on the desktop now, at
+# most five a second, and only within three seconds of someone using the plugin: the stamp its
+# display half leaves (KitChannel, KitCompositor) in $XDG_RUNTIME_DIR/aequalyn/acted/<id>, which
+# its worker's wall hides (an empty runtime folder), so a worker cannot pretend to be used. No
+# plugin can pull the keyboard away from what someone is typing.
+COMPOSITOR_EVERY = 0.25           # seconds between two looks
+COMPOSITOR_RATE = 5               # actions a second, at most, per plugin
+COMPOSITOR_FRESH = 3.0            # an action only this soon after the display half's last command
+COMPOSITOR_ACTIONS = ("focus", "move", "workspace", "launch")
+APP_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+
+
+def _run_json(cmd: list[str]):
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=2)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if r.returncode != 0:
+        return None
+    try:
+        return json.loads(r.stdout or "null")
+    except ValueError:
+        return None
+
+
+def compositor_runner() -> str:
+    r = RUNNER or desktop_runner()
+    return r if r in ("hyprland", "niri", "labwc") else ""
+
+
+def compositor_look(runner: str) -> dict:
+    """The desktop as every plugin with the need sees it: {available, compositor, workspaces, windows};
+    each window carries its title only for those that may see titles (stripped later)."""
+    out = {"available": False, "compositor": runner, "workspaces": [], "windows": []}
+    if runner == "hyprland":
+        ws, cl, act = (_run_json(["hyprctl", "-j", "workspaces"]), _run_json(["hyprctl", "-j", "clients"]),
+                       _run_json(["hyprctl", "-j", "activeworkspace"]))
+        if not isinstance(ws, list) or not isinstance(cl, list):
+            return out
+        active = act.get("id") if isinstance(act, dict) else None
+        focused = _run_json(["hyprctl", "-j", "activewindow"])
+        faddr = focused.get("address") if isinstance(focused, dict) else None
+        for w in sorted(ws, key=lambda w: w.get("id", 0)):
+            if not isinstance(w.get("id"), int) or w["id"] < 0:
+                continue          # special workspaces (the scratchpad) stay out
+            out["workspaces"].append({"id": w["id"], "name": str(w.get("name", w["id"])), "output": str(w.get("monitor", "")),
+                                      "active": w["id"] == active, "windows": int(w.get("windows", 0))})
+        for c in cl:
+            wsid = (c.get("workspace") or {}).get("id")
+            if not isinstance(wsid, int) or wsid < 0 or not c.get("mapped", True) or c.get("hidden"):
+                continue
+            at, size = c.get("at") or [0, 0], c.get("size") or [0, 0]
+            out["windows"].append({"id": str(c.get("address", "")), "app": str(c.get("class") or c.get("initialClass") or ""),
+                                   "title": str(c.get("title", "")), "workspace": wsid, "focused": c.get("address") == faddr,
+                                   "floating": bool(c.get("floating")), "x": at[0], "y": at[1], "w": size[0], "h": size[1]})
+        out["available"] = True
+    elif runner == "niri":
+        ws, wins = _run_json(["niri", "msg", "--json", "workspaces"]), _run_json(["niri", "msg", "--json", "windows"])
+        if not isinstance(ws, list) or not isinstance(wins, list):
+            return out
+        for w in sorted(ws, key=lambda w: (str(w.get("output", "")), w.get("idx", 0))):
+            out["workspaces"].append({"id": w.get("id"), "name": str(w.get("name") or w.get("idx", "")), "output": str(w.get("output", "")),
+                                      "active": bool(w.get("is_active")), "windows": sum(1 for x in wins if x.get("workspace_id") == w.get("id"))})
+        for x in wins:
+            lay = x.get("layout") or {}
+            size = lay.get("window_size") or [0, 0]
+            pos = lay.get("tile_pos_in_workspace_view") or [0, 0]
+            out["windows"].append({"id": str(x.get("id")), "app": str(x.get("app_id") or ""), "title": str(x.get("title") or ""),
+                                   "workspace": x.get("workspace_id"), "focused": bool(x.get("is_focused")),
+                                   "floating": bool(x.get("is_floating")), "x": pos[0] if pos else 0, "y": pos[1] if pos else 0,
+                                   "w": size[0], "h": size[1]})
+        out["available"] = True
+    return out
+
+
+def desktop_apps() -> dict:
+    """installed apps by desktop id -> their .desktop file (the first found, as menus do)"""
+    dirs = [Path(os.environ.get("XDG_DATA_HOME", str(Path.home() / ".local/share"))) / "applications"]
+    dirs += [Path(d) / "applications" for d in os.environ.get("XDG_DATA_DIRS", "/usr/local/share:/usr/share").split(":") if d]
+    apps = {}
+    for d in dirs:
+        try:
+            for f in d.glob("*.desktop"):
+                apps.setdefault(f.name[:-8], f)
+        except OSError:
+            continue
+    return apps
+
+
+def compositor_act(runner: str, look: dict, req: dict) -> str:
+    """Carry out one checked request; "" when done, else why it was refused."""
+    action = req.get("action")
+    if action not in COMPOSITOR_ACTIONS:
+        return "unknown action"
+    wins = {w["id"]: w for w in look.get("windows", [])}
+    wss = {w["id"]: w for w in look.get("workspaces", [])}
+    win = str(req.get("window", ""))
+    wsid = req.get("workspace")
+    if action in ("focus", "move") and win not in wins:
+        return "no such window"
+    if action in ("move", "workspace", "launch") and wsid not in wss:
+        return "no such workspace"
+    if action == "launch":
+        app = str(req.get("app", ""))
+        f = desktop_apps().get(app) if APP_ID_RE.fullmatch(app) else None
+        if not f:
+            return "no such app"
+    def run(cmd):
+        try:
+            return subprocess.run(cmd, capture_output=True, timeout=3).returncode == 0
+        except (OSError, subprocess.SubprocessError):
+            return False
+    if runner == "hyprland":
+        d = lambda lua: run(["hyprctl", "dispatch", lua])
+        if action == "focus":
+            ok = d('hl.dsp.focus({ window = "address:%s" })' % win)
+        elif action == "move":
+            ok = d('hl.dsp.focus({ window = "address:%s" })' % win) and d('hl.dsp.window.move({ workspace = "%d" })' % wsid)
+        else:
+            ok = d('hl.dsp.focus({ workspace = "%d" })' % wsid)
+    elif runner == "niri":
+        idx = None
+        if wsid in wss:
+            # niri names a workspace by its place on its output
+            same = [w for w in look["workspaces"] if w["output"] == wss[wsid]["output"]]
+            idx = [w["id"] for w in same].index(wsid) + 1
+        if action == "focus":
+            ok = run(["niri", "msg", "action", "focus-window", "--id", win])
+        elif action == "move":
+            ok = run(["niri", "msg", "action", "move-window-to-workspace", "--window-id", win, "--focus", "false", str(idx)])
+        else:
+            ok = run(["niri", "msg", "action", "focus-workspace", str(idx)])
+    else:
+        return "this desktop has no way to do that"
+    if ok and action == "launch":
+        ok = run(["gio", "launch", str(f)])
+    return "" if ok else "the desktop refused it"
+
+
+class CompositorBroker(threading.Thread):
+    """The desktop's windows for the walled plugins that may see them, and their checked requests."""
+
+    def __init__(self, sup: "Supervisor"):
+        super().__init__(daemon=True, name="compositor")
+        self.sup = sup
+        self.written: dict[str, str] = {}        # what each plugin's state.json holds now
+        self.seen: dict[str, float] = {}         # the newest request handled, per plugin
+        self.recent: dict[str, deque] = {}       # when its last actions ran
+
+    def clients(self) -> dict:
+        """plugin id -> its needs, for every walled Store plugin running now with the compositor need"""
+        out = {}
+        try:
+            units = list(self.sup.units.values())
+        except RuntimeError:
+            return out
+        for u in units:
+            if u.kind != "plugin" or not u.walled or not u.alive:
+                continue
+            n = store_needs(u.name)
+            if n.get("compositor"):
+                out[u.name] = n
+        return out
+
+    def folder(self, pid: str) -> Path:
+        return STATE_HOME / "aequalyn" / pid / "compositor"
+
+    def write_state(self, pid: str, needs: dict, look: dict) -> None:
+        view = dict(look, workspaces=look["workspaces"],
+                    windows=[w if needs.get("titles") else {k: v for k, v in w.items() if k != "title"} for w in look["windows"]],
+                    level=needs["compositor"])
+        text = json.dumps(view, sort_keys=True)
+        if self.written.get(pid) == text:
+            return
+        d = self.folder(pid)
+        try:
+            d.mkdir(parents=True, exist_ok=True)
+            tmp = d / ".state.json.tmp"
+            tmp.write_text(text + "\n")
+            tmp.replace(d / "state.json")
+            self.written[pid] = text
+        except OSError as e:
+            log(f"{pid}: the desktop's windows could not be written: {e}")
+
+    def handle_requests(self, pid: str, runner: str, look: dict, display_side: bool = False) -> None:
+        """The worker's requests (in its own folder) or its display half's (in the session's
+        runtime folder, which the wall does not show the worker)."""
+        f = (RUNTIME / "aequalyn" / "compositor" / f"{pid}.json") if display_side else (self.folder(pid) / "requests.json")
+        key = pid + ("/display" if display_side else "/worker")
+        try:
+            reqs = json.loads(f.read_text()).get("requests", [])
+        except (OSError, ValueError, AttributeError):
+            return
+        if not isinstance(reqs, list):
+            return
+        # a first look at a plugin takes only the last ten seconds' requests (none from before a restart)
+        last = self.seen.get(key, (time.time() - 10) * 1000 * 1000)
+        # someone using it: the stamp its display half leaves (KitChannel, KitCompositor) where the
+        # worker cannot write
+        try:
+            display = (RUNTIME / "aequalyn" / "acted" / pid).stat().st_mtime
+        except OSError:
+            display = 0.0
+        times = self.recent.setdefault(pid, deque(maxlen=COMPOSITOR_RATE))
+        for r in reqs[-32:]:
+            if not isinstance(r, dict):
+                continue
+            seq = r.get("seq")
+            if not isinstance(seq, (int, float)) or seq <= last:
+                continue
+            last = seq
+            now = time.time()
+            if now - display > COMPOSITOR_FRESH:
+                why = "not asked for by someone using it"
+            elif len(times) == COMPOSITOR_RATE and now - times[0] < 1.0:
+                why = "too many at once"
+            else:
+                why = compositor_act(runner, look, r)
+                if why in ("", "the desktop refused it"):
+                    times.append(now)        # what reached the desktop counts; a refusal costs it nothing
+            if why:
+                log(f"{pid}: compositor request {r.get('action')!r} refused: {why}")
+        self.seen[key] = last
+
+    def run(self) -> None:
+        while not getattr(self.sup, "shutting_down", False):
+            time.sleep(COMPOSITOR_EVERY)
+            clients = self.clients()
+            if not clients:
+                continue
+            runner = compositor_runner()
+            look = compositor_look(runner)
+            for pid, needs in clients.items():
+                self.write_state(pid, needs, look)
+                if needs["compositor"] == "manage" and look["available"]:
+                    self.handle_requests(pid, runner, look, display_side=True)
+                    self.handle_requests(pid, runner, look)
+
 
 @dataclass
 class Unit:
@@ -2640,6 +2889,8 @@ class Supervisor:
         self.open_socket()
         self.spawn(self.units["shell"], adopt=adopt)
         self.kill_stray_hosts()
+        # the desktop's windows for the walled plugins that may see them (it idles without one)
+        CompositorBroker(self).start()
         self.settings_mtime = -1.0   # force the first sync
         self.store_mtime = -1.0
         self.sync_no_sandbox()

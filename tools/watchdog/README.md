@@ -330,6 +330,20 @@ The heartbeat reaches the host through its own instance list (a small bwrap that
 swaps it in), and the memory budget and the sudo tripwire count the whole tree,
 its own session included. Tested in `tests/watchdog-wall.test.js`.
 
+`"compositor": "read"` or `"manage"` (with `"titles": true` for window titles)
+never puts a compositor socket in the wall. The supervisor's `CompositorBroker`
+reads Hyprland or niri itself, four times a second while such a plugin runs, and
+writes `compositor/state.json` into the plugin's own folder (titles stripped unless
+asked for). A `manage` plugin's requests come from its worker
+(`compositor/requests.json`) or its display half
+(`$XDG_RUNTIME_DIR/aequalyn/compositor/<id>.json`, out of the worker's reach). Each
+one is checked (the window or workspace is on screen, the app is an installed
+desktop file, the action is one of focus, move, workspace and launch), carried out
+by the supervisor only within 3 seconds of the display half being used (its stamp
+in `$XDG_RUNTIME_DIR/aequalyn/acted/`, which the worker cannot write) and at most 5
+a second; refusals are logged. labwc has no way in: `available` is false. Tested in
+`tests/watchdog-compositor.test.js`.
+
 ## Failure classes, and who catches what
 
 | fault | where it can happen | what happens |

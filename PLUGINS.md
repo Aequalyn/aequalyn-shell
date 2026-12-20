@@ -160,6 +160,13 @@ In `plugin.json` (a Store plugin):
   made while it runs. The halves talk through `KitChannel` (same `pluginId` on both):
   the worker calls `publish(obj)` and gets `onCommand: (name, args)`; the display reads
   `state` and calls `send(name, args)`. Checked, not walled: the worker is the wall.
+- **Windows and workspaces** (`"needs": { "compositor": "read" }` or `"manage"`, plus
+  `"titles": true` for window titles): `KitCompositor { pluginId: "<id>" }`, in the worker
+  or the display half, gives `available`, `workspaces`, `windows`, `focusedWindow`,
+  `activeWorkspaces` and `windowsOn(id)`; with `manage`, `focus(id)`, `move(id, ws)`,
+  `showWorkspace(ws)` and `launch(app, ws)`. The watchdog holds the compositor and acts
+  for the plugin, after checking each request: at most 5 a second, and only within 3
+  seconds of the user touching the display half. Hyprland and niri; not labwc.
 - A `screen`/`key` Store plugin that is not split runs inside the shell with full
   access: the Store badges it **Full access** and installs or updates it only after a
   ticked "I trust it with full access to my files and my session".
