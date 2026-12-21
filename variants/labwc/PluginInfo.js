@@ -96,6 +96,8 @@ var info = {
                       about: "Warmer colours in the evening, on a schedule or by hand." },
     batteryGuard:   { icon: "\u{F0083}", group: "background", keys: "",                     page: "", pack: true, settings: true,
                       about: "A message when the battery runs low, nearly empty, or is full." },
+    batteryHistory: { icon: "\u{F007A}", group: "background", keys: "",                     page: "", pack: true,
+                      about: "The battery's level and charging, hour by hour for the last day, and the charge limit's one-time top-up." },
     breaks:         { icon: "\u{F0208}", group: "background", keys: "",                     page: "", pack: true, settings: true,
                       about: "Every 20 minutes, a reminder to rest your eyes." },
     diskWatch:      { icon: "\u{F02CA}", group: "background", keys: "",                     page: "", pack: true, settings: true,

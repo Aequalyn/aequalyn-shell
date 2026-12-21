@@ -39,6 +39,7 @@ var list = [
     // In-process on niri so its IPC target is reachable like every other plugin.
     { id: "nightLight",    label: "Night light",       source: "plugins/nightLight/NightLight.qml" },
     { id: "batteryGuard",  label: "Battery guard",     source: "plugins/batteryGuard/BatteryGuard.qml" },
+    { id: "batteryHistory", label: "Battery history",  source: "plugins/batteryHistory/BatteryHistory.qml" },
     { id: "breaks",        label: "Break reminder",    source: "plugins/breaks/Breaks.qml" },
     { id: "diskWatch",     label: "Disk watch",        source: "plugins/diskWatch/DiskWatch.qml" },
     { id: "watchdogTest",  label: "Watchdog self-test", source: "plugins/watchdogTest/WatchdogTest.qml", sandbox: true },

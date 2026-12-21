@@ -9,7 +9,8 @@ const load = require("./jsload.js");
 let n = 0;
 const ok = (c, msg) => { assert.ok(c, msg); n++; };
 const root = path.join(__dirname, "..");
-const read = f => fs.readFileSync(path.join(root, "variants/niri", f), "utf8");
+const variants = ["hyprland", "niri", "labwc"];
+const read = (v, f) => fs.readFileSync(path.join(root, `variants/${v}`, f), "utf8");
 const H = load(path.join(root, "variants/niri/plugins/batteryHistory/BatteryHistory.js"));
 
 // a whole hour, so the buckets below are easy to follow
@@ -93,20 +94,27 @@ ok(H.limitFraction({ mode: "threshold", end: "100" }) === 0, "a limit at 100 mar
 ok(H.limitFraction({}) === 0, "no fields marks nothing");
 ok(H.limitHeld("on") === true && H.limitHeld("once") === true && H.limitHeld("off") === false && H.limitHeld("") === false, "held is on or once");
 
-// -- the wiring -------------------------------------------------------------
-const quick = read("plugins/bar/widgets/BatteryQuick.qml");
-for (const marker of [
-    '"aequalyn-battery-limit", "status", "--shell"',
-    '"aequalyn-battery-limit", mode',
-    "History.usageChart",
-    "History.parseFields",
-    "usage.json"
-]) ok(quick.includes(marker), "the battery panel wires " + marker);
+// -- the wiring, the same in every variant -----------------------------------
+for (const v of variants) {
+    const quick = read(v, "plugins/bar/widgets/BatteryQuick.qml");
+    for (const marker of [
+        '"aequalyn-battery-limit", "status", "--shell"',
+        '"aequalyn-battery-limit", mode',
+        "History.usageChart",
+        "History.parseFields",
+        "usage.json"
+    ]) ok(quick.includes(marker), `${v}: the battery panel wires ${marker}`);
 
-const plugins = read("Plugins.js");
-ok(plugins.includes('{ id: "batteryHistory"'), "the history plugin is registered");
-ok(read("PluginInfo.js").includes("batteryHistory:"), "the history plugin has its card");
-ok(read("settings/AequalynSettings.qml").includes('"batteryHistory"'), "the history plugin is turned on once for existing settings");
-ok(fs.existsSync(path.join(root, "variants/niri/plugins/batteryHistory/BatteryHistory.qml")), "the history plugin has its entry");
+    ok(read(v, "Plugins.js").includes('{ id: "batteryHistory"'), `${v}: the history plugin is registered`);
+    ok(read(v, "PluginInfo.js").includes("batteryHistory:"), `${v}: the history plugin has its card`);
+    ok(read(v, "settings/AequalynSettings.qml").includes('"batteryHistory"'), `${v}: the history plugin is turned on once for existing settings`);
+    ok(fs.existsSync(path.join(root, `variants/${v}/plugins/batteryHistory/BatteryHistory.qml`)), `${v}: the history plugin has its entry`);
+}
+
+// the trees are authored separately; this feature is the same in each
+const models = variants.map(v => read(v, "plugins/batteryHistory/BatteryHistory.js"));
+ok(models.every(m => m === models[0]), "the history model is the same in every variant");
+const recorders = variants.map(v => read(v, "plugins/batteryHistory/BatteryHistory.qml"));
+ok(recorders.every(m => m === recorders[0]), "the history recorder is the same in every variant");
 
 console.log(`battery history: ${n} checks passed`);

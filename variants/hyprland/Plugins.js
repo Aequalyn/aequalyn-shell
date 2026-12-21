@@ -43,6 +43,7 @@ var list = [
     { id: "netSpeed",      label: "Network speed",     source: "plugins/netSpeed/NetSpeed.qml" },
     { id: "nightLight",    label: "Night light",       source: "plugins/nightLight/NightLight.qml", sandbox: true },
     { id: "batteryGuard",  label: "Battery guard",     source: "plugins/batteryGuard/BatteryGuard.qml", sandbox: true },
+    { id: "batteryHistory", label: "Battery history",  source: "plugins/batteryHistory/BatteryHistory.qml" },
     { id: "breaks",        label: "Break reminder",    source: "plugins/breaks/Breaks.qml", sandbox: true },
     { id: "diskWatch",     label: "Disk watch",        source: "plugins/diskWatch/DiskWatch.qml", sandbox: true },
     { id: "watchdogTest",  label: "Watchdog self-test", source: "plugins/watchdogTest/WatchdogTest.qml", sandbox: true },
