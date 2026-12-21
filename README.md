@@ -2,7 +2,7 @@
 
 The Aequalyn desktop, written in QML for [Quickshell](https://quickshell.org) on Hyprland, niri
 and labwc:
-the bar, up to 16 docks, the control center, the Store, the lock screen, launchers,
+the bar, up to 16 docks on each screen, the control center, the Store, the lock screen, launchers,
 notifications, Aequalyn FM, Showcase desktop widgets and more than forty plugins, each on or
 off at once.
 

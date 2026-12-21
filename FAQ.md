@@ -303,11 +303,17 @@ the bar is full, its widgets scroll instead of overflowing.
 
 ### What about docks? How many can I have, and where do running apps go?
 
-Desktop → Dock. You can have up to **16 docks** — 4 on each edge of each screen.
+Desktop → Dock. You can have up to **16 docks on each screen** — 4 on each edge.
 Right-click any dock to come back to its settings page. Each dock chooses its screen,
 edge, alignment, size and icon scale, can stretch along the edge, auto-hide (slide,
 fade, glide, zoom, fold, bounce, pop or wave), and either follow the bar's look or wear
 one of 32 dock looks of its own.
+
+With more than one screen, a dock can also show the same on other screens: **Also on**
+one of them, or **On every screen**, including ones you plug in later. **All docks** does
+it for every dock at once. A dock shows only where it fits: its edge there has fewer than 4
+docks, and the screen is long enough for its icons at its size. If not, a notice says why
+and how many icons that screen holds.
 
 Apps that are open but not pinned appear on the primary dock (Dock 1) after its pinned
 apps, unless you set **Open apps that aren't pinned** to *Nowhere*, in which case docks

@@ -715,13 +715,15 @@ Stage preview marks the focused dock; caption shows "Docks are off" when disable
 
 **Your docks tab**
 
-- **Docks** plugin toggle (`AequalynSettings.togglePlugin("docks", v)`, default enabled): sub "Up to 16, 4 on each edge of each screen. Right-click a dock to come back here."
-- Dock cards numbered with look name, plus **Add a dock** (up to 16; `svc.addDock`). "Turn the docks on to set them up." when off.
+- **Docks** plugin toggle (`AequalynSettings.togglePlugin("docks", v)`, default enabled): sub "Up to 16 on each screen, 4 on each edge. Right-click a dock to come back here."
+- Dock cards numbered with look name and, when a dock shows on more than one screen, how many (`×2`), plus **Add a dock** (`svc.addDock`, on the selected dock's screen; refused once that screen has 16). "Turn the docks on to set them up." when off.
 - Per-dock section **Dock N [· Primary]** (sub shows app count; primary adds note that unpinned apps show there when `dockUnpinned === "primary"`):
 
 | Control | Key | Range / options | Default |
 |---|---|---|---|
-| Screen | `monitor` | `""` Main + screen names; shown only when >1 screen | Main |
+| Screen | `monitor` | `""` Main + screen names; shown only when >1 screen. The dock's own screen: moving it there takes it off that screen's "Also on" | Main |
+| On every screen | `also: ["*"]` | boolean; >1 screen. The same dock on every screen, ones plugged in later too | `false` |
+| Also on *screen* | `also` | one toggle per other screen; >1 screen, hidden while "On every screen" is on | off |
 | Edge | `edge` | `bottom`, `top`, `left`, `right` | bottom |
 | Along it | `align` | `start` Start, `center` Middle, `end` End | center |
 | Size | `size` | 1–64 px step 1 | `44` |
@@ -730,6 +732,16 @@ Stage preview marks the focused dock; caption shows "Docks are off" when disable
 | Full length | `stretch` | boolean | `false` |
 | Keep windows clear | `reserve` | boolean; "Shared by every dock on this edge" | `false` |
 | **Remove this dock** | button (`svc.removeDock`) | shown when >1 dock | — |
+| **All docks**: On every screen / Also on *screen* / Only on their own screen | buttons (`svc.showOn(-1, …)`, `svc.hideOn(-1, "*")`) | >1 screen | — |
+
+A dock shown on more screens is the same dock: its icons, look and settings, with a window on
+each. Every place it shows keeps the rules: 4 docks on an edge of a screen (so 16 on a screen),
+and no more icons than fit in its share of that edge at its size, so a dock shows only on the
+screens that hold all its icons, and pinning stops at the fewest any of them holds. A screen it
+can't show on is left out with a notice saying why (that edge already has 4, or the screen holds
+fewer icons). While its own screen is unplugged a dock moves to the main one; its other screens
+wait. `qs ipc call dock showOn <n> <screen|all>` and `hideOn <n> <screen|all>` do the same (`n`
+0: every dock). The rules are in `plugins/docks/DockPlan.js`, tested by `tests/dock-plan.test.js`.
 
 **Hiding tab** ("Out of the way until the pointer reaches the edge"; controls shown when auto-hide is on)
 
