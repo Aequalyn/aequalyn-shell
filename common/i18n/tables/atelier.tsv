@@ -89,7 +89,7 @@ Docks follow the bar	Dock-urile urmează bara	Docks volgen de balk	Les docks sui
 Back to Horizon	Înapoi la Horizon	Terug naar Horizon	Retour à Horizon	Volver a Horizon
 Bar's look	Aspectul barei	Look van de balk	Style de la barre	Estilo de la barra
 Own look	Aspect propriu	Eigen look	Style propre	Estilo propio
-Up to 16, 4 on each edge of each screen. Right-click a dock to come back here.	Până la 16, câte 4 pe fiecare margine a fiecărui ecran. Clic dreapta pe un dock ca să revii aici.	Tot 16, 4 aan elke rand van elk scherm. Rechtsklik op een dock om hier terug te komen.	Jusqu'à 16, 4 sur chaque bord de chaque écran. Clic droit sur un dock pour revenir ici.	Hasta 16, 4 en cada borde de cada pantalla. Clic derecho en un dock para volver aquí.
+Up to 16 on each screen, 4 on each edge. Right-click a dock to come back here.	Până la 16 pe fiecare ecran, câte 4 pe fiecare margine. Clic dreapta pe un dock ca să revii aici.	Tot 16 per scherm, 4 per rand. Klik met rechts op een dock om hier terug te komen.	Jusqu’à 16 par écran, 4 par bord. Clic droit sur un dock pour revenir ici.	Hasta 16 por pantalla, 4 por borde. Haz clic derecho en un dock para volver aquí.
 Turn the docks on to set them up.	Pornește dock-urile ca să le configurezi.	Zet de docks aan om ze in te stellen.	Activez les docks pour les configurer.	Activa los docks para configurarlos.
 Screen	Ecran	Scherm	Écran	Pantalla
 Main	Principal	Hoofd	Principal	Principal
@@ -213,3 +213,11 @@ Hex	Hex	Hex	Hex	Hex
 Favourite	Favorit	Favoriet	Favori	Favorito
 Add a theme	Adaugă o temă	Een thema toevoegen	Ajouter un thème	Añadir un tema
 Add wallpapers	Adaugă fundaluri	Achtergronden toevoegen	Ajouter des fonds d'écran	Añadir fondos
+On every screen	Pe fiecare ecran	Op elk scherm	Sur chaque écran	En cada pantalla
+The same dock on each screen, the ones plugged in later too	Același dock pe fiecare ecran, inclusiv pe cele conectate mai târziu	Hetzelfde dock op elk scherm, ook op schermen die je later aansluit	Le même dock sur chaque écran, y compris ceux branchés plus tard	El mismo dock en cada pantalla, también en las que conectes después
+Also on %1	Și pe %1	Ook op %1	Aussi sur %1	También en %1
+Only on their own screen	Doar pe ecranul lor	Alleen op hun eigen scherm	Seulement sur leur propre écran	Solo en su propia pantalla
+That edge already has %1 docks.	Marginea aceea are deja %1 dock-uri.	Die rand heeft al %1 docks.	Ce bord a déjà %1 docks.	Ese borde ya tiene %1 docks.
+This screen has %1 docks, the most it can have.	Acest ecran are %1 dock-uri, cât poate avea cel mult.	Dit scherm heeft %1 docks, het maximum.	Cet écran a %1 docks, le maximum possible.	Esta pantalla tiene %1 docks, el máximo posible.
+Dock %1 can't show on %2: that edge already has %3 docks there.	Dock-ul %1 nu poate apărea pe %2: marginea aceea are deja %3 dock-uri acolo.	Dock %1 kan niet op %2: die rand heeft daar al %3 docks.	Le dock %1 ne peut pas s’afficher sur %2 : ce bord y a déjà %3 docks.	El dock %1 no puede mostrarse en %2: ese borde ya tiene %3 docks allí.
+Dock %1 can't show on %2: it has %3 icons and that screen holds %4 at its size.	Dock-ul %1 nu poate apărea pe %2: are %3 pictograme, iar ecranul acela încape %4 la mărimea lui.	Dock %1 kan niet op %2: het heeft %3 pictogrammen en dat scherm biedt er %4 op dit formaat.	Le dock %1 ne peut pas s’afficher sur %2 : il a %3 icônes et cet écran en contient %4 à sa taille.	El dock %1 no puede mostrarse en %2: tiene %3 iconos y esa pantalla admite %4 a su tamaño.

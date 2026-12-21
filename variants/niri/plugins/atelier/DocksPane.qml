@@ -1,7 +1,8 @@
-// Docks: up to 16, 4 on each edge of each screen. The stage shows them with
-// the bar; pick one below it, then where it sits, how it hides and how it
-// looks: the bar's look ("Same as the bar") or one of its own, for this dock,
-// its edge or every dock. A dock's right click opens this tab on that dock.
+// Docks: 4 on each edge of a screen, so 16 on a screen. The stage shows them with
+// the bar; pick one below it, then where it sits (its screen, and the other screens it
+// shows the same on), how it hides and how it looks: the bar's look ("Same as the bar")
+// or one of its own, for this dock, its edge or every dock. A dock's right click opens
+// this tab on that dock.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -38,6 +39,14 @@ Flickable {
     readonly property var edgeNames: ({ bottom: "Bottom", top: "Top", left: "Left", right: "Right" })
     readonly property var edgeGlyphs: ({ bottom: "󰁅", top: "󰁝", left: "󰁍", right: "󰁔" })
 
+    // the screens, and the ones the picked dock shows on besides its own
+    readonly property var screenNames: Quickshell.screens.map(s => s.name)
+    readonly property bool manyScreens: screenNames.length > 1
+    readonly property string homeName: svc && dock ? svc.monOf(dock) : ""
+    readonly property bool everywhere: !!dock && dock.also.indexOf("*") >= 0
+    function showsOn(name) { return !!dock && (everywhere || dock.also.indexOf(name) >= 0); }
+    function onScreens(i) { return svc ? svc.screensOf(i).length : 1; }
+
     function set(key, value) { if (svc) svc.patch(sel, key, value); }
     function setLook(changes) { if (svc) svc.patchManyScope(sel, changes, scope); }
     function lookName(d, i) {
@@ -68,14 +77,14 @@ Flickable {
             barLook: BarLooks.clean(AequalynSettings.barStyleWorn)
             docks: AequalynSettings.dockEnabled ? pane.stageDocks : []
             marked: pane.sel
-            caption: AequalynSettings.dockEnabled ? Tr.t("%1 of 16 docks", [pane.list.length]) : Tr.t("Docks are off")
+            caption: AequalynSettings.dockEnabled ? Tr.t("%1 docks, up to 16 on each screen", [pane.list.length]) : Tr.t("Docks are off")
         }
 
         SettingToggle {
             visible: pane.shows("docks")
             theme: pane.theme; font: pane.font
             label: "Docks"
-            sublabel: "Up to 16, 4 on each edge of each screen. Right-click a dock to come back here."
+            sublabel: "Up to 16 on each screen, 4 on each edge. Right-click a dock to come back here."
             checked: AequalynSettings.dockEnabled
             onToggled: v => AequalynSettings.togglePlugin("docks", v)
         }
@@ -123,6 +132,7 @@ Flickable {
                                 Layout.fillWidth: true
                                 text: pane.edgeGlyphs[dcard.modelData.edge] + " " + pane.edgeNames[dcard.modelData.edge]
                                     + (Quickshell.screens.length > 1 && dcard.modelData.monitor ? " · " + dcard.modelData.monitor : "")
+                                    + (pane.onScreens(dcard.index) > 1 ? " ×" + pane.onScreens(dcard.index) : "")
                                     + (dcard.index === 0 ? " · Primary" : "")
                                 color: pane.theme.textPrimary
                                 font.family: pane.font
@@ -150,7 +160,7 @@ Flickable {
                 }
             }
             Rectangle {   // add a dock
-                visible: pane.list.length < 16
+                visible: !!pane.svc && pane.list.length < pane.svc.maxDocks
                 width: 150; height: 54
                 radius: 12
                 color: addArea.containsMouse ? pane.theme.bgHover : "transparent"
@@ -215,6 +225,25 @@ Flickable {
                     value: pane.dock ? pane.dock.monitor : ""
                     onPicked: v => pane.set("monitor", v)
                 }
+                // the same dock on more screens: its icons, look and settings, shown there too
+                SettingToggle {
+                    visible: pane.manyScreens
+                    theme: pane.theme; font: pane.font
+                    label: "On every screen"
+                    sublabel: "The same dock on each screen, the ones plugged in later too"
+                    checked: pane.everywhere
+                    onToggled: v => v ? pane.svc.showOn(pane.sel, "*") : pane.svc.hideOn(pane.sel, "*")
+                }
+                Repeater {
+                    model: pane.manyScreens && !pane.everywhere ? pane.screenNames.filter(n => n !== pane.homeName) : []
+                    delegate: SettingToggle {
+                        required property string modelData
+                        theme: pane.theme; font: pane.font
+                        label: Tr.t("Also on %1", [modelData])
+                        checked: pane.showsOn(modelData)
+                        onToggled: v => v ? pane.svc.showOn(pane.sel, modelData) : pane.svc.hideOn(pane.sel, modelData)
+                    }
+                }
                 SettingChoice {
                     theme: pane.theme; font: pane.font
                     label: "Edge"
@@ -275,6 +304,47 @@ Flickable {
                     icon: "󰍴"
                     text: "Remove this dock"
                     onClicked: { pane.svc.removeDock(pane.sel); AtelierHost.dockFocus = Math.max(0, pane.sel - 1); }
+                }
+                // every dock at once: on one screen, on all of them, or back on their own
+                Text {
+                    visible: pane.manyScreens
+                    Layout.fillWidth: true
+                    Layout.topMargin: 4
+                    text: Tr.t("All docks")
+                    color: pane.theme.textSecondary
+                    font.family: AequalynSettings.uiFont
+                    font.pixelSize: 12
+                    font.bold: true
+                }
+                Flow {
+                    visible: pane.manyScreens
+                    Layout.fillWidth: true
+                    spacing: 6
+                    Chip {
+                        theme: pane.theme; font: pane.font
+                        compact: true
+                        icon: "󰍺"
+                        text: "On every screen"
+                        onClicked: pane.svc.showOn(-1, "*")
+                    }
+                    Repeater {
+                        model: pane.manyScreens ? pane.screenNames : []
+                        delegate: Chip {
+                            required property string modelData
+                            theme: pane.theme; font: pane.font
+                            compact: true
+                            icon: "󰍹"
+                            text: Tr.t("Also on %1", [modelData])
+                            onClicked: pane.svc.showOn(-1, modelData)
+                        }
+                    }
+                    Chip {
+                        theme: pane.theme; font: pane.font
+                        compact: true
+                        icon: "󰍴"
+                        text: "Only on their own screen"
+                        onClicked: pane.svc.hideOn(-1, "*")
+                    }
                 }
             }
 

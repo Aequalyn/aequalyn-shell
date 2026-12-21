@@ -15,6 +15,10 @@ PanelWindow {
 
   required property var svc
   property int idx: 0
+  // the monitor this window shows the dock on (a dock can show on several)
+  property string atMon: ""
+  // what the service keeps per window: shown, and how thick it is drawn
+  readonly property string key: idx + "@" + mon
 
   readonly property var cfg: svc.effective(idx)
   // The primary dock is the first one (Dock 1); delete it and the next one is primary.
@@ -68,14 +72,14 @@ PanelWindow {
   function edgeColor(base) { return cfg.border === "accent" ? Qt.alpha(pal.ac, 0.8) : Qt.alpha(pal.fg, base) }
   // the size the settings ask for, or the biggest one that keeps every icon inside the dock:
   // a bigger desktop scale or more open apps than there is room for shrink them (DockFit.js)
-  readonly property var fit: DockFit.fit(cfg.size, shownApps.length + 1, svc.slotLen(svc.docks, idx),
+  readonly property var fit: DockFit.fit(cfg.size, shownApps.length + 1, svc.slotLen(idx, mon),
                                          (thick, pad) => Style.endRoom(cfg, thick, pad))
   readonly property int pad: fit.pad
   readonly property int gap: fit.gap
   readonly property int cell: fit.cell
   readonly property int step: cell + gap
   readonly property int thick: fit.thick
-  onThickChanged: svc.setThick(idx, thick)
+  onThickChanged: svc.setThick(key, thick)
   // the icons can be bigger or smaller than the dock's size, but never past its outline:
   // at most the slot they sit in, a pixel short on each side
   readonly property int iconPx: DockFit.icon(fit, cfg.iconScale, cfg.ends, cfg.radius)
@@ -86,9 +90,9 @@ PanelWindow {
   // room past the dock's inner side for its shadow, glow and ornaments
   readonly property int glow: Style.marginFor(cfg)
 
-  // which monitor (its own choice or the primary)
-  readonly property string mon: svc.monOf(cfg)
-  screen: svc.screenFor(cfg)
+  // which monitor this window is on (its home, or one more it shows on)
+  readonly property string mon: atMon !== "" ? atMon : svc.monOf(cfg)
+  screen: svc.screenByName(mon) || svc.screenFor(cfg)
   readonly property var screenNames: {
     const out = [];
     for (let k = 0; k < Quickshell.screens.length; k++) out.push(Quickshell.screens[k].name);
@@ -96,15 +100,17 @@ PanelWindow {
   }
   readonly property bool monitorMissing: cfg.monitor !== "" && screenNames.indexOf(cfg.monitor) < 0
 
-  readonly property int groupSize: Math.max(1, svc.docks.filter(d => svc.sameGroup(d, cfg)).length)
-  readonly property int groupPos: svc.docks.slice(0, idx).filter(d => svc.sameGroup(d, cfg)).length
+  readonly property var group: svc.groupOn(mon, cfg.edge)
+  readonly property int groupSize: Math.max(1, group.length)
+  readonly property int groupPos: Math.max(0, group.indexOf(idx))
 
   readonly property var corners: svc.cornersFor(svc.docks, mon, cfg.edge)
   readonly property int usableW: Math.max(0, svc.edgeLen(mon, cfg.edge) - corners.start - corners.end)
   readonly property int slotStart: corners.start + Math.floor(usableW / groupSize) * groupPos
-  readonly property int slotW: Math.max(thick, svc.slotLen(svc.docks, idx))
+  readonly property int slotW: Math.max(thick, svc.slotLen(idx, mon))
 
-  readonly property int maxApps: svc.capacity(svc.docks, idx)
+  // pinning goes by the monitor that holds the fewest, as the dock is the same on all
+  readonly property int maxApps: svc.capacity(idx, "")
   readonly property bool full: shownApps.length >= maxApps
   readonly property int popEdge: ({ bottom: Edges.Top, top: Edges.Bottom, left: Edges.Right, right: Edges.Left })[cfg.edge]
 
@@ -164,10 +170,10 @@ PanelWindow {
   }
 
   // tell the service if we're on screen (auto-hide docks only reserve while visible)
-  onOpenChanged: { svc.setShown(idx, open); animateHide(); }
-  onCfgChanged: { svc.setShown(idx, open); svc.setThick(idx, thick); }
-  Component.onCompleted: { hideT = open ? 0 : 1; svc.setShown(idx, open); svc.setThick(idx, thick); }
-  Component.onDestruction: svc.setShown(idx, false)
+  onOpenChanged: { svc.setShown(key, open); animateHide(); }
+  onCfgChanged: { svc.setShown(key, open); svc.setThick(key, thick); }
+  Component.onCompleted: { hideT = open ? 0 : 1; svc.setShown(key, open); svc.setThick(key, thick); }
+  Component.onDestruction: svc.setShown(key, false)
 
   anchors {
     top: cfg.edge === "top" || !hz

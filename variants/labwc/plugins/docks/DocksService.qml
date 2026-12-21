@@ -1,5 +1,6 @@
-// Up to 16 docks, on any edge of any monitor (4 per edge), each with its own
-// apps, place, size, auto-hide effect and look. A dock can wear the bar's look
+// Docks on any edge of any monitor: 4 on an edge, so 16 on a monitor, each with its own
+// apps, place, size, auto-hide effect and look. A dock has a home monitor and can show the
+// same on other monitors too (DockPlan.js keeps the rules on every one). A dock can wear the bar's look
 // ("Same as the bar"), so the bar and its docks are styled together, or a look
 // of its own. Settings live in Atelier -> Docks; right-click a dock to get there.
 //
@@ -11,6 +12,7 @@ import Quickshell.Io
 import "root:/plugins/compositor"
 import Quickshell.Wayland
 import  "../../style/Style.js" as Style
+import "DockPlan.js" as DockPlan
 import  "../../style/Shapes.js" as Shapes
 import  "../../style/BarLooks.js" as BarLooks
 import  "../../style/Colors.js" as Colors
@@ -32,8 +34,10 @@ Scope {
   readonly property string cfgPath: cfgDir + "/docks.json"
   readonly property string cacheDir: home + "/.cache/aequalyn"
 
-  readonly property int maxDocks: 16
-  readonly property int maxPerEdge: 4
+  // 4 on an edge, so 16 on a monitor; maxDocks only bounds the file (16 for each of 4 monitors)
+  readonly property int maxDocks: 64
+  readonly property int maxPerEdge: DockPlan.PER_EDGE
+  readonly property int maxPerMonitor: DockPlan.PER_MONITOR
   // a dock's settings. the body's shape, surface, edge and ornaments come from style/Style.js
   readonly property var defaults: Object.assign({
     apps: [], edge: "bottom", align: "center", stretch: false,
@@ -99,6 +103,12 @@ Scope {
     for (const b of ["stretch", "autohide", "reserve", "edgeHint"]) d[b] = d[b] === true;
     d.followBar = d.followBar !== false;
     d.monitor = typeof d.monitor === "string" && d.monitor.length <= 64 ? d.monitor : "";
+    // the other monitors it shows on: names, or "*" for every one
+    d.also = (Array.isArray(d.also) ? d.also : [])
+      .filter((m, k, all) => typeof m === "string" && m.length > 0 && m.length <= 64
+                             && !/[\u0000-\u001f\u007f]/.test(m) && all.indexOf(m) === k).slice(0, 16);
+    if (d.also.indexOf("*") >= 0) d.also = ["*"];
+    delete d.clone;
     return d;
   }
   readonly property var mono: ({ bg: "#161616", fg: "#e0e0e0", ac: "#ffffff", hot: "#ff6b5e", spectrum: [] })
@@ -190,7 +200,7 @@ Scope {
   Timer { id: noticeTimer; interval: 4000; onTriggered: root.notice = "" }
   function warn(text) { notice = text; noticeTimer.restart(); }
 
-  // monitors. no monitor set, or not connected -> primary screen
+  // monitors. no monitor set, or not connected -> primary screen (its home: where it is set)
   function screenByName(name) {
     const list = Quickshell.screens;
     for (let k = 0; k < list.length; k++) if (list[k].name === name) return list[k];
@@ -206,60 +216,43 @@ Scope {
   function monOf(d) { const s = screenFor(d); return s ? s.name : ""; }
   function sameGroup(a, b) { return !!a && !!b && a.edge === b.edge && monOf(a) === monOf(b); }
 
-  function edgeLen(mon, edge) {
-    const s = screenByName(mon);
-    const hz = edge === "top" || edge === "bottom";
-    return s ? (hz ? s.width : s.height) : (hz ? 1920 : 1080);
-  }
+  // what DockPlan needs to know about the screens and the bar
+  readonly property var geo: ({
+    screens: Quickshell.screens.map(s => ({ name: s.name, width: s.width, height: s.height })),
+    gen: root.screenGen,
+    barEdge: root.barEdge, barThick: root.barThickness, barShown: root.barShown,
+    margins: root.margins,
+    endRoom: (d, t) => Style.endRoom(d, t, 8)
+  })
+  // every place a dock shows: [{ i, mon, home }]
+  readonly property var appearances: DockPlan.appearances(docks, geo)
+  function appsOf(list) { return list === docks ? appearances : DockPlan.appearances(list, geo); }
+  // the monitors dock i shows on
+  function screensOf(i) { return appearances.filter(a => a.i === i).map(a => a.mon); }
+
+  function edgeLen(mon, edge) { return DockPlan.edgeLen(geo, mon, edge); }
 
   function dockThick(d) { return d.size + 28; }
   // how far pointed or curled ends reach in, so the first and last icon stay clear of them
   function endRoom(d) { return Style.endRoom(d, dockThick(d), 8); }
 
-  // how far in from the edge things reach on mon/edge: bar + docks (margin + thickness)
-  function extent(list, mon, edge) {
-    const bar = barOffset(mon, edge);
-    const ds = list.filter(d => d.edge === edge && monOf(d) === mon);
-    if (ds.length === 0) return bar;
-    return bar + marginOf(edge) + ds.reduce((m, d) => Math.max(m, dockThick(d)), 0);
+  function cornersFor(list, mon, edge) { return DockPlan.corners(list, appsOf(list), geo, mon, edge); }
+  function usableLen(list, mon, edge) { return DockPlan.usableLen(list, appsOf(list), geo, mon, edge); }
+  // the docks on that edge of that monitor, by index
+  function groupOn(mon, edge) { return DockPlan.group(docks, appearances, mon, edge); }
+  // dock i's share of its edge on mon, and how many icons it holds: on mon, or ("" ) on the
+  // monitor that holds the fewest of the ones it shows on
+  function slotLen(i, mon) { return DockPlan.slotLen(docks, appearances, geo, i, mon); }
+  function capacity(i, mon) {
+    return mon ? DockPlan.capacityOn(docks, appearances, geo, i, mon) : DockPlan.capacity(docks, appearances, geo, i);
   }
-
-  function cornersFor(list, mon, edge) {
-    const hz = edge === "top" || edge === "bottom";
-    return { start: extent(list, mon, hz ? "left" : "top"),
-             end: extent(list, mon, hz ? "right" : "bottom") };
-  }
-
-  function usableLen(list, mon, edge) {
-    const c = cornersFor(list, mon, edge);
-    return Math.max(0, edgeLen(mon, edge) - c.start - c.end);
-  }
-
-  function slotLen(list, i) {
-    const d = list[i];
-    if (!d) return 0;   // a dock that was just removed, until its window goes
-    const mon = monOf(d);
-    const n = list.filter(x => sameGroup(x, d)).length;
-    return Math.floor(usableLen(list, mon, d.edge) / n) - (n > 1 ? 6 : 0);
-  }
-
-  function capacity(list, i) {
-    if (!list[i]) return 0;
-    const step = list[i].size + 12 + 6;
-    return Math.max(0, Math.floor((slotLen(list, i) - 10 - 2 * endRoom(list[i])) / step) - 1);
-  }
-
-  function layoutOk(list) {
-    for (let i = 0; i < list.length; i++) {
-      const n = list.filter(x => sameGroup(x, list[i])).length;
-      if (n > maxPerEdge || list[i].apps.length > capacity(list, i)) return false;
-    }
-    return true;
-  }
+  // the change from the docks now to list keeps the rules (see DockPlan.keeps)
+  function layoutOk(list) { return DockPlan.keeps(docks, list, geo); }
 
   // reserve space. index -> is that dock on screen right now (only matters with auto-hide)
   property var shown: ({})
 
+  // keys are "index@monitor": a dock on two monitors has a window on each
   function setShown(i, v) {
     if ((shown[i] === true) === v) return;
     const n = Object.assign({}, shown);
@@ -274,23 +267,20 @@ Scope {
     if (drawn[i] === v) return;
     drawn = Object.assign({}, drawn, { [i]: v });
   }
-  function drawnThick(i) { return drawn[i] > 0 ? drawn[i] : dockThick(docks[i]); }
+  function drawnThick(i, mon) { const k = i + "@" + mon; return drawn[k] > 0 ? drawn[k] : dockThick(docks[i]); }
 
   // a visible dock holds its space. with auto-hide it gives it back while hidden,
   // the setting itself doesn't change
-  function reserving(i) {
+  function reserving(i, mon) {
     const d = docks[i];
-    return !!d && d.reserve && (!d.autohide || shown[i] === true);
+    return !!d && d.reserve && (!d.autohide || shown[i + "@" + mon] === true);
   }
 
   function edgeZone(mon, edge) {
     // window is thickness + margin deep (see DockWindow), so the band matches exactly
     let zone = 0;
-    for (let i = 0; i < docks.length; i++) {
-      const d = docks[i];
-      if (d.edge === edge && monOf(d) === mon && reserving(i))
-        zone = Math.max(zone, drawnThick(i) + marginOf(edge));
-    }
+    for (const i of groupOn(mon, edge))
+      if (reserving(i, mon)) zone = Math.max(zone, drawnThick(i, mon) + marginOf(edge));
     return zone;
   }
 
@@ -298,11 +288,9 @@ Scope {
   // (the bar beside them included): what a notification keeps clear of
   function edgeSpan(mon, edge) {
     let span = 0;
-    for (let i = 0; i < docks.length; i++) {
-      const d = docks[i];
-      if (d.edge === edge && monOf(d) === mon && (!d.autohide || shown[i] === true))
-        span = Math.max(span, barOffset(mon, edge) + drawnThick(i) + marginOf(edge));
-    }
+    for (const i of groupOn(mon, edge))
+      if (!docks[i].autohide || shown[i + "@" + mon] === true)
+        span = Math.max(span, barOffset(mon, edge) + drawnThick(i, mon) + marginOf(edge));
     return span;
   }
 
@@ -317,9 +305,12 @@ Scope {
       }
     } else {
       n[i] = Object.assign({}, n[i], { [key]: value });
+      if (key === "monitor") n[i].also = n[i].also.filter(m => m !== value);
     }
     if ((key === "edge" || key === "size" || key === "monitor") && !layoutOk(n)) {
-      warn("Not enough room for those icons there. Remove some icons or pick a smaller size, another edge or another monitor.");
+      warn(key !== "size" && (DockPlan.problems(n, geo).some(p => p.i === i && p.why === "edge"))
+        ? Tr.t("That edge already has %1 docks.", [maxPerEdge])
+        : "Not enough room for those icons there. Remove some icons or pick a smaller size, another edge or another monitor.");
       return;
     }
     commit(n);
@@ -340,7 +331,7 @@ Scope {
       ? cleanDock(Object.assign({}, unlinked(j, set), set)) : d);
     // deeper ends take room from the icons (a layout that already didn't fit, say from a
     // hand edited config, isn't blocked by it)
-    if (!layoutOk(n) && layoutOk(docks)) {
+    if (!layoutOk(n)) {
       warn("Those ends need more room than this dock has. Remove some icons or pick a smaller icon size first.");
       return false;
     }
@@ -376,13 +367,14 @@ Scope {
   }
 
   function setMargin(edge, value) {
-    const old = margins;
-    margins = Object.assign({}, old, { [edge]: value });
-    if (!layoutOk(docks)) {
-      margins = old;
+    const next = Object.assign({}, margins, { [edge]: value });
+    // the docks stay, the room changes: nothing that fits now may stop fitting
+    const was = DockPlan.problems(docks, geo).map(p => p.i + "@" + p.mon);
+    if (DockPlan.problems(docks, Object.assign({}, geo, { margins: next })).some(p => was.indexOf(p.i + "@" + p.mon) < 0)) {
       warn("That margin leaves too little room for the icons on the other edges.");
       return;
     }
+    margins = next;
     save();
   }
 
@@ -441,12 +433,15 @@ Scope {
   function addDock(from) {
     if (docks.length >= maxDocks) { warn(Tr.t("Maximum of %1 docks.", [maxDocks])); return; }
     const monitor = (from !== undefined && docks[from]) ? docks[from].monitor : "";
-    const probe = { monitor: monitor };
-    const count = e => docks.filter(d => d.edge === e && monOf(d) === monOf(probe)).length;
+    const mon = monOf({ monitor: monitor });
+    const count = e => groupOn(mon, e).length;
+    if (["bottom", "left", "right", "top"].every(e => count(e) >= maxPerEdge)) {
+      warn(Tr.t("This screen has %1 docks, the most it can have.", [maxPerMonitor])); return;
+    }
     const order = ["bottom", "left", "right", "top"].filter(e => count(e) < maxPerEdge)
       .sort((a, b) => count(a) - count(b));
     for (let k = 0; k < order.length; k++) {
-      const next = docks.concat([Object.assign({}, defaults, { apps: [], edge: order[k], monitor: monitor })]);
+      const next = docks.concat([cleanDock(Object.assign({}, defaults, { apps: [], edge: order[k], monitor: monitor }))]);
       if (layoutOk(next)) { commit(next); return; }
     }
     warn("No room for another dock. Shrink icons or remove some apps first.");
@@ -457,9 +452,30 @@ Scope {
     const d = docks[i];
     if (!d) return;
     const n = docks.slice();
-    n[i] = cleanDock({ apps: d.apps, edge: d.edge, align: d.align, monitor: d.monitor, reserve: d.reserve });
+    n[i] = cleanDock({ apps: d.apps, edge: d.edge, align: d.align, monitor: d.monitor, also: d.also, reserve: d.reserve });
     if (!layoutOk(n)) { warn("The default icon size does not fit here. Remove some icons first."); return; }
     commit(n);
+  }
+
+  // Show dock i (or every dock, i < 0) on more monitors too: a name, "*" for every monitor.
+  // Where the rules don't let it (its edge there full, or too short for its icons at its
+  // size) it doesn't go, and the notice says why
+  function showOn(i, mon) {
+    const want = [mon || "*"];
+    const r = i < 0 ? DockPlan.showAllOn(docks, want, geo) : DockPlan.showOn(docks, i, want, geo);
+    if (r.list !== docks) commit(r.list);
+    const refused = r.refused.map(x => Object.assign({ i: i }, x));
+    if (refused.length === 0) return true;
+    const f = refused[0], n = (f.i + 1);
+    warn(f.why === "edge"
+      ? Tr.t("Dock %1 can't show on %2: that edge already has %3 docks there.", [n, f.mon, maxPerEdge])
+      : Tr.t("Dock %1 can't show on %2: it has %3 icons and that screen holds %4 at its size.",
+             [n, f.mon, docks[f.i].apps.length, f.holds]));
+    return false;
+  }
+  function hideOn(i, mon) {
+    if (i < 0) { commit(docks.map(d => Object.assign({}, d, { also: [] }))); return; }
+    commit(DockPlan.hideOn(docks, i, mon || "*", geo));
   }
 
   function removeDock(i) {
@@ -508,7 +524,7 @@ Scope {
       for (const k of barKeys) if (list[j][k] !== undefined) set[k] = list[j][k];
       return cleanDock(Object.assign({}, d, set));
     });
-    if (layoutOk(n) || !layoutOk(docks)) commit(n);
+    if (layoutOk(n)) commit(n);
   }
   // the ensemble the bar and docks are wearing right now, or ""
   function ensembleOf() {
@@ -568,6 +584,7 @@ Scope {
   }
 
   // qs ipc call dock toggle | show | hide | add | settings [n] | importLook <json>
+  //                  | showOn <n> <monitor|all> | hideOn <n> <monitor|all>   (n 0: every dock)
   IpcHandler {
     target: "dock"
     // a dock look (a Store look's dock piece): its style keys, worn by every dock, which
@@ -589,6 +606,11 @@ Scope {
     function show(): void { AequalynSettings.togglePlugin("docks", true); }
     function hide(): void { AequalynSettings.togglePlugin("docks", false); }
     function add(): void { root.addDock(0); }
+    // dock n (0: every dock) also on a monitor ("all": every monitor), or no longer
+    function showOn(n: int, monitor: string): string {
+      return root.showOn(n - 1, monitor === "all" ? "*" : monitor) ? "ok" : root.notice;
+    }
+    function hideOn(n: int, monitor: string): void { root.hideOn(n - 1, monitor === "all" ? "*" : monitor); }
     function settings(n: int): void { root.openSettings(Math.max(0, Math.min(root.docks.length - 1, n - 1)), ""); }
   }
 
@@ -676,13 +698,14 @@ Scope {
     function onScreensChanged() { root.screenGen++ }
   }
 
-  // one window per dock
+  // one window for each place a dock shows
   Variants {
-    model: root.enabled ? Array.from({ length: root.docks.length }, (_, i) => i + ":" + root.screenGen) : []
+    model: root.enabled ? root.appearances.map(a => a.i + "@" + a.mon + "#" + root.screenGen) : []
 
     DockWindow {
       required property string modelData
       idx: parseInt(modelData)
+      atMon: modelData.slice(modelData.indexOf("@") + 1, modelData.lastIndexOf("#"))
       svc: root
     }
   }
