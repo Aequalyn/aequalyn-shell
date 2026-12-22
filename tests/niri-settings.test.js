@@ -21,10 +21,10 @@ const niriSection = new Function("root", "return " + settings.slice(a + "niri: "
 
 // A root whose every property has a value of its own, so a key reading another
 // key's property, or the disk value, shows up.
-const OWNED = ["gaps", "borderSize", "rounding", "activeOpacity", "inactiveOpacity",
+const OWNED = ["gaps", "borderSize", "borderOn", "rounding", "activeOpacity", "inactiveOpacity",
                "animationsEnabled", "kbLayout", "naturalScroll", "tapToClick", "clickfingerBehavior"];
 const root = {
-    gapsIn: "gapsIn", borderSize: "borderSize", rounding: "rounding",
+    gapsIn: "gapsIn", borderSize: "borderSize", borderOn: "borderOn", rounding: "rounding",
     activeOpacity: "activeOpacity", inactiveOpacity: "inactiveOpacity",
     animationsEnabled: "animationsEnabled", layout: "layout", kbLayout: "kbLayout",
     naturalScroll: "naturalScroll", tapToClick: "tapToClick", clickfingerBehavior: "clickfingerBehavior", rawSettings: {}
@@ -42,7 +42,7 @@ root.rawSettings = { niri: { gaps: 5, borderSize: 2, layout: "centered", columnW
 out = niriSection(root);
 ok(OWNED.every(k => out[k] === (k === "gaps" ? root.gapsIn : root[k])),
    "the shell's values win over the ones read from disk: " + JSON.stringify(out));
-for (const k of ["layout", "columnWidth", "borderOn", "focusRingWidth", "blurPasses", "shadowEnabled"])
+for (const k of ["layout", "columnWidth", "focusRingWidth", "blurPasses", "shadowEnabled"])
     ok(out[k] === root.rawSettings.niri[k], "kept from disk: " + k);
 ok(root.rawSettings.niri.borderSize === 2, "the section as it was read is not changed in place");
 

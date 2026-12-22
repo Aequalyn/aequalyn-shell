@@ -591,6 +591,9 @@ QtObject {
     property int gapsIn: 5
     property int gapsOut: 10
     property int borderSize: 2
+    // niri draws a border only while this is on; a Border width above zero
+    // turns it back on (see apply()), so the slider is never silently dead.
+    property bool borderOn: true
     property int rounding: 12
     property real activeOpacity: 1.0
     property real inactiveOpacity: 0.95
@@ -770,7 +773,10 @@ QtObject {
                 showWebappsInDock: root.showWebappsInDock,
                 unpinned: root.dockUnpinned
             },
-            hyprland: (root.rawSettings && root.rawSettings.hyprland) ? root.rawSettings.hyprland : {
+            // Kept in step with the values here, never left as the stale
+            // Hyprland-era ones: a generator reads this section only before
+            // a section of its own exists, and then these are the choices.
+            hyprland: Object.assign({}, (root.rawSettings && root.rawSettings.hyprland) || {}, {
                 gapsIn: root.gapsIn,
                 gapsOut: root.gapsOut,
                 borderSize: root.borderSize,
@@ -788,7 +794,7 @@ QtObject {
                 kbLayout: root.kbLayout,
                 followMouse: root.followMouse,
                 sensitivity: root.sensitivity
-            },
+            }),
             // The section as it is on disk comes first: it also holds what the
             // other niri tools keep there (aequalyn-niri-look's ring, colours,
             // blur and shadows, aequalyn-niri-layout's column width and
@@ -798,6 +804,7 @@ QtObject {
             niri: Object.assign({}, (root.rawSettings && root.rawSettings.niri) || {}, {
                 gaps: root.gapsIn,
                 borderSize: root.borderSize,
+                borderOn: root.borderOn,
                 rounding: root.rounding,
                 activeOpacity: root.activeOpacity,
                 inactiveOpacity: root.inactiveOpacity,
@@ -925,6 +932,9 @@ QtObject {
 
     function apply(key, value) {
         root[key] = value
+        // Raising Border width above zero means borders are wanted: turn
+        // them on with it, or niri (border off) shows nothing changing.
+        if (key === "borderSize" && Number(value) > 0) root.borderOn = true
         root.save()
         if (key === "themeApps" || key === "themeMode")
             root.pendingRetheme = true
@@ -1142,6 +1152,7 @@ QtObject {
         root.gapsIn = pick(h.gaps !== undefined ? h.gaps : h.gapsIn, root.gapsIn)
         root.gapsOut = pick(h.gapsOut, root.gapsOut)
         root.borderSize = pick(h.borderSize, root.borderSize)
+        root.borderOn = pick(h.borderOn, root.borderOn)
         root.rounding = pick(h.rounding, root.rounding)
         root.activeOpacity = pick(h.activeOpacity, root.activeOpacity)
         root.inactiveOpacity = pick(h.inactiveOpacity, root.inactiveOpacity)
