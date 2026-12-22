@@ -48,3 +48,8 @@ window-rule {
     tiled-state true
     default-column-width { proportion 0.5; }
 }
+
+// Per-app window rules from the Window rules page (aequalyn-niri-rules).
+// Included last, after the built-in rules above, so they are processed
+// last and win. Seeded empty by aequalyn-session-start.
+include optional=true "aequalyn/window-rules.kdl"

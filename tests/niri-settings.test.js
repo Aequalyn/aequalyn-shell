@@ -22,12 +22,27 @@ const niriSection = new Function("root", "return " + settings.slice(a + "niri: "
 // A root whose every property has a value of its own, so a key reading another
 // key's property, or the disk value, shows up.
 const OWNED = ["gaps", "borderSize", "borderOn", "rounding", "activeOpacity", "inactiveOpacity",
-               "animationsEnabled", "kbLayout", "naturalScroll", "tapToClick", "clickfingerBehavior"];
+               "animationsEnabled", "alwaysCenterSingleColumn", "emptyWorkspaceAboveFirst",
+               "centerFocusedColumn", "kbLayout", "kbOptions", "numlock", "keyboardRepeatDelay",
+               "keyboardRepeatRate", "naturalScroll", "tapToClick", "clickfingerBehavior",
+               "touchpadDwt", "touchpadDisabledExternal", "touchpadDrag",
+               "touchpadAccelProfile", "touchpadAccelSpeed", "touchpadScrollMethod",
+               "mouseNaturalScroll", "mouseAccelProfile", "mouseAccelSpeed", "mouseScrollMethod",
+               "warpMouseToFocus", "focusFollowsMouse"];
 const root = {
     gapsIn: "gapsIn", borderSize: "borderSize", borderOn: "borderOn", rounding: "rounding",
     activeOpacity: "activeOpacity", inactiveOpacity: "inactiveOpacity",
     animationsEnabled: "animationsEnabled", layout: "layout", kbLayout: "kbLayout",
-    naturalScroll: "naturalScroll", tapToClick: "tapToClick", clickfingerBehavior: "clickfingerBehavior", rawSettings: {}
+    alwaysCenterSingleColumn: "alwaysCenterSingleColumn", emptyWorkspaceAboveFirst: "emptyWorkspaceAboveFirst",
+    centerFocusedColumn: "centerFocusedColumn", kbOptions: "kbOptions", numlock: "numlock",
+    keyboardRepeatDelay: "keyboardRepeatDelay", keyboardRepeatRate: "keyboardRepeatRate",
+    naturalScroll: "naturalScroll", tapToClick: "tapToClick", clickfingerBehavior: "clickfingerBehavior",
+    touchpadDwt: "touchpadDwt", touchpadDisabledExternal: "touchpadDisabledExternal",
+    touchpadDrag: "touchpadDrag", touchpadAccelProfile: "touchpadAccelProfile",
+    touchpadAccelSpeed: "touchpadAccelSpeed", touchpadScrollMethod: "touchpadScrollMethod",
+    mouseNaturalScroll: "mouseNaturalScroll", mouseAccelProfile: "mouseAccelProfile",
+    mouseAccelSpeed: "mouseAccelSpeed", mouseScrollMethod: "mouseScrollMethod",
+    warpMouseToFocus: "warpMouseToFocus", focusFollowsMouse: "focusFollowsMouse", rawSettings: {}
 };
 // no section yet: what is written is what the shell holds
 let out = niriSection(root);

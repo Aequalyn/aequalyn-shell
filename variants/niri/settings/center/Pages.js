@@ -14,7 +14,7 @@
 var categories = [
     { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens"] },
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
-    { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
+    { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "winrules", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn"] },
     { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["niri", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
 ];
@@ -73,6 +73,9 @@ var pages = {
                  words: ["Space between windows", "Rounded corners", "Window border", "Blur", "Animations", "See-through windows",
                          "Behind panels", "Blur behind panels", "Smooth blur", "Frost", "Maelstrom", "Darkness", "Colour of the blur"],
                  also: "gaps rounding border opacity transparency effects hyprland backdrop dim zoom iris mosaic swirl" },
+    winrules:  { label: "Window rules", icon: "\u{F0B3B}", file: "WindowRules",
+                 words: ["Window rules", "Per-app window rules", "Open floating", "Open on a workspace", "Open on a screen"],
+                 also: "app id title match floating maximized fullscreen opacity column width block out screencast per app rules" },
     switcher:  { label: "Window switcher", icon: "\u{F05B1}", file: "WindowSwitcher",
                  words: ["Alt + Tab", "Switch windows", "Window list"],
                  also: "altscape alt tab switcher overview expose" },

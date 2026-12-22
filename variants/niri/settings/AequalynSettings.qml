@@ -594,6 +594,30 @@ QtObject {
     // niri draws a border only while this is on; a Border width above zero
     // turns it back on (see apply()), so the slider is never silently dead.
     property bool borderOn: true
+    // Arranging: centering and the empty workspace (niri layout options).
+    // centerFocusedColumn "" follows the layout mode (see aequalyn-niri-apply).
+    property bool alwaysCenterSingleColumn: false
+    property bool emptyWorkspaceAboveFirst: false
+    property string centerFocusedColumn: ""
+    // Input page: keyboard options, touchpad/mouse behaviour, pointer focus.
+    // Written to the niri section and rendered into input.kdl by
+    // aequalyn-niri-apply; repeat 0 means niri's own default.
+    property string kbOptions: ""
+    property bool numlock: false
+    property int keyboardRepeatDelay: 0
+    property int keyboardRepeatRate: 0
+    property bool touchpadDwt: false
+    property bool touchpadDisabledExternal: false
+    property bool touchpadDrag: true
+    property string touchpadAccelProfile: ""
+    property real touchpadAccelSpeed: 0
+    property string touchpadScrollMethod: ""
+    property bool mouseNaturalScroll: false
+    property string mouseAccelProfile: ""
+    property real mouseAccelSpeed: 0
+    property string mouseScrollMethod: ""
+    property bool warpMouseToFocus: false
+    property bool focusFollowsMouse: false
     property int rounding: 12
     property real activeOpacity: 1.0
     property real inactiveOpacity: 0.95
@@ -809,10 +833,29 @@ QtObject {
                 activeOpacity: root.activeOpacity,
                 inactiveOpacity: root.inactiveOpacity,
                 animationsEnabled: root.animationsEnabled,
+                alwaysCenterSingleColumn: root.alwaysCenterSingleColumn,
+                emptyWorkspaceAboveFirst: root.emptyWorkspaceAboveFirst,
+                centerFocusedColumn: root.centerFocusedColumn,
                 kbLayout: root.kbLayout,
+                kbOptions: root.kbOptions,
+                numlock: root.numlock,
+                keyboardRepeatDelay: root.keyboardRepeatDelay,
+                keyboardRepeatRate: root.keyboardRepeatRate,
                 naturalScroll: root.naturalScroll,
                 tapToClick: root.tapToClick,
-                clickfingerBehavior: root.clickfingerBehavior
+                clickfingerBehavior: root.clickfingerBehavior,
+                touchpadDwt: root.touchpadDwt,
+                touchpadDisabledExternal: root.touchpadDisabledExternal,
+                touchpadDrag: root.touchpadDrag,
+                touchpadAccelProfile: root.touchpadAccelProfile,
+                touchpadAccelSpeed: root.touchpadAccelSpeed,
+                touchpadScrollMethod: root.touchpadScrollMethod,
+                mouseNaturalScroll: root.mouseNaturalScroll,
+                mouseAccelProfile: root.mouseAccelProfile,
+                mouseAccelSpeed: root.mouseAccelSpeed,
+                mouseScrollMethod: root.mouseScrollMethod,
+                warpMouseToFocus: root.warpMouseToFocus,
+                focusFollowsMouse: root.focusFollowsMouse
             }),
             power: {
                 lockEnabled: root.lockEnabled,
@@ -1153,6 +1196,25 @@ QtObject {
         root.gapsOut = pick(h.gapsOut, root.gapsOut)
         root.borderSize = pick(h.borderSize, root.borderSize)
         root.borderOn = pick(h.borderOn, root.borderOn)
+        root.alwaysCenterSingleColumn = pick(h.alwaysCenterSingleColumn, root.alwaysCenterSingleColumn)
+        root.emptyWorkspaceAboveFirst = pick(h.emptyWorkspaceAboveFirst, root.emptyWorkspaceAboveFirst)
+        root.centerFocusedColumn = pick(h.centerFocusedColumn, root.centerFocusedColumn)
+        root.kbOptions = pick(h.kbOptions, root.kbOptions)
+        root.numlock = pick(h.numlock, root.numlock)
+        root.keyboardRepeatDelay = pick(h.keyboardRepeatDelay, root.keyboardRepeatDelay)
+        root.keyboardRepeatRate = pick(h.keyboardRepeatRate, root.keyboardRepeatRate)
+        root.touchpadDwt = pick(h.touchpadDwt, root.touchpadDwt)
+        root.touchpadDisabledExternal = pick(h.touchpadDisabledExternal, root.touchpadDisabledExternal)
+        root.touchpadDrag = pick(h.touchpadDrag, root.touchpadDrag)
+        root.touchpadAccelProfile = pick(h.touchpadAccelProfile, root.touchpadAccelProfile)
+        root.touchpadAccelSpeed = pick(h.touchpadAccelSpeed, root.touchpadAccelSpeed)
+        root.touchpadScrollMethod = pick(h.touchpadScrollMethod, root.touchpadScrollMethod)
+        root.mouseNaturalScroll = pick(h.mouseNaturalScroll, root.mouseNaturalScroll)
+        root.mouseAccelProfile = pick(h.mouseAccelProfile, root.mouseAccelProfile)
+        root.mouseAccelSpeed = pick(h.mouseAccelSpeed, root.mouseAccelSpeed)
+        root.mouseScrollMethod = pick(h.mouseScrollMethod, root.mouseScrollMethod)
+        root.warpMouseToFocus = pick(h.warpMouseToFocus, root.warpMouseToFocus)
+        root.focusFollowsMouse = pick(h.focusFollowsMouse, root.focusFollowsMouse)
         root.rounding = pick(h.rounding, root.rounding)
         root.activeOpacity = pick(h.activeOpacity, root.activeOpacity)
         root.inactiveOpacity = pick(h.inactiveOpacity, root.inactiveOpacity)

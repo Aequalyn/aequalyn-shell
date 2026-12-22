@@ -91,6 +91,42 @@ CcPage {
     }
 
     CcSection {
+        title: "Centering and workspaces"
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+            Text {
+                Layout.preferredWidth: 200
+                text: "Center the focused column"
+                color: Cc.theme.textPrimary
+                font.family: Cc.sans
+                font.pixelSize: 12
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+            }
+            CcChoice {
+                Layout.fillWidth: true
+                setting: "centerFocusedColumn"
+                options: [
+                    { key: "", label: "Follow layout" },
+                    { key: "never", label: "Never" },
+                    { key: "always", label: "Always" },
+                    { key: "on-overflow", label: "On overflow" }
+                ]
+            }
+        }
+        CcToggle {
+            setting: "alwaysCenterSingleColumn"
+            title: "Center a lone column"
+            sub: "A workspace with a single column always centers it."
+        }
+        CcToggle {
+            setting: "emptyWorkspaceAboveFirst"
+            title: "Empty workspace above the first"
+            sub: "Adds an empty workspace before the first one, as well as after the last."
+        }
+    }
+
+    CcSection {
         title: "Space and borders"
         hint: "These still apply to niri's columns."
         CcSlider { title: "Gaps"; setting: "gapsIn"; from: 0; to: 32; step: 1; unit: " px" }
