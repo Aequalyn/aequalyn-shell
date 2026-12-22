@@ -25,7 +25,7 @@ Item {
   // its code here; its width along the bar, 0 for every other widget
   readonly property int boxed: file === "" && userFile === "" ? UserPlugins.boxedOf(modelData) : 0
   // a widget of a plugin that is off is not loaded at all (Widgets.js: plugins)
-  readonly property string plugin: userFile !== "" ? modelData : Widgets.pluginFor(modelData)
+  readonly property string plugin: userFile !== "" || boxed > 0 ? modelData : Widgets.pluginFor(modelData)
   readonly property bool pluginOn: plugin === "" || AequalynSettings.enabledPlugins.indexOf(plugin) >= 0
   readonly property bool beingDragged: band.dragging && band.dragRegion === region && band.dragIndex === index
   // BarDecor measures these slots and only counts the ones that say whether they're hovered
