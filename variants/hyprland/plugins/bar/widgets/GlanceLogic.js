@@ -10,7 +10,10 @@
 // the real one, on the way to the interactive PAM setup step.
 // Where the locked install in the README puts the binary: a plain venv built
 // from `glanced-0.4.0.lock`, every package in it pinned to one version and one
-// SHA-256. It is the only path the panel will pick on its own.
+// SHA-256 -- the dependencies. `glanced` itself is then overlaid from the
+// pinned fork commit (upstream 0.4.0 plus libcamera capture for raw-Bayer
+// cameras; see GlanceQuick's Install). It is the only path the panel will
+// pick on its own.
 var LOCKED_GLANCECTL_SUFFIX = "/.local/share/glance/bin/glancectl"
 var SYSTEMCTL = "/usr/bin/systemctl"
 var SETSID = "/usr/bin/setsid"

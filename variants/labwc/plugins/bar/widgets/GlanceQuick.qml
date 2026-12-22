@@ -308,14 +308,20 @@ QuickPopup {
                 glyph: "\u{F0193}"
                 label: "Install glanced"
                 onClicked: {
-                    // the lockfile sits beside this file: resolve it from here, not from a
+                    // The lockfile sits beside this file: resolve it from here, not from a
                     // config-dir name or a checkout layout that may not match (both stale
                     // paths pointed at nothing, pip failed, and the terminal closed on the
-                    // spot). Hold the terminal open afterwards, like "Enable sudo face
-                    // auth", so a failure is read instead of flashing past.
+                    // spot). Dependencies come from the lock, hash-pinned as ever, but
+                    // glanced itself is then overlaid from the pinned fork commit below:
+                    // upstream 0.4.0 plus libcamera capture, without which MIPI/IPU
+                    // cameras open but never deliver a frame. --system-site-packages
+                    // so the venv sees Arch's python-libcamera bindings. Hold the
+                    // terminal open afterwards, like "Enable sudo face auth", so a
+                    // failure is read instead of flashing past.
                     const lock = decodeURIComponent(Qt.resolvedUrl("glanced-0.4.0.lock").toString().replace("file://", ""));
-                    const cmd = "python -m venv ~/.local/share/glance && "
+                    const cmd = "python -m venv --system-site-packages ~/.local/share/glance && "
                         + "~/.local/share/glance/bin/pip install --require-hashes -r \"" + lock + "\" && "
+                        + "~/.local/share/glance/bin/pip install --no-deps --force-reinstall \"glanced[runtime,gui] @ git+https://github.com/nightdevil00/glance-linux@bdc4bd4a04edc33d1dabda3a002f8154765a375e\" && "
                         + "~/.local/share/glance/bin/glancectl setup; "
                         + "echo; read -p 'Press Enter to close...'"
                     Quickshell.execDetached(["/usr/bin/xdg-terminal-exec", "sh", "-c", cmd])
