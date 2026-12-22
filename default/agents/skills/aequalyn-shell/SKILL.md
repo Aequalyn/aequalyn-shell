@@ -17,12 +17,14 @@ python3 default/agents/skills/aequalyn-shell/scripts/docfind.py <words...>
 
 References live next to this file in `references/` (`porting.md`,
 `qml-i18n.md`, `settings.md`, `hyprland.md`, `niri.md`, `labwc.md`,
-`gaming.md`, `ecosystem.md`, `scripts.md`, `deploy-test.md`). The
+`gaming.md`, `ecosystem.md`, `scripts.md`, `deploy-test.md`,
+`troubleshooting.md`). The
 repo-root `SKILL.md` is a symlink to this file — one source of truth.
 Topic → reference: settings not landing → `settings.md`; GUI overflowing
 or untranslated text → `qml-i18n.md`; a script/command → `scripts.md`;
 compositor quirk → its file; shipping/testing → `deploy-test.md`;
-themes/plugins/security/webapps → `ecosystem.md`.
+themes/plugins/security/webapps → `ecosystem.md`; something broken →
+`troubleshooting.md`.
 
 ## Session model — read this first
 
@@ -68,6 +70,11 @@ point is an `Item`; bar widgets follow the `bar`/`screen` contract; declare
 `sandbox`/`needsRoot` honestly (pinned argv only); IPC via a named
 `IpcHandler`; load-failure grace is the manager's job (`ecosystem.md`,
 full standard in `PLUGINS.md`).
+
+**Fix a bug:** reproduce → isolate (load checks, logs, bisect the newest
+change) → fix in the owning file → add/extend the nearest regression test →
+verify live with the original reproduction. Symptom table and the full
+recipe: `troubleshooting.md`.
 
 ## Where things live
 
