@@ -53,3 +53,7 @@ window-rule {
 // Included last, after the built-in rules above, so they are processed
 // last and win. Seeded empty by aequalyn-session-start.
 include optional=true "aequalyn/window-rules.kdl"
+
+// Per-surface layer rules from the Layer rules page
+// (aequalyn-niri-layer-rules), likewise included last.
+include optional=true "aequalyn/layer-rules.kdl"

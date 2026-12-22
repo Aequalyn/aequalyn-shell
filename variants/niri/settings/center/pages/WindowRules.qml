@@ -26,12 +26,22 @@ CcPage {
     function blank() {
         return { appId: "", title: "", excludeAppId: "", excludeTitle: "",
                  floatingOnly: null, activeOnly: null,
+                 focusedOnly: null, activeInColumnOnly: null, castTargetOnly: null,
+                 urgentOnly: null, atStartupOnly: null,
                  floating: null, maximized: null, maximizedToEdges: null,
                  fullscreen: null, focused: null, display: "", width: 0, height: 0, opacity: 0,
                  workspace: "", output: "", blur: false, blockOut: false,
                  drawBorderWithBackground: null, blurXray: null,
                  cornerRadius: 0, scrollFactor: 0, minWidth: 0, maxWidth: 0, minHeight: 0, maxHeight: 0,
                  blurNoise: 0, blurSaturation: 0, variableRefreshRate: false,
+                 tiledState: null, clipToGeometry: null, babaIsFloat: false,
+                 ringOn: null, ringWidth: 0, ringActiveColor: "", ringInactiveColor: "", ringUrgentColor: "",
+                 borderOn: null, borderWidth: 0, borderActiveColor: "", borderInactiveColor: "", borderUrgentColor: "",
+                 ruleShadowOn: null, ruleShadowSoftness: 0, ruleShadowSpread: 0, ruleShadowOffsetY: 0,
+                 ruleShadowDrawBehind: false, ruleShadowColor: "", ruleShadowInactiveColor: "",
+                 tabActiveColor: "", tabInactiveColor: "", tabUrgentColor: "",
+                 popupOpacity: 0, popupCornerRadius: 0, popupBlur: false, popupBlurXray: null,
+                 popupBlurNoise: 0, popupBlurSaturation: 0,
                  floatingAnchor: "", floatingX: 32, floatingY: 32 };
     }
     function tri(v) { return v === true ? "true" : v === false ? "false" : ""; }
@@ -39,7 +49,12 @@ CcPage {
     function hasMatcher(r) {
         return !!(r.appId || r.title || r.excludeAppId || r.excludeTitle
                   || r.floatingOnly !== null && r.floatingOnly !== undefined
-                  || r.activeOnly !== null && r.activeOnly !== undefined);
+                  || r.activeOnly !== null && r.activeOnly !== undefined
+                  || r.focusedOnly !== null && r.focusedOnly !== undefined
+                  || r.activeInColumnOnly !== null && r.activeInColumnOnly !== undefined
+                  || r.castTargetOnly !== null && r.castTargetOnly !== undefined
+                  || r.urgentOnly !== null && r.urgentOnly !== undefined
+                  || r.atStartupOnly !== null && r.atStartupOnly !== undefined);
     }
 
     function commit() {
@@ -169,6 +184,96 @@ CcPage {
                     options: page.triOptions
                     current: page.tri(modelData.activeOnly)
                     onChosen: key => page.setField(index, "activeOnly", page.untri(key))
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Focused windows only"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.focusedOnly)
+                    onChosen: key => page.setField(index, "focusedOnly", page.untri(key))
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Active in column only"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.activeInColumnOnly)
+                    onChosen: key => page.setField(index, "activeInColumnOnly", page.untri(key))
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Screencast target only"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.castTargetOnly)
+                    onChosen: key => page.setField(index, "castTargetOnly", page.untri(key))
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Urgent windows only"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.urgentOnly)
+                    onChosen: key => page.setField(index, "urgentOnly", page.untri(key))
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "At startup only"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.atStartupOnly)
+                    onChosen: key => page.setField(index, "atStartupOnly", page.untri(key))
                 }
             }
             RowLayout {
@@ -341,6 +446,45 @@ CcPage {
                 spacing: 10
                 Text {
                     Layout.preferredWidth: 180
+                    text: "Tiled state"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.tiledState)
+                    onChosen: key => page.setField(index, "tiledState", page.untri(key))
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Clip to geometry"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.clipToGeometry)
+                    onChosen: key => page.setField(index, "clipToGeometry", page.untri(key))
+                }
+            }
+            CcToggle { title: "Float up and down"; sub: "Niri's travelling floating windows."
+                       checked: !!modelData.babaIsFloat
+                       onToggled: v => page.setField(index, "babaIsFloat", v) }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
                     text: "Floating position"
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
@@ -385,6 +529,188 @@ CcPage {
                        onCommitted: v => page.setField(index, "blurNoise", Math.round(v)) }
             CcSlider { title: "Blur saturation"; value: modelData.blurSaturation || 0; from: 0; to: 300; step: 10; unit: "%"; zeroText: "Default"
                        onCommitted: v => page.setField(index, "blurSaturation", Math.round(v)) }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Focus ring"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.ringOn)
+                    onChosen: key => page.setField(index, "ringOn", page.untri(key))
+                }
+            }
+            CcSlider { title: "Focus ring width"; value: modelData.ringWidth || 0; from: 0; to: 32; step: 1; unit: " px"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "ringWidth", Math.round(v)) }
+            CcRow {
+                title: "Ring active colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#89b4fa"
+                    text: modelData.ringActiveColor
+                    onAccepted: page.setField(index, "ringActiveColor", text)
+                }
+            }
+            CcRow {
+                title: "Ring inactive colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#45475a"
+                    text: modelData.ringInactiveColor
+                    onAccepted: page.setField(index, "ringInactiveColor", text)
+                }
+            }
+            CcRow {
+                title: "Ring urgent colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#f38ba8"
+                    text: modelData.ringUrgentColor
+                    onAccepted: page.setField(index, "ringUrgentColor", text)
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Border"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.borderOn)
+                    onChosen: key => page.setField(index, "borderOn", page.untri(key))
+                }
+            }
+            CcSlider { title: "Border width"; value: modelData.borderWidth || 0; from: 0; to: 32; step: 1; unit: " px"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "borderWidth", Math.round(v)) }
+            CcRow {
+                title: "Border active colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#89b4fa"
+                    text: modelData.borderActiveColor
+                    onAccepted: page.setField(index, "borderActiveColor", text)
+                }
+            }
+            CcRow {
+                title: "Border inactive colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#45475a"
+                    text: modelData.borderInactiveColor
+                    onAccepted: page.setField(index, "borderInactiveColor", text)
+                }
+            }
+            CcRow {
+                title: "Border urgent colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#f38ba8"
+                    text: modelData.borderUrgentColor
+                    onAccepted: page.setField(index, "borderUrgentColor", text)
+                }
+            }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Shadow"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.ruleShadowOn)
+                    onChosen: key => page.setField(index, "ruleShadowOn", page.untri(key))
+                }
+            }
+            CcSlider { title: "Softness"; value: modelData.ruleShadowSoftness || 0; from: 0; to: 100; step: 1; unit: " px"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "ruleShadowSoftness", Math.round(v)) }
+            CcSlider { title: "Spread"; value: modelData.ruleShadowSpread || 0; from: 0; to: 100; step: 1; unit: " px"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "ruleShadowSpread", Math.round(v)) }
+            CcSlider { title: "Offset"; value: modelData.ruleShadowOffsetY || 0; from: 0; to: 100; step: 1; unit: " px"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "ruleShadowOffsetY", Math.round(v)) }
+            CcToggle { title: "Draw behind windows"; checked: !!modelData.ruleShadowDrawBehind
+                       onToggled: v => page.setField(index, "ruleShadowDrawBehind", v) }
+            CcRow {
+                title: "Shadow colour"; sub: "Focused windows"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#00000070"
+                    text: modelData.ruleShadowColor
+                    onAccepted: page.setField(index, "ruleShadowColor", text)
+                }
+            }
+            CcRow {
+                title: "Inactive shadow colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#00000070"
+                    text: modelData.ruleShadowInactiveColor
+                    onAccepted: page.setField(index, "ruleShadowInactiveColor", text)
+                }
+            }
+            CcRow {
+                title: "Tab active colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#89b4fa"
+                    text: modelData.tabActiveColor
+                    onAccepted: page.setField(index, "tabActiveColor", text)
+                }
+            }
+            CcRow {
+                title: "Tab inactive colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#45475a"
+                    text: modelData.tabInactiveColor
+                    onAccepted: page.setField(index, "tabInactiveColor", text)
+                }
+            }
+            CcRow {
+                title: "Tab urgent colour"
+                CcField {
+                    Layout.fillWidth: true; placeholder: "#f38ba8"
+                    text: modelData.tabUrgentColor
+                    onAccepted: page.setField(index, "tabUrgentColor", text)
+                }
+            }
+            CcSlider { title: "Pop-up opacity"; value: modelData.popupOpacity || 0; from: 0; to: 100; step: 5; unit: "%"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "popupOpacity", Math.round(v)) }
+            CcSlider { title: "Pop-up corner radius"; value: modelData.popupCornerRadius || 0; from: 0; to: 64; step: 1; unit: " px"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "popupCornerRadius", Math.round(v)) }
+            CcToggle { title: "Blur behind pop-ups"; checked: !!modelData.popupBlur
+                       onToggled: v => page.setField(index, "popupBlur", v) }
+            RowLayout {
+                Layout.fillWidth: true
+                spacing: 10
+                Text {
+                    Layout.preferredWidth: 180
+                    text: "Pop-up X-ray blur"
+                    color: Cc.theme.textPrimary
+                    font.family: Cc.sans
+                    font.pixelSize: 12
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+                }
+                CcChoice {
+                    Layout.fillWidth: true
+                    options: page.triOptions
+                    current: page.tri(modelData.popupBlurXray)
+                    onChosen: key => page.setField(index, "popupBlurXray", page.untri(key))
+                }
+            }
+            CcSlider { title: "Pop-up blur noise"; value: modelData.popupBlurNoise || 0; from: 0; to: 20; step: 1; unit: "%"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "popupBlurNoise", Math.round(v)) }
+            CcSlider { title: "Pop-up blur saturation"; value: modelData.popupBlurSaturation || 0; from: 0; to: 300; step: 10; unit: "%"; zeroText: "Default"
+                       onCommitted: v => page.setField(index, "popupBlurSaturation", Math.round(v)) }
             CcToggle { title: "Hide from screen capture"; sub: "Blocked out of screencasts, for password managers and messengers."
                        checked: !!modelData.blockOut
                        onToggled: v => page.setField(index, "blockOut", v) }
