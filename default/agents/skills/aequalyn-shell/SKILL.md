@@ -1,6 +1,6 @@
 ---
 name: aequalyn-shell
-description: Develop the Aequalyn QuickShell desktop on Hyprland, niri, labwc and the gaming session (QML, plugins, bar, docks, settings, themes, store, security, watchdog, updates).
+description: Develop the Aequalyn QuickShell desktop on Hyprland, niri, labwc and the gaming session (QML, plugins, bar, docks, settings, themes, store, security, watchdog, updates). Use for shell/UI/variant work; for core-repo install, bin/ scripts and migrations use the aequalyn skill.
 ---
 
 # Aequalyn Shell — development skill (router)
@@ -71,9 +71,12 @@ full standard in `PLUGINS.md`).
 
 ## Where things live
 
-- Repos (edit here): `~/Projects/aequalyn` (bin/ tools, `config/`,
-  `install.sh`, `migrations/`), `~/Projects/aequalyn-shell` (this tree),
-  `-installer`, `-pkgs`, `-themes`, `-market`, `-lockscreens`.
+- Source repos: `aequalyn` (bin/ tools, `config/`, `install.sh`,
+  `migrations/`), `aequalyn-shell` (this tree), `-installer`, `-pkgs`,
+  `-themes`, `-market`, `-lockscreens`. **Dev checkouts are optional**: on
+  the maintainer's machine they live in `~/Projects/…`; a normal user's
+  machine has no checkout — detect with `test -d` and fall back to the
+  installed tree + live copies below. Never assume `~/Projects` exists.
 - Installed (root-owned, read-only — never edit): `/usr/share/aequalyn/`
   (its `bin/` also refreshed into `/usr/local/bin`) and
   `/usr/share/aequalyn/shell/`. `aequalyn-update` syncs both from GitHub
@@ -82,10 +85,19 @@ full standard in `PLUGINS.md`).
 - Live copies edits must reach: variant shell → its config dir;
   `aequalyn` `bin/*` and `variants/*/bin/*` → `~/.local/bin/`;
   compositor configs → `~/.config/{hypr,niri,labwc}/…`.
+- XDG layout on installed systems: config in `~/.config/` (shells,
+  compositors, `aequalyn/settings.json`), per-user scripts in
+  `~/.local/bin/` (system copies also refreshed into `/usr/local/bin/`),
+  data in `~/.local/share/` (webapp entries/icons, Store plugins, themes),
+  state in `~/.local/state/aequalyn/`. Honour `$XDG_CONFIG_HOME` /
+  `$XDG_DATA_HOME` / `$XDG_STATE_HOME` when set; `/usr/share/aequalyn/`
+  stays read-only installed source.
 - This skill: `default/agents/skills/aequalyn-shell/` is provisioned to
   `~/.agents/skills/` (and claude/codex/pi/gemini equivalents) on update,
   references and `scripts/docfind.py` included. Repo-root `SKILL.md` is a
-  symlink to it.
+  symlink to it. The core repo's `SKILL.md` is provisioned alongside it as
+  the `aequalyn` skill (linked to the resolved core tree by
+  `aequalyn-provision-user`).
 
 ## Variants and porting (short form)
 

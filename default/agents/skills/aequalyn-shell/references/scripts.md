@@ -6,11 +6,11 @@ The directories are the inventory — **run `ls`, don't trust a memorized
 list** (this reference deliberately does not enumerate every tool):
 
 ```sh
-ls ~/Projects/aequalyn/bin/aequalyn-*                       # shared tools
-ls ~/Projects/aequalyn/variants/<runner>/bin/*              # per-compositor tools
-find ~/Projects/aequalyn-shell/tools \
-     ~/Projects/aequalyn-shell/variants/*/plugins \
-     -path '*/bin/*' -type f                                # shell/plugin helpers
+ROOT=${AEQUALYN_ROOT:-/usr/share/aequalyn}   # installed tree; dev checkout: $HOME/Projects/aequalyn
+ls "$ROOT"/bin/aequalyn-* "$ROOT"/variants/*/bin/*        # shared + per-compositor tools
+find "${AEQUALYN_SHELL_DIR:-$ROOT/shell}"/tools \
+     "${AEQUALYN_SHELL_DIR:-$ROOT/shell}"/variants/*/plugins \
+     -path '*/bin/*' -type f 2>/dev/null                  # shell/plugin helpers
 ```
 
 Installed copies: `~/.local/bin/` (per-user, from `install.sh`) and

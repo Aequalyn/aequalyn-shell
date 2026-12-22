@@ -16,7 +16,7 @@
 ```sh
 for v in hyprland niri labwc; do timeout 8 qs -p "variants/$v/shell.qml"; done
 for t in tests/*.test.js; do node "$t"; done          # in aequalyn-shell
-python3 ~/Projects/aequalyn/tests/test_niri_config.py # niri KDL generation
+python3 tests/test_niri_config.py    # in an aequalyn checkout (dev machines); niri KDL generation
 python3 common/i18n/build.py                          # after table edits
 niri validate -c ~/.config/niri/config.kdl            # after KDL changes
 grim out.png                                          # screenshot layout changes
