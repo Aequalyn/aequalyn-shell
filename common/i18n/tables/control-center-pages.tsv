@@ -686,3 +686,103 @@ A time of your own; the internet's is then turned off.	O oră aleasă de tine; c
 Set the time	Setează ora	Tijd instellen	Régler l'heure	Ajustar la hora
 24 hours	24 de ore	24 uur	24 heures	24 horas
 12 hours	12 ore	12 uur	12 heures	12 horas
+
+# niri Window look / Arrange / Input additions (blur, animations, struts, centering, window rules)
+Struts shrink the window area from an edge, like outer gaps. Negative values pull windows outward.	Struturile micșorează suprafața ferestrelor de la o margine, ca niște rosturi exterioare. Valorile negative trag ferestrele spre exterior.	Struts verkleinen het venstergebied vanaf een rand, als een buitenmarge. Negatieve waarden trekken vensters naar buiten.	Les entretoises réduisent la surface des fenêtres depuis un bord, comme des marges extérieures. Les valeurs négatives attirent les fenêtres vers l'extérieur.	Los puntales reducen el área de las ventanas desde un borde, como márgenes exteriores. Los valores negativos acercan las ventanas al exterior.
+Left strut	Strut stânga	Linker strut	Entretoise gauche	Puntal izquierdo
+Right strut	Strut dreapta	Rechter strut	Entretoise droite	Puntal derecho
+Top strut	Strut sus	Bovenste strut	Entretoise haute	Puntal superior
+Bottom strut	Strut jos	Onderste strut	Entretoise basse	Puntal inferior
+Show the insert hint	Arată indiciul de inserare	De invoegtip tonen	Afficher l'indice d'insertion	Mostrar el indicador de inserción
+Where a window will land while you move it.	Unde va ajunge o fereastră când o muți.	Waar een venster landt terwijl je het verplaatst.	Où une fenêtre atterrira pendant que vous la déplacez.	Dónde caerá una ventana mientras la mueves.
+Insert hint colour	Culoarea indiciului de inserare	Kleur van de invoegtip	Couleur de l'indice d'insertion	Color del indicador de inserción
+Tab indicator	Indicatorul de file	Tabindicator	Indicateur d'onglet	Indicador de pestañas
+Drawn beside columns in tabbed display (Super + W toggles a column).	Desenat lângă coloanele în modul cu file (Super + W comută o coloană).	Getekend naast kolommen in tabweergave (Super + W schakelt een kolom).	Dessiné à côté des colonnes en affichage à onglets (Super + W bascule une colonne).	Dibujado junto a las columnas en vista con pestañas (Super + W alterna una columna).
+Show tab indicator	Arată indicatorul de file	Tabindicator tonen	Afficher l'indicateur d'onglet	Mostrar el indicador de pestañas
+Hide for a single window	Ascunde-l pentru o singură fereastră	Verbergen bij één venster	Masquer pour une seule fenêtre	Ocultar para una sola ventana
+X-ray blur	Estompare X-ray	X-ray-vervaging	Flou X-ray	Desenfoque X-ray
+Blur the wallpaper behind a window, ignoring other windows below it. Off blurs everything below (experimental, and costs more).	Estompează fundalul din spatele unei ferestre, ignorând celelalte ferestre de dedesubt. Dezactivat estompează tot ce e dedesubt (experimental și consumă mai mult).	Vervaag de achtergrond achter een venster en negeer andere vensters eronder. Uit vervaagt alles eronder (experimenteel en kost meer).	Floute le fond derrière une fenêtre en ignorant les autres fenêtres en dessous. Désactivé floute tout ce qui est en dessous (expérimental et plus coûteux).	Desenfoca el fondo detrás de una ventana e ignora las demás ventanas debajo. Desactivado desenfoca todo lo que hay debajo (experimental y consume más).
+Draw behind windows	Desenează în spatele ferestrelor	Achter vensters tekenen	Dessiner derrière les fenêtres	Dibujar detrás de las ventanas
+The shadow goes behind the window, not only around it, so nothing shows through rounded corners.	Umbra se trage în spatele ferestrei, nu doar în jurul ei, ca să nu se vadă nimic prin colțurile rotunjite.	De schaduw gaat achter het venster, niet alleen eromheen, zodat er niets door afgeronde hoeken heen schijnt.	L'ombre passe derrière la fenêtre, pas seulement autour, pour que rien ne se voie à travers les coins arrondis.	La sombra va detrás de la ventana, no solo alrededor, para que nada se transparente en las esquinas redondeadas.
+Shadow colour	Culoarea umbrei	Schaduwkleur	Couleur de l'ombre	Color de la sombra
+Inactive shadow colour	Culoarea umbrei inactive	Kleur van inactieve schaduw	Couleur de l'ombre inactive	Color de la sombra inactiva
+Empty follows niri's paler shadow	Gol urmează umbra mai palidă a niri	Leeg volgt niri's blekere schaduw	Vide suit l'ombre plus pâle de niri	Vacío sigue la sombra más pálida de niri
+How windows open, close and move. Springs also follow touchpad swipes.	Cum se deschid, se închid și se mișcă ferestrele. Arcurile urmăresc și mișcările touchpadului.	Hoe vensters openen, sluiten en bewegen. Veren volgen ook touchpadbewegingen.	Comment les fenêtres s'ouvrent, se ferment et bougent. Les ressorts suivent aussi les gestes du pavé tactile.	Cómo se abren, se cierran y se mueven las ventanas. Los muelles también siguen los gestos del panel táctil.
+Window opening	Deschiderea ferestrei	Venster openen	Ouverture de la fenêtre	Apertura de la ventana
+Opening curve	Curba de deschidere	Openingscurve	Courbe d'ouverture	Curva de apertura
+Window closing	Închiderea ferestrei	Venster sluiten	Fermeture de la fenêtre	Cierre de la ventana
+Closing curve	Curba de închidere	Sluitingscurve	Courbe de fermeture	Curva de cierre
+Movement damping	Amortizarea mișcării	Bewegingsdemping	Amortissement du mouvement	Amortiguación del movimiento
+1 settles without bouncing; lower bounces at the end.	1 se așază fără salt; mai mic sare la sfârșit.	1 komt tot rust zonder te stuiteren; lager stuitert aan het einde.	1 se stabilise sans rebond ; plus bas rebondit à la fin.	1 se asienta sin rebotar; más bajo rebota al final.
+Movement stiffness	Rigiditatea mișcării	Bewegingsstijfheid	Raideur du mouvement	Rigidez del movimiento
+Higher is quicker and firmer; lower is slower and softer.	Mai mare înseamnă mai rapid și mai ferm; mai mic, mai lent și mai moale.	Hoger is sneller en strakker; lager is langzamer en zachter.	Plus élevé est plus rapide et plus ferme ; plus bas est plus lent et plus souple.	Más alto es más rápido y firme; más bajo es más lento y suave.
+Slowdown	Încetinire	Vertraging	Ralentissement	Ralentización
+Expo	Expo	Expo	Expo	Expo
+Quad	Quad	Quad	Quad	Quad
+Cubic	Cubic	Cubic	Cubic	Cubic
+The keyboard layout and options, the touchpad, the mouse and pointer focus. The keys themselves are on their own page.	Aranjamentul tastaturii și opțiunile sale, touchpadul, mouse-ul și focalizarea indicatorului. Tastele însele au propria lor pagină.	De toetsenbordindeling en -opties, het touchpad, de muis en de aanwijzerfocus. De toetsen zelf hebben een eigen pagina.	La disposition du clavier et ses options, le pavé tactile, la souris et le focus du pointeur. Les touches ont leur propre page.	La distribución del teclado y sus opciones, el panel táctil, el ratón y el foco del puntero. Las teclas tienen su propia página.
+Layout options	Opțiunile aranjamentului	Indelingsopties	Options de disposition	Opciones de distribución
+xkb options, for example compose:ralt or ctrl:nocaps.	Opțiuni xkb, de exemplu compose:ralt sau ctrl:nocaps.	xkb-opties, bijvoorbeeld compose:ralt of ctrl:nocaps.	Options xkb, par exemple compose:ralt ou ctrl:nocaps.	Opciones xkb, por ejemplo compose:ralt o ctrl:nocaps.
+Num Lock at startup	Num Lock la pornire	Num Lock bij het opstarten	Verr num au démarrage	Bloqueo numérico al inicio
+Key repeat	Repetarea tastelor	Toetsherhaling	Répétition des touches	Repetición de teclas
+Delay before repeating	Întârzierea înainte de repetare	Vertraging voor herhaling	Délai avant répétition	Retraso antes de repetir
+Repeat rate	Viteza de repetare	Herhaalsnelheid	Vitesse de répétition	Velocidad de repetición
+Disable while typing	Dezactivează-l în timpul tastării	Uitschakelen tijdens typen	Désactiver pendant la frappe	Desactivar al escribir
+The touchpad stops answering while the keyboard is in use.	Touchpadul nu mai răspunde cât timp e folosită tastatura.	Het touchpad reageert niet meer terwijl het toetsenbord in gebruik is.	Le pavé tactile ne répond plus pendant l'utilisation du clavier.	El panel táctil deja de responder mientras se usa el teclado.
+Off with an external mouse	Oprite cu un mouse extern	Uit met een externe muis	Désactivé avec une souris externe	Desactivado con un ratón externo
+Ignore the touchpad while another mouse or touchpad is plugged in.	Ignoră touchpadul cât timp alt mouse sau touchpad e conectat.	Negeer het touchpad terwijl een andere muis of touchpad is aangesloten.	Ignorer le pavé tactile quand une autre souris ou un autre pavé est branché.	Ignorar el panel táctil mientras hay otro ratón o panel conectado.
+Tap and drag	Atingere și tragere	Tikken en slepen	Toucher et glisser	Tocar y arrastrar
+Tap, hold and move to drag a window or select text.	Atinge, ține apăsat și mișcă pentru a trage o fereastră sau a selecta text.	Tik, houd vast en beweeg om een venster te slepen of tekst te selecteren.	Touchez, maintenez et déplacez pour faire glisser une fenêtre ou sélectionner du texte.	Toca, mantén y mueve para arrastrar una ventana o seleccionar texto.
+Acceleration profile	Profilul de accelerare	Acceleratieprofiel	Profil d'accélération	Perfil de aceleración
+Adaptive (default)	Adaptiv (implicit)	Adaptief (standaard)	Adaptatif (par défaut)	Adaptivo (predeterminado)
+Adaptive	Adaptiv	Adaptief	Adaptatif	Adaptivo
+Acceleration speed	Viteza de accelerare	Acceleratiesnelheid	Vitesse d'accélération	Velocidad de aceleración
+Scroll method	Metoda de derulare	Scrollmethode	Méthode de défilement	Método de desplazamiento
+Two fingers (default)	Două degete (implicit)	Twee vingers (standaard)	Deux doigts (par défaut)	Dos dedos (predeterminado)
+Two fingers	Două degete	Twee vingers	Deux doigts	Dos dedos
+Natural scrolling on the mouse	Derulare naturală pe mouse	Natuurlijk scrollen op de muis	Défilement naturel sur la souris	Desplazamiento natural en el ratón
+No scrolling	Fără derulare	Niet scrollen	Pas de défilement	Sin desplazamiento
+Pointer focus	Focalizarea indicatorului	Aanwijzerfocus	Focus du pointeur	Foco del puntero
+Move the pointer to a focused window	Mută indicatorul la fereastra focalizată	Verplaats de aanwijzer naar een gefocust venster	Déplacer le pointeur vers la fenêtre focusée	Mover el puntero a la ventana enfocada
+The pointer follows keyboard focus into the newly focused window.	Indicatorul urmează focalizarea de la tastatură în fereastra nou focalizată.	De aanwijzer volgt de toetsenbordfocus naar het nieuw gefocuste venster.	Le pointeur suit le focus du clavier dans la fenêtre nouvellement focusée.	El puntero sigue el foco del teclado hasta la ventana recién enfocada.
+Focus follows the pointer	Focalizarea urmează indicatorul	Focus volgt de aanwijzer	Le focus suit le pointeur	El foco sigue al puntero
+Windows gain focus as the pointer moves over them.	Ferestrele primesc focalizarea pe măsură ce indicatorul trece peste ele.	Vensters krijgen focus zodra de aanwijzer erover beweegt.	Les fenêtres prennent le focus lorsque le pointeur passe sur elles.	Las ventanas reciben el foco cuando el puntero pasa sobre ellas.
+Centering and workspaces	Centrare și spații de lucru	Centreren en werkruimtes	Centrage et espaces de travail	Centrado y espacios de trabajo
+Center the focused column	Centrează coloana focalizată	Centreer de gefocuste kolom	Centrer la colonne focusée	Centrar la columna con foco
+Follow layout	Urmează aranjamentul	Indeling volgen	Suivre la disposition	Seguir la disposición
+On overflow	La depășire	Bij overloop	En cas de débordement	Al desbordar
+Center a lone column	Centrează o coloană singuratică	Centreer een enkele kolom	Centrer une colonne seule	Centrar una columna sola
+A workspace with a single column always centers it.	Un spațiu de lucru cu o singură coloană o centrează întotdeauna.	Een werkruimte met één kolom centreert die altijd.	Un espace de travail avec une seule colonne la centre toujours.	Un espacio de trabajo con una sola columna la centra siempre.
+Empty workspace above the first	Spațiu de lucru gol deasupra primului	Lege werkruimte boven de eerste	Espace de travail vide au-dessus du premier	Espacio de trabajo vacío sobre el primero
+Adds an empty workspace before the first one, as well as after the last.	Adaugă un spațiu de lucru gol înaintea primului, precum și după ultimul.	Voegt een lege werkruimte toe vóór de eerste, net als na de laatste.	Ajoute un espace de travail vide avant le premier, ainsi qu'après le dernier.	Añade un espacio de trabajo vacío antes del primero, además de después del último.
+Window rules	Reguli pentru ferestre	Vensterregels	Règles de fenêtres	Reglas de ventana
+How specific apps open: floating, on a screen, at a size, with blur. Rules run top to bottom; later ones win.	Cum se deschid aplicațiile anume: plutitoare, pe un ecran, la o dimensiune, cu estompare. Regulile se aplică de sus în jos; cele de mai jos câștigă.	Hoe specifieke apps openen: zwevend, op een scherm, op een grootte, met vervaging. Regels worden van boven naar beneden toegepast; latere winnen.	Comment des applications précises s'ouvrent : flottante, sur un écran, à une taille, avec flou. Les règles s'appliquent de haut en bas ; les suivantes priment.	Cómo se abren aplicaciones concretas: flotante, en una pantalla, a un tamaño, con desenfoque. Las reglas se aplican de arriba abajo; las siguientes ganan.
+App id and title are regular expressions — niri's pick-window message shows a window's own, and ^…$ means an exact match. Both together must match; either alone is enough. Only the settings you change are written, so “Off” here means niri sets it false, not “leave it alone”. New windows only: rules for opening apply when a window first opens.	ID-ul aplicației și titlul sunt expresii regulate — mesajul pick-window al niri arată valorile unei ferestre, iar ^…$ înseamnă potrivire exactă. Ambele împreună trebuie să se potrivească; oricare singur e suficient. Se scriu doar setările pe care le schimbi, deci „Off” aici înseamnă că niri îl setează pe fals, nu „lasă-l neatins”. Doar pentru ferestre noi: regulile de deschidere se aplică la prima deschidere.	App-id en titel zijn reguliere expressies — niri's pick-window-bericht toont die van een venster, en ^…$ betekent een exacte match. Samen moeten ze allebei matchen; elk afzonderlijk is genoeg. Alleen de instellingen die je verandert worden geschreven, dus „Uit” betekent hier dat niri het op false zet, niet „laat het met rust”. Alleen voor nieuwe vensters: openingsregels gelden als een venster voor het eerst opent.	L'ID d'application et le titre sont des expressions rationnelles — le message pick-window de niri affiche ceux d'une fenêtre, et ^…$ signifie une correspondance exacte. Ensemble, ils doivent tous correspondre ; l'un seul suffit. Seuls les réglages modifiés sont écrits, donc « Off » ici signifie que niri le met à false, pas « laisser tranquille ». Fenêtres nouvelles uniquement : les règles d'ouverture s'appliquent à la première ouverture.	El ID de aplicación y el título son expresiones regulares: el mensaje pick-window de niri muestra los de una ventana, y ^…$ significa coincidencia exacta. Juntos deben coincidir ambos; cualquiera solo basta. Solo se escriben los ajustes que cambias, así que «Off» aquí significa que niri lo pone en falso, no «dejarlo en paz». Solo para ventanas nuevas: las reglas de apertura se aplican la primera vez que se abre una ventana.
+Rule %1	Regula %1	Regel %1	Règle %1	Regla %1
+Needs an app id or a title — without one this rule is not saved.	Îi trebuie un ID de aplicație sau un titlu — fără unul, regula nu se salvează.	Er is een app-id of een titel nodig — zonder een daarvan wordt de regel niet bewaard.	Il faut un ID d'application ou un titre — sans l'un d'eux, la règle n'est pas enregistrée.	Necesita un ID de aplicación o un título: sin ninguno, la regla no se guarda.
+App id	ID aplicație	App-id	ID d'application	ID de aplicación
+Floating	Plutitoare	Zwevend	Flottante	Flotante
+Maximized	Maximizată	Gemaximaliseerd	Maximisée	Maximizada
+Maximized to the edges	Maximizată până la margini	Gemaximaliseerd tot de randen	Maximisée jusqu'aux bords	Maximizada hasta los bordes
+Focus when it opens	Focalizare la deschidere	Focus bij het openen	Focus à l'ouverture	Foco al abrirse
+Display	Afișare	Weergave	Affichage	Visualización
+Tabbed	Cu file	Met tabbladen	À onglets	Con pestañas
+Open on workspace	Deschidere pe spațiul de lucru	Openen op werkruimte	Ouvrir sur l'espace de travail	Abrir en el espacio de trabajo
+Open on screen	Deschidere pe ecran	Openen op scherm	Ouvrir sur l'écran	Abrir en la pantalla
+Blur behind the window	Estompare în spatele ferestrei	Vervaging achter het venster	Flou derrière la fenêtre	Desenfoque detrás de la ventana
+Hide from screen capture	Ascunde de capturile de ecran	Verbergen voor schermopname	Masquer des captures d'écran	Ocultar de las capturas de pantalla
+Blocked out of screencasts, for password managers and messengers.	Blocat în transmisiile video, pentru managere de parole și mesagerie.	Geblokkeerd in schermopnames, voor wachtwoordmanagers en messengers.	Masqué dans les diffusions d'écran, pour les gestionnaires de mots de passe et les messageries.	Bloqueado en las retransmisiones de pantalla, para gestores de contraseñas y mensajería.
+Remove rule	Elimină regula	Regel verwijderen	Supprimer la règle	Eliminar regla
+Add a window rule	Adaugă o regulă pentru fereastră	Een vensterregel toevoegen	Ajouter une règle de fenêtre	Añadir una regla de ventana
+Rules are written to ~/.config/niri/aequalyn/window-rules.kdl and included after Aequalyn's built-in rules, so yours win over them. For rules by hand (more matchers and settings than this page has), edit ~/.config/niri/config.kdl directly.	Regulile se scriu în ~/.config/niri/aequalyn/window-rules.kdl și sunt incluse după regulile încorporate ale Aequalyn, deci ale tale câștigă în fața lor. Pentru reguli scrise de mână (mai mulți descriptori și setări decât are această pagină), editează direct ~/.config/niri/config.kdl.	Regels worden geschreven naar ~/.config/niri/aequalyn/window-rules.kdl en opgenomen na de ingebouwde regels van Aequalyn, dus de jouwe winnen daarvan. Voor regels met de hand (meer matchers en instellingen dan deze pagina heeft), bewerk ~/.config/niri/config.kdl rechtstreeks.	Les règles sont écrites dans ~/.config/niri/aequalyn/window-rules.kdl et incluses après les règles intégrées d'Aequalyn, donc les vôtres priment sur elles. Pour des règles à la main (plus de critères et de réglages que cette page), éditez directement ~/.config/niri/config.kdl.	Las reglas se escriben en ~/.config/niri/aequalyn/window-rules.kdl y se incluyen después de las reglas integradas de Aequalyn, así que las tuyas ganan. Para reglas a mano (más criterios y ajustes de los que tiene esta página), edita directamente ~/.config/niri/config.kdl.
+Per-app window rules	Reguli pentru ferestre per aplicație	Vensterregels per app	Règles de fenêtres par application	Reglas de ventana por aplicación
+Open floating	Deschidere plutitoare	Zwevend openen	Ouverture flottante	Apertura flotante
+Open on a workspace	Deschidere pe un spațiu de lucru	Openen op een werkruimte	Ouvrir sur un espace de travail	Abrir en un espacio de trabajo
+Open on a screen	Deschidere pe un ecran	Openen op een scherm	Ouvrir sur un écran	Abrir en una pantalla
+Focused windows	Ferestre focalizate	Gefocuste vensters	Fenêtres focusées	Ventanas con foco
+Touchpad acceleration profile	Profilul de accelerare al touchpadului	Acceleratieprofiel van het touchpad	Profil d'accélération du pavé tactile	Perfil de aceleración del panel táctil
+Touchpad acceleration speed	Viteza de accelerare a touchpadului	Acceleratiesnelheid van het touchpad	Vitesse d'accélération du pavé tactile	Velocidad de aceleración del panel táctil
+Touchpad scroll method	Metoda de derulare a touchpadului	Scrollmethode van het touchpad	Méthode de défilement du pavé tactile	Método de desplazamiento del panel táctil
+Mouse acceleration profile	Profilul de accelerare al mouse-ului	Acceleratieprofiel van de muis	Profil d'accélération de la souris	Perfil de aceleración del ratón
+Mouse acceleration speed	Viteza de accelerare a mouse-ului	Acceleratiesnelheid van de muis	Vitesse d'accélération de la souris	Velocidad de aceleración del ratón
+Mouse scroll method	Metoda de derulare a mouse-ului	Scrollmethode van de muis	Méthode de défilement de la souris	Método de desplazamiento del ratón
