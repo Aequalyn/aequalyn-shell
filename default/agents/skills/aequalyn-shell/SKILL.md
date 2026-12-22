@@ -10,7 +10,9 @@ open the one reference for your task before editing.** Matching by hand
 works; matching by search is faster:
 
 ```sh
-python3 scripts/docfind.py <words...>   # e.g. docfind.py column width niri
+python3 ~/.agents/skills/aequalyn-shell/scripts/docfind.py <words...>  # e.g. column width niri
+# from an aequalyn-shell checkout instead:
+python3 default/agents/skills/aequalyn-shell/scripts/docfind.py <words...>
 ```
 
 References live next to this file in `references/` (`porting.md`,
