@@ -14,6 +14,12 @@ An edited keybind is marked in rc.xml with
 so the page can keep editing it after its key has changed. The person's other
 rc.xml settings are left exactly as they are.
 """
+import sys as _aequalyn_sys
+
+if any(_a in ("-h", "--help") for _a in _aequalyn_sys.argv[1:]):
+    print(__doc__ or "Usage: see the header of this script.")
+    _aequalyn_sys.exit(0)
+
 import json
 import os
 import re

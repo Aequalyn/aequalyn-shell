@@ -20,6 +20,12 @@
 
 Everything stays in ~/.local/state/aequalyn-clipscape. No network, no shell.
 """
+import sys as _aequalyn_sys
+
+if any(_a in ("-h", "--help") for _a in _aequalyn_sys.argv[1:]):
+    print(__doc__ or "Usage: see the header of this script.")
+    _aequalyn_sys.exit(0)
+
 import hashlib
 import json
 import os

@@ -14,6 +14,12 @@ The final line is the result. Errors are {"ok":false,"error":"..."} and exit 1.
 --self-test checks the pure helpers without touching the network.
 """
 
+import sys as _aequalyn_sys
+
+if any(_a in ("-h", "--help") for _a in _aequalyn_sys.argv[1:]):
+    print(__doc__ or "Usage: see the header of this script.")
+    _aequalyn_sys.exit(0)
+
 import http.client
 import json
 import re

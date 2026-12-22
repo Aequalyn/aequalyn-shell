@@ -30,6 +30,12 @@ It only ever runs nmcli, as you; NetworkManager decides what you may change. Eve
 is checked before it is handed over, and a password never goes on a command line (where
 any program could read it): it goes to nmcli on stdin.
 """
+import sys as _aequalyn_sys
+
+if any(_a in ("-h", "--help") for _a in _aequalyn_sys.argv[1:]):
+    print(__doc__ or "Usage: see the header of this script.")
+    _aequalyn_sys.exit(0)
+
 import ipaddress
 import json
 import os

@@ -9,6 +9,12 @@
 # Only the key state is read (EVIOCGKEY on /dev/input/event*, needs the input group);
 # nothing is grabbed and no key events are taken. Prints "unavailable" when no
 # keyboard can be read, "timeout" after a minute.
+import sys as _aequalyn_sys
+
+if any(_a in ("-h", "--help") for _a in _aequalyn_sys.argv[1:]):
+    print(__doc__ or "Usage: see the header of this script.")
+    _aequalyn_sys.exit(0)
+
 import fcntl
 import glob
 import os

@@ -41,6 +41,12 @@ that would be created, with the secrets redacted. No NetworkManager call is
 made in that mode, which makes it safe to use in tests.
 """
 
+import sys as _aequalyn_sys
+
+if any(_a in ("-h", "--help") for _a in _aequalyn_sys.argv[1:]):
+    print(__doc__ or "Usage: see the header of this script.")
+    _aequalyn_sys.exit(0)
+
 import base64
 import hashlib
 import json

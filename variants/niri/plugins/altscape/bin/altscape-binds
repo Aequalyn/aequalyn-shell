@@ -1,4 +1,14 @@
 #!/usr/bin/env bash
+for _aequalyn_arg in "$@"; do
+    case "$_aequalyn_arg" in
+        -h|--help)
+            echo "Usage: $0 [options] - see the header of $0"
+            awk 'NR == 1 {next} /^#/ {sub(/^# ?/, ""); print; next} {exit}' "$0"
+            exit 0
+            ;;
+    esac
+done
+
 # writes / removes the alt+tab binds (and super+alt+shift+s for the settings) for niri.
 # Run by the Altscape plugin of the Aequalyn shell (plugins/altscape/Service.qml).
 #
