@@ -157,8 +157,25 @@ Item {
                            + "/aequalyn/" + slot.modelData + "/size.json" : ""
     watchChanges: true
     printErrors: false
-    onFileChanged: reload()
+    onFileChanged: { reload(); slot.boxStarting = false; }
     onLoaded: { try { const d = JSON.parse(text()); slot.boxW = Math.round(Number(slot.bar.vertical ? d.h : d.w)) || 0; } catch (e) {} }
+  }
+  // turned on while the shell runs, its walled process takes a few seconds to start: until it
+  // has drawn its widget (it writes size.json then) the slot shows the plugin's own icon
+  property bool boxStarting: false
+  onPluginOnChanged: {
+    slot.boxStarting = slot.boxed > 0 && slot.pluginOn;
+    if (slot.boxStarting) boxStartTimeout.restart();
+  }
+  Timer { id: boxStartTimeout; interval: 15000; onTriggered: slot.boxStarting = false }
+  Text {
+    visible: slot.boxStarting && slot.boxed > 0
+    anchors.centerIn: parent
+    text: { const p = UserPlugins.byId(slot.modelData); return p && p.info && p.info.icon ? p.info.icon : "\u{F0431}"; }
+    color: slot.bar.textColor
+    opacity: 0.5
+    font.family: slot.bar.iconFont
+    font.pixelSize: 16
   }
 
   // a boxed widget is dragged on its own surface: its host writes where the pointer is
