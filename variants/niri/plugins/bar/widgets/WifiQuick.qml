@@ -1,5 +1,5 @@
 // Wi-Fi's quick panel: Wi-Fi on or off, the networks around (the strongest first), and
-// a password asked for right here when a network needs one; last, the Wi-Fi page.
+// a password asked for beside it when a network needs one; last, the Wi-Fi page.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -68,45 +68,15 @@ QuickPopup {
         wrapMode: Text.WordWrap
     }
 
-    // a password, for a network that needs one and isn't known yet
-    QuickCard {
-        visible: !!q.asking
-        Text {
-            Layout.fillWidth: true
-            text: (q.asking ? Tr.t("Password for %1", [q.asking.name]) : "")
-            color: Quick.theme.textPrimary
-            font.family: Quick.mono
-            font.pixelSize: 12
-            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
-        }
-        Rectangle {
-            Layout.fillWidth: true
-            implicitHeight: 40
-            radius: 10
-            color: Quick.theme.bgBase
-            border.width: 1
-            border.color: psk.activeFocus ? Quick.theme.accentPrimary : Quick.theme.bgBorder
-            TextInput {
-                id: psk
-                anchors.fill: parent
-                anchors.leftMargin: 12
-                anchors.rightMargin: 12
-                verticalAlignment: TextInput.AlignVCenter
-                echoMode: TextInput.Password
-                color: Quick.theme.textPrimary
-                font.family: Quick.mono
-                font.pixelSize: 13
-                clip: true
-                onAccepted: q.join()
-                Keys.onEscapePressed: q.asking = null
-            }
-        }
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 8
-            QuickWide { label: "Cancel"; onClicked: q.asking = null }
-            QuickWide { label: "Connect"; on: true; enabled: psk.text.length >= 8; onClicked: q.join() }
-        }
+    // a password, for a network that needs one and isn't known yet: asked on
+    // WifiPasswordPanel, its own layer-shell panel beside the bar -- this
+    // popup never takes keyboard focus, so a field in here cannot be typed in
+    property var pskPanel: WifiPasswordPanel {
+        anchorItem: q.anchorItem
+        askingName: q.asking ? q.asking.name : ""
+        panelWidth: q.panelWidth
+        onSubmitted: (password) => q.joinWith(password)
+        onCancelled: q.asking = null
     }
     // a network that wants an account (eduroam) has more to fill in than fits here: its form
     // is on the Wi-Fi page
@@ -115,13 +85,11 @@ QuickPopup {
         q.dismissed()
         q.bar.openPage("wifi")
     }
-    function join() {
-        if (!q.asking || psk.text.length < 8) return
-        WifiService.connectWithPsk(q.asking, psk.text)
-        psk.text = ""
+    function joinWith(password) {
+        if (!q.asking || password.length < 8) return
+        WifiService.connectWithPsk(q.asking, password)
         q.asking = null
     }
-    onAskingChanged: { psk.text = ""; if (asking) psk.forceActiveFocus() }
     onVisibleChanged: if (!visible) q.asking = null
 
     QuickLabel { visible: WifiService.wifiEnabled && q.list.length > 0; text: "Networks" }
