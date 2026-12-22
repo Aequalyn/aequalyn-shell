@@ -54,8 +54,16 @@ CcPage {
         printErrors: false
         onLoaded: {
             try {
-                const w = JSON.parse(text() || "{}").niri.columnWidth;
-                page.columnWidth = w ? String(w) : "0.42";
+                const w = parseFloat(JSON.parse(text() || "{}").niri.columnWidth);
+                const opts = ["0.25", "0.33333", "0.42", "0.5", "0.75", "1"];
+                let best = "0.42", bestDist = Infinity;
+                if (isFinite(w)) {
+                    for (const o of opts) {
+                        const d = Math.abs(parseFloat(o) - w);
+                        if (d < bestDist) { bestDist = d; best = o; }
+                    }
+                }
+                page.columnWidth = best;
             } catch (e) { page.columnWidth = "0.42" }
         }
     }
