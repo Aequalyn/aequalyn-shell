@@ -475,7 +475,7 @@ QtObject {
 
     // the Store's plugins that have a widget, by their own name
     readonly property var userWidgetLabels: UserPlugins.list.reduce((o, p) => {
-        if (UserPlugins.widgetOf(p.id) !== "") o[p.id] = p.label
+        if (UserPlugins.hasWidget(p.id)) o[p.id] = p.label
         return o
     }, {})
 
@@ -872,7 +872,7 @@ QtObject {
         // turned on: its widget onto the bar (right side, before the gear), unless one of
         // its widgets is there already
         if (on) {
-            root.placeWidget(UserPlugins.widgetOf(id) !== "" ? [id] : Widgets.widgetsOf(id))
+            root.placeWidget(UserPlugins.hasWidget(id) ? [id] : Widgets.widgetsOf(id))
         }
         root.save()
     }
@@ -891,7 +891,7 @@ QtObject {
     property var userWidgets: []
     function placeUserWidgets() {
         if (!root.ready) return
-        const fresh = UserPlugins.list.filter(p => UserPlugins.widgetOf(p.id) !== "" && root.userWidgets.indexOf(p.id) < 0
+        const fresh = UserPlugins.list.filter(p => UserPlugins.hasWidget(p.id) && root.userWidgets.indexOf(p.id) < 0
             && (root.enabledPlugins || []).indexOf(p.id) >= 0).map(p => p.id)
         if (fresh.length === 0) return
         root.userWidgets = root.userWidgets.concat(fresh)
@@ -903,6 +903,8 @@ QtObject {
         function onListChanged() { root.placeUserWidgets() }
     }
     onEnabledPluginsChanged: Qt.callLater(root.placeUserWidgets)
+    // the Store's plugins can be read before the settings are: place them once both are
+    onReadyChanged: if (root.ready) Qt.callLater(root.placeUserWidgets)
 
     function apply(key, value) {
         root[key] = value

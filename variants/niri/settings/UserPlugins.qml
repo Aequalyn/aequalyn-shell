@@ -29,6 +29,8 @@ Singleton {
         const p = root.byId(id);
         return p && p.widget && Widgets.fileFor(id) === "" ? p.widget : "";
     }
+    // it has a bar widget, drawn in the shell or by its walled process (boxed)
+    function hasWidget(id) { return root.widgetOf(id) !== "" || root.boxedOf(id) > 0; }
     function rescan(): bool { if (!scan.running) scan.running = true; return true; }
 
     property Process scan: Process {
