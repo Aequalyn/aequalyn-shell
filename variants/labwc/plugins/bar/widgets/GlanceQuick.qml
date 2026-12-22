@@ -20,7 +20,6 @@ QuickPopup {
     readonly property var nextAction: backend && backend.binaryOk ? backend.nextAction : null
 
     property double nowMs: Date.now()
-    property string passphrase: ""
 
     Timer {
         interval: 1000
@@ -34,9 +33,6 @@ QuickPopup {
         if (visible) {
             q.nowMs = Date.now()
             if (backend) backend.refresh()
-            if (q.backend && q.backend.canArm) Qt.callLater(function() { passField.forceActiveFocus() })
-        } else {
-            q.passphrase = ""
         }
     }
 
@@ -62,10 +58,20 @@ QuickPopup {
         return Quick.theme.textPrimary
     }
 
-    function submitArm(remember) {
-        if (!q.backend || !q.backend.canArm || q.passphrase === "" || q.backend.actionBusy) return
-        q.backend.arm(q.passphrase, remember)
-        q.passphrase = ""
+    function submitArm(passphrase, remember) {
+        if (!q.backend || !q.backend.canArm || passphrase === "" || q.backend.actionBusy) return
+        q.backend.arm(passphrase, remember)
+    }
+
+    // the passphrase ask: its own layer-shell panel beside the bar, because
+    // a field in this popup never receives keys on niri (WifiPasswordPanel)
+    property var passPanel: GlancePassPanel {
+        anchorItem: q.anchorItem
+        active: q.visible && q.backend && q.backend.canArm
+        fieldEnabled: !(q.backend && q.backend.actionBusy)
+        panelWidth: q.panelWidth
+        onArmRequested: (passphrase, remember) => q.submitArm(passphrase, remember)
+        onCancelled: q.dismissed()
     }
 
     // --- body ---
@@ -116,38 +122,7 @@ QuickPopup {
             }
         }
 
-        // arming inline
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 8
-            visible: q.backend && q.backend.canArm
-
-            TextField {
-                id: passField
-                Layout.fillWidth: true
-                echoMode: TextInput.Password
-                placeholderText: "Passphrase"
-                text: q.passphrase
-                enabled: !(q.backend && q.backend.actionBusy)
-                onTextChanged: if (text !== q.passphrase) q.passphrase = text
-                onAccepted: q.submitArm(false)
-                Keys.onEscapePressed: q.dismissed()
-            }
-
-            RowLayout {
-                spacing: 8
-                Button {
-                    text: "Arm"
-                    enabled: q.passphrase !== "" && !(q.backend && q.backend.actionBusy)
-                    onClicked: q.submitArm(false)
-                }
-                Button {
-                    text: "Arm and remember"
-                    enabled: q.passphrase !== "" && !(q.backend && q.backend.actionBusy)
-                    onClicked: q.submitArm(true)
-                }
-            }
-        }
+        // arming is asked on passPanel (above), beside this panel
 
         // identities
         ColumnLayout {
@@ -333,11 +308,16 @@ QuickPopup {
                 glyph: "\u{F0193}"
                 label: "Install glanced"
                 onClicked: {
-                    const cmd = "lock=\"$HOME/.config/quickshell/plugins/bar/widgets/glanced-0.4.0.lock\"; "
-                        + "[ -f \"$lock\" ] || lock=\"$HOME/Projects/aequalyn-shell/plugins/bar/widgets/glanced-0.4.0.lock\"; "
-                        + "python -m venv ~/.local/share/glance && "
-                        + "~/.local/share/glance/bin/pip install --require-hashes -r \"$lock\" && "
-                        + "~/.local/share/glance/bin/glancectl setup"
+                    // the lockfile sits beside this file: resolve it from here, not from a
+                    // config-dir name or a checkout layout that may not match (both stale
+                    // paths pointed at nothing, pip failed, and the terminal closed on the
+                    // spot). Hold the terminal open afterwards, like "Enable sudo face
+                    // auth", so a failure is read instead of flashing past.
+                    const lock = decodeURIComponent(Qt.resolvedUrl("glanced-0.4.0.lock").toString().replace("file://", ""));
+                    const cmd = "python -m venv ~/.local/share/glance && "
+                        + "~/.local/share/glance/bin/pip install --require-hashes -r \"" + lock + "\" && "
+                        + "~/.local/share/glance/bin/glancectl setup; "
+                        + "echo; read -p 'Press Enter to close...'"
                     Quickshell.execDetached(["/usr/bin/xdg-terminal-exec", "sh", "-c", cmd])
                 }
             }
