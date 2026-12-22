@@ -23,26 +23,33 @@ const niriSection = new Function("root", "return " + settings.slice(a + "niri: "
 // key's property, or the disk value, shows up.
 const OWNED = ["gaps", "borderSize", "borderOn", "rounding", "activeOpacity", "inactiveOpacity",
                "animationsEnabled", "alwaysCenterSingleColumn", "emptyWorkspaceAboveFirst",
-               "centerFocusedColumn", "kbLayout", "kbOptions", "numlock", "keyboardRepeatDelay",
+               "centerFocusedColumn", "kbLayout", "kbOptions", "kbTrackLayout", "numlock", "keyboardRepeatDelay",
                "keyboardRepeatRate", "naturalScroll", "tapToClick", "clickfingerBehavior",
-               "touchpadDwt", "touchpadDisabledExternal", "touchpadDrag",
-               "touchpadAccelProfile", "touchpadAccelSpeed", "touchpadScrollMethod",
+               "touchpadDwt", "touchpadDwtp", "touchpadDisabledExternal", "touchpadDrag", "touchpadDragLock",
+               "touchpadAccelProfile", "touchpadAccelSpeed", "touchpadScrollMethod", "touchpadScrollFactor",
+               "touchpadTapButtonMap", "touchpadLeftHanded", "touchpadMiddleEmulation",
                "mouseNaturalScroll", "mouseAccelProfile", "mouseAccelSpeed", "mouseScrollMethod",
-               "warpMouseToFocus", "focusFollowsMouse"];
+               "mouseScrollButtonLock", "mouseLeftHanded", "mouseMiddleEmulation",
+               "warpMouseToFocus", "focusFollowsMouse", "workspaceAutoBackAndForth", "overviewHotCorner"];
 const root = {
     gapsIn: "gapsIn", borderSize: "borderSize", borderOn: "borderOn", rounding: "rounding",
     activeOpacity: "activeOpacity", inactiveOpacity: "inactiveOpacity",
     animationsEnabled: "animationsEnabled", layout: "layout", kbLayout: "kbLayout",
     alwaysCenterSingleColumn: "alwaysCenterSingleColumn", emptyWorkspaceAboveFirst: "emptyWorkspaceAboveFirst",
-    centerFocusedColumn: "centerFocusedColumn", kbOptions: "kbOptions", numlock: "numlock",
+    centerFocusedColumn: "centerFocusedColumn", kbOptions: "kbOptions", kbTrackLayout: "kbTrackLayout", numlock: "numlock",
     keyboardRepeatDelay: "keyboardRepeatDelay", keyboardRepeatRate: "keyboardRepeatRate",
     naturalScroll: "naturalScroll", tapToClick: "tapToClick", clickfingerBehavior: "clickfingerBehavior",
-    touchpadDwt: "touchpadDwt", touchpadDisabledExternal: "touchpadDisabledExternal",
-    touchpadDrag: "touchpadDrag", touchpadAccelProfile: "touchpadAccelProfile",
+    touchpadDwt: "touchpadDwt", touchpadDwtp: "touchpadDwtp", touchpadDisabledExternal: "touchpadDisabledExternal",
+    touchpadDrag: "touchpadDrag", touchpadDragLock: "touchpadDragLock", touchpadAccelProfile: "touchpadAccelProfile",
     touchpadAccelSpeed: "touchpadAccelSpeed", touchpadScrollMethod: "touchpadScrollMethod",
+    touchpadScrollFactor: "touchpadScrollFactor", touchpadTapButtonMap: "touchpadTapButtonMap",
+    touchpadLeftHanded: "touchpadLeftHanded", touchpadMiddleEmulation: "touchpadMiddleEmulation",
     mouseNaturalScroll: "mouseNaturalScroll", mouseAccelProfile: "mouseAccelProfile",
     mouseAccelSpeed: "mouseAccelSpeed", mouseScrollMethod: "mouseScrollMethod",
-    warpMouseToFocus: "warpMouseToFocus", focusFollowsMouse: "focusFollowsMouse", rawSettings: {}
+    mouseScrollButtonLock: "mouseScrollButtonLock", mouseLeftHanded: "mouseLeftHanded",
+    mouseMiddleEmulation: "mouseMiddleEmulation",
+    warpMouseToFocus: "warpMouseToFocus", focusFollowsMouse: "focusFollowsMouse",
+    workspaceAutoBackAndForth: "workspaceAutoBackAndForth", overviewHotCorner: "overviewHotCorner", rawSettings: {}
 };
 // no section yet: what is written is what the shell holds
 let out = niriSection(root);

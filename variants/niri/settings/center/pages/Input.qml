@@ -35,6 +35,27 @@ CcPage {
             setting: "numlock"
             title: "Num Lock at startup"
         }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+            Text {
+                Layout.preferredWidth: 180
+                text: "Remember the layout"
+                color: Cc.theme.textPrimary
+                font.family: Cc.sans
+                font.pixelSize: 12
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+            }
+            CcChoice {
+                Layout.fillWidth: true
+                setting: "kbTrackLayout"
+                options: [
+                    { key: "", label: "Global (default)" },
+                    { key: "global", label: "Everywhere" },
+                    { key: "window", label: "Per window" }
+                ]
+            }
+        }
     }
 
     CcSection {
@@ -74,6 +95,26 @@ CcPage {
             setting: "touchpadDrag"
             title: "Tap and drag"
             sub: "Tap, hold and move to drag a window or select text."
+        }
+        CcToggle {
+            setting: "touchpadDwtp"
+            title: "Disable while a trackpoint is used"
+            sub: "The touchpad stops answering while the trackpoint moves."
+        }
+        CcToggle {
+            setting: "touchpadDragLock"
+            title: "Keep dragging after lifting a finger"
+            sub: "A tap-and-drag continues even if your finger briefly leaves the pad."
+        }
+        CcToggle {
+            setting: "touchpadLeftHanded"
+            title: "Left-handed touchpad"
+            sub: "Swap the touchpad's left and right ends."
+        }
+        CcToggle {
+            setting: "touchpadMiddleEmulation"
+            title: "Middle-click with both buttons"
+            sub: "Pressing the left and right ends together clicks the middle button."
         }
         RowLayout {
             Layout.fillWidth: true
@@ -119,6 +160,28 @@ CcPage {
                 ]
             }
         }
+        CcSlider { setting: "touchpadScrollFactor"; title: "Scroll speed"; from: 0.25; to: 3; step: 0.25; decimals: 2; unit: "×" }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+            Text {
+                Layout.preferredWidth: 180
+                text: "Tap buttons"
+                color: Cc.theme.textPrimary
+                font.family: Cc.sans
+                font.pixelSize: 12
+                elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+            }
+            CcChoice {
+                Layout.fillWidth: true
+                setting: "touchpadTapButtonMap"
+                options: [
+                    { key: "", label: "Default (left, right, middle)" },
+                    { key: "left-right-middle", label: "Left, right, middle" },
+                    { key: "left-middle-right", label: "Left, middle, right" }
+                ]
+            }
+        }
     }
 
     CcSection {
@@ -127,6 +190,21 @@ CcPage {
             setting: "mouseNaturalScroll"
             title: "Natural scrolling on the mouse"
             sub: "The page moves the way your fingers do, like on a phone."
+        }
+        CcToggle {
+            setting: "mouseScrollButtonLock"
+            title: "Hold the scroll button"
+            sub: "With button scrolling, one press starts it and another stops it, instead of holding the button down."
+        }
+        CcToggle {
+            setting: "mouseLeftHanded"
+            title: "Left-handed mouse"
+            sub: "Swap the mouse's left and right buttons."
+        }
+        CcToggle {
+            setting: "mouseMiddleEmulation"
+            title: "Middle-click with both buttons"
+            sub: "Pressing the left and right buttons together clicks the middle button."
         }
         RowLayout {
             Layout.fillWidth: true
@@ -186,6 +264,20 @@ CcPage {
             setting: "focusFollowsMouse"
             title: "Focus follows the pointer"
             sub: "Windows gain focus as the pointer moves over them."
+        }
+    }
+
+    CcSection {
+        title: "Workspaces"
+        CcToggle {
+            setting: "workspaceAutoBackAndForth"
+            title: "Press a workspace key twice to go back"
+            sub: "Choosing the workspace you are already on returns to the previous one."
+        }
+        CcToggle {
+            setting: "overviewHotCorner"
+            title: "Overview from the top-left corner"
+            sub: "Moving the pointer to the very corner opens and closes the overview."
         }
     }
 }

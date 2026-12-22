@@ -603,21 +603,33 @@ QtObject {
     // Written to the niri section and rendered into input.kdl by
     // aequalyn-niri-apply; repeat 0 means niri's own default.
     property string kbOptions: ""
+    property string kbTrackLayout: ""
     property bool numlock: false
     property int keyboardRepeatDelay: 0
     property int keyboardRepeatRate: 0
     property bool touchpadDwt: false
+    property bool touchpadDwtp: false
     property bool touchpadDisabledExternal: false
     property bool touchpadDrag: true
+    property bool touchpadDragLock: false
     property string touchpadAccelProfile: ""
     property real touchpadAccelSpeed: 0
     property string touchpadScrollMethod: ""
+    property real touchpadScrollFactor: 1
+    property string touchpadTapButtonMap: ""
+    property bool touchpadLeftHanded: false
+    property bool touchpadMiddleEmulation: false
     property bool mouseNaturalScroll: false
     property string mouseAccelProfile: ""
     property real mouseAccelSpeed: 0
     property string mouseScrollMethod: ""
+    property bool mouseScrollButtonLock: false
+    property bool mouseLeftHanded: false
+    property bool mouseMiddleEmulation: false
     property bool warpMouseToFocus: false
     property bool focusFollowsMouse: false
+    property bool workspaceAutoBackAndForth: false
+    property bool overviewHotCorner: true
     property int rounding: 12
     property real activeOpacity: 1.0
     property real inactiveOpacity: 0.95
@@ -838,6 +850,7 @@ QtObject {
                 centerFocusedColumn: root.centerFocusedColumn,
                 kbLayout: root.kbLayout,
                 kbOptions: root.kbOptions,
+                kbTrackLayout: root.kbTrackLayout,
                 numlock: root.numlock,
                 keyboardRepeatDelay: root.keyboardRepeatDelay,
                 keyboardRepeatRate: root.keyboardRepeatRate,
@@ -845,17 +858,28 @@ QtObject {
                 tapToClick: root.tapToClick,
                 clickfingerBehavior: root.clickfingerBehavior,
                 touchpadDwt: root.touchpadDwt,
+                touchpadDwtp: root.touchpadDwtp,
                 touchpadDisabledExternal: root.touchpadDisabledExternal,
                 touchpadDrag: root.touchpadDrag,
+                touchpadDragLock: root.touchpadDragLock,
                 touchpadAccelProfile: root.touchpadAccelProfile,
                 touchpadAccelSpeed: root.touchpadAccelSpeed,
                 touchpadScrollMethod: root.touchpadScrollMethod,
+                touchpadScrollFactor: root.touchpadScrollFactor,
+                touchpadTapButtonMap: root.touchpadTapButtonMap,
+                touchpadLeftHanded: root.touchpadLeftHanded,
+                touchpadMiddleEmulation: root.touchpadMiddleEmulation,
                 mouseNaturalScroll: root.mouseNaturalScroll,
                 mouseAccelProfile: root.mouseAccelProfile,
                 mouseAccelSpeed: root.mouseAccelSpeed,
                 mouseScrollMethod: root.mouseScrollMethod,
+                mouseScrollButtonLock: root.mouseScrollButtonLock,
+                mouseLeftHanded: root.mouseLeftHanded,
+                mouseMiddleEmulation: root.mouseMiddleEmulation,
                 warpMouseToFocus: root.warpMouseToFocus,
-                focusFollowsMouse: root.focusFollowsMouse
+                focusFollowsMouse: root.focusFollowsMouse,
+                workspaceAutoBackAndForth: root.workspaceAutoBackAndForth,
+                overviewHotCorner: root.overviewHotCorner
             }),
             power: {
                 lockEnabled: root.lockEnabled,
@@ -1200,21 +1224,33 @@ QtObject {
         root.emptyWorkspaceAboveFirst = pick(h.emptyWorkspaceAboveFirst, root.emptyWorkspaceAboveFirst)
         root.centerFocusedColumn = pick(h.centerFocusedColumn, root.centerFocusedColumn)
         root.kbOptions = pick(h.kbOptions, root.kbOptions)
+        root.kbTrackLayout = pick(h.kbTrackLayout, root.kbTrackLayout)
         root.numlock = pick(h.numlock, root.numlock)
         root.keyboardRepeatDelay = pick(h.keyboardRepeatDelay, root.keyboardRepeatDelay)
         root.keyboardRepeatRate = pick(h.keyboardRepeatRate, root.keyboardRepeatRate)
         root.touchpadDwt = pick(h.touchpadDwt, root.touchpadDwt)
+        root.touchpadDwtp = pick(h.touchpadDwtp, root.touchpadDwtp)
         root.touchpadDisabledExternal = pick(h.touchpadDisabledExternal, root.touchpadDisabledExternal)
         root.touchpadDrag = pick(h.touchpadDrag, root.touchpadDrag)
+        root.touchpadDragLock = pick(h.touchpadDragLock, root.touchpadDragLock)
         root.touchpadAccelProfile = pick(h.touchpadAccelProfile, root.touchpadAccelProfile)
         root.touchpadAccelSpeed = pick(h.touchpadAccelSpeed, root.touchpadAccelSpeed)
         root.touchpadScrollMethod = pick(h.touchpadScrollMethod, root.touchpadScrollMethod)
+        root.touchpadScrollFactor = pick(h.touchpadScrollFactor, root.touchpadScrollFactor)
+        root.touchpadTapButtonMap = pick(h.touchpadTapButtonMap, root.touchpadTapButtonMap)
+        root.touchpadLeftHanded = pick(h.touchpadLeftHanded, root.touchpadLeftHanded)
+        root.touchpadMiddleEmulation = pick(h.touchpadMiddleEmulation, root.touchpadMiddleEmulation)
         root.mouseNaturalScroll = pick(h.mouseNaturalScroll, root.mouseNaturalScroll)
         root.mouseAccelProfile = pick(h.mouseAccelProfile, root.mouseAccelProfile)
         root.mouseAccelSpeed = pick(h.mouseAccelSpeed, root.mouseAccelSpeed)
         root.mouseScrollMethod = pick(h.mouseScrollMethod, root.mouseScrollMethod)
+        root.mouseScrollButtonLock = pick(h.mouseScrollButtonLock, root.mouseScrollButtonLock)
+        root.mouseLeftHanded = pick(h.mouseLeftHanded, root.mouseLeftHanded)
+        root.mouseMiddleEmulation = pick(h.mouseMiddleEmulation, root.mouseMiddleEmulation)
         root.warpMouseToFocus = pick(h.warpMouseToFocus, root.warpMouseToFocus)
         root.focusFollowsMouse = pick(h.focusFollowsMouse, root.focusFollowsMouse)
+        root.workspaceAutoBackAndForth = pick(h.workspaceAutoBackAndForth, root.workspaceAutoBackAndForth)
+        root.overviewHotCorner = pick(h.overviewHotCorner, root.overviewHotCorner)
         root.rounding = pick(h.rounding, root.rounding)
         root.activeOpacity = pick(h.activeOpacity, root.activeOpacity)
         root.inactiveOpacity = pick(h.inactiveOpacity, root.inactiveOpacity)
