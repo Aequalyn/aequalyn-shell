@@ -23,7 +23,7 @@ RowLayout {
         color: stepper.theme.textSecondary
         font.family: AequalynSettings.uiFont
         font.pixelSize: 12
-        Layout.preferredWidth: 90
+        Layout.preferredWidth: Math.max(90, implicitWidth)
     }
 
     Repeater {

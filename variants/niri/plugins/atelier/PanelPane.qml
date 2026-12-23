@@ -159,7 +159,7 @@ Flickable {
             visible: pane.shows("place")
             theme: pane.theme; font: pane.font
             icon: "󰍹"
-            title: "Where on the screen" + (pane.pickType === "slices" ? ": Slices" : pane.pickType === "showcase" ? ": Showcase" : "")
+            title: Tr.t("Where on the screen") + (pane.pickType === "slices" ? ": " + Tr.t("Slices") : pane.pickType === "showcase" ? ": " + Tr.t("Showcase") : "")
             sub: pane.pickType !== "slices" && pane.pickType !== "showcase" ? "Card based layouts use their own placement."
                : "Left and right make it run top to bottom."
             Flow {

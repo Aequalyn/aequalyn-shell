@@ -504,7 +504,7 @@ Item {
             textFormat: Text.PlainText
             visible: (root.kind === "viz" || root.kind === "colors" || root.kind === "style") && text !== ""
             Layout.fillWidth: true
-            text: Tr.maybe(root.abouts && root.abouts[root.str(root.value)] ? root.labelFor(root.value) + ": " + root.abouts[root.str(root.value)] : "")
+            text: root.abouts && root.abouts[root.str(root.value)] ? Tr.maybe(root.labelFor(root.value)) + ": " + Tr.maybe(root.abouts[root.str(root.value)]) : ""
             color: root.fg
             opacity: 0.6
             font.family: root.fontFamily

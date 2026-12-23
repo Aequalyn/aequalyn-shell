@@ -3742,7 +3742,7 @@ Scope {
                                             model: [{ key: "all", label: "All" }].concat(root.appCategories)
                                             delegate: Btn {
                                                 required property var modelData
-                                                text: modelData.label + "  " + root.appCategoryCount(modelData.key)
+                                                text: Tr.maybe(modelData.label) + "  " + root.appCategoryCount(modelData.key)
                                                 primary: root.appCategory === modelData.key
                                                 implicitHeight: 32
                                                 onClicked: {

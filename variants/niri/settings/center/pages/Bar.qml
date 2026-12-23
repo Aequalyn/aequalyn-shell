@@ -491,7 +491,7 @@ CcPage {
                         width: parent.width - 16
                         spacing: 6
                         Text {
-                            text: Tr.maybe(part.modelData[0] + "  ·  " + part.ids.length)
+                            text: Tr.maybe(part.modelData[0]) + "  ·  " + part.ids.length
                             color: Cc.theme.textMuted
                             font.family: Cc.sans
                             font.pixelSize: 13

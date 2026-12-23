@@ -267,7 +267,7 @@ ColumnLayout {
                 readonly property var saved: root.slots[index] || null
                 empty: !saved
                 look: saved ? root.withLook(saved) : null
-                title: saved ? "Look " + (index + 1) : "Empty " + (index + 1)
+                title: saved ? Tr.t("Look %1", [index + 1]) : Tr.t("Empty %1", [index + 1])
                 on: !!saved && JSON.stringify(Schema.settingsOf(root.cfg)) === JSON.stringify(Schema.settingsOf(root.withLook(saved)))
                 onClicked: {
                     if (!root.svc) return

@@ -17,9 +17,9 @@ CcPage {
 
     // when each thing happens after you step away, on one line; it follows the settings
     readonly property var steps: [
-        { on: AequalynSettings.screenOffEnabled, at: AequalynSettings.screenOffMinutes, label: "Screen off", tone: "accentCyan" },
-        { on: AequalynSettings.lockEnabled, at: AequalynSettings.lockMinutes, label: "Locked", tone: "accentPrimary" },
-        { on: AequalynSettings.suspendEnabled, at: AequalynSettings.suspendMinutes, label: "Asleep", tone: "accentOrange" }
+        { on: AequalynSettings.screenOffEnabled, at: AequalynSettings.screenOffMinutes, label: Tr.t("Screen off"), tone: "accentCyan" },
+        { on: AequalynSettings.lockEnabled, at: AequalynSettings.lockMinutes, label: Tr.t("Locked"), tone: "accentPrimary" },
+        { on: AequalynSettings.suspendEnabled, at: AequalynSettings.suspendMinutes, label: Tr.t("Asleep"), tone: "accentOrange" }
     ].filter(x => x.on).sort((a, b) => a.at - b.at)
     stageHeight: 132
     stageGrows: false

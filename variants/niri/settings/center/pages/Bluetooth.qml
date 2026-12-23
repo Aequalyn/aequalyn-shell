@@ -46,8 +46,8 @@ CcPage {
         if (d.pairing || BluetoothService.isPending(d)) return "Pairing…";
         if (d.state === 3) return "Connecting…";
         if (d.state === 2) return "Disconnecting…";
-        const battery = d.batteryAvailable ? "  ·  battery " + Math.round(d.battery * 100) + "%" : "";
-        if (d.connected) return "Connected" + battery;
+        const battery = d.batteryAvailable ? "  ·  " + Tr.t("battery %1%", [Math.round(d.battery * 100)]) : "";
+        if (d.connected) return Tr.t("Connected") + battery;
         return BluetoothService.isRemembered(d) ? "Not connected" : "Ready to pair";
     }
     function busy(d) { return d.pairing || d.state === 2 || d.state === 3 || BluetoothService.isPending(d); }

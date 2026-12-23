@@ -216,7 +216,7 @@ Item {
                 Chip {
                     required property var modelData
                     theme: pane.theme; font: pane.font; compact: true
-                    text: modelData[1] + "  " + (modelData[0] === "all"
+                    text: Tr.maybe(modelData[1]) + "  " + (modelData[0] === "all"
                         ? LayoutService.catalogue.length
                         : LayoutService.catalogue.filter(l => l.group === modelData[0]).length)
                     selected: pane.group === modelData[0]
