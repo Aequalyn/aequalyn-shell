@@ -21,6 +21,9 @@ ColumnLayout {
     property bool plain: true
     readonly property int topic: sec.beside && sec.plain && words.shown ? Cc.topicWidth(sec.width) : 0
     property var watched: []
+    // a long explanation reads better across the settings' width than down a thin column
+    readonly property string said: Tr.maybeIf(sec.translated, sec.hint)
+    readonly property bool wordy: sec.topic > 0 && sec.said.length > 130
     function look() {
         const boxes = [];
         sec.plain = Cc.onlySettings(body, boxes);
@@ -29,7 +32,7 @@ ColumnLayout {
     function lookSoon() { Qt.callLater(sec.look); }
     Component.onCompleted: sec.look()
     // a hairline above, but not over the first thing on a page, nor between side by side ones
-    readonly property bool lined: !/^QQuick(Row|Grid)Layout|^QQuick(Row|Grid|Flow)[(_]/.test(String(sec.parent)) && !Cc.leads(sec)
+    readonly property bool lined: !(sec.parent && sec.parent.columns > 1) && !/^QQuickRowLayout|^QQuick(Row|Flow)[(_]/.test(String(sec.parent)) && !Cc.leads(sec)
 
     Layout.fillWidth: true
     spacing: 0
@@ -45,7 +48,7 @@ ColumnLayout {
         id: frame
         readonly property bool ccPart: true
         Layout.fillWidth: true
-        implicitHeight: sec.topic > 0 ? Math.max(words.implicitHeight, body.implicitHeight) : body.y + body.implicitHeight
+        implicitHeight: sec.topic > 0 ? Math.max(words.implicitHeight, body.y + body.implicitHeight) : body.y + body.implicitHeight
         ColumnLayout {
             id: words
             readonly property bool shown: sec.title !== "" || sec.hint !== ""
@@ -63,8 +66,8 @@ ColumnLayout {
                 Layout.fillWidth: true
             }
             Text {
-                visible: sec.hint !== ""
-                text: Tr.maybeIf(sec.translated, sec.hint)
+                visible: sec.hint !== "" && !sec.wordy
+                text: sec.said
                 color: Cc.quiet
                 font.family: Cc.sans
                 font.pixelSize: Cc.hintSize
@@ -74,10 +77,23 @@ ColumnLayout {
                 Layout.maximumWidth: 820
             }
         }
+        Text {
+            id: wide
+            visible: sec.wordy
+            x: body.x
+            y: 2
+            width: Math.min(body.width, 820)
+            text: sec.wordy ? sec.said : ""
+            color: Cc.quiet
+            font.family: Cc.sans
+            font.pixelSize: Cc.hintSize
+            lineHeight: 1.2
+            wrapMode: Text.Wrap
+        }
         ColumnLayout {
             id: body
             x: sec.topic > 0 ? sec.topic + Cc.columnGap : 0
-            y: sec.topic > 0 || !words.shown ? 0 : words.implicitHeight + 14
+            y: sec.wordy ? wide.y + wide.implicitHeight + 16 : sec.topic > 0 || !words.shown ? 0 : words.implicitHeight + 14
             width: frame.width - x
             spacing: sec.rows > 0 ? 22 : 12
             onChildrenChanged: sec.lookSoon()

@@ -13,6 +13,7 @@ Rectangle {
     property bool selected: false
     property bool compact: false
     signal clicked()
+    readonly property bool ccPart: true
 
     implicitWidth: row.implicitWidth + (compact ? 22 : 28)
     implicitHeight: compact ? 30 : 34
@@ -40,7 +41,7 @@ Rectangle {
             text: Tr.maybe(chip.text)
             color: chip.theme ? (chip.selected ? chip.theme.textPrimary : chip.theme.textSecondary) : "white"
             font.family: AequalynSettings.uiFont
-            font.pixelSize: 12
+            font.pixelSize: 13
             font.weight: chip.selected ? Font.DemiBold : Font.Normal
             anchors.verticalCenter: parent.verticalCenter
         }

@@ -11,6 +11,7 @@ ColumnLayout {
     property string label: ""
     property string value: ""
     signal picked(string value)
+    readonly property bool ccPart: true
 
     function tint(a) {
         return theme ? Qt.rgba(theme.textPrimary.r, theme.textPrimary.g, theme.textPrimary.b, a) : "transparent";
@@ -33,16 +34,17 @@ ColumnLayout {
     Text {
         visible: field.label !== ""
         text: Tr.maybe(field.label)
-        color: field.theme ? field.theme.textSecondary : "white"
+        color: field.theme ? field.theme.textPrimary : "white"
         font.family: AequalynSettings.uiFont
-        font.pixelSize: 12
+        font.pixelSize: 15
+        font.weight: Font.DemiBold
         Layout.fillWidth: true
         elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
     }
     Rectangle {
         Layout.fillWidth: true
-        implicitHeight: 34
-        radius: 6
+        implicitHeight: 42
+        radius: 10
         color: field.tint(0.05)
         border.width: 1
         border.color: input.activeFocus ? field.tint(0.28) : field.tint(0.08)
@@ -55,7 +57,7 @@ ColumnLayout {
             text: field.value
             color: field.theme ? field.theme.textPrimary : "white"
             font.family: field.font
-            font.pixelSize: 12
+            font.pixelSize: 14
             maximumLength: 7
             selectByMouse: true
             activeFocusOnTab: true
@@ -67,9 +69,8 @@ ColumnLayout {
     Text {
         text: Tr.maybe("hex, like #ff6a1f")
         color: field.theme ? field.theme.textMuted : "white"
-        opacity: 0.45
         font.family: AequalynSettings.uiFont
-        font.pixelSize: 10
+        font.pixelSize: 13
     }
     Connections {
         target: field

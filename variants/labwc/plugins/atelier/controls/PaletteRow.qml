@@ -14,6 +14,7 @@ ColumnLayout {
     property var targets: []
     property int target: 0
     signal picked(string key, string value)
+    readonly property bool ccPart: true
 
     function tint(a) {
         return theme ? Qt.rgba(theme.textPrimary.r, theme.textPrimary.g, theme.textPrimary.b, a) : "transparent";
@@ -41,14 +42,14 @@ ColumnLayout {
     }
 
     Layout.fillWidth: true
-    spacing: 8
+    spacing: 12
 
     Text {
         visible: pal.label !== ""
         text: Tr.maybe(pal.label)
         color: pal.theme ? pal.theme.textPrimary : "white"
         font.family: AequalynSettings.uiFont
-        font.pixelSize: 13
+        font.pixelSize: 15
         font.weight: Font.DemiBold
         Layout.fillWidth: true
     }

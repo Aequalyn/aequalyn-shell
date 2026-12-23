@@ -67,7 +67,7 @@ Flickable {
     ColumnLayout {
         id: column
         width: pane.width
-        spacing: 12
+        spacing: 24
 
         Stage {
             visible: pane.showStage

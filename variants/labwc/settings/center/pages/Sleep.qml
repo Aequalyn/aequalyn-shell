@@ -261,7 +261,7 @@ CcPage {
         title: "Lock screen editor"
         hint: "Drag elements from the palette onto the wallpaper preview. Drag placed elements to reposition. Save when ready."
 
-        Text { text: Tr.maybe("Wallpaper"); color: Cc.theme.textMuted; font.pixelSize: 12; Layout.fillWidth: true; Layout.leftMargin: 12; Layout.topMargin: 4 }
+        Text { text: Tr.maybe("Wallpaper"); color: Cc.theme.textPrimary; font.family: Cc.sans; font.pixelSize: Cc.nameSize; font.weight: Font.DemiBold; Layout.fillWidth: true; Layout.topMargin: 4 }
         CcChoice {
             options: [
                 { key: "wallpaper", label: "Current wallpaper" },
@@ -275,8 +275,6 @@ CcPage {
         Rectangle {
             Layout.fillWidth: true
             Layout.preferredHeight: 560
-            Layout.leftMargin: 12
-            Layout.rightMargin: 12
             Layout.topMargin: 8
             radius: 12
             color: Cc.theme.bgSurface
@@ -453,7 +451,7 @@ CcPage {
         }
 
         RowLayout {
-            Layout.fillWidth: true; Layout.leftMargin: 12; Layout.rightMargin: 12; spacing: 8
+            Layout.fillWidth: true; spacing: 8
             CcButton {
                 text: "Save as custom lock style"; icon: "\u{F0C7}"
                 onClicked: {

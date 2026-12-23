@@ -154,15 +154,21 @@ CcPage {
                 readonly property bool editing: page.editingCustom === bind.keys
                 property bool confirming: false
                 property string err: ""
+                readonly property bool ccPart: true
                 Layout.fillWidth: true
                 spacing: 10
                 Rectangle {
                     Layout.fillWidth: true
-                    implicitHeight: Math.max(58, ctexts.implicitHeight + 22)
-                    radius: 8
-                    color: cArea.containsMouse ? Cc.theme.bgHover : "transparent"
-                    border.width: crow.editing ? 1 : 0
-                    border.color: Cc.theme.accentPrimary
+                    implicitHeight: Math.max(36, ctexts.implicitHeight)
+                    color: "transparent"
+                    Rectangle {
+                        anchors.fill: parent
+                        anchors.margins: -9
+                        radius: 10
+                        color: cArea.containsMouse ? Cc.alpha(Cc.theme.textPrimary, 0.06) : "transparent"
+                        border.width: crow.editing ? 1 : 0
+                        border.color: Cc.theme.accentPrimary
+                    }
                     MouseArea {
                         id: cArea
                         anchors.fill: parent
@@ -180,17 +186,15 @@ CcPage {
                     RowLayout {
                         id: ctexts
                         anchors.fill: parent
-                        anchors.leftMargin: 14
-                        anchors.rightMargin: 12
-                        spacing: 12
+                        spacing: 14
                         ColumnLayout {
                             Layout.fillWidth: true
-                            spacing: 1
+                            spacing: 3
                             Text {
                                 text: Tr.maybe(page.svc.customLabel(crow.bind))
                                 color: crow.editing ? Cc.theme.accentPrimary : Cc.theme.textPrimary
                                 font.family: Cc.sans
-                                font.pixelSize: 13
+                                font.pixelSize: Cc.nameSize
                                 elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 Layout.fillWidth: true
                             }
@@ -198,9 +202,9 @@ CcPage {
                                 text: Tr.maybe(crow.editing ? "Press the keys for it. Esc cancels."
                                     : crow.confirming ? "Remove this key? The command is gone with it."
                                     : crow.bind.command)
-                                color: crow.confirming ? Cc.theme.accentRed : Cc.theme.textMuted
+                                color: crow.confirming ? Cc.theme.accentRed : Cc.quiet
                                 font.family: Cc.sans
-                                font.pixelSize: 11
+                                font.pixelSize: Cc.hintSize
                                 elide: Text.ElideMiddle; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                                 Layout.fillWidth: true
                             }
@@ -209,16 +213,16 @@ CcPage {
                                 text: Tr.maybe(crow.err)
                                 color: Cc.theme.accentRed
                                 font.family: Cc.sans
-                                font.pixelSize: 11
+                                font.pixelSize: Cc.hintSize
                                 wrapMode: Text.WordWrap
                                 Layout.fillWidth: true
                             }
                         }
                         Rectangle {
                             Layout.alignment: Qt.AlignVCenter
-                            implicitWidth: cchip.implicitWidth + 16
-                            implicitHeight: 24
-                            radius: 6
+                            implicitWidth: cchip.implicitWidth + 20
+                            implicitHeight: 30
+                            radius: 8
                             color: Cc.theme.bgBase
                             border.width: 1
                             border.color: crow.editing ? Cc.theme.accentPrimary : Cc.theme.bgBorder
@@ -228,7 +232,7 @@ CcPage {
                                 text: Tr.maybe(page.svc.chordText(crow.bind.keys))
                                 color: Cc.theme.accentPrimary
                                 font.family: Cc.mono
-                                font.pixelSize: 11
+                                font.pixelSize: 13
                             }
                         }
                         CcButton {
@@ -288,7 +292,7 @@ CcPage {
                     onTextChanged: page.newCommand = text
                 }
                 CcField {
-                    Layout.preferredWidth: 160
+                    Layout.preferredWidth: 240
                     placeholder: "A name, if you want one"
                     text: page.newName
                     onTextChanged: page.newName = text
@@ -313,8 +317,7 @@ CcPage {
                 text: Tr.maybe(page.formNote)
                 color: Cc.theme.accentRed
                 font.family: Cc.sans
-                font.pixelSize: 11
-                Layout.leftMargin: 12
+                font.pixelSize: Cc.hintSize
                 Layout.bottomMargin: 2
             }
         }
@@ -322,8 +325,9 @@ CcPage {
             id: picker
             visible: page.formPicking
             Layout.fillWidth: true
-            implicitHeight: 46
-            radius: 8
+            readonly property bool ccPart: true
+            implicitHeight: 52
+            radius: 10
             color: Cc.theme.bgBase
             border.width: 1
             border.color: Cc.theme.accentPrimary
@@ -332,7 +336,7 @@ CcPage {
                 text: Tr.maybe(page.formNote !== "" && page.formPicking ? page.formNote : "Press the keys for your keybind. Esc cancels.")
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
-                font.pixelSize: 12
+                font.pixelSize: 14
             }
             Item {
                 id: formcap
@@ -371,28 +375,23 @@ CcPage {
         property string err: ""
 
         Layout.fillWidth: true
-        implicitHeight: Math.max(58, texts.implicitHeight + 22)
-        radius: grouped ? 8 : 12
-        color: clickable && area.containsMouse ? Cc.theme.bgHover : (grouped ? "transparent" : Cc.theme.bgSurface)
-        border.width: editing ? 1 : (grouped ? 0 : 1)
-        border.color: editing ? Cc.theme.accentPrimary : Cc.theme.bgBorder
+        implicitHeight: Math.max(36, texts.implicitHeight)
+        color: "transparent"
+        // under the mouse, or while its key is being changed
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: -9
+            radius: 10
+            color: row.clickable && area.containsMouse ? Cc.alpha(Cc.theme.textPrimary, 0.06) : "transparent"
+            border.width: row.editing ? 1 : 0
+            border.color: Cc.theme.accentPrimary
+        }
 
-        // the pattern (Cc.qml): a row of its section's group, or a group of its own
+        // the pattern (Cc.qml): a row of its section
         property var section: null
-        readonly property bool grouped: !!section
-        readonly property bool firstRow: Cc.firstShown(parent) === row
+        readonly property bool ccPart: true
         Component.onCompleted: { row.section = Cc.sectionOf(row); if (row.section) row.section.rows++ }
         Component.onDestruction: { try { if (row.section) row.section.rows-- } catch (e) {} }
-        Rectangle {
-            visible: row.grouped && !row.firstRow
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
-            height: 1
-            color: Cc.theme.bgBorder
-        }
         MouseArea {
             id: area
             anchors.fill: parent
@@ -411,19 +410,17 @@ CcPage {
 
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 14
-            anchors.rightMargin: 12
-            spacing: 12
+            spacing: 14
             ColumnLayout {
                 id: texts
                 Layout.fillWidth: true
-                spacing: 1
+                spacing: 3
                 Text {
                     text: Tr.maybe(row.bind ? row.bind.label : "")
                     color: row.editing ? Cc.theme.accentPrimary
                         : row.deleted ? Cc.theme.textMuted : Cc.theme.textPrimary
                     font.family: Cc.sans
-                    font.pixelSize: 13
+                    font.pixelSize: Cc.nameSize
                     elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     Layout.fillWidth: true
                 }
@@ -431,26 +428,26 @@ CcPage {
                     visible: !row.editing && !row.deleted && (row.mine || (row.bind && row.bind.hardware))
                     text: Tr.maybe(row.mine ? Tr.t("Aequalyn's own: %1", [page.svc ? page.svc.chordText(row.bind.id) : ""])
                         : "A key on the keyboard itself; press it to change")
-                    color: Cc.theme.textMuted
+                    color: Cc.quiet
                     font.family: Cc.sans
-                    font.pixelSize: 11
+                    font.pixelSize: Cc.hintSize
                     elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     Layout.fillWidth: true
                 }
                 Text {
                     visible: row.deleted
                     text: Tr.maybe("Deleted: the key does nothing. The button brings it back.")
-                    color: Cc.theme.textMuted
+                    color: Cc.quiet
                     font.family: Cc.sans
-                    font.pixelSize: 11
+                    font.pixelSize: Cc.hintSize
                     Layout.fillWidth: true
                 }
                 Text {
                     visible: row.editing
                     text: Tr.maybe("Press the keys for it. Esc cancels; Backspace resets.")
-                    color: Cc.theme.textMuted
+                    color: Cc.quiet
                     font.family: Cc.sans
-                    font.pixelSize: 11
+                    font.pixelSize: Cc.hintSize
                     Layout.fillWidth: true
                 }
                 Text {
@@ -458,7 +455,7 @@ CcPage {
                     text: Tr.maybe(row.err)
                     color: Cc.theme.accentRed
                     font.family: Cc.sans
-                    font.pixelSize: 11
+                    font.pixelSize: Cc.hintSize
                     wrapMode: Text.WordWrap
                     Layout.fillWidth: true
                 }
@@ -467,9 +464,9 @@ CcPage {
             Rectangle {
                 visible: !!row.bind
                 Layout.alignment: Qt.AlignVCenter
-                implicitWidth: chipText.implicitWidth + 16
-                implicitHeight: 24
-                radius: 6
+                implicitWidth: chipText.implicitWidth + 20
+                implicitHeight: 30
+                radius: 8
                 color: Cc.theme.bgBase
                 border.width: 1
                 border.color: row.editing ? Cc.theme.accentPrimary
@@ -482,7 +479,7 @@ CcPage {
                     color: row.deleted ? Cc.theme.textMuted
                         : row.mine ? Cc.theme.accentPrimary : Cc.theme.textSecondary
                     font.family: Cc.mono
-                    font.pixelSize: 11
+                    font.pixelSize: 13
                 }
             }
             // take back: Aequalyn's own key, or a delete
@@ -540,37 +537,21 @@ CcPage {
         required property var modelData
         readonly property var chords: String(held.modelData.keys || "").split("\u00b7").map(k => k.trim()).filter(k => k !== "")
         Layout.fillWidth: true
-        implicitHeight: Math.max(58, Math.max(heldText.implicitHeight, heldChips.implicitHeight) + 22)
-        radius: grouped ? 8 : 12
-        color: grouped ? "transparent" : Cc.theme.bgSurface
-        border.width: grouped ? 0 : 1
-        border.color: Cc.theme.bgBorder
+        implicitHeight: Math.max(36, heldText.implicitHeight, heldChips.implicitHeight)
+        color: "transparent"
         property var section: null
-        readonly property bool grouped: !!section
-        readonly property bool firstRow: Cc.firstShown(parent) === held
+        readonly property bool ccPart: true
         Component.onCompleted: { held.section = Cc.sectionOf(held); if (held.section) held.section.rows++ }
         Component.onDestruction: { try { if (held.section) held.section.rows-- } catch (e) {} }
-        Rectangle {
-            visible: held.grouped && !held.firstRow
-            anchors.top: parent.top
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
-            height: 1
-            color: Cc.theme.bgBorder
-        }
         RowLayout {
             anchors.fill: parent
-            anchors.leftMargin: 14
-            anchors.rightMargin: 12
-            spacing: 12
+            spacing: 14
             Text {
                 id: heldText
                 text: Tr.maybe(held.modelData.what)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
-                font.pixelSize: 13
+                font.pixelSize: Cc.nameSize
                 wrapMode: Text.WordWrap
                 Layout.fillWidth: true
             }
@@ -590,11 +571,11 @@ CcPage {
                     model: held.chords
                     delegate: Rectangle {
                         required property string modelData
-                        implicitWidth: heldChip.implicitWidth + 16
+                        implicitWidth: heldChip.implicitWidth + 20
                         width: implicitWidth
-                        implicitHeight: 24
-                        height: 24
-                        radius: 6
+                        implicitHeight: 30
+                        height: 30
+                        radius: 8
                         color: Cc.theme.bgBase
                         border.width: 1
                         border.color: Cc.theme.bgBorder
@@ -604,7 +585,7 @@ CcPage {
                             text: Tr.maybe(parent.modelData)
                             color: Cc.theme.textSecondary
                             font.family: Cc.mono
-                            font.pixelSize: 11
+                            font.pixelSize: 13
                         }
                     }
                 }

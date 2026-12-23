@@ -73,7 +73,7 @@ Flickable {
     ColumnLayout {
         id: column
         width: pane.width
-        spacing: 14
+        spacing: 24
 
         // ---- type: a little drawing of each, for themes and for wallpapers ---------------
         Repeater {
@@ -177,7 +177,7 @@ Flickable {
                     }
                 }
             }
-            Stepper {
+            SettingSlider {
                 visible: pane.pickType === "slices" || pane.pickType === "showcase"
                 theme: pane.theme; font: pane.font
                 label: "Size"; suffix: "%"
@@ -202,7 +202,7 @@ Flickable {
                     ["badges", "Badges: favourite, video, light or dark"],
                     ["actions", "Shuffle, favourite, folder and add buttons"]
                 ]
-                delegate: Toggle {
+                delegate: SettingToggle {
                     required property var modelData
                     theme: pane.theme; font: pane.font
                     label: modelData[1]
@@ -210,7 +210,7 @@ Flickable {
                     onToggled: v => pane.setPart(modelData[0], v)
                 }
             }
-            Toggle {
+            SettingToggle {
                 theme: pane.theme; font: pane.font
                 label: "Preview themes on the whole desktop"
                 sublabel: "The bar, dock and every panel take the colours of the theme you are on, until you pick one or close the picker."

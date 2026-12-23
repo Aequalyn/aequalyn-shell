@@ -97,7 +97,7 @@ CcPage {
             text: Tr.t(page.shownCount === 1 ? "%1 match" : "%1 matches", [page.shownCount])
             color: Cc.theme.textMuted
             font.family: Cc.sans
-            font.pixelSize: 12
+            font.pixelSize: Cc.hintSize
         }
     }
 
@@ -134,7 +134,7 @@ CcPage {
             text: Tr.maybe(page.editNote)
             color: Cc.theme.textMuted
             font.family: Cc.sans
-            font.pixelSize: 11
+            font.pixelSize: Cc.hintSize
             wrapMode: Text.WordWrap
             Layout.fillWidth: true
             Layout.topMargin: 4

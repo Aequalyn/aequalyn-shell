@@ -177,7 +177,7 @@ Flickable {
             rowSpacing: 6
             Repeater {
                 model: [["dawn", "Dawn"], ["day", "Day"], ["dusk", "Dusk"], ["night", "Night"]]
-                Stepper {
+                SettingSlider {
                     required property var modelData
                     theme: pane.theme; font: pane.font
                     label: modelData[1]
@@ -200,7 +200,7 @@ Flickable {
             text: "Workspaces"
             sub: Tr.t("Workspaces without an assignment get their own pick from the folder. In Wallpapers, Enter assigns the selection to workspace %1.", [AtelierService.focusedWorkspace])
         }
-        Toggle {
+        SettingToggle {
             visible: pane.mode === "workspace"
             theme: pane.theme; font: pane.font
             label: "Recolour on every switch"
@@ -265,7 +265,7 @@ Flickable {
                 }
             }
         }
-        Stepper {
+        SettingSlider {
             theme: pane.theme; font: pane.font
             label: "Duration"
             suffix: " s"

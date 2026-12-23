@@ -73,17 +73,15 @@ CcPage {
 
                 Flow {
                     Layout.fillWidth: true
-                    Layout.leftMargin: 12
-                    Layout.rightMargin: 12
                     Layout.bottomMargin: 8
-                    spacing: 4
+                    spacing: 6
                     Repeater {
                         model: [0.25, 0.5, 0.75, 1.0, 1.2, 1.25, 1.33, 1.5, 1.6, 1.66, 1.8, 2.0, 2.25, 2.5, 3.0, 4.0]
                         delegate: Rectangle {
                             id: scaleBtn
                             required property real modelData
                             readonly property var mon: monCol.monitor
-                            width: 40; height: 24; radius: 6
+                            width: 56; height: 34; radius: 8
                             color: Math.abs(Number(mon.scale) - modelData) < 0.01 ? Cc.theme.accentPrimary : Cc.theme.bgSurface
                             border.color: Cc.theme.bgBorder
                             border.width: 1
@@ -91,7 +89,7 @@ CcPage {
                                 anchors.centerIn: parent
                                 text: Tr.maybe(modelData + "×")
                                 color: Math.abs(Number(scaleBtn.mon.scale) - scaleBtn.modelData) < 0.01 ? Cc.theme.bgBase : Cc.theme.textPrimary
-                                font { pixelSize: 10; family: Cc.mono }
+                                font { pixelSize: 13; family: Cc.mono }
                             }
                             MouseArea {
                                 anchors.fill: parent

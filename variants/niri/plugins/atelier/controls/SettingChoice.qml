@@ -2,6 +2,7 @@
 import QtQuick
 import QtQuick.Layouts
 import "root:/settings"
+import "root:/settings/center"
 import "root:/i18n"
 
 ColumnLayout {
@@ -13,23 +14,23 @@ ColumnLayout {
     property var labels: ({})       // value -> label (else the value itself)
     property var value
     signal picked(var value)
+    readonly property bool ccPart: true
 
     Layout.fillWidth: true
-    spacing: 6
-    opacity: enabled ? 1 : 0.45
+    spacing: 9
 
     Text {
         visible: row.label !== ""
+        opacity: row.enabled ? 1 : 0.4
         text: Tr.maybe(row.label)
-        color: row.theme ? row.theme.textSecondary : "white"
-        font.family: AequalynSettings.uiFont
-        font.pixelSize: 12
+        color: Cc.theme.textPrimary
+        font.family: Cc.sans
+        font.pixelSize: Cc.nameSize
+        font.weight: Font.DemiBold
+        wrapMode: Text.Wrap
         Layout.fillWidth: true
-        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
     }
     ChoiceTrack {
-        theme: row.theme
-        font: row.font
         options: row.options
         labels: row.labels
         value: row.value

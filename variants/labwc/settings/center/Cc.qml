@@ -100,11 +100,14 @@ Singleton {
         return out;
     }
 
-    // nothing is shown before it among its siblings (its own size is not asked, so what it
-    // draws above itself can depend on this)
+    // nothing is shown before it on its page (its own size is not asked, so what it draws
+    // above itself can depend on this)
     function leads(item) {
-        const c = item && item.parent ? item.parent.children : [];
-        for (let i = 0; i < c.length && c[i] !== item; i++) if (c[i].visible && c[i].height > 0) return false;
+        for (let k = item; k && k.parent; k = k.parent) {
+            const c = k.parent.children;
+            for (let i = 0; i < c.length && c[i] !== k; i++) if (c[i].visible && c[i].height > 0) return false;
+            if (k.parent.ccBody === true || k.parent.ccSection === true) return true;
+        }
         return true;
     }
 

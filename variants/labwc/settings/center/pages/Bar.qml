@@ -494,7 +494,7 @@ CcPage {
                             text: Tr.maybe(part.modelData[0] + "  ·  " + part.ids.length)
                             color: Cc.theme.textMuted
                             font.family: Cc.sans
-                            font.pixelSize: 11
+                            font.pixelSize: 13
                         }
                         Flow {
                             width: parent.width
@@ -509,7 +509,7 @@ CcPage {
                             text: Tr.maybe("Nothing here")
                             color: Cc.theme.textMuted
                             font.family: Cc.sans
-                            font.pixelSize: 11
+                            font.pixelSize: 13
                         }
                     }
                 }
@@ -519,7 +519,7 @@ CcPage {
     component Pill: Rectangle {
         property string label: ""
         width: pillText.implicitWidth + 14
-        height: 24
+        height: 28
         radius: 8
         color: Cc.theme.bgSelected
         Text {
@@ -528,7 +528,7 @@ CcPage {
             text: parent.label
             color: Cc.theme.textPrimary
             font.family: Cc.sans
-            font.pixelSize: 11
+            font.pixelSize: 13
         }
     }
 }

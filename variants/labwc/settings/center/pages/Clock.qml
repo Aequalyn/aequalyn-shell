@@ -122,7 +122,6 @@ CcPage {
         CcNote { visible: page.said !== ""; text: page.said }
         Flow {
             Layout.fillWidth: true
-            Layout.margins: 12
             spacing: 8
             Repeater {
                 model: page.found

@@ -74,7 +74,7 @@ CcPage {
         }
         StyleEditor {
             Layout.fillWidth: true
-            Layout.leftMargin: 12; Layout.rightMargin: 12; Layout.bottomMargin: 10
+            Layout.bottomMargin: 10
             theme: Cc.theme
             look: page.own
             pal: Colors.fromTheme(Cc.theme)
@@ -128,11 +128,10 @@ CcPage {
                 id: colorRow
                 required property var modelData
                 Layout.fillWidth: true
-                Layout.leftMargin: 12
-                Layout.rightMargin: 12
-                spacing: 10
+                readonly property bool ccPart: true
+                spacing: 14
                 Rectangle {
-                    implicitWidth: 24; implicitHeight: 24; radius: 6
+                    implicitWidth: 32; implicitHeight: 32; radius: 8
                     color: page.cfg[colorRow.modelData.key]
                     border.width: 1
                     border.color: Cc.alpha(Cc.theme.textPrimary, 0.25)
@@ -142,8 +141,8 @@ CcPage {
                     text: Tr.t(colorRow.modelData.label)
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
-                    font.pixelSize: 11
-                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 9
+                    font.pixelSize: Cc.nameSize
+                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: 11
                 }
                 CcField {
                     id: hex

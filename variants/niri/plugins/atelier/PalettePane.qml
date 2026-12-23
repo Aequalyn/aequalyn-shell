@@ -107,7 +107,7 @@ Flickable {
             }
         }
 
-        Toggle {
+        SettingToggle {
             theme: pane.theme; font: pane.font
             label: "Lock the palette"
             sublabel: "Keep the current colours while wallpapers keep changing, for example during a slideshow."
@@ -130,13 +130,13 @@ Flickable {
         RowLayout {
             visible: pane.cfg.mode === "auto"
             spacing: 24
-            Stepper {
+            SettingSlider {
                 theme: pane.theme; font: pane.font
                 label: "Light at"; suffix: ":00"; from: 0; to: 23
                 value: pane.cfg.lightFrom === undefined ? 7 : pane.cfg.lightFrom
                 onStepped: v => pane.set("lightFrom", v)
             }
-            Stepper {
+            SettingSlider {
                 theme: pane.theme; font: pane.font
                 label: "Dark at"; suffix: ":00"; from: 0; to: 23
                 value: pane.cfg.darkFrom === undefined ? 19 : pane.cfg.darkFrom
@@ -218,7 +218,7 @@ Flickable {
             }
         }
 
-        Toggle {
+        SettingToggle {
             theme: pane.theme; font: pane.font
             label: "Theme third-party apps"
             sublabel: "Generated GTK, editor and Discord colours from the palette. Off leaves those apps as they come."
