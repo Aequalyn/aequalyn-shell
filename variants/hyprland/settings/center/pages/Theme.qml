@@ -25,7 +25,7 @@ CcPage {
     readonly property var current: Cc.theme && Cc.theme.currentFolderId ? Cc.theme.folderTheme(Cc.theme.currentFolderId) : null
 
     // your desktop in these colours: the bar, docks and windows as they are
-    stageHeight: 190
+    stageHeight: 320
     stage: Stage {
         anchors.fill: parent
         theme: Cc.theme

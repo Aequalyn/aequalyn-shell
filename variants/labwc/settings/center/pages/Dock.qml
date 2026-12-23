@@ -25,7 +25,7 @@ CcPage {
         return { look: e, pal: svc.palette(e), edge: d.edge, icons: Math.max(3, Math.min(6, d.apps.length)) };
     }) : []
 
-    stageHeight: 190
+    stageHeight: 320
     stage: Stage {
         anchors.fill: parent
         theme: Cc.theme

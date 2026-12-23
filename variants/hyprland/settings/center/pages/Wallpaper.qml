@@ -23,7 +23,7 @@ CcPage {
         }
     ]
 
-    stageHeight: 210
+    stageHeight: 320
     stage: Stage {
         anchors.fill: parent
         theme: Cc.theme
