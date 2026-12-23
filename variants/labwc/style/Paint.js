@@ -82,6 +82,7 @@ function endForm(kind, side, dir, inner) {
 // its whole height, as its picture shows it, and is narrowed to endCap: an arrow still points
 // from the whole side, a capsule's ends are still round.
 var endCap = 0;
+function withEndCap(cap, f) { endCap = cap; try { f(); } finally { endCap = 0; } }
 function squash(e, k) {
     function at(q) { return [q[0] * k, q[1]]; }
     return {
@@ -99,6 +100,15 @@ function reachOf(e) {
     e.pts.forEach(function (q) { m = Math.max(m, q[0]); });
     e.links.forEach(function (l) { if (l && (l.q || l.arc)) m = Math.max(m, (l.q || l.arc)[0]); });
     return m;
+}
+// how far in from a side the long edge starts, at the top and at the bottom: where a corner
+// ornament sits on a panel, whose ends may lean far in. 0 on a bar or a dock
+function cornerIn(ends, side, dir, inner, T, L, r, bottom) {
+    if (!(endCap > 0) || ends === "rounded" || ends === "square" || ends === "capsule") return 0;
+    var e = endPoints(endForm(ends, side, dir, inner), T, L, r, r);
+    var a = e.pts[0], z = e.pts[e.pts.length - 1];
+    var q = (a[1] > z[1]) === bottom ? a : z;
+    return Math.max(0, Math.min(q[0], L / 2 - 8));
 }
 function endPoints(form, T, L, rt, rb) {
     var f = Ends.forms[form] || Ends.forms.round;
@@ -240,9 +250,7 @@ function paint(ctx, p) {
     if (W <= 0 || H <= 0) return;
     ctx.save();
     if (p.keep) ctx.translate(num(p.ox, 0), num(p.oy, 0));
-    endCap = num(p.endCap, 0);
-    draw(ctx, p, W, H);
-    endCap = 0;
+    withEndCap(num(p.endCap, 0), function () { draw(ctx, p, W, H); });
     ctx.restore();
 }
 
@@ -285,6 +293,7 @@ function draw(ctx, p, W, H) {
         num: num, hash: hash,
         halo: function (color, w, blur, times) { halo(g.ctx, color, w, blur, times); },
         outline: function (x, y, l, t, rr) { outline(ctx, x, y, l, t, rr, ends, edge, flat, dir, inner); },
+        corner: function (right, bottom) { return cornerIn(ends, right ? "R" : "L", dir, inner, T, L, Math.min(r, T / 2, L / 2), bottom); },
         volute: function (cx, cy, rmax, side, color) { volute(ctx, cx, cy, rmax, side, color); },
         texture: function (kind, color, x, y, l, t) { texture(ctx, kind, color, x, y, l, t); },
         // the outline moved `inset` pixels inward as points, and a walk round it at points

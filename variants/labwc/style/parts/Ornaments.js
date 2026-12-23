@@ -9,6 +9,7 @@
 //   draw(g)        draws it, on top of the surface and the lines, in g.p.mark (the
 //                  accent). Ornaments that share their drawing point at the same function
 //   g.S sizes an ornament (the thickness; on a panel at most a bar's), g.T places it
+//   g.corner(right, bottom): how much further in that corner's mark goes (a panel's ends)
 
 // rosettes in the corners, diamonds in the middle of the long sides, or both with a
 // fine inner frame (filigree)
@@ -34,8 +35,9 @@ function rosettes(g) {
         for (var fc = 0; fc < 2; fc++)
             for (var fr = 0; fr < 2; fr++) {
                 var ry = fr === 0 ? y0 + fi + rs + 1.5 : y1 - fi - rs - 1.5;
-                ctx.beginPath(); ctx.arc(cxs[fc], ry, rs, 0, Math.PI * 2, false); ctx.fill();
-                if (orn === "rosettes") { ctx.beginPath(); ctx.arc(cxs[fc], ry, rs + 1.4, 0, Math.PI * 2, false); ctx.stroke(); }
+                var rx = cxs[fc] + (fc === 0 ? 1 : -1) * g.corner(fc === 1, fr === 1);
+                ctx.beginPath(); ctx.arc(rx, ry, rs, 0, Math.PI * 2, false); ctx.fill();
+                if (orn === "rosettes") { ctx.beginPath(); ctx.arc(rx, ry, rs + 1.4, 0, Math.PI * 2, false); ctx.stroke(); }
             }
     }
     if (orn !== "rosettes" && L > T * 2.5) {
@@ -70,7 +72,7 @@ function decor(g) {
     if (orn === "crosses" || orn === "stars") {
         for (var cxI = 0; cxI < 2; cxI++)
             for (var cyI = 0; cyI < 2; cyI++) {
-                var px3 = cornerX[cxI], py3 = cornerY[cyI];
+                var px3 = cornerX[cxI] + (cxI === 0 ? 1 : -1) * g.corner(cxI === 1, cyI === 1), py3 = cornerY[cyI];
                 ctx.beginPath();
                 if (orn === "crosses") {
                     ctx.moveTo(px3 - osz, py3); ctx.lineTo(px3 + osz, py3);
@@ -149,7 +151,8 @@ function decor(g) {
     if (orn === "fans") {
         // an art deco fan in each corner: rings and rays
         var fr2 = Math.min(T * 0.42, L / 6);
-        var fc2 = [[x0, y0, 0], [x1, y0, Math.PI / 2], [x1, y1, Math.PI], [x0, y1, Math.PI * 1.5]];
+        var fc2 = [[x0 + g.corner(false, false), y0, 0], [x1 - g.corner(true, false), y0, Math.PI / 2],
+                   [x1 - g.corner(true, true), y1, Math.PI], [x0 + g.corner(false, true), y1, Math.PI * 1.5]];
         ctx.lineWidth = 0.7;
         ctx.globalAlpha = 0.75;
         for (var fq = 0; fq < 4; fq++) {
@@ -190,7 +193,8 @@ var list = [
         var sr = Math.max(1.5, Math.min(2.5, T / 10));
         var inX = Math.max(r * 0.55, sr * 2.4), inY = sr * 2.4;
         ctx.fillStyle = p.mark;
-        var spots = [[x0 + inX, y0 + inY], [x1 - inX, y0 + inY], [x0 + inX, y1 - inY], [x1 - inX, y1 - inY]];
+        var spots = [[x0 + inX + g.corner(false, false), y0 + inY], [x1 - inX - g.corner(true, false), y0 + inY],
+                     [x0 + inX + g.corner(false, true), y1 - inY], [x1 - inX - g.corner(true, true), y1 - inY]];
         for (var si = 0; si < spots.length; si++) {
             ctx.beginPath();
             ctx.arc(spots[si][0], spots[si][1], sr, 0, Math.PI * 2, false);
@@ -210,11 +214,12 @@ var list = [
         ctx.strokeStyle = markStyle;
         ctx.lineWidth = mw;
         var h = mw / 2;
+        var tl = x0 + g.corner(false, false), tr = x1 - g.corner(true, false), bl = x0 + g.corner(false, true), br = x1 - g.corner(true, true);
         ctx.beginPath();
-        ctx.moveTo(x0 + h, y0 + b); ctx.lineTo(x0 + h, y0 + h); ctx.lineTo(x0 + b, y0 + h);
-        ctx.moveTo(x1 - b, y0 + h); ctx.lineTo(x1 - h, y0 + h); ctx.lineTo(x1 - h, y0 + b);
-        ctx.moveTo(x1 - h, y1 - b); ctx.lineTo(x1 - h, y1 - h); ctx.lineTo(x1 - b, y1 - h);
-        ctx.moveTo(x0 + b, y1 - h); ctx.lineTo(x0 + h, y1 - h); ctx.lineTo(x0 + h, y1 - b);
+        ctx.moveTo(tl + h, y0 + b); ctx.lineTo(tl + h, y0 + h); ctx.lineTo(tl + b, y0 + h);
+        ctx.moveTo(tr - b, y0 + h); ctx.lineTo(tr - h, y0 + h); ctx.lineTo(tr - h, y0 + b);
+        ctx.moveTo(br - h, y1 - b); ctx.lineTo(br - h, y1 - h); ctx.lineTo(br - b, y1 - h);
+        ctx.moveTo(bl + b, y1 - h); ctx.lineTo(bl + h, y1 - h); ctx.lineTo(bl + h, y1 - b);
         ctx.stroke();
     } },
     { key: "rosettes", label: "Rosettes", about: "Rosettes sit in the corners.", draw: rosettes },
@@ -234,7 +239,8 @@ var list = [
         g.outline(x0, y0, L, H, r);
         ctx.clip();
         ctx.fillStyle = g.markStyle || p.mark;
-        var cs = [[x0 + oi, y0 + oi, 1, 1], [x1 - oi, y0 + oi, -1, 1], [x1 - oi, y1 - oi, -1, -1], [x0 + oi, y1 - oi, 1, -1]];
+        var cs = [[x0 + oi + g.corner(false, false), y0 + oi, 1, 1], [x1 - oi - g.corner(true, false), y0 + oi, -1, 1],
+                  [x1 - oi - g.corner(true, true), y1 - oi, -1, -1], [x0 + oi + g.corner(false, true), y1 - oi, 1, -1]];
         for (var c = 0; c < 4; c++) {
             var cx = cs[c][0], cy = cs[c][1], dx = cs[c][2], dy = cs[c][3];
             for (var i = 0; i < 3; i++) {
