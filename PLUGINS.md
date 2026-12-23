@@ -137,6 +137,8 @@ In `plugin.json` (a Store plugin):
                /* the content, without a background of its own while wearing it */ }
     }
     ```
+    A split plugin's display half cannot import `root:/style`: `KitPanelBody` (from
+    `root:/plugins/kit`, Aequalyn 0.1.10.0 or newer) is the same body for it.
     The look follows Atelier live. Offer it as a switch, the way Dev stats does (Look ->
     Panel -> Follow the bar's panels), so people can keep the plugin's own frame.
   - *a quick panel:* `KitBoxPanel { pluginId: "<id>"; implicitWidth: 320; implicitHeight: 240 }`
