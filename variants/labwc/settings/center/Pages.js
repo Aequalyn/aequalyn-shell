@@ -12,7 +12,7 @@
 // of the one chosen (two levels, so neither list ever grows long). Home stands apart.
 // (Apps -- default apps, web apps, packages, AI tools -- live in the Store, not here.)
 var categories = [
-    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens"] },
+    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens", "gaming"] },
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher", "windowdecorations"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn"] },
@@ -66,6 +66,9 @@ var pages = {
     lockscreens: { label: "Login screen", icon: "\u{F0343}", file: "LockScreens",
                  words: ["SDDM theme", "Login screen theme", "Autologin", "Login screen preview"],
                  also: "sddm greeter login sign in autologin preview boot lock screens" },
+    gaming:    { label: "Gaming console", icon: "\u{F0297}", file: "Gaming",
+                 words: ["Gaming session look", "Console look", "Console colors", "Console follows the bar or dock", "Game covers", "Console text size"],
+                 also: "gaming console session games controller couch steam covers theme bar dock panels look colors" },
     arrange:   { label: "Arranging windows", icon: "\u{F0570}", file: "Arrange",
                  words: ["Window layout", "Layouts in Super + L", "Built-in arrangement"],
                  also: "tiling layout master dwindle scrolling grid focus" },
