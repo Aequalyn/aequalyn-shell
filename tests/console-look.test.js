@@ -65,4 +65,14 @@ for (const v of ["hyprland", "niri", "labwc"]) {
     ok(s.includes("console: root.consoleCfg,") && s.includes("root.consoleCfg = ConsoleLook.clean(d.console)"), v + ": saved and read back");
     ok(/panelFamilies: \[[^\]]*"console"\]/.test(s), v + ": a panel look of its own");
 }
+
+// ---- the console wears it
+const view = fs.readFileSync(at("hyprland", "plugins/console/ConsoleView.qml"), "utf8");
+const host = fs.readFileSync(at("hyprland", "plugins/console/Console.qml"), "utf8");
+const wear = fs.readFileSync(at("hyprland", "plugins/console/ConsoleWear.qml"), "utf8");
+ok(/component Card: Item \{[\s\S]*?PanelBody \{/.test(view), "its cards are painted as the panels, the bar and the docks are");
+for (const id of ["row", "srow", "termFrame"]) ok(new RegExp("Card \\{\\s*id: " + id + "\\b").test(view), "a card in the look: " + id);
+ok(!/font\.pixelSize: \d/.test(view), "every text follows the text size");
+for (const k of ["look: wear.look", "panelTheme: wear.panelTheme", "wallpaperShown: wear.cfg.wallpaper", "textSize: wear.cfg.textSize", "coverSize: wear.cfg.covers"]) ok(host.includes(k), "handed over: " + k);
+ok(wear.includes("docks.json") && wear.includes("watchChanges: true") && wear.includes("KitFollow.barSource"), "the dock's look from its file (the docks are off there), the bar's as it is worn");
 console.log("console look: " + n + " checks passed");

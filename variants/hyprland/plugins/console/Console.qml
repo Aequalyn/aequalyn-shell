@@ -36,11 +36,13 @@ Scope {
     readonly property string gameBin: home + "/.local/bin/aequalyn-game"
     readonly property string runDir: (Quickshell.env("XDG_RUNTIME_DIR") || ("/run/user/" + Quickshell.env("UID"))) + "/aequalyn"
 
-    readonly property color c_bg: theme ? theme.bgBase : "#0e1718"
-    readonly property color c_surface: theme ? theme.bgSurface : "#141f22"
-    readonly property color c_text: theme ? theme.textPrimary : "#e0e1e5"
-    readonly property color c_muted: theme ? theme.textMuted : "#6c7274"
-    readonly property color c_accent: theme ? theme.accentPrimary : "#4fc1b0"
+    // its look and its colors: the theme's, the panels', the bar's, the dock's or its own
+    ConsoleWear { id: wear; theme: root.theme }
+    readonly property color c_bg: wear.colors.bg
+    readonly property color c_surface: wear.colors.surface
+    readonly property color c_text: wear.colors.text
+    readonly property color c_muted: wear.colors.muted
+    readonly property color c_accent: wear.colors.accent
     readonly property string font: AequalynSettings.uiFont || "Inter"
 
     // The picture behind the console: the wallpaper the shell's config says is on -- the
@@ -751,6 +753,14 @@ Scope {
             c_muted: root.c_muted
             c_accent: root.c_accent
             font: root.font
+            look: wear.look
+            panelTheme: wear.panelTheme
+            wallpaperShown: wear.cfg.wallpaper
+            textSize: wear.cfg.textSize
+            coverSize: wear.cfg.covers
+            showLogo: wear.cfg.logo
+            showBattery: wear.cfg.battery
+            showHints: wear.cfg.hints
             onPlay: (game) => root.play(game)
             onShowSlot: (slot) => root.showSlot(slot)
             onCloseSlot: (slot) => root.closeSlot(slot)

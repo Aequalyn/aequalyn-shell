@@ -4,7 +4,10 @@
 import QtQuick
 import QtQuick.Layouts
 import QtMultimedia
+import QtQuick.Effects
 import "root:/i18n"
+import "root:/style"
+import "root:/style/ConsoleLook.js" as ConsoleLook
 
 FocusScope {
     id: view
@@ -54,6 +57,43 @@ FocusScope {
     property color c_muted: "#6c7274"
     property color c_accent: "#4fc1b0"
     property string font: "Inter"
+
+    // ---- the look its cards wear (ConsoleWear.qml: the panels', the bar's, the dock's or its
+    // own), in those colors; the wallpaper, the size of the text and what is on show
+    property var look: ({ ends: "rounded", surface: "filled", fill: "solid", lines: "none", border: "subtle",
+                          borderWidth: 1, ornaments: "none", shadow: "none", radius: 12, opacity: 88 })
+    property var panelTheme: null       // the theme with the console's colors in it, for PanelBody
+    property int wallpaperShown: 40     // 0 to 100
+    property int textSize: 100
+    property string coverSize: "medium"
+    property bool showLogo: true
+    property bool showBattery: true
+    property bool showHints: true
+    readonly property var chosenLook: ConsoleLook.chosen(view.look)
+    readonly property var coverLook: ConsoleLook.cover(view.look, { surface: String(view.c_surface), text: String(view.c_text), accent: String(view.c_accent) })
+    readonly property int coverWidth: ConsoleLook.widths[view.coverSize] || 230
+    function px(n) { return Math.round(n * view.textSize / 100) }
+    // a card in that look; what it holds keeps `room` from its sides (its ends and its shadow)
+    component Card: Item {
+        id: card
+        property bool current: false
+        readonly property int room: body.reach + body.glow
+        PanelBody {
+            id: body
+            anchors.fill: parent
+            anchors.margins: -body.glow
+            look: card.current ? view.chosenLook : view.look
+            theme: view.panelTheme
+        }
+    }
+    // a picture with the corners the look has
+    component Rounded: MultiEffect {
+        property Item shape
+        maskEnabled: true
+        maskSource: shape
+        maskThresholdMin: 0.5
+        maskSpreadAtMin: 1
+    }
 
     readonly property int playing: Object.keys(view.slots).length
     property bool pad: true           // the controller is in use (else a keyboard and a mouse)
@@ -139,7 +179,7 @@ FocusScope {
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
         cache: false
-        opacity: 0.4
+        opacity: view.wallpaperShown / 100
         visible: !view.videoUp
     }
     MediaPlayer {
@@ -163,7 +203,7 @@ FocusScope {
         id: wallOut
         anchors.fill: parent
         fillMode: VideoOutput.PreserveAspectCrop
-        opacity: 0.4
+        opacity: view.wallpaperShown / 100
         visible: view.videoUp
     }
     Rectangle {
@@ -184,11 +224,15 @@ FocusScope {
             Layout.fillWidth: true
             spacing: 30
             Image {
+                visible: view.showLogo
                 source: view.mark
                 sourceSize.height: 44
                 Layout.preferredHeight: 44
                 Layout.preferredWidth: 44 * 1.6
                 fillMode: Image.PreserveAspectFit
+                // the mark is white: in the text's color it shows on a light theme too
+                layer.enabled: true
+                layer.effect: MultiEffect { colorization: 1; colorizationColor: view.c_text }
             }
             Repeater {
                 model: ["Games", "Launchers", "Applications", "Playing", "Settings"]
@@ -205,7 +249,7 @@ FocusScope {
                             text: Tr.maybe(tabItem.modelData + (tabItem.index === 3 && view.playing + view.openApps.length ? "  " + (view.playing + view.openApps.length) : ""))
                             color: view.tab === tabItem.index ? view.c_text : view.c_muted
                             font.family: view.font
-                            font.pixelSize: 24
+                            font.pixelSize: view.px(24)
                             font.weight: view.tab === tabItem.index ? Font.DemiBold : Font.Normal
                         }
                         Rectangle {
@@ -222,7 +266,7 @@ FocusScope {
             Item { Layout.fillWidth: true }
             // the battery, on a laptop: its icon by level (a bolt while it charges) and its level
             Row {
-                visible: view.batteryLevel >= 0
+                visible: view.showBattery && view.batteryLevel >= 0
                 spacing: 8
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
@@ -231,17 +275,17 @@ FocusScope {
                     text: Tr.maybe(view.batteryCharging ? "\u{F0084}" : steps[Math.max(0, Math.min(10, Math.round(view.batteryLevel / 10)))])
                     color: !view.batteryCharging && view.batteryLevel <= 15 ? "#e06c75" : view.c_text
                     font.family: "Symbols Nerd Font"
-                    font.pixelSize: 26
+                    font.pixelSize: view.px(26)
                 }
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: Tr.maybe(view.batteryLevel + "%")
                     color: view.c_text
                     font.family: view.font
-                    font.pixelSize: 22
+                    font.pixelSize: view.px(22)
                 }
             }
-            Text { text: Tr.maybe(view.clock); color: view.c_text; font.family: view.font; font.pixelSize: 24 }
+            Text { text: Tr.maybe(view.clock); color: view.c_text; font.family: view.font; font.pixelSize: view.px(24) }
         }
 
         // the page of the tab
@@ -257,8 +301,8 @@ FocusScope {
                 focus: view.tab <= 1
                 clip: true
                 model: view.covers
-                cellWidth: Math.floor(width / Math.max(3, Math.floor(width / 230)))
-                cellHeight: Math.floor((cellWidth - 24) * 1.5) + 52
+                cellWidth: Math.floor(width / Math.max(3, Math.floor(width / view.coverWidth)))
+                cellHeight: Math.floor((cellWidth - 24) * 1.5) + 12 + view.px(40)
                 highlightMoveDuration: 120
                 Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
                 Keys.onReturnPressed: view.play(view.covers[currentIndex])
@@ -274,13 +318,16 @@ FocusScope {
                         id: cover
                         anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
                         height: Math.floor((grid.cellWidth - 24) * 1.5)
-                        radius: 12
+                        radius: view.coverLook.radius
                         color: view.c_surface
-                        clip: true
                         scale: tile.current ? 1.05 : 1
                         Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                        Rectangle { id: coverShape; anchors.fill: parent; radius: cover.radius; visible: false; layer.enabled: art.visible }
                         Image {
+                            id: art
                             anchors.fill: parent
+                            layer.enabled: art.visible && cover.radius > 0
+                            layer.effect: Rounded { shape: coverShape }
                             visible: !!tile.modelData.art
                             source: tile.modelData.art ? "file://" + tile.modelData.art : ""
                             fillMode: Image.PreserveAspectCrop
@@ -302,7 +349,7 @@ FocusScope {
                             text: Tr.maybe(tile.modelData.name)
                             color: view.c_muted
                             font.family: view.font
-                            font.pixelSize: 20
+                            font.pixelSize: view.px(20)
                             wrapMode: Text.Wrap
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
@@ -311,8 +358,8 @@ FocusScope {
                             anchors.fill: parent
                             radius: parent.radius
                             color: "transparent"
-                            border.width: tile.current ? 3 : 0
-                            border.color: view.c_accent
+                            border.width: tile.current ? 3 : view.coverLook.line
+                            border.color: tile.current ? view.c_accent : view.coverLook.color
                         }
                     }
                     Text {
@@ -320,7 +367,7 @@ FocusScope {
                         text: Tr.maybe(tile.modelData.name)
                         color: tile.current ? view.c_text : view.c_muted
                         font.family: view.font
-                        font.pixelSize: 15
+                        font.pixelSize: view.px(15)
                         font.weight: tile.current ? Font.DemiBold : Font.Normal
                         elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         horizontalAlignment: Text.AlignHCenter
@@ -341,7 +388,7 @@ FocusScope {
                           : "No games yet. The games of Steam, Lutris, Heroic and Prism Launcher, Minecraft's instances, and every app filed as a game show here: install one, or games from the Store (Settings, then Store). Launchers have their own tab."
                     color: view.c_muted
                     font.family: view.font
-                    font.pixelSize: 18
+                    font.pixelSize: view.px(18)
                 }
             }
 
@@ -354,8 +401,8 @@ FocusScope {
                 clip: true
                 model: view.appTiles
                 // the same cards as the games' and the launchers'
-                cellWidth: Math.floor(width / Math.max(3, Math.floor(width / 230)))
-                cellHeight: Math.floor((cellWidth - 24) * 1.5) + 52
+                cellWidth: Math.floor(width / Math.max(3, Math.floor(width / view.coverWidth)))
+                cellHeight: Math.floor((cellWidth - 24) * 1.5) + 12 + view.px(40)
                 highlightMoveDuration: 120
                 function activate(i) {
                     const a = view.appTiles[i]
@@ -382,12 +429,13 @@ FocusScope {
                         id: abox
                         anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
                         height: Math.floor((appGrid.cellWidth - 24) * 1.5)
-                        radius: 12
+                        radius: view.coverLook.radius
                         color: Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.88)
                         scale: atile.current ? 1.05 : 1
                         Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                        border.width: atile.current ? 3 : (atile.modelData.add ? 2 : 0)
-                        border.color: atile.current ? view.c_accent : Qt.rgba(view.c_muted.r, view.c_muted.g, view.c_muted.b, 0.5)
+                        border.width: atile.current ? 3 : (atile.modelData.add ? 2 : view.coverLook.line)
+                        border.color: atile.current ? view.c_accent
+                                    : atile.modelData.add ? Qt.rgba(view.c_muted.r, view.c_muted.g, view.c_muted.b, 0.5) : view.coverLook.color
                         Image {
                             id: appIcon
                             anchors.centerIn: parent
@@ -413,7 +461,7 @@ FocusScope {
                         text: Tr.maybe(atile.modelData.name)
                         color: atile.current ? view.c_text : view.c_muted
                         font.family: view.font
-                        font.pixelSize: 15
+                        font.pixelSize: view.px(15)
                         font.weight: atile.current ? Font.DemiBold : Font.Normal
                         elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                         horizontalAlignment: Text.AlignHCenter
@@ -436,7 +484,7 @@ FocusScope {
                 anchors.fill: parent
                 visible: false
                 z: 5
-                radius: 18
+                radius: view.coverLook.radius
                 color: Qt.rgba(view.c_bg.r, view.c_bg.g, view.c_bg.b, 0.96)
                 border.width: 1
                 border.color: Qt.rgba(view.c_muted.r, view.c_muted.g, view.c_muted.b, 0.4)
@@ -448,7 +496,7 @@ FocusScope {
                     spacing: 16
                     Text {
                         text: Tr.t("Pick apps for the Applications tab  ·  %1 / %2", [view.appIds.length, view.maxApps])
-                        color: view.c_text; font.family: view.font; font.pixelSize: 22
+                        color: view.c_text; font.family: view.font; font.pixelSize: view.px(22)
                     }
                     ListView {
                         id: pickList
@@ -474,8 +522,8 @@ FocusScope {
                             readonly property bool picked: view.appIds.indexOf(modelData.id) >= 0
                             readonly property bool current: ListView.isCurrentItem
                             width: Math.min(pickList.width, 760)
-                            height: 56
-                            radius: 10
+                            height: view.px(56)
+                            radius: Math.min(height / 2, view.coverLook.radius)
                             color: current ? Qt.rgba(view.c_accent.r, view.c_accent.g, view.c_accent.b, 0.18)
                                            : Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.7)
                             border.width: current ? 2 : 0
@@ -492,9 +540,9 @@ FocusScope {
                                     asynchronous: true
                                 }
                                 Text { Layout.fillWidth: true; text: Tr.maybe(prow.modelData.name); color: view.c_text
-                                       font.family: view.font; font.pixelSize: 17; elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8) }
+                                       font.family: view.font; font.pixelSize: view.px(17); elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8) }
                                 Text { text: Tr.maybe(prow.picked ? "\u{F012C}" : ""); color: view.c_accent
-                                       font.family: "Symbols Nerd Font"; font.pixelSize: 22 }
+                                       font.family: "Symbols Nerd Font"; font.pixelSize: view.px(22) }
                             }
                             MouseArea { anchors.fill: parent; onClicked: { pickList.currentIndex = prow.index; view.toggleApp(prow.modelData.id) } }
                         }
@@ -505,7 +553,10 @@ FocusScope {
             // playing: the five slots, then the apps open (five at most)
             ListView {
                 id: slotList
+                // room around the cards for their shadow, inside the clip
                 anchors.fill: parent
+                anchors.margins: -12
+                topMargin: 12; bottomMargin: 12
                 visible: view.tab === 3
                 focus: view.tab === 3
                 clip: true                    // scrolls inside the page, never over the tabs
@@ -525,35 +576,32 @@ FocusScope {
                     if (r.app) { view.closeOpenApp(r.app); e.accepted = true }
                     else if (view.slots[r.slot]) { view.closeSlot(r.slot); e.accepted = true }
                 }
-                delegate: Rectangle {
+                delegate: Card {
                     id: row
                     required property int index
                     required property var modelData
                     readonly property var app: modelData.app || null
                     readonly property var game: row.app ? null : (view.slots[modelData.slot] || null)
-                    readonly property bool current: ListView.isCurrentItem && slotList.activeFocus
-                    width: Math.min(slotList.width, 900)
-                    height: 104
-                    radius: 14
-                    color: Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.88)
-                    border.width: current ? 3 : 0
-                    border.color: view.c_accent
+                    current: ListView.isCurrentItem && slotList.activeFocus
+                    x: 12
+                    width: Math.min(slotList.width - 24, 900)
+                    height: view.px(104)
                     RowLayout {
                         anchors.fill: parent
-                        anchors.margins: 24
+                        anchors.leftMargin: 24 + row.room; anchors.rightMargin: 24 + row.room
                         spacing: 24
                         Text { text: Tr.maybe(row.app ? "\u{F0614}" : row.modelData.slot); color: view.c_accent
-                               font.family: row.app ? "Symbols Nerd Font" : view.font; font.pixelSize: 36; font.weight: Font.DemiBold
+                               font.family: row.app ? "Symbols Nerd Font" : view.font; font.pixelSize: view.px(36); font.weight: Font.DemiBold
                                Layout.preferredWidth: 40; horizontalAlignment: Text.AlignHCenter }
                         Column {
                             Layout.fillWidth: true
                             spacing: 4
                             Text { text: Tr.maybe(row.app ? (row.app.name || row.app.class) : row.game ? row.game.name : "Free")
                                    color: row.app || row.game ? view.c_text : view.c_muted
-                                   font.family: view.font; font.pixelSize: 22 }
+                                   font.family: view.font; font.pixelSize: view.px(22) }
                             Text { text: row.app || row.game ? Tr.t("%1  show it      %2  close it", [view.btn("select"), view.btn("close")])
                                                   : Tr.maybe("Start a game from Games or Launchers: it plays here")
-                                   color: view.c_muted; font.family: view.font; font.pixelSize: 14 }
+                                   color: view.c_muted; font.family: view.font; font.pixelSize: view.px(14) }
                         }
                     }
                     MouseArea { anchors.fill: parent; onClicked: { slotList.currentIndex = row.index; slotList.pick(row.modelData) } }
@@ -562,35 +610,35 @@ FocusScope {
 
             // the terminal's place, right of the settings: the terminal (a window) is put exactly
             // over it, so it shows inside the tab; the frame around it is the console's own
-            Rectangle {
+            Card {
                 id: termFrame
                 visible: view.tab === 4 && view.besideWindow
                 x: Math.min(parent.width, 760) + 30
                 width: Math.max(0, parent.width - x)
                 height: parent.height
-                radius: 14
-                color: Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.88)
-                border.width: 2
-                border.color: view.c_accent
+                current: true
                 Text {
                     id: termTitle
-                    x: 18; y: 12
+                    x: 18 + termFrame.room; y: 12
                     text: Tr.t("Terminal  ·  exit, or %1, to close it", [view.pad ? view.btn("console") : "Super + Tab"])
-                    color: view.c_muted; font.family: view.font; font.pixelSize: 14
+                    color: view.c_muted; font.family: view.font; font.pixelSize: view.px(14)
                 }
                 Item {
                     id: termPanel
                     visible: termFrame.visible
                     anchors.fill: parent
                     anchors.topMargin: termTitle.y + termTitle.height + 10
-                    anchors.leftMargin: 6; anchors.rightMargin: 6; anchors.bottomMargin: 6
+                    anchors.leftMargin: 6 + termFrame.room; anchors.rightMargin: 6 + termFrame.room; anchors.bottomMargin: 6
                 }
             }
 
             // settings
             ListView {
                 id: settingsList
+                // room around the cards for their shadow, inside the clip
                 anchors.fill: parent
+                anchors.margins: -12
+                topMargin: 12; bottomMargin: 12
                 visible: view.tab === 4
                 focus: view.tab === 4
                 clip: true
@@ -599,28 +647,24 @@ FocusScope {
                 Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
                 Keys.onReturnPressed: view.openSetting(view.settings[currentIndex])
                 Keys.onEnterPressed: view.openSetting(view.settings[currentIndex])
-                delegate: Rectangle {
+                delegate: Card {
                     id: srow
                     required property int index
                     required property var modelData
-                    readonly property bool current: ListView.isCurrentItem && settingsList.activeFocus
-                    width: Math.min(settingsList.width, 760)
-                    height: 72
-                    radius: 12
-                    color: current ? Qt.rgba(view.c_accent.r, view.c_accent.g, view.c_accent.b, 0.18)
-                                   : Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.88)
-                    border.width: current ? 2 : 0
-                    border.color: view.c_accent
+                    current: ListView.isCurrentItem && settingsList.activeFocus
+                    x: 12
+                    width: Math.min(settingsList.width - 24, 760)
+                    height: view.px(72)
                     RowLayout {
                         anchors.fill: parent
-                        anchors.leftMargin: 22; anchors.rightMargin: 22
+                        anchors.leftMargin: 22 + srow.room; anchors.rightMargin: 22 + srow.room
                         spacing: 18
-                        Text { text: Tr.maybe(srow.modelData.icon); color: view.c_accent; font.pixelSize: 26; font.family: "Symbols Nerd Font"
+                        Text { text: Tr.maybe(srow.modelData.icon); color: view.c_accent; font.pixelSize: view.px(26); font.family: "Symbols Nerd Font"
                                Layout.preferredWidth: 32; horizontalAlignment: Text.AlignHCenter }
                         Column {
                             Layout.fillWidth: true
                             spacing: 2
-                            Text { text: Tr.maybe(srow.modelData.name); color: view.c_text; font.family: view.font; font.pixelSize: 19 }
+                            Text { text: Tr.maybe(srow.modelData.name); color: view.c_text; font.family: view.font; font.pixelSize: view.px(19) }
                             Text { readonly property string about: srow.modelData.action === "screen"
                                        ? (view.screenName ? Tr.t("Now on %1: A for the next one", [view.screenName]) : "The first screen")
                                        : srow.modelData.action === "mirror" ? (view.mirror ? "On: A turns it off" : "Off: A turns it on")
@@ -628,7 +672,7 @@ FocusScope {
                                                                                          : "Off: the apps show where the games do")
                                        : (srow.modelData.about || "")
                                    visible: about !== ""; text: Tr.maybe(about); color: view.c_muted
-                                   font.family: view.font; font.pixelSize: 13 }
+                                   font.family: view.font; font.pixelSize: view.px(13) }
                         }
                     }
                     MouseArea { anchors.fill: parent; onClicked: { settingsList.currentIndex = srow.index; view.openSetting(srow.modelData) } }
@@ -656,20 +700,21 @@ FocusScope {
                     required property var modelData
                     spacing: 8
                     Rectangle {
-                        width: Math.max(30, hint.implicitWidth + 16); height: 30; radius: 15
+                        width: Math.max(height, hint.implicitWidth + 16); height: view.px(30); radius: Math.min(height / 2, view.coverLook.radius + 3)
                         color: Qt.rgba(view.c_text.r, view.c_text.g, view.c_text.b, 0.12)
                         Text { id: hint; anchors.centerIn: parent; text: modelData[0]; color: view.c_text
                                // a PlayStation's shapes read at the size of a letter only when larger
-                               font.family: view.font; font.pixelSize: /^[\u2715\u25CB\u25A1\u25B3]$/.test(modelData[0]) ? 17 : 13
+                               font.family: view.font; font.pixelSize: /^[\u2715\u25CB\u25A1\u25B3]$/.test(modelData[0]) ? view.px(17) : view.px(13)
                                font.weight: Font.DemiBold }
                     }
                     Text { anchors.verticalCenter: parent.verticalCenter; text: Tr.maybe(modelData[1]); color: view.c_muted
-                           font.family: view.font; font.pixelSize: 15 }
+                           font.family: view.font; font.pixelSize: view.px(15) }
                 }
             }
+            visible: view.showHints
             }
             Item { Layout.fillWidth: true }
-            Text { text: Tr.maybe(view.message); color: view.c_accent; font.family: view.font; font.pixelSize: 15 }
+            Text { text: Tr.maybe(view.message); color: view.c_accent; font.family: view.font; font.pixelSize: view.px(15) }
         }
     }
 }
