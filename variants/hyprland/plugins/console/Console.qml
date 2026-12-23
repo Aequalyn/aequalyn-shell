@@ -19,6 +19,7 @@ import Quickshell.Wayland
 import Quickshell.Services.UPower
 import "root:/settings"
 import "root:/i18n"
+import "root:/style/ConsoleLook.js" as ConsoleLook
 
 Scope {
     id: root
@@ -254,6 +255,10 @@ Scope {
     readonly property var settings: [
         { icon: "\u{F03D8}", name: "Theme",          about: "The colours of everything",       run: ["qs", "ipc", "call", "atelier", "open", "themes"] },
         { icon: "\u{F0E09}", name: "Wallpaper",      about: "The picture behind the console",   run: ["qs", "ipc", "call", "atelier", "open", "wallpapers"] },
+        // what the console wears: A goes to the next one, and it shows at once
+        { icon: "\u{F05FD}", name: "Console look",   about: "", action: "look" },
+        { icon: "\u{F0E0C}", name: "Console colors", about: "", action: "colors" },
+        { icon: "\u{F0297}", name: "More of the console's look", about: "Covers, text size, wallpaper, a look of its own", run: ["qs", "ipc", "call", "aequalyn", "page", "gaming"] },
         { icon: "\u{F00AF}", name: "Bluetooth",      about: "Controllers, headsets, speakers",  run: ["qs", "ipc", "call", "aequalyn", "page", "bluetooth"] },
         { icon: "\u{F05A9}", name: "Wi-Fi",          about: "Networks",                         run: ["qs", "ipc", "call", "aequalyn", "page", "wifi"] },
         { icon: "\u{F057E}", name: "Sound",          about: "Output, input, volume",            run: ["qs", "ipc", "call", "aequalyn", "page", "sound"] },
@@ -566,6 +571,10 @@ Scope {
         if (s.action === "screen") { root.nextScreen(); return }
         if (s.action === "mirror") { root.toggleMirror(); return }
         if (s.action === "split") { root.toggleSplit(); return }
+        if (s.action === "look" || s.action === "colors") {
+            AequalynSettings.setConsole(s.action, ConsoleLook.next(s.action, wear.cfg[s.action]))
+            return
+        }
         // A window (the terminal): in the right part of this tab, over the console
         if (s.window) { root.openBeside(s); return }
         // What it opens comes over the console, which stays mapped underneath: every one of
@@ -754,6 +763,8 @@ Scope {
             c_accent: root.c_accent
             font: root.font
             look: wear.look
+            follows: wear.cfg.look
+            colorsFrom: wear.cfg.colors
             panelTheme: wear.panelTheme
             wallpaperShown: wear.cfg.wallpaper
             textSize: wear.cfg.textSize

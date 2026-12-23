@@ -62,6 +62,11 @@ FocusScope {
     // own), in those colors; the wallpaper, the size of the text and what is on show
     property var look: ({ ends: "rounded", surface: "filled", fill: "solid", lines: "none", border: "subtle",
                           borderWidth: 1, ornaments: "none", shadow: "none", radius: 12, opacity: 88 })
+    property string follows: "panels"     // whose look and whose colors, as the settings say it
+    property string colorsFrom: "theme"
+    readonly property var lookNames: ({ panels: "Like the panels", bar: "Like the bar", dock: "Like the first dock", own: "Its own" })
+    readonly property var colorNames: ({ theme: "The theme's", bar: "The bar's", dock: "The first dock's", custom: "Your own" })
+    function nextHint(name) { return Tr.t("%1: %2 for the next one", [Tr.t(name), view.pad ? view.btn("select") : "Enter"]) }
     property var panelTheme: null       // the theme with the console's colors in it, for PanelBody
     property int wallpaperShown: 40     // 0 to 100
     property int textSize: 100
@@ -670,6 +675,8 @@ FocusScope {
                                        : srow.modelData.action === "mirror" ? (view.mirror ? "On: A turns it off" : "Off: A turns it on")
                                        : srow.modelData.action === "split" ? (view.split ? "On: the games here, the apps on the other screen (two screens)"
                                                                                          : "Off: the apps show where the games do")
+                                       : srow.modelData.action === "look" ? view.nextHint(view.lookNames[view.follows] || "")
+                                       : srow.modelData.action === "colors" ? view.nextHint(view.colorNames[view.colorsFrom] || "")
                                        : (srow.modelData.about || "")
                                    visible: about !== ""; text: Tr.maybe(about); color: view.c_muted
                                    font.family: view.font; font.pixelSize: view.px(13) }

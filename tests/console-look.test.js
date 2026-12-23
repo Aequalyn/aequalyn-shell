@@ -75,4 +75,14 @@ for (const id of ["row", "srow", "termFrame"]) ok(new RegExp("Card \\{\\s*id: " 
 ok(!/font\.pixelSize: \d/.test(view), "every text follows the text size");
 for (const k of ["look: wear.look", "panelTheme: wear.panelTheme", "wallpaperShown: wear.cfg.wallpaper", "textSize: wear.cfg.textSize", "coverSize: wear.cfg.covers"]) ok(host.includes(k), "handed over: " + k);
 ok(wear.includes("docks.json") && wear.includes("watchChanges: true") && wear.includes("KitFollow.barSource"), "the dock's look from its file (the docks are off there), the bar's as it is worn");
+ok(/s\.action === "look" \|\| s\.action === "colors"[\s\S]{0,120}setConsole\(s\.action, ConsoleLook\.next/.test(host), "the controller goes through the looks and the colors");
+const opts = k => JSON.stringify([...C.settings[k].options].sort());
+for (const [k, names] of [["look", "lookNames"], ["colors", "colorNames"]])
+    ok(JSON.stringify([...new RegExp(names + ": \\(\\{([^}]*)\\}").exec(view)[1].matchAll(/(\w+): "/g)].map(m => m[1]).sort()) === opts(k), "every " + k + " has its name there");
+// ---- its page, in every desktop's control center
+for (const v of ["hyprland", "niri", "labwc"]) {
+    const page = fs.readFileSync(at(v, "settings/center/pages/Gaming.qml"), "utf8");
+    for (const k of Object.keys(C.settings)) ok(page.includes('"' + k + '"'), v + ": set on the page: " + k);
+    ok(/pages: \[[^\]]*"gaming"\]/.test(fs.readFileSync(at(v, "settings/center/Pages.js"), "utf8")), v + ": the page is listed");
+}
 console.log("console look: " + n + " checks passed");
