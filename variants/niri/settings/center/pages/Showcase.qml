@@ -112,6 +112,8 @@ CcPage {
         return out;
     }
 
+    readonly property var parts: Cc.parts(page.rows, page.group ? page.group.title : "")
+    readonly property var editors: ["presets", "widgets", "looks"]
     readonly property var noRow: ({ item: { key: "", label: "", kind: "" }, head: "" })
 
     CcNote {
@@ -133,71 +135,63 @@ CcPage {
         onTextChanged: page.filter = text
     }
 
-    CcSection {
-        visible: !!page.svc && page.rows.length > 0
-        title: page.searching ? "Matches" : (page.group ? page.group.title : "")
-        CcPluginRows {
-            Repeater {
-                // by index: through the model, arrays inside a row stop being arrays
-                model: page.rows.length
-                delegate: ColumnLayout {
-                    required property int index
-                    readonly property var row: index < page.rows.length ? page.rows[index] : page.noRow
-                    Layout.fillWidth: true
-                    spacing: 0
-                    Text {
-                        visible: row.head !== ""
+    // a section for each heading
+    Repeater {
+        // by index: through the model, arrays inside a row stop being arrays
+        model: page.svc ? page.parts.length : 0
+        delegate: CcSection {
+            id: part
+            required property int index
+            readonly property var own: index < page.parts.length ? page.parts[index] : ({ title: "", rows: [] })
+            title: own.title
+            // the looks and the widgets have the whole width
+            beside: !own.rows.some(r => page.editors.indexOf(r.item.kind) >= 0)
+            CcPluginRows {
+                Repeater {
+                    model: part.own.rows.length
+                    delegate: ColumnLayout {
+                        required property int index
+                        readonly property var row: index < part.own.rows.length ? part.own.rows[index] : page.noRow
                         Layout.fillWidth: true
-                        Layout.topMargin: index > 0 ? 18 : 4
-                        Layout.bottomMargin: 4
-                        text: Tr.maybe(row.head).toUpperCase()
-                        color: Cc.theme.textSecondary
-                        font.family: Cc.sans
-                        font.pixelSize: 9
-                        font.weight: Font.DemiBold
-                        font.letterSpacing: 1
-                        opacity: 0.45
-                    }
-                    // the ready made looks, the widgets and the saved looks have editors
-                    // of their own; each is made only for its row
-                    Loader {
-                        active: !!page.svc && ["presets", "widgets", "looks"].indexOf(row.item.kind) >= 0
-                        visible: active
-                        Layout.fillWidth: true
-                        Layout.topMargin: active ? 8 : 0
-                        Layout.bottomMargin: active ? 8 : 0
-                        sourceComponent: row.item.kind === "presets" ? presetGrid
-                            : row.item.kind === "widgets" ? widgetsEditor : lookSlots
-                        Component { id: presetGrid; ShowPanel.PresetGrid { svc: page.svc; label: row.item.label; hint: row.item.hint || "" } }
-                        Component { id: widgetsEditor; ShowPanel.WidgetsEditor { svc: page.svc } }
-                        Component { id: lookSlots; ShowPanel.LookSlots { svc: page.svc; label: row.item.label; hint: row.item.hint || "" } }
-                    }
-                    ShowPanel.SettingRow {
-                        visible: ["presets", "widgets", "looks"].indexOf(row.item.kind) < 0
-                        Layout.fillWidth: true
-                        Layout.topMargin: 8
-                        Layout.bottomMargin: 8
-                        ui: page.ui
-                        svc: page.svc
-                        settingKey: row.item.key
-                        label: row.item.label
-                        hint: row.item.hint || ""
-                        kind: row.item.kind
-                        control: row.item.control || ""
-                        options: row.item.options || []
-                        labels: row.item.labels || ({})
-                        presets: row.item.presets || []
-                        maxLength: row.item.maxLength !== undefined ? row.item.maxLength : 2048
-                        min: row.item.min !== undefined ? row.item.min : 0
-                        max: row.item.max !== undefined ? row.item.max : 100
-                        step: row.item.step !== undefined ? row.item.step : 1
-                        divisor: row.item.divisor !== undefined ? row.item.divisor : 1
-                        decimals: row.item.decimals !== undefined ? row.item.decimals : 0
-                        defaultValue: row.item.fallback
-                        targets: row.item.targets || []
-                        dimmed: page.dimmed(row.item)
-                        value: page.rowValue(row.item)
-                        onEdited: v => page.edit(row.item, v)
+                        spacing: 0
+                        // the ready made looks, the widgets and the saved looks have editors
+                        // of their own; each is made only for its row
+                        Loader {
+                            active: !!page.svc && page.editors.indexOf(row.item.kind) >= 0
+                            visible: active
+                            Layout.fillWidth: true
+                            sourceComponent: row.item.kind === "presets" ? presetGrid
+                                : row.item.kind === "widgets" ? widgetsEditor : lookSlots
+                            Component { id: presetGrid; ShowPanel.PresetGrid { svc: page.svc; label: row.item.label; hint: row.item.hint || "" } }
+                            Component { id: widgetsEditor; ShowPanel.WidgetsEditor { svc: page.svc } }
+                            Component { id: lookSlots; ShowPanel.LookSlots { svc: page.svc; label: row.item.label; hint: row.item.hint || "" } }
+                        }
+                        ShowPanel.SettingRow {
+                            visible: page.editors.indexOf(row.item.kind) < 0
+                            Layout.fillWidth: true
+                            roomy: true
+                            ui: page.ui
+                            svc: page.svc
+                            settingKey: row.item.key
+                            label: row.item.label
+                            hint: row.item.hint || ""
+                            kind: row.item.kind
+                            control: row.item.control || ""
+                            options: row.item.options || []
+                            labels: row.item.labels || ({})
+                            presets: row.item.presets || []
+                            maxLength: row.item.maxLength !== undefined ? row.item.maxLength : 2048
+                            min: row.item.min !== undefined ? row.item.min : 0
+                            max: row.item.max !== undefined ? row.item.max : 100
+                            step: row.item.step !== undefined ? row.item.step : 1
+                            divisor: row.item.divisor !== undefined ? row.item.divisor : 1
+                            decimals: row.item.decimals !== undefined ? row.item.decimals : 0
+                            defaultValue: row.item.fallback
+                            targets: row.item.targets || []
+                            dimmed: page.dimmed(row.item)
+                            value: page.rowValue(row.item)
+                            onEdited: v => page.edit(row.item, v)
+                        }
                     }
                 }
             }

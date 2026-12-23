@@ -8,12 +8,13 @@ Rectangle {
     property var ui: null
     property string label: ""
     property bool on: false
+    property bool roomy: false       // the size for a settings page
     property color tone: ui.accent
 
     signal clicked()
 
-    implicitWidth: lbl.implicitWidth + ui.px(16)
-    implicitHeight: ui.px(24)
+    implicitWidth: lbl.implicitWidth + ui.px(roomy ? 24 : 16)
+    implicitHeight: ui.px(roomy ? 34 : 24)
     radius: ui.r(1.5)
     color: on ? Qt.rgba(tone.r, tone.g, tone.b, 0.22) : ui.tint(area.containsMouse ? 0.12 : 0.06)
     border.width: 1
@@ -26,7 +27,7 @@ Rectangle {
         anchors.centerIn: parent
         text: Tr.maybe(root.label)
         color: root.on ? ui.onText(root.tone) : ui.fg
-        font.pixelSize: ui.fs(11)
+        font.pixelSize: ui.fs(root.roomy ? 13 : 11)
         font.weight: root.on ? Font.DemiBold : Font.Normal
         opacity: root.on ? 1.0 : 0.8
     }

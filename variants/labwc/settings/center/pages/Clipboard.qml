@@ -125,34 +125,20 @@ CcPage {
         }
     }
 
-    CcSection {
-        visible: !!page.svc && page.rows.length > 0
-        title: page.searching ? "Matches" : (page.group ? page.group.title : "")
-        CcPluginRows {
-            Repeater {
-                model: page.rows
-                delegate: ColumnLayout {
-                    required property var modelData
-                    required property int index
-                    Layout.fillWidth: true
-                    spacing: 0
-                    Text {
-                        visible: modelData.head !== ""
+    // a section for each heading
+    Repeater {
+        model: page.svc ? Cc.parts(page.rows, page.group ? page.group.title : "") : []
+        delegate: CcSection {
+            id: part
+            required property var modelData
+            title: modelData.title
+            CcPluginRows {
+                Repeater {
+                    model: part.modelData.rows
+                    delegate: ClipPanel.SettingRow {
+                        required property var modelData
+                        roomy: true
                         Layout.fillWidth: true
-                        Layout.topMargin: index > 0 ? 18 : 4
-                        Layout.bottomMargin: 4
-                        text: Tr.maybe(modelData.head).toUpperCase()
-                        color: Cc.theme.textSecondary
-                        font.family: Cc.sans
-                        font.pixelSize: 9
-                        font.weight: Font.DemiBold
-                        font.letterSpacing: 1
-                        opacity: 0.45
-                    }
-                    ClipPanel.SettingRow {
-                        Layout.fillWidth: true
-                        Layout.topMargin: 8
-                        Layout.bottomMargin: 8
                         ui: page.ui
                         settingKey: modelData.item.key
                         label: modelData.item.label

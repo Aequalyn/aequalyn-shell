@@ -11,6 +11,11 @@ Item {
     id: root
 
     property var ui: null
+    // on a settings page: larger words, and a number's slider beside them where there is room.
+    // Off: the small size of the plugin's own panel
+    property bool roomy: false
+    readonly property bool side: roomy && kind === "int" && width >= 520
+    readonly property real sideWidth: Math.max(220, Math.min(340, width * 0.4))
     property string settingKey: ""
     property string label: ""
     property string hint: ""
@@ -72,11 +77,13 @@ Item {
     enabled: !locked
     Behavior on opacity { enabled: ui.animations; NumberAnimation { duration: 140 } }
 
-    ColumnLayout {
+    GridLayout {
         id: col
         anchors.left: parent.left
         anchors.right: parent.right
-        spacing: ui.px(10)
+        columns: root.side ? 2 : 1
+        columnSpacing: ui.px(28)
+        rowSpacing: ui.px(10)
 
         RowLayout {
             Layout.fillWidth: true
@@ -89,7 +96,7 @@ Item {
                     ui: root.ui
                     Layout.fillWidth: true
                     text: Tr.maybe(root.label)
-                    font.pixelSize: ui.fs(13)
+                    font.pixelSize: ui.fs(root.roomy ? 15 : 13)
                     font.weight: Font.DemiBold
                 }
                 Txt {
@@ -97,8 +104,8 @@ Item {
                     Layout.fillWidth: true
                     visible: root.hint !== ""
                     text: Tr.maybe(root.hint)
-                    font.pixelSize: ui.fs(10)
-                    opacity: 0.55
+                    font.pixelSize: ui.fs(root.roomy ? 13 : 10)
+                    opacity: root.roomy ? 0.66 : 0.55
                     wrapMode: Text.Wrap
                 }
             }
@@ -113,7 +120,7 @@ Item {
                     Layout.minimumWidth: ui.px(38)
                     horizontalAlignment: Text.AlignHCenter
                     text: Tr.maybe(root.show(root.current))
-                    font.pixelSize: ui.fs(12)
+                    font.pixelSize: ui.fs(root.roomy ? 14 : 12)
                     font.weight: Font.DemiBold
                 }
                 Btn { ui: root.ui; text: "+"; implicitWidth: ui.px(28); implicitHeight: ui.px(28); onClicked: root.nudge(1) }
@@ -548,7 +555,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             visible: root.mode === "seg"
-            implicitHeight: ui.px(38)
+            implicitHeight: ui.px(root.roomy ? 42 : 38)
             radius: root.rad(1.4)
             color: ui.tint(0.05)
             border.width: 1
@@ -577,7 +584,7 @@ Item {
                             elide: Text.ElideRight
                             text: Tr.maybe(root.labelFor(modelData))
                             color: parent.on ? ui.accentText : ui.fg
-                            font.pixelSize: ui.fs(11)
+                            font.pixelSize: ui.fs(root.roomy ? 13 : 11)
                             font.weight: parent.on ? Font.DemiBold : Font.Normal
                         }
                         MouseArea {
@@ -601,6 +608,7 @@ Item {
                 model: root.mode === "chips" ? root.options : []
                 delegate: Chip {
                     ui: root.ui
+                    roomy: root.roomy
                     label: root.labelFor(modelData)
                     on: root.same(root.current, modelData)
                     onClicked: root.commit(modelData)
@@ -610,7 +618,8 @@ Item {
 
         // slider
         ColumnLayout {
-            Layout.fillWidth: true
+            Layout.fillWidth: !root.side
+            Layout.preferredWidth: root.side ? root.sideWidth : -1
             visible: root.kind === "int"
             spacing: ui.px(2)
 
@@ -658,6 +667,7 @@ Item {
                 }
             }
             RowLayout {
+                visible: !root.side
                 Layout.fillWidth: true
                 Txt { ui: root.ui; text: root.show(root.min); font.pixelSize: ui.fs(9); opacity: 0.5 }
                 Item { Layout.fillWidth: true }
@@ -669,7 +679,7 @@ Item {
         Rectangle {
             Layout.fillWidth: true
             visible: root.kind === "string" || root.kind === "color"
-            implicitHeight: ui.px(34)
+            implicitHeight: ui.px(root.roomy ? 42 : 34)
             radius: root.rad(1.4)
             color: ui.tint(0.05)
             border.width: 1
@@ -679,6 +689,7 @@ Item {
             TextBox {
                 id: field
                 ui: root.ui
+                size: root.roomy ? 14 : 12
                 anchors.fill: parent
                 anchors.leftMargin: ui.px(12)
                 anchors.rightMargin: ui.px(12)
@@ -705,6 +716,7 @@ Item {
                 model: root.kind === "string" ? root.presets : []
                 delegate: Chip {
                     ui: root.ui
+                    roomy: root.roomy
                     label: String(modelData).trim() === "" ? "(none)" : String(modelData)
                     on: root.same(root.current, modelData)
                     onClicked: root.commit(modelData)

@@ -98,8 +98,7 @@ CcPage {
                     required property var modelData
                     readonly property var it: modelData
                     Layout.fillWidth: true
-                    Layout.topMargin: 6
-                    Layout.bottomMargin: 6
+                    roomy: true
                     label: it.label
                     hint: it.hint || ""
                     kind: it.kind

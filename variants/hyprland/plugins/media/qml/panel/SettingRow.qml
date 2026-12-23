@@ -33,6 +33,11 @@ Item {
     property string label: ""
     property string hint: ""
     property string kind: "string"
+    // on a settings page: larger words, and a number's slider beside them where there is room.
+    // Off: the small size of the plugin's own panel
+    property bool roomy: false
+    readonly property bool side: roomy && kind === "int" && width >= 520
+    readonly property real sideWidth: Math.max(220, Math.min(340, width * 0.4))
     property var options: []
     property var labels: ({})          // option -> friendly text
     property var abouts: ({})          // option -> one line about it, shown for the picked one
@@ -117,8 +122,8 @@ Item {
         property string glyph: ""
         property color ink: "white"
         signal clicked()
-        implicitWidth: 22
-        implicitHeight: 22
+        implicitWidth: root.roomy ? 28 : 22
+        implicitHeight: root.roomy ? 28 : 22
         radius: 6
         color: area.containsMouse
             ? Qt.rgba(ink.r, ink.g, ink.b, 0.18)
@@ -129,7 +134,7 @@ Item {
             text: Tr.maybe(btn.glyph)
             color: btn.ink
             font.family: root.fontFamily
-            font.pixelSize: 11
+            font.pixelSize: root.roomy ? 13 : 11
         }
         MouseArea {
             id: area
@@ -140,12 +145,14 @@ Item {
         }
     }
 
-    ColumnLayout {
+    GridLayout {
         id: col
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        spacing: 9
+        columns: root.side ? 2 : 1
+        columnSpacing: 28
+        rowSpacing: root.roomy ? 12 : 9
 
         // ---- head: label + hint | value / switch / reset -------------------
         RowLayout {
@@ -162,7 +169,7 @@ Item {
                     text: Tr.maybe(root.label)
                     color: root.fg
                     font.family: root.fontFamily
-                    font.pixelSize: 10
+                    font.pixelSize: root.roomy ? 15 : 10
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
@@ -172,9 +179,9 @@ Item {
                     text: Tr.maybe(root.hint)
                     visible: root.hint !== ""
                     color: root.fg
-                    opacity: 0.55
+                    opacity: root.roomy ? 0.66 : 0.55
                     font.family: root.fontFamily
-                    font.pixelSize: 8
+                    font.pixelSize: root.roomy ? 13 : 8
                     wrapMode: Text.Wrap
                 }
             }
@@ -188,12 +195,12 @@ Item {
                 IconButton { glyph: "\u2212"; ink: root.fg; onClicked: root.nudge(-1) }
                 Text {
                     textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
-                    Layout.preferredWidth: 34
+                    Layout.preferredWidth: root.roomy ? 46 : 34
                     horizontalAlignment: Text.AlignHCenter
                     text: Tr.maybe(root.show(root.value))
                     color: root.fg
                     font.family: root.fontFamily
-                    font.pixelSize: 10
+                    font.pixelSize: root.roomy ? 14 : 10
                     font.weight: Font.DemiBold
                 }
                 IconButton { glyph: "+"; ink: root.fg; onClicked: root.nudge(1) }
@@ -237,7 +244,7 @@ Item {
         Rectangle {
             visible: root.useSegments
             Layout.fillWidth: true
-            implicitHeight: 28
+            implicitHeight: root.roomy ? 42 : 28
             radius: 7
             color: root.tint(0.06)
             border.width: 1
@@ -268,7 +275,7 @@ Item {
                             text: Tr.maybe(root.labelFor(modelData))
                             color: parent.on ? root.bg : root.fg
                             font.family: root.fontFamily
-                            font.pixelSize: 9
+                            font.pixelSize: root.roomy ? 13 : 9
                             font.weight: parent.on ? Font.DemiBold : Font.Normal
                         }
                         MouseArea {
@@ -294,7 +301,7 @@ Item {
                 delegate: Rectangle {
                     readonly property bool on: root.same(root.value, modelData)
                     implicitWidth: chipText.implicitWidth + 20
-                    implicitHeight: 26
+                    implicitHeight: root.roomy ? 34 : 26
                     radius: 6
                     color: on ? root.accent : root.tint(0.07)
                     Text {
@@ -304,7 +311,7 @@ Item {
                         text: Tr.maybe(root.labelFor(modelData))
                         color: parent.on ? root.bg : root.fg
                         font.family: root.fontFamily
-                        font.pixelSize: 9
+                        font.pixelSize: root.roomy ? 13 : 9
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -501,14 +508,15 @@ Item {
             color: root.fg
             opacity: 0.6
             font.family: root.fontFamily
-            font.pixelSize: 8
+            font.pixelSize: root.roomy ? 13 : 8
             wrapMode: Text.Wrap
         }
 
         // ---- int: slider ---------------------------------------------------------
         ColumnLayout {
             visible: root.kind === "int"
-            Layout.fillWidth: true
+            Layout.fillWidth: !root.side
+            Layout.preferredWidth: root.side ? root.sideWidth : -1
             spacing: 1
 
             Item {
@@ -568,6 +576,7 @@ Item {
             }
 
             RowLayout {
+                visible: !root.side
                 Layout.fillWidth: true
                 Text {
                     textFormat: Text.PlainText  // metadata is untrusted: never auto-detect rich text
@@ -594,7 +603,7 @@ Item {
             Rectangle {
                 Layout.preferredWidth: root.presets.length > 0 ? 90 : 200
                 Layout.fillWidth: root.presets.length === 0
-                implicitHeight: 26
+                implicitHeight: root.roomy ? 42 : 26
                 radius: 6
                 color: root.tint(0.06)
                 border.width: 1
@@ -612,7 +621,7 @@ Item {
                     color: root.fg
                     selectionColor: root.accentTint(0.35)
                     fontFamily: root.fontFamily
-                    fontPixelSize: 10
+                    fontPixelSize: root.roomy ? 14 : 10
                     onEditingFinished: root.edited(text)
                     // mirror the store unless the user is typing
                     Binding on text {
@@ -698,8 +707,8 @@ Item {
                     border.color: root.tint(0.25)
                 }
                 Rectangle {
-                    Layout.preferredWidth: 110
-                    implicitHeight: 28
+                    Layout.preferredWidth: root.roomy ? 140 : 110
+                    implicitHeight: root.roomy ? 36 : 28
                     radius: 6
                     color: root.tint(0.06)
                     border.width: 1
@@ -717,7 +726,7 @@ Item {
                         color: root.fg
                         selectionColor: root.accentTint(0.35)
                         fontFamily: root.fontFamily
-                        fontPixelSize: 10
+                        fontPixelSize: root.roomy ? 14 : 10
                         onEditingFinished: root.edited(text)
                         Binding on text {
                             when: !hexIn.activeFocus

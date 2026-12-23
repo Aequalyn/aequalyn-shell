@@ -94,16 +94,6 @@ CcPage {
     readonly property color inkOnFg: luma(accent) > 0.55 ? Qt.rgba(0.07, 0.07, 0.09, 1) : Qt.rgba(0.97, 0.97, 0.98, 1)
     function tint(a) { return Qt.rgba(ink.r, ink.g, ink.b, a) }
 
-    // the rows of this tab: its groups' headings and settings, in one list
-    readonly property var rows: {
-        const out = [];
-        for (const g of (page.cur.groups || [])) {
-            out.push({ header: g.title });
-            for (const it of g.items) out.push({ item: it });
-        }
-        return out;
-    }
-
     // ---- pasting into a text field (a hex colour): at most 1 KB of the clipboard -------------
     property var pasteRow: null
     property var pasteTarget: null
@@ -124,11 +114,9 @@ CcPage {
     }
 
     // ---- the tab -------------------------------------------------------------------------
-    // Plume's pieces are drawn for a small panel: shown at the size every plugin's
-    // settings have here (CcPluginRows)
     CcPluginRows {
         id: rows
-        visible: !!page.svc
+        visible: !!page.svc && (page.cur.kind === "looks" || page.cur.key === "cursor")
 
             LooksPage {
                 visible: page.cur.kind === "looks"
@@ -154,46 +142,24 @@ CcPage {
                 accent: page.accent
                 fontFamily: Cc.sans
             }
+    }
 
-            Repeater {
-                model: page.cur.kind === "looks" ? [] : page.rows
-
-                delegate: ColumnLayout {
-                    id: entry
-                    required property var modelData
-                    required property int index
-                    Layout.fillWidth: true
-                    spacing: 0
-
-                    Text {
-                        visible: !!entry.modelData.header
-                        Layout.fillWidth: true
-                        Layout.topMargin: entry.index > 0 ? 16 : 4
-                        Layout.bottomMargin: 2
-                        text: Tr.maybe(entry.modelData.header || "")
-                        textFormat: Text.PlainText
-                        color: page.ink
-                        opacity: 0.55
-                        font.family: Cc.sans
-                        font.pixelSize: 8
-                        font.weight: Font.DemiBold
-                        font.letterSpacing: 1.2
-                        font.capitalization: Font.AllUppercase
-                    }
-                    Rectangle {
-                        visible: !!entry.modelData.item && entry.index > 0 && !page.rows[entry.index - 1].header
-                        Layout.fillWidth: true
-                        implicitHeight: 1
-                        color: page.tint(0.07)
-                    }
-
-                    SettingRow {
+    // a section for each of the tab's groups
+    Repeater {
+        model: page.svc && page.cur.kind !== "looks" ? page.cur.groups : []
+        delegate: CcSection {
+            id: part
+            required property var modelData
+            title: modelData.title || page.cur.title || ""
+            CcPluginRows {
+                Repeater {
+                    model: part.modelData.items
+                    delegate: SettingRow {
                         id: settingRow
-                        readonly property var it: entry.modelData.item || ({ key: "", label: "", kind: "", fallback: null })
-                        visible: !!entry.modelData.item
+                        required property var modelData
+                        readonly property var it: modelData
+                        roomy: true
                         Layout.fillWidth: true
-                        Layout.topMargin: 12
-                        Layout.bottomMargin: 12
 
                         label: it.label
                         hint: it.hint || ""
@@ -209,7 +175,7 @@ CcPage {
                         divisor: it.divisor !== undefined ? it.divisor : 1
                         decimals: it.decimals !== undefined ? it.decimals : 0
                         defaultValue: it.fallback
-                        dimmed: entry.modelData.item ? !Schema.active(it, page.cfg) : false
+                        dimmed: !Schema.active(it, page.cfg)
                         value: page.cfg[it.key]
 
                         fg: page.ink
@@ -234,7 +200,8 @@ CcPage {
                     }
                 }
             }
-            }
+        }
+    }
 
     CcMore {
         visible: !!page.svc

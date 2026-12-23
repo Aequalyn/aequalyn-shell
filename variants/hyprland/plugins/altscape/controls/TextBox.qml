@@ -10,6 +10,7 @@ Item {
     property string text: ""
     property int maximumLength: 2048
     property int cursor: 0
+    property int size: 12
     property color color: ui ? ui.fg : "white"
 
     signal editingFinished()
@@ -39,7 +40,7 @@ Item {
         text: Tr.maybe(field.text)
         color: field.color
         font.family: field.ui ? field.ui.fontName : ""
-        font.pixelSize: field.ui ? field.ui.fs(12) : 12
+        font.pixelSize: field.ui ? field.ui.fs(field.size) : field.size
     }
 
     Rectangle {   // caret

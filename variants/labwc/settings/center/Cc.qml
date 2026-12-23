@@ -90,6 +90,16 @@ Singleton {
         return null;
     }
 
+    // a plugin's rows as sections: a new one at each row that has a heading (`head`)
+    function parts(rows, title) {
+        const out = [];
+        for (const r of rows) {
+            if (out.length === 0 || r.head) out.push({ title: r.head || title, rows: [] });
+            out[out.length - 1].rows.push(r);
+        }
+        return out;
+    }
+
     // nothing is shown before it among its siblings (its own size is not asked, so what it
     // draws above itself can depend on this)
     function leads(item) {

@@ -125,65 +125,46 @@ CcPage {
         return out;
     }
 
-    // Altscape's rows are drawn for a small panel: shown at the size every plugin's
-    // settings have here (CcPluginRows)
-    CcPluginRows {
-        id: rows
-        visible: !!page.svc && page.tab > 0
-        Repeater {
-            model: page.tab > 0 && page.ui ? page.rows : []
-            delegate: ColumnLayout {
-                id: entry
-                required property var modelData
-                required property int index
-                Layout.fillWidth: true
-                spacing: 0
-                Txt {
-                    ui: page.ui
-                    visible: entry.modelData.head !== ""
-                    Layout.fillWidth: true
-                    Layout.topMargin: entry.index > 0 ? 18 : 4
-                    text: entry.modelData.head
-                    opacity: 0.55
-                    font.pixelSize: page.ui.fs(10)
-                    font.weight: Font.DemiBold
-                    font.letterSpacing: 1.2
-                    font.capitalization: Font.AllUppercase
-                }
-                Rectangle {
-                    visible: entry.index > 0 && entry.modelData.head === ""
-                    Layout.fillWidth: true
-                    implicitHeight: 1
-                    color: page.ui.tint(0.07)
-                }
-                SettingRow {
-                    Layout.fillWidth: true
-                    Layout.topMargin: 14
-                    Layout.bottomMargin: 14
-                    ui: page.ui
-                    settingKey: entry.modelData.item.key
-                    label: entry.modelData.item.label
-                    hint: page.hintOf(entry.modelData.item)
-                    kind: entry.modelData.item.kind
-                    control: entry.modelData.item.control || ""
-                    options: entry.modelData.item.options || []
-                    labels: entry.modelData.item.labels || ({})
-                    presets: entry.modelData.item.presets || []
-                    maxLength: entry.modelData.item.maxLength !== undefined ? entry.modelData.item.maxLength : 2048
-                    min: entry.modelData.item.min !== undefined ? entry.modelData.item.min : 0
-                    max: entry.modelData.item.max !== undefined ? entry.modelData.item.max : 100
-                    step: entry.modelData.item.step !== undefined ? entry.modelData.item.step : 1
-                    divisor: entry.modelData.item.divisor !== undefined ? entry.modelData.item.divisor : 1
-                    decimals: entry.modelData.item.decimals !== undefined ? entry.modelData.item.decimals : 0
-                    defaultValue: entry.modelData.item.fallback
-                    dimmed: page.dimmed(entry.modelData.item)
-                    value: page.rowValue(entry.modelData.item)
-                    targets: entry.modelData.item.targets || []
-                    onEdited: function(v) { page.edit(entry.modelData.item, v) }
+    // a section for each heading
+    Repeater {
+        model: page.svc && page.ui && page.tab > 0 ? Cc.parts(page.rows, page.group ? page.group.title : "") : []
+        delegate: CcSection {
+            id: part
+            required property var modelData
+            title: modelData.title
+            CcPluginRows {
+                Repeater {
+                    model: part.modelData.rows
+                    delegate: SettingRow {
+                        id: entry
+                        required property var modelData
+                        roomy: true
+                        Layout.fillWidth: true
+                        ui: page.ui
+                        settingKey: entry.modelData.item.key
+                        label: entry.modelData.item.label
+                        hint: page.hintOf(entry.modelData.item)
+                        kind: entry.modelData.item.kind
+                        control: entry.modelData.item.control || ""
+                        options: entry.modelData.item.options || []
+                        labels: entry.modelData.item.labels || ({})
+                        presets: entry.modelData.item.presets || []
+                        maxLength: entry.modelData.item.maxLength !== undefined ? entry.modelData.item.maxLength : 2048
+                        min: entry.modelData.item.min !== undefined ? entry.modelData.item.min : 0
+                        max: entry.modelData.item.max !== undefined ? entry.modelData.item.max : 100
+                        step: entry.modelData.item.step !== undefined ? entry.modelData.item.step : 1
+                        divisor: entry.modelData.item.divisor !== undefined ? entry.modelData.item.divisor : 1
+                        decimals: entry.modelData.item.decimals !== undefined ? entry.modelData.item.decimals : 0
+                        defaultValue: entry.modelData.item.fallback
+                        dimmed: page.dimmed(entry.modelData.item)
+                        value: page.rowValue(entry.modelData.item)
+                        targets: entry.modelData.item.targets || []
+                        onEdited: function(v) { page.edit(entry.modelData.item, v) }
+                    }
                 }
             }
         }
-        }
+    }
 
     CcMore {
         visible: !!page.svc && page.tab > 0
