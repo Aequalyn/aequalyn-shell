@@ -64,7 +64,10 @@ PanelWindow {
                  : Math.min((task.size === "large" ? 1280 : 880) + 2 * (task.reach + task.glow), screenW - 48)
     implicitHeight: (task.size === "small" ? 48 : task.size === "large" ? Math.min(760, screenH - 96) : 330) + 2 * task.glow
     exclusiveZone: 0
-    WlrLayershell.namespace: "aequalyn-live-task"
+    // Never blurred: the compositor blurs the window's whole rectangle, past the panel's shaped
+    // ends. The blur rules match "aequalyn-.*" and "quickshell-.*", so this name stays outside
+    // both (underscores, as the docks').
+    WlrLayershell.namespace: "aequalyn_live_task"
     WlrLayershell.layer: WlrLayer.Overlay
     // it takes the keyboard only when it is clicked, so it never steals typing
     WlrLayershell.keyboardFocus: WlrKeyboardFocus.OnDemand

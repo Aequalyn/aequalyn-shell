@@ -10,6 +10,8 @@ for (const v of ["hyprland", "niri", "labwc"]) {
     ok(s.includes("livePanelLook: root.livePanelLook") && s.includes("root.livePanelLook = d.livePanelLook !== false"), v + ": the choice is saved, on when never made");
     ok(t.includes('panelStyle("live")') && /PanelBody \{[\s\S]{0,120}visible: task\.wearing/.test(t), v + ": painted as the panels are, only while it follows them");
     ok(/code > 0[\s\S]{0,160}borderColor: String\(task\.c_red\)/.test(t), v + ": a failed run stays red in any look");
+    const layer = (t.match(/WlrLayershell\.namespace: "([^"]+)"/) || [])[1];
+    ok(layer && !/^(aequalyn|quickshell)-/.test(layer), v + ": no compositor blur past its shape");
     ok(p.includes('{ key: "live",') && p.includes('setting: "livePanelLook"'), v + ": both are on the Panels page");
 }
 console.log("live window: " + n + " checks passed");
