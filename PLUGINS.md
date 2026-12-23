@@ -339,6 +339,10 @@ CcPage {
   `CcChoice`, `CcSlider`, `CcRow`, `CcField`, `CcButton`, `CcNote`, `CcMore`). A plugin
   that brings its own rows puts them in `CcPluginRows`, which shows them at the size
   every plugin's settings have.
+- A `CcSection` puts its title and hint on the left and its settings beside them, with a
+  hairline before the next one; on a narrow page, or around previews and cards, the title
+  goes on top. It works that out itself: give it a `title`, a `hint` and the controls, no
+  boxes, widths or font sizes. A text field that holds a sentence goes on its own line.
 - A page with many settings splits them into tabs, a few groups each. Things people
   rarely change go in a `CcMore`. A reset goes last, in a `CcMore` named "Start over",
   and asks twice.
