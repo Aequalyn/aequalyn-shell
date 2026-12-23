@@ -1,5 +1,5 @@
 // One row of joined buttons, with one chosen: the accent fills the picked button.
-// Used for settings choices and for a page's sub-page tabs. `options` are strings
+// Used for settings choices (a page's sub pages are CcTabs). `options` are strings
 // or { key, label } objects; click emits `chosen(key)`.
 import QtQuick
 import QtQuick.Layouts
@@ -10,6 +10,10 @@ Rectangle {
     id: s
     // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
     property bool translated: Tr.ours(s)
+    readonly property bool ccPart: true
+    // inside a card or a tile a page drew: the small size it was made for (Cc.inCard)
+    property bool small: false
+    Component.onCompleted: s.small = Cc.inCard(s)
     property var options: []
     property var current
     signal chosen(var key)
@@ -34,7 +38,7 @@ Rectangle {
 
     Layout.fillWidth: true
     implicitHeight: s.options.length === 0 ? 0 : grid.implicitHeight + 8
-    radius: 6
+    radius: small ? 6 : 12
     color: s.options.length === 0 ? "transparent" : Cc.alpha(Cc.theme.textPrimary, 0.04)
     border.width: s.options.length === 0 ? 0 : 1
     border.color: Cc.alpha(Cc.theme.textPrimary, 0.09)
@@ -43,18 +47,18 @@ Rectangle {
     TextMetrics {
         id: widest
         font.family: Cc.sans
-        font.pixelSize: 11
+        font.pixelSize: s.small ? 11 : 13
         font.weight: Font.DemiBold
         text: s.widestLabel()
     }
-    readonly property real cellWidth: Math.min(220, Math.max(96, widest.width + 26))
+    readonly property real cellWidth: Math.min(260, Math.max(96, widest.width + (s.small ? 26 : 32)))
     readonly property int columns: s.options.length === 0 ? 1 : (!s.wrap ? s.options.length
         : Math.max(1, Math.min(s.options.length, Math.floor((s.width + 6) / (cellWidth + 6)))))
 
     GridLayout {
         id: grid
         anchors.fill: parent
-        anchors.margins: 3
+        anchors.margins: 4
         columns: s.columns
         columnSpacing: 2
         rowSpacing: 2
@@ -72,9 +76,9 @@ Rectangle {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 Layout.preferredWidth: 1
-                Layout.preferredHeight: 36
+                Layout.preferredHeight: s.small ? 36 : 40
                 Layout.minimumWidth: 72
-                radius: 4
+                radius: s.small ? 4 : 9
                 color: opt.on ? Cc.theme.accentPrimary
                               : (area.containsMouse ? Cc.alpha(Cc.theme.textPrimary, 0.08) : "transparent")
                 Behavior on color { ColorAnimation { duration: 90 } }
@@ -93,11 +97,11 @@ Rectangle {
                     color: opt.on ? Cc.theme.bgBase : Cc.theme.textPrimary
                     opacity: opt.on ? 1 : 0.8
                     font.family: Cc.sans
-                    font.pixelSize: 11
+                    font.pixelSize: s.small ? 11 : 13
                     font.weight: opt.on ? Font.DemiBold : Font.Normal
                     horizontalAlignment: Text.AlignHCenter
                     verticalAlignment: Text.AlignVCenter
-                    wrapMode: Text.WordWrap
+                    wrapMode: Text.Wrap
                     maximumLineCount: 2
                     elide: Text.ElideRight
                 }

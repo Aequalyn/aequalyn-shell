@@ -1,13 +1,17 @@
-// An on / off switch, kept small and quiet.
+// An on / off switch.
 import QtQuick
 
 Rectangle {
     id: sw
+    readonly property bool ccPart: true
+    // inside a card or a tile a page drew: the small size it was made for (Cc.inCard)
+    property bool small: false
+    Component.onCompleted: sw.small = Cc.inCard(sw)
     property bool checked: false
     signal toggled(bool value)
 
-    implicitWidth: 34
-    implicitHeight: 18
+    implicitWidth: small ? 34 : 48
+    implicitHeight: small ? 18 : 26
     radius: height / 2
     opacity: enabled ? 1 : 0.45
     color: checked ? Cc.theme.accentPrimary : Cc.alpha(Cc.theme.textPrimary, 0.18)
@@ -17,7 +21,7 @@ Rectangle {
     Accessible.checked: checked
 
     Rectangle {
-        readonly property real m: 3
+        readonly property real m: sw.small ? 3 : 4
         width: sw.height - 2 * m
         height: width
         radius: width / 2

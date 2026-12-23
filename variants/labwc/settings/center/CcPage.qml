@@ -1,8 +1,7 @@
 // One page of the control center: a plain title and a line saying what the page is
 // for, an optional row of sub pages, then the page itself, which scrolls.
 //
-// The tabs are compact and underlined, and the body uses tight spacing and quiet
-// hairlines. A sub page set in `fills` holds one big piece that scrolls by itself
+// The tabs are underlined (CcTabs), and the body is roomy: the pattern is in Cc.qml. A sub page set in `fills` holds one big piece that scrolls by itself
 // (an Atelier pane); it then takes the whole height instead of scrolling with the
 // page. Stages (live previews) keep their own size and place.
 import QtQuick
@@ -107,19 +106,20 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
-        spacing: 10
+        spacing: 16
 
         RowLayout {
+            readonly property bool ccBody: true
             Layout.fillWidth: true
-            spacing: 10
+            spacing: 24
             ColumnLayout {
                 Layout.fillWidth: true
-                spacing: 3
+                spacing: 6
                 Text {
                     text: Tr.maybeIf(page.translated, page.title)
                     color: Cc.theme.textPrimary
                     font.family: Cc.sans
-                    font.pixelSize: 22
+                    font.pixelSize: 26
                     font.weight: Font.DemiBold
                     wrapMode: Text.WordWrap
                     Layout.fillWidth: true
@@ -127,10 +127,10 @@ Item {
                 Text {
                     visible: page.sub !== ""
                     text: Tr.maybeIf(page.translated, page.sub)
-                    color: Cc.theme.textMuted
+                    color: Cc.quiet
                     font.family: Cc.sans
-                    font.pixelSize: 11
-                    opacity: 0.65
+                    font.pixelSize: 14
+                    lineHeight: 1.2
                     wrapMode: Text.WordWrap
                     Layout.fillWidth: true
                 }
@@ -146,38 +146,39 @@ Item {
         Rectangle {
             visible: page.plugin !== ""
             Layout.fillWidth: true
-            implicitHeight: 46
-            radius: 6
+            implicitHeight: 64
+            radius: 12
             color: Cc.alpha(Cc.theme.textPrimary, 0.04)
             border.width: 1
             border.color: page.pluginOn ? Cc.alpha(Cc.theme.accentPrimary, 0.5) : Cc.alpha(Cc.theme.textPrimary, 0.08)
             RowLayout {
+                readonly property bool ccBody: true
                 anchors.fill: parent
-                anchors.leftMargin: 10
-                anchors.rightMargin: 10
-                spacing: 10
+                anchors.leftMargin: 14
+                anchors.rightMargin: 14
+                spacing: 14
                 Rectangle {
-                    Layout.preferredWidth: 28
-                    Layout.preferredHeight: 28
-                    radius: 6
+                    Layout.preferredWidth: 40
+                    Layout.preferredHeight: 40
+                    radius: 10
                     color: Cc.alpha(Cc.theme.textPrimary, 0.06)
                     Text {
                         anchors.centerIn: parent
                         text: page.pluginInfo.icon
                         color: Cc.theme.accentPrimary
                         font.family: Cc.mono
-                        font.pixelSize: 14
+                        font.pixelSize: 18
                     }
                 }
                 ColumnLayout {
                     Layout.fillWidth: true
-                    spacing: 1
+                    spacing: 3
                     Text {
                         Layout.fillWidth: true
                         text: Tr.maybeIf(page.translated, page.pluginEntry ? page.pluginEntry.label : page.title) + "  ·  " + (page.pluginOn ? Tr.t("on") : Tr.t("off"))
                         color: Cc.theme.textPrimary
                         font.family: Cc.sans
-                        font.pixelSize: 11
+                        font.pixelSize: Cc.nameSize
                         font.weight: Font.DemiBold
                         elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     }
@@ -185,18 +186,17 @@ Item {
                         Layout.fillWidth: true
                         text: Tr.maybeIf(page.translated, page.pluginOn ? page.pluginInfo.about
                             : "Turned off: nothing of it runs, and the settings below wait until it is back on.")
-                        color: Cc.theme.textMuted
+                        color: Cc.quiet
                         font.family: Cc.sans
-                        font.pixelSize: 9
-                        opacity: 0.55
+                        font.pixelSize: Cc.hintSize
                         elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                     }
                 }
                 Rectangle {
                     visible: page.pluginInfo.keys !== ""
-                    implicitWidth: pluginKeys.implicitWidth + 12
-                    implicitHeight: 20
-                    radius: 4
+                    implicitWidth: pluginKeys.implicitWidth + 18
+                    implicitHeight: 28
+                    radius: 7
                     color: Cc.alpha(Cc.theme.textPrimary, 0.06)
                     Text {
                         id: pluginKeys
@@ -204,7 +204,7 @@ Item {
                         text: page.pluginInfo.keys
                         color: Cc.theme.textSecondary
                         font.family: Cc.mono
-                        font.pixelSize: 9
+                        font.pixelSize: 12
                     }
                 }
                 CcSwitch {
@@ -218,14 +218,12 @@ Item {
             }
         }
 
-        // the sub pages, as the same joined buttons the settings use
-        CcSegments {
+        // the sub pages
+        CcTabs {
             translated: page.translated
             visible: page.tabs.length > 0
             options: page.tabOptions
             current: page.tab
-            role: Accessible.PageTab
-            wrap: false
             onChosen: i => { page.tab = i; }
         }
     }
@@ -246,7 +244,7 @@ Item {
     Flickable {
         id: flick
         anchors.top: stageHolder.bottom
-        anchors.topMargin: page.hasStage ? 16 : 14
+        anchors.topMargin: page.fill ? 14 : 24
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
@@ -254,14 +252,15 @@ Item {
         interactive: !page.fill
         boundsBehavior: Flickable.StopAtBounds
         contentWidth: width
-        contentHeight: page.fill ? height : body.implicitHeight + 14
+        contentHeight: page.fill ? height : body.implicitHeight + 24
         ScrollBar.vertical: ScrollBar { policy: page.fill ? ScrollBar.AlwaysOff : ScrollBar.AsNeeded }
 
         ColumnLayout {
             id: body
+            readonly property bool ccBody: true
             width: flick.width - (page.fill ? 0 : 14)
             height: page.fill ? flick.height : implicitHeight
-            spacing: 10
+            spacing: page.fill ? 10 : 24
         }
         // the outline that lights up a setting the search found
         Rectangle {

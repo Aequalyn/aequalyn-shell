@@ -1,7 +1,6 @@
-// A question and what answers it: a short title, an optional hint, then the settings.
-// Rows sit together in one quiet framed group with hairlines between them; a section
-// holding no rows (a gallery, a row of choices) shows its content as it is, without
-// the group. Previews are never framed here.
+// A question and what answers it: a short title and an optional hint on the left, the
+// settings beside them (Cc.qml, the pattern). A section that holds a gallery or a preview
+// keeps the whole width for it, with the title above. Previews are never framed here.
 import QtQuick
 import QtQuick.Layouts
 import "root:/i18n"
@@ -17,53 +16,71 @@ ColumnLayout {
     // rows find their section through this (Cc.sectionOf), and count themselves in
     readonly property bool ccSection: true
     property int rows: 0
-    readonly property bool boxed: rows > 0
+    // the title beside the settings; a page can say so itself for a section of its own rows
+    property bool beside: true
+    property bool plain: true
+    readonly property int topic: sec.beside && sec.plain && words.shown ? Cc.topicWidth(sec.width) : 0
+    property var watched: []
+    function look() {
+        const boxes = [];
+        sec.plain = Cc.onlySettings(body, boxes);
+        for (const b of boxes) if (sec.watched.indexOf(b) < 0) { sec.watched.push(b); b.childrenChanged.connect(sec.lookSoon); }
+    }
+    function lookSoon() { Qt.callLater(sec.look); }
+    Component.onCompleted: sec.look()
+    // a hairline above, but not over the first thing on a page, nor between side by side ones
+    readonly property bool lined: !/^QQuick(Row|Grid)Layout|^QQuick(Row|Grid|Flow)[(_]/.test(String(sec.parent)) && !Cc.leads(sec)
 
     Layout.fillWidth: true
-    spacing: 6
+    spacing: 0
 
-    Text {
-        visible: sec.title !== ""
-        text: Tr.maybeIf(sec.translated, sec.title).toUpperCase()
-        color: Cc.theme.textSecondary
-        font.family: Cc.sans
-        font.pixelSize: 9
-        font.weight: Font.DemiBold
-        font.letterSpacing: 1
-        opacity: 0.45
-        Layout.fillWidth: true
-        Layout.leftMargin: 2
-        Layout.topMargin: 6
-    }
-    Text {
-        visible: sec.hint !== ""
-        text: Tr.maybeIf(sec.translated, sec.hint)
-        color: Cc.theme.textMuted
-        font.family: Cc.sans
-        font.pixelSize: 10
-        opacity: 0.55
-        wrapMode: Text.WordWrap
-        Layout.fillWidth: true
-        Layout.leftMargin: 2
-        Layout.topMargin: -4
-    }
-    // the group: a quiet box around the rows
     Rectangle {
-        id: box
+        visible: sec.lined
         Layout.fillWidth: true
-        Layout.topMargin: 2
-        implicitHeight: body.implicitHeight + (sec.boxed ? 8 : 0)
-        radius: 6
-        color: sec.boxed ? Cc.alpha(Cc.theme.textPrimary, 0.03) : "transparent"
-        border.width: sec.boxed ? 1 : 0
-        border.color: Cc.alpha(Cc.theme.textPrimary, 0.08)
+        Layout.bottomMargin: 24
+        implicitHeight: 1
+        color: Cc.alpha(Cc.theme.textPrimary, 0.09)
+    }
+    Item {
+        id: frame
+        readonly property bool ccPart: true
+        Layout.fillWidth: true
+        implicitHeight: sec.topic > 0 ? Math.max(words.implicitHeight, body.implicitHeight) : body.y + body.implicitHeight
+        ColumnLayout {
+            id: words
+            readonly property bool shown: sec.title !== "" || sec.hint !== ""
+            visible: shown
+            width: sec.topic > 0 ? sec.topic : frame.width
+            spacing: 6
+            Text {
+                visible: sec.title !== ""
+                text: Tr.maybeIf(sec.translated, sec.title)
+                color: Cc.theme.textPrimary
+                font.family: Cc.sans
+                font.pixelSize: Cc.topicSize
+                font.weight: Font.DemiBold
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
+            Text {
+                visible: sec.hint !== ""
+                text: Tr.maybeIf(sec.translated, sec.hint)
+                color: Cc.quiet
+                font.family: Cc.sans
+                font.pixelSize: Cc.hintSize
+                lineHeight: 1.2
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+                Layout.maximumWidth: 820
+            }
+        }
         ColumnLayout {
             id: body
-            x: sec.boxed ? 4 : 0
-            y: sec.boxed ? 4 : 0
-            width: box.width - (sec.boxed ? 8 : 0)
-            // rows sit flush with a hairline between them; anything else keeps its room
-            spacing: sec.boxed ? 0 : 6
+            x: sec.topic > 0 ? sec.topic + Cc.columnGap : 0
+            y: sec.topic > 0 || !words.shown ? 0 : words.implicitHeight + 14
+            width: frame.width - x
+            spacing: sec.rows > 0 ? 22 : 12
+            onChildrenChanged: sec.lookSoon()
         }
     }
 }

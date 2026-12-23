@@ -10,6 +10,7 @@ Item {
     id: c
     // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
     property bool translated: Tr.ours(c)
+    readonly property bool ccPart: true
     property var options: []
     property var current
     property string setting: ""
@@ -20,13 +21,6 @@ Item {
     Layout.fillWidth: true
     implicitHeight: segments.implicitHeight
 
-    // in a section's group: room of its own beside the rows
-    readonly property bool grouped: Cc.inGroup(c)
-    readonly property bool roomy: Cc.inGroupBody(c)
-    Layout.leftMargin: c.options.length === 0 ? 0 : (roomy ? 12 : 0)
-    Layout.rightMargin: c.options.length === 0 ? 0 : (roomy ? 12 : 0)
-    Layout.topMargin: c.options.length === 0 ? 0 : (roomy ? 8 : 0)
-    Layout.bottomMargin: c.options.length === 0 ? 0 : (roomy ? 8 : 0)
 
     CcSegments {
 

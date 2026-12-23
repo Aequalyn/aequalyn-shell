@@ -27,29 +27,33 @@ Rectangle {
     signal clicked()
 
     Layout.fillWidth: true
-    implicitHeight: Math.max(42, texts.implicitHeight + 16)
-    radius: 6
-    color: clickable && area.containsMouse ? Cc.alpha(Cc.theme.textPrimary, 0.08)
-         : (grouped ? "transparent" : Cc.alpha(Cc.theme.textPrimary, 0.03))
-    // the one in use: an accent edge, as everywhere
-    border.width: highlight || !grouped ? 1 : 0
-    border.color: highlight ? Cc.theme.accentPrimary : Cc.alpha(Cc.theme.textPrimary, 0.08)
+    implicitHeight: above + Math.max(44, texts.implicitHeight + 2 * inset)
+    color: "transparent"
+    // one that is in use, or opens on a click, has an edge of its own around it
+    readonly property int inset: highlight || clickable ? 10 : 0
+    Rectangle {
+        visible: r.highlight || r.clickable
+        anchors.fill: parent
+        anchors.topMargin: r.above
+        radius: 10
+        color: Cc.alpha(Cc.theme.textPrimary, r.clickable && area.containsMouse ? 0.08 : 0.03)
+        border.width: 1
+        border.color: r.highlight ? Cc.theme.accentPrimary : Cc.alpha(Cc.theme.textPrimary, 0.08)
+    }
     opacity: enabled ? 1 : 0.4
-    // the pattern (Cc.qml): a row of its section's group, or a group of its own
+    readonly property bool ccPart: true
+    // the pattern (Cc.qml): a row of its section, or a topic of its own on a page
     property var section: null
-    readonly property bool grouped: !!section
-    readonly property bool firstRow: Cc.firstShown(parent) === r
+    readonly property bool lined: !section && !!parent && parent.ccBody === true && !Cc.leads(r)
+    readonly property int above: lined ? 24 : 0
     Component.onCompleted: { r.section = Cc.sectionOf(r); if (r.section) r.section.rows++; }
     Component.onDestruction: { try { if (r.section) r.section.rows--; } catch (e) {} }
+    // on its own on a page: a hairline above, as a topic has
     Rectangle {
-        visible: r.grouped && !r.firstRow
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.leftMargin: 10
-        anchors.rightMargin: 10
+        visible: r.lined
+        width: parent.width
         height: 1
-        color: Cc.alpha(Cc.theme.textPrimary, 0.07)
+        color: Cc.alpha(Cc.theme.textPrimary, 0.09)
     }
 
     MouseArea {
@@ -62,21 +66,22 @@ Rectangle {
     }
     RowLayout {
         anchors.fill: parent
-        anchors.leftMargin: 12
-        anchors.rightMargin: 10
-        spacing: 8
+        anchors.topMargin: r.above
+        anchors.leftMargin: r.inset
+        anchors.rightMargin: r.inset
+        spacing: 14
         Rectangle {
             visible: r.icon !== "" || r.iconSource !== ""
-            Layout.preferredWidth: 26
-            Layout.preferredHeight: 26
-            radius: 6
+            Layout.preferredWidth: 40
+            Layout.preferredHeight: 40
+            radius: 10
             color: r.highlight ? Cc.alpha(Cc.theme.accentPrimary, 0.16) : Cc.alpha(Cc.theme.textPrimary, 0.06)
             border.width: r.highlight ? 1 : 0
             border.color: Cc.theme.accentPrimary
             Image {
                 id: pic
                 anchors.fill: parent
-                anchors.margins: r.iconSource !== "" ? 2 : 0
+                anchors.margins: r.iconSource !== "" ? 4 : 0
                 visible: r.iconSource !== ""
                 source: r.iconSource
                 fillMode: Image.PreserveAspectFit
@@ -89,34 +94,34 @@ Rectangle {
                 text: r.icon !== "" ? r.icon : r.title.slice(0, 1).toUpperCase()
                 color: Cc.theme.accentPrimary
                 font.family: r.icon !== "" ? Cc.mono : Cc.sans
-                font.pixelSize: 13
+                font.pixelSize: 18
             }
         }
         ColumnLayout {
             id: texts
             Layout.fillWidth: true
-            spacing: 1
+            spacing: 4
             Text {
                 text: Tr.maybeIf(r.translated, r.title)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
-                font.pixelSize: 11
+                font.pixelSize: Cc.nameSize
                 font.weight: Font.DemiBold
-                wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight
+                wrapMode: Text.Wrap; maximumLineCount: 3; elide: Text.ElideRight
                 Layout.fillWidth: true
             }
             Text {
                 visible: r.sub !== ""
                 text: Tr.maybeIf(r.translated, r.sub)
-                color: Cc.theme.textMuted
+                color: Cc.quiet
                 font.family: Cc.sans
-                font.pixelSize: 9
-                opacity: 0.55
-                wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight
+                font.pixelSize: Cc.hintSize
+                lineHeight: 1.2
+                wrapMode: Text.Wrap; maximumLineCount: 3; elide: Text.ElideRight
                 Layout.fillWidth: true
             }
         }
-        RowLayout { id: tail; spacing: 6 }
+        RowLayout { id: tail; spacing: 8 }
         CcButton {
             translated: r.translated
             visible: r.action2 !== ""

@@ -9,6 +9,7 @@ ColumnLayout {
     id: root
     // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
     property bool translated: Tr.ours(root)
+    readonly property bool ccPart: true
     property var options: [] // [{key,label}] or strings
     property var current
     property string setting: ""
@@ -34,8 +35,8 @@ ColumnLayout {
 
     Rectangle {
         Layout.fillWidth: true
-        implicitHeight: Math.min(280, list.contentHeight + 8)
-        radius: 8
+        implicitHeight: Math.min(320, list.contentHeight + 8)
+        radius: 12
         color: Cc.alpha(Cc.theme.textPrimary, 0.03)
         border.width: 1
         border.color: Cc.alpha(Cc.theme.textPrimary, 0.08)
@@ -58,8 +59,8 @@ ColumnLayout {
             delegate: Rectangle {
                 required property var modelData
                 width: ListView.view.width
-                height: 32
-                radius: 6
+                height: 38
+                radius: 8
                 readonly property bool selected: String(modelData.key) === String(root.value)
                 color: selected ? Cc.alpha(Cc.theme.accentPrimary, 0.16) : (ma.containsMouse ? Cc.theme.bgHover : "transparent")
                 border.width: selected ? 1 : 0
@@ -71,7 +72,7 @@ ColumnLayout {
                     text: Tr.maybeIf(root.translated, modelData.label)
                     color: selected ? Cc.theme.textPrimary : Cc.theme.textSecondary
                     font.family: Cc.sans
-                    font.pixelSize: 12
+                    font.pixelSize: 14
                     elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
                 }
                 MouseArea {

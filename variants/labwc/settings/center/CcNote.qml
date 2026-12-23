@@ -1,4 +1,4 @@
-// A line of quiet explanation under a section, at the small hint size, in the desktop's
+// A line of quiet explanation under a section, in the desktop's
 // language (i18n/Tr.qml) when there is a translation for it.
 import QtQuick
 import QtQuick.Layouts
@@ -8,19 +8,15 @@ Item {
     id: note
     // off when a community plugin placed it: its texts stay as its creator wrote them (Tr.ours)
     property bool translated: Tr.ours(note)
+    readonly property bool ccPart: true
+    // inside a card or a tile a page drew: the small size it was made for (Cc.inCard)
+    property bool small: false
+    Component.onCompleted: note.small = Cc.inCard(note)
     property string text: ""
-    property color color: Cc.theme.textMuted
-    opacity: 0.55
+    property color color: small ? Cc.alpha(Cc.theme.textMuted, 0.55) : Cc.quiet
     implicitWidth: label.implicitWidth
     implicitHeight: label.implicitHeight
     Layout.fillWidth: true
-    // in a section's group: room of its own beside the rows
-    readonly property bool grouped: Cc.inGroup(note)
-    readonly property bool roomy: Cc.inGroupBody(note)
-    Layout.leftMargin: roomy ? 10 : 0
-    Layout.rightMargin: roomy ? 10 : 0
-    Layout.topMargin: roomy ? 6 : 0
-    Layout.bottomMargin: roomy ? 6 : 0
 
     Text {
         id: label
@@ -28,7 +24,8 @@ Item {
         text: Tr.maybeIf(note.translated, note.text)
         color: note.color
         font.family: Cc.sans
-        font.pixelSize: 10
-        wrapMode: Text.WordWrap
+        font.pixelSize: note.small ? 10 : Cc.hintSize
+        lineHeight: note.small ? 1 : 1.2
+        wrapMode: Text.Wrap
     }
 }

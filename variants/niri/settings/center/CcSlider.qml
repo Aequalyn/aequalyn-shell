@@ -47,67 +47,60 @@ Rectangle {
     }
 
     Layout.fillWidth: true
-    implicitHeight: col.implicitHeight + 16
-    radius: 6
-    color: grouped ? "transparent" : Cc.alpha(Cc.theme.textPrimary, 0.03)
-    border.width: grouped ? 0 : 1
-    border.color: Cc.alpha(Cc.theme.textPrimary, 0.08)
+    implicitHeight: above + col.implicitHeight
+    color: "transparent"
+    readonly property int control: Cc.controlWidth(s.width)
     opacity: enabled ? 1 : 0.4
-    // the pattern (Cc.qml): a row of its section's group, or a group of its own
+    readonly property bool ccPart: true
+    // the pattern (Cc.qml): a row of its section, or a topic of its own on a page
     property var section: null
-    readonly property bool grouped: !!section
-    readonly property bool firstRow: Cc.firstShown(parent) === s
+    readonly property bool lined: !section && !!parent && parent.ccBody === true && !Cc.leads(s)
+    readonly property int above: lined ? 24 : 0
     Component.onCompleted: { s.section = Cc.sectionOf(s); if (s.section) s.section.rows++; }
     Component.onDestruction: { try { if (s.section) s.section.rows--; } catch (e) {} }
+    // on its own on a page: a hairline above, as a topic has
     Rectangle {
-        visible: s.grouped && !s.firstRow
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.leftMargin: 10
-        anchors.rightMargin: 10
+        visible: s.lined
+        width: parent.width
         height: 1
-        color: Cc.alpha(Cc.theme.textPrimary, 0.07)
+        color: Cc.alpha(Cc.theme.textPrimary, 0.09)
     }
 
-    ColumnLayout {
+    GridLayout {
         id: col
-        x: 12
-        width: parent.width - 24
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 4
-        RowLayout {
+        y: s.above
+        width: parent.width
+        columns: s.control > 0 ? 2 : 1
+        columnSpacing: Cc.columnGap
+        rowSpacing: 10
+        ColumnLayout {
             Layout.fillWidth: true
+            spacing: 4
             Text {
                 text: Tr.maybeIf(s.translated, s.title)
                 color: Cc.theme.textPrimary
                 font.family: Cc.sans
-                font.pixelSize: 11
+                font.pixelSize: Cc.nameSize
                 font.weight: Font.DemiBold
-                wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight
+                wrapMode: Text.Wrap
                 Layout.fillWidth: true
             }
             Text {
-                text: s.text(s.current)
-                color: Cc.theme.accentPrimary
-                font.family: Cc.mono
-                font.pixelSize: 10
-                font.bold: true
+                visible: s.sub !== ""
+                text: Tr.maybeIf(s.translated, s.sub)
+                color: Cc.quiet
+                font.family: Cc.sans
+                font.pixelSize: Cc.hintSize
+                lineHeight: 1.2
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
             }
         }
-        Text {
-            visible: s.sub !== ""
-            text: Tr.maybeIf(s.translated, s.sub)
-            color: Cc.theme.textMuted
-            font.family: Cc.sans
-            font.pixelSize: 9
-            opacity: 0.55
-            wrapMode: Text.WordWrap
-            Layout.fillWidth: true
-        }
         RowLayout {
-            Layout.fillWidth: true
-            spacing: 8
+            Layout.fillWidth: s.control === 0
+            Layout.preferredWidth: s.control > 0 ? s.control : -1
+            Layout.maximumWidth: s.control > 0 ? s.control : Number.POSITIVE_INFINITY
+            spacing: 10
             StepButton { label: "−"; onClicked: s.commit(s.current - s.step) }
             Item {
                 id: track
@@ -147,6 +140,15 @@ Rectangle {
                 }
             }
             StepButton { label: "+"; onClicked: s.commit(s.current + s.step) }
+            Text {
+                text: s.text(s.current)
+                color: Cc.theme.accentPrimary
+                font.family: Cc.mono
+                font.pixelSize: 14
+                font.bold: true
+                horizontalAlignment: Text.AlignRight
+                Layout.minimumWidth: 58
+            }
         }
     }
 
@@ -154,9 +156,9 @@ Rectangle {
         id: sb
         property string label: ""
         signal clicked()
-        implicitWidth: 24
-        implicitHeight: 24
-        radius: 6
+        implicitWidth: 32
+        implicitHeight: 32
+        radius: 8
         color: Cc.alpha(Cc.theme.textPrimary, sbArea.containsMouse ? 0.16 : 0.08)
         Text {
             anchors.centerIn: parent
@@ -164,7 +166,7 @@ Rectangle {
             color: Cc.theme.textPrimary
             opacity: 0.85
             font.family: Cc.mono
-            font.pixelSize: 12
+            font.pixelSize: 15
             font.weight: Font.DemiBold
         }
         MouseArea {

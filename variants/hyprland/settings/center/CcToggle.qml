@@ -22,28 +22,22 @@ Rectangle {
     }
 
     Layout.fillWidth: true
-    implicitHeight: Math.max(40, col.implicitHeight + 16)
-    radius: 6
-    color: area.containsMouse && enabled ? Cc.alpha(Cc.theme.textPrimary, 0.06)
-         : (grouped ? "transparent" : Cc.alpha(Cc.theme.textPrimary, 0.03))
-    border.width: grouped ? 0 : 1
-    border.color: Cc.alpha(Cc.theme.textPrimary, 0.08)
+    implicitHeight: above + Math.max(sw.implicitHeight, col.implicitHeight)
+    color: "transparent"
     opacity: enabled ? 1 : 0.4
-    // the pattern (Cc.qml): a row of its section's group, or a group of its own
+    readonly property bool ccPart: true
+    // the pattern (Cc.qml): a row of its section, or a topic of its own on a page
     property var section: null
-    readonly property bool grouped: !!section
-    readonly property bool firstRow: Cc.firstShown(parent) === t
+    readonly property bool lined: !section && !!parent && parent.ccBody === true && !Cc.leads(t)
+    readonly property int above: lined ? 24 : 0
     Component.onCompleted: { t.section = Cc.sectionOf(t); if (t.section) t.section.rows++; }
     Component.onDestruction: { try { if (t.section) t.section.rows--; } catch (e) {} }
+    // on its own on a page: a hairline above, as a topic has
     Rectangle {
-        visible: t.grouped && !t.firstRow
-        anchors.top: parent.top
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.leftMargin: 10
-        anchors.rightMargin: 10
+        visible: t.lined
+        width: parent.width
         height: 1
-        color: Cc.alpha(Cc.theme.textPrimary, 0.07)
+        color: Cc.alpha(Cc.theme.textPrimary, 0.09)
     }
 
     MouseArea {
@@ -58,35 +52,33 @@ Rectangle {
         id: col
         anchors.left: parent.left
         anchors.right: sw.left
-        anchors.leftMargin: 12
-        anchors.rightMargin: 10
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 1
+        anchors.rightMargin: Cc.columnGap
+        y: t.above + Math.round((t.height - t.above - height) / 2)
+        spacing: 4
         Text {
             text: Tr.maybeIf(t.translated, t.title)
             color: Cc.theme.textPrimary
             font.family: Cc.sans
-            font.pixelSize: 11
+            font.pixelSize: Cc.nameSize
             font.weight: Font.DemiBold
-            wrapMode: Text.WordWrap
+            wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
         Text {
             visible: t.sub !== ""
             text: Tr.maybeIf(t.translated, t.sub)
-            color: Cc.theme.textMuted
+            color: Cc.quiet
             font.family: Cc.sans
-            font.pixelSize: 9
-            opacity: 0.55
-            wrapMode: Text.WordWrap
+            font.pixelSize: Cc.hintSize
+            lineHeight: 1.2
+            wrapMode: Text.Wrap
             Layout.fillWidth: true
         }
     }
     CcSwitch {
         id: sw
         anchors.right: parent.right
-        anchors.rightMargin: 10
-        anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenter: col.verticalCenter
         enabled: t.enabled
         checked: t.on
         onToggled: v => t.flip(v)

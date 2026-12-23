@@ -38,27 +38,64 @@ Singleton {
     function alpha(c, a) { return Qt.rgba(c.r, c.g, c.b, a); }
 
     // ---- the one pattern every setting follows ---------------------------------------
-    // A section (CcSection) holds its settings in one rounded group, a row each (CcToggle,
-    // CcSlider, CcRow): its name and explanation on the left, its control on the right,
-    // a hairline between rows. A row outside a section is a group of its own.
+    // A section (CcSection) puts its topic on the left and its settings beside it, a row
+    // each (CcToggle, CcSlider, CcRow): name and explanation, then the control on the right.
+    // No boxes: room between the rows, and a hairline between topics. Where there is no room
+    // for two columns the topic goes above its settings, and a control under its words.
+    readonly property int nameSize: 15      // a setting's name
+    readonly property int hintSize: 13      // its explanation
+    readonly property int topicSize: 18     // a section's title
+    // explanations: quiet, and readable on every theme (the muted color of some is too faint)
+    readonly property color quiet: alpha(theme.textPrimary, 0.66)
+    readonly property int columnGap: 36
+    // how wide the topic's column is on a page this wide; 0: no room beside, it goes above
+    function topicWidth(w) { return w < 760 ? 0 : Math.round(Math.max(180, Math.min(300, w * 0.2))); }
+    // how wide a row's control is; 0: no room beside, it goes under the words
+    function controlWidth(w) { return w < 520 ? 0 : Math.round(Math.max(240, Math.min(380, w * 0.45))); }
+
+    // Inside something a page drew itself (a card, a tile, a preview): controls there keep
+    // the small size those were made for.
+    function plainBox(item) { return /^QQuick(Row|Column|Grid)Layout|^QQuick(Row|Column|Grid|Flow|Loader)[(_]/.test(String(item)); }
+    function inCard(item) {
+        for (let p = item ? item.parent : null; p; p = p.parent) {
+            if (p.ccBody === true || p.ccSection === true) return false;
+            if (p.ccPart !== true && !plainBox(p)) return true;
+        }
+        return true;
+    }
+    // only settings in here (rows, choices, fields, notes), no gallery or preview. `boxes`
+    // gets the layouts it looked into: what is made in them later can change the answer
+    function onlySettings(item, boxes) {
+        const c = item ? item.children : [];
+        for (let i = 0; i < c.length; i++) {
+            const k = c[i], name = String(k);
+            if (k.ccPart === true || /^QQuick(Repeater|Text)[(_]/.test(name)) continue;
+            if (!plainBox(k)) return false;
+            boxes.push(k);
+            if (!onlySettings(k, boxes)) return false;
+        }
+        return true;
+    }
+
     // the section a row sits in, or null
     function sectionOf(item) {
         for (let p = item ? item.parent : null; p; p = p.parent) if (p.ccSection === true) return p;
         return null;
     }
-    // in a section's group (one that draws its box), at any depth: on the box's colour
-    function inGroup(item) { const s = sectionOf(item); return !!s && s.boxed; }
-    // directly in a group's box (not inside a row of it): it needs room of its own
-    function inGroupBody(item) {
-        const body = item ? item.parent : null, box = body ? body.parent : null, sec = box ? box.parent : null;
-        return !!sec && sec.ccSection === true && sec.boxed;
-    }
-    // the first shown item among `item`'s siblings: the row that gets no line above it
+    // the first shown item among `item`'s siblings: the one that gets no line above it
     function firstShown(parentItem) {
         if (!parentItem) return null;
         const c = parentItem.children;
         for (let i = 0; i < c.length; i++) if (c[i].visible && c[i].height > 0) return c[i];
         return null;
+    }
+
+    // nothing is shown before it among its siblings (its own size is not asked, so what it
+    // draws above itself can depend on this)
+    function leads(item) {
+        const c = item && item.parent ? item.parent.children : [];
+        for (let i = 0; i < c.length && c[i] !== item; i++) if (c[i].visible && c[i].height > 0) return false;
+        return true;
     }
 
     function run(args) { Quickshell.execDetached(args); }
