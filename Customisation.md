@@ -602,7 +602,8 @@ tab 3 shows the widget strip in left/middle/right parts).
 | Gradient across | `gradientAcross` boolean | `false`; across instead of end to end |
 | Pattern | `pattern` `none`/`stripes`/`dots`/`grid` | `none`; disabled for surfaces without texture |
 | Depth | `depth` `flat`/`raised`/`sunken` | `flat`; disabled for surfaces without depth |
-| Border | `border` `subtle`/`text`/`accent`/`border` | `subtle`; disabled for colourless lines |
+| Border | `border` `subtle`/`text`/`accent`/`border`/`custom` | `subtle`; disabled for colourless lines |
+| Border color | `borderColor` `#rrggbb` | `#7fdbca`; a swatch or a typed colour, shown when border = `custom` |
 | Width | `borderWidth` 1–4 px | `1` |
 | Border gradient | `outlineGradient` boolean | `true` (Style default; bar keeps it true; panels default `false`) |
 | Border to | `outlineGradientTo` `lighter`/`accent`/`palette`/`border`/`spectrum` | `spectrum` |
@@ -1110,7 +1111,8 @@ x 500, y 235). The editor lets you delete them; removing them is saved.
 | Control | Key | Options / range | Default | Effect |
 |---|---|---|---|---|
 | Lines | `lines` | none, solid, double, triple, inset, mat, rail, glow, neon, dashed, dotted, dashdot, wavy, sawtooth, stitched, rope, chain, beads, ladder, sketch, gilded, glitch | `solid` | Card edge follows shape |
-| Line color | `border` | `subtle`, `text`, `accent`, `border` Window border | `subtle` | Window border mirrors active border gradient/angle; hidden when lines none/rail/neon/gilded |
+| Line color | `border` | `subtle`, `text`, `accent`, `border` Window border, `custom` | `subtle` | Window border mirrors active border gradient/angle; hidden when lines none/rail/neon/gilded |
+| Line's own color | `borderColor` | `#rrggbb` | `#7fdbca` | Shown when Line color = `custom`; follows a bar or dock's custom border |
 | Rail on | `railSide` | `bottom`, `top`, `both`, `left`, `right` | `bottom` | Side rail runs on (lines = rail); borderWidth sets thickness |
 | Line width | `borderWidth` | 1–6 step 1 | `1` | Pixels (lines ≠ none) |
 | Gradient lines | `outlineGradient` | bool | `true` | Fades lines into second colour |
@@ -2194,7 +2196,8 @@ under the grid. Some controls disable or hide when the chosen part does not supp
 | `gradientAcross` | Gradient across | boolean | `false` | `false` | Sub \"From the edge to the windows instead of end to end\" |
 | `pattern` | Pattern | `none` None, `stripes` Stripes, `dots` Dots, `grid` Grid | `none` | `none` | Disabled on surfaces with `noTexture` |
 | `depth` | Depth | `flat` Flat, `raised` Raised, `sunken` Sunken | `flat` | `flat` | Disabled on surfaces with `noDepth` |
-| `border` | Border | `subtle` Subtle, `text` Text, `accent` Accent, `border` Window borders | `subtle` | `subtle` | Disabled for colourless lines |
+| `border` | Border | `subtle` Subtle, `text` Text, `accent` Accent, `border` Window borders, `custom` Custom | `subtle` | `subtle` | Disabled for colourless lines |
+| `borderColor` | Border color, Hex | `#rrggbb` | `#7fdbca` | `#7fdbca` | Shown when border = `custom`; panels can set it for all of them or one kind |
 | `borderWidth` | Width | 1–4 px | `1` | `1` | — |
 | `railSide` | Line side | `windows` Windows, `edge` Screen edge, `both` Both | `windows` | `windows` | — |
 | `outlineGradient` | Border gradient | boolean | `true` | `true` | Panels default `false` |
