@@ -96,6 +96,7 @@ function lineColors(cfg, th, colors) {
     let one;
     if (cfg.border === "text") one = css(c.ink, 0.8);
     else if (cfg.border === "accent") one = css(c.accent, 0.9);
+    else if (cfg.border === "custom") one = css(hex3(cfg.borderColor), 0.95);
     else if (cfg.border === "border" && th.borders && th.borders.length > 0) return { line: th.borders[0], grad: th.borders.slice(), angle: th.borderAngle || 0, marks: [] };
     else one = css(c.ink, 0.2);
     if (!cfg.outlineGradient) return { line: one, grad: [], angle: 0, marks: [] };

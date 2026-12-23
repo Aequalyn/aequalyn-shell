@@ -55,7 +55,7 @@ function card(src) {
         fill: s.fill, gradientTo: s.gradientTo, gradientDir: s.gradientAcross ? "down" : "corner",
         pattern: s.pattern, depth: s.depth,
         shadow: s.shadow === "none" ? "none" : (s.shadowColor === "accent" ? "glow" : (s.shadow === "strong" ? "deep" : "soft")),
-        lines: s.lines, border: s.border, borderWidth: s.borderWidth, railSide: sideOf(s.railSide, src.edge),
+        lines: s.lines, border: s.border, borderColor: s.borderColor, borderWidth: s.borderWidth, railSide: sideOf(s.railSide, src.edge),
         outlineGradient: s.outlineGradient, outlineGradientTo: s.outlineGradientTo,
         ornaments: s.ornaments,
         followed: s, followedEdge: src.edge
@@ -75,7 +75,7 @@ function fromCard(c, edge) {
         pattern: c.pattern, depth: c.depth,
         shadow: c.shadow === "none" ? "none" : (c.shadow === "deep" || c.shadow === "lifted" ? "strong" : "soft"),
         shadowColor: c.shadow === "glow" ? "accent" : "dark",
-        lines: c.lines, border: c.border, borderWidth: Math.min(4, c.borderWidth),
+        lines: c.lines, border: c.border, borderColor: c.borderColor, borderWidth: Math.min(4, c.borderWidth),
         railSide: c.railSide === "both" ? "both" : which(c.railSide),
         outlineGradient: c.outlineGradient, outlineGradientTo: c.outlineGradientTo, ornaments: c.ornaments
     }, edge, c.colorMode);
