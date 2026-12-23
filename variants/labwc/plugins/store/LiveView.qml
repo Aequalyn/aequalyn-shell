@@ -11,7 +11,8 @@ ColumnLayout {
     property var run: LiveRuns.front
     spacing: 8
 
-    readonly property color c_base: theme ? theme.bgBase : "#0e1718"
+    // behind the log, the field and the buttons
+    property color c_base: theme ? theme.bgBase : "#0e1718"
     readonly property color c_text: theme ? theme.textPrimary : "#e0e1e5"
     readonly property color c_muted: theme ? theme.textMuted : "#6c7274"
     readonly property color c_accent: theme ? theme.accentPrimary : "#4fc1b0"

@@ -168,7 +168,7 @@ QtObject {
     // One style for every panel ("all"), and, by choice, one of its own per family that
     // changes only those keys: the central quick panel, the bar widgets' panels, the Control
     // Center, the Store, the keybinds, the welcome page and the installer.
-    readonly property var panelFamilies: ["quick", "widgets", "launchers", "notifications", "osd", "power", "dialogs", "cc", "store", "keybinds", "welcome", "installer", "console"]
+    readonly property var panelFamilies: ["quick", "widgets", "launchers", "notifications", "osd", "power", "dialogs", "cc", "store", "keybinds", "welcome", "installer", "live", "console"]
     // what a panel is made of, as the bar and the docks are (style/Style.js): its ends,
     // surface, fill, lines, border, ornaments, shadow... and its corners and opacity. The
     // defaults are the panels as they always were: solid, a subtle border, a soft shadow.
@@ -228,6 +228,9 @@ QtObject {
         root.panelLookCfg = c;
         root.save();
     }
+    // the window an update or an install prints in (plugins/store/LiveTask.qml): in the panels'
+    // look ("live", its own family), or the plain frame it always had
+    property bool livePanelLook: true
     // ---- the gaming session's console (Control Center -> Gaming console) ---------------------
     // what its look and its colors follow (style/ConsoleLook.js). The console runs in the
     // gaming session only; it is set from any desktop, and kept by all of them.
@@ -799,6 +802,7 @@ QtObject {
             desktopMenu: root.desktopMenuCfg,
             panelLook: root.panelLookCfg,
             console: root.consoleCfg,
+            livePanelLook: root.livePanelLook,
             wifi: {
                 allowRestricted: root.wifiAllowRestricted
             },
@@ -1179,6 +1183,7 @@ QtObject {
         root.quickPanelCfg = root._merge(root.quickPanelDefaults, d.quickPanel)
         root.desktopMenuCfg = root._merge(root.desktopMenuDefaults, d.desktopMenu)
         root.consoleCfg = ConsoleLook.clean(d.console)
+        root.livePanelLook = d.livePanelLook !== false
         root.panelLookCfg = d.panelLook && typeof d.panelLook === "object" && !Array.isArray(d.panelLook) ? d.panelLook : ({ all: {} })
         // the plugins: worked out whole and set once (every change rebuilds them all)
         {

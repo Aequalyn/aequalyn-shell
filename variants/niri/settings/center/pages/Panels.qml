@@ -31,7 +31,8 @@ CcPage {
         { key: "store", label: "Store" },
         { key: "keybinds", label: "Keybinds" },
         { key: "welcome", label: "Welcome" },
-        { key: "installer", label: "Installer" }
+        { key: "installer", label: "Installer" },
+        { key: "live", label: "Updates and installs" }
     ].filter(f => f.key !== "contextmenu" || (AequalynSettings.desktopMenuCfg || {}).enabled === true)   // the desktop menu's, while it is on
     readonly property var cur: AequalynSettings.panelStyle(page.family === "all" ? null : page.family)
     readonly property var own: (AequalynSettings.panelLookCfg || {})[page.family] || ({})
@@ -45,6 +46,16 @@ CcPage {
             options: page.families
             current: page.family
             onChosen: key => page.family = key
+        }
+    }
+
+    CcSection {
+        visible: page.family === "live"
+        title: "The updates and installs window"
+        CcToggle {
+            title: "Follow the panels' look"
+            sub: "Off: a plain frame, whatever is set below."
+            setting: "livePanelLook"
         }
     }
 

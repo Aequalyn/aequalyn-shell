@@ -226,6 +226,8 @@ var entries = [
     {"page": "updates", "title": "Channel", "kind": "choice", "setting": "updateChannel", "options": [{"key": "stable", "label": "Stable"}, {"key": "edge", "label": "Edge (every change)"}]},
     {"page": "updates", "title": "Memory for installs", "kind": "choice", "sub": "How much memory an install or a build from the Store may use. One that needs more is stopped, so it can't slow the whole desktop down. The update itself has no limit.", "setting": "taskMemory", "options": [{"key": "low", "label": "A quarter"}, {"key": "auto", "label": "Half (recommended)"}, {"key": "high", "label": "Three quarters"}, {"key": "none", "label": "No limit"}]},
     {"page": "panels", "title": "Which panels", "kind": "group", "sub": "All panels share one look; a kind of panel set on its own keeps what you change for it."},
+    {"page": "panels", "title": "The updates and installs window", "kind": "group"},
+    {"page": "panels", "title": "Follow the panels' look", "kind": "toggle", "sub": "Off: a plain frame, whatever is set below.", "group": "The updates and installs window", "setting": "livePanelLook"},
     {"page": "panels", "title": "Shape", "kind": "group"},
     {"page": "panels", "title": "Corners", "kind": "slider", "group": "Shape"},
     {"page": "panels", "title": "Opacity", "kind": "slider", "group": "Shape"},

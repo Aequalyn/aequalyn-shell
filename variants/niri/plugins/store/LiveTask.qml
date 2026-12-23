@@ -13,6 +13,7 @@ import Quickshell
 import Quickshell.Wayland
 import "root:/settings"
 import "root:/i18n"
+import "root:/style"
 
 PanelWindow {
     id: task
@@ -24,7 +25,20 @@ PanelWindow {
     function run(label, cmd, done) { return LiveRuns.run(label, cmd, done) }
 
     readonly property color c_bg: theme ? theme.bgSurface : "#141f22"
-    readonly property color c_base: theme ? theme.bgBase : "#0e1718"
+    // the panels' look (Control Center -> Look -> Panels, "Updates and installs"), or plain
+    readonly property bool wearing: AequalynSettings.livePanelLook
+    readonly property var panelLook: {
+        const l = AequalynSettings.panelStyle("live")
+        // a run that failed says so on the frame, whatever the look
+        return !task.front || !(task.front.code > 0) ? l
+             : Object.assign({}, l, { lines: "solid", border: "custom", borderColor: String(task.c_red), outlineGradient: false,
+                                      borderWidth: Math.max(1, l.borderWidth), linesOpacity: 100 })
+    }
+    // the shadow's room on every side, and its ends' on the left and the right
+    readonly property int glow: task.wearing ? body.glow : 0
+    readonly property int reach: task.wearing ? body.reach : 0
+    // on a panel's own background the log and the buttons stand out in the lighter one
+    readonly property color c_base: theme ? (task.wearing ? theme.bgSurface : theme.bgBase) : "#0e1718"
     readonly property color c_text: theme ? theme.textPrimary : "#e0e1e5"
     readonly property color c_muted: theme ? theme.textMuted : "#6c7274"
     readonly property color c_accent: theme ? theme.accentPrimary : "#4fc1b0"
@@ -43,12 +57,12 @@ PanelWindow {
     visible: LiveRuns.wanted && LiveRuns.inPage === 0 && tasks.length > 0
     color: "transparent"
     anchors.bottom: true
-    margins.bottom: 24
+    margins.bottom: 24 - task.glow
     readonly property real screenW: screen ? screen.width : 1280
     readonly property real screenH: screen ? screen.height : 800
-    implicitWidth: task.size === "small" ? Math.min(560, screenW - 48)
-                 : Math.min(task.size === "large" ? 1280 : 880, screenW - 48)
-    implicitHeight: task.size === "small" ? 48 : task.size === "large" ? Math.min(760, screenH - 96) : 330
+    implicitWidth: task.size === "small" ? Math.min(560 + 2 * (task.reach + task.glow), screenW - 48)
+                 : Math.min((task.size === "large" ? 1280 : 880) + 2 * (task.reach + task.glow), screenW - 48)
+    implicitHeight: (task.size === "small" ? 48 : task.size === "large" ? Math.min(760, screenH - 96) : 330) + 2 * task.glow
     exclusiveZone: 0
     WlrLayershell.namespace: "aequalyn-live-task"
     WlrLayershell.layer: WlrLayer.Overlay
@@ -69,11 +83,22 @@ PanelWindow {
         MouseArea { id: knobArea; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: knob.clicked() }
     }
 
+    PanelBody {
+        id: body
+        anchors.fill: parent
+        visible: task.wearing
+        look: task.panelLook
+        theme: task.theme
+    }
     Rectangle {
         anchors.fill: parent
+        anchors.leftMargin: task.reach + task.glow
+        anchors.rightMargin: task.reach + task.glow
+        anchors.topMargin: task.glow
+        anchors.bottomMargin: task.glow
         radius: 14
-        color: task.c_bg
-        border.width: 1
+        color: task.wearing ? "transparent" : task.c_bg
+        border.width: task.wearing ? 0 : 1
         border.color: task.front && task.front.code > 0 ? task.c_red : task.tint(task.c_text, 0.12)
         HoverHandler { id: hover }
         // a finished one under the pointer stays
@@ -192,6 +217,7 @@ PanelWindow {
                 Layout.fillWidth: true
                 Layout.fillHeight: true
                 theme: task.theme
+                c_base: task.c_base
             }
         }
     }

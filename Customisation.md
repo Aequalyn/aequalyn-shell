@@ -209,8 +209,9 @@ Action: **Browse themes** (`atelier open themes`).
 *Page: Panels — shared panel look (all surfaces: Control Center, quick panels, pickers, menus,
 OSDs, notifications, etc.).*
 
-- **Which panels**: family chips **All** plus `quick` Quick panel, `widgets` Bar widget panels, `launchers` Launchers, `notifications` Notifications, `osd` On-screen display, `power` Power menu, `contextmenu` Context menu, `dialogs` Dialogs, `cc` Control Center, `store` Store, `keybinds` Keybinds, `welcome` Welcome, `installer` Installer. Hint: "All panels share one look; a kind of panel set on its own keeps what you change for it."
+- **Which panels**: family chips **All** plus `quick` Quick panel, `widgets` Bar widget panels, `launchers` Launchers, `notifications` Notifications, `osd` On-screen display, `power` Power menu, `contextmenu` Context menu, `dialogs` Dialogs, `cc` Control Center, `store` Store, `keybinds` Keybinds, `welcome` Welcome, `installer` Installer, `live` Updates and installs. Hint: "All panels share one look; a kind of panel set on its own keeps what you change for it."
   - In **H** the `contextmenu` family is hidden while `desktopMenu.enabled` is off; **N/L** always include it.
+- **The updates and installs window** (while `live` is chosen): **Follow the panels' look** (`livePanelLook`, default on) gives the window an update or an install prints in the shared look, or the one set here for it; off, it keeps a plain frame. A run that failed always has a red border.
 - **Shape** sliders (stored in `panelLook` in `settings.json`, applied through `setPanelLook`):
   - Corners `radius` 0–32 px step 1, default `16`.
   - Opacity `opacity` 40–100 % step 5, default `100`.
