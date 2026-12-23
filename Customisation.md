@@ -504,7 +504,7 @@ seconds."* In **N** the subtitle says niri; in **L** labwc. Actions call `aequal
 *Page: Gaming console: how the Aequalyn Gaming session looks. Set it from any desktop
 (`settings.json` → `console`); the console shows it live, or the next time it starts.*
 
-- **Look**: whose shape, surface, lines and shadow its cards wear. **Like the panels** (default), **Like the bar**, **Like the first dock** (a dock that follows the bar, or no dock, is the bar) or **Its own**.
+- **Look**: whose shape, surface, lines, ornaments and shadow its cards wear: the games', launchers' and apps' tiles (a cover is cut to the same shape), the rows of Playing and Settings, and the app picker. **Like the panels** (default), **Like the bar**, **Like the first dock** (a dock that follows the bar, or no dock, is the bar) or **Its own**.
 - **A look of its own** (when picked): corners 0–32 px, opacity 40–100%, and the same style editor as the panels. It starts from the look all panels share; only what you change is the console's (`panelLook` → `console`).
 - **Colors**: **The theme's** (default), **The bar's**, **The first dock's**, or **Your own** background, text and accent (`#rrggbb`). A text too close to its background becomes black or white, so it stays readable.
 - **On its screen**: wallpaper behind the console 0–100% (40), text size 80–130% (100), Aequalyn's mark, battery, and the line that says what the buttons do.

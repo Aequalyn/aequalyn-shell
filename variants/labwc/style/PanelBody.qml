@@ -30,7 +30,7 @@ Canvas {
     // ornaments that sit inside each end, as far in as they reach (parts/Ornaments.js), a
     // share of the thickness they are sized by (endCap on a panel)
     readonly property int ornamentReach: Math.ceil(body.endCap * ({ scrolls: 0.66, crown: 0.78, laurels: 1.0, chevrons: 0.46 }[body.look.ornaments] || 0))
-    readonly property int endCap: 48
+    property int endCap: 48      // (a small card asks for less)
     // the readability guard: a panel holds words, so no surface or glass leaves its fill thinner
     // than 60% of the opacity chosen for it; one with no fill at all (clear) is frosted instead
     readonly property var worn: {

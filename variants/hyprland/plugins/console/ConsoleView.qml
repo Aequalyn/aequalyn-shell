@@ -75,7 +75,7 @@ FocusScope {
     property bool showBattery: true
     property bool showHints: true
     readonly property var chosenLook: ConsoleLook.chosen(view.look)
-    readonly property var coverLook: ConsoleLook.cover(view.look, { surface: String(view.c_surface), text: String(view.c_text), accent: String(view.c_accent) })
+    readonly property int corner: ConsoleLook.corner(view.look)
     readonly property int coverWidth: ConsoleLook.widths[view.coverSize] || 230
     function px(n) { return Math.round(n * view.textSize / 100) }
     // a card in that look; what it holds keeps `room` from its sides (its ends and its shadow)
@@ -91,13 +91,61 @@ FocusScope {
             theme: view.panelTheme
         }
     }
-    // a picture with the corners the look has
-    component Rounded: MultiEffect {
-        property Item shape
-        maskEnabled: true
-        maskSource: shape
-        maskThresholdMin: 0.5
-        maskSpreadAtMin: 1
+    // The games', the launchers' and the apps' tiles are all one size, so what they wear is
+    // painted once, here, out of sight, and shown by each of them: a big library costs no more.
+    readonly property int cellW: Math.floor(grid.width / Math.max(3, Math.floor(grid.width / view.coverWidth)))
+    readonly property int tileW: Math.max(1, view.cellW - 24)
+    readonly property int tileH: Math.floor(view.tileW * 1.5)
+    component Painted: Item {
+        id: painted
+        property alias look: paint.look
+        readonly property int glow: 12
+        width: view.tileW + 2 * glow
+        height: view.tileH + 2 * glow
+        PanelBody {
+            id: paint
+            anchors.fill: parent
+            anchors.margins: painted.glow - paint.glow
+            theme: view.panelTheme
+            endCap: Math.round(view.tileW * 0.16)
+        }
+    }
+    Item {
+        x: -20000
+        Painted { id: tileBody; look: view.look }
+        Painted { id: tileBodyOn; look: view.chosenLook }
+        Painted { id: tileFrame; look: ConsoleLook.frame(view.look) }
+        Painted { id: tileFrameOn; look: ConsoleLook.frame(view.chosenLook) }
+        Painted { id: tileShape; look: ConsoleLook.shape(view.look); layer.enabled: true }
+    }
+    // a tile in the look: what it holds is between its body and its lines, and `art` is cut to
+    // its shape
+    component Tile: Item {
+        id: tileRoot
+        property bool current: false
+        property string art: ""
+        default property alias content: inner.data
+        width: view.tileW
+        height: view.tileH
+        scale: tileRoot.current ? 1.05 : 1
+        Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+        ShaderEffectSource { anchors.fill: parent; anchors.margins: -12; sourceItem: tileRoot.current ? tileBodyOn : tileBody }
+        Item {
+            anchors.fill: parent
+            anchors.margins: -12
+            visible: tileRoot.art !== ""
+            layer.enabled: visible
+            layer.effect: MultiEffect { maskEnabled: true; maskSource: tileShape; maskThresholdMin: 0.5; maskSpreadAtMin: 1 }
+            Image {
+                anchors.fill: parent
+                anchors.margins: 12
+                source: tileRoot.art
+                fillMode: Image.PreserveAspectCrop
+                asynchronous: true
+            }
+        }
+        Item { id: inner; anchors.fill: parent }
+        ShaderEffectSource { anchors.fill: parent; anchors.margins: -12; sourceItem: tileRoot.current ? tileFrameOn : tileFrame }
     }
 
     readonly property int playing: Object.keys(view.slots).length
@@ -306,8 +354,8 @@ FocusScope {
                 focus: view.tab <= 1
                 clip: true
                 model: view.covers
-                cellWidth: Math.floor(width / Math.max(3, Math.floor(width / view.coverWidth)))
-                cellHeight: Math.floor((cellWidth - 24) * 1.5) + 12 + view.px(40)
+                cellWidth: view.cellW
+                cellHeight: view.tileH + 12 + view.px(40)
                 highlightMoveDuration: 120
                 Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
                 Keys.onReturnPressed: view.play(view.covers[currentIndex])
@@ -319,25 +367,11 @@ FocusScope {
                     readonly property bool current: GridView.isCurrentItem && grid.activeFocus
                     width: grid.cellWidth
                     height: grid.cellHeight
-                    Rectangle {
+                    Tile {
                         id: cover
-                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
-                        height: Math.floor((grid.cellWidth - 24) * 1.5)
-                        radius: view.coverLook.radius
-                        color: view.c_surface
-                        scale: tile.current ? 1.05 : 1
-                        Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                        Rectangle { id: coverShape; anchors.fill: parent; radius: cover.radius; visible: false; layer.enabled: art.visible }
-                        Image {
-                            id: art
-                            anchors.fill: parent
-                            layer.enabled: art.visible && cover.radius > 0
-                            layer.effect: Rounded { shape: coverShape }
-                            visible: !!tile.modelData.art
-                            source: tile.modelData.art ? "file://" + tile.modelData.art : ""
-                            fillMode: Image.PreserveAspectCrop
-                            asynchronous: true
-                        }
+                        x: 12; y: 12
+                        current: tile.current
+                        art: tile.modelData.art ? "file://" + tile.modelData.art : ""
                         Image {
                             id: coverIcon
                             anchors.centerIn: parent
@@ -358,13 +392,6 @@ FocusScope {
                             wrapMode: Text.Wrap
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
-                        }
-                        Rectangle {   // the ring of the one chosen
-                            anchors.fill: parent
-                            radius: parent.radius
-                            color: "transparent"
-                            border.width: tile.current ? 3 : view.coverLook.line
-                            border.color: tile.current ? view.c_accent : view.coverLook.color
                         }
                     }
                     Text {
@@ -401,13 +428,14 @@ FocusScope {
             GridView {
                 id: appGrid
                 anchors.fill: parent
-                visible: view.tab === 2
+                // (the picker's ends and surface may let what is behind it through)
+                visible: view.tab === 2 && !picker.visible
                 focus: view.tab === 2 && !picker.visible
                 clip: true
                 model: view.appTiles
                 // the same cards as the games' and the launchers'
-                cellWidth: Math.floor(width / Math.max(3, Math.floor(width / view.coverWidth)))
-                cellHeight: Math.floor((cellWidth - 24) * 1.5) + 12 + view.px(40)
+                cellWidth: view.cellW
+                cellHeight: view.tileH + 12 + view.px(40)
                 highlightMoveDuration: 120
                 function activate(i) {
                     const a = view.appTiles[i]
@@ -430,17 +458,10 @@ FocusScope {
                     readonly property bool current: GridView.isCurrentItem && appGrid.activeFocus
                     width: appGrid.cellWidth
                     height: appGrid.cellHeight
-                    Rectangle {
+                    Tile {
                         id: abox
-                        anchors { left: parent.left; right: parent.right; top: parent.top; margins: 12 }
-                        height: Math.floor((appGrid.cellWidth - 24) * 1.5)
-                        radius: view.coverLook.radius
-                        color: Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.88)
-                        scale: atile.current ? 1.05 : 1
-                        Behavior on scale { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
-                        border.width: atile.current ? 3 : (atile.modelData.add ? 2 : view.coverLook.line)
-                        border.color: atile.current ? view.c_accent
-                                    : atile.modelData.add ? Qt.rgba(view.c_muted.r, view.c_muted.g, view.c_muted.b, 0.5) : view.coverLook.color
+                        x: 12; y: 12
+                        current: atile.current
                         Image {
                             id: appIcon
                             anchors.centerIn: parent
@@ -484,20 +505,18 @@ FocusScope {
             }
 
             // the apps to pick from: A (Enter) adds or takes away the one chosen, B (Esc) is done
-            Rectangle {
+            Card {
                 id: picker
                 anchors.fill: parent
                 visible: false
                 z: 5
-                radius: view.coverLook.radius
-                color: Qt.rgba(view.c_bg.r, view.c_bg.g, view.c_bg.b, 0.96)
-                border.width: 1
-                border.color: Qt.rgba(view.c_muted.r, view.c_muted.g, view.c_muted.b, 0.4)
                 function open() { view.wantApps(); visible = true; pickList.currentIndex = 0; pickList.forceActiveFocus() }
                 function close() { visible = false; appGrid.forceActiveFocus() }
                 ColumnLayout {
                     anchors.fill: parent
                     anchors.margins: 28
+                    anchors.leftMargin: 28 + picker.room
+                    anchors.rightMargin: 28 + picker.room
                     spacing: 16
                     Text {
                         text: Tr.t("Pick apps for the Applications tab  ·  %1 / %2", [view.appIds.length, view.maxApps])
@@ -520,22 +539,19 @@ FocusScope {
                             else if (e.key === Qt.Key_PageUp) { currentIndex = Math.max(0, currentIndex - 10); e.accepted = true }
                             else if (e.key === Qt.Key_Tab || e.key === Qt.Key_Backtab) e.accepted = true
                         }
-                        delegate: Rectangle {
+                        topMargin: 12; bottomMargin: 12
+                        delegate: Card {
                             id: prow
                             required property int index
                             required property var modelData
                             readonly property bool picked: view.appIds.indexOf(modelData.id) >= 0
-                            readonly property bool current: ListView.isCurrentItem
-                            width: Math.min(pickList.width, 760)
+                            current: ListView.isCurrentItem
+                            x: 12
+                            width: Math.min(pickList.width - 24, 760)
                             height: view.px(56)
-                            radius: Math.min(height / 2, view.coverLook.radius)
-                            color: current ? Qt.rgba(view.c_accent.r, view.c_accent.g, view.c_accent.b, 0.18)
-                                           : Qt.rgba(view.c_surface.r, view.c_surface.g, view.c_surface.b, 0.7)
-                            border.width: current ? 2 : 0
-                            border.color: view.c_accent
                             RowLayout {
                                 anchors.fill: parent
-                                anchors.leftMargin: 16; anchors.rightMargin: 16
+                                anchors.leftMargin: 16 + prow.room; anchors.rightMargin: 16 + prow.room
                                 spacing: 14
                                 Image {
                                     Layout.preferredWidth: 32; Layout.preferredHeight: 32
@@ -707,7 +723,7 @@ FocusScope {
                     required property var modelData
                     spacing: 8
                     Rectangle {
-                        width: Math.max(height, hint.implicitWidth + 16); height: view.px(30); radius: Math.min(height / 2, view.coverLook.radius + 3)
+                        width: Math.max(height, hint.implicitWidth + 16); height: view.px(30); radius: Math.min(height / 2, view.corner + 3)
                         color: Qt.rgba(view.c_text.r, view.c_text.g, view.c_text.b, 0.12)
                         Text { id: hint; anchors.centerIn: parent; text: modelData[0]; color: view.c_text
                                // a PlayStation's shapes read at the size of a letter only when larger

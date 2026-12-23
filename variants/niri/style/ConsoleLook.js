@@ -110,14 +110,28 @@ function chosen(look) {
     out.barTint = Math.min(40, (look.barTint || 0) + 16); out.linesOpacity = 100;
     return out;
 }
-// a cover is a picture: it takes the look's corners and its plain border, never its ends
-var squareEnds = ["square", "chamfer", "slant", "stepped", "castle", "teeth", "zigzag", "folded"];
-function cover(look, c) {
-    var on = look.lines !== "none" && look.border !== "none";
-    var border = look.border === "accent" ? c.accent : look.border === "custom" ? (look.borderColor || c.accent)
-               : look.border === "border" ? c.accent : mix(c.surface, c.text, look.border === "text" ? 0.6 : 0.2);
-    return { radius: squareEnds.indexOf(look.ends) >= 0 ? 0 : Math.min(28, typeof look.radius === "number" ? look.radius : 12),
-             line: on ? Math.max(1, Math.min(3, look.borderWidth || 1)) : 0, color: border };
+// A game's tile wears the look whole; its picture lies on it, cut to the same shape, and the
+// lines and ornaments go over the picture.
+function plainOf(look) {
+    var out = {};
+    for (var k in look) out[k] = look[k];
+    out.surface = "filled"; out.fill = "solid"; out.pattern = "none"; out.depth = "flat"; out.shadow = "none"; out.barTint = 0;
+    return out;
 }
+// the shape alone, to cut the picture with
+function shape(look) {
+    var out = plainOf(look);
+    out.lines = "none"; out.ornaments = "none"; out.opacity = 100;
+    return out;
+}
+// what goes over it: the lines and the ornaments, on nothing
+function frame(look) {
+    var out = plainOf(look);
+    out.opacity = 0;
+    return out;
+}
+// the corners of what is too small for the look's ends (a button's name)
+var squareEnds = ["square", "chamfer", "slant", "stepped", "castle", "teeth", "zigzag", "folded"];
+function corner(look) { return squareEnds.indexOf(look.ends) >= 0 ? 0 : Math.min(28, typeof look.radius === "number" ? look.radius : 12); }
 // how wide a cover wants to be, in px
 var widths = { small: 180, medium: 230, large: 310 };

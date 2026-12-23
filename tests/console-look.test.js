@@ -54,8 +54,11 @@ ok(C.firstDock("") === null && C.firstDock("{") === null && C.firstDock('{"docks
 const look = { ends: "rounded", lines: "none", border: "subtle", borderWidth: 1, radius: 16 };
 const on = C.chosen(look);
 ok(on.border === "accent" && on.lines === "solid" && look.lines === "none", "the one chosen stands out, on a copy");
-ok(C.cover(look, own).line === 0 && C.cover(Object.assign({}, look, { lines: "solid" }), own).line === 1, "a cover's border, as the look has it");
-ok(C.cover(Object.assign({}, look, { ends: "square" }), own).radius === 0 && C.cover(Object.assign({}, look, { radius: 90 }), own).radius === 28, "a cover's corners");
+const loud = { ends: "leaf", radius: 90, lines: "solid", ornaments: "crown", shadow: "strong", pattern: "dots", surface: "frost", fill: "gradient", opacity: 70 };
+ok(C.shape(loud).ends === "leaf" && C.shape(loud).lines === "none" && C.shape(loud).ornaments === "none" && C.shape(loud).opacity === 100, "a picture is cut to the look's whole shape");
+ok(C.frame(loud).lines === "solid" && C.frame(loud).ornaments === "crown" && C.frame(loud).opacity === 0 && C.frame(loud).shadow === "none", "its lines and ornaments go over the picture");
+ok(loud.shadow === "strong" && loud.opacity === 70, "the look itself is left as it was");
+ok(C.corner({ ends: "square", radius: 9 }) === 0 && C.corner(loud) === 28, "the corners of a small thing");
 ok(C.themed(theme, own).bgBase === own.surface && C.themed(null, own).borderColors.length === 0, "the painter's theme");
 
 // ---- every desktop keeps it
@@ -72,7 +75,9 @@ const view = fs.readFileSync(at("hyprland", "plugins/console/ConsoleView.qml"), 
 const host = fs.readFileSync(at("hyprland", "plugins/console/Console.qml"), "utf8");
 const wear = fs.readFileSync(at("hyprland", "plugins/console/ConsoleWear.qml"), "utf8");
 ok(/component Card: Item \{[\s\S]*?PanelBody \{/.test(view), "its cards are painted as the panels, the bar and the docks are");
-for (const id of ["row", "srow", "termFrame"]) ok(new RegExp("Card \\{\\s*id: " + id + "\\b").test(view), "a card in the look: " + id);
+for (const id of ["cover", "abox"]) ok(new RegExp("Tile \\{\\s*id: " + id + "\\b").test(view), "a tile in the whole look: " + id);
+ok(/layer\.effect: MultiEffect \{ maskEnabled: true; maskSource: tileShape/.test(view), "a cover is cut to the look's shape");
+for (const id of ["row", "srow", "termFrame", "picker", "prow"]) ok(new RegExp("Card \\{\\s*id: " + id + "\\b").test(view), "a card in the look: " + id);
 ok(!/font\.pixelSize: \d/.test(view), "every text follows the text size");
 for (const k of ["look: wear.look", "panelTheme: wear.panelTheme", "wallpaperShown: wear.cfg.wallpaper", "textSize: wear.cfg.textSize", "coverSize: wear.cfg.covers"]) ok(host.includes(k), "handed over: " + k);
 ok(wear.includes("docks.json") && wear.includes("watchChanges: true") && wear.includes("KitFollow.barSource"), "the dock's look from its file (the docks are off there), the bar's as it is worn");
