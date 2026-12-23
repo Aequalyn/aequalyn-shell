@@ -15,7 +15,7 @@ A page or control with no tag is the same in all three variants.
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Home](#home)
 - [Look](#look)
-  - [Wallpaper](#wallpaper) · [Theme](#theme) · [Panels](#panels) · [Picker / Theme picker](#picker--theme-picker) · [Text](#text) · [Fastfetch](#fastfetch) · [Screensaver](#screensaver) · [Cursor (Plume)](#cursor-plume) · [Login screen](#login-screen)
+  - [Wallpaper](#wallpaper) · [Theme](#theme) · [Panels](#panels) · [Picker / Theme picker](#picker--theme-picker) · [Text](#text) · [Fastfetch](#fastfetch) · [Screensaver](#screensaver) · [Cursor (Plume)](#cursor-plume) · [Login screen](#login-screen) · [Gaming console](#gaming-console)
 - [Desktop](#desktop)
   - [Bar](#bar) · [Dock](#dock) · [Notifications](#notifications) · [Media](#media) · [Clipboard (Clipscape)](#clipboard-clipscape) · [Showcase](#showcase) · [Context menu](#context-menu)
 - [Windows](#windows)
@@ -497,6 +497,21 @@ seconds."* In **N** the subtitle says niri; in **L** labwc. Actions call `aequal
 - **Apply** section: hint "Selected: <name>" or "Pick a theme above to preview and apply it." Buttons **Apply selected** (`aequalyn-sddm apply <name>` via root approval gate; status "Applying %1…", "Applied %1.", "Apply failed: …"), **Preview selected (10s)** (status "Previewing %1 for 10 seconds…"), **Refresh list**.
 - **Use my theme's colours** toggle (`aequalyn-sddm palette status/on/off`, default on): Aequalyn login screens take the picked theme's colours and follow changes; one login screen serves everyone. Status line reports result.
 - **SDDM autologin** toggle (`aequalyn-sddm autologin status/on/off`): when on SDDM is skipped and boot goes straight into the variant's compositor; login theme is not shown.
+
+### Gaming console
+
+*Page: Gaming console: how the Aequalyn Gaming session looks. Set it from any desktop
+(`settings.json` → `console`); the console shows it live, or the next time it starts.*
+
+- **Look**: whose shape, surface, lines and shadow its cards wear. **Like the panels** (default), **Like the bar**, **Like the first dock** (a dock that follows the bar, or no dock, is the bar) or **Its own**.
+- **A look of its own** (when picked): corners 0–32 px, opacity 40–100%, and the same style editor as the panels. It starts from the look all panels share; only what you change is the console's (`panelLook` → `console`).
+- **Colors**: **The theme's** (default), **The bar's**, **The first dock's**, or **Your own** background, text and accent (`#rrggbb`). A text too close to its background becomes black or white, so it stays readable.
+- **On its screen**: wallpaper behind the console 0–100% (40), text size 80–130% (100), Aequalyn's mark, battery, and the line that says what the buttons do.
+- **Game covers**: small, medium (default) or large.
+- **Back to how it came**: follows the panels and the theme again.
+
+With a controller: the console's Settings tab has **Console look** and **Console colors** (A
+goes to the next one, and it shows at once) and **More of the console's look**, which opens this page.
 
 ## Desktop
 

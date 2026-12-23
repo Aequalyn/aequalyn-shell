@@ -29,3 +29,8 @@
   Desktop entry: `aequalyn/assets/wayland-sessions/aequalyn-gaming.desktop`.
   Test changes with `tests/test_gaming.py` (core repo) plus a real
   `aequalyn-game state`/`screen` call — never by launching a game.
+- What the console wears: `style/ConsoleLook.js` (choices, colors; the same file in all
+  variants), `AequalynSettings.consoleCfg`/`setConsole` (`settings.json` → `console`),
+  `plugins/console/ConsoleWear.qml` (reads the bar through `KitFollow` and the first dock
+  from `docks.json`, as both plugins are off there) and the `Gaming` page of the Control
+  Center. Tested by `tests/console-look.test.js`.
