@@ -30,9 +30,9 @@ CcPage {
     // ---- the desktop -----------------------------------------------------------------
     Item {
         id: desk
+        // as wide as the page, and as tall as fits with the ideas and the status cards below it
         Layout.fillWidth: true
-        Layout.maximumWidth: 760
-        Layout.preferredHeight: width * 9 / 16
+        Layout.preferredHeight: Math.min(width * 9 / 16, Math.max(240, page.bodyRoom - 14 - ideas.height - status.height - 20))
         property string hover: ""
 
         Stage {
@@ -65,6 +65,7 @@ CcPage {
 
     // ---- quick ideas -------------------------------------------------------------------
     Flow {
+        id: ideas
         Layout.fillWidth: true
         spacing: 8
         Repeater {
@@ -106,6 +107,7 @@ CcPage {
 
     // ---- how things are right now ---------------------------------------------------
     GridLayout {
+        id: status
         Layout.fillWidth: true
         columns: Math.max(2, Math.min(3, Math.floor(width / 240)))
         columnSpacing: 10

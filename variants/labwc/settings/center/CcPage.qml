@@ -38,6 +38,8 @@ Item {
     // sub pages (empty: all of them).
     property alias stage: stageHolder.data
     property int stageHeight: 0
+    // the height the page's body can show without scrolling
+    readonly property real bodyRoom: flick.height
     property var stageTabs: []
     readonly property bool hasStage: stageHeight > 0 && (stageTabs.length === 0 || stageTabs.indexOf(tab) >= 0)
 

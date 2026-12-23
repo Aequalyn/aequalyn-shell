@@ -392,8 +392,9 @@ Scope {
                 anchors.centerIn: parent
                 opacity: veil.progress
                 scale: 0.97 + 0.03 * veil.progress
-                width: Math.min(1320, parent.width * 0.9)
-                height: Math.min(900, parent.height * 0.9)
+                // a share of the screen, not fixed pixels, so it looks the same at any desktop scale
+                width: Math.min(parent.width * 0.92, parent.height * 0.9 * 1.6)
+                height: parent.height * 0.9
                 // its look (Atelier -> Panels): the "cc" family, or what all panels share
                 readonly property var panelLook: AequalynSettings.panelStyle("cc")
                 radius: panelLook.radius
