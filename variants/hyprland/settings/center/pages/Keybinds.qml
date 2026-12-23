@@ -534,6 +534,84 @@ CcPage {
         }
     }
 
+    // a key that lives elsewhere, drawn like a BindRow but not changed here
+    component HeldRow: Rectangle {
+        id: held
+        required property var modelData
+        readonly property var chords: String(held.modelData.keys || "").split("\u00b7").map(k => k.trim()).filter(k => k !== "")
+        Layout.fillWidth: true
+        implicitHeight: Math.max(58, Math.max(heldText.implicitHeight, heldChips.implicitHeight) + 22)
+        radius: grouped ? 8 : 12
+        color: grouped ? "transparent" : Cc.theme.bgSurface
+        border.width: grouped ? 0 : 1
+        border.color: Cc.theme.bgBorder
+        property var section: null
+        readonly property bool grouped: !!section
+        readonly property bool firstRow: Cc.firstShown(parent) === held
+        Component.onCompleted: { held.section = Cc.sectionOf(held); if (held.section) held.section.rows++ }
+        Component.onDestruction: { try { if (held.section) held.section.rows-- } catch (e) {} }
+        Rectangle {
+            visible: held.grouped && !held.firstRow
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.leftMargin: 12
+            anchors.rightMargin: 12
+            height: 1
+            color: Cc.theme.bgBorder
+        }
+        RowLayout {
+            anchors.fill: parent
+            anchors.leftMargin: 14
+            anchors.rightMargin: 12
+            spacing: 12
+            Text {
+                id: heldText
+                text: Tr.maybe(held.modelData.what)
+                color: Cc.theme.textPrimary
+                font.family: Cc.sans
+                font.pixelSize: 13
+                wrapMode: Text.WordWrap
+                Layout.fillWidth: true
+            }
+            Flow {
+                id: heldChips
+                Layout.alignment: Qt.AlignVCenter | Qt.AlignRight
+                Layout.maximumWidth: held.width * 0.6
+                Layout.preferredWidth: Math.min(implicitWidthAll, held.width * 0.6)
+                readonly property real implicitWidthAll: {
+                    let w = 0;
+                    for (let i = 0; i < chipRep.count; i++) { const c = chipRep.itemAt(i); if (c) w += c.implicitWidth + (i > 0 ? spacing : 0); }
+                    return w;
+                }
+                spacing: 6
+                Repeater {
+                    id: chipRep
+                    model: held.chords
+                    delegate: Rectangle {
+                        required property string modelData
+                        implicitWidth: heldChip.implicitWidth + 16
+                        width: implicitWidth
+                        implicitHeight: 24
+                        height: 24
+                        radius: 6
+                        color: Cc.theme.bgBase
+                        border.width: 1
+                        border.color: Cc.theme.bgBorder
+                        Text {
+                            id: heldChip
+                            anchors.centerIn: parent
+                            text: Tr.maybe(parent.modelData)
+                            color: Cc.theme.textSecondary
+                            font.family: Cc.mono
+                            font.pixelSize: 11
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     // ---- the groups ------------------------------------------------------------------
     Repeater {
         model: page.shownGroups
@@ -566,29 +644,11 @@ CcPage {
         CcNote {
             text: "These are not changed here: each belongs to what uses it. A key one of them has is refused above, with its name."
         }
-        Repeater {
-            model: page.svc ? page.svc.reservedRows : []
-            delegate: RowLayout {
-                id: held
-                required property var modelData
-                Layout.fillWidth: true
-                spacing: 12
-                Text {
-                    text: Tr.maybe(held.modelData.keys)
-                    color: Cc.theme.textSecondary
-                    font.family: Cc.mono
-                    font.pixelSize: 11
-                    Layout.preferredWidth: 190
-                    elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
-                }
-                Text {
-                    text: Tr.maybe(held.modelData.what)
-                    color: Cc.theme.textMuted
-                    font.family: Cc.sans
-                    font.pixelSize: 12
-                    Layout.fillWidth: true
-                    wrapMode: Text.WordWrap
-                }
+        // the same rows as the keys above: what it is on the left, its keys as chips on the right
+        CcSection {
+            Repeater {
+                model: page.svc ? page.svc.reservedRows : []
+                delegate: HeldRow {}
             }
         }
     }
