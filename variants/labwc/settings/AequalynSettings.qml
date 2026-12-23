@@ -19,6 +19,7 @@ import Quickshell
 import Quickshell.Io
 import "../style/BarLooks.js" as BarLooks
 import "../style/Style.js" as Style
+import "../style/ConsoleLook.js" as ConsoleLook
 import "../style/parts/Community.js" as Community
 import "center/LockDesigns.js" as LockDesigns
 import "../plugins/bar/widgets/Widgets.js" as Widgets
@@ -163,7 +164,7 @@ QtObject {
     // One style for every panel ("all"), and, by choice, one of its own per family that
     // changes only those keys: the central quick panel, the bar widgets' panels, the Control
     // Center, the Store, the keybinds, the welcome page and the installer.
-    readonly property var panelFamilies: ["quick", "widgets", "launchers", "notifications", "osd", "power", "dialogs", "cc", "store", "keybinds", "welcome", "installer"]
+    readonly property var panelFamilies: ["quick", "widgets", "launchers", "notifications", "osd", "power", "dialogs", "cc", "store", "keybinds", "welcome", "installer", "console"]
     // what a panel is made of, as the bar and the docks are (style/Style.js): its ends,
     // surface, fill, lines, border, ornaments, shadow... and its corners and opacity. The
     // defaults are the panels as they always were: solid, a subtle border, a soft shadow.
@@ -222,6 +223,24 @@ QtObject {
         c[f] = mine;
         root.panelLookCfg = c;
         root.save();
+    }
+    // ---- the gaming session's console (Control Center -> Gaming console) ---------------------
+    // what its look and its colors follow (style/ConsoleLook.js). The console runs in the
+    // gaming session only; it is set from any desktop, and kept by all of them.
+    property var consoleCfg: ConsoleLook.clean(null)
+    function setConsole(key, value) {
+        const next = Object.assign({}, root.consoleCfg)
+        next[key] = value
+        root.consoleCfg = ConsoleLook.clean(next)
+        root.save()
+    }
+    // everything back as it came, its own look too
+    function resetConsole() {
+        const c = Object.assign({}, root.panelLookCfg || {})
+        delete c.console
+        root.panelLookCfg = c
+        root.consoleCfg = ConsoleLook.clean(null)
+        root.save()
     }
     property var backdropCfg: backdropDefaults
     property var wallpaperCfg: wallpaperDefaults
@@ -736,6 +755,7 @@ QtObject {
             backdrop: root.backdropCfg,
             quickPanel: root.quickPanelCfg,
             panelLook: root.panelLookCfg,
+            console: root.consoleCfg,
             wifi: {
                 allowRestricted: root.wifiAllowRestricted
             },
@@ -1083,6 +1103,7 @@ QtObject {
         root.atelierCfg = root._merge(root.atelierDefaults, d.atelier)
         root.backdropCfg = root._merge(root.backdropDefaults, d.backdrop)
         root.quickPanelCfg = root._merge(root.quickPanelDefaults, d.quickPanel)
+        root.consoleCfg = ConsoleLook.clean(d.console)
         root.panelLookCfg = d.panelLook && typeof d.panelLook === "object" && !Array.isArray(d.panelLook) ? d.panelLook : ({ all: {} })
         // the plugins: worked out whole and set once (every change rebuilds them all)
         {

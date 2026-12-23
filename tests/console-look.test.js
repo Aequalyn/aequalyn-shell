@@ -1,0 +1,68 @@
+// node tests/console-look.test.js -- the gaming console's look and colors: what they follow,
+// always readable, and kept by every desktop that saves the settings.
+const assert = require("assert");
+const fs = require("fs");
+const path = require("path");
+const load = require("./jsload.js");
+const at = (v, f) => path.join(__dirname, "../variants", v, f);
+const C = load(at("hyprland", "style/ConsoleLook.js"));
+let n = 0;
+const ok = (c, msg) => { assert.ok(c, msg); n++; };
+const eq = (a, b, msg) => { assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), b, msg); n++; };
+
+const theme = { bgBase: "#121515", bgSurface: "#1a1f1f", textPrimary: "#dde5e3", textMuted: "#6c7a78",
+                accentPrimary: "#4fc1b0", accentCyan: "#00ffff", accentGreen: "#00ff00", accentOrange: "#ff8800",
+                accentRed: "#ff0000", borderColors: ["#abcdef", "#fedcba"] };
+const own = { bg: "#121515", surface: "#1a1f1f", text: "#dde5e3", muted: "#6c7a78", accent: "#4fc1b0" };
+
+// ---- cleaning
+const d = C.clean(null);
+ok(d.look === "panels" && d.colors === "theme", "it follows the panels and the theme until told otherwise");
+eq(C.clean({ look: "nope", colors: 4, customBg: "red", wallpaper: "x", textSize: 999, logo: "no", extra: 1 }),
+   Object.assign({}, JSON.parse(JSON.stringify(d)), { textSize: 130 }), "anything it may not be is the default");
+eq(C.clean([1]), JSON.parse(JSON.stringify(d)), "a list is no settings");
+eq(C.clean(C.clean({ look: "dock", customBg: "#ABCDEF" })), JSON.parse(JSON.stringify(C.clean({ look: "dock", customBg: "#abcdef" }))), "cleaning twice changes nothing");
+let seen = [], k = "panels";
+for (let i = 0; i < 4; i++) { seen.push(k); k = C.next("look", k); }
+ok(new Set(seen).size === 4 && k === "panels", "a controller goes through every look and back");
+
+// ---- colors
+const cfg = o => C.clean(o);
+const bar = o => Object.assign({ colorMode: "theme", customBg: "#ffffff", customFg: "#111111", accentColor: "#ff00ff" }, o);
+eq(C.colors(cfg({}), theme, bar(), null), own, "the theme's own");
+eq(C.colors(cfg({ colors: "bar" }), theme, bar(), null), own, "a bar in the theme's colors is the theme");
+const white = C.colors(cfg({ colors: "bar" }), theme, bar({ colorMode: "custom" }), null);
+ok(white.bg === "#ffffff" && white.text === "#111111" && white.accent === "#ff00ff", "a bar in colors of its own");
+eq(C.colors(cfg({ colors: "dock" }), theme, bar({ colorMode: "custom" }), null), JSON.parse(JSON.stringify(white)), "no dock: the bar's");
+eq(C.colors(cfg({ colors: "dock" }), theme, bar({ colorMode: "custom" }), { followBar: true }), JSON.parse(JSON.stringify(white)), "a dock that follows the bar: the bar's");
+ok(C.colors(cfg({ colors: "dock" }), theme, bar(), { style: "custom", customBg: "#000022", customFg: "#eeeeff", accentColor: "#33ddff" }).bg === "#000022", "a dock's own");
+ok(C.colors(cfg({ colors: "bar" }), theme, bar({ colorMode: "monochrome" }), null).accent === "#ffffff", "a monochrome bar");
+const bord = C.colors(cfg({ colors: "bar" }), theme, bar({ colorMode: "borders" }), null);
+ok(bord.accent === "#abcdef" && bord.bg === own.bg && bord.surface === own.surface, "the border colors change the accent only");
+ok(C.colors(cfg({}), null, null, null).bg === "#0e1718", "no theme yet: colors all the same");
+for (const [bg, fg] of [["#101010", "#121212"], ["#ffffff", "#fafafa"], ["#777777", "#7a7a7a"], ["#ff0000", "#ee0000"]]) {
+    const c = C.colors(cfg({ colors: "custom", customBg: bg, customFg: fg, accentColor: bg }), theme, null, null);
+    ok(C.contrast(c.bg, c.text) >= 4.5, "text always reads on " + bg);
+    ok(C.contrast(c.bg, c.accent) >= 1.5, "what is chosen always shows on " + bg);
+}
+
+// ---- the look
+ok(C.leader(cfg({ look: "dock" }), null) === "bar" && C.leader(cfg({ look: "dock" }), { followBar: true }) === "bar"
+   && C.leader(cfg({ look: "dock" }), { followBar: false }) === "dock" && C.leader(cfg({ look: "own" }), null) === "own", "who leads");
+ok(C.firstDock("") === null && C.firstDock("{") === null && C.firstDock('{"docks":[]}') === null && C.firstDock('{"docks":[{"radius":4}]}').radius === 4, "the first dock, from any file");
+const look = { ends: "rounded", lines: "none", border: "subtle", borderWidth: 1, radius: 16 };
+const on = C.chosen(look);
+ok(on.border === "accent" && on.lines === "solid" && look.lines === "none", "the one chosen stands out, on a copy");
+ok(C.cover(look, own).line === 0 && C.cover(Object.assign({}, look, { lines: "solid" }), own).line === 1, "a cover's border, as the look has it");
+ok(C.cover(Object.assign({}, look, { ends: "square" }), own).radius === 0 && C.cover(Object.assign({}, look, { radius: 90 }), own).radius === 28, "a cover's corners");
+ok(C.themed(theme, own).bgBase === own.surface && C.themed(null, own).borderColors.length === 0, "the painter's theme");
+
+// ---- every desktop keeps it
+const lib = fs.readFileSync(at("hyprland", "style/ConsoleLook.js"), "utf8");
+for (const v of ["hyprland", "niri", "labwc"]) {
+    ok(fs.readFileSync(at(v, "style/ConsoleLook.js"), "utf8") === lib, v + ": the same library");
+    const s = fs.readFileSync(at(v, "settings/AequalynSettings.qml"), "utf8");
+    ok(s.includes("console: root.consoleCfg,") && s.includes("root.consoleCfg = ConsoleLook.clean(d.console)"), v + ": saved and read back");
+    ok(/panelFamilies: \[[^\]]*"console"\]/.test(s), v + ": a panel look of its own");
+}
+console.log("console look: " + n + " checks passed");
