@@ -1029,7 +1029,11 @@ Scope {
     // How many cards stand side by side: five on a wide window, fewer where five would be too
     // narrow for their own buttons (a small screen, or a large desktop scale).
     property real cardRoom: 1055
-    readonly property int cols: Math.max(1, Math.min(5, Math.floor((root.cardRoom + 10) / 190)))
+    readonly property int cols: Math.max(1, Math.min(5, Math.floor((root.cardRoom + 8) / 200)))
+    // cards grow with the window, and their picture keeps a wide 2:1 frame
+    readonly property real cardWidth: Math.max(120, (root.cardRoom - (root.cols - 1) * 8) / root.cols)
+    readonly property int previewHeight: Math.round(Math.max(72, (root.cardWidth - 16) * 0.5))
+    readonly property int cardHeight: 136 + root.previewHeight
     readonly property int cardRows: Math.ceil(15 / root.cols)
     // the plugin grids hold fifteen tiles per page
     function pluginAt(count, page) {
@@ -2741,7 +2745,7 @@ Scope {
             return pv.remote ? pv.preview : ("file://" + pv.preview);
         }
         Layout.fillWidth: true
-        Layout.preferredHeight: 72
+        Layout.preferredHeight: root.previewHeight
         radius: 8
         color: root.theme.bgSurface
         border.width: 1
@@ -2778,11 +2782,11 @@ Scope {
         readonly property var info: card.here ? root.pluginInfoOf(card.modelData, card.builtIn)
             : ({ icon: card.modelData.icon, about: card.modelData.about })
         readonly property bool on: (AequalynSettings.enabledPlugins || []).indexOf(card.modelData.id) >= 0
-        height: 208
+        height: root.cardHeight
         Layout.fillWidth: true
         Layout.preferredWidth: 180
         Layout.minimumWidth: 120
-        Layout.preferredHeight: 208
+        Layout.preferredHeight: root.cardHeight
         radius: 6
         color: root.theme.bgBase
         border.width: 1
@@ -2919,7 +2923,7 @@ Scope {
                     id: pluginRow
                     required property var modelData
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 216
+                    Layout.preferredHeight: root.cardHeight + 8
                     spacing: 8
                     Repeater {
                         model: pluginRow.modelData
@@ -2932,7 +2936,7 @@ Scope {
                         delegate: Item {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 180
-                            Layout.preferredHeight: 208
+                            Layout.preferredHeight: root.cardHeight
                         }
                     }
                 }
@@ -2990,11 +2994,11 @@ Scope {
             if (gcard.kind === "look") return "Wear all";
             return "Open";
         }
-        height: 208
+        height: root.cardHeight
         Layout.fillWidth: true
         Layout.preferredWidth: 180
         Layout.minimumWidth: 120
-        Layout.preferredHeight: 208
+        Layout.preferredHeight: root.cardHeight
         radius: 6
         color: root.theme.bgBase
         border.width: 1
@@ -3129,7 +3133,7 @@ Scope {
                     id: getRow
                     required property var modelData
                     Layout.fillWidth: true
-                    Layout.preferredHeight: 216
+                    Layout.preferredHeight: root.cardHeight + 8
                     spacing: 8
                     Repeater {
                         model: getRow.modelData
@@ -3143,7 +3147,7 @@ Scope {
                         delegate: Item {
                             Layout.fillWidth: true
                             Layout.preferredWidth: 180
-                            Layout.preferredHeight: 208
+                            Layout.preferredHeight: root.cardHeight
                         }
                     }
                 }
@@ -3241,8 +3245,9 @@ Scope {
         Rectangle {
             id: card
             anchors.centerIn: parent
-            width: Math.min(1320, parent.width * 0.9)
-            height: Math.min(900, parent.height * 0.9)
+            // a share of the screen, not fixed pixels, so it looks the same at any desktop scale
+            width: Math.min(parent.width * 0.92, parent.height * 0.9 * 1.6)
+            height: parent.height * 0.9
             // its look (Atelier -> Panels): the "store" family, or what all panels share
             readonly property var panelLook: AequalynSettings.panelStyle("store")
             radius: panelLook.radius
