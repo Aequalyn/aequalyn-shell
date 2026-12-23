@@ -10,7 +10,8 @@ import "root:/plugins/kit"
 ColumnLayout {
     id: ps
     property string plugin: ""
-    spacing: 14
+    readonly property bool ccBody: true
+    spacing: 24
     Layout.fillWidth: true
 
     readonly property bool on: AequalynSettings.enabledPlugins.indexOf(plugin) >= 0

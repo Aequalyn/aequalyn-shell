@@ -42,6 +42,8 @@ Scope {
     // words in a plain sans, numbers, paths, keys and icons in the shell's mono
     readonly property string sans: Cc.sans
     readonly property string mono: Cc.mono
+    // the sections and settings rows here are the control center's: the same live palette
+    Binding { target: Cc; property: "theme"; value: root.theme }
     property bool open: false
     property string section: "home"
     property string category: ""
@@ -1792,14 +1794,19 @@ Scope {
         property bool primary: false
         property bool danger: false
         signal clicked()
-        implicitHeight: 24
+        readonly property bool ccPart: true
+        // on a card: the small size those are made for (Cc.inCard)
+        property bool small: true
+        Component.onCompleted: btn.small = Cc.inCard(btn)
+        readonly property int edges: small ? 16 : 30
+        implicitHeight: small ? 24 : 36
         // from the words' own width, so a button the layout makes narrower shrinks them instead
         readonly property real iconRoom: btnIcon.visible ? btnIcon.implicitWidth + row.spacing : 0
-        implicitWidth: iconRoom + btnLabel.implicitWidth + 16
+        implicitWidth: iconRoom + btnLabel.implicitWidth + edges
         Layout.minimumWidth: 0
         // a button narrower than its words gives up its edges first, then the words shrink
-        readonly property real pad: Math.max(6, Math.min(16, width - iconRoom - btnLabel.implicitWidth))
-        radius: 6
+        readonly property real pad: Math.max(6, Math.min(edges, width - iconRoom - btnLabel.implicitWidth))
+        radius: small ? 6 : 10
         color: primary ? root.theme.accentPrimary
              : danger && ma.containsMouse ? Cc.alpha(root.theme.accentRed, 0.10)
              : ma.containsMouse ? Cc.alpha(root.theme.textPrimary, 0.12)
@@ -1815,9 +1822,9 @@ Scope {
         Row {
             id: row
             anchors.centerIn: parent
-            spacing: 5
-            Text { id: btnIcon; visible: btn.icon !== ""; text: Tr.maybe(btn.icon); color: btn.ink; font.family: root.mono; font.pixelSize: 12; anchors.verticalCenter: parent.verticalCenter }
-            Text { id: btnLabel; visible: btn.text !== ""; width: Math.min(implicitWidth, Math.max(0, btn.width - btn.pad - btn.iconRoom)); elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); text: Tr.maybe(btn.text); color: btn.ink; opacity: btn.primary ? 1 : 0.85; font.family: root.sans; font.pixelSize: 11; font.weight: btn.primary ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
+            spacing: btn.small ? 5 : 8
+            Text { id: btnIcon; visible: btn.icon !== ""; text: Tr.maybe(btn.icon); color: btn.ink; font.family: root.mono; font.pixelSize: btn.small ? 12 : 15; anchors.verticalCenter: parent.verticalCenter }
+            Text { id: btnLabel; visible: btn.text !== ""; width: Math.min(implicitWidth, Math.max(0, btn.width - btn.pad - btn.iconRoom)); elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8); text: Tr.maybe(btn.text); color: btn.ink; opacity: btn.primary ? 1 : 0.85; font.family: root.sans; font.pixelSize: btn.small ? 11 : 13; font.weight: btn.primary ? Font.DemiBold : Font.Normal; anchors.verticalCenter: parent.verticalCenter }
         }
         MouseArea { id: ma; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: btn.clicked() }
     }
@@ -1828,9 +1835,12 @@ Scope {
         property string placeholder: ""
         signal accepted()
         function forceInput() { input.forceActiveFocus() }
+        readonly property bool ccPart: true
+        property bool small: true
+        Component.onCompleted: fld.small = Cc.inCard(fld)
         Layout.fillWidth: true
-        implicitHeight: 38
-        radius: 8
+        implicitHeight: small ? 38 : 42
+        radius: small ? 8 : 10
         color: input.activeFocus ? root.theme.bgSurface : Cc.alpha(root.theme.textPrimary, 0.05)
         border.width: 1
         border.color: input.activeFocus ? root.theme.accentPrimary : Cc.alpha(root.theme.textPrimary, 0.10)
@@ -1848,7 +1858,7 @@ Scope {
             selectionColor: root.theme.accentPrimary
             selectedTextColor: root.theme.bgBase
             font.family: root.sans
-            font.pixelSize: 13
+            font.pixelSize: fld.small ? 13 : 14
             clip: true
             selectByMouse: true
             onAccepted: fld.accepted()
@@ -1864,57 +1874,9 @@ Scope {
             }
         }
     }
-    // A question and what answers it, as every control center page lays one out: a
-    // short title, an optional hint, then the content in one rounded group.
-    component Box: ColumnLayout {
-        id: box
-        default property alias content: body.data
-        property string title: ""
-        property string hint: ""
-        Layout.fillWidth: true
-        spacing: 6
-        Text {
-            visible: box.title !== ""
-            text: Tr.maybe(box.title).toUpperCase()
-            color: root.theme.textSecondary
-            font.family: root.sans
-            font.pixelSize: 9
-            font.weight: Font.DemiBold
-            font.letterSpacing: 1
-            opacity: 0.45
-            Layout.fillWidth: true
-            Layout.leftMargin: 2
-        }
-        Text {
-            visible: box.hint !== ""
-            text: Tr.maybe(box.hint)
-            color: root.theme.textMuted
-            font.family: root.sans
-            font.pixelSize: 10
-            wrapMode: Text.WordWrap
-            opacity: 0.55
-            Layout.fillWidth: true
-            Layout.leftMargin: 2
-            Layout.topMargin: -4
-        }
-        // the group: the quiet framed group a control center page uses
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.topMargin: 2
-            implicitHeight: body.implicitHeight + 8
-            radius: 6
-            color: Cc.alpha(root.theme.textPrimary, 0.03)
-            border.width: 1
-            border.color: Cc.alpha(root.theme.textPrimary, 0.08)
-            ColumnLayout {
-                id: body
-                x: 4
-                y: 4
-                width: parent.width - 8
-                spacing: 6
-            }
-        }
-    }
+    // A question and what answers it: the control center's own section, so a form has its
+    // topic on the left, and cards have the whole width under theirs.
+    component Box: CcSection {}
     // as wide as its words, and never wider than the room its card has for it
     component Pill: Rectangle {
         property string text: ""
@@ -3587,6 +3549,7 @@ Scope {
                             // laid out again
                             ColumnLayout {
                                 id: pageCol
+                                readonly property bool ccBody: true
                                 property real enter: 1
                                 opacity: 0.35 + 0.65 * enter
                                 transform: Translate { y: (1 - pageCol.enter) * 10 }
@@ -3594,7 +3557,7 @@ Scope {
                                 x: 20; y: 20
                                 width: parent.width - 40
                                 onWidthChanged: if (width > 0) root.cardRoom = width
-                                spacing: 12
+                                spacing: 28
 
                                 // Home
                                 Box {
@@ -3670,8 +3633,8 @@ Scope {
                                             readonly property bool ready: modelData.key === "pacman" || root.backends[modelData.key] === true
                                             Layout.fillWidth: true
                                             spacing: 10
-                                            Text { text: Tr.maybe(modelData.label); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: 13; Layout.preferredWidth: 160 }
-                                            Text { text: Tr.maybe(modelData.tool); color: root.theme.textMuted; font.family: root.mono; font.pixelSize: 11; Layout.fillWidth: true }
+                                            Text { text: Tr.maybe(modelData.label); color: root.theme.textPrimary; font.family: root.sans; font.pixelSize: Cc.nameSize; font.weight: Font.DemiBold; Layout.preferredWidth: 190 }
+                                            Text { text: Tr.maybe(modelData.tool); color: Cc.quiet; font.family: root.mono; font.pixelSize: Cc.hintSize; Layout.fillWidth: true }
                                             Pill { visible: parent.ready; text: "Ready"; tone: root.theme.accentGreen }
                                             Btn {
                                                 visible: !parent.ready
@@ -3684,7 +3647,7 @@ Scope {
                                     Text {
                                         visible: !root.backends.yay && !root.backends.snap
                                         text: Tr.maybe("Snap comes from the AUR: install the AUR first.")
-                                        color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
+                                        color: Cc.quiet; font.family: root.sans; font.pixelSize: Cc.hintSize
                                     }
                                 }
                                 Box {
@@ -3770,7 +3733,7 @@ Scope {
                                                 required property var modelData
                                                 text: modelData.label + "  " + root.appCategoryCount(modelData.key)
                                                 primary: root.appCategory === modelData.key
-                                                implicitHeight: 26
+                                                implicitHeight: 32
                                                 onClicked: {
                                                     root.appCategory = modelData.key;
                                                     root.foundAt = 0;
@@ -3795,7 +3758,7 @@ Scope {
                                                 Layout.minimumWidth: 0
                                                 text: (modelData === "All" || modelData === "Installed" ? Tr.t(modelData) : modelData) + "  " + count + (root.foundErrors[modelData] ? "  ⚠" : "")
                                                 primary: root.foundSource === modelData
-                                                implicitHeight: 26
+                                                implicitHeight: 32
                                                 onClicked: {
                                                     root.installedQuery = modelData === "Installed" ? appSearch.text.trim() : "";
                                                     root.foundSource = modelData;
@@ -3808,7 +3771,7 @@ Scope {
                                     Text {
                                         visible: root.foundSource !== "Installed" && Object.keys(root.foundErrors).length > 0
                                         text: Tr.t("Could not reach: %1. Search again in a moment.", [Object.keys(root.foundErrors).join(", ")])
-                                        color: root.theme.accentOrange; font.family: root.sans; font.pixelSize: 11
+                                        color: root.theme.accentOrange; font.family: root.sans; font.pixelSize: Cc.hintSize
                                     }
                                     BrowseCards {
                                         model: root.foundShown
@@ -3840,7 +3803,7 @@ Scope {
                                         Text {
                                             visible: root.categoryAppCards(modelData.key).length === 0
                                             text: Tr.maybe("No apps in this group yet. Search from the title bar to add more to the list.")
-                                            color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
+                                            color: Cc.quiet; font.family: root.sans; font.pixelSize: Cc.hintSize
                                         }
                                     }
                                 }
@@ -3857,7 +3820,7 @@ Scope {
                                         Btn {
                                             text: "All"
                                             primary: root.webFilter === "all"
-                                            implicitHeight: 26
+                                            implicitHeight: 32
                                             onClicked: root.setWebFilter("all")
                                         }
                                         Repeater {
@@ -3866,7 +3829,7 @@ Scope {
                                                 required property var modelData
                                                 text: modelData.label
                                                 primary: root.webFilter === modelData.id
-                                                implicitHeight: 26
+                                                implicitHeight: 32
                                                 onClicked: root.setWebFilter(modelData.id)
                                             }
                                         }
@@ -3874,7 +3837,7 @@ Scope {
                                             visible: root.webHasUncategorised
                                             text: "Uncategorised"
                                             primary: root.webFilter === "none"
-                                            implicitHeight: 26
+                                            implicitHeight: 32
                                             onClicked: root.setWebFilter("none")
                                         }
                                     }
@@ -4197,7 +4160,7 @@ Scope {
                                         Btn {
                                             text: "Default browser" + (root.webDefaultLabel ? " (" + root.webDefaultLabel + ")" : "")
                                             primary: root.webAddBrowser === ""
-                                            implicitHeight: 26
+                                            implicitHeight: 32
                                             onClicked: root.webAddBrowser = ""
                                         }
                                         Repeater {
@@ -4206,7 +4169,7 @@ Scope {
                                                 required property var modelData
                                                 text: modelData.label
                                                 primary: root.webAddBrowser === modelData.id
-                                                implicitHeight: 26
+                                                implicitHeight: 32
                                                 onClicked: root.webAddBrowser = modelData.id
                                             }
                                         }
@@ -4261,7 +4224,7 @@ Scope {
                                     Text {
                                         visible: root.aiAppResults().length === 0
                                         text: Tr.maybe("No AI apps in the catalogue yet.")
-                                        color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
+                                        color: Cc.quiet; font.family: root.sans; font.pixelSize: Cc.hintSize
                                     }
                                 }
                                 // AI tools: the coding agents, in the same 5x3 card grid
@@ -4335,12 +4298,12 @@ Scope {
                                     Text {
                                         visible: root.aiTools.length === 0 && root.aiError === ""
                                         text: Tr.maybe("Reading the AI tool list…")
-                                        color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11
+                                        color: Cc.quiet; font.family: root.sans; font.pixelSize: Cc.hintSize
                                     }
                                     Text {
                                         visible: root.aiError !== ""
                                         text: Tr.maybe(root.aiError)
-                                        color: root.theme.accentOrange; font.family: root.sans; font.pixelSize: 11
+                                        color: root.theme.accentOrange; font.family: root.sans; font.pixelSize: Cc.hintSize
                                         Layout.fillWidth: true
                                     }
                                 }
@@ -4445,7 +4408,7 @@ Scope {
                                     Text {
                                         visible: root.appimageHandler !== "ours"
                                         text: Tr.maybe("Opening .AppImage files here instead of asking every time: make the Store their default handler below.")
-                                        color: root.theme.textMuted; font.family: root.sans; font.pixelSize: 11; Layout.fillWidth: true
+                                        color: Cc.quiet; font.family: root.sans; font.pixelSize: Cc.hintSize; Layout.fillWidth: true
                                     }
                                 }
                                 Box {
@@ -4618,7 +4581,7 @@ Scope {
                                         visible: !root.busy
                                         text: root.jobCode === 0 ? "Done" : "Close"
                                         primary: root.jobCode === 0
-                                        implicitHeight: 26
+                                        implicitHeight: 32
                                         onClicked: root.jobTitle = ""
                                     }
                                 }
@@ -5372,8 +5335,9 @@ Scope {
                         boundsBehavior: Flickable.StopAtBounds
                         ColumnLayout {
                             id: pluginCol
+                            readonly property bool ccBody: true
                             width: parent.width
-                            spacing: 12
+                            spacing: 28
                             PluginSettings { plugin: root.pluginPage }
                             CcNote {
                                 visible: root.pluginPage !== "" && !root.builtInInfo(root.pluginPage).settings
