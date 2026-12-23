@@ -48,6 +48,7 @@ CcPage {
         }
         StyleEditor {
             Layout.fillWidth: true
+            Layout.leftMargin: 12; Layout.rightMargin: 12; Layout.bottomMargin: 10
             theme: Cc.theme
             look: page.own
             pal: Colors.fromTheme(Cc.theme)

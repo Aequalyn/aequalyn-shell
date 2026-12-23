@@ -35,7 +35,7 @@ const white = C.colors(cfg({ colors: "bar" }), theme, bar({ colorMode: "custom" 
 ok(white.bg === "#ffffff" && white.text === "#111111" && white.accent === "#ff00ff", "a bar in colors of its own");
 eq(C.colors(cfg({ colors: "dock" }), theme, bar({ colorMode: "custom" }), null), JSON.parse(JSON.stringify(white)), "no dock: the bar's");
 eq(C.colors(cfg({ colors: "dock" }), theme, bar({ colorMode: "custom" }), { followBar: true }), JSON.parse(JSON.stringify(white)), "a dock that follows the bar: the bar's");
-ok(C.colors(cfg({ colors: "dock" }), theme, bar(), { style: "custom", customBg: "#000022", customFg: "#eeeeff", accentColor: "#33ddff" }).bg === "#000022", "a dock's own");
+ok(C.colors(cfg({ colors: "dock" }), theme, bar(), { followBar: false, style: "custom", customBg: "#000022", customFg: "#eeeeff", accentColor: "#33ddff" }).bg === "#000022", "a dock's own");
 ok(C.colors(cfg({ colors: "bar" }), theme, bar({ colorMode: "monochrome" }), null).accent === "#ffffff", "a monochrome bar");
 const bord = C.colors(cfg({ colors: "bar" }), theme, bar({ colorMode: "borders" }), null);
 ok(bord.accent === "#abcdef" && bord.bg === own.bg && bord.surface === own.surface, "the border colors change the accent only");
@@ -49,6 +49,7 @@ for (const [bg, fg] of [["#101010", "#121212"], ["#ffffff", "#fafafa"], ["#77777
 // ---- the look
 ok(C.leader(cfg({ look: "dock" }), null) === "bar" && C.leader(cfg({ look: "dock" }), { followBar: true }) === "bar"
    && C.leader(cfg({ look: "dock" }), { followBar: false }) === "dock" && C.leader(cfg({ look: "own" }), null) === "own", "who leads");
+ok(C.leader(cfg({ look: "dock" }), { style: "custom" }) === "bar", "a dock that doesn't say follows the bar, as in the docks themselves");
 ok(C.firstDock("") === null && C.firstDock("{") === null && C.firstDock('{"docks":[]}') === null && C.firstDock('{"docks":[{"radius":4}]}').radius === 4, "the first dock, from any file");
 const look = { ends: "rounded", lines: "none", border: "subtle", borderWidth: 1, radius: 16 };
 const on = C.chosen(look);

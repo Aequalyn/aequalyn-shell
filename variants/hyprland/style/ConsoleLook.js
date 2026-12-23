@@ -70,7 +70,7 @@ function fromTheme(t) {
 // dock: the first dock's ({ followBar, style, ... }), null when there is none: the bar's then
 function colors(cfg, t, bar, dock) {
     var from = cfg.colors, src = null, mode = "theme";
-    if (from === "dock" && (!dock || dock.followBar === true)) from = "bar";
+    if (from === "dock" && (!dock || dock.followBar !== false)) from = "bar";
     if (from === "custom") { src = cfg; mode = "custom"; }
     else if (from === "bar" && bar) { src = bar; mode = bar.colorMode; }
     else if (from === "dock") { src = dock; mode = dock.style; }
@@ -100,7 +100,7 @@ function firstDock(text) {
 }
 // whose look it wears now: "panels", "own", "bar" or "dock" (a dock that follows the bar, or
 // none at all, is the bar)
-function leader(cfg, dock) { return cfg.look === "dock" && (!dock || dock.followBar === true) ? "bar" : cfg.look; }
+function leader(cfg, dock) { return cfg.look === "dock" && (!dock || dock.followBar !== false) ? "bar" : cfg.look; }
 
 // the card chosen: the same look, with the accent around it and a little of it inside
 function chosen(look) {
