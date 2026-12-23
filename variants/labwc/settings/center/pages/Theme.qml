@@ -135,7 +135,7 @@ CcPage {
             : page.current ? Tr.t(page.current.backgrounds.length === 1 ? "%1 is on, with %2 wallpaper." : "%1 is on, with %2 wallpapers.", [page.current.name, page.current.backgrounds.length]) : ""
         GridLayout {
             Layout.fillWidth: true
-            columns: Math.max(2, Math.floor(width / 200))
+            columns: Math.max(2, Math.floor(width / 260))
             columnSpacing: 10
             rowSpacing: 10
             Repeater {
@@ -145,7 +145,7 @@ CcPage {
                     required property var modelData
                     readonly property bool on: !Cc.theme.wallpaperMode && page.current && page.current.id === modelData.id
                     Layout.fillWidth: true
-                    implicitHeight: 150
+                    implicitHeight: shot.height + 54
                     radius: 14
                     color: on ? Cc.alpha(Cc.theme.accentPrimary, 0.14) : (tileArea.containsMouse ? Cc.theme.bgHover : Cc.theme.bgSurface)
                     border.width: 2
@@ -158,10 +158,10 @@ CcPage {
                         id: shot
                         x: 8; y: 8
                         width: parent.width - 16
-                        height: 96
+                        height: Math.round(width * 9 / 16)
                         readonly property string still: AtelierService.still(tile.modelData.preview || tile.modelData.backgrounds[0])
                         source: still ? "file://" + still : ""
-                        sourceSize: Qt.size(400, 240)
+                        sourceSize: Qt.size(640, 360)
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true
                         clip: true

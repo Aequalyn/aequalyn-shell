@@ -160,6 +160,7 @@ CcPage {
     Component.onCompleted: page.refresh()
 
     stageHeight: 120
+    stageGrows: false
     stage: Rectangle {
         anchors.fill: parent
         radius: 14
@@ -179,7 +180,7 @@ CcPage {
         hint: "Click a theme to preview it live for 10 seconds. Hit Apply to make it the login screen."
         GridLayout {
             Layout.fillWidth: true
-            columns: Math.max(2, Math.floor(width / 200))
+            columns: Math.max(2, Math.floor(width / 260))
             columnSpacing: 10
             rowSpacing: 10
             Repeater {
@@ -202,7 +203,7 @@ CcPage {
                         "file:///usr/share/sddm/themes/" + modelData + "/screenshots/hi_IN.png"
                     ]
                     Layout.fillWidth: true
-                    implicitHeight: 180
+                    implicitHeight: shotImg.height + 90
                     radius: 14
                     color: sel ? Cc.alpha(Cc.theme.accentPrimary, 0.18)
                            : (on ? Cc.alpha(Cc.theme.accentPrimary, 0.10) : (tileArea.containsMouse ? Cc.theme.bgHover : Cc.theme.bgSurface))
@@ -213,9 +214,9 @@ CcPage {
                         id: shotImg
                         x: 6; y: 6
                         width: parent.width - 12
-                        height: 90
+                        height: Math.round(width * 9 / 16)
                         source: tile.shotCandidates[tile.shotIdx]
-                        sourceSize: Qt.size(320, 180)
+                        sourceSize: Qt.size(640, 360)
                         fillMode: Image.PreserveAspectCrop
                         asynchronous: true
                         clip: true

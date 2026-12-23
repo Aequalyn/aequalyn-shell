@@ -22,6 +22,7 @@ CcPage {
         { on: AequalynSettings.suspendEnabled, at: AequalynSettings.suspendMinutes, label: "Asleep", tone: "accentOrange" }
     ].filter(x => x.on).sort((a, b) => a.at - b.at)
     stageHeight: 132
+    stageGrows: false
     // drawn with plain items, not a canvas: sharp at any screen scale, and in the theme's
     // colours whenever they change
     stage: Rectangle {

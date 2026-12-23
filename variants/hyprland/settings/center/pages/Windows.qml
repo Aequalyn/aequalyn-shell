@@ -99,7 +99,7 @@ CcPage {
         hint: "How the desktop looks behind this window, the theme and wallpaper pickers, the clipboard, the power menu, the launcher and Screens. Pick one and it plays behind this window; point at one to see it come and go."
         GridLayout {
             Layout.fillWidth: true
-            columns: Math.max(2, Math.floor(width / 190))
+            columns: Math.max(2, Math.floor(width / 260))
             columnSpacing: 10
             rowSpacing: 10
             Repeater {

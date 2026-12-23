@@ -40,6 +40,8 @@ Item {
     property int stageHeight: 0
     // the height the page's body can show without scrolling
     readonly property real bodyRoom: flick.height
+    // false keeps the preview at stageHeight, for one that only holds a line of text
+    property bool stageGrows: true
     property var stageTabs: []
     readonly property bool hasStage: stageHeight > 0 && (stageTabs.length === 0 || stageTabs.indexOf(tab) >= 0)
 
@@ -235,7 +237,9 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.rightMargin: 14
-        height: page.hasStage ? page.stageHeight : 0
+        // the preview grows with the window (its height was set for a page about 600 tall),
+        // and leaves at least half of the page to the settings below it
+        height: !page.hasStage ? 0 : !page.stageGrows ? page.stageHeight : Math.round(Math.min(page.stageHeight * Math.max(1, page.height / 600), Math.max(page.stageHeight, page.height * 0.5)))
         visible: page.hasStage
     }
 
