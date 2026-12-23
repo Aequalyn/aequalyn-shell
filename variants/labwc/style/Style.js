@@ -49,7 +49,8 @@ var settings = {
     pattern:     { options: ["none", "stripes", "dots", "grid"], fallback: "none" },
     depth:       { options: ["flat", "raised", "sunken"], fallback: "flat" },
     lines:       { options: lines.options, fallback: "solid" },
-    border:      { options: ["subtle", "text", "accent", "border"], fallback: "subtle" },
+    border:      { options: ["subtle", "text", "accent", "border", "custom"], fallback: "subtle" },
+    borderColor: { color: true, fallback: "#7fdbca" },   // the border's own color, with border "custom"
     borderWidth: { range: [1, 4], fallback: 1 },
     railSide:    { options: ["windows", "edge", "both"], fallback: "windows" },
     outlineGradient: { bool: true, fallback: true },
@@ -72,6 +73,7 @@ function cleanValue(key, v) {
     var s = settings[key];
     if (!s) return undefined;
     if (s.bool) return v === true || v === "true";
+    if (s.color) return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : s.fallback;
     if (s.range) {
         var n = typeof v === "number" ? v : parseFloat(v);
         return isFinite(n) ? Math.max(s.range[0], Math.min(s.range[1], Math.round(n))) : s.fallback;
@@ -214,6 +216,7 @@ function params(d, pal, w, h, margin, opts) {
         if (d.border === "text") { lineBase = fg; lineAlpha = 0.55; }
         else if (d.border === "subtle") { lineBase = fg; lineAlpha = 0.16; }
         else if (d.border === "border") { lineBase = borders[0]; lineAlpha = 0.85; }
+        else if (d.border === "custom") { lineBase = rgb(d.borderColor); lineAlpha = 0.95; }
     }
     var lineColor = Ln.usesColor !== false ? css(lineBase, lineAlpha) : "";
     var grad = d.outlineGradient === true;

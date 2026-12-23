@@ -165,10 +165,26 @@ ColumnLayout {
         theme: ed.theme; font: ed.font
         label: "Border"
         options: ed.opts("border")
-        labels: ({ subtle: "Subtle", text: "Text", accent: "Accent" })
+        labels: ({ subtle: "Subtle", text: "Text", accent: "Accent", custom: "Custom" })
         value: ed.look.border
         enabled: Style.colorlessLines.indexOf(ed.look.lines) < 0
         onPicked: v => ed.pick("border", v)
+    }
+    // the border's own color: a swatch, or any color typed in
+    Swatches {
+        visible: ed.part === "edge" && ed.look.border === "custom"
+        theme: ed.theme; font: ed.font
+        label: "Border color"
+        colors: [String(ed.theme.accentPrimary), "#ffffff", "#7fdbca", "#82aaff", "#c792ea", "#ff5370", "#f78c6c", "#ffcb6b", "#c3e88d", "#000000"]
+        value: ed.look.borderColor || ""
+        onPicked: v => ed.pick("borderColor", v)
+    }
+    ColorField {
+        visible: ed.part === "edge" && ed.look.border === "custom"
+        theme: ed.theme; font: ed.font
+        label: "Hex"
+        value: ed.look.borderColor || ""
+        onPicked: v => ed.pick("borderColor", v)
     }
     Stepper {
         visible: ed.part === "edge"
