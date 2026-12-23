@@ -31,6 +31,7 @@ Canvas {
     // share of the thickness they are sized by (endCap on a panel)
     readonly property int ornamentReach: Math.ceil(body.endCap * ({ scrolls: 0.66, crown: 0.78, laurels: 1.0, chevrons: 0.46 }[body.look.ornaments] || 0))
     property int endCap: 48      // (a small card asks for less)
+    property bool floating: false   // with the accent's cap the bar and the docks can have
     // the readability guard: a panel holds words, so no surface or glass leaves its fill thinner
     // than 60% of the opacity chosen for it; one with no fill at all (clear) is frosted instead
     readonly property var worn: {
@@ -42,7 +43,7 @@ Canvas {
         if (k < 0.6) l.opacity = (typeof l.opacity === "number" ? l.opacity : 100) * 0.6 / k;
         return l;
     }
-    readonly property string key: JSON.stringify([body.worn, body.pal, width, height, body.vertical])
+    readonly property string key: JSON.stringify([body.worn, body.pal, width, height, body.vertical, body.endCap])
     // the speed guard: painted when what it shows changes, never again just for being shown
     // (a heavy surface on a big panel takes a while to paint)
     property string paintedKey: ""
@@ -53,7 +54,7 @@ Canvas {
         ctx.reset();
         if (width > 2 * body.glow && height > 2 * body.glow)
         {
-            const p = Style.params(body.worn, body.pal, width, height, body.glow, { edge: "bottom" });
+            const p = Style.params(body.worn, body.pal, width, height, body.glow, { edge: "bottom", floating: body.floating });
             p.endCap = body.endCap;   // ends keep their whole height, narrowed to endCap
             p.vertical = body.vertical;
             // how strong each part is (Control Center -> Look -> Panels)

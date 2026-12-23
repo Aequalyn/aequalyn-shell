@@ -81,7 +81,37 @@ for (const id of ["row", "srow", "termFrame", "picker", "prow"]) ok(new RegExp("
 ok(!/font\.pixelSize: \d/.test(view), "every text follows the text size");
 for (const k of ["look: wear.look", "panelTheme: wear.panelTheme", "wallpaperShown: wear.cfg.wallpaper", "textSize: wear.cfg.textSize", "coverSize: wear.cfg.covers"]) ok(host.includes(k), "handed over: " + k);
 ok(wear.includes("docks.json") && wear.includes("watchChanges: true") && wear.includes("KitFollow.barSource"), "the dock's look from its file (the docks are off there), the bar's as it is worn");
-ok(/s\.action === "look" \|\| s\.action === "colors"[\s\S]{0,120}setConsole\(s\.action, ConsoleLook\.next/.test(host), "the controller goes through the looks and the colors");
+ok(/onStepSetting: \(setting, back\) => root\.stepSetting\(setting, back\)/.test(host) && /setConsole\(s\.action, ConsoleLook\.next\(s\.action, wear\.cfg\[s\.action\], back\)\)/.test(host), "the controller goes through the looks and the colors, both ways");
+// ---- a corner's ornament sits where the shape's long edge really starts, whatever its ends
+const P = load(at("hyprland", "style/Paint.js")), T = load(at("hyprland", "style/Trace.js"));
+for (const key of load(at("hyprland", "style/Style.js")).ends.options) for (const dir of ["right", "left", "both"]) {
+    if (["rounded", "square", "capsule"].includes(key)) continue;
+    P.withEndCap(48, () => {
+        const W = 200, H = 260;
+        const pts = T.trace(c => P.outline(c, 0, 0, W, H, 0, key, "", "", dir, "end")).pts.map(p => Array.isArray(p) ? p : [p.x, p.y]);
+        for (const bottom of [false, true]) {
+            const row = pts.filter(p => Math.abs(p[1] - (bottom ? H : 0)) < 0.6).map(p => p[0]);
+            const l = P.cornerIn(key, "L", dir, "end", H, W, 0, bottom), r = P.cornerIn(key, "R", dir, "end", H, W, 0, bottom);
+            ok(row.length > 0 && l >= Math.min(...row) - 1 && W - r <= Math.max(...row) + 1, key + " " + dir + (bottom ? " bottom" : " top") + ": on the edge");
+        }
+    });
+}
+ok(P.cornerIn("arrow", "L", "both", "end", 40, 600, 0, false) === 0, "a bar and a dock keep their ornaments where they were");
+// ---- all the bar and the docks have
+const S = load(at("hyprland", "style/Style.js")), B = load(at("hyprland", "style/BarLooks.js"));
+for (const k of C.parts) {
+    const o = S.settings[k].options;
+    let v = o[0]; const seen = [];
+    for (let i = 0; i < o.length; i++) { seen.push(v); v = C.nextPart(k, v, false); }
+    ok(v === o[0] && new Set(seen).size === o.length, "every " + k + " is reached in the console: " + o.length);
+    ok(C.nextPart(k, o[0], true) === o[o.length - 1], k + ": and back");
+    ok(o.every(x => C.partName(k, x) !== x), k + ": each by its name");
+    ok(host.includes('part: "' + k + '"'), k + ": on the console's settings");
+}
+const worn = C.withExtras({ ends: "leaf" }, { barTint: 18, paletteUse: "fill", outlineGradientDir: "across", shadowDir: "windows", accentCap: "both", bracket: 12 });
+ok(worn.ends === "leaf" && worn.barTint === 18 && worn.paletteUse === "fill" && worn.outlineGradientDir === "across" && worn.shadowDir === "windows" && worn.accentCap === "both" && worn.bracket === 12, "all the bar has on top of a panel's look");
+ok(C.withExtras({}, null).barTint === 0 && C.withExtras({}, null).accentCap === "none", "none of it when there is none");
+ok(C.extras.every(k => B.clean({})[k] !== undefined) && /whole\(KitFollow\.barSource\.style\)/.test(wear), "the bar's comes whole");
 const opts = k => JSON.stringify([...C.settings[k].options].sort());
 for (const [k, names] of [["look", "lookNames"], ["colors", "colorNames"]])
     ok(JSON.stringify([...new RegExp(names + ": \\(\\{([^}]*)\\}").exec(view)[1].matchAll(/(\w+): "/g)].map(m => m[1]).sort()) === opts(k), "every " + k + " has its name there");

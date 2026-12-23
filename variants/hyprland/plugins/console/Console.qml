@@ -258,6 +258,11 @@ Scope {
         // what the console wears: A goes to the next one, and it shows at once
         { icon: "\u{F05FD}", name: "Console look",   about: "", action: "look" },
         { icon: "\u{F0E0C}", name: "Console colors", about: "", action: "colors" },
+        { icon: "\u{F0831}", name: "Shape",     about: "", action: "part", part: "ends" },
+        { icon: "\u{F0328}", name: "Surface",   about: "", action: "part", part: "surface" },
+        { icon: "\u{F0266}", name: "Fill",      about: "", action: "part", part: "fill" },
+        { icon: "\u{F11C3}", name: "Lines",     about: "", action: "part", part: "lines" },
+        { icon: "\u{F0E53}", name: "Ornaments", about: "", action: "part", part: "ornaments" },
         { icon: "\u{F0297}", name: "More of the console's look", about: "Covers, text size, wallpaper, a look of its own", run: ["qs", "ipc", "call", "aequalyn", "page", "gaming"] },
         { icon: "\u{F00AF}", name: "Bluetooth",      about: "Controllers, headsets, speakers",  run: ["qs", "ipc", "call", "aequalyn", "page", "bluetooth"] },
         { icon: "\u{F05A9}", name: "Wi-Fi",          about: "Networks",                         run: ["qs", "ipc", "call", "aequalyn", "page", "wifi"] },
@@ -559,6 +564,14 @@ Scope {
     // never end the session.
     property string confirming: ""
     Timer { id: confirmTimer; interval: 4000; onTriggered: root.confirming = "" }
+    // the console's look, one choice on or back; false: not a setting of it
+    function stepSetting(s, back) {
+        if (!s) return false
+        if (s.action === "part") { wear.pick(s.part, back); return true }
+        if (s.action !== "look" && s.action !== "colors") return false
+        AequalynSettings.setConsole(s.action, ConsoleLook.next(s.action, wear.cfg[s.action], back))
+        return true
+    }
     function openSetting(s) {
         if (s.confirm && root.confirming !== s.name) {
             root.confirming = s.name
@@ -571,10 +584,7 @@ Scope {
         if (s.action === "screen") { root.nextScreen(); return }
         if (s.action === "mirror") { root.toggleMirror(); return }
         if (s.action === "split") { root.toggleSplit(); return }
-        if (s.action === "look" || s.action === "colors") {
-            AequalynSettings.setConsole(s.action, ConsoleLook.next(s.action, wear.cfg[s.action]))
-            return
-        }
+        if (root.stepSetting(s, false)) return
         // A window (the terminal): in the right part of this tab, over the console
         if (s.window) { root.openBeside(s); return }
         // What it opens comes over the console, which stays mapped underneath: every one of
@@ -769,6 +779,7 @@ Scope {
             wallpaperShown: wear.cfg.wallpaper
             textSize: wear.cfg.textSize
             coverSize: wear.cfg.covers
+            framed: wear.cfg.cards === "framed"
             showLogo: wear.cfg.logo
             showBattery: wear.cfg.battery
             showHints: wear.cfg.hints
@@ -778,6 +789,7 @@ Scope {
             onShowOpenApp: (app) => root.showApp(app)
             onCloseOpenApp: (app) => root.closeApp(app)
             onOpenSetting: (setting) => root.openSetting(setting)
+            onStepSetting: (setting, back) => root.stepSetting(setting, back)
             onOpenApp: (app) => root.openApp(app)
             onToggleApp: (id) => root.toggleApp(id)
             onRemoveApp: (id) => root.removeApp(id)

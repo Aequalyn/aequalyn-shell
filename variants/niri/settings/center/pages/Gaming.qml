@@ -10,6 +10,7 @@ import ".."
 import "root:/i18n"
 import "root:/plugins/atelier"
 import "root:/style/Colors.js" as Colors
+import "root:/style/ConsoleLook.js" as ConsoleLook
 
 CcPage {
     id: page
@@ -17,7 +18,7 @@ CcPage {
     sub: "How the Aequalyn Gaming session looks: like the rest of your desktop, or its own way."
 
     readonly property var cfg: AequalynSettings.consoleCfg
-    readonly property var own: AequalynSettings.panelStyle("console")
+    readonly property var own: ConsoleLook.withExtras(AequalynSettings.panelStyle("console"), (AequalynSettings.panelLookCfg || {}).console)
     function set(key, value) { AequalynSettings.setConsole(key, value) }
 
     CcSection {
@@ -46,6 +47,31 @@ CcPage {
             value: page.own.opacity
             onCommitted: v => AequalynSettings.setPanelLook("console", "opacity", v)
         }
+        CcSlider {
+            title: "Surface opacity"
+            from: 0; to: 100; step: 5; unit: "%"
+            value: page.own.surfaceOpacity
+            onCommitted: v => AequalynSettings.setPanelLook("console", "surfaceOpacity", v)
+        }
+        CcSlider {
+            title: "Lines and border opacity"
+            from: 0; to: 100; step: 5; unit: "%"
+            value: page.own.linesOpacity
+            onCommitted: v => AequalynSettings.setPanelLook("console", "linesOpacity", v)
+        }
+        CcSlider {
+            title: "Ornament opacity"
+            from: 0; to: 100; step: 5; unit: "%"
+            value: page.own.ornamentOpacity
+            onCommitted: v => AequalynSettings.setPanelLook("console", "ornamentOpacity", v)
+        }
+        CcSlider {
+            title: "Tint"
+            sub: "How much of the accent is in the fill."
+            from: 0; to: 40; step: 2; unit: "%"
+            value: page.own.barTint
+            onCommitted: v => AequalynSettings.setPanelLook("console", "barTint", v)
+        }
         StyleEditor {
             Layout.fillWidth: true
             Layout.leftMargin: 12; Layout.rightMargin: 12; Layout.bottomMargin: 10
@@ -53,6 +79,36 @@ CcPage {
             look: page.own
             pal: Colors.fromTheme(Cc.theme)
             onChanged: changes => { for (const k in changes) AequalynSettings.setPanelLook("console", k, changes[k]); }
+        }
+    }
+
+    CcSection {
+        visible: page.cfg.look === "own" && page.own.ornaments === "brackets"
+        title: "Bracket"
+        CcSlider {
+            title: "Bracket"
+            from: 3; to: 16; step: 1; unit: " px"
+            value: page.own.bracket
+            onCommitted: v => AequalynSettings.setPanelLook("console", "bracket", v)
+        }
+    }
+    // what the bar and the docks have on top of a panel's look
+    Repeater {
+        model: page.cfg.look === "own" ? [
+            { key: "paletteUse", title: "Palette", options: [{ key: "accent", label: "On the outlines" }, { key: "fill", label: "In the fill" }] },
+            { key: "outlineGradientDir", title: "Line fade", options: [{ key: "along", label: "Along" }, { key: "diagonal", label: "Diagonal" }, { key: "across", label: "Across" }] },
+            { key: "shadowDir", title: "Shadow", options: [{ key: "around", label: "All around" }, { key: "windows", label: "Upwards" }] },
+            { key: "accentCap", title: "End cap", options: [{ key: "none", label: "None" }, { key: "start", label: "Start" }, { key: "end", label: "End" }, { key: "both", label: "Both" }] }
+        ] : []
+        delegate: CcSection {
+            id: extra
+            required property var modelData
+            title: extra.modelData.title
+            CcChoice {
+                options: extra.modelData.options
+                current: page.own[extra.modelData.key]
+                onChosen: k => AequalynSettings.setPanelLook("console", extra.modelData.key, k)
+            }
         }
     }
 
@@ -129,6 +185,11 @@ CcPage {
             options: [{ key: "small", label: "Small" }, { key: "medium", label: "Medium" }, { key: "large", label: "Large" }]
             current: page.cfg.covers
             onChosen: k => page.set("covers", k)
+        }
+        CcChoice {
+            options: [{ key: "framed", label: "Inside the card" }, { key: "full", label: "Over the whole card" }]
+            current: page.cfg.cards
+            onChosen: k => page.set("cards", k)
         }
     }
 

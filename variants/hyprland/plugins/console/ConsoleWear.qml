@@ -25,11 +25,23 @@ Scope {
         onLoadFailed: wear.dock = null
     }
 
+    // the bar's or a dock's, with all they have that a panel does not
+    function whole(style) { return ConsoleLook.withExtras(AequalynSettings.cleanPanelLook(style), style) }
+    // one part of the look picked in the console: its own from then on. A look of its own never
+    // made starts as what it wears now, so only that part changes; one made before is kept
+    function pick(key, back) {
+        const cfg = Object.assign({ all: {} }, AequalynSettings.panelLookCfg || {})
+        const mine = cfg.console && Object.keys(cfg.console).length > 0 ? cfg.console : wear.look
+        cfg.console = Object.assign({}, mine, { [key]: ConsoleLook.nextPart(key, wear.look[key], back) })
+        AequalynSettings.panelLookCfg = cfg
+        AequalynSettings.setConsole("look", "own")
+    }
     readonly property var look: {
         const who = ConsoleLook.leader(wear.cfg, wear.dock)
-        if (who === "bar") return AequalynSettings.cleanPanelLook(KitFollow.barSource.style)
-        if (who === "dock") return AequalynSettings.cleanPanelLook(Follow.source(wear.dock, wear.dock.edge, wear.dock.style).style)
-        return AequalynSettings.panelStyle(who === "own" ? "console" : null)
+        if (who === "bar") return wear.whole(KitFollow.barSource.style)
+        if (who === "dock") return wear.whole(Follow.source(wear.dock, wear.dock.edge, wear.dock.style).style)
+        if (who === "own") return ConsoleLook.withExtras(AequalynSettings.panelStyle("console"), (AequalynSettings.panelLookCfg || {}).console)
+        return AequalynSettings.panelStyle(null)
     }
     // each color read here, so a theme change is seen at once
     readonly property var plain: wear.theme ? ({

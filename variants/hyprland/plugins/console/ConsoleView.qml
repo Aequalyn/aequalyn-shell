@@ -66,7 +66,7 @@ FocusScope {
     property string colorsFrom: "theme"
     readonly property var lookNames: ({ panels: "Like the panels", bar: "Like the bar", dock: "Like the first dock", own: "Its own" })
     readonly property var colorNames: ({ theme: "The theme's", bar: "The bar's", dock: "The first dock's", custom: "Your own" })
-    function nextHint(name) { return Tr.t("%1: %2 for the next one", [Tr.t(name), view.pad ? view.btn("select") : "Enter"]) }
+    function nextHint(name) { return Tr.t("%1  ·  left and right to change it", [Tr.maybe(name)]) }
     property var panelTheme: null       // the theme with the console's colors in it, for PanelBody
     property int wallpaperShown: 40     // 0 to 100
     property int textSize: 100
@@ -87,6 +87,7 @@ FocusScope {
             id: body
             anchors.fill: parent
             anchors.margins: -body.glow
+            floating: true
             look: card.current ? view.chosenLook : view.look
             theme: view.panelTheme
         }
@@ -95,17 +96,25 @@ FocusScope {
     // painted once, here, out of sight, and shown by each of them: a big library costs no more.
     readonly property int cellW: Math.floor(grid.width / Math.max(3, Math.floor(grid.width / view.coverWidth)))
     readonly property int tileW: Math.max(1, view.cellW - 24)
-    readonly property int tileH: Math.floor(view.tileW * 1.5)
+    // framed: the picture lies inside the card, and its name under it, on the card
+    property bool framed: true
+    readonly property int inset: view.framed ? Math.max(8, Math.round(view.tileW * 0.06)) : 0
+    readonly property int picH: Math.floor((view.tileW - 2 * view.inset) * 1.5)
+    readonly property int tileH: view.framed ? view.inset + view.picH + view.px(42) : view.picH
+    readonly property int cellH: view.tileH + (view.framed ? 24 : 12 + view.px(40))
     component Painted: Item {
         id: painted
         property alias look: paint.look
+        readonly property int reach: paint.reach
+        property int inset: 0
         readonly property int glow: 12
         width: view.tileW + 2 * glow
         height: view.tileH + 2 * glow
         PanelBody {
             id: paint
             anchors.fill: parent
-            anchors.margins: painted.glow - paint.glow
+            anchors.margins: painted.glow - paint.glow + painted.inset
+            floating: true
             theme: view.panelTheme
             endCap: Math.round(view.tileW * 0.16)
         }
@@ -116,7 +125,7 @@ FocusScope {
         Painted { id: tileBodyOn; look: view.chosenLook }
         Painted { id: tileFrame; look: ConsoleLook.frame(view.look) }
         Painted { id: tileFrameOn; look: ConsoleLook.frame(view.chosenLook) }
-        Painted { id: tileShape; look: ConsoleLook.shape(view.look); layer.enabled: true }
+        Painted { id: tileShape; look: ConsoleLook.shape(view.look); inset: view.inset; layer.enabled: true }
     }
     // a tile in the look: what it holds is between its body and its lines, and `art` is cut to
     // its shape
@@ -124,6 +133,7 @@ FocusScope {
         id: tileRoot
         property bool current: false
         property string art: ""
+        property string name: ""
         default property alias content: inner.data
         width: view.tileW
         height: view.tileH
@@ -137,15 +147,29 @@ FocusScope {
             layer.enabled: visible
             layer.effect: MultiEffect { maskEnabled: true; maskSource: tileShape; maskThresholdMin: 0.5; maskSpreadAtMin: 1 }
             Image {
-                anchors.fill: parent
-                anchors.margins: 12
+                x: 12 + view.inset; y: 12 + view.inset
+                width: view.tileW - 2 * view.inset; height: view.picH
                 source: tileRoot.art
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
             }
         }
-        Item { id: inner; anchors.fill: parent }
+        Item { id: inner; x: view.inset; y: view.inset; width: view.tileW - 2 * view.inset; height: view.picH }
         ShaderEffectSource { anchors.fill: parent; anchors.margins: -12; sourceItem: tileRoot.current ? tileFrameOn : tileFrame }
+        Text {   // on the card, between its ends; under it when the picture has all of it
+            x: view.framed ? Math.max(10, tileBody.reach) : 0
+            y: view.framed ? view.inset + view.picH : view.tileH + 8
+            width: parent.width - 2 * x
+            height: view.px(view.framed ? 42 : 24)
+            verticalAlignment: Text.AlignVCenter
+            horizontalAlignment: Text.AlignHCenter
+            text: Tr.maybe(tileRoot.name)
+            color: tileRoot.current || view.framed ? view.c_text : view.c_muted
+            font.family: view.font
+            font.pixelSize: view.px(15)
+            font.weight: tileRoot.current ? Font.DemiBold : Font.Normal
+            elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
+        }
     }
 
     readonly property int playing: Object.keys(view.slots).length
@@ -171,6 +195,7 @@ FocusScope {
     signal showOpenApp(var app)
     signal closeOpenApp(var app)
     signal openSetting(var setting)
+    signal stepSetting(var setting, bool back)   // left and right on one with choices
     signal openApp(var app)
     signal toggleApp(string id)
     signal removeApp(string id)
@@ -355,7 +380,7 @@ FocusScope {
                 clip: true
                 model: view.covers
                 cellWidth: view.cellW
-                cellHeight: view.tileH + 12 + view.px(40)
+                cellHeight: view.cellH
                 highlightMoveDuration: 120
                 Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
                 Keys.onReturnPressed: view.play(view.covers[currentIndex])
@@ -371,6 +396,7 @@ FocusScope {
                         id: cover
                         x: 12; y: 12
                         current: tile.current
+                        name: tile.modelData.name || ""
                         art: tile.modelData.art ? "file://" + tile.modelData.art : ""
                         Image {
                             id: coverIcon
@@ -393,16 +419,6 @@ FocusScope {
                             horizontalAlignment: Text.AlignHCenter
                             verticalAlignment: Text.AlignVCenter
                         }
-                    }
-                    Text {
-                        anchors { left: cover.left; right: cover.right; top: cover.bottom; topMargin: 10 }
-                        text: Tr.maybe(tile.modelData.name)
-                        color: tile.current ? view.c_text : view.c_muted
-                        font.family: view.font
-                        font.pixelSize: view.px(15)
-                        font.weight: tile.current ? Font.DemiBold : Font.Normal
-                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
-                        horizontalAlignment: Text.AlignHCenter
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -435,7 +451,7 @@ FocusScope {
                 model: view.appTiles
                 // the same cards as the games' and the launchers'
                 cellWidth: view.cellW
-                cellHeight: view.tileH + 12 + view.px(40)
+                cellHeight: view.cellH
                 highlightMoveDuration: 120
                 function activate(i) {
                     const a = view.appTiles[i]
@@ -462,6 +478,7 @@ FocusScope {
                         id: abox
                         x: 12; y: 12
                         current: atile.current
+                        name: atile.modelData.name || ""
                         Image {
                             id: appIcon
                             anchors.centerIn: parent
@@ -481,16 +498,6 @@ FocusScope {
                             font.pixelSize: abox.width * 0.35
                             font.weight: Font.Light
                         }
-                    }
-                    Text {
-                        anchors { left: abox.left; right: abox.right; top: abox.bottom; topMargin: 10 }
-                        text: Tr.maybe(atile.modelData.name)
-                        color: atile.current ? view.c_text : view.c_muted
-                        font.family: view.font
-                        font.pixelSize: view.px(15)
-                        font.weight: atile.current ? Font.DemiBold : Font.Normal
-                        elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
-                        horizontalAlignment: Text.AlignHCenter
                     }
                     MouseArea {
                         anchors.fill: parent
@@ -668,6 +675,8 @@ FocusScope {
                 Keys.onPressed: (e) => { view.keyed(); e.accepted = false }
                 Keys.onReturnPressed: view.openSetting(view.settings[currentIndex])
                 Keys.onEnterPressed: view.openSetting(view.settings[currentIndex])
+                Keys.onLeftPressed: view.stepSetting(view.settings[currentIndex], true)
+                Keys.onRightPressed: view.stepSetting(view.settings[currentIndex], false)
                 delegate: Card {
                     id: srow
                     required property int index
@@ -692,6 +701,7 @@ FocusScope {
                                        : srow.modelData.action === "split" ? (view.split ? "On: the games here, the apps on the other screen (two screens)"
                                                                                          : "Off: the apps show where the games do")
                                        : srow.modelData.action === "look" ? view.nextHint(view.lookNames[view.follows] || "")
+                                       : srow.modelData.action === "part" ? view.nextHint(ConsoleLook.partName(srow.modelData.part, view.look[srow.modelData.part]))
                                        : srow.modelData.action === "colors" ? view.nextHint(view.colorNames[view.colorsFrom] || "")
                                        : (srow.modelData.about || "")
                                    visible: about !== ""; text: Tr.maybe(about); color: view.c_muted

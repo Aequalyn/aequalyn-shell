@@ -505,14 +505,17 @@ seconds."* In **N** the subtitle says niri; in **L** labwc. Actions call `aequal
 (`settings.json` → `console`); the console shows it live, or the next time it starts.*
 
 - **Look**: whose shape, surface, lines, ornaments and shadow its cards wear: the games', launchers' and apps' tiles (a cover is cut to the same shape), the rows of Playing and Settings, and the app picker. **Like the panels** (default), **Like the bar**, **Like the first dock** (a dock that follows the bar, or no dock, is the bar) or **Its own**.
+- **Shape, Surface, Fill, Lines, Ornaments**: every one the bar and the docks have, also in the console's own Settings with the controller (left and right to change it). Picking one gives the console a look of its own, which starts from what it wears.
+- A look of its own also has what the bar and the docks have on top: tint, palette, line fade, where the shadow falls, end cap, bracket size, and the opacity of the surface, lines and ornaments. Following the bar or a dock brings those along.
 - **A look of its own** (when picked): corners 0–32 px, opacity 40–100%, and the same style editor as the panels. It starts from the look all panels share; only what you change is the console's (`panelLook` → `console`).
 - **Colors**: **The theme's** (default), **The bar's**, **The first dock's**, or **Your own** background, text and accent (`#rrggbb`). A text too close to its background becomes black or white, so it stays readable.
 - **On its screen**: wallpaper behind the console 0–100% (40), text size 80–130% (100), Aequalyn's mark, battery, and the line that says what the buttons do.
-- **Game covers**: small, medium (default) or large.
+- **Game covers**: small, medium (default) or large; the picture inside the card, with the surface and ornaments around it and the name on it (default), or over the whole card.
 - **Back to how it came**: follows the panels and the theme again.
 
 With a controller: the console's Settings tab has **Console look** and **Console colors** (A
-goes to the next one, and it shows at once) and **More of the console's look**, which opens this page.
+or right goes to the next one, left to the one before, and it shows at once), every shape, surface,
+fill, line and ornament the same way, and **More of the console's look**, which opens this page.
 
 ## Desktop
 

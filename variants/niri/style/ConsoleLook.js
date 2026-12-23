@@ -1,5 +1,7 @@
 .pragma library
 .import "Colors.js" as Colors
+.import "Style.js" as Style
+.import "BarLooks.js" as BarLooks
 
 // The gaming session's console: what its look and its colors follow, and what is its own.
 // settings.json -> "console", the same in every desktop, so it can be set from any of them.
@@ -14,6 +16,8 @@ var settings = {
     customFg:    { hex: true, fallback: "#e0e0e0" },
     accentColor: { hex: true, fallback: "#ff6a1f" },
     covers:      { options: ["small", "medium", "large"], fallback: "medium" },
+    // a game's picture inside its card, with the card's surface around it, or over all of it
+    cards:       { options: ["framed", "full"], fallback: "framed" },
     wallpaper:   { range: [0, 100], fallback: 40 },     // how much of the wallpaper shows
     textSize:    { range: [80, 130], fallback: 100 },
     logo:        { bool: true, fallback: true },
@@ -34,9 +38,26 @@ function clean(saved) {
 }
 
 // the choice after this one, round and round: a controller's way through them
-function next(key, now) {
-    var o = settings[key].options;
-    return o[(o.indexOf(now) + 1) % o.length];
+function next(key, now, back) { return after(settings[key].options, now, back); }
+function after(o, now, back) { return o[(o.indexOf(now) + (back ? o.length - 1 : 1)) % o.length]; }
+
+// the parts of a look picked in the console itself, each from all the bar and the docks have
+var parts = ["ends", "surface", "fill", "lines", "ornaments"];
+var fillNames = { solid: "Solid", gradient: "Gradient", glass: "Glass" };
+function nextPart(key, now, back) { return after(Style.settings[key].options, now, back); }
+function partName(key, value) {
+    var from = { ends: Style.ends, surface: Style.surfaces, lines: Style.lines, ornaments: Style.ornaments }[key];
+    return (from ? from.labels[value] : fillNames[value]) || value;
+}
+
+// What the bar and the docks have on top of a panel's look, checked: the tint of the accent,
+// where the palette goes, which way the line fades, where the shadow falls, the accent's cap
+var extras = ["barTint", "paletteUse", "outlineGradientDir", "shadowDir", "accentCap", "bracket"];
+function withExtras(look, raw) {
+    var out = {}, from = BarLooks.clean(raw || {});
+    for (var k in look) out[k] = look[k];
+    for (var i = 0; i < extras.length; i++) out[extras[i]] = from[extras[i]];
+    return out;
 }
 
 // ---- colors ------------------------------------------------------------------------------
