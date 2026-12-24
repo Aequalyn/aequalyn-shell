@@ -42,4 +42,17 @@ eq(F.above("/home/pat/a", "/home/pat", -2), [], "no room");
 
 ok(F.colorAt("Music", 5) === F.colorAt("Music", 5) && F.colorAt("Muzică", 5) < 5 && F.colorAt("x", 0) === 0, "a folder keeps its color");
 ok(F.corner(null) === 10 && F.corner({ ends: "square" }) === 0 && F.corner({ ends: "rounded", radius: 20 }) === 20, "corners");
+// ---- the sidebar's order
+const id = x => x;
+eq(F.ordered(["a", "b", "c"], ["c", "a"], id), ["c", "a", "b"], "one the order does not know goes after");
+eq(F.ordered(["a", "b"], undefined, id), ["a", "b"], "none saved"); eq(F.ordered(["a", "b"], "ba", id), ["a", "b"], "not a list");
+eq(F.ordered(["a", "b"], { 0: "b", length: 1 }, id), ["b", "a"], "a list as QML reads it back");
+eq(F.remember({ 0: "x", 1: "a", length: 2 }, ["a"]), ["x", "a"], "and remembered");
+eq(F.moved(["a", "b", "c"], 0, 2), ["b", "c", "a"], "down"); eq(F.moved(["a", "b", "c"], 2, 0), ["c", "a", "b"], "up");
+eq(F.moved(["a"], 0, 4), ["a"], "nowhere");
+eq(F.remember(["a", "usb", "b"], ["b", "a"]), ["b", "a", "usb"], "a drive away keeps the one it followed");
+eq(F.remember(["usb", "a"], ["a"]), ["usb", "a"], "or its place on top"); eq(F.remember(undefined, ["a"]), ["a"], "the first order");
+const x = { u: 1 }, y = { u: 2 }, h = { u: 3 };
+eq(F.refill([x, h, y], [y, x]), [y, h, x], "a bookmark with no row stays where it was");
+
 console.log("files look: " + n + " checks passed");

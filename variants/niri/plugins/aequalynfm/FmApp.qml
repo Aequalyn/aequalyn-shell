@@ -1183,6 +1183,9 @@ Scope {
             property var pinnedTabs: []
             // a colour id by bookmark uri; gtk's bookmarks file has nowhere for one
             property var bookmarkColours: ({})
+            // the sidebar as it was dragged: keys by section, and the sections themselves;
+            // the bookmarks' own order is their file's
+            property var placeOrder: ({})
             // servers connected to by address, newest first: [{uri, label}]
             property var servers: []
         }

@@ -2203,6 +2203,20 @@ FloatingWindow {
         win.say(Tr.t("Removed “%1” from bookmarks", [b.label]));
     }
 
+    // dropped on the sidebar's bookmarks
+    function bookmarkUris(uris) {
+        win.app.call("bookmarkAdd", {
+            "uris": uris
+        }, function(r) {
+            if (!r || !r.folders)
+                win.say(Tr.maybe("Only folders can be bookmarked"));
+            else if (r.folders === 1 && uris.length === 1)
+                win.say(Tr.t("Added “%1” to bookmarks", [decodeURIComponent(uris[0].replace(/\/+$/, "").split("/").pop())]));
+            else
+                win.say(Tr.t("Added %1 folders to bookmarks", [r.folders]));
+        });
+    }
+
     // ctrl+d: the folder you are in, in the bookmarks or out of them again
     function toggleBookmark() {
         var t = win.tab;

@@ -2,12 +2,14 @@ import QtQuick
 import Quickshell.Widgets
 import "root:/plugins/aequalynfm/compat"
 import "root:/i18n"
+import "root:/style/FilesLook.js" as FilesLook
 
 // where to go: home, recent and trash, the home folders, bookmarks (gtk's own
 // list, shared with every other file manager), this computer and its drives.
 // each row wears its place's glyph, the emblem on that folder's own icon; one
 // pill glides to the row you are in. every row takes drops; the trash row
-// trashes what lands on it
+// trashes what lands on it. a row dragged up or down goes elsewhere in its section,
+// a heading takes its whole section along, and a folder dropped on Bookmarks is one
 Item {
     id: side
 
@@ -30,13 +32,187 @@ Item {
 
     }
 
+    // ---- the order, as it was dragged
+    readonly property var order: side.app.prefs.placeOrder || ({})
+    readonly property var sectionOrder: FilesLook.ordered(FilesLook.sections, side.order.sections, function(k) {
+        return k;
+    })
+    readonly property var sectionItems: ({
+        "folders": foldersPart,
+        "bookmarks": bookmarksPart,
+        "devices": devicesPart,
+        "network": networkPart
+    })
+    readonly property var tops: FilesLook.ordered(["home", "recent", "trash"], side.order.top, function(k) {
+        return k;
+    })
+    readonly property var folders: FilesLook.ordered(side.app.places, side.order.folders, side.keyOf)
     // drives here, and shares on other computers, apart
-    readonly property var devices: side.app.volumes.filter(function(v) {
+    readonly property var devices: FilesLook.ordered(side.app.volumes.filter(function(v) {
         return !v.remote;
-    })
-    readonly property var shares: side.app.volumes.filter(function(v) {
+    }), side.order.devices, side.keyOf)
+    readonly property var shares: FilesLook.ordered(side.app.volumes.filter(function(v) {
         return v.remote === true;
-    })
+    }), side.order.network, side.keyOf)
+
+    // a drive keeps its key whether it is mounted or not
+    function keyOf(x) {
+        return typeof x === "string" ? x : x.key || x.id || x.path;
+    }
+
+    function rowsOf(section) {
+        return section === "top" ? side.tops : section === "folders" ? side.folders : section === "bookmarks" ? side.bookmarks : section === "devices" ? side.devices : section === "network" ? side.shares : side.sectionOrder;
+    }
+
+    function sectionTop(key) {
+        var y = topPart.y + topPart.height;
+        for (var i = 0; i < side.sectionOrder.length && side.sectionOrder[i] !== key; i++) y += side.sectionItems[side.sectionOrder[i]].height
+        return y;
+    }
+
+    // ---- what is being dragged: a row of a section, or one of the "sections"
+    property string dragIn: ""
+    property int dragFrom: -1
+    property int dragTo: -1
+    // how far from its place it is, and the room it takes
+    property real dragBy: 0
+    property real dragSize: 0
+    // the others make room gliding, but land in their new places at once
+    property bool making: false
+    // the press now ending was a drag, so it is no click
+    property bool dragged: false
+    property real pressY: 0
+    // the pointer, down from the top of what is seen
+    property real pointerY: 0
+
+    function press(area, mouse) {
+        if (settle.running) {
+            settle.stop();
+            side.commit();
+        }
+        side.dragged = false;
+        side.pressY = area.mapToItem(list, mouse.x, mouse.y).y;
+        // the list must not take a mouse's drag for its own scrolling; a finger's it may
+        area.preventStealing = mouse.source === Qt.MouseEventNotSynthesized;
+    }
+
+    function pull(area, mouse, section, at) {
+        if (!(mouse.buttons & Qt.LeftButton) || settle.running)
+            return ;
+
+        var y = area.mapToItem(list, mouse.x, mouse.y).y;
+        if (side.dragIn === "") {
+            if (side.dragged || at < 0 || side.rowsOf(section).length < 2 || Math.abs(y - side.pressY) < Theme.dp(7))
+                return ;
+
+            side.dragged = true;
+            side.dragFrom = at;
+            side.dragTo = at;
+            side.dragBy = 0;
+            side.dragSize = section === "sections" ? side.sectionItems[side.sectionOrder[at]].height : side.rowH;
+            side.making = true;
+            side.dragIn = section;
+        }
+        side.pointerY = y - scroll.contentY;
+        side.follow(y);
+    }
+
+    function follow(y) {
+        var from = side.dragFrom, to = from;
+        if (side.dragIn !== "sections") {
+            side.dragBy = Math.max(-from * side.rowH, Math.min((side.rowsOf(side.dragIn).length - 1 - from) * side.rowH, y - side.pressY));
+            side.dragTo = from + Math.round(side.dragBy / side.rowH);
+            return ;
+        }
+        var top = side.sectionTop(side.sectionOrder[from]);
+        var first = side.sectionTop(side.sectionOrder[0]);
+        side.dragBy = Math.max(first - top, Math.min(list.height - side.dragSize - top, y - side.pressY));
+        for (var i = 0; i < side.sectionOrder.length; i++) {
+            var mid = side.sectionTop(side.sectionOrder[i]) + side.sectionItems[side.sectionOrder[i]].height / 2;
+            if (i < from && top + side.dragBy < mid)
+                to = Math.min(to, i);
+            else if (i > from && top + side.dragBy + side.dragSize > mid)
+                to = Math.max(to, i);
+        }
+        side.dragTo = to;
+    }
+
+    function shiftOf(section, at) {
+        if (section === "" || side.dragIn !== section)
+            return 0;
+
+        return at > side.dragFrom && at <= side.dragTo ? -side.dragSize : at < side.dragFrom && at >= side.dragTo ? side.dragSize : 0;
+    }
+
+    function release(back) {
+        if (side.dragIn === "" || settle.running)
+            return ;
+
+        if (back)
+            side.dragTo = side.dragFrom;
+
+        var by = 0;
+        var step = side.dragTo > side.dragFrom ? 1 : -1;
+        for (var i = side.dragFrom; i !== side.dragTo; i += step) by += step * (side.dragIn === "sections" ? side.sectionItems[side.sectionOrder[i + step]].height : side.rowH)
+        settle.to = by;
+        settle.restart();
+    }
+
+    // it lands: the order is kept, and everything is in its place without a glide
+    function commit() {
+        var section = side.dragIn, from = side.dragFrom, to = side.dragTo;
+        side.making = false;
+        glider.settled = false;
+        side.dragIn = "";
+        side.dragFrom = -1;
+        side.dragTo = -1;
+        side.dragBy = 0;
+        if (section !== "" && from !== to)
+            side.arrange(section, FilesLook.moved(side.rowsOf(section), from, to));
+
+        Qt.callLater(glider.follow, false);
+    }
+
+    function arrange(section, rows) {
+        if (section === "bookmarks") {
+            // shown at once; the file is every file manager's, so the daemon writes it
+            side.app.bookmarks = FilesLook.refill(side.app.bookmarks, rows);
+            side.app.call("bookmarkOrder", {
+                "uris": side.app.bookmarks.map(function(b) {
+                    return b.uri;
+                })
+            });
+            return ;
+        }
+        var next = Object.assign({}, side.order);
+        next[section] = FilesLook.remember(next[section], rows.map(side.keyOf));
+        side.app.prefs.placeOrder = next;
+    }
+
+    NumberAnimation {
+        id: settle
+
+        target: side
+        property: "dragBy"
+        duration: Theme.ms(140)
+        easing.type: Easing.OutCubic
+        onFinished: side.commit()
+    }
+
+    // held near an edge, the list comes along
+    Timer {
+        readonly property real zone: Theme.dp(30)
+        readonly property real by: side.pointerY < zone ? side.pointerY - zone : side.pointerY > scroll.height - zone ? side.pointerY - scroll.height + zone : 0
+
+        interval: 16
+        repeat: true
+        running: side.dragIn !== "" && !settle.running && by !== 0
+        onTriggered: {
+            var maxY = Math.max(0, scroll.contentHeight - scroll.height);
+            scroll.contentY = Math.max(0, Math.min(maxY, scroll.contentY + Math.max(-12, Math.min(12, by * 0.35))));
+            side.follow(side.pointerY + scroll.contentY);
+        }
+    }
 
     // gnome seeds the bookmarks file with the home folders; those already have rows
     readonly property var bookmarks: {
@@ -48,18 +224,100 @@ Item {
         });
     }
 
+    // rows under a heading, at the height the order gives them
+    component Section: Item {
+        id: part
+
+        default property alias rows: partRows.data
+        property string key: ""
+        readonly property int at: side.sectionOrder.indexOf(part.key)
+        readonly property bool held: part.at >= 0 && side.dragIn === "sections" && side.dragFrom === part.at
+        property real shift: side.shiftOf("sections", part.at)
+        readonly property real offset: part.held ? side.dragBy : part.shift
+
+        y: part.at < 0 ? 0 : side.sectionTop(part.key)
+        z: part.held ? 5 : 0
+        width: scroll.width
+        height: part.visible ? partRows.implicitHeight : 0
+
+        Behavior on shift {
+            enabled: side.making
+
+            NumberAnimation {
+                duration: Theme.ms(180)
+                easing.type: Easing.OutCubic
+            }
+
+        }
+
+        // in the hand it lies over the others
+        Rectangle {
+            visible: part.held
+            anchors.fill: parent
+            anchors.leftMargin: Theme.dp(6)
+            anchors.rightMargin: Theme.dp(6)
+            anchors.topMargin: Theme.dp(8)
+            radius: 8
+            color: Theme.surfaceHigh
+            border.width: 1
+            border.color: Theme.alpha(Theme.accent, 0.5)
+        }
+
+        Column {
+            id: partRows
+
+            readonly property Item sect: part
+
+            width: parent.width
+        }
+
+        transform: Translate {
+            y: part.offset
+        }
+
+    }
+
     component Heading: LText {
+        id: heading
+
+        property string section: ""
+
         width: parent ? parent.width : 0
         leftPadding: Theme.dp(22)
         topPadding: Theme.dp(16)
         bottomPadding: Theme.dp(4)
         role: "labelLarge"
         color: Theme.subtext
+
+        MouseArea {
+            id: headArea
+
+            anchors.fill: parent
+            cursorShape: pressed && side.dragIn !== "" ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+            onPressed: (mouse) => {
+                return side.press(headArea, mouse);
+            }
+            onPositionChanged: (mouse) => {
+                return side.pull(headArea, mouse, "sections", side.sectionOrder.indexOf(heading.section));
+            }
+            onReleased: side.release(false)
+            onCanceled: side.release(true)
+        }
+
     }
 
     component Place: Item {
         id: place
 
+        // the section it can be dragged in, and which row of it this is
+        property string section: ""
+        property int at: -1
+        readonly property bool held: place.at >= 0 && side.dragIn === place.section && side.dragFrom === place.at
+        property real shift: side.shiftOf(place.section, place.at)
+        readonly property Item part: place.parent && place.parent.sect ? place.parent.sect : null
+        // where it is in the whole list, and how far a drag has it from there
+        readonly property real upper: place.y + (place.part ? place.part.y : 0)
+        readonly property real offset: (place.held ? side.dragBy : place.shift) + (place.part ? place.part.offset : 0)
         property string label: ""
         property string slot: "folder"
         property string target: ""
@@ -111,11 +369,12 @@ Item {
 
         width: parent ? parent.width : 0
         height: side.rowH
+        z: place.held ? 5 : 0
         opacity: place.missing ? 0.5 : 1
         // how much of the row the pill covers right now: its words and glyph
         // light as the pill arrives, not before
         readonly property real lit: {
-            var top = Math.max(place.y, glider.upper), bottom = Math.min(place.y + place.height, glider.lower);
+            var top = Math.max(place.upper, glider.upper), bottom = Math.min(place.upper + place.height, glider.lower);
             return Math.max(0, Math.min(1, (bottom - top) / Math.max(1, place.height))) * glider.opacity;
         }
         readonly property color ink: Qt.tint(Theme.text, Qt.rgba(Theme.fgAccentContainer.r, Theme.fgAccentContainer.g, Theme.fgAccentContainer.b, place.lit))
@@ -135,6 +394,26 @@ Item {
         Component.onDestruction: {
             if (side.activeRow === place)
                 side.activeRow = null;
+
+            // a drive pulled out in mid-drag: nothing will let go of it
+            if (place.held) {
+                settle.stop();
+                side.dragTo = side.dragFrom;
+                side.commit();
+            }
+        }
+
+        transform: Translate {
+            y: place.held ? side.dragBy : place.shift
+        }
+
+        Behavior on shift {
+            enabled: side.making
+
+            NumberAnimation {
+                duration: Theme.ms(180)
+                easing.type: Easing.OutCubic
+            }
 
         }
 
@@ -285,7 +564,10 @@ Item {
             anchors.rightMargin: Theme.dp(6)
             radius: 6
             // the pill under the row you are in is the glider's; this lights for drops
-            color: place.hovering ? Theme.alpha(Theme.accent, 0.22) : "transparent"
+            // in the hand the row lies over the others, so it is solid
+            color: place.held ? (place.on ? Theme.accentContainer : Theme.surfaceHigh) : place.hovering ? Theme.alpha(Theme.accent, 0.22) : "transparent"
+            border.width: place.held ? 1 : 0
+            border.color: Theme.alpha(Theme.accent, 0.5)
 
             // the row's own pointer: hover tint, the ripple, and the clicks
             StateLayer {
@@ -296,7 +578,19 @@ Item {
                 radius: parent.radius
                 tint: place.on ? Theme.fgAccentContainer : Theme.text
                 acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton
+                cursorShape: place.held ? Qt.ClosedHandCursor : Qt.PointingHandCursor
+                onPressed: (mouse) => {
+                    return side.press(rowArea, mouse);
+                }
+                onPositionChanged: (mouse) => {
+                    return side.pull(rowArea, mouse, place.section, place.at);
+                }
+                onReleased: side.release(false)
+                onCanceled: side.release(true)
                 onClicked: (mouse) => {
+                    if (side.dragged)
+                        return ;
+
                     if (mouse.button === Qt.RightButton) {
                         var p = rowArea.mapToItem(side.win.contentRoot, mouse.x, mouse.y);
                         place.menu(p.x, p.y);
@@ -637,7 +931,7 @@ Item {
                     glider.settled = false;
                     return ;
                 }
-                var t = r.y, b = r.y + r.height;
+                var t = r.upper, b = r.upper + r.height;
                 if (!glider.settled || Theme.motionScale <= 0) {
                     edges.stop();
                     glider.upper = t;
@@ -670,6 +964,11 @@ Item {
             scale: side.activeRow ? 1 : 0.94
             visible: opacity > 0
 
+            // it goes along with a row being dragged, or making room
+            transform: Translate {
+                y: side.activeRow ? side.activeRow.offset : 0
+            }
+
             ParallelAnimation {
                 id: edges
 
@@ -701,7 +1000,7 @@ Item {
 
             // the row moves when the lists above it change
             Connections {
-                function onYChanged() {
+                function onUpperChanged() {
                     glider.follow(false);
                 }
 
@@ -727,168 +1026,243 @@ Item {
 
         }
 
-        Column {
+        Item {
             id: list
 
             width: scroll.width
+            height: list.implicitHeight
+            implicitHeight: topPart.y + topPart.height + foldersPart.height + bookmarksPart.height + devicesPart.height + networkPart.height
 
-            Item {
-                width: parent.width
-                height: Theme.dp(6)
-            }
+            Section {
+                id: topPart
 
-            Place {
-                label: Tr.maybe("Home")
-                slot: "folder-home"
-                target: side.app.home
-            }
+                y: Theme.dp(6)
 
-            Place {
-                label: Tr.maybe("Recent")
-                slot: "recent"
-                target: "recent:///"
-                drop: false
-            }
+                Repeater {
+                    model: side.tops.length
 
-            Place {
-                label: Tr.maybe("Trash")
-                slot: side.app.trashCount > 0 ? "trash-full" : "trash"
-                target: "trash:///"
-                trailing: side.app.trashCount > 0 ? String(side.app.trashCount) : ""
-                onMenu: (x, y) => {
-                    return side.win.trashMenu(x, y);
+                    delegate: Place {
+                        required property int index
+                        readonly property string which: side.tops[index] || ""
+
+                        section: "top"
+                        at: index
+                        label: Tr.maybe(which === "home" ? "Home" : which === "recent" ? "Recent" : "Trash")
+                        slot: which === "home" ? "folder-home" : which === "recent" ? "recent" : side.app.trashCount > 0 ? "trash-full" : "trash"
+                        target: which === "home" ? side.app.home : which === "recent" ? "recent:///" : "trash:///"
+                        drop: which !== "recent"
+                        trailing: which === "trash" && side.app.trashCount > 0 ? String(side.app.trashCount) : ""
+                        onMenu: (x, y) => {
+                            if (which === "trash")
+                                side.win.trashMenu(x, y);
+
+                        }
+                    }
+
                 }
+
             }
 
-            Heading {
-                text: Tr.maybe("Folders")
+            Section {
+                id: foldersPart
+
+                key: "folders"
                 visible: side.app.places.length > 0
-            }
 
-            Repeater {
-                model: side.app.places
+                Heading {
+                    section: "folders"
+                    text: Tr.maybe("Folders")
+                }
 
-                delegate: Place {
-                    required property var modelData
+                Repeater {
+                    model: side.folders.length
 
-                    label: modelData.label
-                    slot: modelData.slot || "folder"
-                    target: modelData.path
+                    delegate: Place {
+                        required property int index
+                        readonly property var modelData: side.folders[index] || ({})
+
+                        section: "folders"
+                        at: index
+                        label: modelData.label || ""
+                        slot: modelData.slot || "folder"
+                        target: modelData.path || ""
+                    }
+
                 }
 
             }
 
-            Heading {
-                text: Tr.maybe("Bookmarks")
-            }
+            Section {
+                id: bookmarksPart
 
-            // none yet: how to make one
-            LText {
-                visible: side.bookmarks.length === 0
-                width: parent.width
-                leftPadding: Theme.dp(22)
-                rightPadding: Theme.dp(16)
-                topPadding: Theme.dp(2)
-                bottomPadding: Theme.dp(6)
-                role: "bodySmall"
-                wrapMode: Text.WordWrap
-                text: Tr.maybe("Ctrl+D keeps the folder you're in here")
-                color: Theme.subtext
-            }
+                key: "bookmarks"
 
-            Repeater {
-                model: side.bookmarks
+                Heading {
+                    section: "bookmarks"
+                    text: Tr.maybe("Bookmarks")
+                }
 
-                delegate: Place {
-                    required property var modelData
+                // none yet: how to make one
+                LText {
+                    visible: side.bookmarks.length === 0
+                    width: parent.width
+                    leftPadding: Theme.dp(22)
+                    rightPadding: Theme.dp(16)
+                    topPadding: Theme.dp(2)
+                    bottomPadding: Theme.dp(6)
+                    role: "bodySmall"
+                    wrapMode: Text.WordWrap
+                    text: Tr.maybe("Ctrl+D keeps the folder you're in here")
+                    color: Theme.subtext
+                }
 
-                    label: modelData.label
-                    // a folder on another machine draws as one
-                    slot: modelData.remote || !modelData.path ? "folder-remote" : "folder"
-                    target: modelData.path || modelData.uri
-                    tint: side.app.bookmarkColour(modelData.uri)
-                    missing: modelData.path !== "" && !modelData.exists
-                    onMenu: (x, y) => {
-                        return side.win.bookmarkMenu(modelData, x, y);
+                Repeater {
+                    model: side.bookmarks.length
+
+                    delegate: Place {
+                        required property int index
+                        readonly property var modelData: side.bookmarks[index] || ({})
+
+                        section: "bookmarks"
+                        at: index
+                        label: modelData.label || ""
+                        // a folder on another machine draws as one
+                        slot: modelData.remote || !modelData.path ? "folder-remote" : "folder"
+                        target: modelData.path || modelData.uri || ""
+                        tint: side.app.bookmarkColour(modelData.uri || "")
+                        missing: modelData.path !== undefined && modelData.path !== "" && !modelData.exists
+                        onMenu: (x, y) => {
+                            return side.win.bookmarkMenu(modelData, x, y);
+                        }
                     }
+
                 }
 
             }
 
-            Heading {
-                text: Tr.maybe("Devices")
-            }
+            Section {
+                id: devicesPart
 
-            // the system's own drive first, then other disks, then what's plugged in
-            Repeater {
-                model: side.devices
+                key: "devices"
 
-                delegate: Place {
-                    required property var modelData
-                    readonly property var space: side.app.volumeSpace[modelData.id] || null
+                Heading {
+                    section: "devices"
+                    text: Tr.maybe("Devices")
+                }
 
-                    label: modelData.label
-                    slot: modelData.slot || "drive"
-                    target: modelData.mounted ? (modelData.path || modelData.uri) : ""
-                    usage: space && space.total > 0 ? 1 - space.free / space.total : -1
-                    free: space && space.total > 0 ? side.app.sizeText(space.free) + " free" : ""
-                    ejectable: modelData.mounted && (modelData.canEject || modelData.canUnmount)
-                    onEject: side.win.unmount(modelData)
-                    onMenu: (x, y) => {
-                        return side.win.driveMenu(modelData, x, y);
+                // the system's own drive first, then other disks, then what's plugged in
+                Repeater {
+                    model: side.devices.length
+
+                    delegate: Place {
+                        required property int index
+                        readonly property var modelData: side.devices[index] || ({})
+                        readonly property var space: side.app.volumeSpace[modelData.id] || null
+
+                        section: "devices"
+                        at: index
+                        label: modelData.label || ""
+                        slot: modelData.slot || "drive"
+                        target: modelData.mounted ? (modelData.path || modelData.uri || "") : ""
+                        usage: space && space.total > 0 ? 1 - space.free / space.total : -1
+                        free: space && space.total > 0 ? side.app.sizeText(space.free) + " free" : ""
+                        ejectable: modelData.mounted === true && (modelData.canEject || modelData.canUnmount)
+                        onEject: side.win.unmount(modelData)
+                        onMenu: (x, y) => {
+                            return side.win.driveMenu(modelData, x, y);
+                        }
+                        // a drive not mounted yet mounts on a click
+                        onPicked: {
+                            if (!modelData.mounted)
+                                side.win.mount(modelData);
+
+                        }
                     }
-                    // a drive not mounted yet mounts on a click
-                    onPicked: {
-                        if (!modelData.mounted)
-                            side.win.mount(modelData);
 
-                    }
                 }
 
             }
 
-            Heading {
-                text: Tr.maybe("Network")
-            }
+            Section {
+                id: networkPart
 
-            // shares connected to, then the computers nearby, then a new one
-            Repeater {
-                model: side.shares
+                key: "network"
 
-                delegate: Place {
-                    required property var modelData
-                    readonly property var space: side.app.volumeSpace[modelData.id] || null
+                Heading {
+                    section: "network"
+                    text: Tr.maybe("Network")
+                }
 
-                    label: modelData.label
-                    slot: modelData.slot || "network"
-                    target: modelData.path || modelData.uri
-                    usage: space && space.total > 0 ? 1 - space.free / space.total : -1
-                    free: space && space.total > 0 ? side.app.sizeText(space.free) + " free" : ""
-                    ejectable: modelData.canUnmount || modelData.canEject
-                    ejectTip: "Disconnect"
-                    onEject: side.win.unmount(modelData)
-                    onMenu: (x, y) => {
-                        return side.win.driveMenu(modelData, x, y);
+                // shares connected to, then the computers nearby, then a new one
+                Repeater {
+                    model: side.shares.length
+
+                    delegate: Place {
+                        required property int index
+                        readonly property var modelData: side.shares[index] || ({})
+                        readonly property var space: side.app.volumeSpace[modelData.id] || null
+
+                        section: "network"
+                        at: index
+                        label: modelData.label || ""
+                        slot: modelData.slot || "network"
+                        target: modelData.path || modelData.uri || ""
+                        usage: space && space.total > 0 ? 1 - space.free / space.total : -1
+                        free: space && space.total > 0 ? side.app.sizeText(space.free) + " free" : ""
+                        ejectable: modelData.canUnmount === true || modelData.canEject === true
+                        ejectTip: "Disconnect"
+                        onEject: side.win.unmount(modelData)
+                        onMenu: (x, y) => {
+                            return side.win.driveMenu(modelData, x, y);
+                        }
                     }
+
+                }
+
+                // hidden, it must not hold the pill: an unseen row still sits under it
+                Place {
+                    visible: side.app.canDiscover
+                    label: Tr.maybe("Nearby")
+                    slot: "network"
+                    target: side.app.canDiscover ? "network:///" : ""
+                    drop: false
+                }
+
+                Place {
+                    label: Tr.maybe("Connect to server")
+                    slot: "connect"
+                    icon: "add_link"
+                    drop: false
+                    onPicked: side.win.connectServer("")
                 }
 
             }
 
-            // hidden, it must not hold the pill: an unseen row still sits under it
-            Place {
-                visible: side.app.canDiscover
-                label: Tr.maybe("Nearby")
-                slot: "network"
-                target: side.app.canDiscover ? "network:///" : ""
-                drop: false
-            }
+            // a folder dropped on the heading, or on the words under it, is bookmarked
+            DropArea {
+                x: bookmarksPart.x
+                y: bookmarksPart.y
+                width: bookmarksPart.width
+                height: bookmarksPart.height - side.bookmarks.length * side.rowH
+                keys: ["text/uri-list"]
+                onDropped: (drop) => {
+                    var uris = [];
+                    for (var k = 0; k < drop.urls.length; k++) uris.push(drop.urls[k].toString())
+                    // it stays where it is, whatever the app it came from had in mind
+                    drop.accept(Qt.CopyAction);
+                    side.win.bookmarkUris(uris);
+                }
 
-            Place {
-                label: Tr.maybe("Connect to server")
-                slot: "connect"
-                icon: "add_link"
-                drop: false
-                onPicked: side.win.connectServer("")
+                Rectangle {
+                    anchors.fill: parent
+                    anchors.topMargin: Theme.dp(8)
+                    anchors.leftMargin: Theme.dp(6)
+                    anchors.rightMargin: Theme.dp(6)
+                    radius: 6
+                    visible: parent.containsDrag
+                    color: Theme.alpha(Theme.accent, 0.22)
+                }
+
             }
 
         }

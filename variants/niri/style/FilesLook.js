@@ -123,3 +123,45 @@ function above(path, home, room) {
 }
 
 function corner(look) { return look ? ConsoleLook.corner(look) : 10; }
+
+// ---- the sidebar's order, as you dragged it ------------------------------------------------
+var sections = ["folders", "bookmarks", "devices", "network"];
+
+// a list read back from the settings file is a list to QML, but not an Array
+function listOf(x) { return x && typeof x === "object" && x.length >= 0 ? Array.prototype.slice.call(x) : []; }
+
+// `items` by the keys saved; one the order does not know yet keeps its place after them
+function ordered(items, order, keyOf) {
+    var at = {};
+    listOf(order).forEach(function (k, i) { if (at["k" + k] === undefined) at["k" + k] = i; });
+    function rank(x) { var r = at["k" + keyOf(x)]; return r === undefined ? Infinity : r; }
+    return items.map(function (x, i) { return { x: x, i: i, r: rank(x) }; })
+        .sort(function (a, b) { return a.r === b.r ? a.i - b.i : a.r < b.r ? -1 : 1; })
+        .map(function (e) { return e.x; });
+}
+function moved(items, from, to) {
+    var out = items.slice();
+    if (from < 0 || from >= out.length || to < 0 || to >= out.length) return out;
+    out.splice(to, 0, out.splice(from, 1)[0]);
+    return out;
+}
+// the order to save: the keys shown now, and each one away for the moment (a drive not plugged
+// in) still after the one it followed
+function remember(old, keys) {
+    var out = keys.slice();
+    old = listOf(old);
+    old.forEach(function (k, i) {
+        if (out.indexOf(k) >= 0) return;
+        for (var j = i - 1; j >= 0; j--) {
+            var p = out.indexOf(old[j]);
+            if (p >= 0) { out.splice(p + 1, 0, k); return; }
+        }
+        out.unshift(k);
+    });
+    return out.slice(0, 200);
+}
+// all of `items` with those in `shown` in their new order, each of the others where it was
+function refill(items, shown) {
+    var next = 0;
+    return items.map(function (x) { return shown.indexOf(x) >= 0 ? shown[next++] : x; });
+}

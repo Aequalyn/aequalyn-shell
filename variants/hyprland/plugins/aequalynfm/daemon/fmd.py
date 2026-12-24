@@ -1274,11 +1274,25 @@ class Fm:
         os.replace(path + ".aequalyn-fm", path)
 
     def op_bookmarkAdd(self, req):
+        # a path, or what was dropped on the bookmarks: only its folders can be one
         items = self.bookmarks()
-        uri = Gio.File.new_for_path(req["path"]).get_uri()
-        if not any(b["uri"] == uri for b in items):
-            items.append({"uri": uri, "label": "", "custom": False})
-            self.write_bookmarks(items)
+        files = [Gio.File.new_for_uri(u) for u in req["uris"]] if "uris" in req else [Gio.File.new_for_path(req["path"])]
+        if "uris" in req:
+            files = [f for f in files if f.query_file_type(Gio.FileQueryInfoFlags.NONE, None) == Gio.FileType.DIRECTORY]
+        have = {b["uri"] for b in items}
+        for f in files:
+            uri = f.get_uri()
+            if uri not in have:
+                have.add(uri)
+                items.append({"uri": uri, "label": "", "custom": False})
+        self.write_bookmarks(items)
+        self.emit_bookmarks()
+        return {"folders": len(files)}
+
+    def op_bookmarkOrder(self, req):
+        # one added elsewhere meanwhile is not in the list asked for: it goes last
+        at = {u: i for i, u in reversed(list(enumerate(req["uris"])))}
+        self.write_bookmarks(sorted(self.bookmarks(), key=lambda b: at.get(b["uri"], len(at))))
         self.emit_bookmarks()
         return {}
 
@@ -1370,7 +1384,7 @@ class Fm:
             seen.add(vol.get_uuid() if vol else uri)
             slot = self.drive_slot(names, uri)
             remote = slot in ("network", "cloud")
-            entry = {"id": "m:" + uri, "label": m.get_name(), "path": path, "uri": uri, "mounted": True,
+            entry = {"id": "m:" + uri, "key": "v:" + (vol.get_uuid() or vol.get_name()) if vol else "m:" + uri, "label": m.get_name(), "path": path, "uri": uri, "mounted": True,
                      "canEject": m.can_eject(), "canUnmount": m.can_unmount(), "slot": slot, "remote": remote}
             if remote:
                 entry.update(self.remote_space.get(uri, {"free": 0, "total": 0}))
