@@ -280,6 +280,9 @@ FocusScope {
     Connections {
         function onClearingChanged() {
             if (pane.tab.clearing) {
+                // emptied and filled in one go, a view takes where it stood for its new top
+                gridView.contentY = 0;
+                listView.contentY = 0;
                 pane.quiet = true;
                 quietLater.restart();
             }
@@ -287,6 +290,13 @@ FocusScope {
 
         function onNavigated() {
             pane.pushFrom(pane.tab.lastMove);
+        }
+
+        // a list started anew begins at the top: back to where it was
+        function onRenewed(y) {
+            var view = pane.grid ? gridView : listView;
+            view.forceLayout();
+            view.contentY = Math.max(0, Math.min(y, view.contentHeight - view.height));
         }
 
         function onSearchingChanged() {

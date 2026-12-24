@@ -1,5 +1,6 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
+import "root:/plugins/aequalynfm/Steps.js" as Steps
 
 // one tab: a folder (or the trash, recent files, a search), its history, what is
 // in it, what is selected. the daemon streams items in; they land in `model`,
@@ -423,46 +424,53 @@ QtObject {
         };
     }
 
-    // the model walks to the new order with the fewest moves, so delegates,
-    // their thumbnails and the scroll position all survive a refresh
+    // the list was started anew under the same folder: where the view was
+    signal renewed(real y)
+
+    // the model walks to the new order with the fewest moves (Steps.js), so delegates, their
+    // thumbnails and the scroll position all survive a refresh; when most of it changes
+    // places, it starts anew
     function apply() {
         var want = tab.visibleItems();
         var m = tab.model;
-        var keep = ({});
-        for (var i = 0; i < want.length; i++) keep[want[i].uri] = true
-        for (var j = m.count - 1; j >= 0; j--) {
-            if (!keep[m.get(j).uri])
-                m.remove(j);
-
+        var now = [], rows = [], uris = [];
+        for (var i = 0; i < m.count; i++) now.push(m.get(i).uri)
+        for (var k = 0; k < want.length; k++) {
+            rows.push(tab.row(want[k]));
+            uris.push(rows[k].uri);
         }
-        var at = ({});
-        for (var k = 0; k < m.count; k++) at[m.get(k).uri] = k
-        for (var n = 0; n < want.length; n++) {
-            var w = tab.row(want[n]);
-            if (n < m.count && m.get(n).uri === w.uri) {
+        var steps = Steps.plan(now, uris);
+        if (steps === null) {
+            var y = tab.scrollY;
+            tab.clearing = true;
+            m.clear();
+            tab.clearing = false;
+            m.append(rows);
+            tab.renewed(y);
+        } else {
+            steps.forEach(function(s) {
+                if (s.op === "remove")
+                    m.remove(s.at, s.count);
+                else if (s.op === "move")
+                    m.move(s.at, s.to, 1);
+                else
+                    m.insert(s.at, rows.slice(s.from, s.from + s.count));
+            });
+            var had = ({});
+            for (var h = 0; h < now.length; h++) had[now[h]] = true
+            for (var n = 0; n < rows.length; n++) {
+                var w = rows[n];
+                if (!had[w.uri])
+                    continue;
+
                 var cur = m.get(n);
                 if (cur.mtime !== w.mtime || cur.size !== w.size || cur.label !== w.label || (w.thumb && cur.thumb !== w.thumb) || cur.slot !== w.slot || cur.icon !== w.icon)
                     m.set(n, w);
 
-                continue;
-            }
-            var found = -1;
-            for (var s = n + 1; s < m.count; s++) {
-                if (m.get(s).uri === w.uri) {
-                    found = s;
-                    break;
-                }
-            }
-            if (found >= 0) {
-                m.move(found, n, 1);
-                m.set(n, w);
-            } else {
-                m.insert(n, w);
             }
         }
-        while (m.count > want.length)m.remove(m.count - 1)
         var idx = ({});
-        for (var q = 0; q < m.count; q++) idx[m.get(q).uri] = q
+        for (var q = 0; q < uris.length; q++) idx[uris[q]] = q
         tab.index = idx;
         // a selection only holds what is still there
         var nsel = ({}), c = 0;
