@@ -53,6 +53,14 @@ Control Center → Desktop → Files, live in every open window:
 `style/FilesLook.js` holds every setting with its default; `compat/Wear.qml` is where the window
 reads them.
 
+## The sidebar's order
+
+Drag a row up or down to put it elsewhere in its section, and a heading to move its whole
+section; Home, Recent and Trash stay on top, in the order you give them. A folder dropped on the
+Bookmarks heading is bookmarked and stays where it is. The bookmarks' order is written to GTK's
+own list, so other file managers show it too; the rest is in `aequalyn-fm.json`, and a drive not
+plugged in keeps its place.
+
 ## Keys
 
 `F1` in the window lists them all. New here: `Ctrl+3` shows the folders above as columns
