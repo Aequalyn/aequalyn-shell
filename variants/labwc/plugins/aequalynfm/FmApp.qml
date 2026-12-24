@@ -72,6 +72,8 @@ Scope {
     signal searchDoneEvent(var ev)
     signal thumbEvent(string uri, string thumb)
     signal infoSizeEvent(var ev)
+    // more about what a preview pane shows, as it is found
+    signal detailsEvent(var ev)
     signal jobFinished(var ev)
     // the icon theme or legacy mode changed: listings carry new icon paths
     signal iconsChanged()
@@ -89,6 +91,13 @@ Scope {
     signal askCloseEvent(int connect)
     // a drive or share went away: the tabs in it have to go somewhere else
     signal volumeGone(string path)
+
+    property int _nextPane: 1
+
+    // a name for each preview pane, so the daemon looks at one thing at a time for it
+    function nextPane() {
+        return app._nextPane++;
+    }
 
     function call(op, args, cb) {
         var id = app._nextId++;
@@ -168,6 +177,9 @@ Scope {
             break;
         case "volumes":
             app.setVolumes(m.items);
+            break;
+        case "details":
+            app.detailsEvent(m);
             break;
         case "infoSize":
             app.infoSizeEvent(m);

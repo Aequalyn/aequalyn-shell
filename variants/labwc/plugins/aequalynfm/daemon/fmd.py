@@ -31,6 +31,9 @@ _spec = importlib.util.spec_from_file_location("desk", os.path.join(HERE, "deskt
 dk = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(dk)
 Gio, GLib = dk.Gio, dk.GLib
+_spec = importlib.util.spec_from_file_location("details", os.path.join(HERE, "details.py"))
+details = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(details)
 try:
     import gi
     gi.require_version("GdkPixbuf", "2.0")
@@ -302,6 +305,7 @@ class View:
 class Fm:
     def __init__(self):
         self.views = {}
+        self.looks = {}
         self.jobs = {}
         self.next_job = 1
         self.theme = ""
@@ -1228,6 +1232,68 @@ class Fm:
             except OSError:
                 pass
         return out
+
+    # more about what is picked, on its way while the pane already shows the peek: a "details"
+    # event with all there is so far, `done` on the last. one look at a time for each pane:
+    # the next one, or an empty one, ends it
+    def op_details(self, req):
+        pane = req.get("pane", "")
+        old = self.looks.pop(pane, None)
+        if old:
+            old.set()
+        uris = req.get("uris", [])[:2000]
+        paths = [p for p in (Gio.File.new_for_uri(u).get_path() for u in uris) if p and os.path.lexists(p)]
+        # another computer's files would all have to come over
+        if not paths or any(is_remote(p) for p in paths):
+            return {}
+        out = {"ev": "details", "pane": pane, "token": req.get("token", 0)}
+        if len(paths) == 1:
+            out.update(self.about(paths[0]))
+        stop = self.looks[pane] = threading.Event()
+        threading.Thread(target=self.look, args=(out, paths, stop), daemon=True).start()
+        return {}
+
+    def about(self, path):
+        out = {}
+        try:
+            info = Gio.File.new_for_path(path).query_info("standard::*,unix::mode,owner::*,time::access",
+                                                          Gio.FileQueryInfoFlags.NONE, None)
+        except GLib.Error:
+            info = None
+        if info:
+            mode = info.get_attribute_uint32("unix::mode")
+            out.update(mode=dk.mode_string(mode) if mode else "", octal="%o" % (mode & 0o7777) if mode else "",
+                       owner=info.get_attribute_string("owner::user") or "", group=info.get_attribute_string("owner::group") or "",
+                       atime=info.get_attribute_uint64("time::access"))
+            ctype = named_type(info.get_name(), info.get_content_type() or "")
+            out["mime"] = ctype
+            app = Gio.AppInfo.get_default_for_type(ctype, False) if ctype else None
+            out["opens"] = app.get_display_name() if app else ""
+        if os.path.islink(path):
+            out["target"] = os.readlink(path)
+        if os.path.isdir(path):
+            out.update(self.free_of(path), git=details.git(path))
+        return out
+
+    @staticmethod
+    def look(out, paths, stop):
+        try:
+            if len(paths) == 1 and not os.path.isdir(paths[0]):
+                mime = out.get("mime", "")
+                more = details.of_file(paths[0], mime, stop)
+                if not more and Gio.content_type_is_a(mime, "text/plain") and os.path.getsize(paths[0]) <= 32 << 20:
+                    more = details.text(paths[0], stop)
+                out.update(inside=more, done=True)
+            else:
+                got = details.tree(paths, stop, lambda part: send(dict(out, tree=part)))
+                if got is None:
+                    return
+                out.update(tree=got, done=True)
+        except Exception as e:  # noqa: BLE001 - a file that can't be read has no more to say
+            print("details: %s" % e, file=sys.stderr)
+            out["done"] = True
+        if not stop.is_set():
+            send(out)
 
     def count_tree(self, rid, path):
         size = files = dirs = 0
