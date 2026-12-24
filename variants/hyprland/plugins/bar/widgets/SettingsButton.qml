@@ -39,7 +39,6 @@ Rectangle {
         bar.openSettings();
       } else {
         const w = settingsButton.QsWindow.window;
-        Quick.byKey = false;
         bar.quickPanelVisible = bar.togglePopup(bar.quickPanelVisible, w ? w.screen : null);
       }
     }

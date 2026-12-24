@@ -32,8 +32,7 @@ Scope {
   // the quick panel a widget's right click opened ("" for none): one at a time, and
   // never with the gear's (quick/QuickPopup.qml)
   property string widgetPopup: ""
-  function toggleWidgetPopup(id, scr, byKey) {
-    Quick.byKey = byKey === true;
+  function toggleWidgetPopup(id, scr) {
     const open = root.togglePopup(root.widgetPopup === id, scr);
     root.widgetPopup = open ? id : "";
     if (open) root.quickPanelVisible = false;
@@ -41,10 +40,7 @@ Scope {
   onQuickPanelVisibleChanged: if (quickPanelVisible) root.widgetPopup = ""
   Connections {
     target: Quick
-    function onCloseAll() {
-      root.widgetPopup = "";
-      root.quickPanelVisible = false;
-    }
+    function onCloseAll() { root.closePanels(); }
   }
   // what a click on widget `id` does, as you chose (Bar page): "quick" (its quick panel),
   // "main" (its own thing), "right" (its own right click) or "middle". The click its
@@ -162,13 +158,12 @@ Scope {
     function bluetooth(): void {
       const name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
       const scr = Quickshell.screens.find(s => s.name === name) || Quickshell.screens[0] || null;
-      root.toggleWidgetPopup("bluetooth", scr, true);
+      root.toggleWidgetPopup("bluetooth", scr);
     }
     // the quick panel on the focused screen (`qs ipc call bar quick`)
     function quick(): void {
       const name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
       const scr = Quickshell.screens.find(s => s.name === name) || Quickshell.screens[0] || null;
-      Quick.byKey = true;
       root.quickPanelVisible = root.togglePopup(root.quickPanelVisible, scr);
     }
     // a widget's quick panel on the focused screen, as its right click opens it
@@ -177,7 +172,7 @@ Scope {
     function popup(id: string): void {
       const name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
       const scr = Quickshell.screens.find(s => s.name === name) || Quickshell.screens[0] || null;
-      root.toggleWidgetPopup(id, scr, true);
+      root.toggleWidgetPopup(id, scr);
     }
   }
 
@@ -398,6 +393,13 @@ Scope {
     }
   }
 
+  // ---- closing an open panel (a click on the bar's own empty parts: below) ------
+  readonly property bool panelOpen: root.widgetPopup !== "" || root.quickPanelVisible
+  function closePanels() {
+    root.widgetPopup = "";
+    root.quickPanelVisible = false;
+  }
+
   // ---- windows (one bar per screen) --------------------------------------
   Variants {
     model: Quickshell.screens
@@ -420,6 +422,14 @@ Scope {
       // styled: the shapes are the background; plain: one band in the theme
       color: root.styled ? "transparent"
            : Qt.rgba(root.theme.bgBase.r, root.theme.bgBase.g, root.theme.bgBase.b, AequalynSettings.barOpacity / 100)
+
+      // the bar's own empty parts are outside an open panel too
+      MouseArea {
+        anchors.fill: parent
+        enabled: root.panelOpen
+        acceptedButtons: Qt.AllButtons
+        onPressed: root.closePanels()
+      }
 
       // the strip the shapes and widgets live in (the float gap between it and the edge)
       Item {

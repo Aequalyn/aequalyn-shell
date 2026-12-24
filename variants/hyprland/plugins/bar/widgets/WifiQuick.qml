@@ -18,6 +18,7 @@ QuickPopup {
     readonly property var list: WifiService.networks.slice().sort((a, b) => (b.connected - a.connected) || (pct(b) - pct(a)))
     // the network a password is being typed for
     property var asking: null
+    typing: q.asking !== null
 
     glyph: "\u{F05A9}"
     title: "Wi-Fi"

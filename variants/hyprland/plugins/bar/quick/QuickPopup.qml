@@ -43,8 +43,18 @@ PopupWindow {
     implicitWidth: panelWidth + 2 * (pbody.reach + pbody.glow)
     implicitHeight: column.implicitHeight + 32 + 2 * pbody.glow
     color: "transparent"
-    grabFocus: !Quick.byKey
     visible: open
+    // a click beside it, or Esc, closes it: ClickCatcher.qml, instead of a grab of its own
+    // (`typing`: a password box beside the panel has the keyboard now, so it is left alone)
+    property bool typing: false
+    readonly property var barWindow: anchorItem ? anchorItem.QsWindow.window : null
+    property ClickCatcher around: ClickCatcher {
+        active: pop.visible
+        keysOn: pop.barWindow && !pop.typing ? pop.barWindow.screen : null
+        spare: pop.barSide
+        spareSize: !pop.barWindow ? 0 : pop.sideways ? pop.barWindow.width : pop.barWindow.height
+        onDismissed: pop.dismissed()
+    }
     // closed from outside (a click elsewhere): the owner is told, and `visible` follows
     // `open` again
     onVisibleChanged: if (!visible && open) { pop.dismissed(); pop.visible = Qt.binding(() => pop.open) }

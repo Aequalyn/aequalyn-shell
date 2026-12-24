@@ -65,6 +65,7 @@ QuickPopup {
 
     // the passphrase ask: its own layer-shell panel beside the bar, because
     // a field in this popup never receives keys on niri (WifiPasswordPanel)
+    typing: q.passPanel.visible
     property var passPanel: GlancePassPanel {
         anchorItem: q.anchorItem
         active: q.visible && q.backend && q.backend.canArm
