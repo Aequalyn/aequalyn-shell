@@ -821,6 +821,8 @@ Item {
             fillMode: Image.PreserveAspectFit
             playing: prev.visible && prev.width > 0
             asynchronous: true
+            // kept, every frame of it stays in memory unpacked: 8 seconds took over a gigabyte
+            cache: false
         }
 
     }
