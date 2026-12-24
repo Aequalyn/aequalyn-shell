@@ -324,8 +324,8 @@ What it declares in `plugin.json` is let through, and nothing more:
 
 `notify` gets a session bus through `xdg-dbus-proxy` that talks to
 `org.freedesktop.Notifications` only. `files` are folders under the home; keys,
-logins, browsers, Aequalyn's own folders and the session's start-up files are
-never given (`HOME_NEVER`, the same list as `aequalyn-store`'s `NEEDS_NEVER`).
+logins, browsers, terminals' settings, Aequalyn's own folders and the session's
+start-up files are never given (`HOME_NEVER`, the same list as `aequalyn-store`'s `NEEDS_NEVER`).
 The heartbeat reaches the host through its own instance list (a small bwrap that
 swaps it in), and the memory budget and the sudo tripwire count the whole tree,
 its own session included. Tested in `tests/watchdog-wall.test.js`.

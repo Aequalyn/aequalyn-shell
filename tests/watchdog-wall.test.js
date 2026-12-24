@@ -11,7 +11,7 @@ const manifest = needs => JSON.stringify({ id: "x", label: "x", version: "1", en
 fs.writeFileSync(store + "/good/plugin.json", manifest({ network: true, notify: true, files: ["~/Music:read", "~/Notes:write"],
                                                        logins: ["github", "facebook"] }));
 fs.writeFileSync(store + "/greedy/plugin.json", manifest({ network: "yes", files: ["~/.ssh:read", "~/.config:read", "/etc:read",
-    "~/../other:read", "~/.config/aequalyn/watchdog.json:write", "~/.local/bin:write", "~:read", "~/ok"] }));
+    "~/../other:read", "~/.config/aequalyn/watchdog.json:write", "~/.local/bin:write", "~/.config/kitty:write", "~:read", "~/ok"] }));
 fs.writeFileSync(store + "/plain/plugin.json", manifest(undefined));
 // split plugins: a display half in the shell, a worker behind the wall
 const split = (id, worker, file) => {
@@ -91,7 +91,7 @@ try {
            "declared folders, read or write: " + JSON.stringify(o.good.files));
         ok(!o.greedy.network, "only true is a yes");
         ok(o.greedy.files.length === 1 && o.greedy.files[0][0] === home + "/ok" && o.greedy.files[0][1] === false,
-           "keys, a folder holding them, outside the home, Aequalyn's own and the whole home are never given: " + JSON.stringify(o.greedy.files));
+           "keys, a folder holding them, outside the home, Aequalyn's own, a terminal's settings and the whole home are never given: " + JSON.stringify(o.greedy.files));
         ok(!o.plain.network && !o.plain.notify && o.plain.files.length === 0, "nothing declared, nothing given");
         ok(JSON.stringify(o.env) === JSON.stringify(["HOME", "PATH", "QT_SCALE_FACTOR", "WAYLAND_DISPLAY", "XDG_RUNTIME_DIR"]),
            "tokens, agents, X11, Hyprland and the real bus stay out: " + o.env);

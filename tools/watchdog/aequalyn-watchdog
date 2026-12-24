@@ -851,7 +851,11 @@ HOME_NEVER = (".ssh", ".gnupg", ".pki", ".password-store", ".local/share/keyring
               ".config/aequalyn", ".config/quickshell", ".config/quickshell-niri", ".config/quickshell-labwc",
               ".local/share/aequalyn", ".local/state", ".config/hypr", ".config/niri", ".config/labwc",
               ".config/systemd", ".config/autostart", ".config/environment.d", ".local/bin", ".config/gh",
-              ".config/glab-cli", ".bashrc", ".bash_profile", ".profile", ".zshrc", ".zprofile", ".config/fish")
+              ".config/glab-cli", ".bashrc", ".bash_profile", ".profile", ".zshrc", ".zprofile", ".config/fish",
+              # the terminals: their settings say which program one starts
+              ".config/kitty", ".config/ghostty", ".config/alacritty", ".alacritty.toml", ".config/foot", ".config/rio",
+              ".config/wezterm", ".wezterm.lua", ".config/xfce4", ".local/share/konsole", ".config/tmux", ".tmux.conf",
+              ".config/zellij")
 WALL_ENV_KEYS = {"HOME", "USER", "LOGNAME", "PATH", "LANG", "LANGUAGE", "TZ", "XDG_RUNTIME_DIR",
                  "XDG_SESSION_TYPE", "XDG_CURRENT_DESKTOP", "XDG_SESSION_DESKTOP", "XDG_CONFIG_HOME",
                  "XDG_DATA_HOME", "XDG_STATE_HOME", "XDG_CACHE_HOME", "XDG_DATA_DIRS", "XDG_CONFIG_DIRS",
