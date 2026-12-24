@@ -14,10 +14,17 @@ ok(/pop\.typing/.test(popup), "hyprland: a password box beside the panel keeps t
 for (const w of ["WifiQuick", "GlanceQuick"])
     ok(/\btyping:/.test(read(`hyprland/plugins/bar/widgets/${w}.qml`)), `hyprland: ${w} says when its password box is open`);
 
-const layer = read("hyprland/plugins/bar/quick/ClickCatcher.qml");
+const layer = read("hyprland/plugins/bar/quick/ClickLayers.qml");
 ok(/WlrLayer\.Top\b/.test(layer), "the layer is the bar's own, under every popup");
 ok(!/namespace:\s*"(aequalyn|quickshell)-/.test(layer), "no blur rule matches the layer");
+ok(/namespace:\s*"aequalyn_panel_/.test(layer), "Hyprland shows the layer without a fade");
 ok(/^ClickCatcher 1\.0 ClickCatcher\.qml$/m.test(read("hyprland/plugins/bar/quick/qmldir")), "the layer is in the qmldir");
+ok(/^singleton ClickLayers 1\.0 ClickLayers\.qml$/m.test(read("hyprland/plugins/bar/quick/qmldir")), "every panel shares the same layers");
+// a panel used to wait for layers made anew at each opening: they are kept, and shown after it
+const catcher = read("hyprland/plugins/bar/quick/ClickCatcher.qml");
+ok(!/PanelWindow|Variants/.test(catcher) && /visible:\s*win\.by !== null/.test(layer), "opening a panel makes no window but its own");
+ok(/Timer\s*\{[^}]*running:\s*catcher\.active[^}]*ClickLayers\.claim\(catcher\)/.test(catcher), "the layers come after the panel");
+ok(/onActiveChanged:\s*if \(!catcher\.active\) ClickLayers\.release\(catcher\)/.test(catcher), "and go with it at once");
 
 for (const p of ["clipscape", "showcase"]) {
     const s = read(`hyprland/plugins/${p}/qml/panel/Panel.qml`);
