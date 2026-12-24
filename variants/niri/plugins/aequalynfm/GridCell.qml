@@ -83,7 +83,10 @@ Item {
             cell.arrive(cell.pane.beatsFor(cell.index));
 
         Qt.callLater(function() {
-            cell.placed = true;
+            // the folder may have changed again before this ran
+            if (cell)
+                cell.placed = true;
+
         });
     }
     transform: [
