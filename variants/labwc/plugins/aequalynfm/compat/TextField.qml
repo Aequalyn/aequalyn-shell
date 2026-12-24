@@ -1,5 +1,4 @@
 import QtQuick
-import "root:/settings"
 import "root:/i18n"
 
 // Spartan text field: 38px high, 10px radius, thin border, focus accent. Keeps
@@ -44,12 +43,11 @@ Item {
             anchors.rightMargin: 12
             spacing: 8
 
-            Text {
+            Icon {
                 visible: tf.icon !== ""
-                text: Tr.maybe(tf.icon)
+                name: tf.icon
                 color: Theme.subtext
-                font.family: AequalynSettings.monoFont
-                font.pixelSize: 16
+                size: 18
                 anchors.verticalCenter: parent.verticalCenter
             }
 
@@ -77,12 +75,11 @@ Item {
                 }
             }
 
-            Text {
+            Icon {
                 visible: tf.clearable && tf.text !== ""
-                text: Tr.maybe("close")
+                name: "close"
                 color: Theme.subtext
-                font.family: AequalynSettings.monoFont
-                font.pixelSize: 16
+                size: 18
                 anchors.verticalCenter: parent.verticalCenter
                 MouseArea {
                     anchors.fill: parent
