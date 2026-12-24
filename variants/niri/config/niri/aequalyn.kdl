@@ -15,7 +15,7 @@ include optional=true "aequalyn/cursor.kdl"
 include optional=true "aequalyn/input.kdl"
 
 environment {
-    QT_QPA_PLATFORMTHEME "gtk3"
+    QT_QPA_PLATFORMTHEME "qt6ct"
     AEQUALYN_COMPOSITOR "niri"
 }
 
