@@ -5,6 +5,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import "root:/settings"
 import "../../../plugins/atelier"
 import "root:/plugins/kit"
@@ -22,6 +23,14 @@ CcPage {
     // the themes with their own colours and wallpapers, as the picker lists them
     readonly property var themes: (Cc.theme && Cc.theme.folderThemes ? Cc.theme.folderThemes : [])
         .filter(f => f.hasPalette && (f.backgrounds || []).length > 0)
+    property var followers: []
+    Process {
+        running: true
+        command: ["aequalyn-app-themes", "--list"]
+        stdout: StdioCollector {
+            onStreamFinished: { try { page.followers = JSON.parse(text).filter(x => x && x.id && x.name); } catch (e) {} }
+        }
+    }
     readonly property var current: Cc.theme && Cc.theme.currentFolderId ? Cc.theme.folderTheme(Cc.theme.currentFolderId) : null
 
     // your desktop in these colours: the bar, docks and windows as they are
@@ -228,7 +237,25 @@ CcPage {
         CcToggle {
             setting: "themeApps"
             title: "Apps use these colours too"
-            sub: "Files, settings windows, editors and Discord match your desktop. Off leaves them as they come."
+            sub: "Files, terminals, editors, notes, Discord and more match your desktop. Off leaves them as they come."
+        }
+        // the installed apps that can follow (aequalyn-app-themes --list), each with its switch
+        CcMore {
+            visible: AequalynSettings.themeApps && page.followers.length > 0
+            title: "Which apps"
+            Repeater {
+                model: page.followers
+                delegate: CcToggle {
+                    required property var modelData
+                    title: modelData.name
+                    sub: modelData.live ? "Changes while it is open." : "Changes the next time it opens."
+                    checked: AequalynSettings.themeAppsOff.indexOf(modelData.id) < 0
+                    onToggled: v => {
+                        const off = AequalynSettings.themeAppsOff.filter(x => x !== modelData.id);
+                        AequalynSettings.apply("themeAppsOff", v ? off : off.concat([modelData.id]));
+                    }
+                }
+            }
         }
         CcToggle {
             title: "Show each theme on the whole desktop while choosing"

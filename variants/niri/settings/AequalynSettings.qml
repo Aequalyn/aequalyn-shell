@@ -35,6 +35,8 @@ QtObject {
     // "edge" (main, as it is pushed); aequalyn-update reads it from this file
     property string updateChannel: "stable"
     property bool themeApps: true
+    // apps (ids of aequalyn-app-themes --list) that keep their own colours
+    property var themeAppsOff: []
     // Publish the active accent to Chromium-based browsers via a managed policy.
     property bool themeBrowser: true
     property int barHeight: 32
@@ -748,6 +750,7 @@ QtObject {
             appearance: {
                 themeMode: root.themeMode,
                 themeApps: root.themeApps,
+                themeAppsOff: root.themeAppsOff,
                 themeBrowser: root.themeBrowser,
                 pluginOrder: root.pluginOrder,
                 barLeft: root.barLeft,
@@ -1032,7 +1035,7 @@ QtObject {
         // them on with it, or niri (border off) shows nothing changing.
         if (key === "borderSize" && Number(value) > 0) root.borderOn = true
         root.save()
-        if (key === "themeApps" || key === "themeMode")
+        if (key === "themeApps" || key === "themeAppsOff" || key === "themeMode")
             root.pendingRetheme = true
         if (key === "themeBrowser") {
             // Publish/withdraw the browser policy as soon as the toggle
@@ -1103,6 +1106,7 @@ QtObject {
 
         root.themeMode = pick(a.themeMode, root.themeMode)
         root.themeApps = pick(a.themeApps, root.themeApps)
+        root.themeAppsOff = Array.isArray(a.themeAppsOff) ? a.themeAppsOff.filter(x => typeof x === "string") : []
         root.themeBrowser = pick(a.themeBrowser, root.themeBrowser)
         root.barHeight = pick(a.barHeight, root.barHeight)
         root.barPosition = ["bottom", "left", "right"].indexOf(a.barPosition) >= 0 ? a.barPosition : "top"
