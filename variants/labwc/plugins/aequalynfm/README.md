@@ -6,6 +6,11 @@ Material icons, and follows Aequalyn's live theme palette.
 
 ## What is in here
 
+- `daemon/details.py` — what the preview pane says beyond the first look: what a
+  folder holds in all, kind by kind, and what is written in a photo, a song, a
+  video, a document, an archive, a text or a font. It reads in the background,
+  stops as soon as something else is picked, and leaves remote folders alone.
+  Settings → Files → "Every detail in the preview" turns it off.
 - `*.qml` — the file-manager windows, tabs, sidebar, preview pane, path bar,
   dialogs and menus.
 - `compat/` — the shims: an Aequalyn-backed `Theme` singleton, the stock
