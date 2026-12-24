@@ -24,7 +24,6 @@ Item {
     readonly property bool isCurrent: cell.tab !== null && cell.tab.current === cell.index && cell.pane.keyboardFocus
     readonly property real iconSize: cell.pane ? cell.pane.iconSize : Theme.dp(64)
     property bool dropping: false
-    property url dragImage
 
     // what the picture does under the pointer (Control Center -> Files -> Effects)
     readonly property bool lively: area.containsMouse && !cell.pane.dragging && Theme.motionScale > 0
@@ -246,7 +245,7 @@ Item {
             if (Math.abs(mouse.x - area.pressAt.x) + Math.abs(mouse.y - area.pressAt.y) < Theme.dp(8))
                 return ;
 
-            cell.pane.startDrag(cell.pane.dragUris(cell.uri), cell.dragImage);
+            cell.pane.startDrag(cell.pane.dragUris(cell.uri), area);
         }
         onPressed: (mouse) => {
             area.pressAt = Qt.point(mouse.x, mouse.y);
@@ -255,15 +254,7 @@ Item {
                 if (!cell.selected && !(mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)))
                     cell.tab.selectOnly(cell.index);
 
-                if (glyph.width > 0 && glyph.height > 0)
-                    glyph.grabToImage(function(r) {
-                        // the folder may have moved on while the grab ran:
-                        // leave the picture it had rather than touch a dead cell
-                        try {
-                            cell.dragImage = r.url;
-                        } catch (e) {
-                        }
-                    });
+                cell.pane.readyDrag(glyph);
             }
         }
         onClicked: (mouse) => {

@@ -15,6 +15,8 @@ Item {
     property string name: ""
     property real size: Theme.dp(64)
     property bool hovered: false
+    // its thumbnail is there at once instead of fading in
+    property bool still: false
     // kept for callers: Aequalyn always uses system icons, so it has no effect
     property bool legacy: false
     readonly property bool rig: (Quickshell.env("AEQUALYN_FM_SHOT") || "") !== ""
@@ -55,6 +57,8 @@ Item {
         color: Theme.surfaceHigh
 
         Behavior on opacity {
+            enabled: !glyph.still
+
             NumberAnimation {
                 duration: Theme.durMedium
             }

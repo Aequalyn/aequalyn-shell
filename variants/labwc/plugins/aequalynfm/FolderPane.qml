@@ -320,10 +320,46 @@ FocusScope {
     property string dragList: ""
     property url dragImage
 
-    function startDrag(uris, image) {
-        if (dragProxy.Drag.active)
+    // a drag's picture is being taken
+    property bool lifting: false
+
+    // a file is pressed: its look is copied, for the picture a drag would carry
+    function readyDrag(look) {
+        pane.lifting = false;
+        for (const k of ["size", "name", "slot", "icon", "thumb", "kind"])
+            dragLook[k] = look[k];
+    }
+
+    // The picture is taken of the copy and never of the row or cell itself: Qt hands
+    // it over from its drawing thread, and a click that opens a folder removes the
+    // rows meanwhile, which crashed the whole shell.
+    function startDrag(uris, area) {
+        if (dragProxy.Drag.active || pane.lifting)
             return ;
 
+        pane.lifting = true;
+        const asked = dragLook.width > 0 && dragLook.height > 0 && dragLook.grabToImage(function(r) {
+            if (!pane.lifting)
+                return ;
+
+            pane.lifting = false;
+            // let go, or gone with its folder, before the picture was there
+            let held = false;
+            try {
+                held = area.pressed;
+            } catch (e) {
+            }
+            if (held)
+                pane.carry(uris, r.url);
+
+        });
+        if (!asked) {
+            pane.lifting = false;
+            pane.carry(uris, "");
+        }
+    }
+
+    function carry(uris, image) {
         pane.dragList = uris;
         pane.dragImage = image;
         pane.app.dragImage = image;
@@ -353,6 +389,9 @@ FocusScope {
 
     function itemClicked(i, mouse, src) {
         var it = pane.tab.model.get(i);
+        if (!it)
+            return ;
+
         if (mouse.button === Qt.RightButton) {
             if (!pane.tab.isSelected(it.uri))
                 pane.tab.selectOnly(i);
@@ -554,6 +593,13 @@ FocusScope {
             break;
         }
         event.accepted = true;
+    }
+
+    FileGlyph {
+        id: dragLook
+
+        x: -10000
+        still: true
     }
 
     Item {

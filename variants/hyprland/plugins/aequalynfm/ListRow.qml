@@ -30,7 +30,6 @@ Item {
     readonly property bool joinUp: row.selected && row.neighbourSelected(-1)
     readonly property bool joinDown: row.selected && row.neighbourSelected(1)
     property bool dropping: false
-    property url dragImage
 
     // what the picture does under the pointer (Control Center -> Files -> Effects)
     readonly property bool lively: area.containsMouse && !row.pane.dragging && Theme.motionScale > 0
@@ -227,7 +226,7 @@ Item {
             if (Math.abs(mouse.x - area.pressAt.x) + Math.abs(mouse.y - area.pressAt.y) < Theme.dp(8))
                 return ;
 
-            row.pane.startDrag(row.pane.dragUris(row.uri), row.dragImage);
+            row.pane.startDrag(row.pane.dragUris(row.uri), area);
         }
         onPressed: (mouse) => {
             area.pressAt = Qt.point(mouse.x, mouse.y);
@@ -236,15 +235,7 @@ Item {
                 if (!row.selected && !(mouse.modifiers & (Qt.ControlModifier | Qt.ShiftModifier)))
                     row.tab.selectOnly(row.index);
 
-                if (glyph.width > 0 && glyph.height > 0)
-                    glyph.grabToImage(function(r) {
-                        // the folder may have moved on while the grab ran:
-                        // leave the picture it had rather than touch a dead row
-                        try {
-                            row.dragImage = r.url;
-                        } catch (e) {
-                        }
-                    });
+                row.pane.readyDrag(glyph);
             }
         }
         onClicked: (mouse) => {
