@@ -18,15 +18,25 @@ Canvas {
     property string font: "monospace"
     property bool live: false
 
-    readonly property var lines: ["~ $ aequalyn", "", "~ $ echo \"a light for every letter\"", "a light for every letter", "~ $ "]
-    // the way the cursor goes, in letters: typing a line, a jump up, typing, a jump back
-    readonly property var steps: {
-        const out = []
-        for (let x = 4; x <= 34; x++) out.push([x, 2])
-        for (let i = 0; i < 9; i++) out.push([34, 2])
-        for (let i = 0; i < 9; i++) out.push([4, 4])
-        for (let x = 4; x <= 12; x++) out.push([x, 0])
-        for (let i = 0; i < 9; i++) out.push([12, 0])
+    // what is typed, a frame a beat: the letters on the screen and where the cursor is, [column, row].
+    // A command is typed letter by letter, answered, and the last one clears the screen again.
+    readonly property var frames: {
+        const out = [], prompt = "~ $ "
+        let screen = [prompt]
+        const show = beats => {
+            const y = screen.length - 1, f = { lines: screen.slice(), at: [screen[y].length, y] }
+            for (let i = 0; i < beats; i++) out.push(f)
+        }
+        const type = text => {
+            for (const ch of text) { screen[screen.length - 1] += ch; show(ch === " " ? 2 : 1) }
+            show(5)
+        }
+        show(9)
+        type("echo \"a light for every letter\"")
+        screen.push("a light for every letter", prompt); show(10)
+        type("whoami")
+        screen.push("aequalyn", prompt); show(10)
+        type("clear")
         return out
     }
     property real t: 1.9
@@ -39,7 +49,7 @@ Canvas {
     onVisibleChanged: if (visible) requestPaint()
     Timer {
         interval: 33; repeat: true
-        running: art.live && art.visible && art.cfg.on
+        running: art.live && art.visible
         onTriggered: { art.t += 0.033; art.requestPaint() }
     }
 
@@ -52,10 +62,16 @@ Canvas {
         ctx.textBaseline = "middle"
         const cell = ctx.measureText("m").width
         const left = Math.max(row, (width - cell * 40) / 2), top = (height - row * 5) / 2
-        const beat = 0.085, n = art.steps.length
-        const at = i => { const s = art.steps[((i % n) + n) % n]; return { x: left + (s[0] + 0.5) * cell, y: top + (s[1] + 0.5) * row } }
+        const beat = 0.085, n = art.frames.length, c = art.cfg
+        // the cursor's shape, and its middle, where the trail starts; the light and the halo
+        // sit on its letter
+        const thin = Math.max(2, cell * 0.16), low = Math.max(2, row * 0.1)
+        const w = c.shape === "beam" ? thin : cell, h = c.shape === "underline" ? low : row
+        const frame = i => art.frames[((i % n) + n) % n]
+        const at = i => { const s = frame(i).at; return { x: left + s[0] * cell + w / 2, y: top + (s[1] + 1) * row - h / 2 } }
         const now = Math.floor(art.t / beat), into = art.t - now * beat
-        const head = at(now), c = art.cfg
+        const head = at(now), lines = frame(now).lines
+        const overX = (cell - w) / 2, overY = (h - row) / 2
         // how long the cursor has stood still
         let still = into
         for (let i = 1; i < 20 && at(now - i).x === head.x && at(now - i).y === head.y; i++) still += beat
@@ -65,12 +81,12 @@ Canvas {
 
         // the letters, the near ones in the light's colour
         const base = [art.ink.r * 255, art.ink.g * 255, art.ink.b * 255], dim = [art.quiet.r * 255, art.quiet.g * 255, art.quiet.b * 255]
-        for (let l = 0; l < art.lines.length; l++) for (let i = 0; i < art.lines[l].length; i++) {
+        for (let l = 0; l < lines.length; l++) for (let i = 0; i < lines[l].length; i++) {
             const x = left + i * cell, y = top + (l + 0.5) * row
-            const far = Math.hypot((x + cell / 2 - head.x) / (c.lanternReach * cell), (y - head.y) / (Math.max(1.7, c.lanternReach * 0.22) * row))
+            const far = Math.hypot((x + cell / 2 - head.x - overX) / (c.lanternReach * cell), (y - head.y - overY) / (Math.max(1.7, c.lanternReach * 0.22) * row))
             const k = c.on && c.lantern ? lit * c.lanternStrength / 100 * Math.max(0, 1 - far) : 0
-            ctx.fillStyle = Ink.css(Ink.mix(i < 3 && l !== 3 ? dim : base, tone(far * 0.5), Math.min(1, k * 1.4)), 1)
-            ctx.fillText(art.lines[l][i], x, y)
+            ctx.fillStyle = Ink.css(Ink.mix(i < 3 && l % 2 === 0 ? dim : base, tone(far * 0.5), Math.min(1, k * 1.4)), 1)
+            ctx.fillText(lines[l][i], x, y)
         }
 
         if (c.on) {
@@ -83,11 +99,29 @@ Canvas {
             const moved = pts.length > 1 ? Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) : 0
             const dt = Math.max(0, Math.min(0.1, art.t - art.last))
             art.last = art.t
-            Paint.frame(ctx, {
-                cfg: Object.assign({}, c, { trailSize: c.trailSize / 100 * row, haloSize: c.haloSize / 100 * row, findSize: 10,
-                                            haloShow: "always", haloStrength: c.haloStrength * (c.haloShow === "always" ? 1 : lit) }),
-                pts, x: pts[0].x, y: pts[0].y, here: true, w: width, h: height, colors: art.colors, time: art.t,
-                dt, moved, speed: 0.5, still: 0, findAge: 99, mem: art.mem })
+            const fresh = Math.max(0, 1 - still / life)     // a trail thins out as the cursor rests
+            const see = { trailSize: c.trailSize / 100 * row * fresh, trailStrength: c.trailStrength * fresh, haloSize: c.haloSize / 100 * row, findSize: 10,
+                          haloShow: "always", haloStrength: c.haloStrength * (c.haloShow === "always" ? 1 : lit) }
+            const paint = (only, x, y, mem) => Paint.frame(ctx, {
+                cfg: Object.assign({}, c, see, only), pts, x, y, here: true, w: width, h: height, colors: art.colors,
+                time: art.t, dt, moved, speed: 0.5, still: 0, findAge: 99, mem })
+            paint({ trail: "none" }, pts[0].x + overX, pts[0].y + overY, ({}))
+            // a comet and a ribbon end at the cursor, as in the terminals: nothing in front of it
+            const back = pts.find(p => Math.hypot(p.x - pts[0].x, p.y - pts[0].y) > 0.5)
+            ctx.save()
+            if (back && (c.trail === "comet" || c.trail === "ribbon")) {
+                const far = width + height, d = Math.hypot(back.x - pts[0].x, back.y - pts[0].y)
+                const dx = (back.x - pts[0].x) / d * far, dy = (back.y - pts[0].y) / d * far
+                ctx.beginPath()
+                ctx.moveTo(pts[0].x - dy, pts[0].y + dx)
+                ctx.lineTo(pts[0].x + dy, pts[0].y - dx)
+                ctx.lineTo(pts[0].x + dy + dx, pts[0].y - dx + dy)
+                ctx.lineTo(pts[0].x - dy + dx, pts[0].y + dx + dy)
+                ctx.closePath()
+                ctx.clip()
+            }
+            if (fresh > 0) paint({ halo: "none" }, pts[0].x, pts[0].y, art.mem)
+            ctx.restore()
             if (c.embers) for (let i = 0; i < 9; i++) {
                 const u = (art.t * 1.1 + i * 0.37) % 1, born = at(now - Math.floor(u * 8)), sway = Math.sin(i * 5.1 + u * 5) * cell * 0.6
                 ctx.fillStyle = Ink.css(tone(u), lit * Math.min(1, u * 8) * (1 - u))
@@ -100,9 +134,6 @@ Canvas {
         // the cursor
         const own = c.on && ["custom", "gradient", "speed", "palette", "border"].indexOf(c.colorMode) >= 0 ? tone(0) : (art.colors.accent || base)
         ctx.fillStyle = Ink.css(own, 1)
-        const x = head.x - cell / 2, y = head.y - row / 2
-        if (c.shape === "beam") ctx.fillRect(x, y, Math.max(2, cell * 0.16), row)
-        else if (c.shape === "underline") ctx.fillRect(x, y + row * 0.88, cell, Math.max(2, row * 0.1))
-        else ctx.fillRect(x, y, cell, row)
+        ctx.fillRect(head.x - w / 2, head.y - h / 2, w, h)
     }
 }
