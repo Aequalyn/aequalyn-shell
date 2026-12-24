@@ -20,6 +20,7 @@ import Quickshell.Io
 import "../style/BarLooks.js" as BarLooks
 import "../style/Style.js" as Style
 import "../style/ConsoleLook.js" as ConsoleLook
+import "TerminalCursor.js" as TerminalCursor
 import "../style/parts/Community.js" as Community
 import "center/LockDesigns.js" as LockDesigns
 import "../plugins/bar/widgets/Widgets.js" as Widgets
@@ -258,6 +259,25 @@ QtObject {
     // aequalyn-startup: a list per session, the sessions that share one, the main screen
     readonly property var startupDefaults: ({ lists: {}, same: {}, main: {} })
     property var startupCfg: startupDefaults
+    // the terminals' text cursor (Control Center > Look > Terminal cursor), given to them by
+    // aequalyn-terminal-cursor once the settings are written
+    property var terminalCursorCfg: TerminalCursor.clean(null)
+    property bool pendingTerminalCursor: false
+    function setTerminalCursor(cfg) {
+        root.terminalCursorCfg = TerminalCursor.clean(cfg)
+        root.pendingTerminalCursor = true
+        root.save()
+    }
+    function applyTerminalCursor() {
+        if (root.walled) return
+        if (terminalCursorProc.running) { terminalCursorProc.again = true; return }
+        terminalCursorProc.running = true
+    }
+    property Process terminalCursorProc: Process {
+        property bool again: false
+        command: [Quickshell.env("HOME") + "/.local/bin/aequalyn-terminal-cursor", "apply"]
+        onExited: if (again) { again = false; root.applyTerminalCursor() }
+    }
     property var wallpaperCfg: wallpaperDefaults
     property var paletteCfg: paletteDefaults
     property var atelierCfg: atelierDefaults
@@ -809,6 +829,7 @@ QtObject {
             atelier: root.atelierCfg,
             backdrop: root.backdropCfg,
             startup: root.startupCfg,
+            terminalCursor: root.terminalCursorCfg,
             quickPanel: root.quickPanelCfg,
             desktopMenu: root.desktopMenuCfg,
             panelLook: root.panelLookCfg,
@@ -1194,6 +1215,7 @@ QtObject {
         root.atelierCfg = root._merge(root.atelierDefaults, d.atelier)
         root.backdropCfg = root._merge(root.backdropDefaults, d.backdrop)
         root.startupCfg = root._merge(root.startupDefaults, d.startup)
+        root.terminalCursorCfg = TerminalCursor.clean(d.terminalCursor)
         root.quickPanelCfg = root._merge(root.quickPanelDefaults, d.quickPanel)
         root.desktopMenuCfg = root._merge(root.desktopMenuDefaults, d.desktopMenu)
         root.consoleCfg = ConsoleLook.clean(d.console)
@@ -1347,6 +1369,10 @@ QtObject {
             if (root.pendingRetheme) {
                 root.pendingRetheme = false
                 root.retheme()
+            }
+            if (root.pendingTerminalCursor) {
+                root.pendingTerminalCursor = false
+                root.applyTerminalCursor()
             }
             if (root.pendingFontApply) {
                 root.pendingFontApply = false

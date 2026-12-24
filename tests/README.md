@@ -36,6 +36,7 @@ running shell (the watchdog tests create their own temporary sandbox).
 | `panel-outside.test.js` | On Hyprland a clear layer, not a grab, takes the clicks beside a bar panel; niri and labwc keep their grab. | A panel would get clicks made outside it again, or a password box beside it lost the keyboard. |
 | `plugin-manager-swap.test.js` | PluginManager watches the config-swap marker, treats swap failures as transient and schedules a retry. | A config update could leave plugins unloaded. |
 | `sandbox-settings.test.js` | Settings of sandboxed plugins reach their store over the sandbox host's IPC bridge (night light, battery guard, breaks, disk watch). | Those plugin settings become silent no-ops again. |
+| `terminal-cursor.test.js` | The Terminal cursor page's settings: odd values put right, a terminal turned off and on, and the mouse cursor's look in a terminal's sizes. | The terminals would get a broken look, or not the mouse cursor's. |
 | `startup.test.js` | The Start-up page's lists: every way three sessions can share them, and the main screen standing in for one that is not plugged in. | An app would open in the wrong session or on the wrong screen, or a list would be lost when sessions share. |
 | `store-install.test.js` | Store's Apps list uses the install chooser's categories without embedding its pages. | Store/install chooser wiring drifted. |
 | `watchdog-gate.test.js` | A root request reaches the approval window and its answer, including during login, shell restart or a busy loop. | Privileged actions could hang or bypass consent. |
