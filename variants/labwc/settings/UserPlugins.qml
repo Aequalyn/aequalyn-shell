@@ -2,7 +2,7 @@ pragma Singleton
 // Plugins installed by the Store, beside the built-in ones (Plugins.js): every folder in
 // ~/.local/share/aequalyn/plugins with a plugin.json. Read at start and on
 // `qs ipc call plugins rescan` (the Store calls it after every install, update and
-// remove). Each entry has the built-ins' shape, { id, label, source }, plus `info`: what
+// remove): an updated plugin runs its new code at once. Each entry has the built-ins' shape, { id, label, source }, plus `info`: what
 // PluginInfo.js says about a built-in (icon, group, keys, about), from the manifest.
 // A plugin whose id is a built-in's (Plugins.js) is refused: it could never run
 // alongside the real one, and would only shadow it.
@@ -36,8 +36,27 @@ Singleton {
     property Process scan: Process {
         running: true
         command: ["python3", "-c", `
-import json, pathlib, re, sys
+import hashlib, json, os, pathlib, re, sys
 out = []
+# Where a plugin is loaded from. Qt keeps every file it has read, by its address, until the shell
+# restarts: an updated plugin went on running its old code. So each state of a plugin's code has
+# an address of its own, a link to its folder.
+def fresh(folder):
+    try:
+        h = hashlib.sha256()
+        for f in sorted(folder.rglob('*')):
+            if f.is_file() and (f.suffix in ('.qml', '.js', '.mjs', '.json') or f.name == 'qmldir'):
+                s = f.stat()
+                h.update(f'{f.relative_to(folder)} {s.st_size} {s.st_mtime_ns} {s.st_ino};'.encode())
+        links = pathlib.Path(os.environ['XDG_RUNTIME_DIR']) / 'aequalyn-plugins'
+        links.mkdir(mode=0o700, exist_ok=True)
+        link = links / f'{folder.name}-{h.hexdigest()[:12]}'
+        if not link.is_symlink() or os.readlink(link) != str(folder):
+            link.unlink(missing_ok=True)
+            link.symlink_to(folder)
+        return link
+    except (KeyError, OSError):
+        return folder
 for m in sorted(pathlib.Path(sys.argv[1]).glob('*/plugin.json')):
     try:
         d = json.loads(m.read_text())
@@ -72,6 +91,7 @@ for m in sorted(pathlib.Path(sys.argv[1]).glob('*/plugin.json')):
                     continue
                 nr.append({'id': aid, 'label': str(a.get('label', aid))[:128],
                            'command': argv, 'about': str(a.get('about', ''))[:512]})
+        code = fresh(m.parent)
         pv = next((str(p) for p in [m.parent / 'preview.png', m.parent / 'preview.jpg',
                                     m.parent / 'preview.webp', m.parent / 'preview.mp4',
                                     m.parent / 'preview.webm'] if p.is_file()), '')
@@ -85,8 +105,8 @@ for m in sorted(pathlib.Path(sys.argv[1]).glob('*/plugin.json')):
             sw = sl.get('width', 32)
             bx = max(16, min(400, sw)) if isinstance(sw, int) else 32
         w = d.get('widget', '') if g != 'background' else ''
-        w = (m.parent / w).as_uri() if isinstance(w, str) and re.match(r'^[A-Za-z0-9_-]+\\.qml$', w) and (m.parent / w).is_file() else ''
-        out.append({'id': i, 'label': str(d.get('label', i)), 'source': (m.parent / e).as_uri(), 'widget': w, 'boxed': bx,
+        w = (code / w).as_uri() if isinstance(w, str) and re.match(r'^[A-Za-z0-9_-]+\\.qml$', w) and (m.parent / w).is_file() else ''
+        out.append({'id': i, 'label': str(d.get('label', i)), 'source': (code / e).as_uri(), 'widget': w, 'boxed': bx,
                     'version': str(d.get('version', '')),
                     'info': {'icon': str(d.get('icon', '')), 'group': g, 'keys': str(d.get('keys', '')),
                              'page': '', 'about': str(d.get('about', '')), 'user': True,
