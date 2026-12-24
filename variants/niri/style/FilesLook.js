@@ -29,6 +29,7 @@ var settings = {
     columnWidth: { range: [140, 360], fallback: 210 },
     tabs:        { options: ["always", "many"], fallback: "always" },
     footer:      { bool: true, fallback: true },
+    details:     { bool: true, fallback: true },   // all there is to know in the preview, or only the first few
     focus:       { bool: true, fallback: false },       // the folder alone: no bar, tabs or foot
     colSize:     { bool: true, fallback: true },
     colDate:     { bool: true, fallback: true },

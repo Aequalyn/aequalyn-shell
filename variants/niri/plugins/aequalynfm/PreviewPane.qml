@@ -73,11 +73,58 @@ Item {
         return t > 0 ? new Date(t * 1000).toLocaleString(Qt.locale(), "d MMMM yyyy, hh:mm") : "";
     }
 
-    function rows() {
+    function num(n) {
+        return Number(n).toLocaleString(Tr.locale, "f", 0);
+    }
+
+    function many(files, dirs) {
         var out = [];
+        if (dirs > 0)
+            out.push(dirs === 1 ? Tr.t("1 folder") : Tr.t("%1 folders", [prev.num(dirs)]));
+
+        if (files > 0)
+            out.push(files === 1 ? Tr.t("1 file") : Tr.t("%1 files", [prev.num(files)]));
+
+        return out.length > 0 ? out.join(", ") : Tr.t("Nothing");
+    }
+
+    function clock(seconds) {
+        var s = Math.round(seconds);
+        return (s >= 3600 ? Math.floor(s / 3600) + ":" + ("0" + Math.floor(s % 3600 / 60)).slice(-2) : Math.floor(s / 60)) + ":" + ("0" + s % 60).slice(-2);
+    }
+
+    function short(path) {
+        var home = prev.app.home;
+        return path === home ? "~" : path.indexOf(home + "/") === 0 ? "~" + path.slice(home.length) : path;
+    }
+
+    // a file found deeper: go to where it is, and pick it out there
+    function reveal(path) {
+        var name = path.slice(path.lastIndexOf("/") + 1);
+        var folder = path.slice(0, path.lastIndexOf("/")) || "/";
+        if (prev.tab && prev.tab.path === folder) {
+            prev.tab.selectByName(name);
+            return ;
+        }
+        prev.win.pendingSelect = name;
+        prev.win.go(folder);
+    }
+
+    // [{title, rows: [[label, value, path to go to]], kinds}], in the order they are shown
+    function parts() {
         var i = prev.infoFits ? prev.info : null;
+        var m = Wear.cfg.details ? prev.more : null;
+        var t = m && m.tree ? m.tree : null;
+        var d = m && m.inside ? m.inside : ({});
+        var first = [], inside = [], file = [], out = [], dirs = 0;
+        function add(list, label, value, path) {
+            if (value !== undefined && value !== null && value !== "" && value !== 0)
+                list.push([label, String(value), path || ""]);
+
+        }
+
         if (prev.kind === "many") {
-            var bytes = 0, files = 0, dirs = 0;
+            var bytes = 0, files = 0;
             for (var k = 0; k < prev.items.length; k++) {
                 if (prev.items[k].kind === "dir") {
                     dirs++;
@@ -86,44 +133,221 @@ Item {
                     bytes += prev.items[k].size;
                 }
             }
-            out.push(["Items", (files > 0 ? files + (files === 1 ? " file" : " files") : "") + (files > 0 && dirs > 0 ? ", " : "") + (dirs > 0 ? dirs + (dirs === 1 ? " folder" : " folders") : "")]);
-            if (files > 0)
-                out.push(["Size", prev.app.sizeText(bytes)]);
+            add(first, "Items", prev.many(files, dirs));
+            if (!t && files > 0)
+                add(first, "Size", prev.app.sizeText(bytes));
 
-            return out;
-        }
-        if (prev.kind === "folder") {
+        } else if (prev.kind === "folder") {
             if (i && i.files !== undefined)
-                out.push(["Contains", (i.files + i.dirs === 0 ? "Nothing" : (i.dirs > 0 ? i.dirs + (i.dirs === 1 ? " folder" : " folders") : "") + (i.dirs > 0 && i.files > 0 ? ", " : "") + (i.files > 0 ? i.files + (i.files === 1 ? " file" : " files") : "")) + (i.more ? " or more" : "")]);
+                add(first, "Contains", prev.many(i.files, i.dirs) + (i.more ? "+" : ""));
 
-            if (i)
-                out.push(["Modified", prev.when(i.mtime)]);
+            if (t)
+                add(first, "Hidden items", t.hidden > 0 ? prev.num(t.hidden) : "");
 
-            return out;
+            if (i) {
+                add(first, "Modified", prev.when(i.mtime));
+                add(first, "Created", Wear.cfg.details && i.ctime !== i.mtime ? prev.when(i.ctime) : "");
+            }
+        } else if (prev.one) {
+            add(first, "Kind", (i && i.desc) || prev.one.desc || prev.one.mime);
+            add(first, "Size", prev.app.sizeText(prev.one.size) + (m && prev.one.size >= 1000 ? " (" + Tr.t("%1 bytes", [prev.num(prev.one.size)]) + ")" : ""));
+            add(first, "Modified", prev.when(prev.one.mtime));
+            add(first, "Created", i && i.ctime !== prev.one.mtime ? prev.when(i.ctime) : "");
+            add(first, "Opened", m && m.atime ? prev.when(m.atime) : "");
+            var w = (i && i.width) || d.width, h = (i && i.height) || d.height;
+            add(inside, "Title", d.title);
+            add(inside, "Artist", d.artist);
+            add(inside, "Album", d.album);
+            add(inside, "Track", d.track);
+            add(inside, "Genre", d.genre);
+            add(inside, "Year", d.year);
+            add(inside, "Author", d.author);
+            add(inside, "Dimensions", w ? w + " × " + h + (m && w * h >= 1e+06 ? " · " + (w * h / 1e+06).toFixed(1) + " MP" : "") : "");
+            add(inside, "Pages", prev.pages || d.pages);
+            add(inside, "Slides", d.slides);
+            add(inside, "Paper", d.paper ? d.paper[0] + " × " + d.paper[1] + " mm" : "");
+            var secs = prev.duration > 0 ? prev.duration / 1000 : d.seconds || 0;
+            add(inside, "Duration", (prev.kind === "video" || prev.kind === "audio") && secs > 0 ? prev.clock(secs) : "");
+            add(inside, "Video", d.video ? d.video.toUpperCase() + (d.fps ? " · " + d.fps + " fps" : "") + (d.hdr ? " · HDR" : "") : "");
+            add(inside, "Sound", d.audio ? d.audio.toUpperCase() + (d.rate ? " · " + d.rate / 1000 + " kHz" : "") + (d.channels ? " · " + (d.channels === 1 ? Tr.t("mono") : d.channels === 2 ? Tr.t("stereo") : Tr.t("%1 channels", [d.channels])) : "") : "");
+            add(inside, "Subtitles", d.subtitles);
+            add(inside, "Bitrate", d.bitrate ? (d.bitrate >= 1e+06 ? (d.bitrate / 1e+06).toFixed(1) + " Mbit/s" : Math.round(d.bitrate / 1000) + " kbit/s") : "");
+            add(inside, "Taken", d.taken ? prev.taken(d.taken) : "");
+            add(inside, "Camera", d.camera);
+            add(inside, "Lens", d.lens);
+            var shot = [];
+            if (d.exposure)
+                shot.push(d.exposure < 0.4 ? "1/" + Math.round(1 / d.exposure) + " s" : Math.round(d.exposure * 10) / 10 + " s");
+
+            if (d.aperture)
+                shot.push("f/" + Math.round(d.aperture * 10) / 10);
+
+            if (d.iso)
+                shot.push("ISO " + d.iso);
+
+            if (d.focal)
+                shot.push(Math.round(d.focal) + " mm");
+
+            add(inside, "Exposure", shot.join(" · "));
+            add(inside, "Taken at", d.place ? d.place[0] + ", " + d.place[1] : "");
+            add(inside, "Made with", d.software);
+            add(inside, "Lines of text", d.lines ? prev.num(d.lines) : "");
+            add(inside, "Words", d.words ? prev.num(d.words) : "");
+            add(inside, "Characters", d.chars ? prev.num(d.chars) : "");
+            add(inside, "Encoding", d.encoding === "other" ? Tr.t("Not UTF-8") : d.encoding);
+            add(inside, "Contains", d.packed !== undefined ? prev.many(d.packed, 0) + (d.more ? "+" : "") : "");
+            add(inside, "Unpacked", d.unpacked ? prev.app.sizeText(d.unpacked) + (d.more ? "+" : "") : "");
+            add(inside, "Font", d.family ? d.family + (d.style ? " · " + d.style : "") : "");
+            add(inside, "Protection", d.locked ? Tr.t("Needs a password") : "");
         }
-        if (!prev.one)
-            return out;
+        out.push({
+            "title": "",
+            "rows": first,
+            "kinds": []
+        });
+        if (inside.length > 0)
+            out.push({
+            "title": prev.kind === "image" || prev.kind === "gif" ? "Picture" : prev.kind === "video" ? "Video" : prev.kind === "audio" ? "Sound" : d.packed !== undefined ? "Archive" : d.family ? "Font" : prev.kind === "text" ? "Text" : "Document",
+            "rows": inside,
+            "kinds": []
+        });
 
-        out.push(["Kind", (i && i.desc) || prev.one.desc || prev.one.mime]);
-        out.push(["Size", prev.app.sizeText(prev.one.size)]);
-        if (i && i.width)
-            out.push(["Dimensions", i.width + " × " + i.height]);
+        if (t) {
+            var all = [];
+            add(all, "Size", prev.app.sizeText(t.size) + (t.done ? "" : "…"));
+            add(all, "Items", prev.many(t.files, t.dirs + (prev.kind === "many" ? dirs : 0)) + (t.done ? "" : "…"));
+            if (t.largest)
+                add(all, "Largest file", prev.tail(t.largest.path) + " · " + prev.app.sizeText(t.largest.size), t.largest.path);
 
-        if (prev.kind === "pdf" && prev.pages > 0)
-            out.push(["Pages", String(prev.pages)]);
+            if (t.newest)
+                add(all, "Last changed", prev.tail(t.newest.path) + " · " + prev.when(t.newest.mtime), t.newest.path);
 
-        if ((prev.kind === "video" || prev.kind === "audio") && prev.duration > 0) {
-            var s = Math.round(prev.duration / 1000);
-            out.push(["Length", (s >= 3600 ? Math.floor(s / 3600) + ":" + ("0" + Math.floor(s % 3600 / 60)).slice(-2) : Math.floor(s / 60)) + ":" + ("0" + s % 60).slice(-2)]);
+            add(all, "Not readable", t.denied > 0 ? prev.many(0, t.denied) : "");
+            var kinds = Object.keys(t.kinds).map(function(key) {
+                return {
+                    "key": key,
+                    "count": t.kinds[key][0],
+                    "size": t.kinds[key][1]
+                };
+            }).sort(function(a, b) {
+                return b.size - a.size || b.count - a.count;
+            });
+            out.push({
+                "title": prev.kind === "many" ? "All together" : "Everything inside",
+                "rows": all,
+                "kinds": kinds
+            });
         }
-        out.push(["Modified", prev.when(prev.one.mtime)]);
-        if (i && i.ctime > 0 && i.ctime !== prev.one.mtime)
-            out.push(["Created", prev.when(i.ctime)]);
+        if (prev.kind !== "many" && i && (Wear.cfg.details || (prev.tab && (prev.tab.searching || prev.tab.isRecent)))) {
+            add(file, "Where", i.where ? prev.short(i.where) : "");
+            if (m) {
+                add(file, "Links to", m.target);
+                add(file, "Opens with", prev.kind !== "folder" ? m.opens : "");
+                add(file, "Git branch", m.git);
+                add(file, "Owner", m.owner ? m.owner + (m.group && m.group !== m.owner ? " · " + m.group : "") : "");
+                add(file, "Permissions", m.mode ? m.mode + (m.octal ? " (" + m.octal + ")" : "") : "");
+                add(file, "Free space", m.total > 0 ? Tr.t("%1 of %2", [prev.app.sizeText(m.free), prev.app.sizeText(m.total)]) : "");
+            }
+            if (file.length > 0)
+                out.push({
+                "title": Wear.cfg.details ? "On the disk" : "",
+                "rows": file,
+                "kinds": []
+            });
 
-        if (prev.tab && (prev.tab.searching || prev.tab.isRecent) && i)
-            out.push(["Where", i.where]);
-
+        }
         return out;
+    }
+
+    function tail(path) {
+        return path.slice(path.lastIndexOf("/") + 1);
+    }
+
+    // a camera's "2026:11:09 21:51:00"
+    function taken(text) {
+        var p = /^(\d{4})[:-](\d\d)[:-](\d\d)[ T](\d\d):(\d\d)/.exec(text);
+        return p ? prev.when(new Date(+p[1], +p[2] - 1, +p[3], +p[4], +p[5]).getTime() / 1000) : text;
+    }
+
+    readonly property var kindLooks: ({
+        "pictures": ["Pictures", Theme.accent],
+        "videos": ["Videos", Wear.palette[4]],
+        "music": ["Music", Wear.palette[2]],
+        "documents": ["Documents", Wear.palette[1]],
+        "archives": ["Archives", Wear.palette[3]],
+        "code": ["Code", Qt.tint(Theme.accent, Theme.alpha(Theme.text, 0.55))],
+        "other": ["Other", Theme.alpha(Theme.text, 0.35)]
+    })
+    // what the daemon found out since (details), for what was asked last
+    property var more: null
+    property int token: 0
+    property string pane: ""
+    readonly property bool full: Wear.cfg.details
+    readonly property bool live: prev.visible && (prev.large || prev.width > 0)
+    // what is asked about: the subject, or all that is picked
+    readonly property string asked: prev.items.length > 1 ? prev.items.map(function(it) {
+        return it.uri;
+    }).join("\n") : prev.subject
+
+    function study() {
+        prev.token++;
+        prev.app.call("details", {
+            "pane": prev.pane,
+            "token": prev.token,
+            "uris": prev.live && Wear.cfg.details && prev.asked !== "" ? prev.asked.split("\n") : []
+        });
+    }
+
+    onAskedChanged: {
+        prev.more = null;
+        // the look at what was picked before is over
+        prev.token++;
+        ask.restart();
+    }
+    onLiveChanged: {
+        if (prev.live)
+            ask.restart();
+        else
+            prev.study();
+    }
+    Component.onDestruction: prev.app.call("details", {
+        "pane": prev.pane,
+        "uris": []
+    })
+
+    Connections {
+        function onDetailsEvent(ev) {
+            if (ev.pane === prev.pane && ev.token === prev.token)
+                prev.more = ev;
+
+        }
+
+        target: prev.app
+    }
+
+    onFullChanged: ask.restart()
+
+    // something came to the open folder, or left it: what is said about it is old
+    Connections {
+        function onCountChanged() {
+            if (prev.folderSelf && prev.live)
+                again.restart();
+
+        }
+
+        target: prev.tab ? prev.tab.model : null
+        ignoreUnknownSignals: true
+    }
+
+    Timer {
+        id: again
+
+        interval: 900
+        onTriggered: {
+            if (prev.folderSelf)
+                ask.restart();
+
+        }
     }
 
     onSubjectChanged: {
@@ -131,7 +355,10 @@ Item {
         prev.duration = 0;
         ask.restart();
     }
-    Component.onCompleted: ask.restart()
+    Component.onCompleted: {
+        prev.pane = "pane" + prev.app.nextPane();
+        ask.restart();
+    }
 
     // a moment's wait, so running through a folder with the keys asks once
     Timer {
@@ -140,7 +367,11 @@ Item {
         interval: 110
         onTriggered: {
             var want = prev.subject;
-            if (want === "" || !prev.visible)
+            if (!prev.live)
+                return ;
+
+            prev.study();
+            if (want === "")
                 return ;
 
             prev.app.call("peek", {
@@ -293,40 +524,6 @@ Item {
 
                 }
 
-                // what there is to know
-                Column {
-                    width: parent.width
-                    spacing: Theme.dp(8)
-
-                    Repeater {
-                        model: prev.infoFits || prev.kind === "many" || prev.one ? prev.rows() : []
-
-                        delegate: Column {
-                            required property var modelData
-
-                            width: parent.width
-                            spacing: Theme.dp(1)
-
-                            LText {
-                                role: "labelMedium"
-                                text: Tr.maybe(modelData[0])
-                                color: Theme.subtext
-                            }
-
-                            LText {
-                                width: parent.width
-                                role: "bodyMedium"
-                                text: modelData[1]
-                                color: Theme.text
-                                wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-                            }
-
-                        }
-
-                    }
-
-                }
-
                 // what to do with it
                 Row {
                     visible: prev.one !== null || prev.kind === "many"
@@ -356,6 +553,174 @@ Item {
                         onClicked: prev.win.runItem("properties", prev.one, prev.items)
 
                         Tip {
+                        }
+
+                    }
+
+                }
+
+                // what there is to know, part by part
+                Repeater {
+                    model: prev.infoFits || prev.kind === "many" || prev.one ? prev.parts() : []
+
+                    delegate: Column {
+                        id: part
+
+                        required property var modelData
+
+                        width: body.width
+                        spacing: Theme.dp(8)
+
+                        Rectangle {
+                            visible: part.modelData.title !== ""
+                            width: parent.width
+                            height: 1
+                            color: Theme.alpha(Theme.text, 0.1)
+                        }
+
+                        LText {
+                            visible: part.modelData.title !== ""
+                            width: parent.width
+                            topPadding: Theme.dp(4)
+                            role: "labelLarge"
+                            text: Tr.maybe(part.modelData.title)
+                            color: Theme.accent
+                            elide: Text.ElideRight
+                        }
+
+                        // what fills it, kind by kind
+                        Row {
+                            id: bar
+
+                            readonly property real whole: part.modelData.kinds.reduce(function(sum, k) {
+                                return sum + k.size;
+                            }, 0)
+                            // too little to see is only in the list below
+                            readonly property var seen: part.modelData.kinds.filter(function(k) {
+                                return k.size > bar.whole * 0.015;
+                            })
+                            readonly property real all: bar.seen.reduce(function(sum, k) {
+                                return sum + k.size;
+                            }, 0)
+
+                            visible: bar.all > 0
+                            width: parent.width
+                            height: Theme.dp(8)
+                            spacing: 2
+
+                            Repeater {
+                                model: bar.all > 0 ? bar.seen : []
+
+                                delegate: Rectangle {
+                                    required property var modelData
+
+                                    width: (bar.width - 2 * (bar.seen.length - 1)) * modelData.size / bar.all
+                                    height: bar.height
+                                    radius: 3
+                                    color: prev.kindLooks[modelData.key][1]
+                                }
+
+                            }
+
+                        }
+
+                        Column {
+                            width: parent.width
+                            spacing: Theme.dp(4)
+                            visible: part.modelData.kinds.length > 0
+
+                            Repeater {
+                                model: part.modelData.kinds
+
+                                delegate: Item {
+                                    id: kindRow
+
+                                    required property var modelData
+
+                                    width: parent.width
+                                    height: kindName.implicitHeight
+
+                                    Rectangle {
+                                        id: dot
+
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        width: Theme.dp(8)
+                                        height: width
+                                        radius: width / 2
+                                        color: prev.kindLooks[kindRow.modelData.key][1]
+                                    }
+
+                                    LText {
+                                        id: kindName
+
+                                        anchors.left: dot.right
+                                        anchors.leftMargin: Theme.dp(8)
+                                        anchors.right: kindSize.left
+                                        anchors.rightMargin: Theme.dp(6)
+                                        role: "bodyMedium"
+                                        text: Tr.maybe(prev.kindLooks[kindRow.modelData.key][0]) + " · " + prev.num(kindRow.modelData.count)
+                                        color: Theme.text
+                                        elide: Text.ElideRight
+                                    }
+
+                                    LText {
+                                        id: kindSize
+
+                                        anchors.right: parent.right
+                                        role: "bodyMedium"
+                                        text: prev.app.sizeText(kindRow.modelData.size)
+                                        color: Theme.subtext
+                                    }
+
+                                }
+
+                            }
+
+                        }
+
+                        Repeater {
+                            model: part.modelData.rows
+
+                            delegate: Column {
+                                id: row
+
+                                required property var modelData
+                                readonly property bool leads: row.modelData[2] !== ""
+
+                                width: parent.width
+                                spacing: Theme.dp(1)
+
+                                LText {
+                                    role: "labelMedium"
+                                    text: Tr.maybe(row.modelData[0])
+                                    color: Theme.subtext
+                                }
+
+                                LText {
+                                    width: parent.width
+                                    role: "bodyMedium"
+                                    text: row.modelData[1]
+                                    textFormat: Text.PlainText
+                                    color: row.leads && rowArea.containsMouse ? Theme.accent : Theme.text
+                                    wrapMode: Text.WrapAtWordBoundaryOrAnywhere
+                                    maximumLineCount: 5
+                                    elide: Text.ElideRight
+
+                                    // the largest file and the like: a click goes to it
+                                    MouseArea {
+                                        id: rowArea
+
+                                        anchors.fill: parent
+                                        enabled: row.leads
+                                        hoverEnabled: true
+                                        cursorShape: Qt.PointingHandCursor
+                                        onClicked: prev.reveal(row.modelData[2])
+                                    }
+
+                                }
+
+                            }
+
                         }
 
                     }
