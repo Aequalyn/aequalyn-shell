@@ -191,8 +191,15 @@ Item {
             Behavior on y { NumberAnimation { duration: deco.speed; easing.type: deco.easing } }
 
             Canvas {
+                id: skin
                 anchors.fill: parent
-                renderStrategy: Canvas.Cooperative
+                // painted along with the frame it is made in, and not shown before: groups that part
+                // make a new shape, and one still waiting for its first paint on the drawing thread
+                // showed whatever was in the graphics memory, a white block on some cards
+                renderStrategy: Canvas.Immediate
+                property bool drawn: false
+                opacity: skin.drawn ? 1 : 0
+                onPainted: skin.drawn = true
                 readonly property var params: deco.paramsFor(shapeItem.pidx, shapeItem.region,
                     Math.round(width), Math.round(height), shapeItem.r, shapeItem.attached)
                 onParamsChanged: requestPaint()
