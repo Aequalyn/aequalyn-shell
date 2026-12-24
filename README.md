@@ -41,7 +41,7 @@ can and cannot do. What each session is like to use is in aequalyn's
 | **Desktop** | Bar, dock, notifications, media, clipboard, showcase, context menu |
 | **Windows** | 38 layouts for any workspace, window look, window switcher |
 | **Devices** | Screens, sound, keyboard and mouse, keyboard shortcuts, Bluetooth, Wi-Fi, VPN |
-| **System** | Lock and sleep, clock and time zone, language, updates, backup, firewall, about |
+| **System** | Start-up apps, lock and sleep, clock and time zone, language, updates, backup, firewall, about |
 
 Backup keeps your setup in one file, and also lists the system snapshots Limine can
 start: take one, pick several and delete them, or restore the one this session booted

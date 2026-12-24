@@ -572,6 +572,13 @@ together, and their Limine entries go too. If the current session itself booted 
 snapshot, the page warns that changes are temporary and offers to restore that snapshot
 (reboot afterwards; a backup entry is kept so you can undo it).
 
+### How do I open apps when I log in?
+
+System → Start-up. Add an app, then click it to pick its workspace and its screen. Hyprland,
+niri and labwc can each have their own apps or share a list, in any combination. When an app's
+screen is not plugged in, it opens on the same workspace of the main screen. **Open them now**
+tries it without logging out.
+
 ### What does the firewall page do?
 
 System → Firewall controls nftables through the approval window (changes ask for your

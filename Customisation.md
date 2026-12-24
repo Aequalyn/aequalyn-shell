@@ -23,7 +23,7 @@ A page or control with no tag is the same in all three variants.
 - [Devices](#devices)
   - [Screens](#screens) · [Sound](#sound) · [Input](#input) · [Keybinds](#keybinds) · [Bluetooth](#bluetooth) · [Wi-Fi](#wi-fi) · [VPN](#vpn)
 - [System](#system)
-  - [niri (N)](#niri-n) · [labwc (L)](#labwc-l) · [Lock and sleep](#lock-and-sleep) · [Clock](#clock) · [Language](#language) · [Updates](#updates) · [Backup](#backup) · [Firewall](#firewall) · [About](#about)
+  - [niri (N)](#niri-n) · [labwc (L)](#labwc-l) · [Start-up](#start-up) · [Lock and sleep](#lock-and-sleep) · [Clock](#clock) · [Language](#language) · [Updates](#updates) · [Backup](#backup) · [Firewall](#firewall) · [About](#about)
 - [Appendix A — Style parts and options](#appendix-a--style-parts-and-options)
 - [Appendix B — Built-in bar, dock and ensemble looks](#appendix-b--built-in-bar-dock-and-ensemble-looks)
 - [Appendix C — Built-in window layouts (38)](#appendix-c--built-in-window-layouts-38)
@@ -69,7 +69,7 @@ Sidebar categories and pages (`settings/center/Pages.js`):
 | **Desktop** | Bar, Dock, Notifications, Media, Clipboard, Showcase, Context menu |
 | **Windows** | Arrange, Window look, Window switcher; **L** also Window decorations |
 | **Devices** | Screens, Sound, Input, Keybinds, Bluetooth, Wi-Fi, VPN |
-| **System** | **N** starts with `niri`; **L** starts with `labwc`; **H** has no compositor page. Then Lock and sleep, Clock, Language, Updates, Backup, Firewall, About |
+| **System** | **N** starts with `niri`; **L** starts with `labwc`; **H** has no compositor page. Then Start-up, Lock and sleep, Clock, Language, Updates, Backup, Firewall, About |
 
 Differences inside shared pages:
 
@@ -1908,6 +1908,26 @@ Config dir is `$XDG_CONFIG_HOME/labwc` or `~/.config/labwc`.
 | Wallpapers and themes | "Atelier drives wallpapers; colours are written to the labwc theme." | **Wallpapers** → Wallpaper |
 | Generated files | `<configDir>/rc.xml` | **Open folder** (`gio open <configDir>`) |
 | labwc config | `~/.config/labwc/rc.xml (Aequalyn keybinds generated).` | **Open** (`gio open <configDir>/rc.xml`) |
+
+### Start-up
+
+*Page: Start-up — "Apps that open by themselves when you log in, each on the workspace and
+screen you pick." Kept in `settings.json → startup` (`lists`, `same`, `main`); opened by
+`aequalyn-startup`, once per login.*
+
+- Tabs **Hyprland / niri / labwc**: whose apps are shown; the running session is open first.
+- **Which list**: **Its own list**, or **Same as** another session. Any combination works: all
+  three the same, two the same, or each its own. Going back to its own list brings back the one
+  the session had, or starts from a copy of the shared one.
+- **Apps**: one row per app with a switch. A click opens its choices: **Workspace** 1–10,
+  **Screen** (**Main screen**, a connected one, or the one chosen before that is not plugged in
+  now), **Remove**. **Add an app** lists the installed apps.
+- **Main screen**: **Automatic** (the laptop's own screen, else the one at the top left) or a
+  chosen one. An app whose screen is not plugged in opens here, on the same workspace.
+- **Try it → Open them now**: opens the running session's apps as the next login will.
+
+A screen is remembered by its connector and its model, so one that comes back on another port is
+still found. The gaming session and the live ISO open none of these apps.
 
 ### Lock and sleep
 
