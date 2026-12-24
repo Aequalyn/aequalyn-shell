@@ -181,11 +181,20 @@ Look → Theme → **Colours come from** chooses:
 Fine-tuning is on the **How colours are made** tab: lock the palette (colours stay put
 while wallpapers change), choose dark, light, or auto (light and dark hours, default 7
 and 19), a colour scheme, and the contrast. Two toggles extend the colours beyond the
-shell: **Apps use these colours too** themes GTK and Qt apps, terminals, editors, Firefox,
-Thunderbird, Obsidian, OBS, Discord and more (**Which apps** under it leaves single ones
-out and gives them their own colours back), and **Browsers
-use these colours too** themes Chromium-based browsers by their base colour — each browser
-change asks for admin permission, which is expected.
+shell: **Apps use these colours too** themes GTK and Qt apps, terminals, editors,
+Thunderbird, Obsidian, OBS, GIMP, Blender, Discord and more (**Which apps** under it leaves
+single ones out and gives them their own colours back), and **Browsers use these colours
+too** themes Firefox and its relatives, and Chromium-based browsers by their base colour —
+a change to those asks for admin permission, which is expected.
+
+### Why did an app close and open again when I changed the theme?
+
+Some apps read their colours only when they start. With **Open apps again so they change
+too** (Look → Theme, on by default) Aequalyn closes and opens such an app for you, on the
+workspace it was on. It leaves an app alone when something could be lost or interrupted:
+more than one window, a private window, a download, a call, sound that is playing, a
+document that would not come back. Those change the next time you open them, and so does
+every app when you turn the switch off. A wallpaper that changes by itself never does this.
 
 ### How do I make my own theme?
 
