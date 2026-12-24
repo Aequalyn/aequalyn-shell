@@ -2,6 +2,8 @@ singleton KitHost 1.0 KitHost.qml
 singleton SandboxSettings 1.0 SandboxSettings.qml
 singleton KitFollow 1.0 KitFollow.qml
 singleton KitMatch 1.0 KitMatch.qml
+singleton KitVisuals 1.0 KitVisuals.qml
+singleton KitLook 1.0 KitLook.qml
 KitPanel 1.0 KitPanel.qml
 KitStore 1.0 KitStore.qml
 KitChannel 1.0 KitChannel.qml
@@ -9,4 +11,6 @@ KitCompositor 1.0 KitCompositor.qml
 KitBoxPanel 1.0 KitBoxPanel.qml
 KitPanelBody 1.0 KitPanelBody.qml
 KitRun 1.0 KitRun.qml
+KitSound 1.0 KitSound.qml
+KitVisualizer 1.0 KitVisualizer.qml
 KitTabs 1.0 KitTabs.qml

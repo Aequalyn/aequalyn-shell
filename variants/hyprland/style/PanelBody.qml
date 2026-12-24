@@ -32,10 +32,13 @@ Canvas {
     readonly property int ornamentReach: Math.ceil(body.endCap * ({ scrolls: 0.66, crown: 0.78, laurels: 1.0, chevrons: 0.46 }[body.look.ornaments] || 0))
     property int endCap: 48      // (a small card asks for less)
     property bool floating: false   // with the accent's cap the bar and the docks can have
+    // off for one that holds no words, which may be as thin as its look says
+    property bool readable: true
     // the readability guard: a panel holds words, so no surface or glass leaves its fill thinner
     // than 60% of the opacity chosen for it; one with no fill at all (clear) is frosted instead
     readonly property var worn: {
         const l = Object.assign({}, body.look);
+        if (!body.readable) return l;
         const S = Surfaces.byKey[l.surface] || {};
         let k = typeof S.fill === "number" ? S.fill : 1;
         if (l.fill === "glass") k *= 0.55;

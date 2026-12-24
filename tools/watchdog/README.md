@@ -346,6 +346,9 @@ in `$XDG_RUNTIME_DIR/aequalyn/acted/`, which the worker cannot write) and at mos
 a second; refusals are logged. labwc has no way in: `available` is false. Tested in
 `tests/watchdog-compositor.test.js`.
 
+`"sound": true` lets nothing through the wall: the worker hears nothing. It is said for the
+display half, whose `KitSound` runs Media's own helper in the shell and hands it levels only.
+
 ## Failure classes, and who catches what
 
 | fault | where it can happen | what happens |

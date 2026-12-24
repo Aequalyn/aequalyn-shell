@@ -171,6 +171,20 @@ In `plugin.json` (a Store plugin):
   `place(id, index)`. The watchdog holds the compositor and acts
   for the plugin, after checking each request: at most 5 a second, and only within 3
   seconds of the user touching the display half. Hyprland and niri; not labwc.
+- **The sound playing** (`"needs": { "sound": true }`, split plugins; Aequalyn 0.1.19.0 or
+  newer): `KitSound { active: root.shown; bars: 48 }` in the display half gives `levels`, how
+  loud what plays is from low notes to high (0 to 1), for a visualizer. Never the sound
+  itself. It listens only while `active` and a media player plays; `always: true` also follows
+  games and calls, and never rests. One serves any number of visuals and screens.
+  - `KitVisualizer { levels: sound.levels; theme: root.theme; vizStyle: "wave" }` draws any of
+    Now Playing's visuals, any size (`zoom` draws its lines and gaps bigger). `KitVisuals` has
+    the `styles` and `colorModes` to choose from, and `nowPlaying`, what Media is set to, to
+    look the same; `isWave(style)` ones want `wave: true` on the `KitSound`.
+  - `KitLook` has the looks a surface can wear: `of("theme" | "bar" | "panels" | "dock" |
+    "showcase")`, live, with `palette(which, theme)` for its colours; or one of the plugin's
+    own, from `settings` (every option, with its label), `counts(key, look)` (does it change
+    anything in that look) and `clean(look)`. `KitPanelBody` paints it; `readable: false`
+    lets one that holds no words be as thin as its look says.
 - A `screen`/`key` Store plugin that is not split runs inside the shell with full
   access: the Store badges it **Full access** and installs or updates it only after a
   ticked "I trust it with full access to my files and my session".

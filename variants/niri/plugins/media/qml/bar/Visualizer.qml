@@ -26,6 +26,7 @@ Item {
     // normal | flipped (upside down) | mirrored (right to left) | turned (both)
     property string orient: "normal"
     property string glow: "none"         // none | soft | strong: a halo in the visual's own colors
+    property real zoom: 1                // drawn this many times bigger, lines and gaps with it
 
     // loudness, bass, where the energy sits... advanced once per audio frame, so
     // nothing moves while the music is paused
@@ -61,13 +62,14 @@ Item {
     onCountChanged: canvas.requestPaint()
     onOrientChanged: canvas.requestPaint()
     onGlowChanged: canvas.requestPaint()
+    onZoomChanged: canvas.requestPaint()
     onHaloChanged: canvas.requestPaint()
     onWidthChanged: canvas.requestPaint()
     onHeightChanged: canvas.requestPaint()
     Component.onCompleted: { Draw.advance(root.st, root.levels); canvas.requestPaint() }
 
     // a glow needs room around the visual, or it ends in a hard box
-    readonly property real halo: glow === "strong" ? 7 : (glow === "soft" ? 4 : 0)
+    readonly property real halo: (glow === "strong" ? 7 : (glow === "soft" ? 4 : 0)) * zoom
 
     Canvas {
         id: canvas
@@ -78,9 +80,10 @@ Item {
         onPaint: {
             const ctx = getContext("2d")
             ctx.reset()
-            const w = width - 2 * root.halo, h = height - 2 * root.halo
+            const w = (width - 2 * root.halo) / root.zoom, h = (height - 2 * root.halo) / root.zoom
             if (w < 2 || h < 2) return
             ctx.translate(root.halo, root.halo)
+            ctx.scale(root.zoom, root.zoom)
             const across = root.orient === "mirrored" || root.orient === "turned"
             const upside = root.orient === "flipped" || root.orient === "turned"
             if (across || upside) {
