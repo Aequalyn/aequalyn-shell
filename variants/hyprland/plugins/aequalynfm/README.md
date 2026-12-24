@@ -11,6 +11,10 @@ Material icons, and follows Aequalyn's live theme palette.
   video, a document, an archive, a text or a font. It reads in the background,
   stops as soon as something else is picked, and leaves remote folders alone.
   Settings → Files → "Every detail in the preview" turns it off.
+- `Steps.js` — how a folder's rows get to a new order: only the rows out of place
+  move, and the list starts anew when most of them are. It has to stay quick for
+  tens of thousands of files, since the whole shell waits for it and the watchdog
+  starts a shell that doesn't answer again.
 - `*.qml` — the file-manager windows, tabs, sidebar, preview pane, path bar,
   dialogs and menus.
 - `compat/` — the shims: an Aequalyn-backed `Theme` singleton, the stock
