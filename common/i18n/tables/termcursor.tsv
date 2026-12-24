@@ -1,0 +1,42 @@
+# Terminal cursor page
+Terminal cursor	Cursorul din terminal	Terminalcursor	Curseur du terminal	Cursor de la terminal
+A light, a trail and a halo around the text cursor in your terminals.	O lumină, o urmă și o aură în jurul cursorului de text din terminalele tale.	Een licht, een spoor en een halo rond de tekstcursor in je terminals.	Une lumière, une traînée et un halo autour du curseur de texte dans vos terminaux.	Una luz, una estela y un halo alrededor del cursor de texto en tus terminales.
+Needs kitty 0.50 or newer for the light: until then, only the cursor's shape and colour	Pentru lumină e nevoie de kitty 0.50 sau mai nou: până atunci, doar forma și culoarea cursorului	Voor het licht is kitty 0.50 of nieuwer nodig: tot dan alleen de vorm en kleur van de cursor	La lumière demande kitty 0.50 ou plus récent : d'ici là, seulement la forme et la couleur du curseur	La luz necesita kitty 0.50 o posterior: hasta entonces, solo la forma y el color del cursor
+Needs one more package for the light: until then, only the cursor's shape and colour	Pentru lumină mai e nevoie de un pachet: până atunci, doar forma și culoarea cursorului	Voor het licht is nog één pakket nodig: tot dan alleen de vorm en kleur van de cursor	La lumière demande un paquet de plus : d'ici là, seulement la forme et la couleur du curseur	La luz necesita un paquete más: hasta entonces, solo la forma y el color del cursor
+The light, the trail and the halo	Lumina, urma și aura	Het licht, het spoor en de halo	La lumière, la traînée et le halo	La luz, la estela y el halo
+A trail of its own, in your colour and length	O urmă proprie, în culoarea și lungimea alese de tine	Een eigen spoor, in jouw kleur en lengte	Sa propre traînée, avec votre couleur et votre longueur	Una estela propia, con tu color y tu longitud
+The cursor's shape, blinking and colour	Forma, clipirea și culoarea cursorului	De vorm, het knipperen en de kleur van de cursor	La forme, le clignotement et la couleur du curseur	La forma, el parpadeo y el color del cursor
+Light up the text cursor	Luminează cursorul de text	De tekstcursor laten oplichten	Illuminer le curseur de texte	Iluminar el cursor de texto
+Open terminals change at once, where they can. Your own settings files stay as they are: turning this off takes everything out again.	Terminalele deschise se schimbă imediat, unde se poate. Fișierele tale de setări rămân cum sunt: dacă oprești, totul este scos înapoi.	Open terminals veranderen meteen, waar dat kan. Je eigen instellingenbestanden blijven zoals ze zijn: zet je dit uit, dan wordt alles weer weggehaald.	Les terminaux ouverts changent aussitôt, quand c'est possible. Vos fichiers de réglages restent tels quels : désactiver ceci retire tout.	Las terminales abiertas cambian al momento, donde es posible. Tus archivos de ajustes quedan como están: al desactivarlo se quita todo.
+Terminals	Terminale	Terminals	Terminaux	Terminales
+What each one can do. A terminal turned off here keeps its own cursor.	Ce poate face fiecare. Un terminal oprit aici își păstrează cursorul.	Wat elk kan. Een terminal die je hier uitzet, houdt zijn eigen cursor.	Ce que chacun peut faire. Un terminal désactivé ici garde son propre curseur.	Lo que puede hacer cada una. Una terminal desactivada aquí conserva su propio cursor.
+None of the terminals this works with is installed: kitty, Ghostty, Rio, Alacritty, foot or WezTerm.	Niciunul dintre terminalele potrivite nu este instalat: kitty, Ghostty, Rio, Alacritty, foot sau WezTerm.	Geen van de terminals waarmee dit werkt is geïnstalleerd: kitty, Ghostty, Rio, Alacritty, foot of WezTerm.	Aucun des terminaux pris en charge n'est installé : kitty, Ghostty, Rio, Alacritty, foot ou WezTerm.	No está instalada ninguna de las terminales compatibles: kitty, Ghostty, Rio, Alacritty, foot o WezTerm.
+Install shader-slang for kitty	Instalează shader-slang pentru kitty	shader-slang installeren voor kitty	Installer shader-slang pour kitty	Instalar shader-slang para kitty
+The mouse cursor's trail, halo and colours, changing with them, or ones made here.	Urma, aura și culorile cursorului de mouse, care se schimbă odată cu ele, sau unele făcute aici.	Het spoor, de halo en de kleuren van de muiscursor, die mee veranderen, of eigen keuzes hier.	La traînée, le halo et les couleurs du curseur de la souris, qui changent avec eux, ou ceux choisis ici.	La estela, el halo y los colores del cursor del ratón, que cambian con ellos, o unos hechos aquí.
+Made here	Făcut aici	Hier gemaakt	Fait ici	Hecho aquí
+Same as the mouse cursor	La fel ca mouse-ul	Zelfde als de muiscursor	Comme le curseur de la souris	Igual que el cursor del ratón
+Lantern	Felinar	Lantaarn	Lanterne	Farol
+Light the letters	Luminează literele	Letters laten oplichten	Éclairer les lettres	Iluminar las letras
+The text near the cursor takes its colour while you type.	Textul de lângă cursor îi ia culoarea cât timp scrii.	De tekst bij de cursor neemt zijn kleur aan terwijl je typt.	Le texte près du curseur prend sa couleur pendant que vous tapez.	El texto cercano al cursor toma su color mientras escribes.
+How far	Cât de departe	Hoe ver	Jusqu'où	Hasta dónde
+%1 letters	%1 litere	%1 letters	%1 lettres	%1 letras
+How bright	Cât de tare	Hoe fel	Luminosité	Cuánto brilla
+Embers	Scântei de jar	Gloeiende vonkjes	Braises	Brasas
+Small sparks rise from what you type.	Mici scântei se ridică din ceea ce scrii.	Kleine vonkjes stijgen op uit wat je typt.	De petites étincelles montent de ce que vous tapez.	Pequeñas chispas suben de lo que escribes.
+What the cursor leaves behind as it moves.	Ce lasă cursorul în urmă când se mișcă.	Wat de cursor achterlaat als hij beweegt.	Ce que le curseur laisse derrière lui en se déplaçant.	Lo que el cursor deja atrás al moverse.
+How long it stays.	Cât timp rămâne.	Hoelang het blijft.	Combien de temps elle reste.	Cuánto tiempo permanece.
+Compared to a line of text.	Față de un rând de text.	Vergeleken met een regel tekst.	Par rapport à une ligne de texte.	En comparación con una línea de texto.
+What sits around the cursor.	Ce stă în jurul cursorului.	Wat er rond de cursor zit.	Ce qui entoure le curseur.	Lo que rodea al cursor.
+While typing	Cât scrii	Tijdens het typen	Pendant la frappe	Al escribir
+The theme's change with it. With your own, the cursor itself takes the first one.	Cele ale temei se schimbă odată cu ea. Cu ale tale, cursorul însuși o ia pe prima.	Die van het thema veranderen mee. Met je eigen kleuren krijgt de cursor zelf de eerste.	Celles du thème changent avec lui. Avec les vôtres, le curseur lui-même prend la première.	Los del tema cambian con él. Con los tuyos, el propio cursor toma el primero.
+Programs that choose a cursor of their own, editors for instance, still get it.	Programele care își aleg singure cursorul, editoarele de exemplu, îl primesc în continuare.	Programma's die zelf een cursor kiezen, zoals editors, krijgen die nog steeds.	Les programmes qui choisissent leur propre curseur, les éditeurs par exemple, le gardent.	Los programas que eligen su propio cursor, como los editores, lo siguen teniendo.
+As the terminal has it	Cum îl are terminalul	Zoals de terminal hem heeft	Comme dans le terminal	Como lo tiene la terminal
+Block	Bloc	Blok	Bloc	Bloque
+Blinking	Clipire	Knipperen	Clignotement	Parpadeo
+The look as it came. It stays on or off, in the same terminals.	Aspectul de la început. Rămâne pornit sau oprit, în aceleași terminale.	Het uiterlijk zoals het was. Het blijft aan of uit, in dezelfde terminals.	L'aspect d'origine. Il reste activé ou non, dans les mêmes terminaux.	El aspecto original. Sigue activado o no, en las mismas terminales.
+Reset the look	Resetează aspectul	Uiterlijk herstellen	Réinitialiser l'aspect	Restablecer el aspecto
+Light around the text cursor	Lumină în jurul cursorului de text	Licht rond de tekstcursor	Lumière autour du curseur de texte	Luz alrededor del cursor de texto
+Cursor trail in the terminal	Urma cursorului în terminal	Cursorspoor in de terminal	Traînée du curseur dans le terminal	Estela del cursor en la terminal
+Text cursor shape	Forma cursorului de text	Vorm van de tekstcursor	Forme du curseur de texte	Forma del cursor de texto
+Blinking cursor	Cursor care clipește	Knipperende cursor	Curseur clignotant	Cursor parpadeante
+Thin line	Linie subțire	Dunne lijn	Ligne fine	Línea fina

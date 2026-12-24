@@ -12,7 +12,7 @@
 // of the one chosen (two levels, so neither list ever grows long). Home stands apart.
 // (Apps -- default apps, web apps, packages, AI tools -- live in the Store, not here.)
 var categories = [
-    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "lockscreens", "gaming"] },
+    { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "termcursor", "lockscreens", "gaming"] },
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher", "windowdecorations"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn"] },
@@ -85,6 +85,9 @@ var pages = {
     cursor:    { label: "Cursor", icon: "\u{F01C0}", file: "Cursor",
                  words: ["Design your own cursor", "Cursor theme", "Cursor size", "Pointer trail", "Halo", "Shake to find the pointer", "Cursor looks", "Cursor follows the theme", "Cursor follows the bar or dock"],
                  also: "plume pointer mouse arrow trail halo glow comet sparks ring spotlight crosshair xcursor" },
+    termcursor: { label: "Terminal cursor", icon: "\u{F018D}", file: "TermCursor",
+                 words: ["Light around the text cursor", "Cursor trail in the terminal", "Embers", "Text cursor shape", "Blinking cursor", "Same as the mouse cursor"],
+                 also: "terminal text cursor caret lantern glow embers trail halo kitty ghostty rio alacritty foot wezterm shader neovide beam block underline blink" },
     screens:   { label: "Screens", icon: "\u{F0379}", file: "Screens",
                  words: ["Brightness", "Arrange screens", "Resolution", "Scale"],
                  also: "monitor display displays brightness resolution refresh" },
