@@ -630,6 +630,14 @@ password if it asks for them. After that it is a switch, there and in the Wi-Fi 
 and the bar shows a lock while it is on. A WireGuard VPN can also turn itself on whenever you
 are online. Commands inside such a file are never run; the page names what it left out.
 
+### How do I print?
+
+Devices → Printers → turn **Printing** on (the first time it may install a few packages), then
+press **Add** beside your printer: on USB, or on the same network. Print from any app, or with a
+right click in Aequalyn FM → **Print**. If it is not found, check that it is on and on the same
+network, that the firewall lets **Printers and screens on your network** in (System → Firewall),
+or add it by its address. An older printer may need a driver; the page says which ones to try.
+
 ### Starting takes long. Can it be faster?
 
 `aequalyn-boot status` shows the last starts, phase by phase, against their targets, and

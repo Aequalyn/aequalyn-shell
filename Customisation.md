@@ -21,7 +21,7 @@ A page or control with no tag is the same in all three variants.
 - [Windows](#windows)
   - [Arrange](#arrange) · [Window look](#window-look) · [Window switcher (Altscape)](#window-switcher-altscape) · [Window decorations (L)](#window-decorations-l)
 - [Devices](#devices)
-  - [Screens](#screens) · [Sound](#sound) · [Input](#input) · [Keybinds](#keybinds) · [Bluetooth](#bluetooth) · [Wi-Fi](#wi-fi) · [VPN](#vpn)
+  - [Screens](#screens) · [Sound](#sound) · [Input](#input) · [Keybinds](#keybinds) · [Bluetooth](#bluetooth) · [Wi-Fi](#wi-fi) · [VPN](#vpn) · [Printers](#printers)
 - [System](#system)
   - [niri (N)](#niri-n) · [labwc (L)](#labwc-l) · [Start-up](#start-up) · [Lock and sleep](#lock-and-sleep) · [Clock](#clock) · [Language](#language) · [Updates](#updates) · [Backup](#backup) · [Firewall](#firewall) · [About](#about)
 - [Appendix A — Style parts and options](#appendix-a--style-parts-and-options)
@@ -1907,6 +1907,24 @@ is kept in `settings.json`.*
   installs; **Install OpenVPN support** adds it where it is missing.
 - **How to get one**: where a provider, a router or work gives you such a file.
 - The Wi-Fi quick panel has a tile for each VPN, and the network widget a lock while one is on.
+
+### Printers
+
+*Page: Printers — live from CUPS through `aequalyn-printing`; nothing is kept in `settings.json`.*
+
+- **Printing**: on or off, off until you turn it on. Turning it on goes through the root gate
+  (`printing-apply`): it installs what is missing (CUPS, cups-filters, Ghostscript, Avahi, nss-mdns,
+  ipp-usb), lets printers be found by name (`/etc/nsswitch.conf`, the old one kept beside it as
+  `nsswitch.conf.before-aequalyn`) and starts CUPS only when something is printed.
+- **Your printers**: how each is doing (out of paper, a cover open, not reachable), a test page,
+  and **Paper, sides and colours**: its paper, both sides, colours and quality, its ink or toner
+  where it says, which one is used by default, and a pause.
+- **Waiting to be printed**: what waits, with a button to cancel it.
+- **Printers around you**: those on the network and on USB, one press to add. Most need no
+  driver; for an older one the page offers the packages that may have it, or a general driver.
+- **Add by address**: one that is not found, by its number or name on the network.
+- **Print** in Aequalyn FM's right-click menu prints documents, pictures and text on the default
+  printer; every app's own print window has the same printers.
 
 ---
 

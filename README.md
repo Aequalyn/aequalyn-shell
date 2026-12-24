@@ -69,7 +69,9 @@ Devices → Wi-Fi joins captive portals, hidden and enterprise networks (eduroam
 `.eap-config` file a school gives out) and tests the speed in a panel of its own. Devices → VPN
 adds a WireGuard or OpenVPN file from a provider, a router or work (`tools/vpn/aequalyn-vpn`,
 through NetworkManager); the Wi-Fi quick panel has a switch for each, and the bar a lock while
-one is on.
+one is on. Devices → Printers finds a printer on the network or on USB, adds it, and shows its
+paper, ink and what waits (`aequalyn-printing`, through CUPS); Aequalyn FM prints files with a
+right click.
 
 ## Themes and wallpapers
 
