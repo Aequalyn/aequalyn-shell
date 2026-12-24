@@ -13,7 +13,7 @@
 // (Apps -- default apps, web apps, packages, AI tools -- live in the Store, not here.)
 var categories = [
     { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "termcursor", "lockscreens", "gaming"] },
-    { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
+    { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "files", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn", "printers"] },
     { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["startup", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
@@ -66,6 +66,9 @@ var pages = {
     gaming:    { label: "Gaming console", icon: "\u{F0297}", file: "Gaming",
                  words: ["Gaming session look", "Console look", "Console colors", "Console follows the bar or dock", "Game covers", "Console text size"],
                  also: "gaming console session games controller couch steam covers theme bar dock panels look colors" },
+    files:     { label: "Files", icon: "\u{F024B}", file: "Files",
+                 words: ["File manager look", "Files follow the bar or dock", "Columns view", "Folder colors", "Light around the pointer", "Your actions", "The folder alone"],
+                 also: "aequalyn fm file manager explorer folders thumbnails density sidebar columns quick look effects hover script actions" },
     arrange:   { label: "Arranging windows", icon: "\u{F0570}", file: "Arrange",
                  words: ["Window layout", "Layouts in Super + L", "Built-in arrangement"],
                  also: "tiling layout master dwindle scrolling grid focus" },
