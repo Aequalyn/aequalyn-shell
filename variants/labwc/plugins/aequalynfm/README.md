@@ -35,6 +35,29 @@ shell config sets `GTK_USE_PORTAL=1` and floats dialog windows by their
 Register the plugin in `Plugins.js` and restart the shell; it can be toggled
 under Store → Get → Plugins.
 
+## Make it yours
+
+Control Center → Desktop → Files, live in every open window:
+
+- **Look**: plain, or the shape, surface, lines, ornaments and shadow of the panels, the bar, the
+  first dock or the cursor, or a look of its own; which parts wear it; the theme's colors, the
+  bar's, the dock's or three of your own; the window's opacity.
+- **Layout**: density, text size, the space between the parts, the widths, tabs, the foot, and
+  the folder alone (`F11`).
+- **Items**: folders in the theme or from the icon theme, one color or each its own, rounded or
+  square pictures, cards, lines of a name, the list's columns and stripes.
+- **Effects**: what is picked, what is under the pointer, how folders open and items arrive, a
+  light around the pointer, a click, and the length of every animation (0 for none).
+- **Your actions**: commands of your own in the right-click menu; the files picked are `"$@"`.
+
+`style/FilesLook.js` holds every setting with its default; `compat/Wear.qml` is where the window
+reads them.
+
+## Keys
+
+`F1` in the window lists them all. New here: `Ctrl+3` shows the folders above as columns
+(← and → walk through them), `Space` is a quick look at the file, `F11` leaves the folder alone.
+
 ## Use
 
 - `SUPER+E` — open Aequalyn FM (uses the XDG default, set with `--default`).
