@@ -837,6 +837,10 @@ FloatingWindow {
 
     function openIndex(i, inNewTab) {
         var it = win.tab.model.get(i);
+        // the second click of two can come after the folder has changed
+        if (!it)
+            return ;
+
         // in a dialog a file is the answer, or the name to save over
         if (win.choosing && it.kind !== "dir") {
             if (win.chooser.mode === "open" && !win.chooser.directory) {
