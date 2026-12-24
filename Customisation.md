@@ -505,6 +505,8 @@ Off until it is turned on. Kept in `settings.json → terminalCursor`; given to 
 | Rio | A trail of its own, shape, blinking, colour |
 | Alacritty, foot, WezTerm | Shape, blinking, colour |
 
+- Open windows follow every change, with no restart. Only a kitty or Ghostty window opened before
+  this was first turned on keeps the shape its shell gives it.
 - **Install shader-slang for kitty** shows when kitty needs it; the approval window decides.
 - **Look**: **Made here**, or **Same as the mouse cursor** (Plume's trail, halo and colours,
   changing with them; needs the Cursor plugin).

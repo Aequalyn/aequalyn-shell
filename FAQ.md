@@ -596,7 +596,9 @@ Look → Terminal cursor, then **Light up the text cursor**. kitty and Ghostty s
 light on the letters, embers, a trail and a halo. Rio has a trail of its own; Alacritty, foot and
 WezTerm can only change the cursor's shape, blinking and colour. kitty needs one more package for
 the light, and the page has a button that installs it. **Same as the mouse cursor** makes the
-terminals wear what your mouse cursor wears.
+terminals wear what your mouse cursor wears. Open windows follow every change; only a kitty or
+Ghostty window opened before the switch was first turned on keeps its cursor's shape until it is
+opened again.
 
 ### What does the firewall page do?
 
