@@ -370,6 +370,9 @@ Item {
     readonly property string cursorArrow: Cursor.svgFor("left_ptr", root.cursorDesign)
     readonly property var cursorHot: Cursor.hotspot(Cursor.glyphFor("left_ptr", root.cursorDesign), root.cursorDesign)
 
+    // for the terminals that wear the same
+    WornFile { svc: root }
+
     CursorForge {
         id: forge
         worn: typeof root.pointerStore.values.cursorSlot === "string" ? root.pointerStore.values.cursorSlot : ""
