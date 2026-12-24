@@ -37,7 +37,7 @@ can and cannot do. What each session is like to use is in aequalyn's
 
 | | |
 | --- | --- |
-| **Look** | Wallpaper (pick one, or change it over time), theme and colours, panels, the theme picker, text, fastfetch, screensaver, cursor, login screen |
+| **Look** | Wallpaper (pick one, or change it over time), theme and colours, panels, the theme picker, text, fastfetch, screensaver, cursor, terminal cursor, login screen |
 | **Desktop** | Bar, dock, notifications, media, clipboard, showcase, context menu |
 | **Windows** | 38 layouts for any workspace, window look, window switcher |
 | **Devices** | Screens, sound, keyboard and mouse, keyboard shortcuts, Bluetooth, Wi-Fi, VPN |

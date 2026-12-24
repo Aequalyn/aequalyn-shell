@@ -15,7 +15,7 @@ A page or control with no tag is the same in all three variants.
 - [Keyboard shortcuts](#keyboard-shortcuts)
 - [Home](#home)
 - [Look](#look)
-  - [Wallpaper](#wallpaper) · [Theme](#theme) · [Panels](#panels) · [Picker / Theme picker](#picker--theme-picker) · [Text](#text) · [Fastfetch](#fastfetch) · [Screensaver](#screensaver) · [Cursor (Plume)](#cursor-plume) · [Login screen](#login-screen) · [Gaming console](#gaming-console)
+  - [Wallpaper](#wallpaper) · [Theme](#theme) · [Panels](#panels) · [Picker / Theme picker](#picker--theme-picker) · [Text](#text) · [Fastfetch](#fastfetch) · [Screensaver](#screensaver) · [Cursor (Plume)](#cursor-plume) · [Terminal cursor](#terminal-cursor) · [Login screen](#login-screen) · [Gaming console](#gaming-console)
 - [Desktop](#desktop)
   - [Bar](#bar) · [Dock](#dock) · [Notifications](#notifications) · [Media](#media) · [Clipboard (Clipscape)](#clipboard-clipscape) · [Showcase](#showcase) · [Context menu](#context-menu)
 - [Windows](#windows)
@@ -65,7 +65,7 @@ Sidebar categories and pages (`settings/center/Pages.js`):
 
 | Category | Pages |
 |---|---|
-| **Look** | Wallpaper, Theme, Panels, Picker (Theme picker), Text, Fastfetch, Screensaver, Cursor, Login screen |
+| **Look** | Wallpaper, Theme, Panels, Picker (Theme picker), Text, Fastfetch, Screensaver, Cursor, Terminal cursor, Login screen |
 | **Desktop** | Bar, Dock, Notifications, Media, Clipboard, Showcase, Context menu |
 | **Windows** | Arrange, Window look, Window switcher; **L** also Window decorations |
 | **Devices** | Screens, Sound, Input, Keybinds, Bluetooth, Wi-Fi, VPN |
@@ -488,6 +488,37 @@ Shown when `halo !== "none"`.
 | `fullscreen` | `hide`, `show` | `hide` | Over fullscreen games/videos |
 | `fps` | `30` or `60` frames | `60` | Smoothness; nothing drawn while pointer rests |
 | `startLook` | `keep` As I left it or saved look 1–12 | `keep` | Look applied at login |
+
+### Terminal cursor
+
+*Page: Terminal cursor — "A light, a trail and a halo around the text cursor in your terminals."
+Off until it is turned on. Kept in `settings.json → terminalCursor`; given to the terminals by
+`aequalyn-terminal-cursor`, again with every theme change.*
+
+- **Light up the text cursor**: on or off. Each terminal's settings file gets one marked part, or
+  one import, and turning it off takes it out again.
+- **Terminals**: one switch per installed terminal, with what it can do:
+
+| Terminal | What it gets |
+|---|---|
+| kitty (0.50 or newer, with `shader-slang`), Ghostty | Lantern, embers, trail, halo, shape, blinking, colour |
+| Rio | A trail of its own, shape, blinking, colour |
+| Alacritty, foot, WezTerm | Shape, blinking, colour |
+
+- **Install shader-slang for kitty** shows when kitty needs it; the approval window decides.
+- **Look**: **Made here**, or **Same as the mouse cursor** (Plume's trail, halo and colours,
+  changing with them; needs the Cursor plugin).
+- **Lantern**: **Light the letters** near the cursor while typing, **How far** 2–30 letters, **How
+  bright** 10–100 %, and **Embers**.
+- **Trail**: None, Comet, Beads, Ribbon, Sparks, Echoes, Bubbles, with **Length** 0.15–1.5 s,
+  **Thickness** 10–150 % of a line of text and **Strength**.
+- **Halo**: None, Glow, Ring, Pulse, Spotlight, Crosshair, Target, with **Size** 100–1200 % of a
+  line, **Strength**, and **While typing** or **Always**.
+- **Colours**: **Theme**, **Theme palette**, **Custom**, **Gradient**, **Rainbow**, **Drift**.
+- **Shape**: As the terminal has it, Block, Thin line, Underline; **Blinking**: as it is, on, off.
+
+The idea comes from two MIT-licensed shaders: ghostty-lantern-cursor by Alex Arrufat and its kitty
+port, kitty-lantern-cursor by kastormdz.
 
 ### Login screen
 

@@ -590,6 +590,14 @@ niri and labwc can each have their own apps or share a list, in any combination.
 screen is not plugged in, it opens on the same workspace of the main screen. **Open them now**
 tries it without logging out.
 
+### How do I get a glowing cursor in my terminal?
+
+Look → Terminal cursor, then **Light up the text cursor**. kitty and Ghostty show everything: the
+light on the letters, embers, a trail and a halo. Rio has a trail of its own; Alacritty, foot and
+WezTerm can only change the cursor's shape, blinking and colour. kitty needs one more package for
+the light, and the page has a button that installs it. **Same as the mouse cursor** makes the
+terminals wear what your mouse cursor wears.
+
 ### What does the firewall page do?
 
 System → Firewall controls nftables through the approval window (changes ask for your
