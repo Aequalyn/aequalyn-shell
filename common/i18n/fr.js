@@ -1898,6 +1898,7 @@ var strings = {
 "How it tells the time.": "Comment il donne l'heure.",
 "How long the trail stays, in seconds.": "Combien de temps reste la traînée, en secondes.",
 "How long titles move. Off cuts them short instead.": "Comment bougent les titres longs. Désactivé les coupe à la place.",
+"How loud the sound playing is, for a visualizer (never the sound itself)": "Le volume de ce qui joue, pour un visualiseur (jamais le son lui-même)",
 "How loud, and what it plays through.": "Le volume, et par où le son sort.",
 "How matugen turns the wallpaper into a palette.": "Comment matugen transforme le fond d'écran en palette.",
 "How much air there is between things in this panel.": "L'espace entre les éléments de ce panneau.",

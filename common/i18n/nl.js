@@ -1898,6 +1898,7 @@ var strings = {
 "How it tells the time.": "Hoe het de tijd aangeeft.",
 "How long the trail stays, in seconds.": "Hoe lang het spoor blijft, in seconden.",
 "How long titles move. Off cuts them short instead.": "Hoe lange titels bewegen. Uit kort ze in plaats daarvan af.",
+"How loud the sound playing is, for a visualizer (never the sound itself)": "Hoe hard het geluid is dat speelt, voor een visualisatie (nooit het geluid zelf)",
 "How loud, and what it plays through.": "Hoe hard, en waardoor het afspeelt.",
 "How matugen turns the wallpaper into a palette.": "Hoe matugen de achtergrond in een palet omzet.",
 "How much air there is between things in this panel.": "Hoeveel lucht er tussen de dingen in dit paneel zit.",

@@ -1898,6 +1898,7 @@ var strings = {
 "How it tells the time.": "Cum arată ora.",
 "How long the trail stays, in seconds.": "Cât rămâne urma, în secunde.",
 "How long titles move. Off cuts them short instead.": "Cum se mișcă titlurile lungi. Oprit le taie în schimb.",
+"How loud the sound playing is, for a visualizer (never the sound itself)": "Cât de tare se aude ce rulează, pentru un vizualizator (niciodată sunetul în sine)",
 "How loud, and what it plays through.": "Cât de tare și prin ce se aude.",
 "How matugen turns the wallpaper into a palette.": "Cum transformă matugen fundalul într-o paletă.",
 "How much air there is between things in this panel.": "Cât aer e între lucrurile din acest panou.",
