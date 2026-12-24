@@ -38,7 +38,7 @@ Item {
     }
 
     width: ListView.view ? ListView.view.width : Theme.dp(600)
-    height: Theme.dp(36)
+    height: row.pane ? row.pane.rowH : Theme.dp(36)
     // what the view's transitions animate as an item comes and goes
     property real enter: 1
     property real pop: 1
@@ -57,13 +57,13 @@ Item {
         anchors.fill: parent
         anchors.leftMargin: Theme.dp(8)
         anchors.rightMargin: Theme.dp(8)
-        anchors.topMargin: Theme.dp(1)
-        anchors.bottomMargin: Theme.dp(1)
+        anchors.topMargin: row.joinUp ? 0 : Theme.dp(1)
+        anchors.bottomMargin: row.joinDown ? 0 : Theme.dp(1)
         radius: 6
-        topLeftRadius: row.joinUp ? 6 : 6
-        topRightRadius: row.joinUp ? 6 : 6
-        bottomLeftRadius: row.joinDown ? 6 : 6
-        bottomRightRadius: row.joinDown ? 6 : 6
+        topLeftRadius: row.joinUp ? 0 : 6
+        topRightRadius: row.joinUp ? 0 : 6
+        bottomLeftRadius: row.joinDown ? 0 : 6
+        bottomRightRadius: row.joinDown ? 0 : 6
         color: row.dropping ? Theme.alpha(Theme.accent, 0.22) : row.selected ? Theme.accentContainer : "transparent"
         // picked, the row's plate swells out from its middle
         scale: row.selected || row.dropping ? 1 : 0.97

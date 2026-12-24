@@ -2249,7 +2249,7 @@ FloatingWindow {
             "hint": "Ctrl+B"
         }, {
             "id": "sidebarSide",
-            "label": p.sidebarSide === "right" ? "Move sidebar to the right" : "Move sidebar to the left",
+            "label": p.sidebarSide === "right" ? "Move sidebar to the left" : "Move sidebar to the right",
             "icon": "menu"
         }, {
             "id": "preview",

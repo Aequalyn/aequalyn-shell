@@ -25,6 +25,8 @@ FocusScope {
     property real widthDelta: 0
     readonly property bool legacy: pane.app.legacyIcons
     readonly property bool keyboardFocus: pane.activeFocus
+    // a row of the list: what the box drawn over it, and a page of the keys, count in
+    readonly property real rowH: Theme.dp(36)
     readonly property real colSize: Theme.dp(92)
     readonly property real colDate: Theme.dp(150)
     readonly property real colType: Math.min(Theme.dp(220), Math.max(Theme.dp(120), pane.width * 0.2))
@@ -396,7 +398,7 @@ FocusScope {
                 }
             }
         } else {
-            var rh = Theme.dp(42);
+            var rh = pane.rowH;
             var a = Math.max(0, Math.floor(y0 / rh)), b = Math.min(n - 1, Math.floor(y1 / rh));
             for (var k = a; k <= b; k++) hits.push(k)
         }
@@ -411,7 +413,7 @@ FocusScope {
         var alt = event.modifiers & Qt.AltModifier;
         var cur = pane.tab.current;
         var step = pane.grid ? pane.columns : 1;
-        var page = Math.max(1, Math.floor(pane.view.height / (pane.grid ? gridView.cellHeight : Theme.dp(42)))) * step;
+        var page = Math.max(1, Math.floor(pane.view.height / (pane.grid ? gridView.cellHeight : pane.rowH))) * step;
         switch (event.key) {
         case Qt.Key_Right:
             if (alt)
