@@ -16,10 +16,10 @@ Item {
     readonly property string here: side.win.tab ? side.win.tab.path : ""
     // the row the pill sits under, or none when the folder has no row
     property Item activeRow: null
-    readonly property real rowH: Theme.dp(40)
+    readonly property real rowH: Theme.dp(Wear.size.place)
     // the sidebar's own width: shown or hidden it keeps it and slides, so
     // nothing in it is squeezed or cut while it goes
-    readonly property real fullW: Theme.dp(200)
+    readonly property real fullW: Theme.dp(Wear.cfg.sidebarWidth)
 
     // a row going dark lets go only once the rows have all been told: going to a
     // row further down, the one above hears first, and letting go there made
@@ -412,7 +412,8 @@ Item {
             LText {
                 id: freeText
 
-                visible: place.free !== ""
+                // the name comes first: a narrow sidebar leaves the room left to the line below it
+                visible: place.free !== "" && place.width >= Theme.dp(230)
                 anchors.right: tail.left
                 anchors.rightMargin: Theme.dp(10)
                 anchors.verticalCenter: parent.verticalCenter

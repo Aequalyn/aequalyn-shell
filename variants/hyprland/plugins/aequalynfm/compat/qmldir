@@ -13,3 +13,4 @@ TonalIcon 1.0 TonalIcon.qml
 
 Jelly 1.0 Jelly.qml
 HeldPointer 1.0 HeldPointer.qml
+singleton Wear 1.0 Wear.qml

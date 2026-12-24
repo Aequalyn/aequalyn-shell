@@ -245,8 +245,8 @@ Item {
         anchors.bottomMargin: -glow
         anchors.leftMargin: -glow - reach
         anchors.rightMargin: -glow - reach
-        look: AequalynSettings.panelStyle("dialogs")
-        theme: Theme.t
+        look: Wear.menuLook || AequalynSettings.panelStyle("dialogs")
+        theme: Wear.look || Wear.colors ? Wear.bodyTheme : Theme.t
         visible: card.visible
         opacity: card.opacity
         scale: card.scale

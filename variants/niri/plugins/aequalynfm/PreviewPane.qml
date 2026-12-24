@@ -13,7 +13,9 @@ Item {
     required property var app
     required property var win
     // the pane's own width: it slides out at it rather than being squeezed
-    readonly property real fullW: Theme.dp(300)
+    // over the window (QuickLook.qml): as wide as it is given, the picture filling it
+    property bool large: false
+    readonly property real fullW: prev.large ? prev.width : Theme.dp(Wear.cfg.previewWidth)
     readonly property var tab: prev.win.tab
     readonly property var items: {
         var t = prev.tab;
@@ -159,15 +161,24 @@ Item {
 
         width: prev.fullW
         height: parent.height
-        color: Theme.withBlur(Theme.bgSunken)
-        radius: Theme.shapeXl
+        color: shape.on ? "transparent" : Theme.withBlur(Theme.bgSunken)
+        radius: Wear.look ? Wear.corner : Theme.shapeXl
         opacity: Math.max(0, Math.min(1, prev.width / prev.fullW * 1.3 - 0.3))
+
+        FmBody {
+            id: shape
+
+            anchors.fill: parent
+            look: Wear.on(prev.large ? "onMenus" : "onPreview")
+        }
 
         Flickable {
             id: scroll
 
             anchors.fill: parent
             anchors.margins: Theme.dp(14)
+            anchors.leftMargin: Theme.dp(14) + shape.insetX
+            anchors.rightMargin: Theme.dp(14) + shape.insetX
             contentHeight: body.implicitHeight
             clip: true
             boundsBehavior: Flickable.StopAtBounds
@@ -184,7 +195,7 @@ Item {
                     id: hero
 
                     width: parent.width
-                    height: prev.kind === "text" ? Math.round(width * 1.15) : Math.round(width * 0.78)
+                    height: prev.large ? Math.max(Theme.dp(160), sheet.height - 2 * shape.insetY - Theme.dp(230)) : prev.kind === "text" ? Math.round(width * 1.15) : Math.round(width * 0.78)
                     radius: Theme.shapeLg
                     color: Theme.bg
                     clip: true

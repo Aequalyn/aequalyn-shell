@@ -26,6 +26,9 @@ Item {
     property bool dropping: false
     property url dragImage
 
+    // what the picture does under the pointer (Control Center -> Files -> Effects)
+    readonly property bool lively: area.containsMouse && !cell.pane.dragging && Theme.motionScale > 0
+
     width: GridView.view ? GridView.view.cellWidth : Theme.dp(120)
     height: GridView.view ? GridView.view.cellHeight : Theme.dp(120)
     // what the view's transitions animate as an item comes and goes
@@ -37,10 +40,13 @@ Item {
     property int lastIndex: -1
     property bool placed: false
 
+    // how it arrives: it pops, fades, rises, falls or turns into place
+    readonly property string how: Wear.cfg.arrive
+
     // the view's add transition hands its arrival here, n beats late
     function arrive(n) {
         cell.enter = 0;
-        cell.pop = 0.86;
+        cell.pop = cell.how === "pop" ? 0.86 : 1;
         wait.duration = n * Math.round(16 * Theme.motionScale);
         arrival.restart();
     }
@@ -80,9 +86,20 @@ Item {
             cell.placed = true;
         });
     }
-    transform: Translate {
-        id: slide
-    }
+    transform: [
+        Translate {
+            id: slide
+        },
+        Translate {
+            y: (1 - cell.enter) * (cell.how === "rise" ? Theme.dp(26) : cell.how === "fall" ? -Theme.dp(26) : 0)
+        },
+        Rotation {
+            origin.x: cell.width / 2
+            origin.y: cell.height / 2
+            axis: Qt.vector3d(0, 1, 0)
+            angle: cell.how === "flip" ? (1 - cell.enter) * 80 : 0
+        }
+    ]
 
     opacity: (cell.hidden ? 0.62 : 1) * (cell.pane && cell.pane.isCut(cell.uri) ? 0.5 : 1) * cell.enter
     scale: cell.pop
@@ -92,17 +109,19 @@ Item {
         cell.pop = 1;
     }
 
-    Rectangle {
+    ItemMark {
         id: plate
 
         anchors.fill: parent
         anchors.margins: Theme.dp(4)
-        radius: 8
-        color: cell.dropping ? Theme.alpha(Theme.accent, 0.22) : cell.selected ? Theme.accentContainer : "transparent"
-        border.width: cell.isCurrent && !cell.selected ? Theme.dp(2) : 0
-        border.color: Theme.alpha(Theme.accent, 0.6)
+        radius: Wear.look ? Math.min(Wear.corner, 18) : 8
+        picked: cell.selected
+        dropping: cell.dropping
+        current: cell.isCurrent
+        area: area
+        card: Wear.cfg.tiles
         // picked, the plate springs up to size; let go, it settles back as it fades
-        scale: cell.selected || cell.dropping ? 1 : 0.92
+        scale: cell.selected || cell.dropping || Wear.cfg.tiles ? 1 : 0.92
 
         Behavior on scale {
             NumberAnimation {
@@ -113,33 +132,63 @@ Item {
 
         }
 
-        Behavior on color {
-            ColorAnimation {
-                duration: Theme.durShort
-            }
-
-        }
-
-        HoverLayer {
-            area: area
-            tint: cell.selected ? Theme.fgAccentContainer : Theme.text
-        }
-
     }
 
     FileGlyph {
         id: glyph
 
         anchors.horizontalCenter: parent.horizontalCenter
-        y: Theme.dp(10)
+        y: Theme.dp(10) - (cell.lively && Wear.cfg.hover === "lift" ? Theme.dp(6) : 0)
         size: cell.iconSize
+        name: cell.name
         slot: cell.slot
         icon: cell.icon
         thumb: cell.thumb
         kind: cell.kind
         legacy: cell.pane ? cell.pane.legacy : false
         hovered: area.containsMouse || cell.dropping
-        scale: area.pressed && !cell.pane.dragging ? 0.9 : 1
+        scale: area.pressed && !cell.pane.dragging ? 0.9 : cell.lively && Wear.cfg.hover === "zoom" ? 1.12 : 1
+        // it leans towards the pointer
+        transform: [
+            Rotation {
+                origin.x: glyph.width / 2
+                origin.y: glyph.height / 2
+                axis: Qt.vector3d(0, 1, 0)
+                angle: glyph.leanX
+            },
+            Rotation {
+                origin.x: glyph.width / 2
+                origin.y: glyph.height / 2
+                axis: Qt.vector3d(1, 0, 0)
+                angle: glyph.leanY
+            }
+        ]
+
+        readonly property bool leans: cell.lively && Wear.cfg.hover === "tilt" && area.width > 0
+        property real leanX: glyph.leans ? (area.mouseX / area.width - 0.5) * 36 : 0
+        property real leanY: glyph.leans ? (0.5 - area.mouseY / area.height) * 36 : 0
+
+        Behavior on leanX {
+            NumberAnimation {
+                duration: Theme.durQuick
+            }
+
+        }
+
+        Behavior on leanY {
+            NumberAnimation {
+                duration: Theme.durQuick
+            }
+
+        }
+
+        Behavior on y {
+            NumberAnimation {
+                duration: Theme.durFastSpatial
+                easing.type: Easing.OutCubic
+            }
+
+        }
 
         Behavior on scale {
             NumberAnimation {
@@ -174,7 +223,7 @@ Item {
         color: cell.selected ? Theme.fgAccentContainer : Theme.text
         horizontalAlignment: Text.AlignHCenter
         wrapMode: Text.WrapAtWordBoundaryOrAnywhere
-        maximumLineCount: 2
+        maximumLineCount: Wear.cfg.nameLines
         elide: Text.ElideRight
     }
 

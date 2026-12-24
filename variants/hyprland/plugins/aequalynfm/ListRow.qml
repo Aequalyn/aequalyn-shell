@@ -32,6 +32,9 @@ Item {
     property bool dropping: false
     property url dragImage
 
+    // what the picture does under the pointer (Control Center -> Files -> Effects)
+    readonly property bool lively: area.containsMouse && !row.pane.dragging && Theme.motionScale > 0
+
     function neighbourSelected(d) {
         var t = row.tab, i = row.index + d;
         return t !== null && t.rev >= 0 && i >= 0 && i < t.model.count && t.isSelected(t.model.get(i).uri);
@@ -44,14 +47,27 @@ Item {
     property real pop: 1
 
     opacity: (row.hidden ? 0.62 : 1) * (row.pane && row.pane.isCut(row.uri) ? 0.5 : 1) * row.enter
-    scale: row.pop
+    scale: row.how === "pop" ? row.pop : 1
+    // how it arrives (Control Center -> Files -> Effects)
+    readonly property string how: Wear.cfg.arrive
+    transform: [
+        Translate {
+            y: (1 - row.enter) * (row.how === "rise" ? Theme.dp(20) : row.how === "fall" ? -Theme.dp(20) : 0)
+        },
+        Rotation {
+            origin.x: row.width / 2
+            origin.y: row.height / 2
+            axis: Qt.vector3d(1, 0, 0)
+            angle: row.how === "flip" ? (1 - row.enter) * 80 : 0
+        }
+    ]
     // a delegate taken back from the pool starts whole, whatever it left as
     ListView.onReused: {
         row.enter = 1;
         row.pop = 1;
     }
 
-    Rectangle {
+    ItemMark {
         id: plate
 
         anchors.fill: parent
@@ -64,9 +80,14 @@ Item {
         topRightRadius: row.joinUp ? 0 : 6
         bottomLeftRadius: row.joinDown ? 0 : 6
         bottomRightRadius: row.joinDown ? 0 : 6
-        color: row.dropping ? Theme.alpha(Theme.accent, 0.22) : row.selected ? Theme.accentContainer : "transparent"
+        picked: row.selected
+        dropping: row.dropping
+        current: row.isCurrent
+        area: area
+        card: Wear.cfg.tiles
+        stripe: Wear.cfg.stripes && row.index % 2 === 1
         // picked, the row's plate swells out from its middle
-        scale: row.selected || row.dropping ? 1 : 0.97
+        scale: row.selected || row.dropping || Wear.cfg.tiles || Wear.cfg.stripes ? 1 : 0.97
 
         Behavior on scale {
             NumberAnimation {
@@ -76,22 +97,6 @@ Item {
             }
 
         }
-
-        Behavior on color {
-            ColorAnimation {
-                duration: Theme.durShort
-            }
-
-        }
-        border.width: row.isCurrent && !row.selected ? Theme.dp(2) : 0
-        border.color: Theme.alpha(Theme.accent, 0.6)
-
-        HoverLayer {
-            area: area
-            radius: row.joinUp || row.joinDown ? Theme.dp(6) : parent.radius
-            tint: row.selected ? Theme.fgAccentContainer : Theme.text
-        }
-
     }
 
     Row {
@@ -103,21 +108,39 @@ Item {
         spacing: Theme.dp(12)
 
         Item {
-            width: cols.width - row.pane.colSize - row.pane.colDate - row.pane.colType - 3 * cols.spacing
+            width: row.pane.nameWidth(cols.width, cols.spacing)
             height: cols.height
 
             FileGlyph {
                 id: glyph
 
                 anchors.verticalCenter: parent.verticalCenter
-                size: Theme.dp(26)
+                size: Theme.dp(Wear.size.icon)
+                name: row.name
                 slot: row.slot
                 icon: row.icon
                 thumb: row.thumb
                 kind: row.kind
                 legacy: row.pane ? row.pane.legacy : false
                 hovered: area.containsMouse || row.dropping
-                scale: area.pressed && !row.pane.dragging ? 0.9 : 1
+                scale: area.pressed && !row.pane.dragging ? 0.9 : row.lively && ["zoom", "tilt"].indexOf(Wear.cfg.hover) >= 0 ? 1.16 : 1
+                rotation: row.lively && Wear.cfg.hover === "tilt" ? -8 : 0
+                x: row.lively && Wear.cfg.hover === "lift" ? Theme.dp(6) : 0
+
+                Behavior on x {
+                    NumberAnimation {
+                        duration: Theme.durFastSpatial
+                        easing.type: Easing.OutCubic
+                    }
+
+                }
+
+                Behavior on rotation {
+                    NumberAnimation {
+                        duration: Theme.durFastSpatial
+                    }
+
+                }
 
                 Behavior on scale {
                     NumberAnimation {
@@ -156,6 +179,7 @@ Item {
         }
 
         LText {
+            visible: width > 0
             width: row.pane.colSize
             anchors.verticalCenter: parent.verticalCenter
             role: "bodySmall"
@@ -166,6 +190,7 @@ Item {
         }
 
         LText {
+            visible: width > 0
             width: row.pane.colDate
             anchors.verticalCenter: parent.verticalCenter
             role: "bodySmall"
@@ -175,6 +200,7 @@ Item {
         }
 
         LText {
+            visible: width > 0
             width: row.pane.colType
             anchors.verticalCenter: parent.verticalCenter
             role: "bodySmall"

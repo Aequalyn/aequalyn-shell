@@ -1,6 +1,7 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
 import "root:/i18n"
+import "root:/style/FilesLook.js" as FilesLook
 
 // what a tab shows: its items as a grid or a list, with rubber-band selection,
 // the keyboard, drops onto the folder itself, and the empty and busy states
@@ -26,10 +27,23 @@ FocusScope {
     readonly property bool legacy: pane.app.legacyIcons
     readonly property bool keyboardFocus: pane.activeFocus
     // a row of the list: what the box drawn over it, and a page of the keys, count in
-    readonly property real rowH: Theme.dp(36)
-    readonly property real colSize: Theme.dp(92)
-    readonly property real colDate: Theme.dp(150)
-    readonly property real colType: Math.min(Theme.dp(220), Math.max(Theme.dp(120), pane.width * 0.2))
+    readonly property real rowH: Theme.dp(Wear.size.row)
+    // the folders above beside the open one, as many as there is room for
+    readonly property bool stacked: pane.app.prefs.view === "columns"
+    readonly property real columnW: Theme.dp(Wear.cfg.columnWidth)
+    readonly property var above: !pane.stacked || !pane.tab || pane.tab.isSpecial || pane.tab.searching ? []
+        : FilesLook.above(pane.tab.path, pane.app.home, Math.min(6, Math.floor((pane.width - Theme.dp(260)) / pane.columnW)))
+    readonly property real listW: pane.width - pane.above.length * pane.columnW
+    // a column goes when it was turned off, or when the names would have no room left
+    readonly property real colSize: Wear.cfg.colSize && pane.listW > Theme.dp(360) ? Theme.dp(92) : 0
+    readonly property real colDate: !pane.stacked && Wear.cfg.colDate && pane.listW > Theme.dp(480) ? Theme.dp(150) : 0
+    readonly property real colType: !pane.stacked && Wear.cfg.colType && pane.listW > Theme.dp(520) ? Math.min(Theme.dp(220), Math.max(Theme.dp(120), pane.listW * 0.2)) : 0
+
+    function nameWidth(whole, gap) {
+        return [pane.colSize, pane.colDate, pane.colType].reduce(function(left, w) {
+            return w > 0 ? left - w - gap : left;
+        }, whole);
+    }
     readonly property var view: pane.grid ? gridView : listView
     readonly property int columns: Math.max(1, Math.floor(gridView.width / Math.max(1, gridView.cellWidth)))
     // a rubber band, in the view's content coordinates
@@ -85,9 +99,17 @@ FocusScope {
     // into a folder the view comes from the right, back out of one from the left
     function pushFrom(dir) {
         pushAnim.stop();
-        push.x = dir * Theme.dp(44);
+        var how = Wear.cfg.enter;
+        push.x = how === "slide" ? dir * Theme.dp(44) : 0;
         pushAnim.restart();
-        pane.cascading = true;
+        if (how !== "slide" && how !== "none") {
+            switchAnim.stop();
+            shift.y = how === "rise" ? Theme.dp(36) : 0;
+            pane.zoomed = how === "zoom" ? (dir > 0 ? 0.9 : 1.08) : 1;
+            pane.shownFade = 0;
+            switchAnim.restart();
+        }
+        pane.cascading = Wear.cfg.arrive !== "none";
         pane.cascadeAt = 0;
         settle.restart();
     }
@@ -107,7 +129,7 @@ FocusScope {
 
             PropertyAction {
                 property: "pop"
-                value: 0.86
+                value: Wear.cfg.arrive === "pop" ? 0.86 : 1
             }
 
             PauseAnimation {
@@ -181,6 +203,8 @@ FocusScope {
     }
 
     property real shownFade: 1
+    // the view's own size as a folder opens (the zoom)
+    property real zoomed: 1
 
     Behavior on iconSize {
         NumberAnimation {
@@ -227,6 +251,14 @@ FocusScope {
             property: "shownFade"
             to: 1
             duration: Theme.durShort
+        }
+
+        NumberAnimation {
+            target: pane
+            property: "zoomed"
+            to: 1
+            duration: Theme.durDefaultSpatial
+            easing.type: Easing.OutCubic
         }
 
     }
@@ -421,6 +453,8 @@ FocusScope {
 
             if (pane.grid)
                 pane.moveCurrent(cur + 1, event);
+            else if (pane.stacked)
+                pane.win.stepInto();
 
             break;
         case Qt.Key_Left:
@@ -429,6 +463,8 @@ FocusScope {
 
             if (pane.grid)
                 pane.moveCurrent(Math.max(0, cur - 1), event);
+            else if (pane.stacked)
+                pane.win.goUp();
 
             break;
         case Qt.Key_Down:
@@ -436,7 +472,7 @@ FocusScope {
             break;
         case Qt.Key_Up:
             if (alt) {
-                pane.tab.goUp();
+                pane.win.goUp();
                 break;
             }
             pane.moveCurrent(cur < 0 ? 0 : cur - step, event);
@@ -458,7 +494,10 @@ FocusScope {
             pane.win.openSelection(ctrl !== 0);
             break;
         case Qt.Key_Backspace:
-            pane.tab.goUp();
+            pane.win.goUp();
+            break;
+        case Qt.Key_Space:
+            pane.win.quickLook();
             break;
         case Qt.Key_Delete:
             if (shift)
@@ -470,6 +509,9 @@ FocusScope {
             pane.win.renameSelection();
             break;
         case Qt.Key_Escape:
+            if (pane.win.closeOverlay())
+                break;
+
             if (pane.tab.searching)
                 pane.win.endSearch();
             else if (pane.tab.filter !== "")
@@ -665,6 +707,7 @@ FocusScope {
         anchors.topMargin: Theme.dp(8)
         visible: pane.grid
         opacity: pane.grid ? pane.shownFade : 0
+        scale: pane.zoomed
         transform: [push, shift]
         interactive: false
         clip: true
@@ -673,11 +716,11 @@ FocusScope {
         add: gridArrive
         remove: pane.quiet ? null : gridLeave
         cellWidth: {
-            var min = Math.max(pane.iconSize + Theme.dp(44), pane.iconSize * 1.55);
+            var min = Math.max(pane.iconSize + Theme.dp(Wear.size.cell), pane.iconSize * (Wear.cfg.density === "compact" ? 1.3 : Wear.cfg.density === "airy" ? 1.8 : 1.55));
             var cols = Math.max(1, Math.floor((width + pane.widthDelta) / min));
             return Math.floor(width / cols);
         }
-        cellHeight: pane.iconSize + Theme.dp(62)
+        cellHeight: pane.iconSize + Theme.dp(20 + Math.round(Wear.size.cell / 6)) + FilesLook.nameRoom(Wear.cfg.nameLines, Theme.typeSize("bodySmall"))
         // no reuse: a removed item still leaving would go back to the pool and
         // stay on screen as a ghost
         reuseItems: false
@@ -716,8 +759,10 @@ FocusScope {
         id: listBox
 
         anchors.fill: parent
+        anchors.leftMargin: pane.above.length * pane.columnW
         visible: !pane.grid
         opacity: !pane.grid ? pane.shownFade : 0
+        scale: pane.zoomed
         transform: [push, shift]
 
         // the columns, named and sortable
@@ -726,14 +771,15 @@ FocusScope {
 
             x: Theme.dp(22)
             width: listBox.width - Theme.dp(44)
-            height: Theme.dp(36)
+            height: pane.stacked ? Theme.dp(6) : Theme.dp(36)
+            visible: !pane.stacked
             spacing: Theme.dp(12)
 
             Repeater {
                 model: [{
                     "key": "name",
                     "label": "Name",
-                    "w": heads.width - pane.colSize - pane.colDate - pane.colType - 3 * heads.spacing
+                    "w": pane.nameWidth(heads.width, heads.spacing)
                 }, {
                     "key": "size",
                     "label": "Size",
@@ -744,7 +790,7 @@ FocusScope {
                     "w": pane.colDate
                 }, {
                     "key": "type",
-                    "label": pane.tab && pane.tab.isTrash ? "From" : pane.tab && pane.tab.searching ? "Where" : "Type",
+                    "label": pane.tab && pane.tab.isTrash ? "From" : pane.tab && pane.tab.searching ? "Where" : "File type",
                     "w": pane.colType
                 }]
 
@@ -756,6 +802,7 @@ FocusScope {
                     readonly property var sort: pane.tab ? pane.app.sortOf(pane.tab.path) : null
                     readonly property bool on: colHead.sort !== null && colHead.sort.key === modelData.key
 
+                    visible: width > 0
                     width: modelData.w
                     height: heads.height
 
@@ -838,6 +885,24 @@ FocusScope {
 
     }
 
+    // the columns view: the folders above, nearest beside the open one
+    Repeater {
+        model: pane.above.length
+
+        delegate: AncestorColumn {
+            required property int index
+
+            app: pane.app
+            win: pane.win
+            x: index * pane.columnW
+            width: pane.columnW
+            height: pane.height
+            path: pane.above[index] || ""
+            next: pane.above[index + 1] || (pane.tab ? pane.tab.path : "")
+        }
+
+    }
+
     // the band itself
     Rectangle {
         visible: pane.banding && (Math.abs(pane.bandTo.x - pane.bandFrom.x) > 3 || Math.abs(pane.bandTo.y - pane.bandFrom.y) > 3)
@@ -916,9 +981,10 @@ FocusScope {
     // nothing to show, or not yet
     Column {
         anchors.centerIn: parent
+        anchors.horizontalCenterOffset: (pane.width - pane.listW) / 2
         spacing: Theme.dp(14)
         visible: pane.tab !== null && pane.tab.model.count === 0 && !pane.tab.connecting && (!pane.tab.loading || pane.tab.error !== "")
-        width: Math.min(parent.width - Theme.dp(40), Theme.dp(360))
+        width: Math.min(pane.listW - Theme.dp(40), Theme.dp(360))
 
         TonalIcon {
             anchors.horizontalCenter: parent.horizontalCenter

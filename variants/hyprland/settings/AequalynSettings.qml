@@ -20,6 +20,7 @@ import Quickshell.Io
 import "../style/BarLooks.js" as BarLooks
 import "../style/Style.js" as Style
 import "../style/ConsoleLook.js" as ConsoleLook
+import "../style/FilesLook.js" as FilesLook
 import "TerminalCursor.js" as TerminalCursor
 import "../style/parts/Community.js" as Community
 import "center/LockDesigns.js" as LockDesigns
@@ -173,7 +174,7 @@ QtObject {
     // One style for every panel ("all"), and, by choice, one of its own per family that
     // changes only those keys: the central quick panel, the bar widgets' panels, the Control
     // Center, the Store, the keybinds, the welcome page and the installer.
-    readonly property var panelFamilies: ["quick", "widgets", "launchers", "notifications", "osd", "power", "dialogs", "cc", "store", "keybinds", "welcome", "installer", "live", "console"]
+    readonly property var panelFamilies: ["quick", "widgets", "launchers", "notifications", "osd", "power", "dialogs", "cc", "store", "keybinds", "welcome", "installer", "live", "console", "files"]
     // what a panel is made of, as the bar and the docks are (style/Style.js): its ends,
     // surface, fill, lines, border, ornaments, shadow... and its corners and opacity. The
     // defaults are the panels as they always were: solid, a subtle border, a soft shadow.
@@ -252,6 +253,23 @@ QtObject {
         delete c.console
         root.panelLookCfg = c
         root.consoleCfg = ConsoleLook.clean(null)
+        root.save()
+    }
+    // ---- Aequalyn FM (Control Center -> Files) -----------------------------------------------
+    // its look, layout and effects (style/FilesLook.js), live in every open window
+    property var filesCfg: FilesLook.clean(null)
+    function setFiles(key, value) {
+        const next = Object.assign({}, root.filesCfg)
+        next[key] = value
+        root.filesCfg = FilesLook.clean(next)
+        root.save()
+    }
+    // everything back as it came, its own look too; your own actions stay
+    function resetFiles() {
+        const c = Object.assign({}, root.panelLookCfg || {})
+        delete c.files
+        root.panelLookCfg = c
+        root.filesCfg = FilesLook.clean({ actions: root.filesCfg.actions })
         root.save()
     }
     property var backdropCfg: backdropDefaults
@@ -796,6 +814,7 @@ QtObject {
             desktopMenu: root.desktopMenuCfg,
             panelLook: root.panelLookCfg,
             console: root.consoleCfg,
+            files: root.filesCfg,
             livePanelLook: root.livePanelLook,
             wifi: {
                 allowRestricted: root.wifiAllowRestricted
@@ -1125,6 +1144,7 @@ QtObject {
         root.quickPanelCfg = root._merge(root.quickPanelDefaults, d.quickPanel)
         root.desktopMenuCfg = root._merge(root.desktopMenuDefaults, d.desktopMenu)
         root.consoleCfg = ConsoleLook.clean(d.console)
+        root.filesCfg = FilesLook.clean(d.files)
         root.livePanelLook = d.livePanelLook !== false
         root.panelLookCfg = d.panelLook && typeof d.panelLook === "object" && !Array.isArray(d.panelLook) ? d.panelLook : ({ all: {} })
         // the plugins: worked out whole and set once (every change rebuilds them all)

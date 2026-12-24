@@ -19,3 +19,10 @@ Snackbar 1.0 Snackbar.qml
 StatusBar 1.0 StatusBar.qml
 Tab 1.0 Tab.qml
 Tip 1.0 Tip.qml
+AncestorColumn 1.0 AncestorColumn.qml
+FmBody 1.0 FmBody.qml
+ItemMark 1.0 ItemMark.qml
+KeySheet 1.0 KeySheet.qml
+PointerClick 1.0 PointerClick.qml
+PointerLight 1.0 PointerLight.qml
+QuickLook 1.0 QuickLook.qml

@@ -15,6 +15,10 @@ Item {
     property string iconName: ""
     property real size: Theme.dp(64)
     property bool hovered: false
+    // the folder's name, for a color of its own out of the palette
+    property string name: ""
+    // Control Center -> Files -> Folders: the icon theme's own art instead of the glyphs
+    readonly property bool asSystem: Wear.cfg.folders === "system" && ic.iconPath !== "" && ic.slot.indexOf("folder") === 0
 
     implicitWidth: ic.size
     implicitHeight: ic.size
@@ -22,11 +26,11 @@ Item {
     height: ic.size
 
     readonly property string g: Icons.glyph(ic.slot)
-    readonly property bool useGlyph: Icons.isGlyphSlot(ic.slot)
+    readonly property bool useGlyph: Icons.isGlyphSlot(ic.slot) && !ic.asSystem
 
     function url(p) {
         if (!p) return "";
-        return p.indexOf("file:") === 0 || p.indexOf("qrc:") === 0 ? p : "file://" + p;
+        return /^(file|qrc|image):/.test(p) ? p : "file://" + p;
     }
 
     // glyph path
@@ -34,7 +38,7 @@ Item {
         visible: ic.useGlyph
         anchors.centerIn: parent
         text: Tr.maybe(ic.g)
-        color: ic.hovered ? Theme.accent : (ic.slot.indexOf("folder") === 0 || ic.slot === "home" || ic.slot === "desktop" ? Theme.accent : Theme.text)
+        color: ic.hovered ? Theme.accent : (ic.slot.indexOf("folder") === 0 || ic.slot === "home" || ic.slot === "desktop" ? Wear.folderColor(ic.name) : Theme.text)
         font.family: AequalynSettings.monoFont
         font.pixelSize: Math.round(ic.size * 0.72)
         Behavior on color { ColorAnimation { duration: 120 } }

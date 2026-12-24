@@ -51,7 +51,10 @@ Item {
         return (t.filter !== "" ? Tr.t(n === 1 ? "%1 item matches “%2”" : "%1 items match “%2”", [n, t.filter]) : Tr.t(n === 1 ? "%1 item" : "%1 items", [n])) + (t.asAdmin ? " · " + Tr.t("As administrator") : "");
     }
 
-    implicitHeight: Theme.dp(36) + jobsCol.implicitHeight
+    // what is running is always told; the line itself can be turned off
+    readonly property bool lined: Wear.cfg.footer && !Wear.cfg.focus
+
+    implicitHeight: (foot.lined ? Theme.dp(36) : 0) + jobsCol.implicitHeight
 
     Column {
         id: jobsCol
@@ -154,6 +157,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Theme.dp(10)
         role: "labelMedium"
+        visible: foot.lined
         text: foot.countText
         color: Theme.subtext
     }
@@ -164,7 +168,7 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Theme.dp(10)
         role: "labelMedium"
-        visible: foot.tab !== null && !foot.tab.isSpecial && foot.tab.free.total > 0
+        visible: foot.lined && foot.tab !== null && !foot.tab.isSpecial && foot.tab.free.total > 0
         text: foot.tab ? Tr.t("%1 free", [foot.app.sizeText(foot.tab.free.free)]) : ""
         color: Theme.subtext
     }

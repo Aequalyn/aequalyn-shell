@@ -12,6 +12,7 @@ Item {
     property string icon: ""
     property string thumb: ""
     property string kind: "file"
+    property string name: ""
     property real size: Theme.dp(64)
     property bool hovered: false
     // kept for callers: Aequalyn always uses system icons, so it has no effect
@@ -28,6 +29,7 @@ Item {
         slot: glyph.slot
         iconPath: glyph.icon
         hovered: glyph.hovered
+        name: glyph.name
         visible: !glyph.showThumb
     }
 
@@ -47,9 +49,9 @@ Item {
         visible: opacity > 0
         opacity: !glyph.rig && glyph.showThumb && thumbImg.status === Image.Ready ? 1 : 0
         anchors.centerIn: parent
-        width: Math.max(1, thumbImg.paintedWidth)
-        height: Math.max(1, thumbImg.paintedHeight)
-        radius: Math.max(Theme.dp(4), Math.min(width, height) * 0.08)
+        width: Math.max(1, Wear.cfg.thumbFill ? glyph.size * 0.92 : thumbImg.paintedWidth)
+        height: Math.max(1, Wear.cfg.thumbFill ? glyph.size * 0.92 : thumbImg.paintedHeight)
+        radius: Math.min(width, height) * Wear.cfg.thumbRound / 100
         color: Theme.surfaceHigh
 
         Behavior on opacity {
@@ -61,7 +63,7 @@ Item {
         Image {
             anchors.fill: parent
             source: thumbImg.source
-            fillMode: Image.Stretch
+            fillMode: Wear.cfg.thumbFill ? Image.PreserveAspectCrop : Image.Stretch
             asynchronous: true
             smooth: true
             mipmap: true

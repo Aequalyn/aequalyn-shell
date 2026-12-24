@@ -4,6 +4,8 @@ import Quickshell
 import "root:/plugins/aequalynfm/compat"
 import "root:/plugins/printing"
 import "root:/i18n"
+import "root:/settings"
+import "root:/style/FilesLook.js" as FilesLook
 
 // one aequalyn-fm window: the places on the left, a bar with the way back and the
 // path, tabs, and the folder itself in aequalyn's floating pane. every file action
@@ -237,11 +239,12 @@ FloatingWindow {
     // where the sidebar is going, and how much wider the folder will be once it
     // is there: the grid takes its columns from that, so it never jumps a column
     // part way through the slide, its cells stretching instead
-    readonly property real dockTarget: win.narrow ? 0 : (win.app.prefs.sidebar ? Theme.dp(200) : 0)
-    readonly property real settleDelta: Math.max(Theme.dp(12), win.dockWidth) - Math.max(Theme.dp(12), win.dockTarget)
+    readonly property real sideW: Theme.dp(Wear.cfg.sidebarWidth) + (sideShape.on ? 2 * sideShape.insetX + Theme.dp(8) : 0)
+    readonly property real dockTarget: win.narrow ? 0 : (win.app.prefs.sidebar ? win.sideW : 0)
+    readonly property real settleDelta: Math.max(Theme.dp(Wear.cfg.gap), win.dockWidth) - Math.max(Theme.dp(Wear.cfg.gap), win.dockTarget)
     // the preview pane's room on the right (its width and the gap before it), and
     // where that is going: a window too narrow for it leaves it off for now
-    readonly property real previewTarget: win.app.prefs.preview && root.width >= Theme.dp(900) ? Theme.dp(312) : 0
+    readonly property real previewTarget: win.app.prefs.preview && root.width >= Theme.dp(600) + Theme.dp(Wear.cfg.previewWidth) ? Theme.dp(Wear.cfg.previewWidth) + Theme.dp(Wear.cfg.gap) : 0
     property real previewW: win.previewTarget
 
     Behavior on previewW {
@@ -673,6 +676,61 @@ FloatingWindow {
         for (var i = 0; i < win.tabs.length; i++) fn(win.tabs[i])
     }
 
+    // the folders above, in the columns view: they list as tabs do, but are none of them
+    property var sideTabs: []
+
+    function sideTab() {
+        var t = tabComp.createObject(win, {
+            "app": win.app,
+            "vid": win.app.nextView()
+        });
+        win.sideTabs = win.sideTabs.concat([t]);
+        return t;
+    }
+
+    function dropSideTab(t) {
+        win.sideTabs = win.sideTabs.filter(function(o) {
+            return o !== t;
+        });
+        t.destroy();
+    }
+
+    function sideTabFor(vid) {
+        for (var i = 0; i < win.sideTabs.length; i++) {
+            if (win.sideTabs[i].vid === vid)
+                return win.sideTabs[i];
+
+        }
+        return null;
+    }
+
+    // the view after this one, for the one button that goes round them
+    readonly property var nextView: ({
+        "grid": {
+            "view": "list",
+            "label": "Show as list",
+            "icon": "view_list",
+            "hint": "Ctrl+2"
+        },
+        "list": {
+            "view": "columns",
+            "label": "Show as columns",
+            "icon": "view_carousel",
+            "hint": "Ctrl+3"
+        },
+        "columns": {
+            "view": "grid",
+            "label": "Show as grid",
+            "icon": "grid_view",
+            "hint": "Ctrl+1"
+        }
+    })[win.app.prefs.view] || ({
+        "view": "grid",
+        "label": "Show as grid",
+        "icon": "grid_view",
+        "hint": "Ctrl+1"
+    })
+
     function tabFor(vid) {
         for (var i = 0; i < win.tabs.length; i++) {
             if (win.tabs[i].vid === vid)
@@ -683,6 +741,50 @@ FloatingWindow {
     }
 
     // ---- moving around
+
+    // up, with the folder left behind picked, so the keys go on from there
+    function goUp() {
+        var t = win.tab;
+        if (!t || t.isSpecial)
+            return ;
+
+        var up = win.app.parentOf(t.path);
+        if (up === t.path)
+            return ;
+
+        if (t.path.charAt(0) === "/")
+            win.pendingSelect = t.path.slice(t.path.lastIndexOf("/") + 1);
+
+        t.goUp();
+    }
+
+    // the columns view: right goes into the folder picked, and picks the first thing in it
+    property bool pendingFirst: false
+
+    function stepInto() {
+        var sel = win.tab.selectedItems();
+        if (sel.length !== 1 || sel[0].kind !== "dir" || win.tab.isTrash)
+            return ;
+
+        win.pendingFirst = true;
+        win.go(sel[0].path || sel[0].target || sel[0].uri);
+    }
+
+    function quickLook() {
+        if (quick.shown)
+            quick.shown = false;
+        else if (win.tab && win.tab.selCount > 0)
+            quick.shown = true;
+
+    }
+
+    // whichever card lies over the window goes; false when there is none
+    function closeOverlay() {
+        var had = quick.shown || keySheet.shown;
+        quick.shown = false;
+        keySheet.shown = false;
+        return had;
+    }
 
     function go(path) {
         if (win.tab)
@@ -1414,6 +1516,9 @@ FloatingWindow {
     }
 
     function resortAll() {
+        win.sideTabs.forEach(function(t) {
+            t.resort();
+        });
         win.eachTab(function(t) {
             t.resort();
         });
@@ -1590,6 +1695,13 @@ FloatingWindow {
                 "label": "Print",
                 "icon": "print"
             } : null, {
+                "sep": true
+            }, win.actionItems(sel).length > 0 ? {
+                "id": "actions",
+                "label": "Your actions",
+                "icon": "bolt",
+                "sub": win.actionItems(sel)
+            } : null, {
                 "id": "copyPath",
                 "label": sel.length > 1 ? "Copy paths" : "Copy path",
                 "icon": "content_copy"
@@ -1613,8 +1725,38 @@ FloatingWindow {
         });
     }
 
+    // your own commands for what is picked (Control Center -> Files -> Actions)
+    function actionItems(sel) {
+        return FilesLook.actionsFor(Wear.cfg.actions, sel).map(function(a) {
+            return {
+                "id": "action:" + a.at,
+                "label": a.label
+            };
+        });
+    }
+
+    // the command gets the paths as its arguments ("$@"), never pasted into its text, and
+    // starts in the open folder
+    function runAction(at, sel) {
+        var a = Wear.cfg.actions[at];
+        if (!a)
+            return ;
+
+        var here = win.tab.path.charAt(0) === "/" ? win.tab.path : win.app.home;
+        Quickshell.execDetached({
+            "command": ["sh", "-c", a.command, "aequalyn-fm"].concat(sel.map(function(it) {
+                return it.path;
+            })),
+            "workingDirectory": here
+        });
+    }
+
     function runItem(id, one, sel) {
         var t = win.tab;
+        if (id.indexOf("action:") === 0) {
+            win.runAction(Number(id.slice(7)), sel);
+            return ;
+        }
         switch (id) {
         case "open":
             win.openSelection(false);
@@ -1860,9 +2002,9 @@ FloatingWindow {
             "sub": win.sortItems()
         }, {
             "id": "view",
-            "label": grid ? "Show as list" : "Show as grid",
-            "icon": grid ? "view_list" : "grid_view",
-            "hint": grid ? "Ctrl+2" : "Ctrl+1"
+            "label": win.nextView.label,
+            "icon": win.nextView.icon,
+            "hint": win.nextView.hint
         }, {
             "id": "hidden",
             "label": "Show hidden files",
@@ -1934,7 +2076,7 @@ FloatingWindow {
             t.selectAll();
             break;
         case "view":
-            p.view = p.view === "grid" ? "list" : "grid";
+            p.view = win.nextView.view;
             break;
         case "hidden":
             p.hidden = !p.hidden;
@@ -2314,7 +2456,9 @@ FloatingWindow {
     // a dialog's title ends in " — Aequalyn FM": the window rule that floats it looks for that
     title: win.choosing ? win.chooserTitle + " — Aequalyn FM" : (win.tab ? win.tab.title : "Aequalyn FM")
     // one step under solid, so hyprland can still blur it (see Settings.qml)
-    color: Theme.bg
+    color: Theme.alpha(Theme.bg, Wear.cfg.opacity / 100)
+    // it can be made see-through while it is open
+    surfaceFormat.opaque: false
     // a dialog gets room to look around, up to most of the smallest screen
     readonly property size room: {
         var w = 0, h = 0, list = Quickshell.screens;
@@ -2410,13 +2554,18 @@ FloatingWindow {
         }
 
         function onListEvent(ev) {
-            var t = win.tabFor(ev.view);
+            var t = win.tabFor(ev.view) || win.sideTabFor(ev.view);
             if (t)
                 t.onList(ev);
 
         }
 
         function onListDoneEvent(ev) {
+            var side = win.sideTabFor(ev.view);
+            if (side) {
+                side.onListDone(ev);
+                return ;
+            }
             var t = win.tabFor(ev.view);
             if (!t)
                 return ;
@@ -2447,6 +2596,12 @@ FloatingWindow {
                     folderPane.show(i);
                 }
             }
+            if (t === win.tab && win.pendingFirst) {
+                win.pendingFirst = false;
+                if (t.selCount === 0 && t.model.count > 0)
+                    t.selectOnly(0);
+
+            }
         }
 
         function onSearchEvent(ev) {
@@ -2465,6 +2620,9 @@ FloatingWindow {
 
         function onThumbEvent(uri, thumb) {
             win.eachTab(function(t) {
+                t.onThumb(uri, thumb);
+            });
+            win.sideTabs.forEach(function(t) {
                 t.onThumb(uri, thumb);
             });
         }
@@ -2550,6 +2708,9 @@ FloatingWindow {
         }
 
         function onHiddenChanged() {
+            win.sideTabs.forEach(function(t) {
+                t.reload();
+            });
             win.eachTab(function(t) {
                 if (!t.searching)
                     t.reload();
@@ -2641,6 +2802,21 @@ FloatingWindow {
     Shortcut {
         sequences: ["Ctrl+2"]
         onActivated: win.app.prefs.view = "list"
+    }
+
+    Shortcut {
+        sequences: ["Ctrl+3"]
+        onActivated: win.app.prefs.view = "columns"
+    }
+
+    Shortcut {
+        sequences: ["F1"]
+        onActivated: keySheet.shown = !keySheet.shown
+    }
+
+    Shortcut {
+        sequences: ["F11"]
+        onActivated: AequalynSettings.setFiles("focus", !Wear.cfg.focus)
     }
 
     Shortcut {
@@ -2761,15 +2937,27 @@ FloatingWindow {
 
             anchors.top: parent.top
             anchors.bottom: parent.bottom
-            anchors.topMargin: Theme.dp(48)
+            anchors.topMargin: bar.height
             // the left column; mirrored it moves to the right, its contents too
             LayoutMirroring.enabled: win.mirrored
             LayoutMirroring.childrenInherit: true
             anchors.left: parent.left
-            width: (win.narrow ? win.drawer : win.app.prefs.sidebar) ? Theme.dp(200) : 0
+            width: (win.narrow ? win.drawer : win.app.prefs.sidebar) ? win.sideW : 0
             visible: width > 0
             clip: true
             z: win.narrow ? 250 : 0
+
+            FmBody {
+                id: sideShape
+
+                width: win.sideW - Theme.dp(8)
+                x: win.mirrored ? 0 : parent.width - width
+                anchors.top: parent.top
+                anchors.bottom: parent.bottom
+                anchors.bottomMargin: Theme.dp(Wear.cfg.gap)
+                cap: 14
+                look: Wear.on("onSidebar")
+            }
 
             Sidebar {
                 id: sidebar
@@ -2777,6 +2965,10 @@ FloatingWindow {
                 app: win.app
                 win: win
                 anchors.fill: parent
+                anchors.leftMargin: sideShape.on ? sideShape.insetX + Theme.dp(8) : 0
+                anchors.rightMargin: sideShape.insetX
+                anchors.topMargin: sideShape.insetY
+                anchors.bottomMargin: sideShape.on ? Theme.dp(Wear.cfg.gap) + sideShape.insetY : 0
             }
 
             // the drawer's own sheet, when it lies over the folder
@@ -2807,7 +2999,31 @@ FloatingWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
-            height: Theme.dp(48)
+            // alone with the folder it folds away, and comes back while a path is typed
+            readonly property bool away: Wear.cfg.focus && !win.choosing && !pathBar.editing
+
+            height: bar.away ? Theme.dp(8) : Theme.dp(48)
+            clip: true
+
+            FmBody {
+                id: barShape
+
+                anchors.fill: parent
+                // a glow needs room around the body: the bar is too low to give it any of its own
+                anchors.margins: Theme.dp(4)
+                anchors.topMargin: Theme.dp(4) - barShape.insetY
+                anchors.bottomMargin: Theme.dp(2) - barShape.insetY
+                cap: 18
+                look: bar.away ? null : Wear.on("onToolbar")
+            }
+
+            Behavior on height {
+                NumberAnimation {
+                    duration: Theme.durDefaultSpatial
+                    easing.type: Easing.OutCubic
+                }
+
+            }
 
             // the bar's options mirror too
             LayoutMirroring.enabled: win.mirrored
@@ -2816,8 +3032,9 @@ FloatingWindow {
             Row {
                 id: navs
 
+                visible: !bar.away
                 anchors.left: parent.left
-                anchors.leftMargin: Theme.dp(12)
+                anchors.leftMargin: Theme.dp(12) + barShape.insetX
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.dp(2)
 
@@ -2837,7 +3054,7 @@ FloatingWindow {
                 }
 
                 Item {
-                    width: Math.max(Theme.dp(4), win.dockWidth - Theme.dp(12) - 4 * Theme.dp(38) - Theme.dp(10))
+                    width: Math.max(Theme.dp(4), win.dockWidth - Theme.dp(12) - barShape.insetX - 4 * Theme.dp(38) - Theme.dp(10))
                     height: 1
                 }
 
@@ -2871,7 +3088,7 @@ FloatingWindow {
                     }
 
                     disabled: !win.tab || win.tab.isSpecial || win.app.parentOf(win.tab.path) === win.tab.path
-                    onClicked: win.tab.goUp()
+                    onClicked: win.goUp()
                 }
 
             }
@@ -2879,6 +3096,7 @@ FloatingWindow {
             PathBar {
                 id: pathBar
 
+                visible: !bar.away
                 app: win.app
                 win: win
                 anchors.left: navs.right
@@ -2892,8 +3110,9 @@ FloatingWindow {
             Row {
                 id: tools
 
+                visible: !bar.away
                 anchors.right: parent.right
-                anchors.rightMargin: Theme.dp(12)
+                anchors.rightMargin: Theme.dp(12) + barShape.insetX
                 anchors.verticalCenter: parent.verticalCenter
                 spacing: Theme.dp(2)
 
@@ -2910,13 +3129,13 @@ FloatingWindow {
                 }
 
                 IconButton {
-                    icon: win.app.prefs.view === "grid" ? "view_list" : "grid_view"
-                    tooltip: win.app.prefs.view === "grid" ? "Show as list" : "Show as grid"
+                    icon: win.nextView.icon
+                    tooltip: win.nextView.label
 
                     Tip {
                     }
 
-                    onClicked: win.app.prefs.view = win.app.prefs.view === "grid" ? "list" : "grid"
+                    onClicked: win.app.prefs.view = win.nextView.view
                 }
 
                 IconButton {
@@ -3044,9 +3263,9 @@ FloatingWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: bar.bottom
-            anchors.leftMargin: (win.mirrored ? Theme.dp(12) : Math.max(Theme.dp(12), win.dockWidth))
-            anchors.rightMargin: (win.mirrored ? Math.max(Theme.dp(12), win.dockWidth) : Theme.dp(12))
-            height: !win.choosing || win.tabs.length > 1 ? Theme.dp(32) : 0
+            anchors.leftMargin: (win.mirrored ? Theme.dp(Wear.cfg.gap) : Math.max(Theme.dp(Wear.cfg.gap), win.dockWidth))
+            anchors.rightMargin: (win.mirrored ? Math.max(Theme.dp(Wear.cfg.gap), win.dockWidth) : Theme.dp(Wear.cfg.gap))
+            height: win.tabs.length > 1 ? (Wear.cfg.focus ? 0 : Theme.dp(32)) : win.choosing || Wear.cfg.focus || Wear.cfg.tabs === "many" ? 0 : Theme.dp(32)
             visible: height > 0
             clip: true
 
@@ -3666,9 +3885,9 @@ FloatingWindow {
             LayoutMirroring.enabled: win.mirrored
             LayoutMirroring.childrenInherit: true
             anchors.right: parent.right
-            anchors.rightMargin: Theme.dp(12)
-            anchors.bottomMargin: Theme.dp(12) + (win.choosing ? chooserBar.height : 0)
-            width: Math.max(0, win.previewW - Theme.dp(12))
+            anchors.rightMargin: Theme.dp(Wear.cfg.gap)
+            anchors.bottomMargin: Theme.dp(Wear.cfg.gap) + (win.choosing ? chooserBar.height : 0)
+            width: Math.max(0, win.previewW - Theme.dp(Wear.cfg.gap))
             visible: width > 0.5
             clip: true
         }
@@ -3683,12 +3902,20 @@ FloatingWindow {
             anchors.right: parent.right
             anchors.top: tabStrip.bottom
             anchors.bottom: parent.bottom
-            anchors.leftMargin: (win.mirrored ? win.previewW + Theme.dp(12) : Math.max(Theme.dp(12), win.dockWidth))
-            anchors.rightMargin: (win.mirrored ? Math.max(Theme.dp(12), win.dockWidth) : win.previewW + Theme.dp(12))
-            anchors.bottomMargin: Theme.dp(12) + (win.choosing ? chooserBar.height : 0)
-            color: Theme.bg
-            radius: 10
+            anchors.leftMargin: (win.mirrored ? win.previewW + Theme.dp(Wear.cfg.gap) : Math.max(Theme.dp(Wear.cfg.gap), win.dockWidth))
+            anchors.rightMargin: (win.mirrored ? Math.max(Theme.dp(Wear.cfg.gap), win.dockWidth) : win.previewW + Theme.dp(Wear.cfg.gap))
+            anchors.bottomMargin: Theme.dp(Wear.cfg.gap) + (win.choosing ? chooserBar.height : 0)
+            color: contentShape.on || Wear.cfg.opacity < 100 ? "transparent" : Theme.bg
+            radius: Wear.look ? Wear.corner : 10
             clip: true
+
+            // the folder's own shape and surface (Control Center -> Files)
+            FmBody {
+                id: contentShape
+
+                anchors.fill: parent
+                look: Wear.on("onFolder")
+            }
 
             FolderPane {
                 id: folderPane
@@ -3701,7 +3928,9 @@ FloatingWindow {
                 anchors.right: parent.right
                 anchors.top: parent.top
                 anchors.bottom: foot.top
-                anchors.topMargin: Theme.dp(6)
+                anchors.topMargin: Theme.dp(6) + contentShape.insetY
+                anchors.leftMargin: contentShape.insetX
+                anchors.rightMargin: contentShape.insetX
                 focus: true
             }
 
@@ -3713,6 +3942,9 @@ FloatingWindow {
                 anchors.left: parent.left
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
+                anchors.leftMargin: contentShape.insetX
+                anchors.rightMargin: contentShape.insetX
+                anchors.bottomMargin: contentShape.insetY
                 height: implicitHeight
             }
 
@@ -3726,8 +3958,8 @@ FloatingWindow {
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.bottom: parent.bottom
-            anchors.leftMargin: Math.max(Theme.dp(12), win.dockWidth)
-            anchors.rightMargin: Theme.dp(12)
+            anchors.leftMargin: Math.max(Theme.dp(Wear.cfg.gap), win.dockWidth)
+            anchors.rightMargin: Theme.dp(Wear.cfg.gap)
             height: win.choosing ? Theme.dp(48) : 0
             visible: win.choosing
 
@@ -3820,7 +4052,7 @@ FloatingWindow {
         // under the drawer: dims the folder, and a click there puts the drawer away
         Rectangle {
             anchors.fill: parent
-            anchors.topMargin: Theme.dp(48)
+            anchors.topMargin: bar.height
             z: 249
             color: Theme.scrim
             opacity: win.narrow && win.drawer ? 0.32 : 0
@@ -3841,6 +4073,58 @@ FloatingWindow {
 
             }
 
+        }
+
+        // the effects: a light that goes with the pointer, and what a press leaves
+        PointerLight {
+            id: pointerLight
+
+            anchors.fill: parent
+            z: 200
+            here: overPointer.hovered
+            at: overPointer.point.position
+        }
+
+        HoverHandler {
+            id: overPointer
+
+            enabled: Wear.cfg.light > 0
+        }
+
+        PointerClick {
+            id: pointerClick
+
+            anchors.fill: parent
+            z: 1100
+        }
+
+        PointHandler {
+            acceptedButtons: Qt.LeftButton
+            enabled: Wear.cfg.click !== "none"
+            onActiveChanged: {
+                if (active)
+                    pointerClick.press(point.position);
+
+            }
+        }
+
+        QuickLook {
+            id: quick
+
+            app: win.app
+            win: win
+            z: 400
+        }
+
+        KeySheet {
+            id: keySheet
+
+            z: 410
+            onShownChanged: {
+                if (!keySheet.shown)
+                    folderPane.takeFocus();
+
+            }
         }
 
         Snackbar {

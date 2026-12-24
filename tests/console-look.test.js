@@ -67,7 +67,7 @@ for (const v of ["hyprland", "niri", "labwc"]) {
     ok(fs.readFileSync(at(v, "style/ConsoleLook.js"), "utf8") === lib, v + ": the same library");
     const s = fs.readFileSync(at(v, "settings/AequalynSettings.qml"), "utf8");
     ok(s.includes("console: root.consoleCfg,") && s.includes("root.consoleCfg = ConsoleLook.clean(d.console)"), v + ": saved and read back");
-    ok(/panelFamilies: \[[^\]]*"console"\]/.test(s), v + ": a panel look of its own");
+    ok(/panelFamilies: \[[^\]]*"console"[^\]]*\]/.test(s), v + ": a panel look of its own");
 }
 
 // ---- the console wears it

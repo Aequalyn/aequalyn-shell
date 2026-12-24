@@ -1,6 +1,7 @@
 import QtQuick
 import "root:/plugins/aequalynfm/compat"
 import "root:/i18n"
+import "root:/style"
 
 // a context menu inside the window, on aequalyn's own menu card. an item is
 // {id, label, icon, hint, danger, disabled, checked, radio, sub: [...]},
@@ -262,9 +263,9 @@ Item {
             y: card.ay + card.ch > menu.height - menu.edge ? Math.max(menu.edge, (card.fixedRow ? card.ay + menu.rowH : card.ay) - card.ch) : card.ay
             width: card.cw
             height: card.ch
-            radius: 10
-            color: Theme.bgOpaque
-            border.width: 1
+            radius: shape.visible ? Math.min(Wear.corner, 18) : 10
+            color: shape.visible ? "transparent" : Theme.bgOpaque
+            border.width: shape.visible ? 0 : 1
             border.color: Theme.alpha(Theme.text, 0.08)
             opacity: 0
             scale: 0.96
@@ -278,6 +279,22 @@ Item {
             MouseArea {
                 anchors.fill: parent
                 acceptedButtons: Qt.AllButtons
+            }
+
+            // in the look the window wears: it reaches past the card, which stays as it is
+            PanelBody {
+                id: shape
+
+                z: -1
+                anchors.fill: parent
+                anchors.topMargin: -glow
+                anchors.bottomMargin: -glow
+                anchors.leftMargin: -glow - reach
+                anchors.rightMargin: -glow - reach
+                endCap: 14
+                look: Wear.menuLook || ({})
+                theme: Wear.bodyTheme
+                visible: Wear.on("onMenus") !== null
             }
 
             // reaching a submenu keeps it, whatever the pointer crossed on the way
