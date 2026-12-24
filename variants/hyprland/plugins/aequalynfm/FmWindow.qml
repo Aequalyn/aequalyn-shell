@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 import Quickshell
 import "root:/plugins/aequalynfm/compat"
+import "root:/plugins/printing"
 import "root:/i18n"
 
 // one aequalyn-fm window: the places on the left, a bar with the way back and the
@@ -1584,6 +1585,10 @@ FloatingWindow {
                 "id": "wallpaper",
                 "label": "Set as wallpaper",
                 "icon": "wallpaper"
+            } : null, sel.every(function(it) { return win.printable(it); }) ? {
+                "id": "print",
+                "label": "Print",
+                "icon": "print"
             } : null, {
                 "id": "copyPath",
                 "label": sel.length > 1 ? "Copy paths" : "Copy path",
@@ -1683,6 +1688,9 @@ FloatingWindow {
             break;
         case "wallpaper":
             win.setWallpaper(one);
+            break;
+        case "print":
+            win.printFiles(sel);
             break;
         case "copyPath":
             win.copyPath();
@@ -2094,6 +2102,28 @@ FloatingWindow {
         }
         Quickshell.execDetached([win.app.home + "/.local/bin/aequalyn-wallpaper", it.path]);
         win.say(Tr.t("“%1” is your wallpaper", [it.label || it.path.split("/").pop()]));
+    }
+
+    // what aequalyn-printing can print as it is: documents, pictures and text
+    function printable(it) {
+        return it !== null && it.kind !== "dir" && !!it.path
+            && (/\.(pdf|ps|txt|md|log|csv|jpe?g|png|webp|gif|bmp|tiff?|heic|avif|svg|od[tspg]|docx?|xlsx?|pptx?|rtf)$/i.test(it.path) || /^text\//.test(it.mime || ""));
+    }
+
+    function printFiles(items) {
+        var names = items.map(function(it) { return it.label || it.path.split("/").pop(); });
+        win.say(items.length === 1 ? Tr.t("Printing “%1”…", [names[0]]) : Tr.t("Printing %1 files…", [items.length]));
+        PrintService.send(items.map(function(it) { return it.path; }), function(d) {
+            if (d.ok) {
+                win.say(items.length === 1 ? Tr.t("“%1” is on its way to %2", [names[0], d.printer]) : Tr.t("%1 files are on their way to %2", [items.length, d.printer]));
+                return ;
+            }
+            win.say(Tr.maybe(d.error || "it did not work"));
+            // nothing to print on yet: where one is added
+            if (d.need === "printer" || d.error === "Printing is off.")
+                Quickshell.execDetached(["qs", "ipc", "call", "aequalyn", "page", "printers"]);
+
+        });
     }
 
     function driveMenu(v, x, y) {
