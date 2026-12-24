@@ -37,6 +37,8 @@ QtObject {
     property bool themeApps: true
     // apps (ids of aequalyn-app-themes --list) that keep their own colours
     property var themeAppsOff: []
+    // aequalyn-reopen: apps that read their colours only as they start are opened again
+    property bool themeReopen: true
     // Publish the active accent to Chromium-based browsers via a managed policy.
     property bool themeBrowser: true
     property int barHeight: 32
@@ -751,6 +753,7 @@ QtObject {
                 themeMode: root.themeMode,
                 themeApps: root.themeApps,
                 themeAppsOff: root.themeAppsOff,
+                themeReopen: root.themeReopen,
                 themeBrowser: root.themeBrowser,
                 pluginOrder: root.pluginOrder,
                 barLeft: root.barLeft,
@@ -1107,6 +1110,7 @@ QtObject {
         root.themeMode = pick(a.themeMode, root.themeMode)
         root.themeApps = pick(a.themeApps, root.themeApps)
         root.themeAppsOff = Array.isArray(a.themeAppsOff) ? a.themeAppsOff.filter(x => typeof x === "string") : []
+        root.themeReopen = pick(a.themeReopen, root.themeReopen)
         root.themeBrowser = pick(a.themeBrowser, root.themeBrowser)
         root.barHeight = pick(a.barHeight, root.barHeight)
         root.barPosition = ["bottom", "left", "right"].indexOf(a.barPosition) >= 0 ? a.barPosition : "top"

@@ -266,6 +266,11 @@ Singleton {
                 focusedMonitor: root.focusedMonitor
             })
         }
+        // aequalyn-reopen asks for a window to close, as its own button does
+        function windows(): string {
+            return JSON.stringify((root.windows || []).map(w => ({ id: w.id, app_id: w.app_id, title: w.title })))
+        }
+        function close(id: string): string { root.closeWindow(Number(id)); return "ok" }
         function goto(id: string): string { root.activateWorkspace(Number(id), ""); return "ok" }
         // Update the pill after a native keybind switch without switching again.
         function sync(id: string): string { root.sync(Number(id)); return "ok" }

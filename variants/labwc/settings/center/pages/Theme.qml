@@ -258,6 +258,11 @@ CcPage {
             }
         }
         CcToggle {
+            setting: "themeReopen"
+            title: "Open apps again so they change too"
+            sub: "Firefox, mail, viewers and others read their colours only as they start. They close and come back where they were, only when nothing open would be lost."
+        }
+        CcToggle {
             title: "Show each theme on the whole desktop while choosing"
             sub: "In the picker, the bar, dock and windows take the colours of the theme you are on until you pick one or close it."
             checked: AequalynSettings.atelierCfg.livePreview !== false
@@ -266,7 +271,7 @@ CcPage {
         CcToggle {
             setting: "themeBrowser"
             title: "Browsers use these colours too"
-            sub: "Chromium, Chrome, Brave and Edge take the bar's base colour from a managed policy. Off removes it. Each colour change asks for admin permission."
+            sub: "Firefox and its relatives take the whole theme. Chromium, Chrome, Brave and Edge take the bar's base colour from a managed policy, and each change of it asks for admin permission. Off removes both."
         }
     }
     CcMore {
