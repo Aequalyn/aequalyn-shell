@@ -181,7 +181,9 @@ Look → Theme → **Colours come from** chooses:
 Fine-tuning is on the **How colours are made** tab: lock the palette (colours stay put
 while wallpapers change), choose dark, light, or auto (light and dark hours, default 7
 and 19), a colour scheme, and the contrast. Two toggles extend the colours beyond the
-shell: **Apps use these colours too** themes GTK apps, editors and Discord, and **Browsers
+shell: **Apps use these colours too** themes GTK and Qt apps, terminals, editors, Firefox,
+Thunderbird, Obsidian, OBS, Discord and more (**Which apps** under it leaves single ones
+out and gives them their own colours back), and **Browsers
 use these colours too** themes Chromium-based browsers by their base colour — each browser
 change asks for admin permission, which is expected.
 

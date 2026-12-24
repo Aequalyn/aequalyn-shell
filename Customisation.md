@@ -187,7 +187,8 @@ Action: **Browse themes** (`atelier open themes`).
   - **Each theme's look** (`matchCfg.perTheme`): `off` "The same with every theme" (default), `remember` "Its own" (theme remembers the look worn with it), `auto` "Its own, picked for new ones". **Forget the looks** button calls `KitMatch.forget()` and appears when `perTheme !== "off"` and saved looks exist.
 - **Your themes** grid: folder themes from `~/.config/aequalyn/themes` with preview, six palette swatches, name and background count. Clicking calls `setFolderTheme(id)`; current theme is highlighted. Empty note when none.
 - Toggles:
-  - **Apps use these colours too** (`themeApps`, `settings.json`, default `true`): Files, settings windows, editors and Discord match desktop; off leaves them as they come.
+  - **Apps use these colours too** (`themeApps`, `settings.json`, default `true`): Files, terminals, editors, notes, Discord and more match the desktop; off puts every app's own settings back.
+    - **Which apps** (`themeAppsOff`, default none): the installed apps that can follow, one switch each. Terminals: Alacritty, Ghostty, Konsole, Xfce Terminal. In the terminal: tmux, Zellij, bat, Helix, Neovim, cava. Windows: Discord, Vesktop, Zed, VS Code and its relatives, Firefox and its relatives, Thunderbird, qutebrowser, Obsidian, OBS Studio, Zathura and KDE's apps. Under each: whether it changes while open or the next time it opens.
   - **Show each theme on the whole desktop while choosing** (`atelier.livePreview`, default `true`): in the picker, bar/dock/panels/windows take the previewed theme's colours until picked or closed.
   - **Browsers use these colours too** (`themeBrowser`, default `true`): Chromium/Chrome/Brave/Edge receive the bar's base colour via managed policy; off removes it; each change asks admin permission.
 - **Add your own theme** (`CcMore`): hint to create `~/.config/aequalyn/themes/<name>` with `theme.json` + `backgrounds/`; button **Open the themes folder**.
@@ -201,7 +202,7 @@ Action: **Browse themes** (`atelier open themes`).
 | Brightness mode | `palette.mode`: `dark`, `light`, `auto` | `dark` | Palette brightness. When `auto`, two steppers appear: **Light from** `lightFrom` 0–23 (default 7) and **Dark from** `darkFrom` 0–23 (default 19) |
 | Character scheme | `palette.scheme` options: `scheme-tonal-spot` Balanced (default); `scheme-content` Faithful; `scheme-fidelity` Exact; `scheme-expressive` Playful; `scheme-fruit-salad` Bold; `scheme-rainbow` Rainbow; `scheme-neutral` Muted; `scheme-monochrome` Mono | `scheme-tonal-spot` | How matugen derives colours from the image/theme |
 | Contrast | `palette.contrast`: −0.5 Soft, 0 Standard, 0.5 Medium, 1 High | `0` | Contrast of generated palette |
-| Theme third-party apps | `themeApps` toggle (same as above) | `true` | Generated GTK/editor/Discord colours |
+| Theme third-party apps | `themeApps` toggle (same as above) | `true` | Generated GTK/terminal/editor/browser/Discord colours; `themeAppsOff` leaves single apps out |
 | Current palette | 13 swatches shown uppercase hex: `bgBase`, `bgSurface`, `bgHover`, `bgSelected`, `bgBorder`, `textPrimary`, `textSecondary`, `textMuted`, `accentPrimary`, `accentCyan`, `accentGreen`, `accentOrange`, `accentRed` | live | Informational palette preview |
 
 ### Panels
