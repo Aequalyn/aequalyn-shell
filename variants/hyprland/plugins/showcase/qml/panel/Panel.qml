@@ -2,6 +2,7 @@ import QtQuick
 import "../js/Util.js" as Util
 import "../js/Schema.js" as Schema
 import Quickshell
+import "root:/plugins/bar/quick"
 
 // docked panel, hangs off the bar button.
 // BarWidget only uses: opened, open(), close(), closeForPopoutSwitch()
@@ -192,6 +193,15 @@ Item {
         }
     }
 
+    // While the grab holds, Hyprland sends the panel every move and click made outside it as
+    // well, and its buttons worked from there. So the grab lets in a clear layer around the
+    // panel, once the panel has the keyboard: the layer takes those instead, and closes it.
+    ClickCatcher {
+        id: around
+        onWindowsChanged: if (root.grab && root.grab.active) root.grab.windows = [popup].concat(Array.from(around.windows))
+        onDismissed: root.close()
+    }
+
     PopupWindow {
         id: popup
 
@@ -213,7 +223,11 @@ Item {
         anchor.adjustment: root.vertical ? PopupAdjustment.SlideY : PopupAdjustment.SlideX
 
         onVisibleChanged: {
-            if (root.grab) Qt.callLater(() => { root.grab.active = popup.visible })
+            if (root.grab) Qt.callLater(() => {
+                root.grab.windows = [popup]
+                root.grab.active = popup.visible
+                around.active = popup.visible
+            })
         }
 
         Shortcut {
