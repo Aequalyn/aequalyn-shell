@@ -261,6 +261,8 @@ Singleton {
                 available: root.available,
                 workspaces: (root.workspaces || []).map(w => ({ id: w.id, idx: w.idx, active: !!w.is_active })),
                 windows: (root.windows || []).length,
+                // each window's app id: aequalyn-startup waits for its apps by these
+                apps: (root.windows || []).map(w => w.app_id),
                 focusedMonitor: root.focusedMonitor
             })
         }

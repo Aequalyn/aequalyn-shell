@@ -16,7 +16,7 @@ var categories = [
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher", "windowdecorations"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn"] },
-    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["labwc", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
+    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["labwc", "startup", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
 ];
 // the same, as the flat groups other parts of the shell read
 var groups = [{ title: "", pages: ["home"] }].concat(categories.map(function (c) { return { title: c.title, pages: c.pages }; }));
@@ -127,6 +127,9 @@ var pages = {
     clock:     { label: "Clock", icon: "\u{F0954}", file: "Clock",
                  words: ["24-hour clock", "Show seconds"],
                  also: "time date am pm" },
+    startup:   { label: "Start-up", icon: "\u{F0463}", file: "Startup",
+                 words: ["Apps that open at login", "Add a start-up app", "App on a workspace", "App on a screen", "Main screen", "Same apps in every session"],
+                 also: "startup start autostart login boot launch open automatically workspace monitor screen session apps" },
     sleep:     { label: "Lock and sleep", icon: "\u{F033E}", file: "Sleep",
                  words: ["Lock the screen", "Turn the screen off", "Go to sleep", "Keep awake"],
                  also: "power idle suspend caffeine screensaver lock" },

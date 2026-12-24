@@ -246,6 +246,10 @@ QtObject {
         root.save()
     }
     property var backdropCfg: backdropDefaults
+    // the apps that open at login (Control Center > System > Start-up), read by
+    // aequalyn-startup: a list per session, the sessions that share one, the main screen
+    readonly property var startupDefaults: ({ lists: {}, same: {}, main: {} })
+    property var startupCfg: startupDefaults
     property var wallpaperCfg: wallpaperDefaults
     property var paletteCfg: paletteDefaults
     property var atelierCfg: atelierDefaults
@@ -756,6 +760,7 @@ QtObject {
             palette: root.paletteCfg,
             atelier: root.atelierCfg,
             backdrop: root.backdropCfg,
+            startup: root.startupCfg,
             quickPanel: root.quickPanelCfg,
             panelLook: root.panelLookCfg,
             console: root.consoleCfg,
@@ -1106,6 +1111,7 @@ QtObject {
         root.paletteCfg = root._merge(root.paletteDefaults, d.palette)
         root.atelierCfg = root._merge(root.atelierDefaults, d.atelier)
         root.backdropCfg = root._merge(root.backdropDefaults, d.backdrop)
+        root.startupCfg = root._merge(root.startupDefaults, d.startup)
         root.quickPanelCfg = root._merge(root.quickPanelDefaults, d.quickPanel)
         root.consoleCfg = ConsoleLook.clean(d.console)
         root.livePanelLook = d.livePanelLook !== false
