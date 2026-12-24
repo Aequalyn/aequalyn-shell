@@ -199,6 +199,7 @@ CcPage {
         visible: page.tab === 1
         title: "Shown"
         OnOff { key: "footer"; title: "The line at the foot"; sub: "How many items there are, and the space left." }
+        OnOff { key: "details"; title: "Every detail in the preview"; sub: "What fills a folder, a photo's camera, a song's album, and more." }
         OnOff { key: "focus"; title: "The folder alone"; sub: "No bar, tabs or foot; F11 in the window turns it on and off." }
     }
 
