@@ -2853,6 +2853,7 @@ var strings = {
 "On: picking a theme also puts on its first wallpaper. Off: only its colours; your wallpaper stays.": "Activado: elegir un tema también pone su primer fondo. Desactivado: solo sus colores; tu fondo se queda.",
 "On: the games here, the apps on the other screen (two screens)": "Activado: los juegos aquí, las aplicaciones en la otra pantalla (dos pantallas)",
 "Once each time. Quiet on a computer without a battery.": "Una vez cada vez. En silencio en un equipo sin batería.",
+"Once, in Telegram: Chat Settings, Choose from file, and pick ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. After that it follows each time it opens.": "Una vez, en Telegram: Ajustes de chats, Elegir archivo, y elige ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. Después lo sigue cada vez que se abre.",
 "One after another": "Uno tras otro",
 "One bar per band, growing up from the bottom.": "Una barra por banda, creciendo desde abajo.",
 "One big, the rest stacked": "Una grande, el resto apiladas",

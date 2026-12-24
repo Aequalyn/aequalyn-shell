@@ -248,7 +248,8 @@ CcPage {
                 delegate: CcToggle {
                     required property var modelData
                     title: modelData.name
-                    sub: modelData.live ? "Changes while it is open." : "Changes the next time it opens."
+                    sub: modelData.id === "telegram" ? "Once, in Telegram: Chat Settings, Choose from file, and pick ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. After that it follows each time it opens."
+                        : modelData.live ? "Changes while it is open." : "Changes the next time it opens."
                     checked: AequalynSettings.themeAppsOff.indexOf(modelData.id) < 0
                     onToggled: v => {
                         const off = AequalynSettings.themeAppsOff.filter(x => x !== modelData.id);

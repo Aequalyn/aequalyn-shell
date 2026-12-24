@@ -2853,6 +2853,7 @@ var strings = {
 "On: picking a theme also puts on its first wallpaper. Off: only its colours; your wallpaper stays.": "Pornit: alegerea unei teme pune și primul ei fundal. Oprit: doar culorile; fundalul tău rămâne.",
 "On: the games here, the apps on the other screen (two screens)": "Pornit: jocurile aici, aplicațiile pe celălalt ecran (două ecrane)",
 "Once each time. Quiet on a computer without a battery.": "O dată de fiecare dată. Tăcut pe un calculator fără baterie.",
+"Once, in Telegram: Chat Settings, Choose from file, and pick ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. After that it follows each time it opens.": "O singură dată, în Telegram: Setări chat, Alege din fișier, apoi alege ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. După aceea urmează tema la fiecare deschidere.",
 "One after another": "Unul după altul",
 "One bar per band, growing up from the bottom.": "O bară pe bandă, crescând de jos.",
 "One big, the rest stacked": "Una mare, restul stivuite",
