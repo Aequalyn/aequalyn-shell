@@ -1,0 +1,88 @@
+# Printers page, and Print in Aequalyn FM
+Printers	Imprimante	Printers	Imprimantes	Impresoras
+Printing is off.	Imprimarea este oprită.	Afdrukken staat uit.	L'impression est désactivée.	La impresión está desactivada.
+Apps print on %1.	Aplicațiile imprimă la %1.	Apps drukken af op %1.	Les applications impriment sur %1.	Las aplicaciones imprimen en %1.
+Add your printer, then print from any app.	Adaugă imprimanta ta, apoi imprimă din orice aplicație.	Voeg je printer toe en druk af vanuit elke app.	Ajoutez votre imprimante, puis imprimez depuis n'importe quelle application.	Añade tu impresora y luego imprime desde cualquier aplicación.
+Look for printers	Caută imprimante	Printers zoeken	Chercher des imprimantes	Buscar impresoras
+Looking for printers…	Se caută imprimante…	Printers zoeken…	Recherche d'imprimantes…	Buscando impresoras…
+Printing	Imprimare	Afdrukken	Impression	Impresión
+Printing…	Se imprimă…	Bezig met afdrukken…	Impression en cours…	Imprimiendo…
+Getting it ready. The first time this can take a few minutes.	Se pregătește. Prima dată poate dura câteva minute.	Wordt klaargemaakt. De eerste keer kan dit een paar minuten duren.	Préparation en cours. La première fois, cela peut prendre quelques minutes.	Preparándola. La primera vez puede tardar unos minutos.
+Turning it on installs what printing needs.	Când o pornești, se instalează ce trebuie pentru imprimare.	Aanzetten installeert wat nodig is om af te drukken.	L'activer installe ce qu'il faut pour imprimer.	Al activarla se instala lo necesario para imprimir.
+It starts by itself when you print something.	Pornește singură când imprimi ceva.	Het start vanzelf als je iets afdrukt.	Elle démarre toute seule quand vous imprimez.	Se inicia sola cuando imprimes algo.
+Your printers	Imprimantele tale	Je printers	Vos imprimantes	Tus impresoras
+Every app's print window has them too.	Apar și în fereastra de imprimare a oricărei aplicații.	Ze staan ook in het afdrukvenster van elke app.	Elles sont aussi dans la fenêtre d'impression de chaque application.	También están en la ventana de impresión de cada aplicación.
+Used by default	Folosită implicit	Standaard gebruikt	Utilisée par défaut	Se usa por defecto
+Use by default	Folosește implicit	Standaard gebruiken	Utiliser par défaut	Usar por defecto
+Print a test page	Imprimă o pagină de test	Testpagina afdrukken	Imprimer une page de test	Imprimir una página de prueba
+Really remove it?	Sigur o elimini?	Echt verwijderen?	Vraiment la retirer ?	¿Seguro que la quitas?
+Paper, sides and colours	Hârtie, fețe și culori	Papier, zijden en kleuren	Papier, faces et couleurs	Papel, caras y colores
+Both sides	Pe ambele fețe	Beide zijden	Recto verso	Ambas caras
+Both sides, flipped up	Pe ambele fețe, întors în sus	Beide zijden, omhoog omgeslagen	Recto verso, tourné vers le haut	Ambas caras, girando hacia arriba
+One side	Pe o față	Eén zijde	Recto	Una cara
+Black and white	Alb-negru	Zwart-wit	Noir et blanc	Blanco y negro
+Fast grey	Gri rapid	Snel grijs	Gris rapide	Gris rápido
+Draft	Ciornă	Concept	Brouillon	Borrador
+DL envelope	Plic DL	DL-envelop	Enveloppe DL	Sobre DL
+C5 envelope	Plic C5	C5-envelop	Enveloppe C5	Sobre C5
+US envelope	Plic US	US-envelop	Enveloppe US	Sobre US
+Ink or toner	Cerneală sau toner	Inkt of toner	Encre ou toner	Tinta o tóner
+Go on printing	Continuă imprimarea	Verder afdrukken	Reprendre l'impression	Seguir imprimiendo
+Pause it	Pune pe pauză	Pauzeren	Mettre en pause	Pausar
+Waiting to be printed	Așteaptă să fie imprimate	Wacht op afdrukken	En attente d'impression	En espera de impresión
+A document	Un document	Een document	Un document	Un documento
+%1 needs a driver	%1 are nevoie de un driver	%1 heeft een stuurprogramma nodig	%1 a besoin d'un pilote	%1 necesita un controlador
+It is an older printer. Install one of these, then try again.	Este o imprimantă mai veche. Instalează unul dintre acestea, apoi încearcă din nou.	Het is een oudere printer. Installeer een van deze en probeer het opnieuw.	C'est une imprimante plus ancienne. Installez l'un de ceux-ci, puis réessayez.	Es una impresora antigua. Instala uno de estos y vuelve a intentarlo.
+Or try a general one, which many printers understand:	Sau încearcă unul general, pe care îl înțeleg multe imprimante:	Of probeer een algemeen stuurprogramma, dat veel printers begrijpen:	Ou essayez un pilote général, que beaucoup d'imprimantes comprennent :	O prueba uno general, que muchas impresoras entienden:
+Use this one	Folosește-l pe acesta	Gebruik deze	Utiliser celui-ci	Usar este
+Printers around you	Imprimante din jurul tău	Printers in de buurt	Imprimantes autour de vous	Impresoras a tu alrededor
+On your network and on USB.	Din rețea și pe USB.	In je netwerk en via USB.	Sur votre réseau et en USB.	En tu red y por USB.
+No new printer answered. Check that it is on and on the same network as this computer, or on its USB cable.	Nu a răspuns nicio imprimantă nouă. Verifică dacă este pornită și în aceeași rețea cu acest calculator sau legată prin cablul USB.	Er antwoordde geen nieuwe printer. Controleer of hij aanstaat en in hetzelfde netwerk zit als deze computer, of aan de USB-kabel.	Aucune nouvelle imprimante n'a répondu. Vérifiez qu'elle est allumée et sur le même réseau que cet ordinateur, ou branchée en USB.	No respondió ninguna impresora nueva. Comprueba que esté encendida y en la misma red que este ordenador, o conectada por USB.
+The firewall keeps printers on the network from being found. Let “Printers and screens on your network” in on the Firewall page.	Firewallul împiedică găsirea imprimantelor din rețea. Permite „Imprimante și ecrane din rețeaua ta” pe pagina Firewall.	De firewall verhindert dat printers in het netwerk worden gevonden. Laat ‘Printers en schermen op je netwerk’ toe op de pagina Firewall.	Le pare-feu empêche de trouver les imprimantes du réseau. Autorisez « Imprimantes et écrans de votre réseau » sur la page Pare-feu.	El cortafuegos impide encontrar las impresoras de la red. Permite «Impresoras y pantallas de tu red» en la página Cortafuegos.
+Open Firewall	Deschide Firewall	Firewall openen	Ouvrir le pare-feu	Abrir el cortafuegos
+On this computer	La acest calculator	Op deze computer	Sur cet ordinateur	En este ordenador
+On the network	În rețea	In het netwerk	Sur le réseau	En la red
+Adding…	Se adaugă…	Toevoegen…	Ajout…	Añadiendo…
+Add by address	Adaugă după adresă	Toevoegen op adres	Ajouter par adresse	Añadir por dirección
+For one that is not found: its number on the network, often on the printer's own screen.	Pentru una care nu e găsită: numărul ei din rețea, adesea pe ecranul imprimantei.	Voor een printer die niet wordt gevonden: zijn nummer in het netwerk, vaak op het scherm van de printer zelf.	Pour celle qui n'est pas trouvée : son numéro sur le réseau, souvent sur l'écran de l'imprimante.	Para una que no aparece: su número en la red, a menudo en la pantalla de la propia impresora.
+Its name (optional)	Numele ei (opțional)	Zijn naam (optioneel)	Son nom (facultatif)	Su nombre (opcional)
+%1 is ready to print.	%1 este gata de imprimare.	%1 is klaar om af te drukken.	%1 est prête à imprimer.	%1 está lista para imprimir.
+A test page is on its way to %1.	O pagină de test este în drum spre %1.	Er is een testpagina onderweg naar %1.	Une page de test est en route vers %1.	Una página de prueba va de camino a %1.
+Print	Imprimă	Afdrukken	Imprimer	Imprimir
+Printing “%1”…	Se imprimă „%1”…	‘%1’ afdrukken…	Impression de « %1 »…	Imprimiendo «%1»…
+Printing %1 files…	Se imprimă %1 fișiere…	%1 bestanden afdrukken…	Impression de %1 fichiers…	Imprimiendo %1 archivos…
+“%1” is on its way to %2	„%1” este în drum spre %2	‘%1’ is onderweg naar %2	« %1 » est en route vers %2	«%1» va de camino a %2
+%1 files are on their way to %2	%1 fișiere sunt în drum spre %2	%1 bestanden zijn onderweg naar %2	%1 fichiers sont en route vers %2	%1 archivos van de camino a %2
+Add a printer	Adaugă o imprimantă	Een printer toevoegen	Ajouter une imprimante	Añadir una impresora
+Turn printing on or off	Pornește sau oprește imprimarea	Afdrukken aan- of uitzetten	Activer ou désactiver l'impression	Activar o desactivar la impresión
+Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.	Instalează ce lipsește pentru imprimare (CUPS, Avahi), apoi o pornește sau o oprește, după alegerea din pagina Imprimante.	Installeert wat ontbreekt om af te drukken (CUPS, Avahi) en zet het dan aan of uit, zoals gekozen op de pagina Printers.	Installe ce qui manque pour imprimer (CUPS, Avahi), puis active ou désactive l'impression, selon le choix de la page Imprimantes.	Instala lo que falte para imprimir (CUPS, Avahi) y luego la activa o desactiva, según lo elegido en la página Impresoras.
+# what aequalyn-printing answers
+The paper is jammed	Hârtia s-a blocat	Het papier is vastgelopen	Le papier est coincé	El papel está atascado
+Out of paper	Fără hârtie	Papier op	Plus de papier	Sin papel
+A cover is open	Un capac este deschis	Er staat een klep open	Un capot est ouvert	Hay una tapa abierta
+Out of ink or toner	Fără cerneală sau toner	Inkt of toner op	Plus d'encre ou de toner	Sin tinta o tóner
+It can't be reached: is it on?	Nu răspunde: este pornită?	Niet bereikbaar: staat hij aan?	Injoignable : est-elle allumée ?	No se puede acceder: ¿está encendida?
+Reaching the printer…	Se contactează imprimanta…	Printer bereiken…	Connexion à l'imprimante…	Contactando con la impresora…
+Ink or toner is low	Puțină cerneală sau toner	Inkt of toner bijna op	Encre ou toner bientôt épuisé	Queda poca tinta o tóner
+Paper is low	Puțină hârtie	Papier bijna op	Bientôt plus de papier	Queda poco papel
+Its driver does not work here	Driverul ei nu funcționează aici	Het stuurprogramma werkt hier niet	Son pilote ne fonctionne pas ici	Su controlador no funciona aquí
+Its driver is not complete	Driverul ei nu este complet	Het stuurprogramma is niet compleet	Son pilote est incomplet	Su controlador no está completo
+Only an administrator of this computer can change its printers.	Doar un administrator al acestui calculator îi poate schimba imprimantele.	Alleen een beheerder van deze computer kan de printers wijzigen.	Seul un administrateur de cet ordinateur peut modifier ses imprimantes.	Solo un administrador de este ordenador puede cambiar sus impresoras.
+The printer did not answer. Is it on, and on the same network?	Imprimanta nu a răspuns. Este pornită și în aceeași rețea?	De printer antwoordde niet. Staat hij aan en in hetzelfde netwerk?	L'imprimante n'a pas répondu. Est-elle allumée et sur le même réseau ?	La impresora no respondió. ¿Está encendida y en la misma red?
+The printer could not be added.	Imprimanta nu a putut fi adăugată.	De printer kon niet worden toegevoegd.	L'imprimante n'a pas pu être ajoutée.	No se pudo añadir la impresora.
+That is not a printer's address.	Aceasta nu este adresa unei imprimante.	Dat is geen adres van een printer.	Ce n'est pas l'adresse d'une imprimante.	Esa no es la dirección de una impresora.
+There is no printer yet.	Nu există încă nicio imprimantă.	Er is nog geen printer.	Il n'y a pas encore d'imprimante.	Todavía no hay ninguna impresora.
+There is no such printer.	Nu există această imprimantă.	Die printer bestaat niet.	Cette imprimante n'existe pas.	No existe esa impresora.
+The file can't be read.	Fișierul nu poate fi citit.	Het bestand kan niet worden gelezen.	Le fichier ne peut pas être lu.	No se puede leer el archivo.
+This kind of file can't be printed as it is. Open it in its app and print from there.	Acest tip de fișier nu poate fi imprimat direct. Deschide-l în aplicația lui și imprimă de acolo.	Dit soort bestand kan niet rechtstreeks worden afgedrukt. Open het in zijn app en druk daar af.	Ce type de fichier ne peut pas être imprimé tel quel. Ouvrez-le dans son application et imprimez de là.	Este tipo de archivo no se puede imprimir tal cual. Ábrelo en su aplicación e imprímelo desde allí.
+LibreOffice is needed to print this kind of file.	Este nevoie de LibreOffice pentru a imprima acest tip de fișier.	LibreOffice is nodig om dit soort bestand af te drukken.	LibreOffice est nécessaire pour imprimer ce type de fichier.	Se necesita LibreOffice para imprimir este tipo de archivo.
+It could not be printed.	Nu a putut fi imprimat.	Het kon niet worden afgedrukt.	L'impression a échoué.	No se pudo imprimir.
+The print system could not be installed. Update the computer first (Control Center, Updates), then try again.	Sistemul de imprimare nu a putut fi instalat. Actualizează întâi calculatorul (Centrul de control, Actualizări), apoi încearcă din nou.	Het afdruksysteem kon niet worden geïnstalleerd. Werk eerst de computer bij (Configuratiecentrum, Updates) en probeer het opnieuw.	Le système d'impression n'a pas pu être installé. Mettez d'abord l'ordinateur à jour (Centre de contrôle, Mises à jour), puis réessayez.	No se pudo instalar el sistema de impresión. Actualiza primero el ordenador (Centro de control, Actualizaciones) e inténtalo de nuevo.
+Printing could not be turned on.	Imprimarea nu a putut fi pornită.	Afdrukken kon niet worden aangezet.	L'impression n'a pas pu être activée.	No se pudo activar la impresión.
+Printing could not be turned off.	Imprimarea nu a putut fi oprită.	Afdrukken kon niet worden uitgezet.	L'impression n'a pas pu être désactivée.	No se pudo desactivar la impresión.
+Waiting	În așteptare	Wacht	En attente	En espera
+Stopped	Oprită	Gestopt	Arrêtée	Detenida
+Quality	Calitate	Kwaliteit	Qualité	Calidad
+Best	Cea mai bună	Beste	La meilleure	La mejor
+it did not work	nu a mers	het lukte niet	cela n'a pas marché	no funcionó
+The printer has no such choice.	Imprimanta nu are această opțiune.	De printer heeft die keuze niet.	L'imprimante n'a pas ce choix.	La impresora no tiene esa opción.

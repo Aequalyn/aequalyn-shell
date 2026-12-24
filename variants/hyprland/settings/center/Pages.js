@@ -15,7 +15,7 @@ var categories = [
     { key: "look",    title: "Look",    icon: "\u{F03D8}", pages: ["wallpaper", "theme", "panels", "picker", "text", "fastfetch", "screensaver", "cursor", "termcursor", "lockscreens", "gaming"] },
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "switcher"] },
-    { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn"] },
+    { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn", "printers"] },
     { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["startup", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
 ];
 // the same, as the flat groups other parts of the shell read
@@ -99,6 +99,9 @@ var pages = {
     vpn:       { label: "VPN", icon: "\u{F0582}", file: "Vpn",
                  words: ["Turn a VPN on or off", "Add a VPN", "Forget a VPN"],
                  also: "vpn wireguard openvpn ovpn tunnel private network provider mullvad proton nordvpn work" },
+    printers:  { label: "Printers", icon: "\u{F042A}", file: "Printers",
+                 words: ["Add a printer", "Print a test page", "Paper, sides and colours"],
+                 also: "printer print printing cups scanner paper ink toner duplex hp epson canon brother usb queue test page driver" },
     bluetooth: { label: "Bluetooth", icon: "\u{F00AF}", file: "Bluetooth",
                  words: ["Pair a device", "Connect headphones", "Forget a device", "Headphones sound quality"],
                  also: "headphones headset speaker mouse keyboard pair audio profile" },

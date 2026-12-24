@@ -107,6 +107,9 @@ var list = [
         { "id": "clock-apply", "label": "Change the time or the time zone",
           "about": "Sets the time zone, the time, or whether the internet sets it, as staged by the Clock page.",
           "command": ["/usr/local/bin/aequalyn-clock", "gate-apply"] },
+        { "id": "printing-apply", "label": "Turn printing on or off",
+          "about": "Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.",
+          "command": ["/usr/local/bin/aequalyn-printing", "gate-apply"] },
         { "id": "snapshot-restore", "label": "Restore the running snapshot",
           "about": "Restores the snapshot this session was booted from, replacing the system with its contents.",
           "command": ["/usr/local/bin/aequalyn-snapshot-manager", "gate-restore"] }
