@@ -7,6 +7,7 @@ import "Style.js" as Style
 import "Paint.js" as Paint
 import "Colors.js" as Colors
 import "parts/Surfaces.js" as Surfaces
+import "live"
 
 Canvas {
     id: body
@@ -52,20 +53,34 @@ Canvas {
     property string paintedKey: ""
     onKeyChanged: requestPaint()
     onVisibleChanged: if (visible && body.paintedKey !== body.key) requestPaint()
+    // everything the painter needs; null while there is no room for a body
+    function build() {
+        if (width <= 2 * body.glow || height <= 2 * body.glow) return null;
+        const p = Style.params(body.worn, body.pal, width, height, body.glow, { edge: "bottom", floating: body.floating });
+        p.endCap = body.endCap;   // ends keep their whole height, narrowed to endCap
+        p.vertical = body.vertical;
+        // how strong each part is (Control Center -> Look -> Panels)
+        p.surfaceAlpha = (body.look.surfaceOpacity ?? 100) / 100;
+        p.linesAlpha = (body.look.linesOpacity ?? 100) / 100;
+        p.ornamentAlpha = (body.look.ornamentOpacity ?? 100) / 100;
+        return p;
+    }
     onPaint: {
         const ctx = getContext("2d");
         ctx.reset();
-        if (width > 2 * body.glow && height > 2 * body.glow)
-        {
-            const p = Style.params(body.worn, body.pal, width, height, body.glow, { edge: "bottom", floating: body.floating });
-            p.endCap = body.endCap;   // ends keep their whole height, narrowed to endCap
-            p.vertical = body.vertical;
-            // how strong each part is (Control Center -> Look -> Panels)
-            p.surfaceAlpha = (body.look.surfaceOpacity ?? 100) / 100;
-            p.linesAlpha = (body.look.linesOpacity ?? 100) / 100;
-            p.ornamentAlpha = (body.look.ornamentOpacity ?? 100) / 100;
-            Paint.paint(ctx, p);
-            body.paintedKey = body.key;
+        const p = body.build();
+        if (!p) return;
+        Paint.paint(ctx, p);
+        body.paintedKey = body.key;
+    }
+    // what moves over it (Every part -> Live)
+    Loader {
+        anchors.fill: parent
+        active: Style.isLive(body.look)
+        sourceComponent: Live {
+            look: body.look
+            pal: body.pal
+            params: { void body.key; return body.build(); }
         }
     }
 }

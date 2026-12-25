@@ -143,6 +143,7 @@ function plainOf(look) {
 function shape(look) {
     var out = plainOf(look);
     out.lines = "none"; out.ornaments = "none"; out.opacity = 100;
+    out.liveSurface = "none";   // it cuts the pictures: a still shape
     return out;
 }
 // what goes over it: the lines and the ornaments, on nothing
