@@ -19,7 +19,10 @@ CcPage {
             setting: "kbLayout"
             options: [
                 { key: "us", label: "English (US)" }, { key: "gb", label: "English (UK)" },
-                { key: "ro", label: "Romanian" }, { key: "de", label: "German" }, { key: "fr", label: "French" }
+                { key: "ro", label: "Romanian" }, { key: "de", label: "German" }, { key: "fr", label: "French" },
+                { key: "es", label: "Spanish" }, { key: "pt", label: "Portuguese" }, { key: "pl", label: "Polish" },
+                { key: "se", label: "Swedish" }, { key: "no", label: "Norwegian" },
+                { key: "dk", label: "Danish" }, { key: "fi", label: "Finnish" }
             ]
         }
         CcRow {

@@ -877,3 +877,10 @@ Tab urgent colour	Culoarea urgentă a filei	Urgente tabkleur	Couleur urgente de 
 The namespace is a regular expression — niri's layers message lists the ones open now, and ^…$ means an exact match. Only the settings you change are written, so “Off” here means niri sets it false, not “leave it alone”.	Spațiul de nume este o expresie regulată — mesajul layers al niri arată cele deschise acum, iar ^…$ înseamnă potrivire exactă. Se scriu doar setările pe care le schimbi, deci „Off” aici înseamnă că niri îl setează pe fals, nu „lasă-l neatins”.	De naamruimte is een reguliere expressie — niri's layers-bericht toont de nu geopende, en ^…$ betekent een exacte match. Alleen de instellingen die je verandert worden geschreven, dus „Uit” betekent hier dat niri het op false zet, niet „laat het met rust”.	L'espace de noms est une expression rationnelle — le message layers de niri affiche ceux ouverts maintenant, et ^…$ signifie une correspondance exacte. Seuls les réglages modifiés sont écrits, donc « Off » ici signifie que niri le met à false, pas « laisser tranquille ».	El espacio de nombres es una expresión regular: el mensaje layers de niri muestra los abiertos ahora, y ^…$ significa coincidencia exacta. Solo se escriben los ajustes que cambias, así que «Off» aquí significa que niri lo pone en falso, no «dejarlo en paz».
 Tiled state	Stare de ferestre aliniate	Getegelde staat	État tuilé	Estado en mosaico
 Urgent windows only	Doar ferestrele urgente	Alleen urgente vensters	Fenêtres urgentes uniquement	Solo ventanas urgentes
+Spanish	Spaniolă	Spaans	Espagnol	Español
+Portuguese	Portugheză	Portugees	Portugais	Portugués
+Polish	Poloneză	Pools	Polonais	Polaco
+Swedish	Suedeză	Zweeds	Suédois	Sueco
+Norwegian	Norvegiană	Noors	Norvégien	Noruego
+Danish	Daneză	Deens	Danois	Danés
+Finnish	Finlandeză	Fins	Finnois	Finés
