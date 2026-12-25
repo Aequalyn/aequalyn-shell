@@ -18,16 +18,18 @@ Singleton {
         const own = t.borderColors && t.borderColors.length >= 2 ? Array.from(t.borderColors) : [t.accentPrimary, t.accentCyan]
         return own.map(c => root.hex(c)).slice(0, 10)
     }
-    // Hyprland turns a border at the screen's own pace, so there it rests on battery unless
-    // that is to be "the same"; the others take fewer pictures
+    // Hyprland turns a border at the screen's own pace, so on battery it goes round at half
+    // the speed there; the others take fewer pictures
     readonly property bool screenPace: !Quickshell.env("NIRI_SOCKET") && !Quickshell.env("LABWC_PID")
     readonly property string pace: {
         const top = ToplevelManager.activeToplevel
-        if (!LiveClock.on || (root.screenPace && LiveClock.battery && AequalynSettings.liveBattery !== "same")) return "rest"
+        if (!LiveClock.on) return "rest"
         return !top || top.fullscreen ? "cover" : "go"
     }
+    readonly property real turn: (({ slow: 10, normal: 6, fast: 3 })[AequalynSettings.windowBorderSpeed] || 6)
+        * (root.screenPace && LiveClock.battery && AequalynSettings.liveBattery === "slow" ? 2 : 1)
     readonly property string line: !root.wanted || root.colours.length === 0 ? "off"
-        : [root.pace, AequalynSettings.windowBorder, ({ slow: 10, normal: 6, fast: 3 })[AequalynSettings.windowBorderSpeed] || 6,
+        : [root.pace, AequalynSettings.windowBorder, root.turn,
            LiveClock.pictures].concat(root.colours).join(" ")
 
     function hex(c) {

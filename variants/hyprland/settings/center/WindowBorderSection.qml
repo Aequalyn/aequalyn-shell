@@ -13,7 +13,8 @@ CcSection {
     title: "Live window border"
     hint: "The border of the window you use moves, in the theme's colours."
 
-    // "yes", "login" when this session began without what it takes, "crashed" when labwc did
+    // "yes", "login" when this session began without what it takes, "crashed" when labwc did,
+    // "other" when there is nothing for this labwc
     property string ready: "yes"
     Process {
         id: asks
@@ -62,7 +63,8 @@ CcSection {
     CcNote {
         visible: AequalynSettings.windowBorder !== "none" && sec.ready !== "yes"
         color: Cc.theme.accentPrimary
-        text: sec.ready === "crashed" ? "It is left out, because labwc crashed with it." : "It starts the next time you log in."
+        text: sec.ready === "crashed" ? "It is left out, because labwc crashed with it."
+            : sec.ready === "other" ? "Aequalyn has nothing for this version of labwc yet, so the border stays still." : "It starts the next time you log in."
     }
     CcNote {
         visible: AequalynSettings.windowBorder !== "none" && !AequalynSettings.liveStyles
@@ -71,8 +73,6 @@ CcSection {
     }
     CcNote {
         visible: AequalynSettings.windowBorder !== "none"
-        text: WindowBorder.screenPace
-            ? "Windows already open join in when you go to them. It rests on battery, unless live looks stay the same there (Look → Panels)."
-            : "It rests while an app fills the screen, and follows the battery choice for live looks (Look → Panels)."
+        text: "It rests while an app fills the screen, and follows the battery choice for live looks (Look → Panels)."
     }
 }
