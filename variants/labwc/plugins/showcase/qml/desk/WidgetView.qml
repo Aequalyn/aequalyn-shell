@@ -7,6 +7,9 @@ import "../js/Stage.js" as Stage
 import "../js/Effects.js" as Effects
 import "../js/Draw.js" as D
 import "../js/Schema.js" as Schema
+import "../../../../style/Style.js" as Style
+import "../../../../style/live"
+import "../../../../style/live/Live.js" as Moves
 
 // One widget: its card (painted only when the look changes) and what it shows
 // (painted when that changes: a minute, a second, a new reading).
@@ -20,6 +23,7 @@ Item {
     property real screenH: 1080
     property real screenK: 1               // how much this screen grows widgets (Desktop › Sizes follow)
     property bool live: true               // false keeps it still (Arrange while dragging)
+    property bool awake: true              // false while the desktop hides them
     property real dragX: NaN               // where Arrange holds it while you drag, in pixels
     property real dragY: NaN
     property real dragSize: NaN
@@ -133,6 +137,26 @@ Item {
             shadowColor: root.shadow && root.shadow.color ? root.shadow.color : "transparent"
             shadowVerticalOffset: root.shadow && isFinite(root.shadow.y) ? root.shadow.y : 0
             autoPaddingEnabled: true
+        }
+    }
+
+    // ---- what moves -----------------------------------------------------------------
+    // over the card and over what is written, beside them: inside, each picture would make
+    // their shadows again
+
+    readonly property bool moving: root.awake && root.opacity > 0
+    readonly property bool plainInk: !cfg || cfg.colorMode === "custom" || cfg.colorMode === "monochrome"
+    readonly property var livePal: colors ? ({ bg: Look.hex(colors.base || colors.bg), fg: Look.hex(colors.ink), ac: Look.hex(colors.accent),
+                                               spectrum: plainInk || !svc.wornTheme ? [] : (svc.wornTheme.palette || []) }) : null
+    Loader {
+        x: card.x; y: card.y; width: card.width; height: card.height
+        active: root.cardKey !== "" && Style.isLive(root.cfg)
+        sourceComponent: Live {
+            look: root.cfg
+            pal: root.livePal
+            params: Look.cardParams(root.cfg, root.svc.wornTheme, root.colors, card.width, card.height, root.margin)
+            painter: Card.live
+            playing: root.moving
         }
     }
 
@@ -273,6 +297,13 @@ Item {
             shadowVerticalOffset: root.shadow && isFinite(root.shadow.y) ? root.shadow.y : 0
             autoPaddingEnabled: true
         }
+    }
+
+    Loader {
+        x: inkLayer.x; y: inkLayer.y; width: inkLayer.width; height: inkLayer.height
+        // never over a cover
+        active: !!root.livePal && !!root.w && Moves.inkMoving(root.cfg).length > 0 && !(root.w.kind === "media" && art.ready)
+        sourceComponent: Live { look: root.cfg; pal: root.livePal; subject: content; playing: root.moving }
     }
 
     // a smooth second hand: painted about 30 times a second, only while it sweeps

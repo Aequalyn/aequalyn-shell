@@ -6,6 +6,7 @@
 .import "parts/Surfaces.js" as Surfaces
 .import "parts/Lines.js" as Lines
 .import "parts/Ornaments.js" as Ornaments
+.import "../../../../style/live/Live.js" as Moves
 
 // Every setting Showcase has. The settings panel builds its tabs and rows from
 // `groups`; resolve() at the bottom turns settings.json into a full, checked config.
@@ -26,6 +27,7 @@ function emptyLooks() { const out = []; for (let i = 0; i < LOOK_SLOTS; i++) out
 
 function keysOf(mod) { return Kinds.keysOf(mod); }
 function labelsOf(mod) { return Kinds.labelsOf(mod); }
+function moveLabels(options) { const out = {}; for (const k of options) out[k] = Moves.label(k); return out; }
 function hintOf(intro, mod) { return Kinds.hintOf(intro, mod); }
 // "a, b and c"
 function andList(xs) { return xs.length < 2 ? xs.join("") : xs.slice(0, xs.length - 1).join(", ") + " and " + xs[xs.length - 1]; }
@@ -259,6 +261,26 @@ var groups = [
     ]
   },
   {
+    title: "Live",
+    items: [
+      { key: "liveInk", section: "Movement", label: "Digits and words", kind: "enum", fallback: "none", control: "chips",
+        options: Moves.ink.options, labels: moveLabels(Moves.ink.options), hint: "What the widgets show moves, with a card or without. A cover never does." },
+      { key: "liveLines", section: "Movement", label: "Lines", kind: "enum", fallback: "none", control: "chips",
+        options: Moves.parts.lines.options, labels: moveLabels(Moves.parts.lines.options), hint: "Along the lines of the cards.",
+        when: [{ key: "frame", not: ["none"] }, { key: "lines", not: ["none"] }] },
+      { key: "liveSurface", section: "Movement", label: "Surface", kind: "enum", fallback: "none", control: "chips",
+        options: Moves.parts.surface.options, labels: moveLabels(Moves.parts.surface.options), hint: "Over the cards, faint enough to read on.",
+        when: [{ key: "frame", not: ["none"] }, { key: "surface", not: keysWith(Surfaces, "noFill", true) }] },
+      { key: "liveOrnaments", section: "Movement", label: "Ornaments", kind: "enum", fallback: "none", control: "chips",
+        options: Moves.parts.ornaments.options, labels: moveLabels(Moves.parts.ornaments.options), hint: "The decoration of the cards.",
+        when: [{ key: "frame", not: ["none"] }, { key: "ornaments", not: ["none"] }] },
+      { key: "liveSpeed", section: "Movement", label: "Speed", kind: "enum", fallback: "normal", control: "seg",
+        options: ["slow", "normal", "fast"], labels: { slow: "Slow", normal: "Normal", fast: "Fast" }, hint: "" },
+      { key: "liveStrength", section: "Movement", label: "Strength", kind: "enum", fallback: "normal", control: "seg",
+        options: ["soft", "normal", "strong"], labels: { soft: "Soft", normal: "Normal", strong: "Strong" }, hint: "" }
+    ]
+  },
+  {
     title: "Type",
     items: [
       { key: "font", section: "Font", label: "Font", kind: "font", fallback: "Inter",
@@ -384,17 +406,17 @@ var groups = [
 // a change to one of these gives the cards another look (one look everywhere)
 var cardKeys = ["cardOpacity", "customBg", "customFg", "accentColor", "colorMode"];
 for (let cg = 0; cg < groups.length; cg++)
-    if (["Shape", "Surface", "Lines", "Ornaments"].indexOf(groups[cg].title) >= 0)
+    if (["Shape", "Surface", "Lines", "Ornaments", "Live"].indexOf(groups[cg].title) >= 0)
         for (let ci = 0; ci < groups[cg].items.length; ci++)
-            if (cardKeys.indexOf(groups[cg].items[ci].key) < 0 && groups[cg].items[ci].key !== "padding") cardKeys.push(groups[cg].items[ci].key);
+            if (cardKeys.indexOf(groups[cg].items[ci].key) < 0 && ["padding", "liveInk"].indexOf(groups[cg].items[ci].key) < 0) cardKeys.push(groups[cg].items[ci].key);
 
 // what is followed is not yours to set: those rows wait, with everything in them kept
-var followed = { "Shape": "followStyle", "Surface": "followStyle", "Lines": "followStyle", "Ornaments": "followStyle" };
+var followed = { "Shape": "followStyle", "Surface": "followStyle", "Lines": "followStyle", "Ornaments": "followStyle", "Live": "followStyle" };
 var followedKeys = { colorMode: "followColors", customColors: "followColors" };
 for (let fg = 0; fg < groups.length; fg++) {
     for (let fi = 0; fi < groups[fg].items.length; fi++) {
         const it = groups[fg].items[fi];
-        const by = it.key === "padding" ? "" : (followedKeys[it.key] || followed[groups[fg].title] || "");
+        const by = it.key === "padding" || it.key === "liveInk" ? "" : (followedKeys[it.key] || followed[groups[fg].title] || "");
         if (!by) continue;
         // a card that follows has a shape, whatever the Shape tab says
         it.when = (it.when || []).concat([{ key: by, is: ["own"] }]);
@@ -434,7 +456,7 @@ for (let h = 0; h < hiddenItems.length; h++) {
 
 // what a look is made of: everything but the panel's own settings, on/off and the saved looks
 var lookKeys = [];
-var lookGroups = ["Widgets", "Shape", "Surface", "Lines", "Ornaments", "Type", "Colors", "Motion", "Desktop"];
+var lookGroups = ["Widgets", "Shape", "Surface", "Lines", "Ornaments", "Live", "Type", "Colors", "Motion", "Desktop"];
 for (let lg = 0; lg < groups.length; lg++) {
     if (lookGroups.indexOf(groups[lg].title) === -1) continue;
     const its = groups[lg].items;

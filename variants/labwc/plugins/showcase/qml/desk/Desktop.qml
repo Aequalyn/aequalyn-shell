@@ -77,6 +77,7 @@ Item {
                             screenW: stage.width
                             screenH: stage.height
                             screenK: root.svc ? root.svc.scaleFor(stage.height) : 1
+                            awake: !busy.hide
                             z: index
                         }
                     }

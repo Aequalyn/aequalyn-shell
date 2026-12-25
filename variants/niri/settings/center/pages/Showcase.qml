@@ -9,6 +9,9 @@ import "root:/plugins/kit"
 import "root:/plugins/showcase/qml/core"
 import "root:/plugins/showcase/qml/js/Schema.js" as Schema
 import "root:/plugins/showcase/qml/panel" as ShowPanel
+import "root:/plugins/showcase/qml/js/Look.js" as Look
+import "root:/style/Follow.js" as Follow
+import "root:/plugins/atelier"
 import ".."
 import "root:/i18n"
 
@@ -100,7 +103,7 @@ CcPage {
         const out = [];
         for (let g = 0; g < Schema.groups.length; g++) {
             const group = Schema.groups[g];
-            if (!page.searching && g !== page.tab) continue;
+            if (!page.searching && (g !== page.tab || group.title === "Live")) continue;
             let last = "";
             for (const item of group.items) {
                 if (!page.matches(item)) continue;
@@ -133,6 +136,34 @@ CcPage {
         inputWidth: 360
         Layout.maximumWidth: 360
         onTextChanged: page.filter = text
+    }
+
+    // what moves, as pictures that move
+    CcSection {
+        visible: !!page.svc && !page.searching && !!page.group && page.group.title === "Live"
+        title: "Movement"
+        hint: "What the widgets show can move, and so can their cards. A cover never does."
+        CcNote {
+            visible: page.cfg.frame === "none" && !page.svc.followSource
+            text: "The widgets have no card now. Choose a shape in the Shape tab, and its lines, surface and ornaments can move too."
+        }
+        CcNote {
+            visible: !!page.svc && !!page.svc.followSource
+            text: "The cards follow another look, and move as it does."
+        }
+        Loader {
+            active: parent.visible
+            Layout.fillWidth: true
+            sourceComponent: LiveParts {
+                readonly property var th: page.svc.wornTheme
+                words: "10:08"
+                plate: page.cfg.frame !== "none" && !page.svc.followSource
+                look: Object.assign({}, plate ? Follow.fromCard(page.cfg, "bottom").style : {}, { liveInk: page.cfg.liveInk,
+                    liveSpeed: page.svc.worn.liveSpeed || "normal", liveStrength: page.svc.worn.liveStrength || "normal" })
+                pal: th ? ({ bg: Look.hex(th.bg), fg: Look.hex(th.fg), ac: Look.hex(th.accent), spectrum: th.palette || [], borders: th.borders || [] }) : null
+                onPicked: (key, value) => page.svc.setValue(key, value)
+            }
+        }
     }
 
     // a section for each heading

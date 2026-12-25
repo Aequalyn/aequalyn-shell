@@ -165,7 +165,15 @@ function draw(ctx, p, W, H) {
         y0 = g.y0; T = g.T; y1 = g.y1;
     }
 
-    if (S.noFill !== true) {
+    // `only` one part of it, for what moves over it (style/live/Live.qml): the shape itself...
+    const only = p.only || "";
+    if (only === "surface") {
+        ctx.fillStyle = "#ffffff";
+        outline(x0, y0, L, T, r);
+        ctx.fill();
+        return;
+    }
+    if (S.noFill !== true && !only) {
         if (S.ownShadow === true && num(p.shadowBlur, 0) > 0 && p.shadow) {
             ctx.shadowBlur = p.shadowBlur;
             ctx.shadowColor = p.shadow;
@@ -252,7 +260,22 @@ function draw(ctx, p, W, H) {
     g.side1 = x1 - Math.max(r * 0.8, Math.min(T, L) * 0.12);
     g.mw = Math.max(1, num(p.markWidth, 2));
     g.markStyle = p.markGrad && p.markGrad.length > 1 ? angled(ctx, x0, y0, L, T, p.lineAngle, p.markGrad) : p.mark;
-    if (Ln.draw) Ln.draw(g);
+    // ...or its lines, or its ornaments
+    if (Ln.draw && only !== "ornaments") Ln.draw(g);
+    if (only === "lines") return;
     if (O.draw) O.draw(g);
     if (F.onTop) F.onTop(g);
 }
+
+// for style/live/Live.qml: who paints a card, where its shape is, and whether it is only clear
+var live = {
+    paint: paint,
+    box: function (p) {
+        const m = num(p.margin, 0), F = Frames.byKey[p.frame] || Frames.byKey.rounded;
+        const w = Math.max(1, p.width - 2 * m), h = Math.max(1, p.height - 2 * m);
+        if (!F.round) return { x: m, y: m, w: w, h: h };
+        const d = Math.min(w, h);
+        return { x: m + (w - d) / 2, y: m + (h - d) / 2, w: d, h: d };
+    },
+    clear: function (p) { return (Surfaces.byKey[p.surface] || {}).noFill === true || (Frames.byKey[p.frame] || {}).noCard === true; }
+};
