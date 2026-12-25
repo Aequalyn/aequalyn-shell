@@ -2955,6 +2955,7 @@ var strings = {
 "Nothing matches “%1”. Try other words, like “dark”, “bigger” or “headphones”.": "Niets komt overeen met “%1”. Probeer andere woorden, zoals “donker”, “groter” of “koptelefoon”.",
 "Nothing more than show itself": "Niets meer dan zichzelf tonen",
 "Nothing moves now: live looks are off, or resting on battery (Look → Panels).": "Er beweegt nu niets: levende stijlen staan uit, of rusten op de batterij (Uiterlijk → Panelen).",
+"Nothing moves.": "Niets beweegt.",
 "Nothing playing": "Er speelt niets",
 "Nothing removable by that name": "Niets verwijderbaars met die naam",
 "Nothing running": "Er loopt niets",

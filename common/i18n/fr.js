@@ -2955,6 +2955,7 @@ var strings = {
 "Nothing matches “%1”. Try other words, like “dark”, “bigger” or “headphones”.": "Rien ne correspond à « %1 ». Essayez d'autres mots, comme « sombre », « plus grand » ou « casque ».",
 "Nothing more than show itself": "Rien de plus que s'afficher",
 "Nothing moves now: live looks are off, or resting on battery (Look → Panels).": "Rien ne bouge : les styles animés sont désactivés, ou au repos sur batterie (Apparence → Panneaux).",
+"Nothing moves.": "Rien ne bouge.",
 "Nothing playing": "Rien en lecture",
 "Nothing removable by that name": "Rien à retirer sous ce nom",
 "Nothing running": "Rien en cours",

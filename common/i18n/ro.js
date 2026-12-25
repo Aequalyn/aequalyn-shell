@@ -2955,6 +2955,7 @@ var strings = {
 "Nothing matches “%1”. Try other words, like “dark”, “bigger” or “headphones”.": "Nimic nu se potrivește cu „%1”. Încearcă alte cuvinte, de pildă „întunecat”, „mai mare” sau „căști”.",
 "Nothing more than show itself": "Nimic mai mult decât să se afișeze",
 "Nothing moves now: live looks are off, or resting on battery (Look → Panels).": "Acum nu se mișcă nimic: aspectele vii sunt oprite sau se odihnesc pe baterie (Aspect → Panouri).",
+"Nothing moves.": "Nimic nu se mișcă.",
 "Nothing playing": "Nimic nu se redă",
 "Nothing removable by that name": "Nimic de eliminat cu acest nume",
 "Nothing running": "Nimic nu rulează",

@@ -2317,7 +2317,7 @@ barStyle` (`BarLooks.js`); each **dock** stores the same keys on its own entry i
 | **Ornaments** | `ornaments` | Decoration tiles |
 | **Fill** | `fill` | **Fill**, **Gradient to**, **Gradient across**, **Pattern**, **Depth** |
 | **Border & shadow** | `edge` | **Border**, **Width**, **Border gradient**, **Border to**, **Shadow**, **Shadow colour** |
-| **Live** | `live` | What moves over the lines, the surface and the ornaments, then **Speed** and **Strength** |
+| **Live** | `live` | A moving picture card of each way the lines, the surface and the ornaments can move, then **Speed** and **Strength** |
 
 Tiles show a live painted preview; the currently selected part's description appears
 under the grid. Some controls disable or hide when the chosen part does not support them

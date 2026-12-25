@@ -2955,6 +2955,7 @@ var strings = {
 "Nothing matches “%1”. Try other words, like “dark”, “bigger” or “headphones”.": "Nada coincide con «%1». Prueba otras palabras, como «oscuro», «más grande» o «auriculares».",
 "Nothing more than show itself": "Nada más que mostrarse",
 "Nothing moves now: live looks are off, or resting on battery (Look → Panels).": "Ahora no se mueve nada: los estilos vivos están apagados o descansan con la batería (Aspecto → Paneles).",
+"Nothing moves.": "Nada se mueve.",
 "Nothing playing": "No suena nada",
 "Nothing removable by that name": "Nada que quitar con ese nombre",
 "Nothing running": "Nada en marcha",
