@@ -465,12 +465,12 @@ QtObject {
     property var enabledPlugins: [
         "bar", "appLauncher", "defaultApps", "notifications", "atelier", "osd",
         "monitorManager", "idleInhibitor", "clipboard", "powerMenu", "snap",
-        "docks", "plume", "altscape", "programsMenu", "installMenu", "media", "store", "settings", "lock", "manual", "fonts", "showcase", "quickLooks", "keyHints", "welcome"
+        "screenshot", "docks", "plume", "altscape", "programsMenu", "installMenu", "media", "store", "settings", "lock", "manual", "fonts", "showcase", "quickLooks", "keyHints", "welcome"
     ]
     // Plugins added after a settings file was first written: turned on once, the first
     // time the shell sees them (after that, Plugins decides). Saved as pluginsKnown.
     // keyHints backs Super + /: without it the binding has no IPC target and does nothing.
-    readonly property var newPlugins: ["plume", "altscape", "atelier", "programsMenu", "installMenu", "defaultApps", "media", "fm", "keybinds", "store", "snap", "lock", "manual", "fonts", "showcase", "quickLooks", "keyHints", "welcome", "batteryHistory"]
+    readonly property var newPlugins: ["plume", "altscape", "atelier", "programsMenu", "installMenu", "defaultApps", "media", "fm", "keybinds", "store", "snap", "lock", "manual", "fonts", "showcase", "quickLooks", "keyHints", "welcome", "batteryHistory", "screenshot"]
     property var pluginsKnown: []
     // Plugins that must never run in the supervisor's sandbox, even when marked for
     // it in Plugins.js or by a Store manifest (watchdog.json's noSandbox list ends up

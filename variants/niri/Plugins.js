@@ -16,6 +16,7 @@ var list = [
     { id: "osd",            label: "On-screen display", source: "plugins/osd/OSD.qml" },
     { id: "idleInhibitor",  label: "Idle inhibitor", source: "plugins/idleInhibitor/CaffeineToggle.qml" },
     { id: "powerMenu",      label: "Power menu",     source: "plugins/powerMenu/PowerMenu.qml" },
+    { id: "screenshot",     label: "Screenshot editor", source: "plugins/screenshot/Screenshot.qml" },
     { id: "docks",          label: "Docks",          source: "plugins/docks/DocksService.qml" },
     { id: "media",          label: "Media",          source: "plugins/media/qml/Service.qml" },
     { id: "fm",             label: "Aequalyn FM (file manager)", source: "plugins/aequalynfm/Fm.qml" },

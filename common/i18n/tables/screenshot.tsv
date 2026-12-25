@@ -1,0 +1,40 @@
+# Screenshot editor and its page
+Screenshot editor	Editor de capturi	Schermafdrukeditor	Éditeur de captures	Editor de capturas
+Screenshots	Capturi de ecran	Schermafdrukken	Captures d'écran	Capturas de pantalla
+Move	Mută	Verplaatsen	Déplacer	Mover
+Box	Dreptunghi	Kader	Cadre	Recuadro
+Pen	Creion	Pen	Stylo	Lápiz
+Highlighter	Evidențiator	Markeerstift	Surligneur	Resaltador
+Crop	Decupare	Bijsnijden	Rogner	Recortar
+Thin	Subțire	Dun	Fin	Fino
+Thick	Gros	Dik	Épais	Grueso
+Redo	Refă	Opnieuw	Rétablir	Rehacer
+Save and copy	Salvează și copiază	Opslaan en kopiëren	Enregistrer et copier	Guardar y copiar
+Keep the picture as it was taken	Păstrează imaginea așa cum a fost făcută	De afbeelding laten zoals ze is genomen	Garder l'image telle qu'elle a été prise	Dejar la imagen como se tomó
+Drag something you drew. Delete takes it away.	Trage ceva ce ai desenat. Delete îl șterge.	Sleep iets wat je tekende. Delete haalt het weg.	Faites glisser un élément dessiné. Suppr l'enlève.	Arrastra algo que dibujaste. Supr lo quita.
+Drag to what you want to point at.	Trage spre ce vrei să arăți.	Sleep naar wat je wilt aanwijzen.	Faites glisser vers ce que vous voulez montrer.	Arrastra hacia lo que quieres señalar.
+Drag a line. Shift keeps it straight.	Trage o linie. Shift o ține dreaptă.	Sleep een lijn. Shift houdt haar recht.	Tracez une ligne. Maj la garde droite.	Arrastra una línea. Mayús la mantiene recta.
+Drag a box. Shift makes it square.	Trage un dreptunghi. Shift îl face pătrat.	Sleep een kader. Shift maakt het vierkant.	Tracez un cadre. Maj le rend carré.	Arrastra un recuadro. Mayús lo hace cuadrado.
+Drag an oval. Shift makes it a circle.	Trage un oval. Shift îl face cerc.	Sleep een ovaal. Shift maakt er een cirkel van.	Tracez un ovale. Maj en fait un cercle.	Arrastra un óvalo. Mayús lo hace círculo.
+Draw freely.	Desenează liber.	Teken vrij.	Dessinez librement.	Dibuja libremente.
+Draw over what matters.	Desenează peste ce contează.	Teken over wat belangrijk is.	Passez sur ce qui compte.	Dibuja sobre lo que importa.
+Click where to write. Shift + Enter starts a new line.	Dă clic unde vrei să scrii. Shift + Enter începe un rând nou.	Klik waar je wilt schrijven. Shift + Enter begint een nieuwe regel.	Cliquez où écrire. Maj + Entrée commence une nouvelle ligne.	Haz clic donde quieras escribir. Mayús + Intro empieza otra línea.
+Each click places the next number.	Fiecare clic pune numărul următor.	Elke klik plaatst het volgende nummer.	Chaque clic place le numéro suivant.	Cada clic coloca el número siguiente.
+Drag over what nobody should read.	Trage peste ce nu trebuie să citească nimeni.	Sleep over wat niemand mag lezen.	Faites glisser sur ce que personne ne doit lire.	Arrastra sobre lo que nadie debe leer.
+Drag over the part to keep.	Trage peste partea de păstrat.	Sleep over het deel dat blijft.	Faites glisser sur la partie à garder.	Arrastra sobre la parte que quieres conservar.
+Press Esc again to throw away what you drew.	Apasă Esc din nou ca să renunți la ce ai desenat.	Druk nog eens op Esc om je tekening weg te gooien.	Appuyez encore sur Échap pour jeter vos dessins.	Pulsa Esc otra vez para descartar lo dibujado.
+The picture could not be written.	Imaginea nu a putut fi scrisă.	De afbeelding kon niet worden geschreven.	L'image n'a pas pu être écrite.	No se pudo escribir la imagen.
+The picture could not be read.	Imaginea nu a putut fi citită.	De afbeelding kon niet worden gelezen.	L'image n'a pas pu être lue.	No se pudo leer la imagen.
+Edit the last screenshot	Editează ultima captură	Laatste schermafdruk bewerken	Modifier la dernière capture	Editar la última captura
+Draw on a screenshot, write, blur and crop it right after you take it, then copy or save it.	Desenează pe o captură, scrie, estompează și decupează imediat ce o faci, apoi copiaz-o sau salveaz-o.	Teken op een schermafdruk, schrijf, vervaag en snijd bij zodra je hem neemt, en kopieer of bewaar hem.	Dessinez sur une capture, écrivez, floutez et rognez dès qu'elle est prise, puis copiez-la ou enregistrez-la.	Dibuja en una captura, escribe, desenfoca y recorta nada más tomarla, y luego cópiala o guárdala.
+Print takes a part of the screen, Shift + Print all of it. Each picture is saved in Pictures, in Screenshots.	Print ia o parte din ecran, Shift + Print tot ecranul. Fiecare imagine e salvată în Pictures, în Screenshots.	Print neemt een deel van het scherm, Shift + Print alles. Elke afbeelding komt in Pictures, in Screenshots.	Impr. prend une partie de l'écran, Maj + Impr. tout l'écran. Chaque image est enregistrée dans Pictures, dans Screenshots.	Impr Pant toma una parte de la pantalla; Mayús + Impr Pant, toda. Cada imagen se guarda en Pictures, en Screenshots.
+After taking one	După ce faci una	Nadat je er een neemt	Après une capture	Después de tomar una
+The editor has arrows, text, blur, crop and more. The picture as it was taken always stays.	Editorul are săgeți, text, estompare, decupare și altele. Imaginea originală rămâne mereu.	De editor heeft pijlen, tekst, vervagen, bijsnijden en meer. De oorspronkelijke afbeelding blijft altijd.	L'éditeur propose flèches, texte, flou, rognage et plus. L'image d'origine reste toujours.	El editor tiene flechas, texto, desenfoque, recorte y más. La imagen original siempre se conserva.
+Open the editor	Deschide editorul	Open de editor	Ouvrir l'éditeur	Abrir el editor
+A message with Edit	Un mesaj cu Editează	Een bericht met Bewerken	Un message avec Modifier	Un mensaje con Editar
+Only a message	Doar un mesaj	Alleen een bericht	Un simple message	Solo un mensaje
+Choosing a part	Alegerea unei părți	Een deel kiezen	Choisir une partie	Elegir una parte
+Keep the screen still	Ține ecranul nemișcat	Het scherm stilzetten	Figer l'écran	Congelar la pantalla
+Videos and menus stop while you choose, so you get what you saw.	Videourile și meniurile se opresc cât alegi, așa că iei exact ce ai văzut.	Video's en menu's staan stil terwijl je kiest, dus je krijgt wat je zag.	Les vidéos et les menus s'arrêtent pendant le choix : vous obtenez ce que vous avez vu.	Los vídeos y menús se paran mientras eliges, así obtienes lo que viste.
+The last screenshot	Ultima captură	De laatste schermafdruk	La dernière capture	La última captura
+Open it in the editor again.	Deschide-o din nou în editor.	Open hem opnieuw in de editor.	Rouvrez-la dans l'éditeur.	Ábrela otra vez en el editor.

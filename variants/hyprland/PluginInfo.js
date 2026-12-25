@@ -61,6 +61,8 @@ var info = {
                       about: "Keeps the screen awake while it is on." },
     plume:          { icon: "\u{F01C0}", group: "background", keys: "",                     page: "cursor",
                       about: "Your own cursor, and trails and halos around the pointer." },
+    screenshot:     { icon: "\u{F0100}", group: "key",        keys: "Print",                page: "screenshots",
+                      about: "Draw on a screenshot, write, blur and crop it right after you take it, then copy or save it." },
     // ---- the built-in pack ----
     calculator:     { icon: "\u{F00EC}", group: "key",        keys: "Super + Alt + C",      page: "", pack: true,
                       about: "A graphing calculator with its keys: sums with the answer as you type, equations solved, graphs, tables and lists." },

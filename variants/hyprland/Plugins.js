@@ -18,6 +18,7 @@ var list = [
     { id: "clipscape",      label: "Clipscape clipboard", source: "plugins/clipscape/Clipscape.qml" },
     { id: "showcase",      label: "Showcase desktop widgets", source: "plugins/showcase/Showcase.qml" },
     { id: "powerMenu",      label: "Power menu",     source: "plugins/powerMenu/PowerMenu.qml" },
+    { id: "screenshot",     label: "Screenshot editor", source: "plugins/screenshot/Screenshot.qml" },
     { id: "docks",          label: "Docks",          source: "plugins/docks/DocksService.qml" },
     { id: "plume",          label: "Cursor and pointer effects", source: "plugins/plume/Service.qml" },
     { id: "altscape",       label: "Window switcher", source: "plugins/altscape/Altscape.qml" },
