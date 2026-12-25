@@ -377,7 +377,8 @@ CcPage {
   name or description in the Store, nor its windows, nor the shell's parts it is built
   with (`CcButton`, `CcRow`, `KitPanel`... keep its words as written). To speak more
   languages, Aequalyn's or any others, read `Tr.lang` (`import "root:/i18n"`: `en`, `ro`,
-  `nl`, `fr`, `es`) and show your own texts; they stay inside your plugin.
+  `nl`, `fr`, `es`, `de`, `pt`, `pl`, `sv`, `no`, `da`, `fi`) and show your own texts; they
+  stay inside your plugin.
 
 ## Checklist
 
