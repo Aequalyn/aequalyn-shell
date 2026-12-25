@@ -237,6 +237,10 @@ QtObject {
     // the window an update or an install prints in (plugins/store/LiveTask.qml): in the panels'
     // look ("live", its own family), or the plain frame it always had
     property bool livePanelLook: true
+    // looks that move (Every part -> Live; style/live): all of them at once, and what they do
+    // on battery: "same", "slow" or "still"
+    property bool liveStyles: true
+    property string liveBattery: "slow"
     // ---- the gaming session's console (Control Center -> Gaming console) ---------------------
     // what its look and its colors follow (style/ConsoleLook.js). The console runs in the
     // gaming session only; it is set from any desktop, and kept by all of them.
@@ -854,6 +858,8 @@ QtObject {
             console: root.consoleCfg,
             files: root.filesCfg,
             livePanelLook: root.livePanelLook,
+            liveStyles: root.liveStyles,
+            liveBattery: root.liveBattery,
             wifi: {
                 allowRestricted: root.wifiAllowRestricted
             },
@@ -1240,6 +1246,8 @@ QtObject {
         root.consoleCfg = ConsoleLook.clean(d.console)
         root.filesCfg = FilesLook.clean(d.files)
         root.livePanelLook = d.livePanelLook !== false
+        root.liveStyles = d.liveStyles !== false
+        root.liveBattery = ["same", "slow", "still"].indexOf(d.liveBattery) >= 0 ? d.liveBattery : "slow"
         root.panelLookCfg = d.panelLook && typeof d.panelLook === "object" && !Array.isArray(d.panelLook) ? d.panelLook : ({ all: {} })
         // the plugins: worked out whole and set once (every change rebuilds them all)
         {

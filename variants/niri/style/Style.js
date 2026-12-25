@@ -5,6 +5,7 @@
 .import "parts/Surfaces.js" as Surfaces
 .import "parts/Lines.js" as Lines
 .import "parts/Ornaments.js" as Ornaments
+.import "live/Live.js" as Live
 
 // How a dock's body looks: the settings for it and their options,
 // and the parameters Paint.js draws from. Plain functions, so they can be tested.
@@ -34,6 +35,7 @@ var leaningSurfaces = keysWith(Surfaces, "leans", true);
 var noGradient = keysWith(Surfaces, "noGradient", true);
 var noTexture = keysWith(Surfaces, "noTexture", true);
 var noDepth = keysWith(Surfaces, "noDepth", true);
+var noFill = keysWith(Surfaces, "noFill", true);
 var colorlessLines = keysWith(Lines, "usesColor", false);
 var widthlessLines = keysWith(Lines, "usesWidth", false);
 
@@ -57,7 +59,13 @@ var settings = {
     outlineGradientTo: { options: ["lighter", "accent", "palette", "border", "spectrum"], fallback: "spectrum" },
     ornaments:   { options: ornaments.options, fallback: "none" },
     shadow:      { options: ["none", "soft", "strong"], fallback: "soft" },
-    shadowColor: { options: ["dark", "accent"], fallback: "dark" }
+    shadowColor: { options: ["dark", "accent"], fallback: "dark" },
+    // what moves (live/Live.js); how fast and how strong is one choice for all of them
+    liveLines:     { options: Live.parts.lines.options, fallback: "none" },
+    liveSurface:   { options: Live.parts.surface.options, fallback: "none" },
+    liveOrnaments: { options: Live.parts.ornaments.options, fallback: "none" },
+    liveSpeed:     { options: ["slow", "normal", "fast"], fallback: "normal" },
+    liveStrength:  { options: ["soft", "normal", "strong"], fallback: "normal" }
 };
 var keys = [];
 for (var sk in settings) keys.push(sk);
@@ -66,6 +74,12 @@ function defaults() {
     var out = {};
     for (var i = 0; i < keys.length; i++) out[keys[i]] = settings[keys[i]].fallback;
     return out;
+}
+
+// something in this look moves
+function isLive(d) {
+    for (var part in Live.parts) if (d && d[Live.parts[part].key] && d[Live.parts[part].key] !== "none") return true;
+    return false;
 }
 
 // one value, checked

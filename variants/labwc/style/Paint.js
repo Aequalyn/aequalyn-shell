@@ -317,8 +317,16 @@ function draw(ctx, p, W, H) {
         y0 = g.y0; T = g.T; y1 = g.y1;
     }
 
+    // `only` one part of it, for what moves over it (live/Live.qml): the shape itself...
+    var only = p.only || "";
+    if (only === "surface") {
+        ctx.fillStyle = "#ffffff";
+        outline(ctx, x0, y0, L, T, r, ends, edge, flat, dir, inner);
+        ctx.fill();
+        return;
+    }
     // fill, with its shadow
-    var fills = S.noFill !== true;
+    var fills = S.noFill !== true && !only;
     if (fills) {
         // a panel's shadow is drawn as soft strokes; a bar's or a dock's is small enough to blur
         var drawn = num(p.shadowBlur, 0) > 0 && p.shadow && !p.keep && !edge && L * T > 60000;
@@ -429,10 +437,11 @@ function draw(ctx, p, W, H) {
     // the accent, for ornaments and the lines that use it (Rail), a gradient when lines fade
     g.mw = Math.max(1, num(p.markWidth, 2));
     g.markStyle = p.markGrad && p.markGrad.length > 1 ? angled(ctx, x0, y0, L, T, p.lineAngle, p.markGrad) : p.mark;
-    if (Ln.draw) faded(g, p.linesAlpha, function () { Ln.draw(g); });
+    // ...or its lines, or its ornaments
+    if (Ln.draw && only !== "ornaments") faded(g, p.linesAlpha, function () { Ln.draw(g); });
 
     // ornaments
-    faded(g, p.ornamentAlpha, function () {
+    if (only !== "lines") faded(g, p.ornamentAlpha, function () {
         if (O.draw) O.draw(g);
         // an end that decorates itself, unless the ornament already did
         if (E.onTop && orn !== "scrolls") E.onTop(g);
