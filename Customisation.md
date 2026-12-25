@@ -224,6 +224,7 @@ OSDs, notifications, etc.).*
   - Ornament opacity `ornamentOpacity` 0–100 % step 5, default `100`.
 - **Every part**: `StyleEditor` for the full Style system (ends, surface, lines, ornaments, fill, border & shadow, plus the extra parameters — see Appendix A). The same editor is used for the bar and docks.
 - **Live looks**: **Let looks move** (`liveStyles`, default on) is the main switch of everything chosen under **Live** in **Every part**, for the bar, docks, panels, Aequalyn FM and the gaming console; off, all of it is still and the choices are kept. **Live looks on battery** (`liveBattery`): `same` The same, `slow` Fewer pictures (default; 12 a second instead of 30), `still` Still. Nothing moves until you choose a movement, and all of it rests while an app fills the screen.
+- **Live window border** (Windows → Window look): the border of the window you use moves, **Flowing colours** or **Running light** (`windowBorder`: none, flow, run; default none), at a **Speed** (`windowBorderSpeed`: slow, normal, fast), in the theme's border colours. It follows **Let looks move** and the battery choice; on Hyprland it rests on battery unless live looks stay the same there, because Hyprland turns it at the screen's own pace. On niri and labwc it starts at the next login after it is chosen for the first time.
 - When the selected family has its own override: row **It has a look of its own** ("Back to the look all panels share.") and action **Use the shared look** (clears each per-family key).
 - Colours come from the theme (`Colors.fromTheme`).
 

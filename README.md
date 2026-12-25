@@ -205,6 +205,7 @@ the one clock of all of them, and stands still while none can be seen, under a f
 app, and on battery when asked to. Put `Live { look; pal; params }` over a Canvas painted by
 `Paint.js` to have it anywhere. After a change to `live.frag`, compile it again (the command
 is at its top) and run `node tests/live-looks.test.js`.
+The border of the window you use can move too (Windows → Window look), in every session.
 
 Looks carry it too: a community look's `panels` piece (`aequalyn-store apply-look <id>
 --piece panels`), and its `parts`, new ends, surfaces and ornaments as data that

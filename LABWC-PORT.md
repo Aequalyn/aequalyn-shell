@@ -81,6 +81,7 @@ glue it needed is in aequalyn's `variants/labwc/bin/`:
 | `aequalyn-labwc-workspaces` | reads and switches labwc's workspaces over ext-workspace-v1 (no simulated keys) |
 | `aequalyn-labwc-workspace` | next / previous, for scrolling, the keys and the gestures |
 | `aequalyn-labwc-monitors` | the screens through `wlr-randr`, for Screens (`Super + O`), set again at login |
+| `aequalyn-window-border` | live window borders, in every session; here it loads `aequalyn-labwc-border` into labwc at login, only while they are on |
 | `aequalyn-labwc-cursor` | the pointer theme and size (Plume) |
 | `aequalyn-idle-labwc` | swayidle from Lock and sleep's timeouts |
 | `aequalyn-gestures` | three-finger swipes between workspaces (libinput) |
