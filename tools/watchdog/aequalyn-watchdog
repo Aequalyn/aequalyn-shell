@@ -1747,7 +1747,8 @@ class Supervisor:
                 notify("Shell keeps failing",
                        f"The shell has failed {n} times in the last "
                        f"{self.conf['crashWindowMinutes']} minutes and is being restarted each time.\n"
-                       + unit.last_error)
+                       + unit.last_error
+                       + "\nControl Center, System, Report a problem gathers what helps to find out why.")
             return
         if n >= int(self.conf["maxFailures"]):
             self.disable_plugin(unit.name, f"it {kind} too many times "
