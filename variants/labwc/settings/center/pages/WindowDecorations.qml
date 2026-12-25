@@ -162,8 +162,8 @@ CcPage {
 
     // LIVE PREVIEW (inline, no custom component)
     CcSection { title: "Preview"
-        Rectangle { Layout.fillWidth: true; height: 78; radius: Number(page.labVal("rounding",12))||12
-            color: page.pick("window.active.title.bg.color","bgBase","#f0f7f4"); border.width: Number(page.dval("border.width", page.labVal("borderSize",2)))||2; border.color: page.pick("window.active.border.color","accentPrimary","#1c7d71")
+        Rectangle { Layout.fillWidth: true; height: 78; radius: AequalynSettings.rounding
+            color: page.pick("window.active.title.bg.color","bgBase","#f0f7f4"); border.width: AequalynSettings.borderSize; border.color: page.pick("window.active.border.color","accentPrimary","#1c7d71")
             Rectangle { anchors.left: parent.left; anchors.right: parent.right; anchors.top: parent.top; height: 30; color: "transparent"
                 RowLayout { anchors.fill: parent; anchors.margins: 4; spacing: 4
                     Text { text: Tr.maybe("icon"); color: page.pick("window.active.button.unpressed.image.color","textPrimary","#1a232d"); font.pixelSize: 10 }
@@ -195,7 +195,7 @@ CcPage {
         CcSlider { title: "Titlebar padding width"; from: 0; to: 32; step: 1; unit: " px"; value: Number(page.dval("window.titlebar.padding.width", 0)); onCommitted: v => page.setDeco("window.titlebar.padding.width", v) }
         CcSlider { title: "Titlebar padding height"; from: 0; to: 32; step: 1; unit: " px"; value: Number(page.dval("window.titlebar.padding.height", 0)); onCommitted: v => page.setDeco("window.titlebar.padding.height", v) }
         CcSlider { title: "Window corner radius"; from: 0; to: 40; step: 1; unit: " px"; value: Number(AequalynSettings.rounding); onCommitted: v => { AequalynSettings.apply("rounding", v); page.regenerate() } }
-        CcSlider { title: "Border width"; from: 0; to: 12; step: 1; unit: " px"; value: Number(page.dval("border.width", page.labVal("borderSize", 2))); onCommitted: v => page.setDeco("border.width", v) }
+        CcSlider { title: "Border width"; setting: "borderSize"; from: 0; to: 12; step: 1; unit: " px" }
     }
 
     // COLORS (CcField + CcButton per field: ⦿ extract + ▣ pick-color + paste)

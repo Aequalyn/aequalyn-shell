@@ -370,6 +370,13 @@ QtObject {
         return out
     }
 
+    // the border's width is borderSize alone (see its reading below)
+    function decorationWithoutBorder(deco) {
+        const out = Object.assign({}, deco || {})
+        delete out["border.width"]
+        return out
+    }
+
     // setIn("wallpaper", "interval", 15) -> settings.json .wallpaper.interval
     function setIn(section, key, value) {
         const prop = section + "Cfg"
@@ -884,7 +891,11 @@ QtObject {
                 tapToClick: root.tapToClick,
                 clickfingerBehavior: root.clickfingerBehavior
             }, (root.rawSettings && root.rawSettings.niri) || {}),
-            labwc: Object.assign({
+            // The section as it is on disk comes first: the menu and the window decoration
+            // are kept there too. The keys this file owns come last, so that a change made
+            // here is the value saved. (With the disk values last, a moved slider was
+            // written back as the old value, and labwc never saw it.)
+            labwc: Object.assign({}, (root.rawSettings && root.rawSettings.labwc) || {}, root.labwcCfg || {}, {
                 gaps: root.gapsIn,
                 borderSize: root.borderSize,
                 rounding: root.rounding,
@@ -894,8 +905,9 @@ QtObject {
                 kbLayout: root.kbLayout,
                 naturalScroll: root.naturalScroll,
                 tapToClick: root.tapToClick,
-                clickfingerBehavior: root.clickfingerBehavior
-            }, (root.rawSettings && root.rawSettings.labwc) || {}, root.labwcCfg || {}),
+                clickfingerBehavior: root.clickfingerBehavior,
+                windowDecoration: root.decorationWithoutBorder((root.labwcCfg || {}).windowDecoration)
+            }),
             power: {
                 lockEnabled: root.lockEnabled,
                 lockMinutes: root.lockMinutes,
@@ -1071,6 +1083,7 @@ QtObject {
             return
         }
         root.rawSettings = d
+        root.labwcCfg = d.labwc || ({})
         const a = d.appearance || {}
         const h = d.labwc || d.niri || d.hyprland || {}
         const p = d.power || {}
@@ -1236,9 +1249,10 @@ QtObject {
         root.dockUnpinned = ["primary", "none"].indexOf(dk.unpinned) >= 0 ? dk.unpinned
             : (dk.showWebappsInDock === false ? "none" : "primary")
 
-        root.gapsIn = pick(h.gapsIn, root.gapsIn)
+        root.gapsIn = pick(h.gaps, pick(h.gapsIn, root.gapsIn))
         root.gapsOut = pick(h.gapsOut, root.gapsOut)
-        root.borderSize = pick(h.borderSize, root.borderSize)
+        // Window decoration once kept a width of its own, and it was the one labwc drew
+        root.borderSize = Math.max(0, Math.min(20, Math.round(Number(pick((h.windowDecoration || {})["border.width"], pick(h.borderSize, root.borderSize))) || 0)))
         root.rounding = pick(h.rounding, root.rounding)
         root.activeOpacity = pick(h.activeOpacity, root.activeOpacity)
         root.inactiveOpacity = pick(h.inactiveOpacity, root.inactiveOpacity)
