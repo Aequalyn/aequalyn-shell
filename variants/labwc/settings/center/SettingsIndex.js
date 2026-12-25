@@ -306,6 +306,8 @@ var entries = [
     {"page": "sleep", "title": "After", "kind": "slider", "group": "Sleep", "setting": "suspendMinutes", "from": 1.0, "to": 240.0, "step": 1.0, "unit": " min"},
     {"page": "updates", "title": "Update anyway", "kind": "button"},
     {"page": "updates", "title": "The update", "kind": "group"},
+    {"page": "updates", "title": "Firmware", "kind": "group", "sub": "The software inside the computer and its devices, signed by their makers. It is looked for only when you ask, and never installed by itself."},
+    {"page": "updates", "title": "Firmware updates", "kind": "row", "sub": "This adds fwupd, the program that knows how to install them.", "group": "Firmware"},
     {"page": "updates", "title": "Channel", "kind": "choice", "setting": "updateChannel", "options": [{"key": "stable", "label": "Stable"}, {"key": "edge", "label": "Edge (every change)"}]},
     {"page": "updates", "title": "Memory for installs", "kind": "choice", "sub": "How much memory an install or a build from the Store may use. One that needs more is stopped, so it can't slow the whole desktop down. The update itself has no limit.", "setting": "taskMemory", "options": [{"key": "low", "label": "A quarter"}, {"key": "auto", "label": "Half (recommended)"}, {"key": "high", "label": "Three quarters"}, {"key": "none", "label": "No limit"}]},
     {"page": "panels", "title": "Which panels", "kind": "group", "sub": "All panels share one look; a kind of panel set on its own keeps what you change for it."},
