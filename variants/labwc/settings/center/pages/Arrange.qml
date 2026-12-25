@@ -42,7 +42,7 @@ CcPage {
 
     CcSection {
         title: "Space and borders"
-        hint: "Set these in ~/.config/labwc/rc.xml (border, rounding, gaps)."
+        hint: "Around every window, as soon as you let go."
         CcSlider { title: "Border width"; setting: "borderSize"; from: 0; to: 12; step: 1; unit: " px" }
         CcSlider { title: "Corner radius"; setting: "rounding"; from: 0; to: 40; step: 1; unit: " px" }
         CcSlider { title: "Inactive opacity"; setting: "inactiveOpacity"; from: 0.2; to: 1; step: 0.05; decimals: 2 }

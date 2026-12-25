@@ -1403,7 +1403,7 @@ floating natively; window layout is set in rc.xml keybinds."
 
 - Section **labwc** (hint "Window arrangement is managed by the compositor itself."): highlighted row **Tiling and floating** — "Windows tile or float according to labwc's built-in rules and keybinds."
 - Section **Not controlled by the shell** (hint "Aequalyn's shell does not override labwc's window layout."): disabled rows **Shell-side layout cycling** — "labwc does not expose per-workspace layout cycling to the shell."; **Aequalyn presets** — "Portrait, Landscape, Stage, Bento, Mosaic and the rest."
-- Section **Space and borders** (hint "Set these in ~/.config/labwc/rc.xml (border, rounding, gaps)."): sliders **Border width** `borderSize` 0–12 px, **Corner radius** `rounding` 0–40 px, **Inactive opacity** `inactiveOpacity` 0.2–1 step 0.05 (2 decimals).
+- Section **Space and borders** (hint "Around every window, as soon as you let go."): sliders **Border width** `borderSize` 0–12 px, **Corner radius** `rounding` 0–40 px, **Inactive opacity** `inactiveOpacity` 0.2–1 step 0.05 (2 decimals).
 - Note: "Window layout is configured in ~/.config/labwc/rc.xml; run labwc --reconfigure to apply."
 
 ### Window look
@@ -1641,7 +1641,7 @@ and border fallback):
 | **Titlebar padding width** | `window.titlebar.padding.width` | 0–32 px step 1 | `0` |
 | **Titlebar padding height** | `window.titlebar.padding.height` | 0–32 px step 1 | `0` |
 | **Window corner radius** | `AequalynSettings.rounding` | 0–40 px step 1 | current `rounding` (`12`) |
-| **Border width** | `border.width` (fallback `labwc.borderSize`) | 0–12 px step 1 | `2` |
+| **Border width** | `AequalynSettings.borderSize`, the one of Arranging windows | 0–12 px step 1 | `2` |
 
 **Colors section** — hint: "◉ extracts a pixel on screen; ▣ opens the colour chooser;
 type/paste #hex, #rgb or rgb(). Empty = inherit theme." Each of the 11 fields is a text
