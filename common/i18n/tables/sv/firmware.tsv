@@ -1,0 +1,48 @@
+Firmware	Firmware
+The software inside the computer and its devices, signed by their makers. It is looked for only when you ask, and never installed by itself.	Programvaran inuti datorn och dess enheter, signerad av tillverkarna. Den söks bara när du ber om det och installeras aldrig av sig själv.
+Firmware updates	Uppdateringar av firmware
+This adds fwupd, the program that knows how to install them.	Det här lägger till fwupd, programmet som kan installera dem.
+Set up	Ställ in
+Looking for firmware…	Letar efter firmware…
+There is newer firmware	Det finns nyare firmware
+Something waits for you	Något väntar på dig
+No newer firmware	Ingen nyare firmware
+Sees what can be updated on this computer.	Ser vad som kan uppdateras på den här datorn.
+Leave the computer on, plugged in, and the device connected.	Låt datorn vara på, med laddaren i, och enheten ansluten.
+%1 was not updated: %2	%1 uppdaterades inte: %2
+%1 has its new firmware.	%1 har sin nya firmware.
+Turn the computer off and on again to finish.	Stäng av datorn och slå på den igen för att slutföra.
+Restart the computer to finish. It can take a few minutes, with a black screen: leave it on and plugged in.	Starta om datorn för att slutföra. Det kan ta några minuter med svart skärm: låt den vara på och ha laddaren i.
+important	viktigt
+See more	Se mer
+Not now	Inte nu
+The last update did not work: %1	Den senaste uppdateringen fungerade inte: %1
+Save your work and plug in the charger. Do not turn the computer off or unplug the device while it installs: that can break it.	Spara ditt arbete och sätt i laddaren. Stäng inte av datorn och dra inte ur enheten medan det installeras: då kan den gå sönder.
+It takes about %1 minutes.	Det tar ungefär %1 minuter.
+The device may stop working until it is done.	Enheten kan sluta fungera tills det är klart.
+It finishes when you turn the computer off and on again.	Det slutförs när du stänger av datorn och slår på den igen.
+It finishes when you restart the computer.	Det slutförs när du startar om datorn.
+A disk of this computer is encrypted (BitLocker, or one the computer unlocks by itself). It may ask for its recovery key after this update: have the key at hand first.	En disk i den här datorn är krypterad (BitLocker, eller en som datorn låser upp själv). Den kan be om sin återställningsnyckel efter uppdateringen: ha nyckeln till hands först.
+It was not allowed	Det tilläts inte
+Its signature is not right, so it was not installed	Signaturen stämmer inte, så den installerades inte
+Plug in the charger first	Sätt i laddaren först
+The battery is too low	Batteriet är för lågt
+Its own battery is too low	Enhetens eget batteri är för lågt
+The device is busy	Enheten är upptagen
+The internet can't be reached	Internet kan inte nås
+Restart the computer to finish its last update	Starta om datorn för att slutföra den senaste uppdateringen
+Open the lid first	Öppna locket först
+Its maker does not allow it here	Tillverkaren tillåter det inte här
+It is in use	Den används
+Connect a screen first	Anslut en skärm först
+It is being updated	Den uppdateras
+Updates are locked in the computer's own setup (BIOS)	Uppdateringar är låsta i datorns egna inställningar (BIOS)
+It can't be updated right now	Den kan inte uppdateras just nu
+fwupd does not answer	fwupd svarar inte
+fwupd is not installed	fwupd är inte installerat
+Another firmware update is being installed	En annan firmwareuppdatering installeras
+That update is not offered any more, check again	Den uppdateringen erbjuds inte längre, sök igen
+The computer can't be kept awake, so nothing was installed	Datorn kan inte hållas vaken, så inget installerades
+It is not known how it ended, check again	Det är okänt hur det gick, sök igen
+The list of firmware (LVFS) is turned off on this computer	Listan över firmware (LVFS) är avstängd på den här datorn
+Nothing newer for %1	Inget nyare för %1

@@ -1,0 +1,86 @@
+Printers	Impressoras
+Printing is off.	A impressão está desligada.
+Apps print on %1.	As aplicações imprimem em %1.
+Add your printer, then print from any app.	Adiciona a tua impressora e depois imprime a partir de qualquer aplicação.
+Look for printers	Procurar impressoras
+Looking for printers…	À procura de impressoras…
+Printing	Impressão
+Printing…	A imprimir…
+Getting it ready. The first time this can take a few minutes.	A preparar. Da primeira vez pode demorar uns minutos.
+Turning it on installs what printing needs.	Ao ligar, instala-se o que a impressão precisa.
+It starts by itself when you print something.	Arranca sozinha quando imprimes alguma coisa.
+Your printers	As tuas impressoras
+Every app's print window has them too.	A janela de impressão de cada aplicação também as tem.
+Used by default	Usada por predefinição
+Use by default	Usar por predefinição
+Print a test page	Imprimir uma página de teste
+Really remove it?	Remover mesmo?
+Paper, sides and colours	Papel, lados e cores
+Both sides	Frente e verso
+Both sides, flipped up	Frente e verso, virar para cima
+One side	Um só lado
+Black and white	Preto e branco
+Fast grey	Cinzento rápido
+Draft	Rascunho
+DL envelope	Envelope DL
+C5 envelope	Envelope C5
+US envelope	Envelope americano
+Ink or toner	Tinta ou toner
+Go on printing	Continuar a imprimir
+Pause it	Pôr em pausa
+Waiting to be printed	À espera de impressão
+A document	Um documento
+%1 needs a driver	%1 precisa de um controlador
+It is an older printer. Install one of these, then try again.	É uma impressora mais antiga. Instala um destes e tenta outra vez.
+Or try a general one, which many printers understand:	Ou tenta um genérico, que muitas impressoras entendem:
+Use this one	Usar este
+Printers around you	Impressoras à tua volta
+On your network and on USB.	Na tua rede e por USB.
+No new printer answered. Check that it is on and on the same network as this computer, or on its USB cable.	Nenhuma impressora nova respondeu. Verifica se está ligada e na mesma rede que este computador, ou no cabo USB.
+The firewall keeps printers on the network from being found. Let “Printers and screens on your network” in on the Firewall page.	A firewall impede que as impressoras da rede sejam encontradas. Deixa entrar «Impressoras e ecrãs na tua rede» na página Firewall.
+Open Firewall	Abrir a Firewall
+On this computer	Neste computador
+On the network	Na rede
+Adding…	A adicionar…
+Add by address	Adicionar por endereço
+For one that is not found: its number on the network, often on the printer's own screen.	Para uma que não é encontrada: o seu número na rede, muitas vezes no ecrã da própria impressora.
+Its name (optional)	O nome dela (opcional)
+%1 is ready to print.	%1 está pronta a imprimir.
+A test page is on its way to %1.	Vai uma página de teste a caminho de %1.
+Print	Imprimir
+Printing “%1”…	A imprimir «%1»…
+Printing %1 files…	A imprimir %1 ficheiros…
+“%1” is on its way to %2	«%1» vai a caminho de %2
+%1 files are on their way to %2	%1 ficheiros vão a caminho de %2
+Add a printer	Adicionar uma impressora
+Turn printing on or off	Ligar ou desligar a impressão
+Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.	Instala o que falta para imprimir (CUPS, Avahi) e depois liga ou desliga a impressão, como preparado na página Impressoras.
+The paper is jammed	O papel está encravado
+Out of paper	Sem papel
+A cover is open	Há uma tampa aberta
+Out of ink or toner	Sem tinta ou toner
+It can't be reached: is it on?	Não se consegue chegar a ela: está ligada?
+Reaching the printer…	A contactar a impressora…
+Ink or toner is low	A tinta ou o toner está a acabar
+Paper is low	O papel está a acabar
+Its driver does not work here	O controlador dela não funciona aqui
+Its driver is not complete	O controlador dela não está completo
+Only an administrator of this computer can change its printers.	Só um administrador deste computador pode alterar as suas impressoras.
+The printer did not answer. Is it on, and on the same network?	A impressora não respondeu. Está ligada e na mesma rede?
+The printer could not be added.	Não foi possível adicionar a impressora.
+That is not a printer's address.	Esse não é o endereço de uma impressora.
+There is no printer yet.	Ainda não há nenhuma impressora.
+There is no such printer.	Não existe essa impressora.
+The file can't be read.	O ficheiro não pode ser lido.
+This kind of file can't be printed as it is. Open it in its app and print from there.	Este tipo de ficheiro não pode ser impresso tal como está. Abre-o na sua aplicação e imprime a partir daí.
+LibreOffice is needed to print this kind of file.	É preciso o LibreOffice para imprimir este tipo de ficheiro.
+It could not be printed.	Não foi possível imprimir.
+The print system could not be installed. Update the computer first (Control Center, Updates), then try again.	Não foi possível instalar o sistema de impressão. Atualiza primeiro o computador (Centro de Controlo, Atualizações) e tenta outra vez.
+Printing could not be turned on.	Não foi possível ligar a impressão.
+Printing could not be turned off.	Não foi possível desligar a impressão.
+Waiting	À espera
+Stopped	Parado
+Quality	Qualidade
+Best	A melhor
+it did not work	não resultou
+The printer has no such choice.	A impressora não tem essa opção.

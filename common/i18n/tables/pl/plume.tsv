@@ -52,7 +52,7 @@ When your window border is a gradient, the outline runs through all its colors, 
 The one color of the outline when it isn't a gradient. Falls back to the accent when your theme has no window border.	Jedyny kolor obrysu, gdy nie jest gradientem. Jeśli motyw nie ma ramki okna, używany jest akcent.
 How much of the accent color washes over the panel. 0 keeps it plain.	Ile koloru akcentu pokrywa panel. 0 zostawia go zwykłym.
 How solid the panel is. Lower lets your wallpaper show through.	Jak bardzo panel jest kryjący. Niżej przebija tapeta.
-As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Jak ustawia system nie rusza twojego kursora. Zrobiony w Plume nosi kursor zaprojektowany poniżej; możesz też wybrać zainstalowany motyw.
+As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Jak ustawia system nie rusza twojego kursora. Zrobione w Plume nosi kursor zaprojektowany poniżej; możesz też wybrać zainstalowany motyw.
 Arrow	Strzałka
 Tilt	Pochylenie
 Turns the arrow about its tip, in degrees.	Obraca strzałkę wokół czubka, w stopniach.
@@ -265,7 +265,7 @@ Rings left along the path, widening as they fade.	Pierścienie zostawiane po dro
 No trail: only the halo, if one is picked.	Bez smugi: tylko poświata, jeśli jest wybrana.
 A smooth glowing band that follows every curve.	Gładka, świecąca wstęga podążająca za każdym zakrętem.
 Sparks fly off the pointer as it moves, then fall and burn out.	Iskry lecą ze wskaźnika, gdy się porusza, potem opadają i gasną.
-Pick Made in Plume above to wear this cursor.	Wybierz powyżej Zrobiony w Plume, aby nosić ten kursor.
+Pick Made in Plume above to wear this cursor.	Wybierz powyżej Zrobione w Plume, aby nosić ten kursor.
 Sets the trail, the halo and their colors in one click. Anything can be changed afterwards.	Ustawia smugę, poświatę i ich kolory jednym kliknięciem. Wszystko można potem zmienić.
 Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor.	Zakłada kursor zrobiony w Plume, wyglądający tak. Kształt, kolory i linie można zmienić w sekcji Kursor.
 No cursor themes found in ~/.local/share/icons, ~/.icons or /usr/share/icons.	Nie znaleziono motywów kursora w ~/.local/share/icons, ~/.icons ani /usr/share/icons.

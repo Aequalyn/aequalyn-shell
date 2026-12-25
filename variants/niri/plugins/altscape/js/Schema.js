@@ -144,8 +144,8 @@ var groups = [
     items: [
       { key: "backdrop", label: "Behind the switcher", kind: "enum", fallback: "clear", control: "tiles",
         options: ["clear", "dim", "blur"],
-        labels: { clear: "Clear", dim: "Darken", blur: "Blur" },
-        hint: "Clear leaves your desktop as it is. Darken shades it. Blur blurs everything behind the windows while you choose." },
+        labels: { clear: "Plain", dim: "Darken", blur: "Blur" },
+        hint: "Plain leaves your desktop as it is. Darken shades it. Blur blurs everything behind the windows while you choose." },
       { key: "blurAmount", label: "Blur strength", kind: "int", fallback: 45, min: 5, max: 100, step: 5,
         hint: "How soft the desktop gets behind the switcher.",
         when: [{ key: "backdrop", is: ["blur"] }] },

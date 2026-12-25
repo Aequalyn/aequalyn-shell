@@ -1,0 +1,41 @@
+Terminal cursor	Terminalmarkør
+A light, a trail and a halo around the text cursor in your terminals.	Et lys, et spor og en glorie omkring tekstmarkøren i dine terminaler.
+Needs kitty 0.50 or newer for the light: until then, only the cursor's shape and colour	Kræver kitty 0.50 eller nyere til lyset: indtil da kun markørens form og farve
+Needs one more package for the light: until then, only the cursor's shape and colour	Kræver én pakke mere til lyset: indtil da kun markørens form og farve
+The light, the trail and the halo	Lyset, sporet og glorien
+A trail of its own, in your colour and length	Et spor for sig selv i din farve og længde
+The cursor's shape, blinking and colour	Markørens form, blinken og farve
+Light up the text cursor	Lys tekstmarkøren op
+Open terminals change at once, where they can. Your own settings files stay as they are: turning this off takes everything out again.	Åbne terminaler ændres med det samme, hvor de kan. Dine egne indstillingsfiler forbliver, som de er: slår du dette fra, fjernes det hele igen.
+Terminals	Terminaler
+What each one can do. A terminal turned off here keeps its own cursor.	Hvad hver af dem kan. En terminal, der er slået fra her, beholder sin egen markør.
+None of the terminals this works with is installed: kitty, Ghostty, Rio, Alacritty, foot or WezTerm.	Ingen af de terminaler, dette virker med, er installeret: kitty, Ghostty, Rio, Alacritty, foot eller WezTerm.
+Install shader-slang for kitty	Installér shader-slang til kitty
+The mouse cursor's trail, halo and colours, changing with them, or ones made here.	Musemarkørens spor, glorie og farver, der ændres med den, eller nogle lavet her.
+Made here	Lavet her
+Same as the mouse cursor	Som musemarkøren
+Lantern	Lygte
+Light the letters	Lys bogstaverne op
+The text near the cursor takes its colour while you type.	Teksten nær markøren får dens farve, mens du skriver.
+How far	Hvor langt
+%1 letters	%1 bogstaver
+How bright	Hvor lyst
+Embers	Gløder
+Small sparks rise from what you type.	Små gnister stiger op fra det, du skriver.
+What the cursor leaves behind as it moves.	Det, markøren efterlader sig, når den bevæger sig.
+How long it stays.	Hvor længe det bliver.
+Compared to a line of text.	Sammenlignet med en tekstlinje.
+What sits around the cursor.	Det, der er omkring markøren.
+While typing	Mens du skriver
+The theme's change with it. With your own, the cursor itself takes the first one.	Temaets ændres med det. Med dine egne tager markøren selv den første.
+Programs that choose a cursor of their own, editors for instance, still get it.	Programmer, der vælger deres egen markør, for eksempel editorer, får den stadig.
+As the terminal has it	Som terminalen har den
+Block	Blok
+Blinking	Blinkende
+The look as it came. It stays on or off, in the same terminals.	Det oprindelige look. Det forbliver til eller fra i de samme terminaler.
+Reset the look	Nulstil looket
+Light around the text cursor	Lys omkring tekstmarkøren
+Cursor trail in the terminal	Markørspor i terminalen
+Text cursor shape	Tekstmarkørens form
+Blinking cursor	Blinkende markør
+Thin line	Tynd linje

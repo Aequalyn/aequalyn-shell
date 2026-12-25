@@ -1,0 +1,107 @@
+Window switcher: next window	Przełącznik okien: następne okno
+Window switcher: previous window	Przełącznik okien: poprzednie okno
+Window switcher: switch on modifier release	Przełącznik okien: przełącz po puszczeniu klawisza
+Scratchpad	Schowek na okna
+Windows in rows, a block per workspace.	Okna w rzędach, blok na każdy obszar roboczy.
+Strip	Pas
+One row of windows across the screen, split by workspace.	Jeden rząd okien przez cały ekran, podzielony na obszary robocze.
+The selected window up front, the others turning away.	Wybrane okno z przodu, pozostałe odwracają się na boki.
+Windows around a circle, the selection at the top.	Okna wokół koła, wybrane u góry.
+A column of small previews, the selection big beside it.	Kolumna małych podglądów, a obok duży podgląd wybranego.
+Overview	Przegląd
+Every workspace as a little screen, windows where they really are.	Każdy obszar roboczy jako mały ekran, okna tam, gdzie naprawdę są.
+A deck of windows; the next ones wait behind the selection.	Talia okien; następne czekają za wybranym.
+Small previews along the bottom, growing around the selection.	Małe podglądy u dołu, rosnące wokół wybranego.
+Every window the same size, close together in one panel, the title underneath. Like Windows and macOS.	Wszystkie okna tej samej wielkości, blisko siebie w jednym panelu, z tytułem pod spodem. Jak w Windows i macOS.
+Every window at its own shape, as big as fits, in rows that fill the screen.	Każde okno w swoim kształcie, tak duże, jak się zmieści, w rzędach wypełniających ekran.
+Columns	Kolumny
+A column per workspace, its windows stacked under its name.	Kolumna na każdy obszar roboczy, jego okna ułożone pod nazwą.
+Fan	Wachlarz
+The windows spread like a hand of cards, the selected one pulled up.	Okna rozłożone jak karty w dłoni, wybrane wysunięte w górę.
+Switcher	Przełącznik
+Show windows from	Pokaż okna z
+All workspaces	Wszystkie obszary robocze
+Other workspaces	Inne obszary robocze
+This monitor	Ten monitor
+This workspace	Ten obszar roboczy
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you.	Wszystkie obszary robocze pokazują każde otwarte okno. Inne obszary robocze pomijają ten, na którym jesteś, więc zawsze trafiasz gdzie indziej. Ten monitor trzyma się bieżącego ekranu. Ten obszar roboczy to tylko okna przed tobą.
+By workspace	Według obszaru roboczego
+Most recent first	Od ostatnio używanych
+By workspace groups windows under their workspace. Most recent first is the classic order, last used on top.	Według obszaru roboczego grupuje okna pod ich obszarem. Od ostatnio używanych to klasyczna kolejność, ostatnie na górze.
+Written at the end of ~/.config/hypr/hyprland.lua, so it wins over Aequalyn's own Alt + Tab. Off gives that one back. Shift goes backwards.	Zapisywane na końcu ~/.config/hypr/hyprland.lua, więc wygrywa z własnym Alt + Tab Aequalyn. Wył. przywraca tamten. Shift przechodzi wstecz.
+Switch on release	Przełącz po puszczeniu
+Let go of Alt (or Super) to jump to the selected window. Off keeps the switcher open until Enter or a click.	Puść Alt (lub Super), aby przejść do wybranego okna. Wył. zostawia przełącznik otwarty do Enter lub kliknięcia.
+Scratchpads	Schowki na okna
+Include windows parked on special workspaces.	Uwzględnia okna odstawione na specjalne obszary robocze.
+Empty workspaces	Puste obszary robocze
+Overview also draws workspaces that have no windows.	Przegląd rysuje też obszary robocze bez okien.
+Previews	Podglądy
+Window previews	Podglądy okien
+Live	Na żywo
+Snapshot	Migawka
+Icons only	Tylko ikony
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest.	Na żywo utrzymuje każdy podgląd w ruchu, gdy przełącznik jest otwarty. Migawka robi jedno ujęcie. Tylko ikony to najlżejsza opcja.
+Preview size	Rozmiar podglądu
+How wide a window preview is, in pixels.	Szerokość podglądu okna, w pikselach.
+Pixels between the previews. 0 packs them edge to edge.	Piksele między podglądami. 0 układa je krawędź w krawędź.
+Same size for every window	Ten sam rozmiar dla każdego okna
+Give every preview the same shape, with the window inside it, instead of each at its own shape. Compact always does.	Nadaje każdemu podglądowi ten sam kształt, z oknem w środku, zamiast własnego. Zwarte zawsze tak robi.
+App icons on the previews (and instead of them when a preview is not ready).	Ikony aplikacji na podglądach (i zamiast nich, gdy podgląd nie jest gotowy).
+Window titles	Tytuły okien
+Write the window title under each window. Off shows only the windows.	Zapisuje tytuł pod każdym oknem. Wył. pokazuje same okna.
+Window title size	Rozmiar tytułu okna
+The size of the window title under each preview (and of the selected title in Compact). It also follows Text size.	Rozmiar tytułu okna pod każdym podglądem (i wybranego tytułu w układzie Zwarte). Zależy też od ustawienia Rozmiar tekstu.
+Attention	Uwaga
+How a window that asks for attention stands out.	Jak wyróżnia się okno, które prosi o uwagę.
+Follow theme matches your theme live. Custom lets you choose the background, text and accent. Monochrome removes every hue. By category gives every app its own color.	Zgodnie z motywem dopasowuje się na bieżąco do motywu. Własny pozwala wybrać tło, tekst i akcent. Monochromatycznie usuwa wszystkie barwy. Według kategorii daje każdej aplikacji własny kolor.
+Choose Background, Text or Accent, then pick a swatch or type a hex.	Wybierz Tło, Tekst lub Akcent, a potem próbkę albo wpisz kod hex.
+Card style	Styl kart
+The edge around each window: soft is a faint line, outline a clear one, flat none (the selection is always marked).	Krawędź wokół każdego okna: miękka to ledwie widoczna linia, obrys wyraźna, płasko żadna (wybrane jest zawsze zaznaczone).
+Draw the edge of the panel in color instead of a plain neutral line: your window border's gradient, one of its colors, or the accent.	Rysuje krawędź panelu w kolorze zamiast zwykłej neutralnej linii: gradient ramki okna, jeden z jego kolorów lub akcent.
+When your theme's window border is a gradient, the outline runs through all its colors, at the same angle.	Gdy ramka okna w motywie jest gradientem, obrys przechodzi przez wszystkie jej kolory pod tym samym kątem.
+The one color of the outline when it isn't a gradient. The border colors come from your theme's window border, and fall back to the accent when it has none.	Jedyny kolor obrysu, gdy nie jest gradientem. Kolory ramki pochodzą z ramki okna motywu, a gdy jej nie ma, używany jest akcent.
+How much of the accent color washes over the background. 0 keeps it plain.	Ile koloru akcentu pokrywa tło. 0 zostawia je zwykłym.
+Background of this panel. Window previews stay solid.	Tło tego panelu. Podglądy okien pozostają kryjące.
+Opening effect	Efekt otwierania
+How the switcher appears.	Jak pojawia się przełącznik.
+Closing effect	Efekt zamykania
+How the switcher goes away once you pick a window (the window is focused straight away).	Jak przełącznik znika po wyborze okna (okno jest aktywne od razu).
+Changing windows	Zmiana okna
+Grow	Powiększenie
+Lift	Uniesienie
+How the window you move to stands out each time you press Tab.	Jak wyróżnia się okno, do którego przechodzisz, przy każdym naciśnięciu Tab.
+Milliseconds the effects take.	Czas trwania efektów w milisekundach.
+Backdrop	Tło za oknami
+Behind the switcher	Za przełącznikiem
+Darken	Przyciemnienie
+Blur	Rozmycie
+Plain leaves your desktop as it is. Darken shades it. Blur blurs everything behind the windows while you choose.	Zwykły zostawia pulpit takim, jaki jest. Przyciemnienie go zacienia. Rozmycie rozmywa wszystko za oknami podczas wyboru.
+How soft the desktop gets behind the switcher.	Jak miękki staje się pulpit za przełącznikiem.
+Blur color	Kolor rozmycia
+See-through	Przezroczyste
+Theme color	Kolor motywu
+See-through only blurs. Theme color also washes the blur with your Colors choice (the theme, your custom background, grey, ...).	Przezroczyste tylko rozmywa. Kolor motywu dodatkowo pokrywa rozmycie wyborem z Kolorów (motyw, własne tło, szarość, ...).
+Color intensity	Intensywność koloru
+How strongly the color covers the blur.	Jak mocno kolor pokrywa rozmycie.
+Backdrop opacity	Krycie tła
+How much of the blur (or how much darkening) you see. Lower lets the sharp desktop show through.	Ile rozmycia (lub przyciemnienia) widać. Niżej prześwituje ostry pulpit.
+How wide this panel opens.	Jak szeroko otwiera się ten panel.
+How tall this panel opens.	Jak wysoko otwiera się ten panel.
+Where the bar button opens this panel. You can always pop it out or dock it back from the header.	Gdzie przycisk paska otwiera ten panel. Zawsze można go odłączyć lub zadokować z powrotem z nagłówka.
+What the button on the bar looks like.	Jak wygląda przycisk na pasku.
+Bar button text	Tekst przycisku paska
+Switch	Przełącz
+Tabs	Karty
+Used when text is shown.	Używane, gdy tekst jest widoczny.
+Window count	Liczba okien
+Show how many windows are open next to the bar button.	Pokazuje obok przycisku paska, ile okien jest otwartych.
+Open the switcher	Otwórz przełącznik
+What clicking the bar button with the middle mouse button does.	Co robi kliknięcie przycisku paska środkowym przyciskiem myszy.
+No windows here	Brak okien
+Looking for windows…	Szukanie okien…
+Written into ~/.config/niri/aequalyn/altscape.kdl, which niri reads last, so it wins over every other Alt + Tab. Off gives niri's own window switcher back. Shift goes backwards.	Zapisywane w ~/.config/niri/aequalyn/altscape.kdl, który niri czyta na końcu, więc wygrywa z każdym innym Alt + Tab. Wył. przywraca własny przełącznik niri. Shift przechodzi wstecz.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on niri every window shows its icon.	Na żywo utrzymuje każdy podgląd w ruchu, gdy przełącznik jest otwarty. Migawka robi jedno ujęcie. Tylko ikony to najlżejsza opcja. Obrazy okien wymagają Hyprlanda: w niri każde okno pokazuje swoją ikonę.
+All windows	Wszystkie okna
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you. labwc does not tell which workspace a window is on, so there every window counts as on this one.	Wszystkie obszary robocze pokazują każde otwarte okno. Inne obszary robocze pomijają ten, na którym jesteś, więc zawsze trafiasz gdzie indziej. Ten monitor trzyma się bieżącego ekranu. Ten obszar roboczy to tylko okna przed tobą. labwc nie podaje, na którym obszarze jest okno, więc tam każde liczy się jako będące na tym.
+Written into ~/.config/labwc/rc.xml in place of labwc's own Alt + Tab. Off gives that one back. Shift goes backwards.	Zapisywane w ~/.config/labwc/rc.xml zamiast własnego Alt + Tab labwc. Wył. przywraca tamten. Shift przechodzi wstecz.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on labwc every window shows its icon.	Na żywo utrzymuje każdy podgląd w ruchu, gdy przełącznik jest otwarty. Migawka robi jedno ujęcie. Tylko ikony to najlżejsza opcja. Obrazy okien wymagają Hyprlanda: w labwc każde okno pokazuje swoją ikonę.

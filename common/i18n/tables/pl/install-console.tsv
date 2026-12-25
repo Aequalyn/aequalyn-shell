@@ -1,0 +1,50 @@
+Already installed	Już zainstalowane
+Checking what is installed…	Sprawdzanie, co jest zainstalowane…
+Install chooser	Wybór instalacji
+Search all install options	Przeszukaj wszystkie opcje instalacji
+Nothing to install by that name	Nie ma nic do zainstalowania o tej nazwie
+Setting up	Konfigurowanie
+Service	Usługa
+Editor	Edytor
+Chromium sign-in	Logowanie w Chromium
+Xbox Controllers	Kontrolery Xbox
+Only one screen is connected	Podłączony jest tylko jeden ekran
+Every screen shows the console	Każdy ekran pokazuje konsolę
+Each screen shows its own again	Każdy ekran znów pokazuje swoją zawartość
+Only one screen is connected: the apps show where the games do	Podłączony jest tylko jeden ekran: aplikacje pojawiają się tam, gdzie gry
+The apps show on the games' screen again	Aplikacje znów pojawiają się na ekranie gier
+The apps go to another screen once every screen stops showing the console	Aplikacje przejdą na inny ekran, gdy konsola przestanie być na wszystkich
+The apps show on the other screen, the games on this one	Aplikacje pojawiają się na drugim ekranie, gry na tym
+Thirty apps are there: take one away first (X on it)	Jest już trzydzieści aplikacji: najpierw usuń jedną (X na niej)
+The colours of everything	Kolory wszystkiego
+The picture behind the console	Obraz za konsolą
+Controllers, headsets, speakers	Kontrolery, zestawy słuchawkowe, głośniki
+Output, input, volume	Wyjście, wejście, głośność
+Resolution, refresh rate, scale	Rozdzielczość, odświeżanie, skala
+Games, apps, themes	Gry, aplikacje, motywy
+Every other setting	Wszystkie inne ustawienia
+Commands, scripts, anything a terminal is for	Polecenia, skrypty, wszystko, do czego służy terminal
+To type without a keyboard (Y on the controller)	Do pisania bez klawiatury (Y na kontrolerze)
+Back to the login screen, to pick the desktop	Powrót do ekranu logowania, aby wybrać pulpit
+The terminal is open	Terminal jest otwarty
+Five games are running: close one first (Playing, then X)	Działa pięć gier: najpierw zamknij jedną (Odtwarzanie, potem X)
+Steam Big Picture has the controller: close it to use the console with it	Steam Big Picture zajmuje kontroler: zamknij go, aby używać nim konsoli
+No launchers yet. Launchers like Sober (Roblox), Minecraft's, Lutris and Heroic show here: install one from the Store (Settings, then Store).	Nie ma jeszcze programów uruchamiających. Pojawiają się tu takie jak Sober (Roblox), launcher Minecrafta, Lutris i Heroic: zainstaluj jeden ze Sklepu (Ustawienia, potem Sklep).
+No games yet. The games of Steam, Lutris, Heroic and Prism Launcher, Minecraft's instances, and every app filed as a game show here: install one, or games from the Store (Settings, then Store). Launchers have their own tab.	Nie ma jeszcze gier. Pojawiają się tu gry ze Steama, Lutrisa, Heroica i Prism Launchera, instancje Minecrafta i każda aplikacja oznaczona jako gra: zainstaluj jedną albo gry ze Sklepu (Ustawienia, potem Sklep). Programy uruchamiające mają własną kartę.
+Start a game from Games or Launchers: it plays here	Uruchom grę z sekcji Gry lub Programy uruchamiające: działa tutaj
+The first screen	Pierwszy ekran
+Off: A turns it on	Wył.: A go włącza
+Off: the apps show where the games do	Wył.: aplikacje pojawiają się tam, gdzie gry
+Back to the game	Wróć do gry
+Console	Konsola
+Keyboard	Klawiatura
+Closing the game	Zamykanie gry
+%1  show it      %2  close it	%1  pokaż      %2  zamknij
+Log out? %1 again within a few seconds to log out	Wylogować? %1 ponownie w ciągu kilku sekund, aby się wylogować
+Restart? %1 again within a few seconds to restart	Uruchomić ponownie? %1 ponownie w ciągu kilku sekund, aby uruchomić
+Shut down? %1 again within a few seconds to shut down	Wyłączyć? %1 ponownie w ciągu kilku sekund, aby wyłączyć
+Shift	Shift
+space	spacja
+Five apps are open: close one first (Playing, then X on it)	Otwartych jest pięć aplikacji: najpierw zamknij jedną (Odtwarzanie, potem X na niej)
+%1 did not start	Nie udało się uruchomić %1
+The game did not start	Gra się nie uruchomiła

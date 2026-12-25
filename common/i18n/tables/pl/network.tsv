@@ -1,0 +1,45 @@
+Your school's setup file (optional): the .eap-config from cat.eduroam.org fills in the rest	Plik konfiguracyjny twojej uczelni (opcjonalnie): .eap-config z cat.eduroam.org uzupełnia resztę
+How to check that the network is the real one	Jak sprawdzić, czy sieć jest prawdziwa
+System certificates	Certyfikaty systemowe
+A certificate file	Plik certyfikatu
+Don't check	Nie sprawdzaj
+Not safe: someone who copies this network's name can read your password. Only for a network that gives out no certificate.	Niebezpieczne: ktoś, kto skopiuje nazwę tej sieci, może odczytać twoje hasło. Tylko dla sieci, która nie udostępnia certyfikatu.
+CA certificate file, e.g. ~/Downloads/ca.pem	Plik certyfikatu CA, np. ~/Downloads/ca.pem
+Allow old encryption (TLS 1.0 and 1.1), for a sign-in server that has nothing newer	Zezwól na stare szyfrowanie (TLS 1.0 i 1.1), dla serwera logowania, który nie ma nic nowszego
+Account	Konto
+the network refused the sign-in: check the username (often with @your-school) and the password	sieć odrzuciła logowanie: sprawdź nazwę użytkownika (często z @twoja-uczelnia) i hasło
+the network refused the sign-in: check the username (often with @your-school) and the password, and the certificate settings	sieć odrzuciła logowanie: sprawdź nazwę użytkownika (często z @twoja-uczelnia), hasło i ustawienia certyfikatu
+the sign-in failed: check the method and the certificate settings	logowanie nie powiodło się: sprawdź metodę i ustawienia certyfikatu
+these settings were not accepted: check the method and the certificates	te ustawienia nie zostały przyjęte: sprawdź metodę i certyfikaty
+the network did not answer the sign-in in time	sieć nie odpowiedziała na logowanie na czas
+the network is out of reach	sieć jest poza zasięgiem
+signed in, but the network gave no address	zalogowano, ale sieć nie przydzieliła adresu
+this is not an eduroam setup file	to nie jest plik konfiguracyjny eduroam
+the setup file has no sign-in method this desktop supports	plik konfiguracyjny nie zawiera metody logowania obsługiwanej przez ten pulpit
+Speed test	Test szybkości
+Test again	Testuj ponownie
+Finding the nearest server…	Szukanie najbliższego serwera…
+The test did not finish. Check your connection and try again.	Test się nie zakończył. Sprawdź połączenie i spróbuj ponownie.
+Turn a VPN on or off	Włącz lub wyłącz VPN
+Add a VPN	Dodaj VPN
+Forget a VPN	Zapomnij VPN
+On: %1. Your traffic goes through it.	Wł.: %1. Twój ruch przez nią przechodzi.
+Off: you are on the network directly.	Wył.: łączysz się bezpośrednio z siecią.
+Send your traffic through a provider, your work or your home.	Kieruj swój ruch przez dostawcę, pracę lub dom.
+Add from a file	Dodaj z pliku
+Add this VPN	Dodaj ten VPN
+Its name	Jego nazwa
+The file also asks for commands to run or settings of its own tool (%1). They are left out.	Plik prosi też o uruchomienie poleceń lub ustawienia własnego narzędzia (%1). Zostaną pominięte.
+This is an OpenVPN file, which needs one small package first. Install it, then add the VPN.	To plik OpenVPN, który najpierw wymaga jednego małego pakietu. Zainstaluj go, a potem dodaj VPN.
+Install OpenVPN support	Zainstaluj obsługę OpenVPN
+Your VPNs	Twoje VPN-y
+Really forget it?	Na pewno zapomnieć?
+The switch turns a WireGuard VPN on by itself whenever you are online.	Przełącznik sam włącza VPN WireGuard, gdy tylko jesteś online.
+How to get one	Jak go zdobyć
+On your provider's site, look for a WireGuard or OpenVPN configuration and download the file for Linux (.conf or .ovpn). A home router or your work can give you the same kind of file. Then press “Add from a file”.	Na stronie dostawcy znajdź konfigurację WireGuard lub OpenVPN i pobierz plik dla Linuksa (.conf lub .ovpn). Taki sam plik może dać domowy router lub praca. Potem naciśnij „Dodaj z pliku”.
+Choose your VPN's file	Wybierz plik swojego VPN
+%1 was added. Turn it on when you want it.	Dodano %1. Włącz, kiedy chcesz.
+That did not work: %1	Nie udało się: %1
+connect to the internet first	najpierw połącz się z internetem
+that is not a WireGuard or OpenVPN file	to nie jest plik WireGuard ani OpenVPN
+that file can't be read	nie można odczytać tego pliku

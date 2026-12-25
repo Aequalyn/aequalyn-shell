@@ -1,0 +1,48 @@
+Firmware	Laiteohjelmisto
+The software inside the computer and its devices, signed by their makers. It is looked for only when you ask, and never installed by itself.	Tietokoneen ja sen laitteiden sisäinen ohjelmisto, valmistajiensa allekirjoittama. Sitä etsitään vain pyynnöstäsi, eikä se koskaan asennu itsestään.
+Firmware updates	Laiteohjelmistopäivitykset
+This adds fwupd, the program that knows how to install them.	Tämä lisää fwupd-ohjelman, joka osaa asentaa ne.
+Set up	Ota käyttöön
+Looking for firmware…	Etsitään laiteohjelmistoja…
+There is newer firmware	Uudempi laiteohjelmisto on saatavilla
+Something waits for you	Jokin odottaa sinua
+No newer firmware	Ei uudempaa laiteohjelmistoa
+Sees what can be updated on this computer.	Katsoo, mitä tässä tietokoneessa voi päivittää.
+Leave the computer on, plugged in, and the device connected.	Pidä tietokone päällä ja virtalähteessä ja laite kytkettynä.
+%1 was not updated: %2	%1 ei päivittynyt: %2
+%1 has its new firmware.	%1 sai uuden laiteohjelmiston.
+Turn the computer off and on again to finish.	Viimeistele sammuttamalla tietokone ja käynnistämällä se uudelleen.
+Restart the computer to finish. It can take a few minutes, with a black screen: leave it on and plugged in.	Viimeistele käynnistämällä tietokone uudelleen. Se voi kestää muutaman minuutin mustalla näytöllä: pidä se päällä ja virtalähteessä.
+important	tärkeä
+See more	Näytä lisää
+Not now	Ei nyt
+The last update did not work: %1	Edellinen päivitys ei onnistunut: %1
+Save your work and plug in the charger. Do not turn the computer off or unplug the device while it installs: that can break it.	Tallenna työsi ja kytke laturi. Älä sammuta tietokonetta tai irrota laitetta asennuksen aikana: se voi rikkoa sen.
+It takes about %1 minutes.	Kestää noin %1 minuuttia.
+The device may stop working until it is done.	Laite ei ehkä toimi ennen kuin päivitys on valmis.
+It finishes when you turn the computer off and on again.	Se valmistuu, kun sammutat tietokoneen ja käynnistät sen uudelleen.
+It finishes when you restart the computer.	Se valmistuu, kun käynnistät tietokoneen uudelleen.
+A disk of this computer is encrypted (BitLocker, or one the computer unlocks by itself). It may ask for its recovery key after this update: have the key at hand first.	Tämän tietokoneen levy on salattu (BitLocker tai levy, jonka tietokone avaa itse). Se voi pyytää palautusavainta päivityksen jälkeen: pidä avain käsillä ensin.
+It was not allowed	Sitä ei sallittu
+Its signature is not right, so it was not installed	Allekirjoitus ei täsmää, joten sitä ei asennettu
+Plug in the charger first	Kytke ensin laturi
+The battery is too low	Akussa on liian vähän virtaa
+Its own battery is too low	Laitteen omassa akussa on liian vähän virtaa
+The device is busy	Laite on varattu
+The internet can't be reached	Internetiin ei saada yhteyttä
+Restart the computer to finish its last update	Viimeistele edellinen päivitys käynnistämällä tietokone uudelleen
+Open the lid first	Avaa ensin kansi
+Its maker does not allow it here	Valmistaja ei salli sitä tässä
+It is in use	Se on käytössä
+Connect a screen first	Kytke ensin näyttö
+It is being updated	Sitä päivitetään
+Updates are locked in the computer's own setup (BIOS)	Päivitykset on lukittu tietokoneen omissa asetuksissa (BIOS)
+It can't be updated right now	Sitä ei voi päivittää juuri nyt
+fwupd does not answer	fwupd ei vastaa
+fwupd is not installed	fwupd ei ole asennettu
+Another firmware update is being installed	Toista laiteohjelmistopäivitystä asennetaan
+That update is not offered any more, check again	Päivitystä ei enää tarjota, tarkista uudelleen
+The computer can't be kept awake, so nothing was installed	Tietokonetta ei voi pitää hereillä, joten mitään ei asennettu
+It is not known how it ended, check again	Ei tiedetä, miten siinä kävi, tarkista uudelleen
+The list of firmware (LVFS) is turned off on this computer	Laiteohjelmistoluettelo (LVFS) on pois päältä tässä tietokoneessa
+Nothing newer for %1	Ei uudempaa kohteelle %1

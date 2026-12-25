@@ -1,0 +1,86 @@
+Printers	Drucker
+Printing is off.	Drucken ist aus.
+Apps print on %1.	Apps drucken auf %1.
+Add your printer, then print from any app.	Füg deinen Drucker hinzu und druck dann aus jeder App.
+Look for printers	Drucker suchen
+Looking for printers…	Suche Drucker…
+Printing	Drucken
+Printing…	Drucke…
+Getting it ready. The first time this can take a few minutes.	Wird vorbereitet. Beim ersten Mal kann das ein paar Minuten dauern.
+Turning it on installs what printing needs.	Beim Einschalten wird installiert, was zum Drucken nötig ist.
+It starts by itself when you print something.	Startet von selbst, wenn du etwas druckst.
+Your printers	Deine Drucker
+Every app's print window has them too.	Auch das Druckfenster jeder App kennt sie.
+Used by default	Wird standardmäßig benutzt
+Use by default	Standardmäßig benutzen
+Print a test page	Testseite drucken
+Really remove it?	Wirklich entfernen?
+Paper, sides and colours	Papier, Seiten und Farben
+Both sides	Beidseitig
+Both sides, flipped up	Beidseitig, nach oben gewendet
+One side	Einseitig
+Black and white	Schwarzweiß
+Fast grey	Schnelles Grau
+Draft	Entwurf
+DL envelope	DL-Umschlag
+C5 envelope	C5-Umschlag
+US envelope	US-Umschlag
+Ink or toner	Tinte oder Toner
+Go on printing	Weiter drucken
+Pause it	Anhalten
+Waiting to be printed	Warten auf den Druck
+A document	Ein Dokument
+%1 needs a driver	%1 braucht einen Treiber
+It is an older printer. Install one of these, then try again.	Das ist ein älterer Drucker. Installiere einen von diesen und versuch es dann noch einmal.
+Or try a general one, which many printers understand:	Oder versuch einen allgemeinen, den viele Drucker verstehen:
+Use this one	Diesen benutzen
+Printers around you	Drucker in deiner Nähe
+On your network and on USB.	In deinem Netzwerk und per USB.
+No new printer answered. Check that it is on and on the same network as this computer, or on its USB cable.	Kein neuer Drucker hat geantwortet. Prüfe, ob er an und im selben Netzwerk wie dieser Computer ist oder an seinem USB-Kabel hängt.
+The firewall keeps printers on the network from being found. Let “Printers and screens on your network” in on the Firewall page.	Die Firewall verhindert, dass Drucker im Netzwerk gefunden werden. Lass „Drucker und Bildschirme in deinem Netzwerk“ auf der Seite Firewall herein.
+Open Firewall	Firewall öffnen
+On this computer	An diesem Computer
+On the network	Im Netzwerk
+Adding…	Wird hinzugefügt…
+Add by address	Per Adresse hinzufügen
+For one that is not found: its number on the network, often on the printer's own screen.	Für einen, der nicht gefunden wird: seine Nummer im Netzwerk, oft auf dem eigenen Bildschirm des Druckers.
+Its name (optional)	Sein Name (optional)
+%1 is ready to print.	%1 ist druckbereit.
+A test page is on its way to %1.	Eine Testseite ist unterwegs zu %1.
+Print	Drucken
+Printing “%1”…	Drucke „%1“…
+Printing %1 files…	Drucke %1 Dateien…
+“%1” is on its way to %2	„%1“ ist unterwegs zu %2
+%1 files are on their way to %2	%1 Dateien sind unterwegs zu %2
+Add a printer	Einen Drucker hinzufügen
+Turn printing on or off	Drucken ein- oder ausschalten
+Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.	Installiert, was zum Drucken fehlt (CUPS, Avahi), und schaltet es dann ein oder aus, wie auf der Seite Drucker vorgemerkt.
+The paper is jammed	Papierstau
+Out of paper	Kein Papier mehr
+A cover is open	Eine Klappe ist offen
+Out of ink or toner	Tinte oder Toner ist leer
+It can't be reached: is it on?	Nicht erreichbar: ist er an?
+Reaching the printer…	Verbinde mit dem Drucker…
+Ink or toner is low	Tinte oder Toner geht zur Neige
+Paper is low	Das Papier geht zur Neige
+Its driver does not work here	Sein Treiber funktioniert hier nicht
+Its driver is not complete	Sein Treiber ist nicht vollständig
+Only an administrator of this computer can change its printers.	Nur jemand mit Administratorrechten kann die Drucker dieses Computers ändern.
+The printer did not answer. Is it on, and on the same network?	Der Drucker hat nicht geantwortet. Ist er an und im selben Netzwerk?
+The printer could not be added.	Der Drucker konnte nicht hinzugefügt werden.
+That is not a printer's address.	Das ist keine Adresse eines Druckers.
+There is no printer yet.	Es gibt noch keinen Drucker.
+There is no such printer.	Diesen Drucker gibt es nicht.
+The file can't be read.	Die Datei lässt sich nicht lesen.
+This kind of file can't be printed as it is. Open it in its app and print from there.	Diese Art Datei lässt sich nicht direkt drucken. Öffne sie in ihrer App und druck von dort.
+LibreOffice is needed to print this kind of file.	Um diese Art Datei zu drucken, ist LibreOffice nötig.
+It could not be printed.	Es konnte nicht gedruckt werden.
+The print system could not be installed. Update the computer first (Control Center, Updates), then try again.	Das Drucksystem konnte nicht installiert werden. Aktualisiere zuerst den Computer (Kontrollzentrum, Updates) und versuch es dann noch einmal.
+Printing could not be turned on.	Drucken konnte nicht eingeschaltet werden.
+Printing could not be turned off.	Drucken konnte nicht ausgeschaltet werden.
+Waiting	Wartet
+Stopped	Gestoppt
+Quality	Qualität
+Best	Beste
+it did not work	es hat nicht geklappt
+The printer has no such choice.	Der Drucker hat keine solche Auswahl.

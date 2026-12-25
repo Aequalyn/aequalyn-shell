@@ -1,0 +1,50 @@
+Already installed	Jo asennettu
+Checking what is installed…	Tarkistetaan, mitä on asennettu…
+Install chooser	Asennusvalitsin
+Search all install options	Hae kaikista asennusvaihtoehdoista
+Nothing to install by that name	Ei asennettavaa sillä nimellä
+Setting up	Otetaan käyttöön
+Service	Palvelu
+Editor	Editori
+Chromium sign-in	Chromium-kirjautuminen
+Xbox Controllers	Xbox-ohjaimet
+Only one screen is connected	Vain yksi näyttö on kytketty
+Every screen shows the console	Jokainen näyttö näyttää konsolin
+Each screen shows its own again	Jokainen näyttö näyttää taas omansa
+Only one screen is connected: the apps show where the games do	Vain yksi näyttö on kytketty: sovellukset näkyvät samassa paikassa kuin pelit
+The apps show on the games' screen again	Sovellukset näkyvät taas pelien näytöllä
+The apps go to another screen once every screen stops showing the console	Sovellukset siirtyvät toiselle näytölle, kun kaikki näytöt eivät enää näytä konsolia
+The apps show on the other screen, the games on this one	Sovellukset näkyvät toisella näytöllä, pelit tällä
+Thirty apps are there: take one away first (X on it)	Siellä on jo kolmekymmentä sovellusta: poista ensin yksi (X sen kohdalla)
+The colours of everything	Kaiken värit
+The picture behind the console	Kuva konsolin takana
+Controllers, headsets, speakers	Ohjaimet, kuulokkeet, kaiuttimet
+Output, input, volume	Ulostulo, sisääntulo, äänenvoimakkuus
+Resolution, refresh rate, scale	Tarkkuus, virkistystaajuus, skaalaus
+Games, apps, themes	Pelit, sovellukset, teemat
+Every other setting	Kaikki muut asetukset
+Commands, scripts, anything a terminal is for	Komennot, skriptit, kaikki mihin pääte on tarkoitettu
+To type without a keyboard (Y on the controller)	Kirjoittamiseen ilman näppäimistöä (ohjaimen Y)
+Back to the login screen, to pick the desktop	Takaisin kirjautumisnäyttöön valitsemaan työpöytä
+The terminal is open	Pääte on auki
+Five games are running: close one first (Playing, then X)	Viisi peliä on käynnissä: sulje ensin yksi (Soi, sitten X)
+Steam Big Picture has the controller: close it to use the console with it	Steam Big Picture käyttää ohjainta: sulje se, niin voit ohjata sillä konsolia
+No launchers yet. Launchers like Sober (Roblox), Minecraft's, Lutris and Heroic show here: install one from the Store (Settings, then Store).	Ei vielä käynnistimiä. Tässä näkyvät käynnistimet kuten Sober (Roblox), Minecraftin oma, Lutris ja Heroic: asenna jokin Kaupasta (Asetukset, sitten Kauppa).
+No games yet. The games of Steam, Lutris, Heroic and Prism Launcher, Minecraft's instances, and every app filed as a game show here: install one, or games from the Store (Settings, then Store). Launchers have their own tab.	Ei vielä pelejä. Tässä näkyvät Steamin, Lutrisin, Heroicin ja Prism Launcherin pelit, Minecraftin instanssit ja kaikki peleiksi luokitellut sovellukset: asenna jokin niistä tai pelejä Kaupasta (Asetukset, sitten Kauppa). Käynnistimillä on oma välilehtensä.
+Start a game from Games or Launchers: it plays here	Käynnistä peli kohdasta Pelit tai Käynnistimet: se näkyy täällä
+The first screen	Ensimmäinen näyttö
+Off: A turns it on	Pois: A kytkee sen päälle
+Off: the apps show where the games do	Pois: sovellukset näkyvät samassa paikassa kuin pelit
+Back to the game	Takaisin peliin
+Console	Konsoli
+Keyboard	Näppäimistö
+Closing the game	Suljetaan peli
+%1  show it      %2  close it	%1  näytä      %2  sulje
+Log out? %1 again within a few seconds to log out	Kirjaudutaanko ulos? %1 uudelleen muutaman sekunnin sisällä
+Restart? %1 again within a few seconds to restart	Käynnistetäänkö uudelleen? %1 uudelleen muutaman sekunnin sisällä
+Shut down? %1 again within a few seconds to shut down	Sammutetaanko? %1 uudelleen muutaman sekunnin sisällä
+Shift	Shift
+space	väli
+Five apps are open: close one first (Playing, then X on it)	Viisi sovellusta on auki: sulje ensin yksi (Soi, sitten X sen kohdalla)
+%1 did not start	%1 ei käynnistynyt
+The game did not start	Peli ei käynnistynyt

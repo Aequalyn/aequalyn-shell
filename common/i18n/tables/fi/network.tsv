@@ -1,0 +1,45 @@
+Your school's setup file (optional): the .eap-config from cat.eduroam.org fills in the rest	Koulusi asetustiedosto (valinnainen): cat.eduroam.orgin .eap-config täyttää loput
+How to check that the network is the real one	Miten varmistetaan, että verkko on aito
+System certificates	Järjestelmän varmenteet
+A certificate file	Varmennetiedosto
+Don't check	Älä tarkista
+Not safe: someone who copies this network's name can read your password. Only for a network that gives out no certificate.	Ei turvallista: joku, joka kopioi tämän verkon nimen, voi lukea salasanasi. Vain verkolle, joka ei anna varmennetta.
+CA certificate file, e.g. ~/Downloads/ca.pem	CA-varmennetiedosto, esim. ~/Downloads/ca.pem
+Allow old encryption (TLS 1.0 and 1.1), for a sign-in server that has nothing newer	Salli vanha salaus (TLS 1.0 ja 1.1) kirjautumispalvelimelle, jolla ei ole uudempaa
+Account	Tili
+the network refused the sign-in: check the username (often with @your-school) and the password	verkko hylkäsi kirjautumisen: tarkista käyttäjätunnus (usein muotoa @koulusi) ja salasana
+the network refused the sign-in: check the username (often with @your-school) and the password, and the certificate settings	verkko hylkäsi kirjautumisen: tarkista käyttäjätunnus (usein muotoa @koulusi), salasana ja varmenneasetukset
+the sign-in failed: check the method and the certificate settings	kirjautuminen epäonnistui: tarkista menetelmä ja varmenneasetukset
+these settings were not accepted: check the method and the certificates	näitä asetuksia ei hyväksytty: tarkista menetelmä ja varmenteet
+the network did not answer the sign-in in time	verkko ei vastannut kirjautumiseen ajoissa
+the network is out of reach	verkko on kantaman ulkopuolella
+signed in, but the network gave no address	kirjautuminen onnistui, mutta verkko ei antanut osoitetta
+this is not an eduroam setup file	tämä ei ole eduroam-asetustiedosto
+the setup file has no sign-in method this desktop supports	asetustiedostossa ei ole kirjautumistapaa, jota tämä työpöytä tukee
+Speed test	Nopeustesti
+Test again	Testaa uudelleen
+Finding the nearest server…	Etsitään lähintä palvelinta…
+The test did not finish. Check your connection and try again.	Testi ei valmistunut. Tarkista yhteytesi ja yritä uudelleen.
+Turn a VPN on or off	Kytke VPN päälle tai pois
+Add a VPN	Lisää VPN
+Forget a VPN	Unohda VPN
+On: %1. Your traffic goes through it.	Päällä: %1. Liikenteesi kulkee sen kautta.
+Off: you are on the network directly.	Pois: olet suoraan verkossa.
+Send your traffic through a provider, your work or your home.	Lähetä liikenteesi palveluntarjoajan, työpaikan tai kotisi kautta.
+Add from a file	Lisää tiedostosta
+Add this VPN	Lisää tämä VPN
+Its name	Sen nimi
+The file also asks for commands to run or settings of its own tool (%1). They are left out.	Tiedosto pyytää myös suorittamaan komentoja tai oman työkalunsa asetuksia (%1). Ne jätetään pois.
+This is an OpenVPN file, which needs one small package first. Install it, then add the VPN.	Tämä on OpenVPN-tiedosto, joka tarvitsee ensin yhden pienen paketin. Asenna se ja lisää sitten VPN.
+Install OpenVPN support	Asenna OpenVPN-tuki
+Your VPNs	VPN:si
+Really forget it?	Unohdetaanko varmasti?
+The switch turns a WireGuard VPN on by itself whenever you are online.	Kytkin avaa WireGuard-VPN:n itsestään aina, kun olet verkossa.
+How to get one	Mistä sellaisen saa
+On your provider's site, look for a WireGuard or OpenVPN configuration and download the file for Linux (.conf or .ovpn). A home router or your work can give you the same kind of file. Then press “Add from a file”.	Etsi palveluntarjoajasi sivuilta WireGuard- tai OpenVPN-määritys ja lataa Linux-tiedosto (.conf tai .ovpn). Kotireititin tai työpaikkasi voi antaa samanlaisen tiedoston. Paina sitten ”Lisää tiedostosta”.
+Choose your VPN's file	Valitse VPN:si tiedosto
+%1 was added. Turn it on when you want it.	%1 lisättiin. Kytke se päälle, kun haluat.
+That did not work: %1	Se ei onnistunut: %1
+connect to the internet first	yhdistä ensin internetiin
+that is not a WireGuard or OpenVPN file	se ei ole WireGuard- tai OpenVPN-tiedosto
+that file can't be read	tiedostoa ei voi lukea

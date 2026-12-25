@@ -1,0 +1,86 @@
+Printers	Skrivere
+Printing is off.	Utskrift er av.
+Apps print on %1.	Apper skriver ut på %1.
+Add your printer, then print from any app.	Legg til skriveren din, og skriv så ut fra hvilken som helst app.
+Look for printers	Se etter skrivere
+Looking for printers…	Ser etter skrivere…
+Printing	Utskrift
+Printing…	Skriver ut…
+Getting it ready. The first time this can take a few minutes.	Gjør det klart. Første gang kan det ta noen minutter.
+Turning it on installs what printing needs.	Når du slår det på, installeres det utskrift trenger.
+It starts by itself when you print something.	Det starter av seg selv når du skriver ut noe.
+Your printers	Skriverne dine
+Every app's print window has them too.	De finnes også i utskriftsvinduet i alle apper.
+Used by default	Brukes som standard
+Use by default	Bruk som standard
+Print a test page	Skriv ut en testside
+Really remove it?	Virkelig fjerne den?
+Paper, sides and colours	Papir, sider og farger
+Both sides	Begge sider
+Both sides, flipped up	Begge sider, vendt oppover
+One side	Én side
+Black and white	Svart-hvitt
+Fast grey	Rask grå
+Draft	Utkast
+DL envelope	DL-konvolutt
+C5 envelope	C5-konvolutt
+US envelope	US-konvolutt
+Ink or toner	Blekk eller toner
+Go on printing	Fortsett utskriften
+Pause it	Sett på pause
+Waiting to be printed	Venter på utskrift
+A document	Et dokument
+%1 needs a driver	%1 trenger en driver
+It is an older printer. Install one of these, then try again.	Det er en eldre skriver. Installer en av disse, og prøv igjen.
+Or try a general one, which many printers understand:	Eller prøv en generell, som mange skrivere forstår:
+Use this one	Bruk denne
+Printers around you	Skrivere rundt deg
+On your network and on USB.	På nettverket ditt og på USB.
+No new printer answered. Check that it is on and on the same network as this computer, or on its USB cable.	Ingen ny skriver svarte. Sjekk at den er på og på samme nettverk som denne maskinen, eller tilkoblet med USB-kabel.
+The firewall keeps printers on the network from being found. Let “Printers and screens on your network” in on the Firewall page.	Brannmuren hindrer at skrivere på nettverket blir funnet. Slipp inn «Skrivere og skjermer på nettverket ditt» på siden Brannmur.
+Open Firewall	Åpne Brannmur
+On this computer	På denne maskinen
+On the network	På nettverket
+Adding…	Legger til…
+Add by address	Legg til med adresse
+For one that is not found: its number on the network, often on the printer's own screen.	For en som ikke blir funnet: nummeret på nettverket, ofte på skriverens egen skjerm.
+Its name (optional)	Navnet på den (valgfritt)
+%1 is ready to print.	%1 er klar til å skrive ut.
+A test page is on its way to %1.	En testside er på vei til %1.
+Print	Skriv ut
+Printing “%1”…	Skriver ut «%1»…
+Printing %1 files…	Skriver ut %1 filer…
+“%1” is on its way to %2	«%1» er på vei til %2
+%1 files are on their way to %2	%1 filer er på vei til %2
+Add a printer	Legg til en skriver
+Turn printing on or off	Slå utskrift av eller på
+Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.	Installerer det som mangler for utskrift (CUPS, Avahi), og slår det så av eller på, som valgt på siden Skrivere.
+The paper is jammed	Papiret har kjørt seg fast
+Out of paper	Tomt for papir
+A cover is open	Et deksel er åpent
+Out of ink or toner	Tomt for blekk eller toner
+It can't be reached: is it on?	Får ikke kontakt med den: er den på?
+Reaching the printer…	Kontakter skriveren…
+Ink or toner is low	Lite blekk eller toner igjen
+Paper is low	Lite papir igjen
+Its driver does not work here	Driveren virker ikke her
+Its driver is not complete	Driveren er ikke fullstendig
+Only an administrator of this computer can change its printers.	Bare en administrator på denne maskinen kan endre skriverne.
+The printer did not answer. Is it on, and on the same network?	Skriveren svarte ikke. Er den på, og på samme nettverk?
+The printer could not be added.	Kunne ikke legge til skriveren.
+That is not a printer's address.	Det er ikke adressen til en skriver.
+There is no printer yet.	Det finnes ingen skriver ennå.
+There is no such printer.	Det finnes ingen slik skriver.
+The file can't be read.	Filen kan ikke leses.
+This kind of file can't be printed as it is. Open it in its app and print from there.	Denne typen fil kan ikke skrives ut som den er. Åpne den i appen sin og skriv ut derfra.
+LibreOffice is needed to print this kind of file.	LibreOffice trengs for å skrive ut denne typen fil.
+It could not be printed.	Kunne ikke skrive ut.
+The print system could not be installed. Update the computer first (Control Center, Updates), then try again.	Kunne ikke installere utskriftssystemet. Oppdater maskinen først (Kontrollsenter, Oppdateringer), og prøv igjen.
+Printing could not be turned on.	Kunne ikke slå på utskrift.
+Printing could not be turned off.	Kunne ikke slå av utskrift.
+Waiting	Venter
+Stopped	Stoppet
+Quality	Kvalitet
+Best	Best
+it did not work	det virket ikke
+The printer has no such choice.	Skriveren har ikke noe slikt valg.

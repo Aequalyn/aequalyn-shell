@@ -1,0 +1,107 @@
+Window switcher: next window	Fensterwechsler: nächstes Fenster
+Window switcher: previous window	Fensterwechsler: vorheriges Fenster
+Window switcher: switch on modifier release	Fensterwechsler: beim Loslassen der Taste wechseln
+Scratchpad	Ablagefläche
+Windows in rows, a block per workspace.	Fenster in Reihen, ein Block pro Arbeitsbereich.
+Strip	Streifen
+One row of windows across the screen, split by workspace.	Eine Reihe Fenster quer über den Bildschirm, nach Arbeitsbereich geteilt.
+The selected window up front, the others turning away.	Das gewählte Fenster vorn, die anderen drehen sich weg.
+Windows around a circle, the selection at the top.	Fenster im Kreis, die Auswahl oben.
+A column of small previews, the selection big beside it.	Eine Spalte kleiner Vorschauen, die Auswahl groß daneben.
+Overview	Übersicht
+Every workspace as a little screen, windows where they really are.	Jeder Arbeitsbereich als kleiner Bildschirm, die Fenster dort, wo sie wirklich sind.
+A deck of windows; the next ones wait behind the selection.	Ein Stapel Fenster; die nächsten warten hinter der Auswahl.
+Small previews along the bottom, growing around the selection.	Kleine Vorschauen unten, die um die Auswahl herum wachsen.
+Every window the same size, close together in one panel, the title underneath. Like Windows and macOS.	Jedes Fenster gleich groß, eng beieinander in einem Panel, der Titel darunter. Wie unter Windows und macOS.
+Every window at its own shape, as big as fits, in rows that fill the screen.	Jedes Fenster in seiner eigenen Form, so groß wie möglich, in Reihen, die den Bildschirm füllen.
+Columns	Spalten
+A column per workspace, its windows stacked under its name.	Eine Spalte pro Arbeitsbereich, seine Fenster unter seinem Namen gestapelt.
+Fan	Fächer
+The windows spread like a hand of cards, the selected one pulled up.	Die Fenster aufgefächert wie ein Kartenblatt, das gewählte herausgezogen.
+Switcher	Fensterwechsler
+Show windows from	Fenster zeigen von
+All workspaces	Alle Arbeitsbereiche
+Other workspaces	Andere Arbeitsbereiche
+This monitor	Dieser Bildschirm
+This workspace	Dieser Arbeitsbereich
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you.	Alle Arbeitsbereiche listet jedes offene Fenster. Andere Arbeitsbereiche lässt den aus, auf dem du bist, sodass du immer woanders landest. Dieser Bildschirm bleibt bei dem, auf dem du bist. Dieser Arbeitsbereich zeigt nur die Fenster vor dir.
+By workspace	Nach Arbeitsbereich
+Most recent first	Zuletzt benutzt zuerst
+By workspace groups windows under their workspace. Most recent first is the classic order, last used on top.	Nach Arbeitsbereich gruppiert Fenster unter ihrem Arbeitsbereich. Zuletzt benutzt zuerst ist die klassische Reihenfolge, das letzte oben.
+Written at the end of ~/.config/hypr/hyprland.lua, so it wins over Aequalyn's own Alt + Tab. Off gives that one back. Shift goes backwards.	Steht am Ende von ~/.config/hypr/hyprland.lua und hat so Vorrang vor Aequalyns eigenem Alt + Tab. Aus gibt dieses zurück. Shift geht rückwärts.
+Switch on release	Beim Loslassen wechseln
+Let go of Alt (or Super) to jump to the selected window. Off keeps the switcher open until Enter or a click.	Lass Alt (oder Super) los, um zum gewählten Fenster zu springen. Aus lässt den Fensterwechsler offen bis Enter oder zu einem Klick.
+Scratchpads	Ablageflächen
+Include windows parked on special workspaces.	Auch Fenster zeigen, die auf besonderen Arbeitsbereichen geparkt sind.
+Empty workspaces	Leere Arbeitsbereiche
+Overview also draws workspaces that have no windows.	Übersicht zeichnet auch Arbeitsbereiche ohne Fenster.
+Previews	Vorschauen
+Window previews	Fenstervorschauen
+Live	Live
+Snapshot	Standbild
+Icons only	Nur Symbole
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest.	Live hält jede Vorschau in Bewegung, solange der Fensterwechsler offen ist. Standbild nimmt ein Bild auf. Nur Symbole braucht am wenigsten.
+Preview size	Größe der Vorschau
+How wide a window preview is, in pixels.	Wie breit eine Fenstervorschau ist, in Pixeln.
+Pixels between the previews. 0 packs them edge to edge.	Pixel zwischen den Vorschauen. 0 packt sie Kante an Kante.
+Same size for every window	Gleiche Größe für jedes Fenster
+Give every preview the same shape, with the window inside it, instead of each at its own shape. Compact always does.	Gibt jeder Vorschau dieselbe Form, mit dem Fenster darin, statt jeder ihre eigene. Kompakt macht das immer.
+App icons on the previews (and instead of them when a preview is not ready).	App-Symbole auf den Vorschauen (und an ihrer Stelle, wenn eine Vorschau noch nicht bereit ist).
+Window titles	Fenstertitel
+Write the window title under each window. Off shows only the windows.	Schreibt den Fenstertitel unter jedes Fenster. Aus zeigt nur die Fenster.
+Window title size	Größe der Fenstertitel
+The size of the window title under each preview (and of the selected title in Compact). It also follows Text size.	Die Größe des Fenstertitels unter jeder Vorschau (und des gewählten Titels in Kompakt). Sie folgt auch der Textgröße.
+Attention	Aufmerksamkeit
+How a window that asks for attention stands out.	Wie ein Fenster auffällt, das um Aufmerksamkeit bittet.
+Follow theme matches your theme live. Custom lets you choose the background, text and accent. Monochrome removes every hue. By category gives every app its own color.	Theme folgen passt sich deinem Theme live an. Eigene lässt dich Hintergrund, Text und Akzent wählen. Einfarbig nimmt jeden Farbton heraus. Nach Kategorie gibt jeder App ihre eigene Farbe.
+Choose Background, Text or Accent, then pick a swatch or type a hex.	Wähle Hintergrund, Text oder Akzent, dann ein Farbfeld oder gib einen Hexwert ein.
+Card style	Stil der Karten
+The edge around each window: soft is a faint line, outline a clear one, flat none (the selection is always marked).	Der Rand um jedes Fenster: weich ist eine zarte Linie, Umriss eine deutliche, flach keine (die Auswahl ist immer markiert).
+Draw the edge of the panel in color instead of a plain neutral line: your window border's gradient, one of its colors, or the accent.	Zeichnet den Rand des Panels in Farbe statt als schlichte neutrale Linie: im Verlauf deines Fensterrahmens, in einer seiner Farben oder im Akzent.
+When your theme's window border is a gradient, the outline runs through all its colors, at the same angle.	Ist der Fensterrahmen deines Themes ein Verlauf, durchläuft der Umriss alle seine Farben im selben Winkel.
+The one color of the outline when it isn't a gradient. The border colors come from your theme's window border, and fall back to the accent when it has none.	Die eine Farbe des Umrisses, wenn er kein Verlauf ist. Die Rahmenfarben kommen vom Fensterrahmen deines Themes; hat es keinen, gilt der Akzent.
+How much of the accent color washes over the background. 0 keeps it plain.	Wie viel Akzentfarbe über dem Hintergrund liegt. 0 lässt ihn schlicht.
+Background of this panel. Window previews stay solid.	Hintergrund dieses Panels. Fenstervorschauen bleiben deckend.
+Opening effect	Effekt beim Öffnen
+How the switcher appears.	Wie der Fensterwechsler erscheint.
+Closing effect	Effekt beim Schließen
+How the switcher goes away once you pick a window (the window is focused straight away).	Wie der Fensterwechsler verschwindet, sobald du ein Fenster wählst (das Fenster bekommt den Fokus sofort).
+Changing windows	Fenster wechseln
+Grow	Wachsen
+Lift	Anheben
+How the window you move to stands out each time you press Tab.	Wie das Fenster, zu dem du wechselst, bei jedem Druck auf Tab hervortritt.
+Milliseconds the effects take.	Millisekunden, die die Effekte dauern.
+Backdrop	Hintergrundbereich
+Behind the switcher	Hinter dem Fensterwechsler
+Darken	Abdunkeln
+Blur	Unschärfe
+Plain leaves your desktop as it is. Darken shades it. Blur blurs everything behind the windows while you choose.	Schlicht lässt deinen Desktop, wie er ist. Abdunkeln schattiert ihn. Unschärfe verwischt alles hinter den Fenstern, während du wählst.
+How soft the desktop gets behind the switcher.	Wie weich der Desktop hinter dem Fensterwechsler wird.
+Blur color	Farbe der Unschärfe
+See-through	Durchsichtig
+Theme color	Themefarbe
+See-through only blurs. Theme color also washes the blur with your Colors choice (the theme, your custom background, grey, ...).	Durchsichtig verwischt nur. Themefarbe legt außerdem deine Wahl unter Farben über die Unschärfe (Theme, eigener Hintergrund, Grau, ...).
+Color intensity	Farbstärke
+How strongly the color covers the blur.	Wie stark die Farbe die Unschärfe bedeckt.
+Backdrop opacity	Deckkraft dahinter
+How much of the blur (or how much darkening) you see. Lower lets the sharp desktop show through.	Wie viel von der Unschärfe (oder Verdunkelung) du siehst. Niedriger lässt den scharfen Desktop durchscheinen.
+How wide this panel opens.	Wie breit sich dieses Panel öffnet.
+How tall this panel opens.	Wie hoch sich dieses Panel öffnet.
+Where the bar button opens this panel. You can always pop it out or dock it back from the header.	Wo die Leistentaste dieses Panel öffnet. Über die Kopfzeile kannst du es jederzeit lösen oder wieder andocken.
+What the button on the bar looks like.	Wie die Taste auf der Leiste aussieht.
+Bar button text	Text der Leistentaste
+Switch	Wechseln
+Tabs	Tabs
+Used when text is shown.	Gilt, wenn Text gezeigt wird.
+Window count	Anzahl der Fenster
+Show how many windows are open next to the bar button.	Zeigt neben der Leistentaste, wie viele Fenster offen sind.
+Open the switcher	Fensterwechsler öffnen
+What clicking the bar button with the middle mouse button does.	Was ein Klick mit der mittleren Maustaste auf die Leistentaste macht.
+No windows here	Keine Fenster hier
+Looking for windows…	Suche Fenster…
+Written into ~/.config/niri/aequalyn/altscape.kdl, which niri reads last, so it wins over every other Alt + Tab. Off gives niri's own window switcher back. Shift goes backwards.	Steht in ~/.config/niri/aequalyn/altscape.kdl, das niri zuletzt liest, und hat so Vorrang vor jedem anderen Alt + Tab. Aus gibt niris eigenen Fensterwechsler zurück. Shift geht rückwärts.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on niri every window shows its icon.	Live hält jede Vorschau in Bewegung, solange der Fensterwechsler offen ist. Standbild nimmt ein Bild auf. Nur Symbole braucht am wenigsten. Fensterbilder brauchen Hyprland: unter niri zeigt jedes Fenster sein Symbol.
+All windows	Alle Fenster
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you. labwc does not tell which workspace a window is on, so there every window counts as on this one.	Alle Arbeitsbereiche listet jedes offene Fenster. Andere Arbeitsbereiche lässt den aus, auf dem du bist, sodass du immer woanders landest. Dieser Bildschirm bleibt bei dem, auf dem du bist. Dieser Arbeitsbereich zeigt nur die Fenster vor dir. labwc sagt nicht, auf welchem Arbeitsbereich ein Fenster ist, darum zählt dort jedes Fenster zu diesem.
+Written into ~/.config/labwc/rc.xml in place of labwc's own Alt + Tab. Off gives that one back. Shift goes backwards.	Steht in ~/.config/labwc/rc.xml anstelle von labwcs eigenem Alt + Tab. Aus gibt dieses zurück. Shift geht rückwärts.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on labwc every window shows its icon.	Live hält jede Vorschau in Bewegung, solange der Fensterwechsler offen ist. Standbild nimmt ein Bild auf. Nur Symbole braucht am wenigsten. Fensterbilder brauchen Hyprland: unter labwc zeigt jedes Fenster sein Symbol.

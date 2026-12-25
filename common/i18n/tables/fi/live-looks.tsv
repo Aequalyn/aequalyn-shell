@@ -1,0 +1,56 @@
+Running light	Juokseva valo
+Sparks	Kipinät
+Flowing colours	Virtaavat värit
+Breathing	Hengitys
+Old tube	Vanha putki
+Sheen	Kiilto
+Clouds	Pilvet
+Waves	Aallot
+Old screen	Vanha näyttö
+Twinkle	Tuike
+A light runs round the edge.	Valo juoksee reunaa pitkin.
+Small lights follow each other round the edge.	Pienet valot seuraavat toisiaan reunaa pitkin.
+The theme's colours flow along it.	Teeman värit virtaavat sitä pitkin.
+It slowly glows and fades.	Se syttyy ja himmenee hitaasti.
+Its light is a little unsteady, like an old neon tube.	Sen valo on hieman levoton kuin vanhassa neonputkessa.
+A soft shine passes over it now and then.	Silloin tällöin sen yli kulkee pehmeä kiilto.
+Clouds in the theme's colours drift through it.	Teeman väriset pilvet ajelehtivat sen läpi.
+Slow waves roll along the bottom.	Hitaat aallot vyöryvät alareunaa pitkin.
+The lines of an old screen roll down.	Vanhan näytön juovat vierivät alaspäin.
+Each one shines in its own time.	Kukin loistaa omaan aikaansa.
+This surface is clear, so there is nothing to move.	Tämä pinta on tyhjä, joten liikuteltavaa ei ole.
+This look has none. Choose some first.	Tässä ulkoasussa niitä ei ole. Valitse ensin joitakin.
+Nothing moves now: live looks are off, or resting on battery (Look → Panels).	Mikään ei liiku nyt: elävät ulkoasut ovat pois päältä tai lepäävät akkukäytössä (Ulkoasu → Paneelit).
+Live looks	Elävät ulkoasut
+Lines, surfaces and ornaments that move, chosen under Live in Every part: here, for the bar, for each dock, for Aequalyn FM and for the gaming console.	Liikkuvat viivat, pinnat ja koristeet, valitaan kohdasta Elävä osiossa Joka osa: täällä, palkille, kullekin telakalle, Aequalyn FM:lle ja pelikonsolille.
+Let looks move	Anna ulkoasujen liikkua
+Off: everything is still, and what you chose is kept.	Pois: kaikki pysyy paikallaan, ja valintasi säilyvät.
+The same	Samoin
+Fewer pictures	Vähemmän kuvia
+They rest by themselves while an app fills the screen.	Ne lepäävät itsestään, kun sovellus täyttää näytön.
+Live looks on battery	Elävät ulkoasut akkukäytössä
+Fewer pictures a second use less of it.	Vähemmän kuvia sekunnissa kuluttaa sitä vähemmän.
+Nothing moves.	Mikään ei liiku.
+Live window border	Elävä ikkunan reuna
+The border of the window you use moves, in the theme's colours.	Käyttämäsi ikkunan reuna liikkuu teeman väreissä.
+It starts the next time you log in.	Alkaa, kun kirjaudut seuraavan kerran sisään.
+It is left out, because labwc crashed with it.	Se on jätetty pois, koska labwc kaatui sen kanssa.
+Nothing moves now: live looks are off (Look → Panels).	Mikään ei liiku nyt: elävät ulkoasut ovat pois päältä (Ulkoasu → Paneelit).
+It rests while an app fills the screen, and follows the battery choice for live looks (Look → Panels).	Se lepää, kun sovellus täyttää näytön, ja noudattaa elävien ulkoasujen akkuvalintaa (Ulkoasu → Paneelit).
+Digits and words	Numerot ja sanat
+Drifting colours	Ajelehtivat värit
+The theme's colours drift through the words.	Teeman värit ajelehtivat sanojen läpi.
+What the widgets show can move, and so can their cards. A cover never does.	Pienoisohjelmien sisältö voi liikkua, ja niiden kortit myös. Kansikuva ei koskaan.
+The widgets have no card now. Choose a shape in the Shape tab, and its lines, surface and ornaments can move too.	Pienoisohjelmilla ei ole nyt korttia. Valitse muoto Muoto-välilehdeltä, niin sen viivat, pinta ja koristeetkin voivat liikkua.
+The cards follow another look, and move as it does.	Kortit seuraavat toista ulkoasua ja liikkuvat kuten se.
+The plate behind the widget moves.	Pienoisohjelman takana oleva laatta liikkuu.
+The plate is off. Turn it on in the Shape tab, and its lines, surface and ornaments can move.	Laatta on pois päältä. Kytke se päälle Muoto-välilehdeltä, niin sen viivat, pinta ja koristeet voivat liikkua.
+What the widgets show moves, with a card or without. A cover never does.	Pienoisohjelmien sisältö liikkuu, kortilla tai ilman. Kansikuva ei koskaan.
+Along the lines of the cards.	Korttien viivoja pitkin.
+Over the cards, faint enough to read on.	Korttien päällä, niin hentona että teksti erottuu.
+The decoration of the cards.	Korttien koristelu.
+Along the plate's edge.	Laatan reunaa pitkin.
+Over the plate, faint enough to read on.	Laatan päällä, niin hentona että teksti erottuu.
+The plate's decoration.	Laatan koristelu.
+Movement	Liike
+Aequalyn has nothing for this version of labwc yet, so the border stays still.	Aequalynilla ei ole vielä mitään tälle labwc-versiolle, joten reuna pysyy paikallaan.

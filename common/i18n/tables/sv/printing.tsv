@@ -1,0 +1,86 @@
+Printers	Skrivare
+Printing is off.	Utskrift är av.
+Apps print on %1.	Appar skriver ut på %1.
+Add your printer, then print from any app.	Lägg till din skrivare och skriv sedan ut från vilken app som helst.
+Look for printers	Sök efter skrivare
+Looking for printers…	Letar efter skrivare…
+Printing	Utskrift
+Printing…	Skriver ut…
+Getting it ready. The first time this can take a few minutes.	Gör i ordning det. Första gången kan det ta några minuter.
+Turning it on installs what printing needs.	När du slår på det installeras det som utskrift behöver.
+It starts by itself when you print something.	Det startar av sig själv när du skriver ut något.
+Your printers	Dina skrivare
+Every app's print window has them too.	De finns också i alla appars utskriftsfönster.
+Used by default	Används som standard
+Use by default	Använd som standard
+Print a test page	Skriv ut en testsida
+Really remove it?	Ta bort den på riktigt?
+Paper, sides and colours	Papper, sidor och färger
+Both sides	Båda sidor
+Both sides, flipped up	Båda sidor, vänd uppåt
+One side	En sida
+Black and white	Svartvitt
+Fast grey	Snabbt grått
+Draft	Utkast
+DL envelope	DL-kuvert
+C5 envelope	C5-kuvert
+US envelope	US-kuvert
+Ink or toner	Bläck eller toner
+Go on printing	Fortsätt skriva ut
+Pause it	Pausa den
+Waiting to be printed	Väntar på utskrift
+A document	Ett dokument
+%1 needs a driver	%1 behöver en drivrutin
+It is an older printer. Install one of these, then try again.	Det är en äldre skrivare. Installera en av de här och försök sedan igen.
+Or try a general one, which many printers understand:	Eller prova en allmän, som många skrivare förstår:
+Use this one	Använd den här
+Printers around you	Skrivare omkring dig
+On your network and on USB.	I ditt nätverk och på USB.
+No new printer answered. Check that it is on and on the same network as this computer, or on its USB cable.	Ingen ny skrivare svarade. Kontrollera att den är på och på samma nätverk som datorn, eller ansluten med USB-kabel.
+The firewall keeps printers on the network from being found. Let “Printers and screens on your network” in on the Firewall page.	Brandväggen hindrar skrivare i nätverket från att hittas. Släpp in ”Skrivare och skärmar i ditt nätverk” på sidan Brandvägg.
+Open Firewall	Öppna Brandvägg
+On this computer	På den här datorn
+On the network	På nätverket
+Adding…	Lägger till…
+Add by address	Lägg till med adress
+For one that is not found: its number on the network, often on the printer's own screen.	För en som inte hittas: dess nummer på nätverket, ofta på skrivarens egen skärm.
+Its name (optional)	Dess namn (valfritt)
+%1 is ready to print.	%1 är redo att skriva ut.
+A test page is on its way to %1.	En testsida är på väg till %1.
+Print	Skriv ut
+Printing “%1”…	Skriver ut ”%1”…
+Printing %1 files…	Skriver ut %1 filer…
+“%1” is on its way to %2	”%1” är på väg till %2
+%1 files are on their way to %2	%1 filer är på väg till %2
+Add a printer	Lägg till en skrivare
+Turn printing on or off	Slå på eller av utskrift
+Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.	Installerar det som saknas för utskrift (CUPS, Avahi) och slår sedan på eller av det, enligt valet på sidan Skrivare.
+The paper is jammed	Papperet har fastnat
+Out of paper	Slut på papper
+A cover is open	En lucka är öppen
+Out of ink or toner	Slut på bläck eller toner
+It can't be reached: is it on?	Den kan inte nås: är den på?
+Reaching the printer…	Kontaktar skrivaren…
+Ink or toner is low	Bläcket eller tonern börjar ta slut
+Paper is low	Papperet börjar ta slut
+Its driver does not work here	Dess drivrutin fungerar inte här
+Its driver is not complete	Dess drivrutin är inte komplett
+Only an administrator of this computer can change its printers.	Bara en administratör på den här datorn kan ändra dess skrivare.
+The printer did not answer. Is it on, and on the same network?	Skrivaren svarade inte. Är den på, och på samma nätverk?
+The printer could not be added.	Det gick inte att lägga till skrivaren.
+That is not a printer's address.	Det är inte en adress till en skrivare.
+There is no printer yet.	Det finns ingen skrivare än.
+There is no such printer.	Det finns ingen sådan skrivare.
+The file can't be read.	Filen kan inte läsas.
+This kind of file can't be printed as it is. Open it in its app and print from there.	Den här sortens fil kan inte skrivas ut som den är. Öppna den i sin app och skriv ut därifrån.
+LibreOffice is needed to print this kind of file.	LibreOffice behövs för att skriva ut den här sortens fil.
+It could not be printed.	Det gick inte att skriva ut.
+The print system could not be installed. Update the computer first (Control Center, Updates), then try again.	Det gick inte att installera utskriftssystemet. Uppdatera datorn först (Kontrollcenter, Uppdateringar) och försök sedan igen.
+Printing could not be turned on.	Det gick inte att slå på utskrift.
+Printing could not be turned off.	Det gick inte att stänga av utskrift.
+Waiting	Väntar
+Stopped	Stoppad
+Quality	Kvalitet
+Best	Bäst
+it did not work	det fungerade inte
+The printer has no such choice.	Skrivaren har inget sådant val.

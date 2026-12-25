@@ -1,0 +1,107 @@
+Window switcher: next window	Vinduesskifter: næste vindue
+Window switcher: previous window	Vinduesskifter: forrige vindue
+Window switcher: switch on modifier release	Vinduesskifter: skift, når tasten slippes
+Scratchpad	Parkeringsplads
+Windows in rows, a block per workspace.	Vinduer i rækker, en blok pr. arbejdsområde.
+Strip	Stribe
+One row of windows across the screen, split by workspace.	Én række vinduer hen over skærmen, delt efter arbejdsområde.
+The selected window up front, the others turning away.	Det valgte vindue forrest, de andre drejer væk.
+Windows around a circle, the selection at the top.	Vinduer rundt om en cirkel, det valgte øverst.
+A column of small previews, the selection big beside it.	En kolonne af små forhåndsvisninger, det valgte stort ved siden af.
+Overview	Oversigt
+Every workspace as a little screen, windows where they really are.	Hvert arbejdsområde som en lille skærm med vinduerne, hvor de virkelig er.
+A deck of windows; the next ones wait behind the selection.	En stak vinduer; de næste venter bag det valgte.
+Small previews along the bottom, growing around the selection.	Små forhåndsvisninger langs bunden, der vokser omkring det valgte.
+Every window the same size, close together in one panel, the title underneath. Like Windows and macOS.	Alle vinduer i samme størrelse, tæt sammen i ét panel med titlen nedenunder. Som i Windows og macOS.
+Every window at its own shape, as big as fits, in rows that fill the screen.	Hvert vindue i sin egen form, så stort som der er plads til, i rækker, der fylder skærmen.
+Columns	Kolonner
+A column per workspace, its windows stacked under its name.	En kolonne pr. arbejdsområde med dets vinduer stablet under navnet.
+Fan	Vifte
+The windows spread like a hand of cards, the selected one pulled up.	Vinduerne spredt som en hånd kort, det valgte trukket op.
+Switcher	Skifter
+Show windows from	Vis vinduer fra
+All workspaces	Alle arbejdsområder
+Other workspaces	Andre arbejdsområder
+This monitor	Denne skærm
+This workspace	Dette arbejdsområde
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you.	Alle arbejdsområder viser hvert åbent vindue. Andre arbejdsområder udelader det, du er på, så du altid lander et andet sted. Denne skærm holder sig til den skærm, du er på. Dette arbejdsområde viser kun vinduerne foran dig.
+By workspace	Efter arbejdsområde
+Most recent first	Seneste først
+By workspace groups windows under their workspace. Most recent first is the classic order, last used on top.	Efter arbejdsområde grupperer vinduer under deres arbejdsområde. Seneste først er den klassiske rækkefølge med sidst brugt øverst.
+Written at the end of ~/.config/hypr/hyprland.lua, so it wins over Aequalyn's own Alt + Tab. Off gives that one back. Shift goes backwards.	Skrives til sidst i ~/.config/hypr/hyprland.lua, så det vinder over Aequalyns eget Alt + Tab. Fra giver det tilbage. Shift går baglæns.
+Switch on release	Skift, når du slipper
+Let go of Alt (or Super) to jump to the selected window. Off keeps the switcher open until Enter or a click.	Slip Alt (eller Super) for at hoppe til det valgte vindue. Fra holder skifteren åben indtil Enter eller et klik.
+Scratchpads	Parkeringspladser
+Include windows parked on special workspaces.	Medtag vinduer, der er parkeret på særlige arbejdsområder.
+Empty workspaces	Tomme arbejdsområder
+Overview also draws workspaces that have no windows.	Oversigt tegner også arbejdsområder uden vinduer.
+Previews	Forhåndsvisninger
+Window previews	Forhåndsvisning af vinduer
+Live	Levende
+Snapshot	Øjebliksbillede
+Icons only	Kun ikoner
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest.	Levende holder hver forhåndsvisning i bevægelse, mens skifteren er åben. Øjebliksbillede tager ét billede. Kun ikoner er lettest.
+Preview size	Forhåndsvisningens størrelse
+How wide a window preview is, in pixels.	Hvor bred en forhåndsvisning er, i pixels.
+Pixels between the previews. 0 packs them edge to edge.	Pixels mellem forhåndsvisningerne. 0 pakker dem kant mod kant.
+Same size for every window	Samme størrelse til alle vinduer
+Give every preview the same shape, with the window inside it, instead of each at its own shape. Compact always does.	Giver hver forhåndsvisning samme form med vinduet indeni i stedet for hver sin egen. Kompakt gør det altid.
+App icons on the previews (and instead of them when a preview is not ready).	Appikoner på forhåndsvisningerne (og i stedet for dem, når en ikke er klar).
+Window titles	Vinduestitler
+Write the window title under each window. Off shows only the windows.	Skriver vinduets titel under hvert vindue. Fra viser kun vinduerne.
+Window title size	Vinduestitlens størrelse
+The size of the window title under each preview (and of the selected title in Compact). It also follows Text size.	Størrelsen på vinduestitlen under hver forhåndsvisning (og på den valgte titel i Kompakt). Den følger også Tekststørrelse.
+Attention	Opmærksomhed
+How a window that asks for attention stands out.	Hvordan et vindue, der beder om opmærksomhed, skiller sig ud.
+Follow theme matches your theme live. Custom lets you choose the background, text and accent. Monochrome removes every hue. By category gives every app its own color.	Følg temaet passer live til dit tema. Brugerdefineret lader dig vælge baggrund, tekst og accent. Monokrom fjerner alle kulører. Efter kategori giver hver app sin egen farve.
+Choose Background, Text or Accent, then pick a swatch or type a hex.	Vælg Baggrund, Tekst eller Accent, og vælg så en farveprøve eller skriv en hex-kode.
+Card style	Kortstil
+The edge around each window: soft is a faint line, outline a clear one, flat none (the selection is always marked).	Kanten omkring hvert vindue: blød er en svag linje, omrids en tydelig, flad ingen (det valgte er altid markeret).
+Draw the edge of the panel in color instead of a plain neutral line: your window border's gradient, one of its colors, or the accent.	Tegner panelets kant i farve i stedet for en enkel neutral linje: vindueskantens forløb, en af dens farver eller accenten.
+When your theme's window border is a gradient, the outline runs through all its colors, at the same angle.	Når dit temas vindueskant er et forløb, går omridset gennem alle dens farver i samme vinkel.
+The one color of the outline when it isn't a gradient. The border colors come from your theme's window border, and fall back to the accent when it has none.	Omridsets ene farve, når det ikke er et forløb. Kantfarverne kommer fra dit temas vindueskant og bruger accenten, når det ikke har nogen.
+How much of the accent color washes over the background. 0 keeps it plain.	Hvor meget af accentfarven der lægger sig over baggrunden. 0 holder den enkel.
+Background of this panel. Window previews stay solid.	Dette panels baggrund. Vinduernes forhåndsvisninger forbliver tætte.
+Opening effect	Åbningseffekt
+How the switcher appears.	Hvordan skifteren dukker op.
+Closing effect	Lukkeeffekt
+How the switcher goes away once you pick a window (the window is focused straight away).	Hvordan skifteren forsvinder, når du har valgt et vindue (vinduet får fokus med det samme).
+Changing windows	Skift af vindue
+Grow	Voks
+Lift	Løft
+How the window you move to stands out each time you press Tab.	Hvordan vinduet, du går til, træder frem, hver gang du trykker Tab.
+Milliseconds the effects take.	Hvor mange millisekunder effekterne tager.
+Backdrop	Bagtæppe
+Behind the switcher	Bag skifteren
+Darken	Mørkere
+Blur	Sløring
+Plain leaves your desktop as it is. Darken shades it. Blur blurs everything behind the windows while you choose.	Enkel lader dit skrivebord være, som det er. Mørkere skygger det. Sløring slører alt bag vinduerne, mens du vælger.
+How soft the desktop gets behind the switcher.	Hvor blødt skrivebordet bliver bag skifteren.
+Blur color	Sløringens farve
+See-through	Gennemsigtig
+Theme color	Temafarve
+See-through only blurs. Theme color also washes the blur with your Colors choice (the theme, your custom background, grey, ...).	Gennemsigtig slører kun. Temafarve lægger også dit valg i Farver over sløringen (temaet, din egen baggrund, grå, ...).
+Color intensity	Farvens styrke
+How strongly the color covers the blur.	Hvor kraftigt farven dækker sløringen.
+Backdrop opacity	Bagtæppets opacitet
+How much of the blur (or how much darkening) you see. Lower lets the sharp desktop show through.	Hvor meget af sløringen (eller mørket) du ser. Lavere lader det skarpe skrivebord skinne igennem.
+How wide this panel opens.	Hvor bredt dette panel åbner.
+How tall this panel opens.	Hvor højt dette panel åbner.
+Where the bar button opens this panel. You can always pop it out or dock it back from the header.	Hvor bjælkeknappen åbner dette panel. Du kan altid løsne det eller docke det igen fra toppen.
+What the button on the bar looks like.	Hvordan knappen på bjælken ser ud.
+Bar button text	Bjælkeknappens tekst
+Switch	Skift
+Tabs	Faner
+Used when text is shown.	Bruges, når tekst vises.
+Window count	Antal vinduer
+Show how many windows are open next to the bar button.	Viser, hvor mange vinduer der er åbne, ved siden af bjælkeknappen.
+Open the switcher	Åbn skifteren
+What clicking the bar button with the middle mouse button does.	Hvad et klik på bjælkeknappen med musens midterknap gør.
+No windows here	Ingen vinduer her
+Looking for windows…	Leder efter vinduer…
+Written into ~/.config/niri/aequalyn/altscape.kdl, which niri reads last, so it wins over every other Alt + Tab. Off gives niri's own window switcher back. Shift goes backwards.	Skrives i ~/.config/niri/aequalyn/altscape.kdl, som niri læser sidst, så det vinder over alle andre Alt + Tab. Fra giver niris egen vinduesskifter tilbage. Shift går baglæns.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on niri every window shows its icon.	Levende holder hver forhåndsvisning i bevægelse, mens skifteren er åben. Øjebliksbillede tager ét billede. Kun ikoner er lettest. Vinduesbilleder kræver Hyprland: på niri viser hvert vindue sit ikon.
+All windows	Alle vinduer
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you. labwc does not tell which workspace a window is on, so there every window counts as on this one.	Alle arbejdsområder viser hvert åbent vindue. Andre arbejdsområder udelader det, du er på, så du altid lander et andet sted. Denne skærm holder sig til den skærm, du er på. Dette arbejdsområde viser kun vinduerne foran dig. labwc fortæller ikke, hvilket arbejdsområde et vindue er på, så dér tæller alle med til dette.
+Written into ~/.config/labwc/rc.xml in place of labwc's own Alt + Tab. Off gives that one back. Shift goes backwards.	Skrives i ~/.config/labwc/rc.xml i stedet for labwcs eget Alt + Tab. Fra giver det tilbage. Shift går baglæns.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on labwc every window shows its icon.	Levende holder hver forhåndsvisning i bevægelse, mens skifteren er åben. Øjebliksbillede tager ét billede. Kun ikoner er lettest. Vinduesbilleder kræver Hyprland: på labwc viser hvert vindue sit ikon.

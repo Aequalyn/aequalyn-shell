@@ -1,0 +1,48 @@
+Firmware	Firmware
+The software inside the computer and its devices, signed by their makers. It is looked for only when you ask, and never installed by itself.	O software dentro do computador e dos seus dispositivos, assinado pelos fabricantes. Só é procurado quando pedes, e nunca se instala sozinho.
+Firmware updates	Atualizações de firmware
+This adds fwupd, the program that knows how to install them.	Isto acrescenta o fwupd, o programa que as sabe instalar.
+Set up	Configurar
+Looking for firmware…	À procura de firmware…
+There is newer firmware	Há firmware mais recente
+Something waits for you	Há algo à tua espera
+No newer firmware	Não há firmware mais recente
+Sees what can be updated on this computer.	Vê o que pode ser atualizado neste computador.
+Leave the computer on, plugged in, and the device connected.	Deixa o computador ligado, à corrente, e o dispositivo conectado.
+%1 was not updated: %2	%1 não foi atualizado: %2
+%1 has its new firmware.	%1 já tem o firmware novo.
+Turn the computer off and on again to finish.	Desliga o computador e volta a ligá-lo para terminar.
+Restart the computer to finish. It can take a few minutes, with a black screen: leave it on and plugged in.	Reinicia o computador para terminar. Pode demorar uns minutos, com o ecrã preto: deixa-o ligado e à corrente.
+important	importante
+See more	Ver mais
+Not now	Agora não
+The last update did not work: %1	A última atualização não funcionou: %1
+Save your work and plug in the charger. Do not turn the computer off or unplug the device while it installs: that can break it.	Guarda o teu trabalho e liga o carregador. Não desligues o computador nem o dispositivo enquanto instala: isso pode avariá-lo.
+It takes about %1 minutes.	Demora cerca de %1 minutos.
+The device may stop working until it is done.	O dispositivo pode deixar de funcionar até terminar.
+It finishes when you turn the computer off and on again.	Termina quando desligares e voltares a ligar o computador.
+It finishes when you restart the computer.	Termina quando reiniciares o computador.
+A disk of this computer is encrypted (BitLocker, or one the computer unlocks by itself). It may ask for its recovery key after this update: have the key at hand first.	Um disco deste computador está encriptado (BitLocker, ou um que o computador desbloqueia sozinho). Pode pedir a chave de recuperação depois desta atualização: tem-na primeiro à mão.
+It was not allowed	Não foi permitido
+Its signature is not right, so it was not installed	A assinatura não está certa, por isso não foi instalado
+Plug in the charger first	Liga primeiro o carregador
+The battery is too low	A bateria está demasiado fraca
+Its own battery is too low	A bateria do dispositivo está demasiado fraca
+The device is busy	O dispositivo está ocupado
+The internet can't be reached	Não se consegue chegar à internet
+Restart the computer to finish its last update	Reinicia o computador para terminar a última atualização
+Open the lid first	Abre primeiro a tampa
+Its maker does not allow it here	O fabricante não o permite aqui
+It is in use	Está em uso
+Connect a screen first	Liga primeiro um ecrã
+It is being updated	Está a ser atualizado
+Updates are locked in the computer's own setup (BIOS)	As atualizações estão bloqueadas na configuração do próprio computador (BIOS)
+It can't be updated right now	Não pode ser atualizado agora
+fwupd does not answer	O fwupd não responde
+fwupd is not installed	O fwupd não está instalado
+Another firmware update is being installed	Está a ser instalada outra atualização de firmware
+That update is not offered any more, check again	Essa atualização já não é oferecida, verifica outra vez
+The computer can't be kept awake, so nothing was installed	Não se consegue manter o computador acordado, por isso nada foi instalado
+It is not known how it ended, check again	Não se sabe como acabou, verifica outra vez
+The list of firmware (LVFS) is turned off on this computer	A lista de firmware (LVFS) está desligada neste computador
+Nothing newer for %1	Nada mais recente para %1

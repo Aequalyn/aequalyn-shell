@@ -1,0 +1,41 @@
+Terminal cursor	Terminal-Cursor
+A light, a trail and a halo around the text cursor in your terminals.	Ein Licht, eine Spur und ein Lichthof um den Textcursor in deinen Terminals.
+Needs kitty 0.50 or newer for the light: until then, only the cursor's shape and colour	Braucht kitty 0.50 oder neuer für das Licht: bis dahin nur Form und Farbe des Cursors
+Needs one more package for the light: until then, only the cursor's shape and colour	Braucht noch ein Paket für das Licht: bis dahin nur Form und Farbe des Cursors
+The light, the trail and the halo	Das Licht, die Spur und der Lichthof
+A trail of its own, in your colour and length	Eine eigene Spur, in deiner Farbe und Länge
+The cursor's shape, blinking and colour	Form, Blinken und Farbe des Cursors
+Light up the text cursor	Den Textcursor erleuchten
+Open terminals change at once, where they can. Your own settings files stay as they are: turning this off takes everything out again.	Offene Terminals ändern sich sofort, wo sie können. Deine eigenen Einstellungsdateien bleiben, wie sie sind: beim Ausschalten verschwindet alles wieder.
+Terminals	Terminals
+What each one can do. A terminal turned off here keeps its own cursor.	Was jedes kann. Ein hier ausgeschaltetes Terminal behält seinen eigenen Cursor.
+None of the terminals this works with is installed: kitty, Ghostty, Rio, Alacritty, foot or WezTerm.	Keines der unterstützten Terminals ist installiert: kitty, Ghostty, Rio, Alacritty, foot oder WezTerm.
+Install shader-slang for kitty	shader-slang für kitty installieren
+The mouse cursor's trail, halo and colours, changing with them, or ones made here.	Spur, Lichthof und Farben des Mauszeigers, die sich mit ihm ändern, oder hier gemachte.
+Made here	Hier gemacht
+Same as the mouse cursor	Wie der Mauszeiger
+Lantern	Laterne
+Light the letters	Die Buchstaben beleuchten
+The text near the cursor takes its colour while you type.	Der Text nahe dem Cursor nimmt beim Tippen seine Farbe an.
+How far	Wie weit
+%1 letters	%1 Buchstaben
+How bright	Wie hell
+Embers	Glutfunken
+Small sparks rise from what you type.	Kleine Funken steigen aus dem auf, was du tippst.
+What the cursor leaves behind as it moves.	Was der Cursor hinter sich lässt, wenn er sich bewegt.
+How long it stays.	Wie lange sie bleibt.
+Compared to a line of text.	Im Vergleich zu einer Textzeile.
+What sits around the cursor.	Was rund um den Cursor liegt.
+While typing	Beim Tippen
+The theme's change with it. With your own, the cursor itself takes the first one.	Die des Themes ändern sich mit ihm. Bei eigenen nimmt der Cursor selbst die erste an.
+Programs that choose a cursor of their own, editors for instance, still get it.	Programme, die einen eigenen Cursor wählen, etwa Editoren, bekommen ihn weiterhin.
+As the terminal has it	Wie im Terminal eingestellt
+Block	Block
+Blinking	Blinken
+The look as it came. It stays on or off, in the same terminals.	Der Look vom Anfang. Es bleibt an oder aus, in denselben Terminals.
+Reset the look	Look zurücksetzen
+Light around the text cursor	Licht um den Textcursor
+Cursor trail in the terminal	Cursorspur im Terminal
+Text cursor shape	Form des Textcursors
+Blinking cursor	Blinkender Cursor
+Thin line	Dünne Linie

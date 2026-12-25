@@ -1,0 +1,50 @@
+Already installed	Schon installiert
+Checking what is installed…	Prüfe, was installiert ist…
+Install chooser	Installationsauswahl
+Search all install options	Alle Installationsoptionen durchsuchen
+Nothing to install by that name	Nichts mit diesem Namen zu installieren
+Setting up	Wird eingerichtet
+Service	Dienst
+Editor	Editor
+Chromium sign-in	Chromium-Anmeldung
+Xbox Controllers	Xbox-Controller
+Only one screen is connected	Es ist nur ein Bildschirm angeschlossen
+Every screen shows the console	Jeder Bildschirm zeigt die Konsole
+Each screen shows its own again	Jeder Bildschirm zeigt wieder seinen eigenen Inhalt
+Only one screen is connected: the apps show where the games do	Es ist nur ein Bildschirm angeschlossen: die Apps erscheinen dort, wo die Spiele sind
+The apps show on the games' screen again	Die Apps erscheinen wieder auf dem Bildschirm der Spiele
+The apps go to another screen once every screen stops showing the console	Die Apps gehen auf einen anderen Bildschirm, sobald nicht mehr jeder die Konsole zeigt
+The apps show on the other screen, the games on this one	Die Apps erscheinen auf dem anderen Bildschirm, die Spiele auf diesem
+Thirty apps are there: take one away first (X on it)	Dort sind schon dreißig Apps: nimm erst eine weg (X darauf)
+The colours of everything	Die Farben von allem
+The picture behind the console	Das Bild hinter der Konsole
+Controllers, headsets, speakers	Controller, Headsets, Lautsprecher
+Output, input, volume	Ausgabe, Eingabe, Lautstärke
+Resolution, refresh rate, scale	Auflösung, Bildrate, Skalierung
+Games, apps, themes	Spiele, Apps, Themes
+Every other setting	Jede andere Einstellung
+Commands, scripts, anything a terminal is for	Befehle, Skripte, alles, wofür ein Terminal da ist
+To type without a keyboard (Y on the controller)	Zum Tippen ohne Tastatur (Y am Controller)
+Back to the login screen, to pick the desktop	Zurück zum Anmeldebildschirm, um den Desktop zu wählen
+The terminal is open	Das Terminal ist offen
+Five games are running: close one first (Playing, then X)	Fünf Spiele laufen: schließ erst eines (Läuft, dann X)
+Steam Big Picture has the controller: close it to use the console with it	Steam Big Picture hat den Controller: schließ es, um die Konsole damit zu bedienen
+No launchers yet. Launchers like Sober (Roblox), Minecraft's, Lutris and Heroic show here: install one from the Store (Settings, then Store).	Noch keine Starter. Starter wie Sober (Roblox), der von Minecraft, Lutris und Heroic erscheinen hier: installiere einen aus dem Store (Einstellungen, dann Store).
+No games yet. The games of Steam, Lutris, Heroic and Prism Launcher, Minecraft's instances, and every app filed as a game show here: install one, or games from the Store (Settings, then Store). Launchers have their own tab.	Noch keine Spiele. Hier erscheinen die Spiele von Steam, Lutris, Heroic und Prism Launcher, die Instanzen von Minecraft und jede App, die als Spiel geführt wird: installiere eine, oder Spiele aus dem Store (Einstellungen, dann Store). Starter haben ihren eigenen Tab.
+Start a game from Games or Launchers: it plays here	Starte ein Spiel unter Spiele oder Starter: es läuft hier
+The first screen	Der erste Bildschirm
+Off: A turns it on	Aus: A schaltet ihn ein
+Off: the apps show where the games do	Aus: die Apps erscheinen dort, wo die Spiele sind
+Back to the game	Zurück zum Spiel
+Console	Konsole
+Keyboard	Tastatur
+Closing the game	Spiel wird geschlossen
+%1  show it      %2  close it	%1  zeigen      %2  schließen
+Log out? %1 again within a few seconds to log out	Abmelden? %1 noch einmal in ein paar Sekunden, um abzumelden
+Restart? %1 again within a few seconds to restart	Neu starten? %1 noch einmal in ein paar Sekunden, um neu zu starten
+Shut down? %1 again within a few seconds to shut down	Herunterfahren? %1 noch einmal in ein paar Sekunden, um herunterzufahren
+Shift	Shift
+space	Leertaste
+Five apps are open: close one first (Playing, then X on it)	Fünf Apps sind offen: schließ erst eine (Läuft, dann X darauf)
+%1 did not start	%1 ist nicht gestartet
+The game did not start	Das Spiel ist nicht gestartet

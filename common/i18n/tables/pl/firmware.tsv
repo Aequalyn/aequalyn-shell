@@ -1,0 +1,48 @@
+Firmware	Firmware
+The software inside the computer and its devices, signed by their makers. It is looked for only when you ask, and never installed by itself.	Oprogramowanie wewnątrz komputera i jego urządzeń, podpisane przez producentów. Jest wyszukiwane tylko na twoje żądanie i nigdy nie instaluje się samo.
+Firmware updates	Aktualizacje firmware'u
+This adds fwupd, the program that knows how to install them.	To dodaje fwupd, program, który umie je instalować.
+Set up	Skonfiguruj
+Looking for firmware…	Szukanie firmware'u…
+There is newer firmware	Jest nowszy firmware
+Something waits for you	Coś na ciebie czeka
+No newer firmware	Brak nowszego firmware'u
+Sees what can be updated on this computer.	Sprawdza, co można zaktualizować na tym komputerze.
+Leave the computer on, plugged in, and the device connected.	Zostaw komputer włączony, podłączony do prądu, a urządzenie połączone.
+%1 was not updated: %2	Nie zaktualizowano %1: %2
+%1 has its new firmware.	%1 ma nowy firmware.
+Turn the computer off and on again to finish.	Wyłącz i włącz komputer, aby dokończyć.
+Restart the computer to finish. It can take a few minutes, with a black screen: leave it on and plugged in.	Uruchom komputer ponownie, aby dokończyć. Może to potrwać kilka minut przy czarnym ekranie: zostaw go włączony i podłączony do prądu.
+important	ważne
+See more	Zobacz więcej
+Not now	Nie teraz
+The last update did not work: %1	Ostatnia aktualizacja się nie powiodła: %1
+Save your work and plug in the charger. Do not turn the computer off or unplug the device while it installs: that can break it.	Zapisz pracę i podłącz ładowarkę. Nie wyłączaj komputera ani nie odłączaj urządzenia podczas instalacji: może to je uszkodzić.
+It takes about %1 minutes.	Potrwa około %1 min.
+The device may stop working until it is done.	Urządzenie może nie działać do zakończenia.
+It finishes when you turn the computer off and on again.	Zakończy się po wyłączeniu i włączeniu komputera.
+It finishes when you restart the computer.	Zakończy się po ponownym uruchomieniu komputera.
+A disk of this computer is encrypted (BitLocker, or one the computer unlocks by itself). It may ask for its recovery key after this update: have the key at hand first.	Dysk tego komputera jest zaszyfrowany (BitLocker lub taki, który komputer odblokowuje sam). Po tej aktualizacji może poprosić o klucz odzyskiwania: najpierw miej go pod ręką.
+It was not allowed	Nie zezwolono na to
+Its signature is not right, so it was not installed	Podpis się nie zgadza, więc nie zainstalowano
+Plug in the charger first	Najpierw podłącz ładowarkę
+The battery is too low	Bateria jest za słaba
+Its own battery is too low	Bateria urządzenia jest za słaba
+The device is busy	Urządzenie jest zajęte
+The internet can't be reached	Brak połączenia z internetem
+Restart the computer to finish its last update	Uruchom komputer ponownie, aby dokończyć ostatnią aktualizację
+Open the lid first	Najpierw otwórz pokrywę
+Its maker does not allow it here	Producent na to tutaj nie pozwala
+It is in use	Jest w użyciu
+Connect a screen first	Najpierw podłącz ekran
+It is being updated	Trwa aktualizacja
+Updates are locked in the computer's own setup (BIOS)	Aktualizacje są zablokowane w ustawieniach komputera (BIOS)
+It can't be updated right now	Nie można tego teraz zaktualizować
+fwupd does not answer	fwupd nie odpowiada
+fwupd is not installed	fwupd nie jest zainstalowany
+Another firmware update is being installed	Trwa instalowanie innej aktualizacji firmware'u
+That update is not offered any more, check again	Ta aktualizacja nie jest już dostępna, sprawdź ponownie
+The computer can't be kept awake, so nothing was installed	Nie można powstrzymać komputera przed uśpieniem, więc nic nie zainstalowano
+It is not known how it ended, check again	Nie wiadomo, jak się skończyło, sprawdź ponownie
+The list of firmware (LVFS) is turned off on this computer	Lista firmware'u (LVFS) jest wyłączona na tym komputerze
+Nothing newer for %1	Nic nowszego dla %1

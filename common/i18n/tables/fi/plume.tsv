@@ -52,7 +52,7 @@ When your window border is a gradient, the outline runs through all its colors, 
 The one color of the outline when it isn't a gradient. Falls back to the accent when your theme has no window border.	Ääriviivan ainoa väri, kun se ei ole liukuväri. Käyttää korostusta, jos teemassa ei ole ikkunan reunaa.
 How much of the accent color washes over the panel. 0 keeps it plain.	Kuinka paljon korostusväriä paneelin yllä on. 0 pitää sen pelkistettynä.
 How solid the panel is. Lower lets your wallpaper show through.	Kuinka peittävä paneeli on. Pienemmällä taustakuva näkyy läpi.
-As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Järjestelmän asettama jättää osoittimesi rauhaan. Plumessa tehty käyttää alla suunnittelemaasi osoitinta; tai valitse asennettu teema.
+As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Järjestelmän asettama jättää osoittimesi rauhaan. Tehty Plumessa käyttää alla suunnittelemaasi osoitinta; tai valitse asennettu teema.
 Arrow	Nuoli
 Tilt	Kallistus
 Turns the arrow about its tip, in degrees.	Kääntää nuolta kärkensä ympäri, asteina.
@@ -265,7 +265,7 @@ Rings left along the path, widening as they fade.	Matkan varrelle jääviä renk
 No trail: only the halo, if one is picked.	Ei vanaa: vain kehä, jos sellainen on valittu.
 A smooth glowing band that follows every curve.	Sileä hehkuva nauha, joka seuraa jokaista kaarta.
 Sparks fly off the pointer as it moves, then fall and burn out.	Osoittimesta lentää liikkuessa kipinöitä, jotka putoavat ja sammuvat.
-Pick Made in Plume above to wear this cursor.	Ota tämä osoitin käyttöön valitsemalla yltä Plumessa tehty.
+Pick Made in Plume above to wear this cursor.	Ota tämä osoitin käyttöön valitsemalla yltä Tehty Plumessa.
 Sets the trail, the halo and their colors in one click. Anything can be changed afterwards.	Asettaa vanan, kehän ja niiden värit yhdellä napsautuksella. Kaikkea voi muuttaa jälkeenpäin.
 Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor.	Ottaa käyttöön Plumessa tehdyn osoittimen, joka näyttää tältä. Muotoa, värejä ja viivoja voi muuttaa kohdassa Osoitin.
 No cursor themes found in ~/.local/share/icons, ~/.icons or /usr/share/icons.	Osoitinteemoja ei löytynyt kansioista ~/.local/share/icons, ~/.icons tai /usr/share/icons.

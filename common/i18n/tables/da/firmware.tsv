@@ -1,0 +1,48 @@
+Firmware	Firmware
+The software inside the computer and its devices, signed by their makers. It is looked for only when you ask, and never installed by itself.	Softwaren inde i computeren og dens enheder, signeret af producenterne. Der søges kun efter den, når du beder om det, og den installeres aldrig af sig selv.
+Firmware updates	Firmwareopdateringer
+This adds fwupd, the program that knows how to install them.	Dette tilføjer fwupd, programmet, der kan installere dem.
+Set up	Sæt op
+Looking for firmware…	Leder efter firmware…
+There is newer firmware	Der er nyere firmware
+Something waits for you	Noget venter på dig
+No newer firmware	Ingen nyere firmware
+Sees what can be updated on this computer.	Ser, hvad der kan opdateres på denne computer.
+Leave the computer on, plugged in, and the device connected.	Lad computeren være tændt, sat til strøm og enheden tilsluttet.
+%1 was not updated: %2	%1 blev ikke opdateret: %2
+%1 has its new firmware.	%1 har sin nye firmware.
+Turn the computer off and on again to finish.	Sluk computeren, og tænd den igen for at gøre det færdigt.
+Restart the computer to finish. It can take a few minutes, with a black screen: leave it on and plugged in.	Genstart computeren for at gøre det færdigt. Det kan tage et par minutter med sort skærm: lad den være tændt og sat til strøm.
+important	vigtigt
+See more	Se mere
+Not now	Ikke nu
+The last update did not work: %1	Den seneste opdatering virkede ikke: %1
+Save your work and plug in the charger. Do not turn the computer off or unplug the device while it installs: that can break it.	Gem dit arbejde, og sæt opladeren i. Sluk ikke computeren, og træk ikke enheden ud under installationen: det kan ødelægge den.
+It takes about %1 minutes.	Det tager cirka %1 minutter.
+The device may stop working until it is done.	Enheden virker måske ikke, før det er færdigt.
+It finishes when you turn the computer off and on again.	Det bliver færdigt, når du slukker computeren og tænder den igen.
+It finishes when you restart the computer.	Det bliver færdigt, når du genstarter computeren.
+A disk of this computer is encrypted (BitLocker, or one the computer unlocks by itself). It may ask for its recovery key after this update: have the key at hand first.	En disk i denne computer er krypteret (BitLocker eller en, som computeren selv låser op). Den kan bede om sin gendannelsesnøgle efter opdateringen: hav nøglen klar først.
+It was not allowed	Det blev ikke tilladt
+Its signature is not right, so it was not installed	Signaturen passer ikke, så den blev ikke installeret
+Plug in the charger first	Sæt opladeren i først
+The battery is too low	Batteriet er for lavt
+Its own battery is too low	Enhedens eget batteri er for lavt
+The device is busy	Enheden er optaget
+The internet can't be reached	Der er ikke forbindelse til internettet
+Restart the computer to finish its last update	Genstart computeren for at afslutte den seneste opdatering
+Open the lid first	Åbn låget først
+Its maker does not allow it here	Producenten tillader det ikke her
+It is in use	Den er i brug
+Connect a screen first	Tilslut en skærm først
+It is being updated	Den bliver opdateret
+Updates are locked in the computer's own setup (BIOS)	Opdateringer er låst i computerens egen opsætning (BIOS)
+It can't be updated right now	Den kan ikke opdateres lige nu
+fwupd does not answer	fwupd svarer ikke
+fwupd is not installed	fwupd er ikke installeret
+Another firmware update is being installed	En anden firmwareopdatering er ved at blive installeret
+That update is not offered any more, check again	Den opdatering tilbydes ikke længere, søg igen
+The computer can't be kept awake, so nothing was installed	Computeren kan ikke holdes vågen, så intet blev installeret
+It is not known how it ended, check again	Det vides ikke, hvordan det endte, søg igen
+The list of firmware (LVFS) is turned off on this computer	Listen over firmware (LVFS) er slået fra på denne computer
+Nothing newer for %1	Intet nyere til %1

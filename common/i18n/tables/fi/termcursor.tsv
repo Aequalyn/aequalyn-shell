@@ -1,0 +1,41 @@
+Terminal cursor	Päätteen kohdistin
+A light, a trail and a halo around the text cursor in your terminals.	Valo, vana ja kehä tekstikohdistimen ympärillä päätteissäsi.
+Needs kitty 0.50 or newer for the light: until then, only the cursor's shape and colour	Valo vaatii kitty 0.50:n tai uudemman: siihen asti vain kohdistimen muoto ja väri
+Needs one more package for the light: until then, only the cursor's shape and colour	Valo vaatii vielä yhden paketin: siihen asti vain kohdistimen muoto ja väri
+The light, the trail and the halo	Valo, vana ja kehä
+A trail of its own, in your colour and length	Oma vana, valitsemassasi värissä ja pituudessa
+The cursor's shape, blinking and colour	Kohdistimen muoto, vilkkuminen ja väri
+Light up the text cursor	Valaise tekstikohdistin
+Open terminals change at once, where they can. Your own settings files stay as they are: turning this off takes everything out again.	Avoimet päätteet muuttuvat heti, jos pystyvät. Omat asetustiedostosi pysyvät ennallaan: tämän poistaminen käytöstä poistaa kaiken.
+Terminals	Päätteet
+What each one can do. A terminal turned off here keeps its own cursor.	Mitä kukin osaa. Täällä pois kytketty pääte pitää oman kohdistimensa.
+None of the terminals this works with is installed: kitty, Ghostty, Rio, Alacritty, foot or WezTerm.	Mitään tuetuista päätteistä ei ole asennettu: kitty, Ghostty, Rio, Alacritty, foot tai WezTerm.
+Install shader-slang for kitty	Asenna shader-slang kittylle
+The mouse cursor's trail, halo and colours, changing with them, or ones made here.	Hiiren osoittimen vana, kehä ja värit, jotka muuttuvat sen mukana, tai täällä tehdyt.
+Made here	Täällä tehty
+Same as the mouse cursor	Sama kuin hiiren osoitin
+Lantern	Lyhty
+Light the letters	Valaise kirjaimet
+The text near the cursor takes its colour while you type.	Kohdistimen lähellä oleva teksti saa sen värin kirjoittaessasi.
+How far	Kuinka kauas
+%1 letters	%1 kirjainta
+How bright	Kuinka kirkas
+Embers	Hiilloskipinät
+Small sparks rise from what you type.	Pienet kipinät nousevat siitä, mitä kirjoitat.
+What the cursor leaves behind as it moves.	Mitä kohdistin jättää jälkeensä liikkuessaan.
+How long it stays.	Kuinka kauan se pysyy.
+Compared to a line of text.	Tekstiriviin verrattuna.
+What sits around the cursor.	Mitä kohdistimen ympärillä on.
+While typing	Kirjoittaessa
+The theme's change with it. With your own, the cursor itself takes the first one.	Teeman värit vaihtuvat sen mukana. Omia käyttäessäsi kohdistin saa niistä ensimmäisen.
+Programs that choose a cursor of their own, editors for instance, still get it.	Ohjelmat, jotka valitsevat oman kohdistimensa, kuten editorit, saavat sen edelleen.
+As the terminal has it	Kuten päätteessä
+Block	Lohko
+Blinking	Vilkkuva
+The look as it came. It stays on or off, in the same terminals.	Alkuperäinen ulkoasu. Se pysyy päällä tai pois samoissa päätteissä.
+Reset the look	Palauta ulkoasu
+Light around the text cursor	Valo tekstikohdistimen ympärillä
+Cursor trail in the terminal	Kohdistimen vana päätteessä
+Text cursor shape	Tekstikohdistimen muoto
+Blinking cursor	Vilkkuva kohdistin
+Thin line	Ohut viiva

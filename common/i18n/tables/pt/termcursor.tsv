@@ -1,0 +1,41 @@
+Terminal cursor	Cursor do terminal
+A light, a trail and a halo around the text cursor in your terminals.	Uma luz, um rasto e um halo à volta do cursor de texto nos teus terminais.
+Needs kitty 0.50 or newer for the light: until then, only the cursor's shape and colour	Precisa do kitty 0.50 ou mais recente para a luz: até lá, só a forma e a cor do cursor
+Needs one more package for the light: until then, only the cursor's shape and colour	Precisa de mais um pacote para a luz: até lá, só a forma e a cor do cursor
+The light, the trail and the halo	A luz, o rasto e o halo
+A trail of its own, in your colour and length	Um rasto próprio, na tua cor e comprimento
+The cursor's shape, blinking and colour	A forma do cursor, o piscar e a cor
+Light up the text cursor	Iluminar o cursor de texto
+Open terminals change at once, where they can. Your own settings files stay as they are: turning this off takes everything out again.	Os terminais abertos mudam logo, onde podem. Os teus próprios ficheiros de definições ficam como estão: desligar isto volta a retirar tudo.
+Terminals	Terminais
+What each one can do. A terminal turned off here keeps its own cursor.	O que cada um consegue fazer. Um terminal desligado aqui mantém o seu próprio cursor.
+None of the terminals this works with is installed: kitty, Ghostty, Rio, Alacritty, foot or WezTerm.	Nenhum dos terminais com que isto funciona está instalado: kitty, Ghostty, Rio, Alacritty, foot ou WezTerm.
+Install shader-slang for kitty	Instalar o shader-slang para o kitty
+The mouse cursor's trail, halo and colours, changing with them, or ones made here.	O rasto, o halo e as cores do cursor do rato, a mudar com eles, ou outros feitos aqui.
+Made here	Feito aqui
+Same as the mouse cursor	Igual ao cursor do rato
+Lantern	Lanterna
+Light the letters	Iluminar as letras
+The text near the cursor takes its colour while you type.	O texto perto do cursor ganha a cor dele enquanto escreves.
+How far	Até onde
+%1 letters	%1 letras
+How bright	Quão brilhante
+Embers	Brasas
+Small sparks rise from what you type.	Pequenas faíscas sobem do que escreves.
+What the cursor leaves behind as it moves.	O que o cursor deixa para trás ao mover-se.
+How long it stays.	Quanto tempo fica.
+Compared to a line of text.	Em comparação com uma linha de texto.
+What sits around the cursor.	O que fica à volta do cursor.
+While typing	Ao escrever
+The theme's change with it. With your own, the cursor itself takes the first one.	As do tema mudam com ele. Com as tuas, o próprio cursor fica com a primeira.
+Programs that choose a cursor of their own, editors for instance, still get it.	Os programas que escolhem um cursor próprio, como os editores, continuam a tê-lo.
+As the terminal has it	Como o terminal o tem
+Block	Bloco
+Blinking	A piscar
+The look as it came. It stays on or off, in the same terminals.	O visual original. Fica ligado ou desligado, nos mesmos terminais.
+Reset the look	Repor o visual
+Light around the text cursor	Luz à volta do cursor de texto
+Cursor trail in the terminal	Rasto do cursor no terminal
+Text cursor shape	Forma do cursor de texto
+Blinking cursor	Cursor a piscar
+Thin line	Linha fina

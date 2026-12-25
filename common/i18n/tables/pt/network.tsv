@@ -1,0 +1,45 @@
+Your school's setup file (optional): the .eap-config from cat.eduroam.org fills in the rest	O ficheiro de configuração da tua escola (opcional): o .eap-config de cat.eduroam.org preenche o resto
+How to check that the network is the real one	Como verificar que a rede é a verdadeira
+System certificates	Certificados do sistema
+A certificate file	Um ficheiro de certificado
+Don't check	Não verificar
+Not safe: someone who copies this network's name can read your password. Only for a network that gives out no certificate.	Não é seguro: quem copiar o nome desta rede pode ler a tua palavra-passe. Só para uma rede que não fornece certificado.
+CA certificate file, e.g. ~/Downloads/ca.pem	Ficheiro de certificado CA, p. ex. ~/Downloads/ca.pem
+Allow old encryption (TLS 1.0 and 1.1), for a sign-in server that has nothing newer	Permitir encriptação antiga (TLS 1.0 e 1.1), para um servidor de início de sessão que não tem nada mais recente
+Account	Conta
+the network refused the sign-in: check the username (often with @your-school) and the password	a rede recusou o início de sessão: verifica o nome de utilizador (muitas vezes com @a-tua-escola) e a palavra-passe
+the network refused the sign-in: check the username (often with @your-school) and the password, and the certificate settings	a rede recusou o início de sessão: verifica o nome de utilizador (muitas vezes com @a-tua-escola), a palavra-passe e as definições do certificado
+the sign-in failed: check the method and the certificate settings	o início de sessão falhou: verifica o método e as definições do certificado
+these settings were not accepted: check the method and the certificates	estas definições não foram aceites: verifica o método e os certificados
+the network did not answer the sign-in in time	a rede não respondeu ao início de sessão a tempo
+the network is out of reach	a rede está fora do alcance
+signed in, but the network gave no address	sessão iniciada, mas a rede não deu nenhum endereço
+this is not an eduroam setup file	isto não é um ficheiro de configuração eduroam
+the setup file has no sign-in method this desktop supports	o ficheiro de configuração não tem nenhum método de início de sessão que este ambiente suporte
+Speed test	Teste de velocidade
+Test again	Testar outra vez
+Finding the nearest server…	À procura do servidor mais próximo…
+The test did not finish. Check your connection and try again.	O teste não terminou. Verifica a tua ligação e tenta outra vez.
+Turn a VPN on or off	Ligar ou desligar uma VPN
+Add a VPN	Adicionar uma VPN
+Forget a VPN	Esquecer uma VPN
+On: %1. Your traffic goes through it.	Ligada: %1. O teu tráfego passa por ela.
+Off: you are on the network directly.	Desligada: estás diretamente na rede.
+Send your traffic through a provider, your work or your home.	Envia o teu tráfego através de um fornecedor, do teu trabalho ou da tua casa.
+Add from a file	Adicionar a partir de um ficheiro
+Add this VPN	Adicionar esta VPN
+Its name	O nome dela
+The file also asks for commands to run or settings of its own tool (%1). They are left out.	O ficheiro pede também para executar comandos ou definições da sua própria ferramenta (%1). Ficam de fora.
+This is an OpenVPN file, which needs one small package first. Install it, then add the VPN.	Este é um ficheiro OpenVPN, que precisa primeiro de um pequeno pacote. Instala-o e depois adiciona a VPN.
+Install OpenVPN support	Instalar o suporte OpenVPN
+Your VPNs	As tuas VPN
+Really forget it?	Esquecer mesmo?
+The switch turns a WireGuard VPN on by itself whenever you are online.	O interruptor liga sozinho uma VPN WireGuard sempre que estás online.
+How to get one	Como arranjar uma
+On your provider's site, look for a WireGuard or OpenVPN configuration and download the file for Linux (.conf or .ovpn). A home router or your work can give you the same kind of file. Then press “Add from a file”.	No site do teu fornecedor, procura uma configuração WireGuard ou OpenVPN e transfere o ficheiro para Linux (.conf ou .ovpn). O router de casa ou o teu trabalho podem dar-te o mesmo tipo de ficheiro. Depois prime «Adicionar a partir de um ficheiro».
+Choose your VPN's file	Escolhe o ficheiro da tua VPN
+%1 was added. Turn it on when you want it.	%1 foi adicionada. Liga-a quando quiseres.
+That did not work: %1	Não resultou: %1
+connect to the internet first	liga-te primeiro à internet
+that is not a WireGuard or OpenVPN file	esse não é um ficheiro WireGuard ou OpenVPN
+that file can't be read	esse ficheiro não pode ser lido

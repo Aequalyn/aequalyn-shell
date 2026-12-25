@@ -1,0 +1,86 @@
+Printers	Printere
+Printing is off.	Udskrivning er slået fra.
+Apps print on %1.	Apps udskriver på %1.
+Add your printer, then print from any app.	Tilføj din printer, og udskriv så fra enhver app.
+Look for printers	Led efter printere
+Looking for printers…	Leder efter printere…
+Printing	Udskrivning
+Printing…	Udskriver…
+Getting it ready. The first time this can take a few minutes.	Gør det klar. Første gang kan det tage et par minutter.
+Turning it on installs what printing needs.	Når du slår det til, installeres det, udskrivning kræver.
+It starts by itself when you print something.	Det starter af sig selv, når du udskriver noget.
+Your printers	Dine printere
+Every app's print window has them too.	De findes også i alle apps' udskriftsvindue.
+Used by default	Bruges som standard
+Use by default	Brug som standard
+Print a test page	Udskriv en testside
+Really remove it?	Vil du virkelig fjerne den?
+Paper, sides and colours	Papir, sider og farver
+Both sides	Begge sider
+Both sides, flipped up	Begge sider, vendt opad
+One side	Én side
+Black and white	Sort-hvid
+Fast grey	Hurtig grå
+Draft	Kladde
+DL envelope	DL-kuvert
+C5 envelope	C5-kuvert
+US envelope	US-kuvert
+Ink or toner	Blæk eller toner
+Go on printing	Fortsæt udskrivningen
+Pause it	Sæt på pause
+Waiting to be printed	Venter på udskrivning
+A document	Et dokument
+%1 needs a driver	%1 kræver en driver
+It is an older printer. Install one of these, then try again.	Det er en ældre printer. Installér en af disse, og prøv igen.
+Or try a general one, which many printers understand:	Eller prøv en generel, som mange printere forstår:
+Use this one	Brug denne
+Printers around you	Printere omkring dig
+On your network and on USB.	På dit netværk og på USB.
+No new printer answered. Check that it is on and on the same network as this computer, or on its USB cable.	Ingen ny printer svarede. Tjek, at den er tændt og på samme netværk som denne computer eller tilsluttet med USB-kabel.
+The firewall keeps printers on the network from being found. Let “Printers and screens on your network” in on the Firewall page.	Firewallen forhindrer, at printere på netværket bliver fundet. Luk »Printere og skærme på dit netværk« ind på siden Firewall.
+Open Firewall	Åbn Firewall
+On this computer	På denne computer
+On the network	På netværket
+Adding…	Tilføjer…
+Add by address	Tilføj med adresse
+For one that is not found: its number on the network, often on the printer's own screen.	Til en, der ikke bliver fundet: dens nummer på netværket, ofte på printerens egen skærm.
+Its name (optional)	Dens navn (valgfrit)
+%1 is ready to print.	%1 er klar til at udskrive.
+A test page is on its way to %1.	En testside er på vej til %1.
+Print	Udskriv
+Printing “%1”…	Udskriver »%1«…
+Printing %1 files…	Udskriver %1 filer…
+“%1” is on its way to %2	»%1« er på vej til %2
+%1 files are on their way to %2	%1 filer er på vej til %2
+Add a printer	Tilføj en printer
+Turn printing on or off	Slå udskrivning til eller fra
+Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.	Installerer det, der mangler til udskrivning (CUPS, Avahi), og slår det så til eller fra, som valgt på siden Printere.
+The paper is jammed	Papiret sidder fast
+Out of paper	Ikke mere papir
+A cover is open	Et dæksel er åbent
+Out of ink or toner	Ikke mere blæk eller toner
+It can't be reached: is it on?	Der er ikke forbindelse til den: er den tændt?
+Reaching the printer…	Kontakter printeren…
+Ink or toner is low	Blæk eller toner er ved at være brugt op
+Paper is low	Papiret er ved at være brugt op
+Its driver does not work here	Dens driver virker ikke her
+Its driver is not complete	Dens driver er ikke komplet
+Only an administrator of this computer can change its printers.	Kun en administrator på denne computer kan ændre dens printere.
+The printer did not answer. Is it on, and on the same network?	Printeren svarede ikke. Er den tændt og på samme netværk?
+The printer could not be added.	Printeren kunne ikke tilføjes.
+That is not a printer's address.	Det er ikke en printers adresse.
+There is no printer yet.	Der er ingen printer endnu.
+There is no such printer.	Der findes ingen sådan printer.
+The file can't be read.	Filen kan ikke læses.
+This kind of file can't be printed as it is. Open it in its app and print from there.	Denne slags fil kan ikke udskrives, som den er. Åbn den i dens app, og udskriv derfra.
+LibreOffice is needed to print this kind of file.	LibreOffice er nødvendig for at udskrive denne slags fil.
+It could not be printed.	Det kunne ikke udskrives.
+The print system could not be installed. Update the computer first (Control Center, Updates), then try again.	Udskrivningssystemet kunne ikke installeres. Opdatér computeren først (Kontrolcenter, Opdateringer), og prøv igen.
+Printing could not be turned on.	Udskrivning kunne ikke slås til.
+Printing could not be turned off.	Udskrivning kunne ikke slås fra.
+Waiting	Venter
+Stopped	Stoppet
+Quality	Kvalitet
+Best	Bedst
+it did not work	det virkede ikke
+The printer has no such choice.	Printeren har ikke det valg.

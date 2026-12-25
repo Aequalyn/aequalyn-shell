@@ -1,0 +1,45 @@
+Your school's setup file (optional): the .eap-config from cat.eduroam.org fills in the rest	Skolans inställningsfil (valfritt): .eap-config från cat.eduroam.org fyller i resten
+How to check that the network is the real one	Hur man kontrollerar att nätverket är det äkta
+System certificates	Systemets certifikat
+A certificate file	En certifikatfil
+Don't check	Kontrollera inte
+Not safe: someone who copies this network's name can read your password. Only for a network that gives out no certificate.	Inte säkert: den som kopierar nätverkets namn kan läsa ditt lösenord. Bara för ett nätverk som inte delar ut något certifikat.
+CA certificate file, e.g. ~/Downloads/ca.pem	CA-certifikatfil, t.ex. ~/Downloads/ca.pem
+Allow old encryption (TLS 1.0 and 1.1), for a sign-in server that has nothing newer	Tillåt gammal kryptering (TLS 1.0 och 1.1), för en inloggningsserver som inte har något nyare
+Account	Konto
+the network refused the sign-in: check the username (often with @your-school) and the password	nätverket nekade inloggningen: kontrollera användarnamnet (ofta med @din-skola) och lösenordet
+the network refused the sign-in: check the username (often with @your-school) and the password, and the certificate settings	nätverket nekade inloggningen: kontrollera användarnamnet (ofta med @din-skola), lösenordet och certifikatinställningarna
+the sign-in failed: check the method and the certificate settings	inloggningen misslyckades: kontrollera metoden och certifikatinställningarna
+these settings were not accepted: check the method and the certificates	de här inställningarna godtogs inte: kontrollera metoden och certifikaten
+the network did not answer the sign-in in time	nätverket svarade inte på inloggningen i tid
+the network is out of reach	nätverket är utom räckhåll
+signed in, but the network gave no address	inloggad, men nätverket gav ingen adress
+this is not an eduroam setup file	det här är inte en inställningsfil för eduroam
+the setup file has no sign-in method this desktop supports	inställningsfilen har ingen inloggningsmetod som det här skrivbordet stöder
+Speed test	Hastighetstest
+Test again	Testa igen
+Finding the nearest server…	Letar efter närmaste server…
+The test did not finish. Check your connection and try again.	Testet blev inte klart. Kontrollera anslutningen och försök igen.
+Turn a VPN on or off	Slå på eller av ett VPN
+Add a VPN	Lägg till ett VPN
+Forget a VPN	Glöm ett VPN
+On: %1. Your traffic goes through it.	På: %1. Din trafik går genom det.
+Off: you are on the network directly.	Av: du är direkt på nätverket.
+Send your traffic through a provider, your work or your home.	Skicka din trafik genom en leverantör, ditt jobb eller ditt hem.
+Add from a file	Lägg till från en fil
+Add this VPN	Lägg till det här VPN:et
+Its name	Dess namn
+The file also asks for commands to run or settings of its own tool (%1). They are left out.	Filen ber också om att köra kommandon eller om inställningar för sitt eget verktyg (%1). De utelämnas.
+This is an OpenVPN file, which needs one small package first. Install it, then add the VPN.	Det här är en OpenVPN-fil, som först behöver ett litet paket. Installera det och lägg sedan till VPN:et.
+Install OpenVPN support	Installera OpenVPN-stöd
+Your VPNs	Dina VPN
+Really forget it?	Glömma det på riktigt?
+The switch turns a WireGuard VPN on by itself whenever you are online.	Brytaren slår på ett WireGuard-VPN av sig själv när du är uppkopplad.
+How to get one	Så skaffar du ett
+On your provider's site, look for a WireGuard or OpenVPN configuration and download the file for Linux (.conf or .ovpn). A home router or your work can give you the same kind of file. Then press “Add from a file”.	Leta på leverantörens webbplats efter en WireGuard- eller OpenVPN-konfiguration och hämta filen för Linux (.conf eller .ovpn). En router hemma eller ditt jobb kan ge dig samma slags fil. Tryck sedan på ”Lägg till från en fil”.
+Choose your VPN's file	Välj filen för ditt VPN
+%1 was added. Turn it on when you want it.	%1 lades till. Slå på det när du vill.
+That did not work: %1	Det fungerade inte: %1
+connect to the internet first	anslut till internet först
+that is not a WireGuard or OpenVPN file	det är inte en WireGuard- eller OpenVPN-fil
+that file can't be read	den filen kan inte läsas

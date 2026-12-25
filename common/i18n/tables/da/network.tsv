@@ -1,0 +1,45 @@
+Your school's setup file (optional): the .eap-config from cat.eduroam.org fills in the rest	Din skoles opsætningsfil (valgfrit): .eap-config fra cat.eduroam.org udfylder resten
+How to check that the network is the real one	Hvordan det tjekkes, at netværket er det ægte
+System certificates	Systemets certifikater
+A certificate file	En certifikatfil
+Don't check	Tjek ikke
+Not safe: someone who copies this network's name can read your password. Only for a network that gives out no certificate.	Ikke sikkert: den, der kopierer netværkets navn, kan læse din adgangskode. Kun til et netværk, der ikke udleverer et certifikat.
+CA certificate file, e.g. ~/Downloads/ca.pem	CA-certifikatfil, f.eks. ~/Downloads/ca.pem
+Allow old encryption (TLS 1.0 and 1.1), for a sign-in server that has nothing newer	Tillad gammel kryptering (TLS 1.0 og 1.1) til en loginserver, der ikke har noget nyere
+Account	Konto
+the network refused the sign-in: check the username (often with @your-school) and the password	netværket afviste login: tjek brugernavnet (ofte med @din-skole) og adgangskoden
+the network refused the sign-in: check the username (often with @your-school) and the password, and the certificate settings	netværket afviste login: tjek brugernavnet (ofte med @din-skole), adgangskoden og certifikatindstillingerne
+the sign-in failed: check the method and the certificate settings	login mislykkedes: tjek metoden og certifikatindstillingerne
+these settings were not accepted: check the method and the certificates	disse indstillinger blev ikke godtaget: tjek metoden og certifikaterne
+the network did not answer the sign-in in time	netværket svarede ikke på login i tide
+the network is out of reach	netværket er uden for rækkevidde
+signed in, but the network gave no address	logget ind, men netværket gav ingen adresse
+this is not an eduroam setup file	dette er ikke en opsætningsfil til eduroam
+the setup file has no sign-in method this desktop supports	opsætningsfilen har ingen loginmetode, som dette skrivebord understøtter
+Speed test	Hastighedstest
+Test again	Test igen
+Finding the nearest server…	Finder nærmeste server…
+The test did not finish. Check your connection and try again.	Testen blev ikke færdig. Tjek din forbindelse, og prøv igen.
+Turn a VPN on or off	Slå en VPN til eller fra
+Add a VPN	Tilføj en VPN
+Forget a VPN	Glem en VPN
+On: %1. Your traffic goes through it.	Til: %1. Din trafik går igennem den.
+Off: you are on the network directly.	Fra: du er direkte på netværket.
+Send your traffic through a provider, your work or your home.	Send din trafik gennem en udbyder, dit arbejde eller dit hjem.
+Add from a file	Tilføj fra en fil
+Add this VPN	Tilføj denne VPN
+Its name	Dens navn
+The file also asks for commands to run or settings of its own tool (%1). They are left out.	Filen beder også om at køre kommandoer eller om indstillinger til sit eget værktøj (%1). De udelades.
+This is an OpenVPN file, which needs one small package first. Install it, then add the VPN.	Dette er en OpenVPN-fil, som først kræver en lille pakke. Installér den, og tilføj så VPN'en.
+Install OpenVPN support	Installér OpenVPN-understøttelse
+Your VPNs	Dine VPN'er
+Really forget it?	Vil du virkelig glemme den?
+The switch turns a WireGuard VPN on by itself whenever you are online.	Kontakten slår selv en WireGuard-VPN til, når du er online.
+How to get one	Sådan får du en
+On your provider's site, look for a WireGuard or OpenVPN configuration and download the file for Linux (.conf or .ovpn). A home router or your work can give you the same kind of file. Then press “Add from a file”.	Led på din udbyders hjemmeside efter en WireGuard- eller OpenVPN-konfiguration, og hent filen til Linux (.conf eller .ovpn). En router derhjemme eller dit arbejde kan give dig samme slags fil. Tryk så på »Tilføj fra en fil«.
+Choose your VPN's file	Vælg din VPN's fil
+%1 was added. Turn it on when you want it.	%1 blev tilføjet. Slå den til, når du vil.
+That did not work: %1	Det virkede ikke: %1
+connect to the internet first	opret forbindelse til internettet først
+that is not a WireGuard or OpenVPN file	det er ikke en WireGuard- eller OpenVPN-fil
+that file can't be read	den fil kan ikke læses

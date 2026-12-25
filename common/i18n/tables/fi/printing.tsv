@@ -1,0 +1,86 @@
+Printers	Tulostimet
+Printing is off.	Tulostus on pois päältä.
+Apps print on %1.	Sovellukset tulostavat laitteelle %1.
+Add your printer, then print from any app.	Lisää tulostimesi ja tulosta sitten mistä tahansa sovelluksesta.
+Look for printers	Etsi tulostimia
+Looking for printers…	Etsitään tulostimia…
+Printing	Tulostus
+Printing…	Tulostetaan…
+Getting it ready. The first time this can take a few minutes.	Valmistellaan. Ensimmäisellä kerralla tämä voi kestää muutaman minuutin.
+Turning it on installs what printing needs.	Päälle kytkeminen asentaa tulostuksen tarvitsemat osat.
+It starts by itself when you print something.	Se käynnistyy itsestään, kun tulostat jotain.
+Your printers	Tulostimesi
+Every app's print window has them too.	Ne näkyvät myös kaikkien sovellusten tulostusikkunoissa.
+Used by default	Käytössä oletuksena
+Use by default	Käytä oletuksena
+Print a test page	Tulosta testisivu
+Really remove it?	Poistetaanko varmasti?
+Paper, sides and colours	Paperi, puolet ja värit
+Both sides	Molemmat puolet
+Both sides, flipped up	Molemmat puolet, käännetty ylöspäin
+One side	Yksi puoli
+Black and white	Mustavalkoinen
+Fast grey	Nopea harmaa
+Draft	Luonnos
+DL envelope	DL-kirjekuori
+C5 envelope	C5-kirjekuori
+US envelope	US-kirjekuori
+Ink or toner	Muste tai väriaine
+Go on printing	Jatka tulostusta
+Pause it	Keskeytä
+Waiting to be printed	Odottaa tulostusta
+A document	Asiakirja
+%1 needs a driver	%1 tarvitsee ajurin
+It is an older printer. Install one of these, then try again.	Se on vanhempi tulostin. Asenna jokin näistä ja yritä uudelleen.
+Or try a general one, which many printers understand:	Tai kokeile yleisajuria, jota monet tulostimet ymmärtävät:
+Use this one	Käytä tätä
+Printers around you	Tulostimet lähelläsi
+On your network and on USB.	Verkossasi ja USB:ssä.
+No new printer answered. Check that it is on and on the same network as this computer, or on its USB cable.	Yksikään uusi tulostin ei vastannut. Tarkista, että se on päällä ja samassa verkossa kuin tämä tietokone tai kytketty USB-kaapelilla.
+The firewall keeps printers on the network from being found. Let “Printers and screens on your network” in on the Firewall page.	Palomuuri estää verkon tulostimien löytymisen. Päästä ”Verkkosi tulostimet ja näytöt” sisään Palomuuri-sivulla.
+Open Firewall	Avaa Palomuuri
+On this computer	Tässä tietokoneessa
+On the network	Verkossa
+Adding…	Lisätään…
+Add by address	Lisää osoitteella
+For one that is not found: its number on the network, often on the printer's own screen.	Tulostimelle, jota ei löydy: sen numero verkossa, usein tulostimen omalla näytöllä.
+Its name (optional)	Sen nimi (valinnainen)
+%1 is ready to print.	%1 on valmis tulostamaan.
+A test page is on its way to %1.	Testisivu on matkalla laitteelle %1.
+Print	Tulosta
+Printing “%1”…	Tulostetaan ”%1”…
+Printing %1 files…	Tulostetaan %1 tiedostoa…
+“%1” is on its way to %2	”%1” on matkalla laitteelle %2
+%1 files are on their way to %2	%1 tiedostoa on matkalla laitteelle %2
+Add a printer	Lisää tulostin
+Turn printing on or off	Kytke tulostus päälle tai pois
+Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.	Asentaa puuttuvat tulostuksen osat (CUPS, Avahi) ja kytkee sitten tulostuksen päälle tai pois Tulostimet-sivun valinnan mukaan.
+The paper is jammed	Paperi on jumissa
+Out of paper	Paperi on loppu
+A cover is open	Luukku on auki
+Out of ink or toner	Muste tai väriaine on loppu
+It can't be reached: is it on?	Siihen ei saada yhteyttä: onko se päällä?
+Reaching the printer…	Otetaan yhteyttä tulostimeen…
+Ink or toner is low	Muste tai väriaine on vähissä
+Paper is low	Paperi on vähissä
+Its driver does not work here	Sen ajuri ei toimi täällä
+Its driver is not complete	Sen ajuri ei ole täydellinen
+Only an administrator of this computer can change its printers.	Vain tämän tietokoneen ylläpitäjä voi muuttaa sen tulostimia.
+The printer did not answer. Is it on, and on the same network?	Tulostin ei vastannut. Onko se päällä ja samassa verkossa?
+The printer could not be added.	Tulostinta ei voitu lisätä.
+That is not a printer's address.	Se ei ole tulostimen osoite.
+There is no printer yet.	Tulostinta ei ole vielä.
+There is no such printer.	Sellaista tulostinta ei ole.
+The file can't be read.	Tiedostoa ei voi lukea.
+This kind of file can't be printed as it is. Open it in its app and print from there.	Tällaista tiedostoa ei voi tulostaa sellaisenaan. Avaa se omassa sovelluksessaan ja tulosta sieltä.
+LibreOffice is needed to print this kind of file.	Tällaisen tiedoston tulostamiseen tarvitaan LibreOffice.
+It could not be printed.	Tulostus ei onnistunut.
+The print system could not be installed. Update the computer first (Control Center, Updates), then try again.	Tulostusjärjestelmää ei voitu asentaa. Päivitä ensin tietokone (Ohjauskeskus, Päivitykset) ja yritä uudelleen.
+Printing could not be turned on.	Tulostusta ei voitu kytkeä päälle.
+Printing could not be turned off.	Tulostusta ei voitu kytkeä pois.
+Waiting	Odottaa
+Stopped	Pysäytetty
+Quality	Laatu
+Best	Paras
+it did not work	se ei onnistunut
+The printer has no such choice.	Tulostimessa ei ole sellaista vaihtoehtoa.

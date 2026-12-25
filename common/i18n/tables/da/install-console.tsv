@@ -1,0 +1,50 @@
+Already installed	Allerede installeret
+Checking what is installed…	Tjekker, hvad der er installeret…
+Install chooser	Installationsvælger
+Search all install options	Søg i alle installationsmuligheder
+Nothing to install by that name	Intet at installere med det navn
+Setting up	Sætter op
+Service	Tjeneste
+Editor	Editor
+Chromium sign-in	Chromium-login
+Xbox Controllers	Xbox-controllere
+Only one screen is connected	Kun én skærm er tilsluttet
+Every screen shows the console	Alle skærme viser konsollen
+Each screen shows its own again	Hver skærm viser sit eget igen
+Only one screen is connected: the apps show where the games do	Kun én skærm er tilsluttet: apps vises, hvor spillene vises
+The apps show on the games' screen again	Apps vises på spillenes skærm igen
+The apps go to another screen once every screen stops showing the console	Apps går til en anden skærm, når ikke alle skærme viser konsollen længere
+The apps show on the other screen, the games on this one	Apps vises på den anden skærm, spillene på denne
+Thirty apps are there: take one away first (X on it)	Der er allerede tredive apps: fjern en først (X på den)
+The colours of everything	Farverne på det hele
+The picture behind the console	Billedet bag konsollen
+Controllers, headsets, speakers	Controllere, headset, højttalere
+Output, input, volume	Udgang, indgang, lydstyrke
+Resolution, refresh rate, scale	Opløsning, opdateringshastighed, skala
+Games, apps, themes	Spil, apps, temaer
+Every other setting	Alle andre indstillinger
+Commands, scripts, anything a terminal is for	Kommandoer, scripts, alt hvad en terminal er til
+To type without a keyboard (Y on the controller)	Til at skrive uden tastatur (Y på controlleren)
+Back to the login screen, to pick the desktop	Tilbage til loginskærmen for at vælge skrivebordet
+The terminal is open	Terminalen er åben
+Five games are running: close one first (Playing, then X)	Fem spil kører: luk et først (Afspiller, så X)
+Steam Big Picture has the controller: close it to use the console with it	Steam Big Picture har controlleren: luk det for at bruge konsollen med den
+No launchers yet. Launchers like Sober (Roblox), Minecraft's, Lutris and Heroic show here: install one from the Store (Settings, then Store).	Ingen startere endnu. Startere som Sober (Roblox), Minecrafts, Lutris og Heroic vises her: installér en fra butikken (Indstillinger, så Butikken).
+No games yet. The games of Steam, Lutris, Heroic and Prism Launcher, Minecraft's instances, and every app filed as a game show here: install one, or games from the Store (Settings, then Store). Launchers have their own tab.	Ingen spil endnu. Spillene fra Steam, Lutris, Heroic og Prism Launcher, Minecrafts instanser og alle apps, der regnes som spil, vises her: installér en eller spil fra butikken (Indstillinger, så Butikken). Startere har deres egen fane.
+Start a game from Games or Launchers: it plays here	Start et spil fra Spil eller Startere: det spilles her
+The first screen	Den første skærm
+Off: A turns it on	Slukket: A tænder den
+Off: the apps show where the games do	Fra: apps vises, hvor spillene vises
+Back to the game	Tilbage til spillet
+Console	Konsol
+Keyboard	Tastatur
+Closing the game	Lukker spillet
+%1  show it      %2  close it	%1  vis      %2  luk
+Log out? %1 again within a few seconds to log out	Log ud? %1 igen inden for et par sekunder for at logge ud
+Restart? %1 again within a few seconds to restart	Genstart? %1 igen inden for et par sekunder for at genstarte
+Shut down? %1 again within a few seconds to shut down	Luk ned? %1 igen inden for et par sekunder for at lukke ned
+Shift	Shift
+space	mellemrum
+Five apps are open: close one first (Playing, then X on it)	Fem apps er åbne: luk en først (Afspiller, så X på den)
+%1 did not start	%1 startede ikke
+The game did not start	Spillet startede ikke

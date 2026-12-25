@@ -1,0 +1,86 @@
+Printers	Drukarki
+Printing is off.	Drukowanie jest wyłączone.
+Apps print on %1.	Aplikacje drukują na %1.
+Add your printer, then print from any app.	Dodaj drukarkę, a potem drukuj z dowolnej aplikacji.
+Look for printers	Szukaj drukarek
+Looking for printers…	Szukanie drukarek…
+Printing	Drukowanie
+Printing…	Drukowanie…
+Getting it ready. The first time this can take a few minutes.	Przygotowywanie. Za pierwszym razem może to potrwać kilka minut.
+Turning it on installs what printing needs.	Włączenie zainstaluje to, czego potrzebuje drukowanie.
+It starts by itself when you print something.	Uruchamia się samo, gdy coś drukujesz.
+Your printers	Twoje drukarki
+Every app's print window has them too.	Są też w oknie drukowania każdej aplikacji.
+Used by default	Używana domyślnie
+Use by default	Używaj domyślnie
+Print a test page	Wydrukuj stronę testową
+Really remove it?	Na pewno usunąć?
+Paper, sides and colours	Papier, strony i kolory
+Both sides	Dwustronnie
+Both sides, flipped up	Dwustronnie, przewracane do góry
+One side	Jednostronnie
+Black and white	Czarno-białe
+Fast grey	Szybka szarość
+Draft	Wersja robocza
+DL envelope	Koperta DL
+C5 envelope	Koperta C5
+US envelope	Koperta amerykańska
+Ink or toner	Tusz lub toner
+Go on printing	Drukuj dalej
+Pause it	Wstrzymaj
+Waiting to be printed	Czeka na wydruk
+A document	Dokument
+%1 needs a driver	%1 wymaga sterownika
+It is an older printer. Install one of these, then try again.	To starsza drukarka. Zainstaluj jeden z tych i spróbuj ponownie.
+Or try a general one, which many printers understand:	Albo wypróbuj ogólny, który rozumie wiele drukarek:
+Use this one	Użyj tego
+Printers around you	Drukarki w pobliżu
+On your network and on USB.	W twojej sieci i na USB.
+No new printer answered. Check that it is on and on the same network as this computer, or on its USB cable.	Żadna nowa drukarka nie odpowiedziała. Sprawdź, czy jest włączona i w tej samej sieci co ten komputer albo podłączona kablem USB.
+The firewall keeps printers on the network from being found. Let “Printers and screens on your network” in on the Firewall page.	Zapora sieciowa nie pozwala znaleźć drukarek w sieci. Wpuść „Drukarki i ekrany w twojej sieci” na stronie Zapora sieciowa.
+Open Firewall	Otwórz zaporę sieciową
+On this computer	Na tym komputerze
+On the network	W sieci
+Adding…	Dodawanie…
+Add by address	Dodaj po adresie
+For one that is not found: its number on the network, often on the printer's own screen.	Dla takiej, której nie znaleziono: jej numer w sieci, często na ekranie samej drukarki.
+Its name (optional)	Jej nazwa (opcjonalnie)
+%1 is ready to print.	%1: gotowe do drukowania.
+A test page is on its way to %1.	Strona testowa jest w drodze do %1.
+Print	Drukuj
+Printing “%1”…	Drukowanie „%1”…
+Printing %1 files…	Drukowanie plików: %1…
+“%1” is on its way to %2	„%1” jest w drodze do %2
+%1 files are on their way to %2	Pliki w drodze do %2: %1
+Add a printer	Dodaj drukarkę
+Turn printing on or off	Włącz lub wyłącz drukowanie
+Installs what printing needs where it is missing (CUPS, Avahi), then turns it on or off, as staged by the Printers page.	Instaluje brakujące składniki drukowania (CUPS, Avahi), a potem włącza je lub wyłącza, zgodnie z wyborem na stronie Drukarki.
+The paper is jammed	Papier się zaciął
+Out of paper	Brak papieru
+A cover is open	Pokrywa jest otwarta
+Out of ink or toner	Brak tuszu lub tonera
+It can't be reached: is it on?	Nie można się z nią połączyć: czy jest włączona?
+Reaching the printer…	Łączenie z drukarką…
+Ink or toner is low	Tusz lub toner się kończy
+Paper is low	Papier się kończy
+Its driver does not work here	Jej sterownik tu nie działa
+Its driver is not complete	Jej sterownik jest niekompletny
+Only an administrator of this computer can change its printers.	Tylko administrator tego komputera może zmieniać jego drukarki.
+The printer did not answer. Is it on, and on the same network?	Drukarka nie odpowiedziała. Czy jest włączona i w tej samej sieci?
+The printer could not be added.	Nie udało się dodać drukarki.
+That is not a printer's address.	To nie jest adres drukarki.
+There is no printer yet.	Nie ma jeszcze żadnej drukarki.
+There is no such printer.	Nie ma takiej drukarki.
+The file can't be read.	Nie można odczytać pliku.
+This kind of file can't be printed as it is. Open it in its app and print from there.	Tego rodzaju pliku nie można wydrukować bezpośrednio. Otwórz go w jego aplikacji i wydrukuj stamtąd.
+LibreOffice is needed to print this kind of file.	Do wydrukowania tego rodzaju pliku potrzebny jest LibreOffice.
+It could not be printed.	Nie udało się wydrukować.
+The print system could not be installed. Update the computer first (Control Center, Updates), then try again.	Nie udało się zainstalować systemu drukowania. Najpierw zaktualizuj komputer (Centrum sterowania, Aktualizacje), a potem spróbuj ponownie.
+Printing could not be turned on.	Nie udało się włączyć drukowania.
+Printing could not be turned off.	Nie udało się wyłączyć drukowania.
+Waiting	Czeka
+Stopped	Zatrzymano
+Quality	Jakość
+Best	Najlepsza
+it did not work	nie udało się
+The printer has no such choice.	Drukarka nie ma takiej opcji.

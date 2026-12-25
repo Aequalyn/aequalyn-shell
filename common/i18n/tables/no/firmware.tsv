@@ -1,0 +1,48 @@
+Firmware	Fastvare
+The software inside the computer and its devices, signed by their makers. It is looked for only when you ask, and never installed by itself.	Programvaren inni maskinen og enhetene, signert av produsentene. Den søkes bare når du ber om det, og installeres aldri av seg selv.
+Firmware updates	Fastvareoppdateringer
+This adds fwupd, the program that knows how to install them.	Dette legger til fwupd, programmet som kan installere dem.
+Set up	Sett opp
+Looking for firmware…	Ser etter fastvare…
+There is newer firmware	Det finnes nyere fastvare
+Something waits for you	Noe venter på deg
+No newer firmware	Ingen nyere fastvare
+Sees what can be updated on this computer.	Ser hva som kan oppdateres på denne maskinen.
+Leave the computer on, plugged in, and the device connected.	La maskinen stå på, med laderen i, og enheten tilkoblet.
+%1 was not updated: %2	%1 ble ikke oppdatert: %2
+%1 has its new firmware.	%1 har den nye fastvaren.
+Turn the computer off and on again to finish.	Slå maskinen av og på igjen for å fullføre.
+Restart the computer to finish. It can take a few minutes, with a black screen: leave it on and plugged in.	Start maskinen på nytt for å fullføre. Det kan ta noen minutter med svart skjerm: la den stå på, med laderen i.
+important	viktig
+See more	Se mer
+Not now	Ikke nå
+The last update did not work: %1	Den siste oppdateringen virket ikke: %1
+Save your work and plug in the charger. Do not turn the computer off or unplug the device while it installs: that can break it.	Lagre arbeidet ditt og sett i laderen. Ikke slå av maskinen eller koble fra enheten mens det installeres: det kan ødelegge den.
+It takes about %1 minutes.	Det tar omtrent %1 minutter.
+The device may stop working until it is done.	Enheten kan slutte å virke til det er ferdig.
+It finishes when you turn the computer off and on again.	Det fullføres når du slår maskinen av og på igjen.
+It finishes when you restart the computer.	Det fullføres når du starter maskinen på nytt.
+A disk of this computer is encrypted (BitLocker, or one the computer unlocks by itself). It may ask for its recovery key after this update: have the key at hand first.	En disk i denne maskinen er kryptert (BitLocker, eller en som maskinen låser opp selv). Den kan be om gjenopprettingsnøkkelen etter oppdateringen: ha nøkkelen klar først.
+It was not allowed	Det ble ikke tillatt
+Its signature is not right, so it was not installed	Signaturen stemmer ikke, så den ble ikke installert
+Plug in the charger first	Sett i laderen først
+The battery is too low	Batteriet er for lavt
+Its own battery is too low	Enhetens eget batteri er for lavt
+The device is busy	Enheten er opptatt
+The internet can't be reached	Får ikke kontakt med internett
+Restart the computer to finish its last update	Start maskinen på nytt for å fullføre den siste oppdateringen
+Open the lid first	Åpne lokket først
+Its maker does not allow it here	Produsenten tillater det ikke her
+It is in use	Den er i bruk
+Connect a screen first	Koble til en skjerm først
+It is being updated	Den oppdateres
+Updates are locked in the computer's own setup (BIOS)	Oppdateringer er låst i maskinens eget oppsett (BIOS)
+It can't be updated right now	Den kan ikke oppdateres nå
+fwupd does not answer	fwupd svarer ikke
+fwupd is not installed	fwupd er ikke installert
+Another firmware update is being installed	En annen fastvareoppdatering installeres
+That update is not offered any more, check again	Den oppdateringen tilbys ikke lenger, søk på nytt
+The computer can't be kept awake, so nothing was installed	Maskinen kan ikke holdes våken, så ingenting ble installert
+It is not known how it ended, check again	Det er ukjent hvordan det gikk, søk på nytt
+The list of firmware (LVFS) is turned off on this computer	Listen over fastvare (LVFS) er slått av på denne maskinen
+Nothing newer for %1	Ingenting nyere for %1

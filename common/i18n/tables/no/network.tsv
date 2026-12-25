@@ -1,0 +1,45 @@
+Your school's setup file (optional): the .eap-config from cat.eduroam.org fills in the rest	Skolens oppsettsfil (valgfritt): .eap-config fra cat.eduroam.org fyller ut resten
+How to check that the network is the real one	Hvordan det sjekkes at nettverket er det ekte
+System certificates	Systemets sertifikater
+A certificate file	En sertifikatfil
+Don't check	Ikke sjekk
+Not safe: someone who copies this network's name can read your password. Only for a network that gives out no certificate.	Ikke trygt: den som kopierer navnet på nettverket, kan lese passordet ditt. Bare for et nettverk som ikke gir ut noe sertifikat.
+CA certificate file, e.g. ~/Downloads/ca.pem	CA-sertifikatfil, f.eks. ~/Downloads/ca.pem
+Allow old encryption (TLS 1.0 and 1.1), for a sign-in server that has nothing newer	Tillat gammel kryptering (TLS 1.0 og 1.1), for en innloggingstjener som ikke har noe nyere
+Account	Konto
+the network refused the sign-in: check the username (often with @your-school) and the password	nettverket avviste innloggingen: sjekk brukernavnet (ofte med @skolen-din) og passordet
+the network refused the sign-in: check the username (often with @your-school) and the password, and the certificate settings	nettverket avviste innloggingen: sjekk brukernavnet (ofte med @skolen-din), passordet og sertifikatinnstillingene
+the sign-in failed: check the method and the certificate settings	innloggingen mislyktes: sjekk metoden og sertifikatinnstillingene
+these settings were not accepted: check the method and the certificates	disse innstillingene ble ikke godtatt: sjekk metoden og sertifikatene
+the network did not answer the sign-in in time	nettverket svarte ikke på innloggingen i tide
+the network is out of reach	nettverket er utenfor rekkevidde
+signed in, but the network gave no address	logget inn, men nettverket ga ingen adresse
+this is not an eduroam setup file	dette er ikke en oppsettsfil for eduroam
+the setup file has no sign-in method this desktop supports	oppsettsfilen har ingen innloggingsmetode som dette skrivebordet støtter
+Speed test	Hastighetstest
+Test again	Test på nytt
+Finding the nearest server…	Finner nærmeste tjener…
+The test did not finish. Check your connection and try again.	Testen ble ikke ferdig. Sjekk tilkoblingen og prøv igjen.
+Turn a VPN on or off	Slå et VPN av eller på
+Add a VPN	Legg til et VPN
+Forget a VPN	Glem et VPN
+On: %1. Your traffic goes through it.	På: %1. Trafikken din går gjennom det.
+Off: you are on the network directly.	Av: du er rett på nettverket.
+Send your traffic through a provider, your work or your home.	Send trafikken din gjennom en leverandør, jobben eller hjemmet ditt.
+Add from a file	Legg til fra en fil
+Add this VPN	Legg til dette VPN-et
+Its name	Navnet på det
+The file also asks for commands to run or settings of its own tool (%1). They are left out.	Filen ber også om å kjøre kommandoer eller om innstillinger for sitt eget verktøy (%1). De blir utelatt.
+This is an OpenVPN file, which needs one small package first. Install it, then add the VPN.	Dette er en OpenVPN-fil, som først trenger én liten pakke. Installer den, og legg så til VPN-et.
+Install OpenVPN support	Installer OpenVPN-støtte
+Your VPNs	VPN-ene dine
+Really forget it?	Virkelig glemme det?
+The switch turns a WireGuard VPN on by itself whenever you are online.	Bryteren slår på et WireGuard-VPN av seg selv når du er på nett.
+How to get one	Slik skaffer du et
+On your provider's site, look for a WireGuard or OpenVPN configuration and download the file for Linux (.conf or .ovpn). A home router or your work can give you the same kind of file. Then press “Add from a file”.	Se etter en WireGuard- eller OpenVPN-konfigurasjon på nettstedet til leverandøren, og last ned filen for Linux (.conf eller .ovpn). En ruter hjemme eller jobben kan gi deg samme type fil. Trykk så på «Legg til fra en fil».
+Choose your VPN's file	Velg filen til VPN-et ditt
+%1 was added. Turn it on when you want it.	%1 ble lagt til. Slå det på når du vil.
+That did not work: %1	Det virket ikke: %1
+connect to the internet first	koble til internett først
+that is not a WireGuard or OpenVPN file	det er ikke en WireGuard- eller OpenVPN-fil
+that file can't be read	den filen kan ikke leses

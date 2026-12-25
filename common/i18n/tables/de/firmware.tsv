@@ -1,0 +1,48 @@
+Firmware	Firmware
+The software inside the computer and its devices, signed by their makers. It is looked for only when you ask, and never installed by itself.	Die Software im Inneren des Computers und seiner Geräte, von ihren Herstellern signiert. Gesucht wird nur, wenn du es willst, und nie von selbst installiert.
+Firmware updates	Firmware-Updates
+This adds fwupd, the program that knows how to install them.	Das fügt fwupd hinzu, das Programm, das sie installieren kann.
+Set up	Einrichten
+Looking for firmware…	Suche Firmware…
+There is newer firmware	Es gibt neuere Firmware
+Something waits for you	Etwas wartet auf dich
+No newer firmware	Keine neuere Firmware
+Sees what can be updated on this computer.	Sieht nach, was sich an diesem Computer aktualisieren lässt.
+Leave the computer on, plugged in, and the device connected.	Lass den Computer an, am Strom und das Gerät verbunden.
+%1 was not updated: %2	%1 wurde nicht aktualisiert: %2
+%1 has its new firmware.	%1 hat die neue Firmware.
+Turn the computer off and on again to finish.	Schalte den Computer aus und wieder ein, um abzuschließen.
+Restart the computer to finish. It can take a few minutes, with a black screen: leave it on and plugged in.	Starte den Computer neu, um abzuschließen. Das kann ein paar Minuten mit schwarzem Bildschirm dauern: lass ihn an und am Strom.
+important	wichtig
+See more	Mehr sehen
+Not now	Nicht jetzt
+The last update did not work: %1	Das letzte Update hat nicht geklappt: %1
+Save your work and plug in the charger. Do not turn the computer off or unplug the device while it installs: that can break it.	Speichere deine Arbeit und steck das Ladegerät an. Schalte den Computer während der Installation nicht aus und zieh das Gerät nicht ab: das kann es kaputt machen.
+It takes about %1 minutes.	Es dauert etwa %1 Minuten.
+The device may stop working until it is done.	Das Gerät funktioniert vielleicht nicht, bis es fertig ist.
+It finishes when you turn the computer off and on again.	Es wird fertig, wenn du den Computer aus- und wieder einschaltest.
+It finishes when you restart the computer.	Es wird fertig, wenn du den Computer neu startest.
+A disk of this computer is encrypted (BitLocker, or one the computer unlocks by itself). It may ask for its recovery key after this update: have the key at hand first.	Ein Datenträger dieses Computers ist verschlüsselt (BitLocker oder einer, den der Computer selbst entsperrt). Nach diesem Update fragt er vielleicht nach seinem Wiederherstellungsschlüssel: halte ihn vorher bereit.
+It was not allowed	Es wurde nicht erlaubt
+Its signature is not right, so it was not installed	Die Signatur stimmt nicht, darum wurde sie nicht installiert
+Plug in the charger first	Steck zuerst das Ladegerät an
+The battery is too low	Der Akku ist zu schwach
+Its own battery is too low	Der eigene Akku ist zu schwach
+The device is busy	Das Gerät ist beschäftigt
+The internet can't be reached	Das Internet ist nicht erreichbar
+Restart the computer to finish its last update	Starte den Computer neu, um das letzte Update abzuschließen
+Open the lid first	Öffne zuerst den Deckel
+Its maker does not allow it here	Der Hersteller erlaubt es hier nicht
+It is in use	Es wird gerade benutzt
+Connect a screen first	Schließ zuerst einen Bildschirm an
+It is being updated	Es wird gerade aktualisiert
+Updates are locked in the computer's own setup (BIOS)	Updates sind im Setup des Computers gesperrt (BIOS)
+It can't be updated right now	Es lässt sich gerade nicht aktualisieren
+fwupd does not answer	fwupd antwortet nicht
+fwupd is not installed	fwupd ist nicht installiert
+Another firmware update is being installed	Ein anderes Firmware-Update wird gerade installiert
+That update is not offered any more, check again	Dieses Update wird nicht mehr angeboten, such noch einmal
+The computer can't be kept awake, so nothing was installed	Der Computer lässt sich nicht wach halten, darum wurde nichts installiert
+It is not known how it ended, check again	Es ist nicht bekannt, wie es ausging, such noch einmal
+The list of firmware (LVFS) is turned off on this computer	Die Firmware-Liste (LVFS) ist auf diesem Computer ausgeschaltet
+Nothing newer for %1	Nichts Neueres für %1

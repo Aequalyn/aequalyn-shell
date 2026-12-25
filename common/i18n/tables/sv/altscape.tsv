@@ -1,0 +1,107 @@
+Window switcher: next window	Fönsterväxlare: nästa fönster
+Window switcher: previous window	Fönsterväxlare: föregående fönster
+Window switcher: switch on modifier release	Fönsterväxlare: byt när tangenten släpps
+Scratchpad	Avställningsyta
+Windows in rows, a block per workspace.	Fönster i rader, ett block per arbetsyta.
+Strip	Remsa
+One row of windows across the screen, split by workspace.	En rad fönster över skärmen, uppdelad efter arbetsyta.
+The selected window up front, the others turning away.	Det valda fönstret längst fram, de andra vänder sig bort.
+Windows around a circle, the selection at the top.	Fönster runt en cirkel, det valda överst.
+A column of small previews, the selection big beside it.	En kolumn med små förhandsvisningar, det valda stort bredvid.
+Overview	Översikt
+Every workspace as a little screen, windows where they really are.	Varje arbetsyta som en liten skärm, med fönstren där de verkligen är.
+A deck of windows; the next ones wait behind the selection.	En kortlek av fönster; de nästa väntar bakom det valda.
+Small previews along the bottom, growing around the selection.	Små förhandsvisningar längst ner som växer runt det valda.
+Every window the same size, close together in one panel, the title underneath. Like Windows and macOS.	Alla fönster lika stora, tätt ihop i en panel, med titeln under. Som i Windows och macOS.
+Every window at its own shape, as big as fits, in rows that fill the screen.	Varje fönster i sin egen form, så stort som ryms, i rader som fyller skärmen.
+Columns	Kolumner
+A column per workspace, its windows stacked under its name.	En kolumn per arbetsyta, med fönstren staplade under dess namn.
+Fan	Solfjäder
+The windows spread like a hand of cards, the selected one pulled up.	Fönstren utbredda som en korthand, det valda uppdraget.
+Switcher	Växlare
+Show windows from	Visa fönster från
+All workspaces	Alla arbetsytor
+Other workspaces	Andra arbetsytor
+This monitor	Den här skärmen
+This workspace	Den här arbetsytan
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you.	Alla arbetsytor listar varje öppet fönster. Andra arbetsytor utelämnar den du är på, så du hamnar alltid någon annanstans. Den här skärmen håller sig till skärmen du är på. Den här arbetsytan visar bara fönstren framför dig.
+By workspace	Efter arbetsyta
+Most recent first	Senaste först
+By workspace groups windows under their workspace. Most recent first is the classic order, last used on top.	Efter arbetsyta grupperar fönstren under sin arbetsyta. Senaste först är den klassiska ordningen, senast använt överst.
+Written at the end of ~/.config/hypr/hyprland.lua, so it wins over Aequalyn's own Alt + Tab. Off gives that one back. Shift goes backwards.	Skrivs i slutet av ~/.config/hypr/hyprland.lua, så det går före Aequalyns eget Alt + Tab. Av ger tillbaka det. Shift går bakåt.
+Switch on release	Byt när du släpper
+Let go of Alt (or Super) to jump to the selected window. Off keeps the switcher open until Enter or a click.	Släpp Alt (eller Super) för att hoppa till det valda fönstret. Av håller växlaren öppen tills Enter eller ett klick.
+Scratchpads	Avställningsytor
+Include windows parked on special workspaces.	Ta med fönster som är parkerade på särskilda arbetsytor.
+Empty workspaces	Tomma arbetsytor
+Overview also draws workspaces that have no windows.	Översikt ritar även arbetsytor utan fönster.
+Previews	Förhandsvisningar
+Window previews	Förhandsvisning av fönster
+Live	Levande
+Snapshot	Ögonblicksbild
+Icons only	Bara ikoner
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest.	Levande håller varje förhandsvisning i rörelse medan växlaren är öppen. Ögonblicksbild tar en bildruta. Bara ikoner är lättast.
+Preview size	Förhandsvisningens storlek
+How wide a window preview is, in pixels.	Hur bred en förhandsvisning är, i pixlar.
+Pixels between the previews. 0 packs them edge to edge.	Pixlar mellan förhandsvisningarna. 0 packar dem kant i kant.
+Same size for every window	Samma storlek för alla fönster
+Give every preview the same shape, with the window inside it, instead of each at its own shape. Compact always does.	Ger varje förhandsvisning samma form, med fönstret inuti, i stället för var och en sin egen. Kompakt gör det alltid.
+App icons on the previews (and instead of them when a preview is not ready).	Appikoner på förhandsvisningarna (och i stället för dem när en inte är klar).
+Window titles	Fönstertitlar
+Write the window title under each window. Off shows only the windows.	Skriver fönstertiteln under varje fönster. Av visar bara fönstren.
+Window title size	Fönstertitelns storlek
+The size of the window title under each preview (and of the selected title in Compact). It also follows Text size.	Storleken på fönstertiteln under varje förhandsvisning (och på den valda titeln i Kompakt). Den följer också Textstorlek.
+Attention	Uppmärksamhet
+How a window that asks for attention stands out.	Hur ett fönster som vill ha uppmärksamhet sticker ut.
+Follow theme matches your theme live. Custom lets you choose the background, text and accent. Monochrome removes every hue. By category gives every app its own color.	Följ temat matchar ditt tema direkt. Egen låter dig välja bakgrund, text och accent. Monokrom tar bort alla kulörer. Efter kategori ger varje app sin egen färg.
+Choose Background, Text or Accent, then pick a swatch or type a hex.	Välj Bakgrund, Text eller Accent, och sedan en färgruta eller skriv en hexkod.
+Card style	Kortstil
+The edge around each window: soft is a faint line, outline a clear one, flat none (the selection is always marked).	Kanten runt varje fönster: mjuk är en svag linje, kontur en tydlig, platt ingen (det valda är alltid markerat).
+Draw the edge of the panel in color instead of a plain neutral line: your window border's gradient, one of its colors, or the accent.	Ritar panelens kant i färg i stället för en enkel neutral linje: fönsterramens toning, en av dess färger eller accenten.
+When your theme's window border is a gradient, the outline runs through all its colors, at the same angle.	När temats fönsterram är en toning går konturen genom alla dess färger, i samma vinkel.
+The one color of the outline when it isn't a gradient. The border colors come from your theme's window border, and fall back to the accent when it has none.	Konturens enda färg när den inte är en toning. Ramfärgerna kommer från temats fönsterram och faller tillbaka på accenten när den saknas.
+How much of the accent color washes over the background. 0 keeps it plain.	Hur mycket av accentfärgen som sköljer över bakgrunden. 0 håller den enkel.
+Background of this panel. Window previews stay solid.	Den här panelens bakgrund. Fönstrens förhandsvisningar förblir täta.
+Opening effect	Öppningseffekt
+How the switcher appears.	Hur växlaren visas.
+Closing effect	Stängningseffekt
+How the switcher goes away once you pick a window (the window is focused straight away).	Hur växlaren försvinner när du valt ett fönster (fönstret får fokus direkt).
+Changing windows	Byta fönster
+Grow	Väx
+Lift	Lyft
+How the window you move to stands out each time you press Tab.	Hur fönstret du går till framhävs varje gång du trycker Tab.
+Milliseconds the effects take.	Hur många millisekunder effekterna tar.
+Backdrop	Bakom fönstren
+Behind the switcher	Bakom växlaren
+Darken	Mörkare
+Blur	Oskärpa
+Plain leaves your desktop as it is. Darken shades it. Blur blurs everything behind the windows while you choose.	Enkel lämnar skrivbordet som det är. Mörkare skuggar det. Oskärpa gör allt bakom fönstren suddigt medan du väljer.
+How soft the desktop gets behind the switcher.	Hur mjukt skrivbordet blir bakom växlaren.
+Blur color	Oskärpans färg
+See-through	Genomskinlig
+Theme color	Temafärg
+See-through only blurs. Theme color also washes the blur with your Colors choice (the theme, your custom background, grey, ...).	Genomskinlig gör bara suddigt. Temafärg lägger också ditt val i Färger över oskärpan (temat, din egen bakgrund, grått, ...).
+Color intensity	Färgens styrka
+How strongly the color covers the blur.	Hur starkt färgen täcker oskärpan.
+Backdrop opacity	Opacitet bakom
+How much of the blur (or how much darkening) you see. Lower lets the sharp desktop show through.	Hur mycket av oskärpan (eller mörkret) du ser. Lägre låter det skarpa skrivbordet synas.
+How wide this panel opens.	Hur bred panelen öppnas.
+How tall this panel opens.	Hur hög panelen öppnas.
+Where the bar button opens this panel. You can always pop it out or dock it back from the header.	Var radknappen öppnar panelen. Du kan alltid lossa den eller docka den igen från sidhuvudet.
+What the button on the bar looks like.	Hur knappen på raden ser ut.
+Bar button text	Radknappens text
+Switch	Byt
+Tabs	Flikar
+Used when text is shown.	Används när text visas.
+Window count	Antal fönster
+Show how many windows are open next to the bar button.	Visar hur många fönster som är öppna bredvid radknappen.
+Open the switcher	Öppna växlaren
+What clicking the bar button with the middle mouse button does.	Vad ett klick på radknappen med musens mittknapp gör.
+No windows here	Inga fönster här
+Looking for windows…	Letar efter fönster…
+Written into ~/.config/niri/aequalyn/altscape.kdl, which niri reads last, so it wins over every other Alt + Tab. Off gives niri's own window switcher back. Shift goes backwards.	Skrivs i ~/.config/niri/aequalyn/altscape.kdl, som niri läser sist, så det går före alla andra Alt + Tab. Av ger tillbaka niris egen fönsterväxlare. Shift går bakåt.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on niri every window shows its icon.	Levande håller varje förhandsvisning i rörelse medan växlaren är öppen. Ögonblicksbild tar en bildruta. Bara ikoner är lättast. Fönsterbilder kräver Hyprland: på niri visar varje fönster sin ikon.
+All windows	Alla fönster
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you. labwc does not tell which workspace a window is on, so there every window counts as on this one.	Alla arbetsytor listar varje öppet fönster. Andra arbetsytor utelämnar den du är på, så du hamnar alltid någon annanstans. Den här skärmen håller sig till skärmen du är på. Den här arbetsytan visar bara fönstren framför dig. labwc berättar inte vilken arbetsyta ett fönster är på, så där räknas alla till den här.
+Written into ~/.config/labwc/rc.xml in place of labwc's own Alt + Tab. Off gives that one back. Shift goes backwards.	Skrivs i ~/.config/labwc/rc.xml i stället för labwcs eget Alt + Tab. Av ger tillbaka det. Shift går bakåt.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on labwc every window shows its icon.	Levande håller varje förhandsvisning i rörelse medan växlaren är öppen. Ögonblicksbild tar en bildruta. Bara ikoner är lättast. Fönsterbilder kräver Hyprland: på labwc visar varje fönster sin ikon.

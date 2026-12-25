@@ -1,0 +1,107 @@
+Window switcher: next window	Alternador de janelas: janela seguinte
+Window switcher: previous window	Alternador de janelas: janela anterior
+Window switcher: switch on modifier release	Alternador de janelas: mudar ao soltar a tecla
+Scratchpad	Bloco de rascunho
+Windows in rows, a block per workspace.	Janelas em filas, um bloco por área de trabalho.
+Strip	Faixa
+One row of windows across the screen, split by workspace.	Uma fila de janelas a toda a largura do ecrã, dividida por área de trabalho.
+The selected window up front, the others turning away.	A janela escolhida à frente, as outras a virar-se para o lado.
+Windows around a circle, the selection at the top.	Janelas à volta de um círculo, a escolhida em cima.
+A column of small previews, the selection big beside it.	Uma coluna de pequenas pré-visualizações, com a escolhida em grande ao lado.
+Overview	Vista geral
+Every workspace as a little screen, windows where they really are.	Cada área de trabalho como um pequeno ecrã, com as janelas onde realmente estão.
+A deck of windows; the next ones wait behind the selection.	Um baralho de janelas; as seguintes esperam atrás da escolhida.
+Small previews along the bottom, growing around the selection.	Pequenas pré-visualizações em baixo, a crescer à volta da escolhida.
+Every window the same size, close together in one panel, the title underneath. Like Windows and macOS.	Todas as janelas do mesmo tamanho, juntas num só painel, com o título por baixo. Como no Windows e no macOS.
+Every window at its own shape, as big as fits, in rows that fill the screen.	Cada janela com a sua forma, tão grande quanto couber, em filas que enchem o ecrã.
+Columns	Colunas
+A column per workspace, its windows stacked under its name.	Uma coluna por área de trabalho, com as janelas empilhadas por baixo do nome.
+Fan	Leque
+The windows spread like a hand of cards, the selected one pulled up.	As janelas abertas como uma mão de cartas, com a escolhida puxada para cima.
+Switcher	Alternador
+Show windows from	Mostrar janelas de
+All workspaces	Todas as áreas de trabalho
+Other workspaces	Outras áreas de trabalho
+This monitor	Este monitor
+This workspace	Esta área de trabalho
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you.	Todas as áreas de trabalho lista todas as janelas abertas. Outras áreas de trabalho deixa de fora aquela em que estás, por isso vais sempre parar a outro lado. Este monitor fica-se pelo ecrã em que estás. Esta área de trabalho, só as janelas à tua frente.
+By workspace	Por área de trabalho
+Most recent first	Mais recentes primeiro
+By workspace groups windows under their workspace. Most recent first is the classic order, last used on top.	Por área de trabalho agrupa as janelas sob a sua área. Mais recentes primeiro é a ordem clássica, com a última usada no topo.
+Written at the end of ~/.config/hypr/hyprland.lua, so it wins over Aequalyn's own Alt + Tab. Off gives that one back. Shift goes backwards.	Escrito no fim de ~/.config/hypr/hyprland.lua, por isso ganha ao Alt + Tab do próprio Aequalyn. Desligado devolve esse. Shift anda para trás.
+Switch on release	Mudar ao soltar
+Let go of Alt (or Super) to jump to the selected window. Off keeps the switcher open until Enter or a click.	Solta Alt (ou Super) para saltar para a janela escolhida. Desligado mantém o alternador aberto até Enter ou um clique.
+Scratchpads	Blocos de rascunho
+Include windows parked on special workspaces.	Inclui janelas estacionadas em áreas de trabalho especiais.
+Empty workspaces	Áreas de trabalho vazias
+Overview also draws workspaces that have no windows.	Vista geral desenha também áreas de trabalho sem janelas.
+Previews	Pré-visualizações
+Window previews	Pré-visualizações das janelas
+Live	Ao vivo
+Snapshot	Instantâneo
+Icons only	Só ícones
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest.	Ao vivo mantém cada pré-visualização em movimento enquanto o alternador está aberto. Instantâneo capta uma só imagem. Só ícones é o mais leve.
+Preview size	Tamanho da pré-visualização
+How wide a window preview is, in pixels.	A largura de uma pré-visualização de janela, em píxeis.
+Pixels between the previews. 0 packs them edge to edge.	Píxeis entre as pré-visualizações. 0 encosta-as umas às outras.
+Same size for every window	O mesmo tamanho para todas as janelas
+Give every preview the same shape, with the window inside it, instead of each at its own shape. Compact always does.	Dá a todas as pré-visualizações a mesma forma, com a janela lá dentro, em vez de cada uma com a sua. Compacto fá-lo sempre.
+App icons on the previews (and instead of them when a preview is not ready).	Ícones das aplicações nas pré-visualizações (e em vez delas quando uma não está pronta).
+Window titles	Títulos das janelas
+Write the window title under each window. Off shows only the windows.	Escreve o título por baixo de cada janela. Desligado mostra só as janelas.
+Window title size	Tamanho do título da janela
+The size of the window title under each preview (and of the selected title in Compact). It also follows Text size.	O tamanho do título por baixo de cada pré-visualização (e do título escolhido em Compacto). Segue também o Tamanho do texto.
+Attention	Atenção
+How a window that asks for attention stands out.	Como se destaca uma janela que pede atenção.
+Follow theme matches your theme live. Custom lets you choose the background, text and accent. Monochrome removes every hue. By category gives every app its own color.	Seguir o tema acompanha o teu tema ao vivo. Personalizado deixa-te escolher o fundo, o texto e o destaque. Monocromático retira todas as tonalidades. Por categoria dá a cada aplicação a sua cor.
+Choose Background, Text or Accent, then pick a swatch or type a hex.	Escolhe Fundo, Texto ou Cor de destaque e depois uma amostra, ou escreve um hex.
+Card style	Estilo dos cartões
+The edge around each window: soft is a faint line, outline a clear one, flat none (the selection is always marked).	A borda à volta de cada janela: suave é uma linha ténue, contorno uma bem visível, plano nenhuma (a escolhida está sempre marcada).
+Draw the edge of the panel in color instead of a plain neutral line: your window border's gradient, one of its colors, or the accent.	Desenha a borda do painel a cores em vez de uma simples linha neutra: o gradiente da moldura das janelas, uma das suas cores, ou a cor de destaque.
+When your theme's window border is a gradient, the outline runs through all its colors, at the same angle.	Quando a moldura das janelas do teu tema é um gradiente, o contorno percorre todas as suas cores, no mesmo ângulo.
+The one color of the outline when it isn't a gradient. The border colors come from your theme's window border, and fall back to the accent when it has none.	A cor única do contorno quando não é um gradiente. As cores da moldura vêm da moldura das janelas do teu tema, e recorrem à cor de destaque quando não há nenhuma.
+How much of the accent color washes over the background. 0 keeps it plain.	Quanto da cor de destaque cobre o fundo. 0 deixa-o simples.
+Background of this panel. Window previews stay solid.	O fundo deste painel. As pré-visualizações das janelas ficam opacas.
+Opening effect	Efeito ao abrir
+How the switcher appears.	Como o alternador aparece.
+Closing effect	Efeito ao fechar
+How the switcher goes away once you pick a window (the window is focused straight away).	Como o alternador desaparece depois de escolheres uma janela (a janela recebe logo o foco).
+Changing windows	Mudar de janela
+Grow	Crescer
+Lift	Erguer
+How the window you move to stands out each time you press Tab.	Como se destaca a janela para onde vais, de cada vez que premes Tab.
+Milliseconds the effects take.	Milissegundos que os efeitos demoram.
+Backdrop	Pano de fundo
+Behind the switcher	Atrás do alternador
+Darken	Escurecer
+Blur	Desfoque
+Plain leaves your desktop as it is. Darken shades it. Blur blurs everything behind the windows while you choose.	Simples deixa o teu ambiente de trabalho como está. Escurecer sombreia-o. Desfoque desfoca tudo atrás das janelas enquanto escolhes.
+How soft the desktop gets behind the switcher.	Quão suave fica o ambiente de trabalho atrás do alternador.
+Blur color	Cor do desfoque
+See-through	Transparente
+Theme color	Cor do tema
+See-through only blurs. Theme color also washes the blur with your Colors choice (the theme, your custom background, grey, ...).	Transparente só desfoca. Cor do tema cobre também o desfoque com a tua escolha em Cores (o tema, o teu fundo personalizado, cinzento, ...).
+Color intensity	Intensidade da cor
+How strongly the color covers the blur.	Com que força a cor cobre o desfoque.
+Backdrop opacity	Opacidade do pano de fundo
+How much of the blur (or how much darkening) you see. Lower lets the sharp desktop show through.	Quanto do desfoque (ou do escurecimento) vês. Mais baixo deixa ver o ambiente de trabalho nítido.
+How wide this panel opens.	A largura com que este painel abre.
+How tall this panel opens.	A altura com que este painel abre.
+Where the bar button opens this panel. You can always pop it out or dock it back from the header.	Onde o botão da barra abre este painel. Podes sempre destacá-lo ou voltar a acoplá-lo a partir do cabeçalho.
+What the button on the bar looks like.	O aspeto do botão na barra.
+Bar button text	Texto do botão da barra
+Switch	Mudar
+Tabs	Separadores
+Used when text is shown.	Usado quando o texto é mostrado.
+Window count	Número de janelas
+Show how many windows are open next to the bar button.	Mostra quantas janelas estão abertas ao lado do botão da barra.
+Open the switcher	Abrir o alternador
+What clicking the bar button with the middle mouse button does.	O que faz clicar no botão da barra com o botão do meio do rato.
+No windows here	Nenhuma janela aqui
+Looking for windows…	À procura de janelas…
+Written into ~/.config/niri/aequalyn/altscape.kdl, which niri reads last, so it wins over every other Alt + Tab. Off gives niri's own window switcher back. Shift goes backwards.	Escrito em ~/.config/niri/aequalyn/altscape.kdl, que o niri lê por último, por isso ganha a qualquer outro Alt + Tab. Desligado devolve o alternador do próprio niri. Shift anda para trás.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on niri every window shows its icon.	Ao vivo mantém cada pré-visualização em movimento enquanto o alternador está aberto. Instantâneo capta uma só imagem. Só ícones é o mais leve. As imagens das janelas precisam do Hyprland: no niri, cada janela mostra o seu ícone.
+All windows	Todas as janelas
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you. labwc does not tell which workspace a window is on, so there every window counts as on this one.	Todas as áreas de trabalho lista todas as janelas abertas. Outras áreas de trabalho deixa de fora aquela em que estás, por isso vais sempre parar a outro lado. Este monitor fica-se pelo ecrã em que estás. Esta área de trabalho, só as janelas à tua frente. O labwc não diz em que área está uma janela, por isso lá todas contam como estando nesta.
+Written into ~/.config/labwc/rc.xml in place of labwc's own Alt + Tab. Off gives that one back. Shift goes backwards.	Escrito em ~/.config/labwc/rc.xml no lugar do Alt + Tab do próprio labwc. Desligado devolve esse. Shift anda para trás.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on labwc every window shows its icon.	Ao vivo mantém cada pré-visualização em movimento enquanto o alternador está aberto. Instantâneo capta uma só imagem. Só ícones é o mais leve. As imagens das janelas precisam do Hyprland: no labwc, cada janela mostra o seu ícone.

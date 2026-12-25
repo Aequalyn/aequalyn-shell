@@ -1,0 +1,107 @@
+Window switcher: next window	Ikkunanvaihtaja: seuraava ikkuna
+Window switcher: previous window	Ikkunanvaihtaja: edellinen ikkuna
+Window switcher: switch on modifier release	Ikkunanvaihtaja: vaihda, kun näppäin vapautetaan
+Scratchpad	Sivutyötila
+Windows in rows, a block per workspace.	Ikkunat riveissä, lohko kutakin työtilaa kohti.
+Strip	Kaistale
+One row of windows across the screen, split by workspace.	Yksi ikkunarivi näytön poikki, työtiloittain jaettuna.
+The selected window up front, the others turning away.	Valittu ikkuna edessä, muut kääntyvät poispäin.
+Windows around a circle, the selection at the top.	Ikkunat ympyrän kehällä, valittu ylimpänä.
+A column of small previews, the selection big beside it.	Sarake pieniä esikatseluja, valittu suurena vieressä.
+Overview	Yleiskuva
+Every workspace as a little screen, windows where they really are.	Jokainen työtila pienenä näyttönä, ikkunat oikeilla paikoillaan.
+A deck of windows; the next ones wait behind the selection.	Ikkunapakka; seuraavat odottavat valitun takana.
+Small previews along the bottom, growing around the selection.	Pieniä esikatseluja alareunassa, valitun ympärillä kasvavia.
+Every window the same size, close together in one panel, the title underneath. Like Windows and macOS.	Kaikki ikkunat samankokoisina, lähekkäin yhdessä paneelissa, otsikko alla. Kuten Windowsissa ja macOS:ssä.
+Every window at its own shape, as big as fits, in rows that fill the screen.	Jokainen ikkuna omassa muodossaan, niin suurena kuin mahtuu, näytön täyttävissä riveissä.
+Columns	Sarakkeet
+A column per workspace, its windows stacked under its name.	Sarake kutakin työtilaa kohti, ikkunat pinottuina sen nimen alle.
+Fan	Viuhka
+The windows spread like a hand of cards, the selected one pulled up.	Ikkunat levitettynä kuin korttikäsi, valittu nostettuna ylös.
+Switcher	Vaihtaja
+Show windows from	Näytä ikkunat kohteesta
+All workspaces	Kaikki työtilat
+Other workspaces	Muut työtilat
+This monitor	Tämä näyttö
+This workspace	Tämä työtila
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you.	Kaikki työtilat näyttää jokaisen avoimen ikkunan. Muut työtilat jättää pois sen, jossa olet, joten päädyt aina muualle. Tämä näyttö pysyy näytöllä, jolla olet. Tämä työtila näyttää vain edessäsi olevat ikkunat.
+By workspace	Työtiloittain
+Most recent first	Viimeisimmät ensin
+By workspace groups windows under their workspace. Most recent first is the classic order, last used on top.	Työtiloittain ryhmittelee ikkunat työtilansa alle. Viimeisimmät ensin on perinteinen järjestys, viimeksi käytetty ylimpänä.
+Written at the end of ~/.config/hypr/hyprland.lua, so it wins over Aequalyn's own Alt + Tab. Off gives that one back. Shift goes backwards.	Kirjoitetaan tiedoston ~/.config/hypr/hyprland.lua loppuun, joten se voittaa Aequalynin oman Alt + Tabin. Pois palauttaa sen. Shift kulkee taaksepäin.
+Switch on release	Vaihda vapautettaessa
+Let go of Alt (or Super) to jump to the selected window. Off keeps the switcher open until Enter or a click.	Vapauta Alt (tai Super), niin siirryt valittuun ikkunaan. Pois pitää vaihtajan auki, kunnes painat Enteriä tai napsautat.
+Scratchpads	Sivutyötilat
+Include windows parked on special workspaces.	Ota mukaan erityistyötiloihin pysäköidyt ikkunat.
+Empty workspaces	Tyhjät työtilat
+Overview also draws workspaces that have no windows.	Yleiskuva piirtää myös työtilat, joissa ei ole ikkunoita.
+Previews	Esikatselut
+Window previews	Ikkunoiden esikatselut
+Live	Elävä
+Snapshot	Pysäytyskuva
+Icons only	Vain kuvakkeet
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest.	Elävä pitää jokaisen esikatselun liikkeessä vaihtajan ollessa auki. Pysäytyskuva ottaa yhden ruudun. Vain kuvakkeet on kevyin.
+Preview size	Esikatselun koko
+How wide a window preview is, in pixels.	Kuinka leveä ikkunan esikatselu on, kuvapisteinä.
+Pixels between the previews. 0 packs them edge to edge.	Kuvapisteitä esikatselujen välissä. 0 pakkaa ne reuna reunaan.
+Same size for every window	Sama koko kaikille ikkunoille
+Give every preview the same shape, with the window inside it, instead of each at its own shape. Compact always does.	Antaa jokaiselle esikatselulle saman muodon, ikkuna sen sisällä, eikä kullekin omaansa. Tiivis tekee niin aina.
+App icons on the previews (and instead of them when a preview is not ready).	Sovelluskuvakkeet esikatselujen päällä (ja niiden tilalla, kun esikatselu ei ole valmis).
+Window titles	Ikkunoiden otsikot
+Write the window title under each window. Off shows only the windows.	Kirjoittaa otsikon jokaisen ikkunan alle. Pois näyttää vain ikkunat.
+Window title size	Ikkunan otsikon koko
+The size of the window title under each preview (and of the selected title in Compact). It also follows Text size.	Otsikon koko jokaisen esikatselun alla (ja valitun otsikon koko asettelussa Tiivis). Se seuraa myös Tekstin kokoa.
+Attention	Huomio
+How a window that asks for attention stands out.	Miten huomiota pyytävä ikkuna erottuu.
+Follow theme matches your theme live. Custom lets you choose the background, text and accent. Monochrome removes every hue. By category gives every app its own color.	Seuraa teemaa mukautuu teemaasi heti. Oma antaa valita taustan, tekstin ja korostuksen. Yksivärinen poistaa kaikki sävyt. Luokittain antaa jokaiselle sovellukselle oman värin.
+Choose Background, Text or Accent, then pick a swatch or type a hex.	Valitse Tausta, Teksti tai Korostus ja sitten värinäyte, tai kirjoita heksakoodi.
+Card style	Korttien tyyli
+The edge around each window: soft is a faint line, outline a clear one, flat none (the selection is always marked).	Reuna jokaisen ikkunan ympärillä: pehmeä on hento viiva, ääriviiva selkeä, litteä ei mitään (valittu on aina merkitty).
+Draw the edge of the panel in color instead of a plain neutral line: your window border's gradient, one of its colors, or the accent.	Piirtää paneelin reunan värillisenä pelkän neutraalin viivan sijaan: ikkunan reunan liukuväri, jokin sen väreistä tai korostus.
+When your theme's window border is a gradient, the outline runs through all its colors, at the same angle.	Kun teemasi ikkunan reuna on liukuväri, ääriviiva kulkee sen kaikkien värien läpi samassa kulmassa.
+The one color of the outline when it isn't a gradient. The border colors come from your theme's window border, and fall back to the accent when it has none.	Ääriviivan ainoa väri, kun se ei ole liukuväri. Reunan värit tulevat teemasi ikkunan reunasta, ja korostus tulee tilalle, jos sitä ei ole.
+How much of the accent color washes over the background. 0 keeps it plain.	Kuinka paljon korostusväriä taustan yllä on. 0 pitää sen pelkistettynä.
+Background of this panel. Window previews stay solid.	Tämän paneelin tausta. Ikkunoiden esikatselut pysyvät peittävinä.
+Opening effect	Avautumistehoste
+How the switcher appears.	Miten vaihtaja ilmestyy.
+Closing effect	Sulkeutumistehoste
+How the switcher goes away once you pick a window (the window is focused straight away).	Miten vaihtaja poistuu, kun olet valinnut ikkunan (ikkuna saa kohdistuksen heti).
+Changing windows	Ikkunan vaihto
+Grow	Kasvu
+Lift	Nosto
+How the window you move to stands out each time you press Tab.	Miten seuraava ikkuna korostuu joka kerta, kun painat Tabia.
+Milliseconds the effects take.	Tehosteiden kesto millisekunteina.
+Backdrop	Taustaverho
+Behind the switcher	Vaihtajan takana
+Darken	Tummennus
+Blur	Sumennus
+Plain leaves your desktop as it is. Darken shades it. Blur blurs everything behind the windows while you choose.	Pelkkä jättää työpöydän ennalleen. Tummennus varjostaa sen. Sumennus sumentaa kaiken ikkunoiden takana valitessasi.
+How soft the desktop gets behind the switcher.	Kuinka pehmeäksi työpöytä muuttuu vaihtajan takana.
+Blur color	Sumennuksen väri
+See-through	Läpikuultava
+Theme color	Teeman väri
+See-through only blurs. Theme color also washes the blur with your Colors choice (the theme, your custom background, grey, ...).	Läpikuultava vain sumentaa. Teeman väri myös sävyttää sumennuksen Värit-valinnallasi (teema, oma tausta, harmaa, ...).
+Color intensity	Värin voimakkuus
+How strongly the color covers the blur.	Kuinka vahvasti väri peittää sumennuksen.
+Backdrop opacity	Taustaverhon peittävyys
+How much of the blur (or how much darkening) you see. Lower lets the sharp desktop show through.	Kuinka paljon sumennusta (tai tummennusta) näet. Pienemmällä terävä työpöytä näkyy läpi.
+How wide this panel opens.	Kuinka leveänä tämä paneeli avautuu.
+How tall this panel opens.	Kuinka korkeana tämä paneeli avautuu.
+Where the bar button opens this panel. You can always pop it out or dock it back from the header.	Missä palkin painike avaa tämän paneelin. Voit aina irrottaa sen tai telakoida takaisin yläosasta.
+What the button on the bar looks like.	Miltä palkin painike näyttää.
+Bar button text	Palkin painikkeen teksti
+Switch	Vaihda
+Tabs	Välilehdet
+Used when text is shown.	Käytetään, kun teksti näytetään.
+Window count	Ikkunoiden määrä
+Show how many windows are open next to the bar button.	Näyttää palkin painikkeen vieressä, montako ikkunaa on auki.
+Open the switcher	Avaa vaihtaja
+What clicking the bar button with the middle mouse button does.	Mitä palkin painikkeen napsautus hiiren keskipainikkeella tekee.
+No windows here	Ei ikkunoita täällä
+Looking for windows…	Etsitään ikkunoita…
+Written into ~/.config/niri/aequalyn/altscape.kdl, which niri reads last, so it wins over every other Alt + Tab. Off gives niri's own window switcher back. Shift goes backwards.	Kirjoitetaan tiedostoon ~/.config/niri/aequalyn/altscape.kdl, jonka niri lukee viimeisenä, joten se voittaa kaikki muut Alt + Tabit. Pois palauttaa nirin oman ikkunanvaihtajan. Shift kulkee taaksepäin.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on niri every window shows its icon.	Elävä pitää jokaisen esikatselun liikkeessä vaihtajan ollessa auki. Pysäytyskuva ottaa yhden ruudun. Vain kuvakkeet on kevyin. Ikkunoiden kuvat vaativat Hyprlandin: nirissä jokainen ikkuna näyttää kuvakkeensa.
+All windows	Kaikki ikkunat
+All workspaces lists every open window. Other workspaces leaves out the one you are on, so you always land somewhere else. This monitor keeps to the screen you are on. This workspace only the windows in front of you. labwc does not tell which workspace a window is on, so there every window counts as on this one.	Kaikki työtilat näyttää jokaisen avoimen ikkunan. Muut työtilat jättää pois sen, jossa olet, joten päädyt aina muualle. Tämä näyttö pysyy näytöllä, jolla olet. Tämä työtila näyttää vain edessäsi olevat ikkunat. labwc ei kerro, missä työtilassa ikkuna on, joten siellä jokainen lasketaan tähän.
+Written into ~/.config/labwc/rc.xml in place of labwc's own Alt + Tab. Off gives that one back. Shift goes backwards.	Kirjoitetaan tiedostoon ~/.config/labwc/rc.xml labwc:n oman Alt + Tabin tilalle. Pois palauttaa sen. Shift kulkee taaksepäin.
+Live keeps every preview moving while the switcher is open. Snapshot grabs one frame. Icons only is the lightest. Window pictures need Hyprland: on labwc every window shows its icon.	Elävä pitää jokaisen esikatselun liikkeessä vaihtajan ollessa auki. Pysäytyskuva ottaa yhden ruudun. Vain kuvakkeet on kevyin. Ikkunoiden kuvat vaativat Hyprlandin: labwc:ssä jokainen ikkuna näyttää kuvakkeensa.
