@@ -32,6 +32,7 @@ ok(!/onRead: line => \w+\.publish|setText|FileView/.test(sound), "the levels are
 
 // a name for every option, and every setting of a look has a kind the plugin can show
 const Style = load(at("hyprland", "style/Style.js"));
+const Live = load(at("hyprland", "style/live/Live.js"));   // names what moves
 const look = read("hyprland", "plugins/kit/KitLook.qml");
 const words = vmObject(look.match(/readonly property var words: \((\{[\s\S]*?\})\)/)[1]);
 function vmObject(src) { return require("vm").runInNewContext("(" + src + ")"); }
@@ -39,6 +40,6 @@ const lists = ["ends", "surface", "lines", "ornaments"];
 for (const k of Style.keys) {
     const s = Style.settings[k];
     ok(s.options || s.range || s.color || s.bool !== undefined || typeof s.fallback === "boolean", `${k}: a choice, an amount, a colour or a switch`);
-    if (s.options && !lists.includes(k)) for (const o of s.options) ok(words[o], `${k}: "${o}" has a name`);
+    if (s.options && !lists.includes(k)) for (const o of s.options) ok(Live.kinds[o] ? Live.label(o) : words[o], `${k}: "${o}" has a name`);
 }
 console.log(`kit-visuals: ${n} ok`);

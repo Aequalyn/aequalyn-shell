@@ -14,6 +14,7 @@ import Quickshell
 import "root:/settings"
 import "root:/style/Style.js" as Style
 import "root:/style/Follow.js" as Follow
+import "root:/style/live/Live.js" as Moves
 
 Singleton {
     id: root
@@ -27,7 +28,8 @@ Singleton {
         solid: "Solid", gradient: "Gradient", glass: "Glass", accent: "Accent", palette: "Next colour", border: "Window borders",
         spectrum: "All the theme's", lighter: "Lighter", darker: "Darker", stripes: "Stripes", dots: "Dots", grid: "Grid",
         flat: "Flat", raised: "Raised", sunken: "Sunken", subtle: "Subtle", text: "Text", custom: "Own colour",
-        soft: "Soft", strong: "Strong", dark: "Dark"
+        soft: "Soft", strong: "Strong", dark: "Dark",
+        slow: "Slow", normal: "Normal", fast: "Fast"
     })
     readonly property var settings: {
         const lists = { ends: Style.ends, surface: Style.surfaces, lines: Style.lines, ornaments: Style.ornaments };
@@ -35,7 +37,7 @@ Singleton {
         for (const k of Style.keys) {
             const s = Style.settings[k], l = lists[k];
             out[k] = Object.assign({}, s);
-            if (s.options) out[k].options = s.options.map(o => ({ key: o, label: l ? l.labels[o] : root.words[o] || o, about: l && l.abouts[o] || "" }));
+            if (s.options) out[k].options = s.options.map(o => ({ key: o, label: l ? l.labels[o] : k.indexOf("live") === 0 && (o === "none" || Moves.kinds[o]) ? Moves.label(o) : root.words[o] || o, about: l && l.abouts[o] || (k.indexOf("live") === 0 ? Moves.about(o) : "") }));
         }
         out.radius = { range: [0, 32], fallback: 16 };
         out.opacity = { range: [0, 100], fallback: 100 };
@@ -54,6 +56,10 @@ Singleton {
         if (key === "borderWidth") return l.lines !== "none" && Style.widthlessLines.indexOf(l.lines) < 0;
         if (key === "outlineGradientTo") return root.counts("outlineGradient", l) && l.outlineGradient === true;
         if (key === "shadowColor") return l.shadow !== "none";
+        if (key === "liveLines") return l.lines !== "none";
+        if (key === "liveOrnaments") return l.ornaments !== "none";
+        if (key === "liveSurface") return Style.noFill.indexOf(l.surface) < 0;
+        if (key === "liveSpeed" || key === "liveStrength") return Style.isLive(l);
         return true;
     }
     function clean(l) {
