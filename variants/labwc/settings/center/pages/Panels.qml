@@ -105,6 +105,27 @@ CcPage {
         }
     }
 
+    CcSection {
+        title: "Live looks"
+        hint: "Lines, surfaces and ornaments that move, chosen under Live in Every part: here, for the bar, for each dock, for Aequalyn FM and for the gaming console."
+        CcToggle {
+            title: "Let looks move"
+            sub: "Off: everything is still, and what you chose is kept."
+            setting: "liveStyles"
+        }
+        CcNote { text: "They rest by themselves while an app fills the screen." }
+    }
+    CcSection {
+        visible: AequalynSettings.liveStyles
+        title: "Live looks on battery"
+        hint: "Fewer pictures a second use less of it."
+        CcChoice {
+            options: [{ key: "same", label: "The same" }, { key: "slow", label: "Fewer pictures" }, { key: "still", label: "Still" }]
+            current: AequalynSettings.liveBattery
+            onChosen: key => AequalynSettings.apply("liveBattery", key)
+        }
+    }
+
     CcRow {
         visible: page.hasOwn
         icon: "\u{F0450}"

@@ -6,6 +6,7 @@ import QtQuick
 import QtQuick.Layouts
 import "controls"
 import  "../../style/Style.js" as Style
+import "../../style/live/Live.js" as Moves
 import "root:/settings"
 import "root:/i18n"
 
@@ -23,7 +24,7 @@ ColumnLayout {
     readonly property var parts: [
         ["ends", "Ends", Style.ends], ["surface", "Surface", Style.surfaces],
         ["lines", "Lines", Style.lines], ["ornaments", "Ornaments", Style.ornaments],
-        ["fill", "Fill", null], ["edge", "Border & shadow", null]
+        ["fill", "Fill", null], ["edge", "Border & shadow", null], ["live", "Live", null]
     ]
     readonly property var current: parts.find(p => p[0] === part)
     readonly property var defs: Style.settings
@@ -229,5 +230,68 @@ ColumnLayout {
         value: ed.look.shadowColor
         enabled: ed.look.shadow !== "none"
         onPicked: v => ed.pick("shadowColor", v)
+    }
+
+    // what moves: one choice for each part, then how fast and how strong for all of them
+    Repeater {
+        model: ed.part === "live" ? [["liveLines", "Lines", "lines"], ["liveSurface", "Surface", "surface"], ["liveOrnaments", "Ornaments", "ornaments"]] : []
+        delegate: ColumnLayout {
+            id: move
+            required property var modelData
+            readonly property string chosen: ed.look[modelData[0]] || "none"
+            // nothing to move without lines or ornaments, or on a surface that is only clear
+            readonly property bool there: modelData[2] === "surface" ? Style.noFill.indexOf(ed.look.surface) < 0 : ed.look[modelData[2]] !== "none"
+            Layout.fillWidth: true
+            spacing: 2
+            ChoiceRow {
+                theme: ed.theme; font: ed.font
+                label: move.modelData[1]
+                options: ed.opts(move.modelData[0])
+                labels: { const o = {}; for (const k of ed.opts(move.modelData[0])) o[k] = Moves.label(k); return o; }
+                value: move.chosen
+                enabled: move.there
+                onPicked: v => ed.pick(move.modelData[0], v)
+            }
+            Text {
+                visible: text !== ""
+                Layout.fillWidth: true
+                Layout.leftMargin: 140
+                wrapMode: Text.WordWrap
+                text: Tr.maybe(!move.there ? (move.modelData[2] === "surface" ? "This surface is clear, so there is nothing to move." : "This look has none. Choose some first.")
+                                           : Moves.about(move.chosen))
+                color: ed.theme.textMuted
+                font.family: AequalynSettings.uiFont
+                font.pixelSize: 11
+            }
+        }
+    }
+    ChoiceRow {
+        visible: ed.part === "live"
+        enabled: Style.isLive(ed.look)
+        theme: ed.theme; font: ed.font
+        label: "Speed"
+        options: ed.opts("liveSpeed")
+        labels: ({ slow: "Slow", normal: "Normal", fast: "Fast" })
+        value: ed.look.liveSpeed || "normal"
+        onPicked: v => ed.pick("liveSpeed", v)
+    }
+    ChoiceRow {
+        visible: ed.part === "live"
+        enabled: Style.isLive(ed.look)
+        theme: ed.theme; font: ed.font
+        label: "Strength"
+        options: ed.opts("liveStrength")
+        labels: ({ soft: "Soft", normal: "Normal", strong: "Strong" })
+        value: ed.look.liveStrength || "normal"
+        onPicked: v => ed.pick("liveStrength", v)
+    }
+    Text {
+        visible: ed.part === "live" && !LiveClock.on
+        Layout.fillWidth: true
+        wrapMode: Text.WordWrap
+        text: Tr.maybe("Nothing moves now: live looks are off, or resting on battery (Look → Panels).")
+        color: ed.theme.accentPrimary
+        font.family: AequalynSettings.uiFont
+        font.pixelSize: 11
     }
 }
