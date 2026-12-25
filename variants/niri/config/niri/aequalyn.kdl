@@ -13,6 +13,8 @@ include optional=true "aequalyn/altscape.kdl"
 include optional=true "aequalyn/outputs.kdl"
 include optional=true "aequalyn/cursor.kdl"
 include optional=true "aequalyn/input.kdl"
+// the focused window's border while it is live (aequalyn-window-border); after look and colors
+include optional=true "aequalyn/live.kdl"
 
 environment {
     QT_QPA_PLATFORMTHEME "qt6ct"
