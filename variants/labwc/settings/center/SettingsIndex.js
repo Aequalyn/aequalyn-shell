@@ -284,6 +284,8 @@ var entries = [
     {"page": "startup", "title": "Which list", "kind": "group", "sub": "Each session can have its own apps, or open the same ones as another."},
     {"page": "startup", "title": "Apps", "kind": "group", "sub": "Click an app to pick its workspace and screen."},
     {"page": "startup", "title": "Remove", "kind": "button", "group": "Apps"},
+    {"page": "startup", "title": "Starting by themselves", "kind": "group", "sub": "Apps that asked to start at login, and services you turned on. Off keeps the app: it only stops opening by itself, from the next login."},
+    {"page": "startup", "title": "Move it to my list", "kind": "button", "group": "Starting by themselves"},
     {"page": "startup", "title": "Main screen", "kind": "group", "sub": "Where an app opens when its own screen is not plugged in, on the same workspace. Automatic is the laptop's own screen, or the one at the top left."},
     {"page": "startup", "title": "Try it", "kind": "group", "sub": "Opens the apps now, as the next login will. One that is open already may open again."},
     {"page": "startup", "title": "Open them now", "kind": "button", "group": "Try it"},

@@ -4,6 +4,7 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Io
 import "root:/settings"
 import "root:/i18n"
 import "root:/settings/Startup.js" as Startup
@@ -56,6 +57,40 @@ CcPage {
         return name.charAt(0) === "/" ? "file://" + name : String(Quickshell.iconPath(name, true) || "")
     }
 
+    // what else starts at login: the apps' own services and entries, and the user's own lines
+    // (aequalyn-startup others). It is about the session that runs now, whichever tab is open
+    property var others: []
+    property string openedOther: ""
+    property string wrong: ""
+    readonly property string helper: Quickshell.env("HOME") + "/.local/bin/aequalyn-startup"
+    Process {
+        id: looks
+        running: true
+        command: [page.helper, "others"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try { page.others = JSON.parse(String(text)) } catch (e) { page.others = [] }
+            }
+        }
+    }
+    Process {
+        id: turns
+        stderr: StdioCollector { onStreamFinished: page.wrong = String(text).trim().replace(/^aequalyn-startup: /, "") }
+        onExited: looks.running = true
+    }
+    function turn(e, on) {
+        if (turns.running) return
+        page.wrong = ""
+        page.others = page.others.map(o => o.key === e.key ? Object.assign({}, o, { on: on }) : o)
+        turns.command = [page.helper, "other", e.key, on ? "on" : "off"]
+        turns.running = true
+    }
+    function how(e) {
+        const by = e.kind === "service" ? Tr.t("By its own service, %1", [e.from])
+            : e.kind === "autostart" ? Tr.t("By its own start-up entry, %1", [e.from]) : Tr.t("By a line in your file %1", [e.from])
+        return e.here ? by : by + " · " + Tr.t("not in this session")
+    }
+
     CcTabs {
         options: Startup.sessions.map(s => ({ key: s, label: Startup.names[s] }))
         current: page.session
@@ -81,7 +116,7 @@ CcPage {
     CcSection {
         title: "Apps"
         hint: "Click an app to pick its workspace and screen."
-        CcNote { visible: page.apps.length === 0; text: "No apps yet: nothing opens by itself." }
+        CcNote { visible: page.apps.length === 0; text: "No apps in your list yet." }
         Repeater {
             model: page.apps
             delegate: ColumnLayout {
@@ -150,6 +185,59 @@ CcPage {
                 page.opened = page.apps.length - 1
             }
         }
+    }
+
+    CcSection {
+        title: "Starting by themselves"
+        hint: "Apps that asked to start at login, and services you turned on. Off keeps the app: it only stops opening by itself, from the next login."
+        CcNote { visible: page.others.length === 0; text: "Nothing else starts by itself." }
+        Repeater {
+            model: page.others
+            delegate: ColumnLayout {
+                id: other
+                required property var modelData
+                readonly property var app: { AppEntries.rev; return modelData.app ? AppEntries.byId(modelData.app) : null }
+                readonly property string picture: page.iconOf(other.app || modelData)
+                readonly property bool can: modelData.app !== "" && !modelData.fixed
+                readonly property bool open: can && page.openedOther === modelData.key
+                Layout.fillWidth: true
+                spacing: 12
+                CcRow {
+                    translated: false       // the app's own name; how() is translated already
+                    icon: other.picture === "" ? "\u{F08C6}" : ""
+                    iconSource: other.picture
+                    title: other.modelData.name
+                    sub: page.how(other.modelData)
+                    clickable: other.can
+                    highlight: other.open
+                    onClicked: page.openedOther = other.open ? "" : other.modelData.key
+                    CcSwitch {
+                        visible: !other.modelData.fixed
+                        checked: other.modelData.on
+                        onToggled: v => page.turn(other.modelData, v)
+                    }
+                }
+                ColumnLayout {
+                    visible: other.open
+                    Layout.fillWidth: true
+                    Layout.bottomMargin: 12
+                    spacing: 10
+                    CcNote { text: "It opens where it likes. In your list, you pick its workspace and screen." }
+                    CcButton {
+                        text: "Move it to my list"
+                        onClicked: {
+                            const e = other.modelData
+                            page.openedOther = ""
+                            if (e.on) page.turn(e, false)
+                            page.session = page.running
+                            if (!page.apps.some(a => a.app === e.app)) page.set(Startup.add(page.cfg, page.session, e.app, 1))
+                            page.opened = page.apps.findIndex(a => a.app === e.app)
+                        }
+                    }
+                }
+            }
+        }
+        CcNote { visible: page.wrong !== ""; color: Cc.theme.accentRed; translated: false; text: page.wrong }
     }
 
     CcSection {
