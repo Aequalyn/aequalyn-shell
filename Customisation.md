@@ -223,6 +223,7 @@ OSDs, notifications, etc.).*
   - Lines and border opacity `linesOpacity` 0–100 % step 5, default `100`.
   - Ornament opacity `ornamentOpacity` 0–100 % step 5, default `100`.
 - **Every part**: `StyleEditor` for the full Style system (ends, surface, lines, ornaments, fill, border & shadow, plus the extra parameters — see Appendix A). The same editor is used for the bar and docks.
+- **Live looks**: **Let looks move** (`liveStyles`, default on) is the main switch of everything chosen under **Live** in **Every part**, for the bar, docks, panels, Aequalyn FM and the gaming console; off, all of it is still and the choices are kept. **Live looks on battery** (`liveBattery`): `same` The same, `slow` Fewer pictures (default; 12 a second instead of 30), `still` Still. Nothing moves until you choose a movement, and all of it rests while an app fills the screen.
 - When the selected family has its own override: row **It has a look of its own** ("Back to the look all panels share.") and action **Use the shared look** (clears each per-family key).
 - Colours come from the theme (`Colors.fromTheme`).
 
@@ -2316,6 +2317,7 @@ barStyle` (`BarLooks.js`); each **dock** stores the same keys on its own entry i
 | **Ornaments** | `ornaments` | Decoration tiles |
 | **Fill** | `fill` | **Fill**, **Gradient to**, **Gradient across**, **Pattern**, **Depth** |
 | **Border & shadow** | `edge` | **Border**, **Width**, **Border gradient**, **Border to**, **Shadow**, **Shadow colour** |
+| **Live** | `live` | What moves over the lines, the surface and the ornaments, then **Speed** and **Strength** |
 
 Tiles show a live painted preview; the currently selected part's description appears
 under the grid. Some controls disable or hide when the chosen part does not support them
@@ -2344,6 +2346,14 @@ under the grid. Some controls disable or hide when the chosen part does not supp
 | `outlineGradientTo` | Border to | `lighter` Lighter, `accent` Accent, `palette` Palette, `border` Border, `spectrum` Spectrum | `spectrum` | `spectrum` | Shown when border gradient is on |
 | `shadow` | Shadow | `none` None, `soft` Soft, `strong` Strong | `soft` | `none` | — |
 | `shadowColor` | Shadow colour | `dark` Dark, `accent` Accent glow | `dark` | `dark` | Enabled when shadow ≠ none |
+| `liveLines` | Live: Lines | `none` Still, `run` Running light, `sparks` Sparks, `flow` Flowing colours, `breathe` Breathing, `flicker` Old tube | `none` | `none` | Needs lines |
+| `liveSurface` | Live: Surface | `none` Still, `sheen` Sheen, `clouds` Clouds, `waves` Waves, `scan` Old screen, `breathe` Breathing | `none` | `none` | Not on `clear`; kept faint, so words on it stay readable |
+| `liveOrnaments` | Live: Ornaments | `none` Still, `twinkle` Twinkle, `sheen` Sheen, `flow` Flowing colours, `breathe` Breathing | `none` | `none` | Needs ornaments |
+| `liveSpeed` | Speed | `slow` Slow, `normal` Normal, `fast` Fast | `normal` | `normal` | For all three |
+| `liveStrength` | Strength | `soft` Soft, `normal` Normal, `strong` Strong | `normal` | `normal` | For all three |
+
+Movements go with every line, surface and ornament, a look's own ones too, and repeat
+without a seam. The main switch and what happens on battery are on the [Panels](#panels) page.
 
 Additional bar-only layout keys and values are listed in
 [Bar → Ready-made and look](#ready-made-and-look-styleeditor--barlooksjs); panel-only

@@ -203,6 +203,15 @@ folder. The Theme page has an *Add your own theme* hint and a button to open the
 folder, and your folder appears in **Your themes** on that page and in the theme picker
 (`Super + T`).
 
+### Can lines, surfaces and ornaments move?
+
+Yes. Open the style editor of the bar or a dock (Atelier), of the panels (Look → Panels),
+of Aequalyn FM or of the gaming console, and pick **Live**: a light that runs round the
+edge, flowing colours, drifting clouds, twinkling ornaments and more, with their speed and
+strength. Nothing moves until you choose it. Look → Panels → **Live looks** turns all of it
+off at once, and says what happens on battery. It rests by itself while an app fills the
+screen.
+
 ### What is "One look everywhere"?
 
 Look → Theme → **Everything matches** (toggle it anywhere with `Super + Ctrl + M`) makes

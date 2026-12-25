@@ -197,6 +197,15 @@ welcome, installer). `settings.json` keeps it as `panelLook` (`{"all": {...}, "<
 what it holds stays inside; guards keep it readable (no surface or glass thins its fill
 below 60% of its opacity; `clear` is frosted) and paint it only when it changes.
 
+**Live looks** move the lines, the surface and the ornaments of the bar, the docks, the
+panels, Aequalyn FM and the gaming console (Every part -> Live; off until chosen). The look
+itself is still painted once: `style/live/Live.qml` paints the one part again as a mask, and
+`live.frag` moves light and colour over it on the graphics card. `settings/LiveClock.qml` is
+the one clock of all of them, and stands still while none can be seen, under a fullscreen
+app, and on battery when asked to. Put `Live { look; pal; params }` over a Canvas painted by
+`Paint.js` to have it anywhere. After a change to `live.frag`, compile it again (the command
+is at its top) and run `node tests/live-looks.test.js`.
+
 Looks carry it too: a community look's `panels` piece (`aequalyn-store apply-look <id>
 --piece panels`), and its `parts`, new ends, surfaces and ornaments as data that
 `style/parts/Community.js` draws, read from `~/.local/share/aequalyn/parts.json` (written
