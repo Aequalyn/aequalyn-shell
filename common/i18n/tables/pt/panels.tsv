@@ -1,0 +1,252 @@
+Lock screen	Ecrã de bloqueio
+Reboot	Reiniciar
+Shutdown	Desligar
+Other apps	Outras aplicações
+All	Tudo
+While in DND	Durante Não incomodar
+Notification	Notificação
+An app	Uma aplicação
+Notification history	Histórico de notificações
+Search notifications	Procurar notificações
+No notifications match this view	Nenhuma notificação corresponde a esta vista
+Copy	Copiar
+Delete	Eliminar
+Clear all	Limpar tudo
+Type to search...	Escreve para procurar...
+Application	Aplicação
+Install apps…	Instalar aplicações…
+Web apps	Aplicações web
+Development	Desenvolvimento
+Office	Escritório
+Utilities	Utilitários
+Command line program	Programa de linha de comandos
+Add web app…	Adicionar aplicação web…
+New window	Nova janela
+Close window(s)	Fechar janela(s)
+Remove from dock	Remover da doca
+Search apps…	Procurar aplicações…
+Not enough room for those icons there. Remove some icons or pick a smaller size, another edge or another monitor.	Não há espaço para esses ícones aí. Remove alguns ou escolhe um tamanho menor, outra margem ou outro monitor.
+Those ends need more room than this dock has. Remove some icons or pick a smaller icon size first.	Essas pontas precisam de mais espaço do que esta doca tem. Remove primeiro alguns ícones ou escolhe um tamanho menor.
+The previous look no longer fits. Remove some icons first.	O visual anterior já não cabe. Remove primeiro alguns ícones.
+That margin leaves too little room for the icons on the other edges.	Essa margem deixa pouco espaço para os ícones das outras margens.
+This dock is full. Use a smaller icon size or fewer docks on this edge.	Esta doca está cheia. Usa ícones menores ou menos docas nesta margem.
+No room for another dock. Shrink icons or remove some apps first.	Não há espaço para outra doca. Reduz primeiro os ícones ou remove aplicações.
+The default icon size does not fit here. Remove some icons first.	O tamanho predefinido dos ícones não cabe aqui. Remove primeiro alguns.
+The bar's ends need more room than this dock has. Remove some icons first.	As pontas da barra precisam de mais espaço do que esta doca tem. Remove primeiro alguns ícones.
+Halves	Metades
+Thirds	Terços
+Quarters	Quartos
+Rails	Carris
+Gallery	Galeria
+Focus left	Foco à esquerda
+Focus right	Foco à direita
+Focus top	Foco em cima
+Focus bottom	Foco em baixo
+Center stage	Centro do palco
+Master stack	Principal e pilha
+Sidebar grid	Barra lateral e grelha
+Top strip	Faixa em cima
+Snap column (niri)	Encaixar coluna (niri)
+Expel	Expulsar
+Consume	Absorver
+Narrower column	Coluna mais estreita
+Wider column	Coluna mais larga
+Screenshot screen	Capturar o ecrã
+Move window to next workspace	Mover a janela para a área seguinte
+Move window to previous workspace	Mover a janela para a área anterior
+Page Up	Page Up
+Page Down	Page Down
+Previous window in the layout	Janela anterior na disposição
+Glide	Deslizar
+Fold	Dobrar
+Instant	Instantâneo
+A pale, frosted glass	Um vidro claro e fosco
+Warm colours	Cores quentes
+Open clipboard history	Abrir o histórico da área de transferência
+Glance face unlock	Desbloqueio facial Glance
+Module not installed	Módulo não instalado
+Hands-free at lock	Mãos livres no bloqueio
+Indicator missing	Falta o indicador
+Indicator on, survives updates	Indicador ligado, resiste às atualizações
+Scanning — look at the camera...	A analisar — olha para a câmara...
+Nothing yet	Ainda nada
+Take region screenshot	Capturar uma área do ecrã
+Quick settings	Definições rápidas
+Open Showcase desktop widgets	Abrir os widgets do Showcase
+No widgets yet	Ainda sem widgets
+No widgets yet · add one in Widgets	Ainda sem widgets · adiciona um em Widgets
+Nothing yet. Add a widget below.	Ainda nada. Adiciona um widget abaixo.
+All defaults	Tudo predefinido
+Out	Saída
+In	Entrada
+Connecting…	A ligar…
+Disconnecting…	A desligar…
+Downloading…	A transferir…
+Uploading…	A enviar…
+Running…	A executar…
+No notifications saved	Sem notificações guardadas
+Dismiss notification	Dispensar a notificação
+Idle inhibitor active — screen will not sleep	Inibidor ativo — o ecrã não suspende
+Idle inhibitor inactive — normal sleep behavior	Inibidor inativo — suspensão normal
+Breathe, then type	Respira, depois escreve
+Unknown player	Leitor desconhecido
+Change style	Mudar o estilo
+Send	Enviar
+Time for a break	Hora de uma pausa
+Back to it	De volta ao trabalho
+Default AI tool	Ferramenta de IA predefinida
+Made in Plume	Feito no Plume
+No home folder to keep the cursor in.	Não há pasta pessoal onde guardar o cursor.
+All settings are at their defaults	Todas as definições estão predefinidas
+Changes apply instantly	As alterações aplicam-se logo
+Unmark	Desmarcar
+What you set yourself	O que tu defines
+The theme's colours, live	As cores do tema, em direto
+Everyone their own look	Cada um com o seu visual
+No dock to change	Não há doca para mudar
+Hidden keeps Showcase working with no button. Open the settings with qs ipc call showcase aequalyn.showcase settings.	Escondido mantém o Showcase a funcionar sem botão. Abre as definições com qs ipc call showcase aequalyn.showcase settings.
+Search applications	Procurar aplicações
+All options	Todas as opções
+Search removable options	Procurar o que se pode remover
+Nothing removable by that name	Nada que se possa remover com esse nome
+The gaming console could not load	A consola de jogos não carregou
+The desktop is shown instead. Super + Shift + E logs out.	Em vez dela aparece o ambiente de trabalho. Super + Shift + E termina a sessão.
+Screen for the games	Ecrã para os jogos
+Apps on the other screen	Aplicações no outro ecrã
+Add an app	Adicionar uma aplicação
+Remove an app	Remover uma aplicação
+Close it	Fechar
+Close a game	Fechar um jogo
+On: A turns it off	Ligado: A desliga
+On: the games here, the apps on the other screen (two screens)	Ligado: os jogos aqui, as aplicações no outro ecrã (dois ecrãs)
+Launcher	Lançador
+Calculator line	Linha de cálculo
+A lone point	Um ponto isolado
+Nothing to work out	Nada para calcular
+There is no answer yet	Ainda não há resposta
+A graph can't store a value	Um gráfico não pode guardar um valor
+Path copied	Caminho copiado
+Opened a copy: it's someone else's file, so changes stay in the copy	Abriu-se uma cópia: o ficheiro é de outra pessoa, por isso as alterações ficam na cópia
+Name, A to Z	Nome, A a Z
+Sort by	Ordenar por
+Move sidebar to the right	Mover a barra lateral para a direita
+This share isn't connected	Esta partilha não está ligada
+This folder can't be opened	Não é possível abrir esta pasta
+Drop files here, or right-click to make something.	Larga ficheiros aqui ou clica com o direito para criar algo.
+Pick something to see it here	Escolhe algo para o veres aqui
+Pages	Páginas
+Moved	Movido
+Up	Subir
+Package ready	Pacote pronto
+Open Plume	Abrir o Plume
+Open Control Center	Abrir o Centro de Controlo
+The cursor designer ships with Aequalyn. Open it here and wear what you make.	O criador de cursores vem com o Aequalyn. Abre-o aqui e usa o que fizeres.
+These ensembles ship with the shell. Open Control Center to wear one, then fine tune it.	Estes conjuntos vêm com a interface. Abre o Centro de Controlo para usares um e depois afina-o.
+No web apps in this category.	Sem aplicações web nesta categoria.
+No default set	Nenhuma predefinição
+Installed from elsewhere	Instalado de outro sítio
+Everything is up to date: no source has a newer commit than the one you have.	Está tudo atualizado: nenhuma fonte tem um commit mais recente do que o teu.
+Missing	Em falta
+Install Arch packages	Instalar pacotes Arch
+Installs the staged package names with pacman (--needed --noconfirm).	Instala os pacotes preparados com o pacman (--needed --noconfirm).
+Remove Arch packages	Remover pacotes Arch
+Removes the staged package names with pacman (-Rns --noconfirm).	Remove os pacotes preparados com o pacman (-Rns --noconfirm).
+Publish the bar's colour to the browsers	Passar a cor da barra aos navegadores
+Remove the browsers' colour policy	Remover a política de cor dos navegadores
+Set the login screen theme	Definir o tema do ecrã de início de sessão
+Writes which theme SDDM shows at the login screen.	Escreve que tema o SDDM mostra no início de sessão.
+Give the login screens the theme's colours	Dar aos ecrãs de início de sessão as cores do tema
+Turn autologin on or off	Ligar ou desligar o início de sessão automático
+Writes or removes the SDDM autologin configuration (boots straight into the session, no greeter).	Escreve ou remove a configuração de início automático do SDDM (arranca diretamente na sessão, sem ecrã de início).
+Run the Aequalyn installer	Executar o instalador do Aequalyn
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland. The live ISO's 'Install Aequalyn' launcher.	Inicia o assistente de instalação (a sua interface Quickshell) como root, no Wayland desta sessão. O lançador «Instalar o Aequalyn» da ISO live.
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland.	Inicia o assistente de instalação (a sua interface Quickshell) como root, no Wayland desta sessão.
+Show a saved Wi-Fi password	Mostrar uma palavra-passe Wi-Fi guardada
+Reads the saved password of the selected network from NetworkManager so Settings can display it.	Lê do NetworkManager a palavra-passe guardada da rede escolhida para as Definições a mostrarem.
+List the system snapshots	Listar os instantâneos do sistema
+Reads Snapper's snapshot list, the Limine boot entries and the boot partition usage for the Backup page.	Lê a lista de instantâneos do Snapper, as entradas do Limine e o uso da partição de arranque para a página Cópia de segurança.
+Take a system snapshot	Criar um instantâneo do sistema
+Creates a Snapper snapshot of the system with the description staged by the Backup page.	Cria um instantâneo do sistema com o Snapper, com a descrição preparada na página Cópia de segurança.
+Delete system snapshots	Eliminar instantâneos do sistema
+Deletes the Snapper snapshots selected in the Backup page and their Limine boot entries.	Elimina os instantâneos do Snapper escolhidos na página Cópia de segurança e as suas entradas no Limine.
+Restore the running snapshot	Restaurar o instantâneo em uso
+Restores the snapshot this session was booted from, replacing the system with its contents.	Restaura o instantâneo a partir do qual esta sessão arrancou, substituindo o sistema pelo seu conteúdo.
+These come from aequalyn-niri-keys; Super is niri's Mod on a TTY.	Estes vêm do aequalyn-niri-keys; Super é o Mod do niri num TTY.
+Run aequalyn-niri-keys again after updating Aequalyn to refresh the generated binds.	Executa aequalyn-niri-keys de novo depois de atualizar o Aequalyn para renovar os atalhos gerados.
+Use aequalyn-update for Aequalyn-managed components.	Usa aequalyn-update para o que é gerido pelo Aequalyn.
+Persistence disabled — the screens are set again at login by aequalyn-labwc-monitors restore.	Persistência desligada — os ecrãs são repostos no início de sessão por aequalyn-labwc-monitors restore.
+%1 left	faltam %1
+%1 so far	%1 até agora
+%1 new notifications	%1 notificações novas
+Do not disturb on	Não incomodar ligado
+Bluetooth: connected to %1	Bluetooth: ligado a %1
+Volume: %1%	Volume: %1%
+Brightness: %1%	Brilho: %1%
+Adding %1	A adicionar %1
+Adding category %1	A adicionar a categoria %1
+Removing category %1	A remover a categoria %1
+Changing %1	A alterar %1
+Changing the browser of %1	A mudar o navegador de %1
+Checking %1	A verificar %1
+Importing %1	A importar %1
+Updating %1	A atualizar %1
+Wearing %1	A usar %1
+Opening web apps with %1	A abrir aplicações web com %1
+Nothing to set here. %1 calls it up while it is on.	Nada para definir aqui. %1 chama-o enquanto está ligado.
+Needs the AUR	Precisa do AUR
+Needs Flathub	Precisa do Flathub
+Needs Snap	Precisa do Snap
+Failed (%1)	Falhou (%1)
+Closing %1	A fechar %1
+Closing the app	A fechar a aplicação
+The console and the games: on %1	A consola e os jogos: em %1
+Now on %1: A for the next one	Agora em %1: A para o seguinte
+Pick apps for the Applications tab  ·  %1 / %2	Escolhe aplicações para o separador Aplicações  ·  %1 / %2
+Terminal  ·  exit, or %1, to close it	Terminal  ·  exit, ou %1, para o fechar
+Could not join: %1	Não foi possível entrar: %1
+Could not run %1	Não foi possível executar %1
+Count down %1 minute	Contar %1 minuto
+Count down %1 minutes	Contar %1 minutos
+Stop the timer	Parar o temporizador
+Stop the stopwatch	Parar o cronómetro
+Stop the Pomodoro	Parar o Pomodoro
+Current default: %1	Predefinição atual: %1
+Paste the %1 marked	Colar os %1 marcados
+Delete the %1 marked	Eliminar os %1 marcados
+Nothing matches “%1”.	Nada corresponde a «%1».
+Nothing here in %1.	Nada aqui em %1.
+this filter	este filtro
+Denied automatically in %1 s	Recusado automaticamente dentro de %1 s
+for: %1	para: %1
+Focus: %1	Foco: %1
+Focusing: %1 min left	Em foco: faltam %1 min
+Full in %1	Cheia dentro de %1
+Lasts %1	Dura %1
+Record %1	Gravar %1
+Image · %1	Imagem · %1
+In the app: %1	Na aplicação: %1
+Installing %1	A instalar %1
+Removing %1	A remover %1
+See also: %1	Ver também: %1
+L1 and L2 need as many numbers each (%1 and %2)	L1 e L2 precisam da mesma quantidade de números (%1 e %2)
+Maximum of %1 docks.	No máximo %1 docas.
+To %1	Para %1
+Turn off %1	Desligar %1
+Turn on %1	Ligar %1
+Plugin · on	Plugin · ligado
+Plugin · off	Plugin · desligado
+Updated %1	Atualizado %1
+1–4 widths · M maximize · C center · F float · Esc close	1–4 larguras · M maximizar · C centrar · F flutuar · Esc fechar
+↑↓ navigate · ⏎ paste · esc close	↑↓ navegar · ⏎ colar · esc fechar
+Updating…	A atualizar…
+The update	A atualização
+Memory for installs	Memória para instalações
+How much memory an install or a build from the Store may use. One that needs more is stopped, so it can't slow the whole desktop down. The update itself has no limit.	Quanta memória pode usar uma instalação ou compilação da Loja. Se precisar de mais é parada, para não abrandar todo o ambiente de trabalho. A própria atualização não tem limite.
+A quarter	Um quarto
+Half (recommended)	Metade (recomendado)
+Three quarters	Três quartos
+No limit	Sem limite
+Stopped: it used all the memory it may	Parado: usou toda a memória que podia
+It needed more memory than a run may use, so it was stopped before it could slow the desktop down. Allow more in Control Center, Updates, and try again.	Precisou de mais memória do que é permitido, por isso foi parado antes de abrandar o ambiente de trabalho. Permite mais no Centro de Controlo, Atualizações, e tenta de novo.
+Updating asks for your password here, gets the newest Aequalyn and its shell, puts your settings back in place and restarts the shell. Your settings, themes and wallpapers stay as they are.	A atualização pede aqui a tua palavra-passe, obtém o Aequalyn mais recente e a sua interface, repõe as tuas definições e reinicia a interface. As tuas definições, temas e fundos ficam como estão.
+Internet	Internet

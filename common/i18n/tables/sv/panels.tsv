@@ -1,0 +1,252 @@
+Lock screen	Låsskärm
+Reboot	Starta om
+Shutdown	Stäng av
+Other apps	Andra appar
+All	Alla
+While in DND	Under Stör ej
+Notification	Avisering
+An app	En app
+Notification history	Aviseringshistorik
+Search notifications	Sök aviseringar
+No notifications match this view	Inga aviseringar passar den här vyn
+Copy	Kopiera
+Delete	Ta bort
+Clear all	Rensa alla
+Type to search...	Skriv för att söka...
+Application	Program
+Install apps…	Installera appar…
+Web apps	Webbappar
+Development	Utveckling
+Office	Kontor
+Utilities	Verktyg
+Command line program	Kommandoradsprogram
+Add web app…	Lägg till webbapp…
+New window	Nytt fönster
+Close window(s)	Stäng fönster
+Remove from dock	Ta bort från dockan
+Search apps…	Sök appar…
+Not enough room for those icons there. Remove some icons or pick a smaller size, another edge or another monitor.	Ikonerna får inte plats där. Ta bort några eller välj en mindre storlek, en annan kant eller en annan skärm.
+Those ends need more room than this dock has. Remove some icons or pick a smaller icon size first.	De ändarna kräver mer plats än dockan har. Ta bort några ikoner eller välj mindre först.
+The previous look no longer fits. Remove some icons first.	Det förra utseendet får inte plats längre. Ta bort några ikoner först.
+That margin leaves too little room for the icons on the other edges.	Marginalen lämnar för lite plats åt ikonerna på de andra kanterna.
+This dock is full. Use a smaller icon size or fewer docks on this edge.	Dockan är full. Använd mindre ikoner eller färre dockor på den här kanten.
+No room for another dock. Shrink icons or remove some apps first.	Ingen plats för en docka till. Gör ikonerna mindre eller ta bort några appar först.
+The default icon size does not fit here. Remove some icons first.	Ikonernas standardstorlek får inte plats här. Ta bort några ikoner först.
+The bar's ends need more room than this dock has. Remove some icons first.	Radens ändar kräver mer plats än dockan har. Ta bort några ikoner först.
+Halves	Halvor
+Thirds	Tredjedelar
+Quarters	Fjärdedelar
+Rails	Skenor
+Gallery	Galleri
+Focus left	Fokus vänster
+Focus right	Fokus höger
+Focus top	Fokus uppe
+Focus bottom	Fokus nere
+Center stage	Mitt på scenen
+Master stack	Huvud och stapel
+Sidebar grid	Sidofält och rutnät
+Top strip	Remsa överst
+Snap column (niri)	Fäst kolumn (niri)
+Expel	Skjut ut
+Consume	Ta in
+Narrower column	Smalare kolumn
+Wider column	Bredare kolumn
+Screenshot screen	Skärmbild av skärmen
+Move window to next workspace	Flytta fönstret till nästa arbetsyta
+Move window to previous workspace	Flytta fönstret till föregående arbetsyta
+Page Up	Page Up
+Page Down	Page Down
+Previous window in the layout	Föregående fönster i layouten
+Glide	Glid
+Fold	Vik
+Instant	Direkt
+A pale, frosted glass	Ett ljust, frostat glas
+Warm colours	Varma färger
+Open clipboard history	Öppna urklippshistoriken
+Glance face unlock	Glance ansiktsupplåsning
+Module not installed	Modulen är inte installerad
+Hands-free at lock	Handsfree vid låset
+Indicator missing	Indikatorn saknas
+Indicator on, survives updates	Indikator på, klarar uppdateringar
+Scanning — look at the camera...	Skannar — titta i kameran...
+Nothing yet	Inget än
+Take region screenshot	Ta skärmbild av ett område
+Quick settings	Snabbinställningar
+Open Showcase desktop widgets	Öppna Showcases widgetar
+No widgets yet	Inga widgetar än
+No widgets yet · add one in Widgets	Inga widgetar än · lägg till en i Widgetar
+Nothing yet. Add a widget below.	Inget än. Lägg till en widget nedan.
+All defaults	Allt som standard
+Out	Ut
+In	In
+Connecting…	Ansluter…
+Disconnecting…	Kopplar från…
+Downloading…	Laddar ner…
+Uploading…	Laddar upp…
+Running…	Körs…
+No notifications saved	Inga sparade aviseringar
+Dismiss notification	Stäng aviseringen
+Idle inhibitor active — screen will not sleep	Vilospärr på — skärmen somnar inte
+Idle inhibitor inactive — normal sleep behavior	Vilospärr av — vanligt viloläge
+Breathe, then type	Andas, skriv sedan
+Unknown player	Okänd spelare
+Change style	Byt stil
+Send	Skicka
+Time for a break	Dags för en paus
+Back to it	Tillbaka till det
+Default AI tool	Förvalt AI-verktyg
+Made in Plume	Gjord i Plume
+No home folder to keep the cursor in.	Ingen hemmapp att spara muspekaren i.
+All settings are at their defaults	Alla inställningar är som standard
+Changes apply instantly	Ändringar gäller direkt
+Unmark	Avmarkera
+What you set yourself	Det du ställer in själv
+The theme's colours, live	Temats färger, direkt
+Everyone their own look	Var och en sitt utseende
+No dock to change	Ingen docka att ändra
+Hidden keeps Showcase working with no button. Open the settings with qs ipc call showcase aequalyn.showcase settings.	Dold låter Showcase fungera utan knapp. Öppna inställningarna med qs ipc call showcase aequalyn.showcase settings.
+Search applications	Sök program
+All options	Alla alternativ
+Search removable options	Sök bland det som kan tas bort
+Nothing removable by that name	Inget med det namnet kan tas bort
+The gaming console could not load	Spelkonsolen kunde inte laddas
+The desktop is shown instead. Super + Shift + E logs out.	Skrivbordet visas i stället. Super + Shift + E loggar ut.
+Screen for the games	Skärm för spelen
+Apps on the other screen	Appar på den andra skärmen
+Add an app	Lägg till en app
+Remove an app	Ta bort en app
+Close it	Stäng den
+Close a game	Stäng ett spel
+On: A turns it off	På: A stänger av
+On: the games here, the apps on the other screen (two screens)	På: spelen här, apparna på den andra skärmen (två skärmar)
+Launcher	Startare
+Calculator line	Räknerad
+A lone point	En ensam punkt
+Nothing to work out	Inget att räkna ut
+There is no answer yet	Det finns inget svar än
+A graph can't store a value	En graf kan inte lagra ett värde
+Path copied	Sökvägen kopierad
+Opened a copy: it's someone else's file, so changes stay in the copy	En kopia är öppen: filen är någon annans, så ändringarna stannar i kopian
+Name, A to Z	Namn, A till Ö
+Sort by	Sortera efter
+Move sidebar to the right	Flytta sidofältet till höger
+This share isn't connected	Utdelningen är inte ansluten
+This folder can't be opened	Mappen går inte att öppna
+Drop files here, or right-click to make something.	Släpp filer här eller högerklicka för att skapa något.
+Pick something to see it here	Välj något för att se det här
+Pages	Sidor
+Moved	Flyttat
+Up	Upp
+Package ready	Paketet är klart
+Open Plume	Öppna Plume
+Open Control Center	Öppna Kontrollcenter
+The cursor designer ships with Aequalyn. Open it here and wear what you make.	Muspekardesignern följer med Aequalyn. Öppna den här och bär det du gör.
+These ensembles ship with the shell. Open Control Center to wear one, then fine tune it.	Ensemblerna följer med skalet. Öppna Kontrollcenter för att bära en och finjustera sedan.
+No web apps in this category.	Inga webbappar i den här kategorin.
+No default set	Inget förval angivet
+Installed from elsewhere	Installerad från annat håll
+Everything is up to date: no source has a newer commit than the one you have.	Allt är uppdaterat: ingen källa har en nyare commit än din.
+Missing	Saknas
+Install Arch packages	Installera Arch-paket
+Installs the staged package names with pacman (--needed --noconfirm).	Installerar de förberedda paketen med pacman (--needed --noconfirm).
+Remove Arch packages	Ta bort Arch-paket
+Removes the staged package names with pacman (-Rns --noconfirm).	Tar bort de förberedda paketen med pacman (-Rns --noconfirm).
+Publish the bar's colour to the browsers	Ge webbläsarna radens färg
+Remove the browsers' colour policy	Ta bort webbläsarnas färgpolicy
+Set the login screen theme	Ange inloggningsskärmens tema
+Writes which theme SDDM shows at the login screen.	Skriver vilket tema SDDM visar vid inloggningen.
+Give the login screens the theme's colours	Ge inloggningsskärmarna temats färger
+Turn autologin on or off	Slå på eller av automatisk inloggning
+Writes or removes the SDDM autologin configuration (boots straight into the session, no greeter).	Skriver eller tar bort SDDM:s konfiguration för automatisk inloggning (startar direkt i sessionen, utan inloggningsskärm).
+Run the Aequalyn installer	Kör Aequalyns installerare
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland. The live ISO's 'Install Aequalyn' launcher.	Startar installationsguiden (dess Quickshell-gränssnitt) som root, i den här sessionens Wayland. Live-ISO:ns startare ”Installera Aequalyn”.
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland.	Startar installationsguiden (dess Quickshell-gränssnitt) som root, i den här sessionens Wayland.
+Show a saved Wi-Fi password	Visa ett sparat Wi-Fi-lösenord
+Reads the saved password of the selected network from NetworkManager so Settings can display it.	Läser det valda nätverkets sparade lösenord från NetworkManager så att Inställningar kan visa det.
+List the system snapshots	Lista systemets ögonblicksbilder
+Reads Snapper's snapshot list, the Limine boot entries and the boot partition usage for the Backup page.	Läser Snappers ögonblicksbilder, Limines startposter och startpartitionens användning för sidan Säkerhetskopia.
+Take a system snapshot	Skapa en ögonblicksbild av systemet
+Creates a Snapper snapshot of the system with the description staged by the Backup page.	Skapar en ögonblicksbild av systemet med Snapper, med beskrivningen från sidan Säkerhetskopia.
+Delete system snapshots	Ta bort systemets ögonblicksbilder
+Deletes the Snapper snapshots selected in the Backup page and their Limine boot entries.	Tar bort de ögonblicksbilder som valts på sidan Säkerhetskopia och deras Limine-poster.
+Restore the running snapshot	Återställ ögonblicksbilden som körs
+Restores the snapshot this session was booted from, replacing the system with its contents.	Återställer ögonblicksbilden som sessionen startades från och ersätter systemet med dess innehåll.
+These come from aequalyn-niri-keys; Super is niri's Mod on a TTY.	De här kommer från aequalyn-niri-keys; Super är niris Mod på en TTY.
+Run aequalyn-niri-keys again after updating Aequalyn to refresh the generated binds.	Kör aequalyn-niri-keys igen efter en uppdatering av Aequalyn för att förnya de skapade tangenterna.
+Use aequalyn-update for Aequalyn-managed components.	Använd aequalyn-update för det som Aequalyn sköter.
+Persistence disabled — the screens are set again at login by aequalyn-labwc-monitors restore.	Sparandet är av — skärmarna ställs in igen vid inloggning av aequalyn-labwc-monitors restore.
+%1 left	%1 kvar
+%1 so far	%1 hittills
+%1 new notifications	%1 nya aviseringar
+Do not disturb on	Stör ej på
+Bluetooth: connected to %1	Bluetooth: ansluten till %1
+Volume: %1%	Volym: %1%
+Brightness: %1%	Ljusstyrka: %1%
+Adding %1	Lägger till %1
+Adding category %1	Lägger till kategorin %1
+Removing category %1	Tar bort kategorin %1
+Changing %1	Ändrar %1
+Changing the browser of %1	Byter webbläsare för %1
+Checking %1	Kontrollerar %1
+Importing %1	Importerar %1
+Updating %1	Uppdaterar %1
+Wearing %1	Bär %1
+Opening web apps with %1	Öppnar webbappar med %1
+Nothing to set here. %1 calls it up while it is on.	Inget att ställa in här. %1 tar fram det medan det är på.
+Needs the AUR	Kräver AUR
+Needs Flathub	Kräver Flathub
+Needs Snap	Kräver Snap
+Failed (%1)	Misslyckades (%1)
+Closing %1	Stänger %1
+Closing the app	Stänger appen
+The console and the games: on %1	Konsolen och spelen: på %1
+Now on %1: A for the next one	Nu på %1: A för nästa
+Pick apps for the Applications tab  ·  %1 / %2	Välj appar till fliken Program  ·  %1 / %2
+Terminal  ·  exit, or %1, to close it	Terminal  ·  exit eller %1 stänger den
+Could not join: %1	Det gick inte att ansluta: %1
+Could not run %1	Det gick inte att köra %1
+Count down %1 minute	Räkna ner %1 minut
+Count down %1 minutes	Räkna ner %1 minuter
+Stop the timer	Stoppa timern
+Stop the stopwatch	Stoppa stoppuret
+Stop the Pomodoro	Stoppa Pomodoro
+Current default: %1	Nuvarande förval: %1
+Paste the %1 marked	Klistra in de %1 markerade
+Delete the %1 marked	Ta bort de %1 markerade
+Nothing matches “%1”.	Inget matchar ”%1”.
+Nothing here in %1.	Inget här i %1.
+this filter	det här filtret
+Denied automatically in %1 s	Nekas automatiskt om %1 s
+for: %1	för: %1
+Focus: %1	Fokus: %1
+Focusing: %1 min left	Fokus: %1 min kvar
+Full in %1	Fullt om %1
+Lasts %1	Räcker %1
+Record %1	Spela in %1
+Image · %1	Bild · %1
+In the app: %1	I appen: %1
+Installing %1	Installerar %1
+Removing %1	Tar bort %1
+See also: %1	Se även: %1
+L1 and L2 need as many numbers each (%1 and %2)	L1 och L2 behöver lika många tal (%1 och %2)
+Maximum of %1 docks.	Högst %1 dockor.
+To %1	Till %1
+Turn off %1	Stäng av %1
+Turn on %1	Slå på %1
+Plugin · on	Tillägg · på
+Plugin · off	Tillägg · av
+Updated %1	Uppdaterat %1
+1–4 widths · M maximize · C center · F float · Esc close	1–4 bredder · M maximera · C centrera · F flytande · Esc stäng
+↑↓ navigate · ⏎ paste · esc close	↑↓ flytta · ⏎ klistra in · esc stäng
+Updating…	Uppdaterar…
+The update	Uppdateringen
+Memory for installs	Minne för installationer
+How much memory an install or a build from the Store may use. One that needs more is stopped, so it can't slow the whole desktop down. The update itself has no limit.	Hur mycket minne en installation eller ett bygge från butiken får använda. Den som behöver mer stoppas så att den inte gör hela skrivbordet långsamt. Själva uppdateringen har ingen gräns.
+A quarter	En fjärdedel
+Half (recommended)	Hälften (rekommenderas)
+Three quarters	Tre fjärdedelar
+No limit	Ingen gräns
+Stopped: it used all the memory it may	Stoppad: den använde allt minne den fick
+It needed more memory than a run may use, so it was stopped before it could slow the desktop down. Allow more in Control Center, Updates, and try again.	Den behövde mer minne än tillåtet och stoppades innan den hann göra skrivbordet långsamt. Tillåt mer i Kontrollcenter, Uppdateringar, och försök igen.
+Updating asks for your password here, gets the newest Aequalyn and its shell, puts your settings back in place and restarts the shell. Your settings, themes and wallpapers stay as they are.	Uppdateringen frågar efter ditt lösenord här, hämtar senaste Aequalyn och dess skal, lägger tillbaka dina inställningar och startar om skalet. Dina inställningar, teman och bakgrundsbilder är som förut.
+Internet	Internet

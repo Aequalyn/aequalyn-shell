@@ -1,0 +1,209 @@
+Power saver	Oszczędzanie energii
+Balanced	Zrównoważony
+Performance	Wydajność
+Power	Zasilanie
+Not here	Nie tutaj
+Notifications are off	Powiadomienia są wyłączone
+Notifications wait	Powiadomienia czekają
+Nothing locks or sleeps	Nic się nie blokuje ani nie zasypia
+The plugin is off	Wtyczka jest wyłączona
+Muted	Wyciszone
+No radios	Brak modułów radiowych
+Every radio is off	Wszystkie moduły radiowe są wyłączone
+Volume (click the icon to mute)	Głośność (kliknij ikonę, by wyciszyć)
+Microphone (click the icon to mute)	Mikrofon (kliknij ikonę, by wyciszyć)
+Playing	Odtwarzanie
+Play or pause	Odtwórz lub wstrzymaj
+Screenshot of an area	Zrzut obszaru
+Stop recording	Zatrzymaj nagrywanie
+Record the screen	Nagraj ekran
+Pick a colour	Pobierz kolor
+Clipboard history	Historia schowka
+Keyboard shortcuts (Super + /)	Skróty klawiszowe (Super + /)
+Open the control center	Otwórz centrum sterowania
+Disconnected	Rozłączono
+Discharging	Rozładowywanie
+Turned off	Wyłączone
+Window switcher settings	Ustawienia przełącznika okien
+Show every window	Pokaż wszystkie okna
+How it lays them out	Jak je układa
+Super + D finds one by name	Super + D znajduje po nazwie
+Get apps	Pobierz aplikacje
+Find an app	Znajdź aplikację
+By category	Według kategorii
+Links, files and mail	Linki, pliki i poczta
+Sites as apps	Strony jako aplikacje
+Get more apps	Pobierz więcej aplikacji
+Theme picker settings	Ustawienia wyboru motywu
+Any wallpaper	Dowolna tapeta
+Windows on this workspace	Okna w tym obszarze roboczym
+The layout before	Poprzedni układ
+The next layout	Następny układ
+Charging	Ładowanie
+On battery	Na baterii
+Lock and sleep settings	Ustawienia blokady i uśpienia
+Working it out…	Obliczanie…
+Saver	Oszczędny
+Fast	Szybki
+Bluetooth on	Bluetooth wł.
+Bluetooth off	Bluetooth wył.
+No Bluetooth adapter	Brak adaptera Bluetooth
+Not paired	Niesparowane
+Bluetooth settings	Ustawienia Bluetooth
+Pairing mode on yours	Tryb parowania na twoim urządzeniu
+Your devices	Twoje urządzenia
+Looking for devices… put yours in pairing mode.	Szukanie urządzeń… włącz w swoim tryb parowania.
+No devices yet. Look for devices to pair one.	Jeszcze brak urządzeń. Wyszukaj, by sparować.
+This screen sets its own	Ten ekran ustawia ją sam
+Screens settings	Ustawienia ekranów
+Schedule	Harmonogram
+Caffeine on (idle inhibited)	Caffeine wł. (uśpienie zablokowane)
+Caffeine off	Caffeine wył.
+The screen locks and sleeps as set	Ekran blokuje się i zasypia zgodnie z ustawieniami
+For a while	Na jakiś czas
+Until you turn it off	Dopóki nie wyłączysz
+Lock now	Zablokuj teraz
+Clock settings	Ustawienia zegara
+The month before	Poprzedni miesiąc
+The month after	Następny miesiąc
+Back to today	Wróć do dziś
+Capture	Przechwytywanie
+Recording the screen	Nagrywanie ekranu
+Screenshots and recordings	Zrzuty i nagrania
+Open the Screenshots folder	Otwórz folder zrzutów
+Screenshot	Zrzut ekranu
+A part	Część
+Saved and copied	Zapisano i skopiowano
+The whole screen	Cały ekran
+A part, saved	Część, zapisana
+Not copied	Nieskopiowane
+The screen, saved	Ekran, zapisany
+Recording	Nagranie
+Saved to Videos when it stops	Po zatrzymaniu trafi do Filmów
+To Videos, until you stop it	Do Filmów, dopóki nie zatrzymasz
+Open the Videos folder	Otwórz folder Filmy
+Clipboard settings	Ustawienia schowka
+Paused	Wstrzymane
+Copies aren't kept	Kopie nie są zachowywane
+Every copy is kept	Każda kopia jest zachowywana
+Search all	Szukaj we wszystkich
+Copied last · a click copies it again	Ostatnio skopiowane · kliknięcie kopiuje ponownie
+Nothing copied yet.	Jeszcze nic nie skopiowano.
+Click again to clear (pinned stay)	Kliknij ponownie, by wyczyścić (przypięte zostają)
+Clear the history	Wyczyść historię
+Focus	Skupienie
+Do not disturb, for a while	Nie przeszkadzać, na jakiś czas
+Focus settings	Ustawienia skupienia
+Messages that come meanwhile wait in the corner.	Wiadomości, które przyjdą w tym czasie, czekają w rogu.
+End now	Zakończ teraz
+Start again, for	Zacznij od nowa, na
+Focus for	Skupienie na
+Unlocked	Odblokowano
+No match	Brak dopasowania
+Spoof denied	Odrzucono podróbkę
+Timed out	Upłynął limit czasu
+No face seen	Nie widać twarzy
+Not armed	Nieuzbrojone
+Error	Błąd
+Locked out	Zablokowano dostęp
+Checking...	Sprawdzanie...
+Daemon offline	Usługa nie działa
+Scanning...	Skanowanie...
+Models missing	Brak modeli
+Not enrolled	Niezarejestrowano
+Disarmed	Rozbrojone
+Start daemon	Uruchom usługę
+Download models	Pobierz modele
+Enroll	Zarejestruj
+No face enrolled yet.	Nie zarejestrowano jeszcze twarzy.
+Enrollment is encrypted; the daemon needs the passphrase to scan.	Rejestracja jest zaszyfrowana; usługa potrzebuje hasła, by skanować.
+Arm	Uzbrój
+This opens a terminal and asks for your password:	To otwiera terminal i pyta o hasło:
+Wire lock screen	Podłącz do ekranu blokady
+Add lock indicator	Dodaj wskaźnik blokady
+Not wired	Niepodłączone
+Indicator on, no update hook	Wskaźnik wł., bez haka aktualizacji
+Passphrase	Hasło
+Arm and remember	Uzbrój i zapamiętaj
+Enrolled	Zarejestrowano
+Enable sudo face auth	Włącz twarz dla sudo
+Last scan	Ostatnie skanowanie
+Install the glanced package, or set 'glancectl path' in settings.	Zainstaluj pakiet glanced albo ustaw „glancectl path” w ustawieniach.
+Install glanced	Zainstaluj glanced
+Disarm	Rozbrój
+Scan	Skanuj
+Nothing playing	Nic nie jest odtwarzane
+Media settings	Ustawienia Multimediów
+Nothing is playing. Start a song or a video and it shows here.	Nic nie jest odtwarzane. Włącz utwór lub film, a pojawi się tutaj.
+How far into it	Jak daleko w utworze
+Shuffle	Losowo
+Repeat	Powtarzaj
+This player's volume	Głośność tego odtwarzacza
+Players	Odtwarzacze
+Cover on the bar	Okładka na pasku
+Hidden	Ukryte
+Before the title	Przed tytułem
+Round	Okrągłe
+Still	Nieruchome
+How fast it turns	Jak szybko się obraca
+Ready-made looks	Gotowe wyglądy
+Wear a look	Załóż wygląd
+Undo	Cofnij
+Network speed	Szybkość sieci
+Right now, every two seconds	Teraz, co dwie sekundy
+Network speed settings	Ustawienia szybkości sieci
+The last minute	Ostatnia minuta
+No new notifications	Brak nowych powiadomień
+Do not disturb: they wait in the history	Nie przeszkadzać: czekają w historii
+Notifications in the Store	Powiadomienia w Sklepie
+Do not disturb	Nie przeszkadzać
+On: no pop-ups, all kept	Wł.: bez wyskakujących okien, wszystko zachowane
+Latest	Najnowsze
+No notifications	Brak powiadomień
+History	Historia
+Pointer effects on	Efekty wskaźnika wł.
+Pointer effects off	Efekty wskaźnika wył.
+Trails and halos follow the pointer	Smugi i poświaty podążają za wskaźnikiem
+Just the pointer	Sam wskaźnik
+Cursor settings	Ustawienia kursora
+Pointer effects	Efekty wskaźnika
+Rings around it	Pierścienie wokół
+The look before	Poprzedni wygląd
+The next look	Następny wygląd
+The lock screen	Ekran blokady
+Lock, then sleep	Zablokuj, potem uśpij
+Close every app	Zamknij wszystkie aplikacje
+Restart	Uruchom ponownie
+Start again	Zacznij od nowa
+Shut down	Wyłącz
+Start recording	Rozpocznij nagrywanie
+Hidden · your widgets are kept	Ukryte · widżety są zachowane
+Showcase settings	Ustawienia Showcase
+Show or hide	Pokaż lub ukryj
+Looks	Wyglądy
+No output	Brak wyjścia
+Sound settings	Ustawienia dźwięku
+Play through	Odtwarzaj przez
+Every three seconds while it's open	Co trzy sekundy, gdy jest otwarte
+Open the system monitor	Otwórz monitor systemu
+Turn on the system monitor	Włącz monitor systemu
+Using the most	Zużywa najwięcej
+Timer	Minutnik
+Nothing running	Nic nie działa
+Counting up	Liczy w górę
+Timer settings	Ustawienia minutnika
+Go on	Kontynuuj
+Pause	Wstrzymaj
+Stop	Zatrzymaj
+Start another	Uruchom kolejny
+Stopwatch	Stoper
+Other minutes	Inna liczba minut
+Looking it up	Sprawdzanie
+Weather settings	Ustawienia pogody
+The next days	Najbliższe dni
+Wi-Fi settings	Ustawienia Wi-Fi
+Networks	Sieci
+No networks around.	Brak sieci w pobliżu.
+This screen · until you stop it	Ten ekran · dopóki nie zatrzymasz
+Until you stop it	Dopóki nie zatrzymasz
+Pomodoro	Pomodoro

@@ -1,0 +1,252 @@
+Lock screen	Lukitusnäyttö
+Reboot	Käynnistä uudelleen
+Shutdown	Sammuta
+Other apps	Muut sovellukset
+All	Kaikki
+While in DND	Älä häiritse -tilassa
+Notification	Ilmoitus
+An app	Sovellus
+Notification history	Ilmoitushistoria
+Search notifications	Hae ilmoituksia
+No notifications match this view	Mikään ilmoitus ei vastaa tätä näkymää
+Copy	Kopioi
+Delete	Poista
+Clear all	Tyhjennä kaikki
+Type to search...	Hae kirjoittamalla...
+Application	Sovellus
+Install apps…	Asenna sovelluksia…
+Web apps	Verkkosovellukset
+Development	Ohjelmointi
+Office	Toimisto
+Utilities	Apuohjelmat
+Command line program	Komentoriviohjelma
+Add web app…	Lisää verkkosovellus…
+New window	Uusi ikkuna
+Close window(s)	Sulje ikkunat
+Remove from dock	Poista telakasta
+Search apps…	Hae sovelluksia…
+Not enough room for those icons there. Remove some icons or pick a smaller size, another edge or another monitor.	Kuvakkeet eivät mahdu sinne. Poista muutama tai valitse pienempi koko, toinen reuna tai toinen näyttö.
+Those ends need more room than this dock has. Remove some icons or pick a smaller icon size first.	Nuo päät vaativat enemmän tilaa kuin telakassa on. Poista ensin kuvakkeita tai pienennä niitä.
+The previous look no longer fits. Remove some icons first.	Edellinen ulkoasu ei enää mahdu. Poista ensin kuvakkeita.
+That margin leaves too little room for the icons on the other edges.	Tuo marginaali jättää liian vähän tilaa muiden reunojen kuvakkeille.
+This dock is full. Use a smaller icon size or fewer docks on this edge.	Telakka on täynnä. Käytä pienempiä kuvakkeita tai vähemmän telakoita tällä reunalla.
+No room for another dock. Shrink icons or remove some apps first.	Toinen telakka ei mahdu. Pienennä ensin kuvakkeita tai poista sovelluksia.
+The default icon size does not fit here. Remove some icons first.	Kuvakkeiden oletuskoko ei mahdu tähän. Poista ensin kuvakkeita.
+The bar's ends need more room than this dock has. Remove some icons first.	Palkin päät vaativat enemmän tilaa kuin telakassa on. Poista ensin kuvakkeita.
+Halves	Puolikkaat
+Thirds	Kolmannekset
+Quarters	Neljännekset
+Rails	Kiskot
+Gallery	Galleria
+Focus left	Kohdista vasemmalle
+Focus right	Kohdista oikealle
+Focus top	Kohdista ylös
+Focus bottom	Kohdista alas
+Center stage	Keskilava
+Master stack	Pää ja pino
+Sidebar grid	Sivupalkki ja ruudukko
+Top strip	Kaista ylhäällä
+Snap column (niri)	Kohdista sarake (niri)
+Expel	Irrota
+Consume	Liitä
+Narrower column	Kapeampi sarake
+Wider column	Leveämpi sarake
+Screenshot screen	Kaappaa näyttö
+Move window to next workspace	Siirrä ikkuna seuraavaan työtilaan
+Move window to previous workspace	Siirrä ikkuna edelliseen työtilaan
+Page Up	Page Up
+Page Down	Page Down
+Previous window in the layout	Asettelun edellinen ikkuna
+Glide	Liuku
+Fold	Taitto
+Instant	Heti
+A pale, frosted glass	Vaalea huurrelasi
+Warm colours	Lämpimiä värejä
+Open clipboard history	Avaa leikepöydän historia
+Glance face unlock	Glance-kasvojentunnistus
+Module not installed	Moduulia ei ole asennettu
+Hands-free at lock	Kädet vapaana lukituksessa
+Indicator missing	Ilmaisin puuttuu
+Indicator on, survives updates	Ilmaisin päällä, kestää päivitykset
+Scanning — look at the camera...	Tunnistetaan — katso kameraan...
+Nothing yet	Ei vielä mitään
+Take region screenshot	Kaappaa alue
+Quick settings	Pika-asetukset
+Open Showcase desktop widgets	Avaa Showcasen pienoisohjelmat
+No widgets yet	Ei vielä pienoisohjelmia
+No widgets yet · add one in Widgets	Ei vielä pienoisohjelmia · lisää Pienoisohjelmissa
+Nothing yet. Add a widget below.	Ei vielä mitään. Lisää pienoisohjelma alta.
+All defaults	Kaikki oletuksina
+Out	Ulos
+In	Sisään
+Connecting…	Yhdistetään…
+Disconnecting…	Katkaistaan…
+Downloading…	Ladataan…
+Uploading…	Lähetetään…
+Running…	Käynnissä…
+No notifications saved	Ei tallennettuja ilmoituksia
+Dismiss notification	Hylkää ilmoitus
+Idle inhibitor active — screen will not sleep	Lepotilan esto päällä — näyttö ei sammu
+Idle inhibitor inactive — normal sleep behavior	Lepotilan esto pois — tavallinen lepotila
+Breathe, then type	Hengitä, sitten kirjoita
+Unknown player	Tuntematon soitin
+Change style	Vaihda tyyliä
+Send	Lähetä
+Time for a break	Tauon aika
+Back to it	Takaisin hommiin
+Default AI tool	Oletustekoälytyökalu
+Made in Plume	Tehty Plumessa
+No home folder to keep the cursor in.	Ei kotikansiota, johon tallentaa osoitin.
+All settings are at their defaults	Kaikki asetukset ovat oletuksina
+Changes apply instantly	Muutokset vaikuttavat heti
+Unmark	Poista merkintä
+What you set yourself	Mitä itse asetat
+The theme's colours, live	Teeman värit, elävinä
+Everyone their own look	Kullakin oma ulkoasu
+No dock to change	Ei muutettavaa telakkaa
+Hidden keeps Showcase working with no button. Open the settings with qs ipc call showcase aequalyn.showcase settings.	Piilotettuna Showcase toimii ilman painiketta. Avaa asetukset komennolla qs ipc call showcase aequalyn.showcase settings.
+Search applications	Hae sovelluksia
+All options	Kaikki valinnat
+Search removable options	Hae poistettavia
+Nothing removable by that name	Ei poistettavaa tällä nimellä
+The gaming console could not load	Pelikonsolia ei voitu ladata
+The desktop is shown instead. Super + Shift + E logs out.	Sen sijaan näytetään työpöytä. Super + Shift + E kirjaa ulos.
+Screen for the games	Pelien näyttö
+Apps on the other screen	Sovellukset toisella näytöllä
+Add an app	Lisää sovellus
+Remove an app	Poista sovellus
+Close it	Sulje se
+Close a game	Sulje peli
+On: A turns it off	Päällä: A sammuttaa
+On: the games here, the apps on the other screen (two screens)	Päällä: pelit tällä, sovellukset toisella näytöllä (kaksi näyttöä)
+Launcher	Käynnistin
+Calculator line	Laskurivi
+A lone point	Yksinäinen piste
+Nothing to work out	Ei laskettavaa
+There is no answer yet	Vastausta ei vielä ole
+A graph can't store a value	Kuvaaja ei voi tallentaa arvoa
+Path copied	Polku kopioitu
+Opened a copy: it's someone else's file, so changes stay in the copy	Avattiin kopio: tiedosto on jonkun toisen, joten muutokset jäävät kopioon
+Name, A to Z	Nimi, A–Ö
+Sort by	Lajittelu
+Move sidebar to the right	Siirrä sivupalkki oikealle
+This share isn't connected	Jakoon ei ole yhteyttä
+This folder can't be opened	Kansiota ei voi avata
+Drop files here, or right-click to make something.	Pudota tiedostoja tähän tai luo jotain kakkospainikkeella.
+Pick something to see it here	Valitse jotain nähdäksesi sen tässä
+Pages	Sivut
+Moved	Siirretty
+Up	Ylös
+Package ready	Paketti valmis
+Open Plume	Avaa Plume
+Open Control Center	Avaa Ohjauskeskus
+The cursor designer ships with Aequalyn. Open it here and wear what you make.	Osoitinsuunnittelija kuuluu Aequalyniin. Avaa se tästä ja käytä mitä teet.
+These ensembles ship with the shell. Open Control Center to wear one, then fine tune it.	Nämä kokonaisuudet kuuluvat käyttöliittymään. Ota yksi käyttöön Ohjauskeskuksessa ja hienosäädä.
+No web apps in this category.	Ei verkkosovelluksia tässä luokassa.
+No default set	Oletusta ei ole asetettu
+Installed from elsewhere	Asennettu muualta
+Everything is up to date: no source has a newer commit than the one you have.	Kaikki on ajan tasalla: missään lähteessä ei ole uudempaa committia kuin sinulla.
+Missing	Puuttuu
+Install Arch packages	Asenna Arch-paketteja
+Installs the staged package names with pacman (--needed --noconfirm).	Asentaa valmistellut paketit pacmanilla (--needed --noconfirm).
+Remove Arch packages	Poista Arch-paketteja
+Removes the staged package names with pacman (-Rns --noconfirm).	Poistaa valmistellut paketit pacmanilla (-Rns --noconfirm).
+Publish the bar's colour to the browsers	Anna palkin väri selaimille
+Remove the browsers' colour policy	Poista selainten värikäytäntö
+Set the login screen theme	Aseta kirjautumisnäytön teema
+Writes which theme SDDM shows at the login screen.	Kirjoittaa, minkä teeman SDDM näyttää kirjautuessa.
+Give the login screens the theme's colours	Anna kirjautumisnäytöille teeman värit
+Turn autologin on or off	Ota automaattinen kirjautuminen käyttöön tai pois
+Writes or removes the SDDM autologin configuration (boots straight into the session, no greeter).	Kirjoittaa tai poistaa SDDM:n automaattisen kirjautumisen asetukset (käynnistyy suoraan istuntoon ilman kirjautumisnäyttöä).
+Run the Aequalyn installer	Suorita Aequalynin asennusohjelma
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland. The live ISO's 'Install Aequalyn' launcher.	Käynnistää ohjatun asennuksen (sen Quickshell-käyttöliittymän) rootina tämän istunnon Waylandissa. Live-ISOn ”Asenna Aequalyn” -käynnistin.
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland.	Käynnistää ohjatun asennuksen (sen Quickshell-käyttöliittymän) rootina tämän istunnon Waylandissa.
+Show a saved Wi-Fi password	Näytä tallennettu Wi-Fi-salasana
+Reads the saved password of the selected network from NetworkManager so Settings can display it.	Lukee valitun verkon tallennetun salasanan NetworkManagerista, jotta Asetukset voi näyttää sen.
+List the system snapshots	Luettele järjestelmän tilannevedokset
+Reads Snapper's snapshot list, the Limine boot entries and the boot partition usage for the Backup page.	Lukee Snapperin tilannevedokset, Liminen merkinnät ja käynnistysosion käytön Varmuuskopio-sivulle.
+Take a system snapshot	Ota järjestelmästä tilannevedos
+Creates a Snapper snapshot of the system with the description staged by the Backup page.	Ottaa järjestelmästä tilannevedoksen Snapperilla, Varmuuskopio-sivun kuvauksella.
+Delete system snapshots	Poista järjestelmän tilannevedoksia
+Deletes the Snapper snapshots selected in the Backup page and their Limine boot entries.	Poistaa Varmuuskopio-sivulla valitut Snapperin tilannevedokset ja niiden Limine-merkinnät.
+Restore the running snapshot	Palauta käynnissä oleva tilannevedos
+Restores the snapshot this session was booted from, replacing the system with its contents.	Palauttaa tilannevedoksen, josta istunto käynnistettiin, ja korvaa järjestelmän sen sisällöllä.
+These come from aequalyn-niri-keys; Super is niri's Mod on a TTY.	Nämä tulevat aequalyn-niri-keysistä; Super on nirin Mod TTY:ssä.
+Run aequalyn-niri-keys again after updating Aequalyn to refresh the generated binds.	Suorita aequalyn-niri-keys uudelleen Aequalynin päivityksen jälkeen, niin luodut näppäimet uusiutuvat.
+Use aequalyn-update for Aequalyn-managed components.	Käytä aequalyn-update-komentoa Aequalynin hallitsemille osille.
+Persistence disabled — the screens are set again at login by aequalyn-labwc-monitors restore.	Tallennus pois käytöstä — aequalyn-labwc-monitors restore asettaa näytöt kirjautuessa.
+%1 left	%1 jäljellä
+%1 so far	%1 tähän asti
+%1 new notifications	%1 uutta ilmoitusta
+Do not disturb on	Älä häiritse päällä
+Bluetooth: connected to %1	Bluetooth: yhdistetty laitteeseen %1
+Volume: %1%	Äänenvoimakkuus: %1%
+Brightness: %1%	Kirkkaus: %1%
+Adding %1	Lisätään %1
+Adding category %1	Lisätään luokka %1
+Removing category %1	Poistetaan luokka %1
+Changing %1	Muutetaan %1
+Changing the browser of %1	Vaihdetaan selain: %1
+Checking %1	Tarkistetaan %1
+Importing %1	Tuodaan %1
+Updating %1	Päivitetään %1
+Wearing %1	Käytössä %1
+Opening web apps with %1	Verkkosovellukset avataan ohjelmalla %1
+Nothing to set here. %1 calls it up while it is on.	Täällä ei ole säädettävää. %1 tuo sen esiin, kun se on päällä.
+Needs the AUR	Vaatii AURin
+Needs Flathub	Vaatii Flathubin
+Needs Snap	Vaatii Snapin
+Failed (%1)	Epäonnistui (%1)
+Closing %1	Suljetaan %1
+Closing the app	Suljetaan sovellus
+The console and the games: on %1	Konsoli ja pelit: %1
+Now on %1: A for the next one	Nyt %1: A vaihtaa seuraavaan
+Pick apps for the Applications tab  ·  %1 / %2	Valitse sovellukset Sovellukset-välilehdelle  ·  %1 / %2
+Terminal  ·  exit, or %1, to close it	Pääte  ·  sulje: exit tai %1
+Could not join: %1	Liittyminen ei onnistunut: %1
+Could not run %1	Ei voitu suorittaa: %1
+Count down %1 minute	Laske %1 minuutti
+Count down %1 minutes	Laske %1 minuuttia
+Stop the timer	Pysäytä ajastin
+Stop the stopwatch	Pysäytä sekuntikello
+Stop the Pomodoro	Pysäytä Pomodoro
+Current default: %1	Nykyinen oletus: %1
+Paste the %1 marked	Liitä %1 merkittyä
+Delete the %1 marked	Poista %1 merkittyä
+Nothing matches “%1”.	Mikään ei vastaa hakua ”%1”.
+Nothing here in %1.	Ei mitään täällä: %1.
+this filter	tämä suodatin
+Denied automatically in %1 s	Evätään automaattisesti %1 s kuluttua
+for: %1	kohde: %1
+Focus: %1	Keskittyminen: %1
+Focusing: %1 min left	Keskittyminen: %1 min jäljellä
+Full in %1	Täynnä %1 kuluttua
+Lasts %1	Kestää %1
+Record %1	Tallenna %1
+Image · %1	Kuva · %1
+In the app: %1	Sovelluksessa: %1
+Installing %1	Asennetaan %1
+Removing %1	Poistetaan %1
+See also: %1	Katso myös: %1
+L1 and L2 need as many numbers each (%1 and %2)	L1 ja L2 tarvitsevat yhtä monta lukua (%1 ja %2)
+Maximum of %1 docks.	Enintään %1 telakkaa.
+To %1	Kohteeseen %1
+Turn off %1	Poista käytöstä %1
+Turn on %1	Ota käyttöön %1
+Plugin · on	Liitännäinen · päällä
+Plugin · off	Liitännäinen · pois
+Updated %1	Päivitetty %1
+1–4 widths · M maximize · C center · F float · Esc close	1–4 leveydet · M suurenna · C keskitä · F kelluta · Esc sulje
+↑↓ navigate · ⏎ paste · esc close	↑↓ liiku · ⏎ liitä · esc sulje
+Updating…	Päivitetään…
+The update	Päivitys
+Memory for installs	Muisti asennuksille
+How much memory an install or a build from the Store may use. One that needs more is stopped, so it can't slow the whole desktop down. The update itself has no limit.	Kuinka paljon muistia Kaupan asennus tai käännös saa käyttää. Enemmän tarvitseva pysäytetään, jottei se hidasta koko työpöytää. Itse päivityksellä ei ole rajaa.
+A quarter	Neljännes
+Half (recommended)	Puolet (suositus)
+Three quarters	Kolme neljännestä
+No limit	Ei rajaa
+Stopped: it used all the memory it may	Pysäytetty: se käytti kaiken sallitun muistin
+It needed more memory than a run may use, so it was stopped before it could slow the desktop down. Allow more in Control Center, Updates, and try again.	Se tarvitsi enemmän muistia kuin on sallittu, joten se pysäytettiin ennen kuin työpöytä hidastui. Salli enemmän: Ohjauskeskus, Päivitykset, ja yritä uudelleen.
+Updating asks for your password here, gets the newest Aequalyn and its shell, puts your settings back in place and restarts the shell. Your settings, themes and wallpapers stay as they are.	Päivitys kysyy salasanasi tässä, hakee uusimman Aequalynin ja sen käyttöliittymän, palauttaa asetuksesi ja käynnistää käyttöliittymän uudelleen. Asetukset, teemat ja taustakuvat säilyvät ennallaan.
+Internet	Internet

@@ -1,0 +1,209 @@
+Power saver	Poupança de energia
+Balanced	Equilibrado
+Performance	Desempenho
+Power	Energia
+Not here	Não está aqui
+Notifications are off	As notificações estão desligadas
+Notifications wait	As notificações esperam
+Nothing locks or sleeps	Nada bloqueia nem suspende
+The plugin is off	O plugin está desligado
+Muted	Sem som
+No radios	Sem rádios
+Every radio is off	Todos os rádios estão desligados
+Volume (click the icon to mute)	Volume (clica no ícone para silenciar)
+Microphone (click the icon to mute)	Microfone (clica no ícone para silenciar)
+Playing	A tocar
+Play or pause	Reproduzir ou pausar
+Screenshot of an area	Captura de uma área
+Stop recording	Parar a gravação
+Record the screen	Gravar o ecrã
+Pick a colour	Escolher uma cor
+Clipboard history	Histórico da área de transferência
+Keyboard shortcuts (Super + /)	Atalhos de teclado (Super + /)
+Open the control center	Abrir o centro de controlo
+Disconnected	Desligado
+Discharging	A descarregar
+Turned off	Desligado
+Window switcher settings	Definições do alternador de janelas
+Show every window	Mostrar todas as janelas
+How it lays them out	Como as dispõe
+Super + D finds one by name	Super + D encontra uma pelo nome
+Get apps	Obter aplicações
+Find an app	Encontrar uma aplicação
+By category	Por categoria
+Links, files and mail	Ligações, ficheiros e correio
+Sites as apps	Sites como aplicações
+Get more apps	Obter mais aplicações
+Theme picker settings	Definições do seletor de temas
+Any wallpaper	Qualquer fundo
+Windows on this workspace	Janelas nesta área de trabalho
+The layout before	A disposição anterior
+The next layout	A disposição seguinte
+Charging	A carregar
+On battery	Com bateria
+Lock and sleep settings	Definições de bloqueio e suspensão
+Working it out…	A calcular…
+Saver	Poupança
+Fast	Rápido
+Bluetooth on	Bluetooth ligado
+Bluetooth off	Bluetooth desligado
+No Bluetooth adapter	Sem adaptador Bluetooth
+Not paired	Não emparelhado
+Bluetooth settings	Definições de Bluetooth
+Pairing mode on yours	Modo de emparelhamento no teu
+Your devices	Os teus dispositivos
+Looking for devices… put yours in pairing mode.	À procura de dispositivos… põe o teu em modo de emparelhamento.
+No devices yet. Look for devices to pair one.	Ainda sem dispositivos. Procura dispositivos para emparelhar um.
+This screen sets its own	Este ecrã define o seu próprio
+Screens settings	Definições dos ecrãs
+Schedule	Horário
+Caffeine on (idle inhibited)	Caffeine ligado (suspensão impedida)
+Caffeine off	Caffeine desligado
+The screen locks and sleeps as set	O ecrã bloqueia e suspende como definido
+For a while	Por algum tempo
+Until you turn it off	Até o desligares
+Lock now	Bloquear agora
+Clock settings	Definições do relógio
+The month before	O mês anterior
+The month after	O mês seguinte
+Back to today	Voltar a hoje
+Capture	Captura
+Recording the screen	A gravar o ecrã
+Screenshots and recordings	Capturas e gravações
+Open the Screenshots folder	Abrir a pasta das capturas
+Screenshot	Captura de ecrã
+A part	Uma parte
+Saved and copied	Guardada e copiada
+The whole screen	O ecrã inteiro
+A part, saved	Uma parte, guardada
+Not copied	Não copiada
+The screen, saved	O ecrã, guardado
+Recording	Gravação
+Saved to Videos when it stops	Guardada em Vídeos quando parar
+To Videos, until you stop it	Para Vídeos, até a parares
+Open the Videos folder	Abrir a pasta Vídeos
+Clipboard settings	Definições da área de transferência
+Paused	Em pausa
+Copies aren't kept	As cópias não são guardadas
+Every copy is kept	Todas as cópias são guardadas
+Search all	Procurar em tudo
+Copied last · a click copies it again	Copiado por último · um clique volta a copiar
+Nothing copied yet.	Ainda nada copiado.
+Click again to clear (pinned stay)	Clica de novo para limpar (os afixados ficam)
+Clear the history	Limpar o histórico
+Focus	Foco
+Do not disturb, for a while	Não incomodar, por algum tempo
+Focus settings	Definições de foco
+Messages that come meanwhile wait in the corner.	As mensagens que chegarem entretanto esperam no canto.
+End now	Terminar agora
+Start again, for	Recomeçar, durante
+Focus for	Foco durante
+Unlocked	Desbloqueado
+No match	Sem correspondência
+Spoof denied	Falsificação recusada
+Timed out	Tempo esgotado
+No face seen	Nenhum rosto visto
+Not armed	Não armado
+Error	Erro
+Locked out	Bloqueado
+Checking...	A verificar...
+Daemon offline	Serviço desligado
+Scanning...	A analisar...
+Models missing	Faltam os modelos
+Not enrolled	Não registado
+Disarmed	Desarmado
+Start daemon	Iniciar o serviço
+Download models	Transferir os modelos
+Enroll	Registar
+No face enrolled yet.	Ainda nenhum rosto registado.
+Enrollment is encrypted; the daemon needs the passphrase to scan.	O registo está encriptado; o serviço precisa da frase-passe para analisar.
+Arm	Armar
+This opens a terminal and asks for your password:	Isto abre um terminal e pede a tua palavra-passe:
+Wire lock screen	Ligar ao ecrã de bloqueio
+Add lock indicator	Adicionar indicador de bloqueio
+Not wired	Não ligado
+Indicator on, no update hook	Indicador ligado, sem gancho de atualização
+Passphrase	Frase-passe
+Arm and remember	Armar e memorizar
+Enrolled	Registado
+Enable sudo face auth	Ligar o rosto para o sudo
+Last scan	Última análise
+Install the glanced package, or set 'glancectl path' in settings.	Instala o pacote glanced ou define «glancectl path» nas definições.
+Install glanced	Instalar o glanced
+Disarm	Desarmar
+Scan	Analisar
+Nothing playing	Nada a tocar
+Media settings	Definições de Multimédia
+Nothing is playing. Start a song or a video and it shows here.	Nada está a tocar. Inicia uma música ou um vídeo e aparece aqui.
+How far into it	Em que ponto vai
+Shuffle	Aleatório
+Repeat	Repetir
+This player's volume	O volume deste leitor
+Players	Leitores
+Cover on the bar	Capa na barra
+Hidden	Escondido
+Before the title	Antes do título
+Round	Redondo
+Still	Parado
+How fast it turns	Quão depressa gira
+Ready-made looks	Visuais prontos
+Wear a look	Usar um visual
+Undo	Anular
+Network speed	Velocidade da rede
+Right now, every two seconds	Neste momento, a cada dois segundos
+Network speed settings	Definições da velocidade da rede
+The last minute	O último minuto
+No new notifications	Sem notificações novas
+Do not disturb: they wait in the history	Não incomodar: esperam no histórico
+Notifications in the Store	Notificações na Loja
+Do not disturb	Não incomodar
+On: no pop-ups, all kept	Ligado: sem janelas, tudo guardado
+Latest	Mais recentes
+No notifications	Sem notificações
+History	Histórico
+Pointer effects on	Efeitos do ponteiro ligados
+Pointer effects off	Efeitos do ponteiro desligados
+Trails and halos follow the pointer	Rastos e halos seguem o ponteiro
+Just the pointer	Só o ponteiro
+Cursor settings	Definições do cursor
+Pointer effects	Efeitos do ponteiro
+Rings around it	Anéis à volta
+The look before	O visual anterior
+The next look	O visual seguinte
+The lock screen	O ecrã de bloqueio
+Lock, then sleep	Bloquear, depois suspender
+Close every app	Fechar todas as aplicações
+Restart	Reiniciar
+Start again	Recomeçar
+Shut down	Desligar
+Start recording	Começar a gravar
+Hidden · your widgets are kept	Escondido · os teus widgets são mantidos
+Showcase settings	Definições do Showcase
+Show or hide	Mostrar ou esconder
+Looks	Visuais
+No output	Sem saída
+Sound settings	Definições de som
+Play through	Reproduzir em
+Every three seconds while it's open	A cada três segundos enquanto está aberto
+Open the system monitor	Abrir o monitor do sistema
+Turn on the system monitor	Ligar o monitor do sistema
+Using the most	A usar mais
+Timer	Temporizador
+Nothing running	Nada em curso
+Counting up	A contar para cima
+Timer settings	Definições do temporizador
+Go on	Continuar
+Pause	Pausar
+Stop	Parar
+Start another	Iniciar outro
+Stopwatch	Cronómetro
+Other minutes	Outros minutos
+Looking it up	A consultar
+Weather settings	Definições do tempo
+The next days	Os próximos dias
+Wi-Fi settings	Definições de Wi-Fi
+Networks	Redes
+No networks around.	Nenhuma rede por perto.
+This screen · until you stop it	Este ecrã · até o parares
+Until you stop it	Até o parares
+Pomodoro	Pomodoro

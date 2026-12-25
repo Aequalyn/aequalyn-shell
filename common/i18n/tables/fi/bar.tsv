@@ -1,0 +1,209 @@
+Power saver	Virransäästö
+Balanced	Tasapainoinen
+Performance	Suorituskyky
+Power	Virta
+Not here	Ei täällä
+Notifications are off	Ilmoitukset ovat pois
+Notifications wait	Ilmoitukset odottavat
+Nothing locks or sleeps	Mikään ei lukitu tai nukahda
+The plugin is off	Liitännäinen on pois
+Muted	Mykistetty
+No radios	Ei radioita
+Every radio is off	Kaikki radiot ovat pois
+Volume (click the icon to mute)	Äänenvoimakkuus (mykistä napsauttamalla kuvaketta)
+Microphone (click the icon to mute)	Mikrofoni (mykistä napsauttamalla kuvaketta)
+Playing	Soi
+Play or pause	Toista tai keskeytä
+Screenshot of an area	Kuvakaappaus alueesta
+Stop recording	Lopeta tallennus
+Record the screen	Tallenna näyttöä
+Pick a colour	Poimi väri
+Clipboard history	Leikepöydän historia
+Keyboard shortcuts (Super + /)	Pikanäppäimet (Super + /)
+Open the control center	Avaa ohjauskeskus
+Disconnected	Yhteys katkaistu
+Discharging	Purkautuu
+Turned off	Pois päältä
+Window switcher settings	Ikkunanvaihtajan asetukset
+Show every window	Näytä kaikki ikkunat
+How it lays them out	Miten se asettelee ne
+Super + D finds one by name	Super + D etsii nimellä
+Get apps	Hanki sovelluksia
+Find an app	Etsi sovellus
+By category	Luokittain
+Links, files and mail	Linkit, tiedostot ja posti
+Sites as apps	Sivustot sovelluksina
+Get more apps	Hanki lisää sovelluksia
+Theme picker settings	Teemavalitsimen asetukset
+Any wallpaper	Mikä tahansa taustakuva
+Windows on this workspace	Tämän työtilan ikkunat
+The layout before	Edellinen asettelu
+The next layout	Seuraava asettelu
+Charging	Latautuu
+On battery	Akulla
+Lock and sleep settings	Lukituksen ja lepotilan asetukset
+Working it out…	Lasketaan…
+Saver	Säästö
+Fast	Nopea
+Bluetooth on	Bluetooth päällä
+Bluetooth off	Bluetooth pois
+No Bluetooth adapter	Ei Bluetooth-sovitinta
+Not paired	Ei pariliitosta
+Bluetooth settings	Bluetooth-asetukset
+Pairing mode on yours	Laitteesi pariliitostilaan
+Your devices	Laitteesi
+Looking for devices… put yours in pairing mode.	Etsitään laitteita… aseta omasi pariliitostilaan.
+No devices yet. Look for devices to pair one.	Ei vielä laitteita. Etsi laitteita muodostaaksesi parin.
+This screen sets its own	Tämä näyttö säätää omansa
+Screens settings	Näyttöjen asetukset
+Schedule	Aikataulu
+Caffeine on (idle inhibited)	Caffeine päällä (lepotila estetty)
+Caffeine off	Caffeine pois
+The screen locks and sleeps as set	Näyttö lukittuu ja nukahtaa asetusten mukaan
+For a while	Hetkeksi
+Until you turn it off	Kunnes sammutat sen
+Lock now	Lukitse nyt
+Clock settings	Kellon asetukset
+The month before	Edellinen kuukausi
+The month after	Seuraava kuukausi
+Back to today	Takaisin tähän päivään
+Capture	Kaappaus
+Recording the screen	Tallennetaan näyttöä
+Screenshots and recordings	Kuvakaappaukset ja tallenteet
+Open the Screenshots folder	Avaa kuvakaappausten kansio
+Screenshot	Kuvakaappaus
+A part	Osa
+Saved and copied	Tallennettu ja kopioitu
+The whole screen	Koko näyttö
+A part, saved	Osa, tallennettu
+Not copied	Ei kopioitu
+The screen, saved	Näyttö, tallennettu
+Recording	Tallenne
+Saved to Videos when it stops	Tallentuu Videot-kansioon, kun se loppuu
+To Videos, until you stop it	Videot-kansioon, kunnes lopetat
+Open the Videos folder	Avaa Videot-kansio
+Clipboard settings	Leikepöydän asetukset
+Paused	Keskeytetty
+Copies aren't kept	Kopioita ei säilytetä
+Every copy is kept	Jokainen kopio säilytetään
+Search all	Hae kaikesta
+Copied last · a click copies it again	Viimeksi kopioitu · napsautus kopioi uudelleen
+Nothing copied yet.	Mitään ei ole vielä kopioitu.
+Click again to clear (pinned stay)	Tyhjennä napsauttamalla uudelleen (kiinnitetyt jäävät)
+Clear the history	Tyhjennä historia
+Focus	Keskittyminen
+Do not disturb, for a while	Älä häiritse, hetken aikaa
+Focus settings	Keskittymisen asetukset
+Messages that come meanwhile wait in the corner.	Sillä välin tulevat viestit odottavat kulmassa.
+End now	Lopeta nyt
+Start again, for	Aloita uudelleen, kesto
+Focus for	Keskity ajaksi
+Unlocked	Lukitus avattu
+No match	Ei vastaavuutta
+Spoof denied	Huijausyritys torjuttu
+Timed out	Aikakatkaisu
+No face seen	Kasvoja ei näkynyt
+Not armed	Ei viritetty
+Error	Virhe
+Locked out	Lukittu ulos
+Checking...	Tarkistetaan...
+Daemon offline	Palvelu ei ole käynnissä
+Scanning...	Tunnistetaan...
+Models missing	Mallit puuttuvat
+Not enrolled	Ei rekisteröity
+Disarmed	Viritys purettu
+Start daemon	Käynnistä palvelu
+Download models	Lataa mallit
+Enroll	Rekisteröi
+No face enrolled yet.	Kasvoja ei ole vielä rekisteröity.
+Enrollment is encrypted; the daemon needs the passphrase to scan.	Rekisteröinti on salattu; palvelu tarvitsee tunnuslauseen tunnistukseen.
+Arm	Viritä
+This opens a terminal and asks for your password:	Tämä avaa päätteen ja kysyy salasanaasi:
+Wire lock screen	Kytke lukitusnäyttöön
+Add lock indicator	Lisää lukitusilmaisin
+Not wired	Ei kytketty
+Indicator on, no update hook	Ilmaisin päällä, ei päivityskoukkua
+Passphrase	Tunnuslause
+Arm and remember	Viritä ja muista
+Enrolled	Rekisteröity
+Enable sudo face auth	Ota kasvot käyttöön sudossa
+Last scan	Viimeisin tunnistus
+Install the glanced package, or set 'glancectl path' in settings.	Asenna glanced-paketti tai aseta ”glancectl path” asetuksissa.
+Install glanced	Asenna glanced
+Disarm	Pura viritys
+Scan	Tunnista
+Nothing playing	Mitään ei soi
+Media settings	Median asetukset
+Nothing is playing. Start a song or a video and it shows here.	Mitään ei soi. Käynnistä kappale tai video, niin se näkyy tässä.
+How far into it	Kuinka pitkällä
+Shuffle	Sekoita
+Repeat	Toista uudelleen
+This player's volume	Tämän soittimen äänenvoimakkuus
+Players	Soittimet
+Cover on the bar	Kansi palkissa
+Hidden	Piilotettu
+Before the title	Ennen nimeä
+Round	Pyöreä
+Still	Paikallaan
+How fast it turns	Kuinka nopeasti se pyörii
+Ready-made looks	Valmiit ulkoasut
+Wear a look	Ota ulkoasu
+Undo	Kumoa
+Network speed	Verkon nopeus
+Right now, every two seconds	Juuri nyt, kahden sekunnin välein
+Network speed settings	Verkon nopeuden asetukset
+The last minute	Viimeisin minuutti
+No new notifications	Ei uusia ilmoituksia
+Do not disturb: they wait in the history	Älä häiritse: ne odottavat historiassa
+Notifications in the Store	Ilmoitukset Kaupassa
+Do not disturb	Älä häiritse
+On: no pop-ups, all kept	Päällä: ei ponnahduksia, kaikki säilyy
+Latest	Uusimmat
+No notifications	Ei ilmoituksia
+History	Historia
+Pointer effects on	Osoitintehosteet päällä
+Pointer effects off	Osoitintehosteet pois
+Trails and halos follow the pointer	Vanat ja kehät seuraavat osoitinta
+Just the pointer	Pelkkä osoitin
+Cursor settings	Osoittimen asetukset
+Pointer effects	Osoitintehosteet
+Rings around it	Renkaat sen ympärillä
+The look before	Edellinen ulkoasu
+The next look	Seuraava ulkoasu
+The lock screen	Lukitusnäyttö
+Lock, then sleep	Lukitse, sitten lepotila
+Close every app	Sulje kaikki sovellukset
+Restart	Käynnistä uudelleen
+Start again	Aloita uudelleen
+Shut down	Sammuta
+Start recording	Aloita tallennus
+Hidden · your widgets are kept	Piilotettu · pienoisohjelmasi säilyvät
+Showcase settings	Showcasen asetukset
+Show or hide	Näytä tai piilota
+Looks	Ulkoasut
+No output	Ei ulostuloa
+Sound settings	Äänen asetukset
+Play through	Toista laitteella
+Every three seconds while it's open	Kolmen sekunnin välein avoinna ollessa
+Open the system monitor	Avaa järjestelmän valvonta
+Turn on the system monitor	Ota järjestelmän valvonta käyttöön
+Using the most	Käyttää eniten
+Timer	Ajastin
+Nothing running	Mikään ei ole käynnissä
+Counting up	Laskee ylöspäin
+Timer settings	Ajastimen asetukset
+Go on	Jatka
+Pause	Keskeytä
+Stop	Pysäytä
+Start another	Käynnistä toinen
+Stopwatch	Sekuntikello
+Other minutes	Muut minuutit
+Looking it up	Haetaan
+Weather settings	Sään asetukset
+The next days	Lähipäivät
+Wi-Fi settings	Wi-Fi-asetukset
+Networks	Verkot
+No networks around.	Ei verkkoja lähellä.
+This screen · until you stop it	Tämä näyttö · kunnes lopetat
+Until you stop it	Kunnes lopetat
+Pomodoro	Pomodoro

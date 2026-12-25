@@ -1,0 +1,209 @@
+Power saver	Energiesparen
+Balanced	Ausgewogen
+Performance	Leistung
+Power	Energie
+Not here	Nicht hier
+Notifications are off	Benachrichtigungen sind aus
+Notifications wait	Benachrichtigungen warten
+Nothing locks or sleeps	Nichts sperrt oder schläft
+The plugin is off	Das Plugin ist aus
+Muted	Stumm
+No radios	Kein Funk
+Every radio is off	Jeder Funk ist aus
+Volume (click the icon to mute)	Lautstärke (Klick aufs Symbol schaltet stumm)
+Microphone (click the icon to mute)	Mikrofon (Klick aufs Symbol schaltet stumm)
+Playing	Läuft
+Play or pause	Abspielen oder anhalten
+Screenshot of an area	Bildschirmfoto eines Bereichs
+Stop recording	Aufnahme beenden
+Record the screen	Bildschirm aufnehmen
+Pick a colour	Farbe aufnehmen
+Clipboard history	Verlauf der Zwischenablage
+Keyboard shortcuts (Super + /)	Tastenkürzel (Super + /)
+Open the control center	Kontrollzentrum öffnen
+Disconnected	Getrennt
+Discharging	Entlädt
+Turned off	Ausgeschaltet
+Window switcher settings	Einstellungen des Fensterwechslers
+Show every window	Alle Fenster zeigen
+How it lays them out	Wie er sie anordnet
+Super + D finds one by name	Super + D findet eins nach Namen
+Get apps	Apps holen
+Find an app	App finden
+By category	Nach Kategorie
+Links, files and mail	Links, Dateien und Mail
+Sites as apps	Webseiten als Apps
+Get more apps	Mehr Apps holen
+Theme picker settings	Einstellungen der Theme-Auswahl
+Any wallpaper	Beliebiges Hintergrundbild
+Windows on this workspace	Fenster auf diesem Arbeitsbereich
+The layout before	Die vorige Anordnung
+The next layout	Die nächste Anordnung
+Charging	Lädt
+On battery	Im Akkubetrieb
+Lock and sleep settings	Einstellungen für Sperre und Schlaf
+Working it out…	Wird berechnet…
+Saver	Sparsam
+Fast	Schnell
+Bluetooth on	Bluetooth an
+Bluetooth off	Bluetooth aus
+No Bluetooth adapter	Kein Bluetooth-Adapter
+Not paired	Nicht gekoppelt
+Bluetooth settings	Bluetooth-Einstellungen
+Pairing mode on yours	Kopplungsmodus an deinem Gerät
+Your devices	Deine Geräte
+Looking for devices… put yours in pairing mode.	Suche nach Geräten… versetze deins in den Kopplungsmodus.
+No devices yet. Look for devices to pair one.	Noch keine Geräte. Suche nach Geräten, um eins zu koppeln.
+This screen sets its own	Dieser Bildschirm regelt seine selbst
+Screens settings	Einstellungen für Bildschirme
+Schedule	Zeitplan
+Caffeine on (idle inhibited)	Caffeine an (Schlaf gesperrt)
+Caffeine off	Caffeine aus
+The screen locks and sleeps as set	Der Bildschirm sperrt und schläft wie eingestellt
+For a while	Eine Weile
+Until you turn it off	Bis du es ausschaltest
+Lock now	Jetzt sperren
+Clock settings	Uhr-Einstellungen
+The month before	Der Monat davor
+The month after	Der Monat danach
+Back to today	Zurück zu heute
+Capture	Aufnahme
+Recording the screen	Bildschirm wird aufgenommen
+Screenshots and recordings	Bildschirmfotos und Aufnahmen
+Open the Screenshots folder	Ordner der Bildschirmfotos öffnen
+Screenshot	Bildschirmfoto
+A part	Ein Teil
+Saved and copied	Gespeichert und kopiert
+The whole screen	Der ganze Bildschirm
+A part, saved	Ein Teil, gespeichert
+Not copied	Nicht kopiert
+The screen, saved	Der Bildschirm, gespeichert
+Recording	Aufnahme
+Saved to Videos when it stops	Landet in Videos, wenn sie endet
+To Videos, until you stop it	In Videos, bis du sie beendest
+Open the Videos folder	Ordner Videos öffnen
+Clipboard settings	Einstellungen der Zwischenablage
+Paused	Angehalten
+Copies aren't kept	Kopiertes wird nicht behalten
+Every copy is kept	Alles Kopierte wird behalten
+Search all	Alles durchsuchen
+Copied last · a click copies it again	Zuletzt kopiert · ein Klick kopiert es erneut
+Nothing copied yet.	Noch nichts kopiert.
+Click again to clear (pinned stay)	Zum Leeren erneut klicken (Angeheftetes bleibt)
+Clear the history	Verlauf leeren
+Focus	Fokus
+Do not disturb, for a while	„Nicht stören“, eine Weile lang
+Focus settings	Fokus-Einstellungen
+Messages that come meanwhile wait in the corner.	Nachrichten, die inzwischen kommen, warten in der Ecke.
+End now	Jetzt beenden
+Start again, for	Neu beginnen, für
+Focus for	Fokus für
+Unlocked	Entsperrt
+No match	Kein Treffer
+Spoof denied	Täuschung abgelehnt
+Timed out	Zeit abgelaufen
+No face seen	Kein Gesicht gesehen
+Not armed	Nicht scharf
+Error	Fehler
+Locked out	Ausgesperrt
+Checking...	Wird geprüft...
+Daemon offline	Dienst ist offline
+Scanning...	Scannt...
+Models missing	Modelle fehlen
+Not enrolled	Nicht registriert
+Disarmed	Entschärft
+Start daemon	Dienst starten
+Download models	Modelle herunterladen
+Enroll	Registrieren
+No face enrolled yet.	Noch kein Gesicht registriert.
+Enrollment is encrypted; the daemon needs the passphrase to scan.	Die Registrierung ist verschlüsselt; der Dienst braucht die Passphrase zum Scannen.
+Arm	Scharf stellen
+This opens a terminal and asks for your password:	Das öffnet ein Terminal und fragt nach deinem Passwort:
+Wire lock screen	Mit dem Sperrbildschirm verbinden
+Add lock indicator	Anzeige am Sperrbildschirm hinzufügen
+Not wired	Nicht verbunden
+Indicator on, no update hook	Anzeige an, ohne Update-Hook
+Passphrase	Passphrase
+Arm and remember	Scharf stellen und merken
+Enrolled	Registriert
+Enable sudo face auth	Gesicht für sudo einschalten
+Last scan	Letzter Scan
+Install the glanced package, or set 'glancectl path' in settings.	Installiere das Paket glanced oder setze „glancectl path“ in den Einstellungen.
+Install glanced	glanced installieren
+Disarm	Entschärfen
+Scan	Scannen
+Nothing playing	Nichts läuft
+Media settings	Medien-Einstellungen
+Nothing is playing. Start a song or a video and it shows here.	Nichts läuft. Starte ein Lied oder Video, dann erscheint es hier.
+How far into it	Wie weit es ist
+Shuffle	Zufällig
+Repeat	Wiederholen
+This player's volume	Lautstärke dieses Players
+Players	Player
+Cover on the bar	Cover in der Leiste
+Hidden	Versteckt
+Before the title	Vor dem Titel
+Round	Rund
+Still	Still
+How fast it turns	Wie schnell es sich dreht
+Ready-made looks	Fertige Looks
+Wear a look	Look tragen
+Undo	Rückgängig
+Network speed	Netzwerkgeschwindigkeit
+Right now, every two seconds	Jetzt gerade, alle zwei Sekunden
+Network speed settings	Einstellungen der Netzwerkgeschwindigkeit
+The last minute	Die letzte Minute
+No new notifications	Keine neuen Benachrichtigungen
+Do not disturb: they wait in the history	„Nicht stören“: Sie warten im Verlauf
+Notifications in the Store	Benachrichtigungen im Store
+Do not disturb	Nicht stören
+On: no pop-ups, all kept	An: keine Einblendungen, alles bleibt erhalten
+Latest	Neueste
+No notifications	Keine Benachrichtigungen
+History	Verlauf
+Pointer effects on	Zeigereffekte an
+Pointer effects off	Zeigereffekte aus
+Trails and halos follow the pointer	Spuren und Lichthöfe folgen dem Zeiger
+Just the pointer	Nur der Zeiger
+Cursor settings	Einstellungen des Mauszeigers
+Pointer effects	Zeigereffekte
+Rings around it	Ringe darum
+The look before	Der vorige Look
+The next look	Der nächste Look
+The lock screen	Der Sperrbildschirm
+Lock, then sleep	Sperren, dann schlafen
+Close every app	Alle Apps schließen
+Restart	Neu starten
+Start again	Neu beginnen
+Shut down	Ausschalten
+Start recording	Aufnahme starten
+Hidden · your widgets are kept	Versteckt · deine Widgets bleiben erhalten
+Showcase settings	Showcase-Einstellungen
+Show or hide	Zeigen oder verstecken
+Looks	Looks
+No output	Kein Ausgang
+Sound settings	Klangeinstellungen
+Play through	Abspielen über
+Every three seconds while it's open	Alle drei Sekunden, solange es offen ist
+Open the system monitor	Systemmonitor öffnen
+Turn on the system monitor	Systemmonitor einschalten
+Using the most	Verbraucht am meisten
+Timer	Timer
+Nothing running	Nichts läuft
+Counting up	Zählt hoch
+Timer settings	Timer-Einstellungen
+Go on	Weiter
+Pause	Anhalten
+Stop	Stopp
+Start another	Noch einen starten
+Stopwatch	Stoppuhr
+Other minutes	Andere Minuten
+Looking it up	Wird nachgesehen
+Weather settings	Wetter-Einstellungen
+The next days	Die nächsten Tage
+Wi-Fi settings	WLAN-Einstellungen
+Networks	Netzwerke
+No networks around.	Keine Netzwerke in der Nähe.
+This screen · until you stop it	Dieser Bildschirm · bis du stoppst
+Until you stop it	Bis du stoppst
+Pomodoro	Pomodoro

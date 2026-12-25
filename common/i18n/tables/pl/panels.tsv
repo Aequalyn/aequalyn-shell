@@ -1,0 +1,252 @@
+Lock screen	Ekran blokady
+Reboot	Uruchom ponownie
+Shutdown	Wyłącz
+Other apps	Inne aplikacje
+All	Wszystkie
+While in DND	Podczas Nie przeszkadzać
+Notification	Powiadomienie
+An app	Aplikacja
+Notification history	Historia powiadomień
+Search notifications	Szukaj powiadomień
+No notifications match this view	Żadne powiadomienie nie pasuje do tego widoku
+Copy	Kopiuj
+Delete	Usuń
+Clear all	Wyczyść wszystko
+Type to search...	Pisz, by szukać...
+Application	Aplikacja
+Install apps…	Zainstaluj aplikacje…
+Web apps	Aplikacje internetowe
+Development	Programowanie
+Office	Biuro
+Utilities	Narzędzia
+Command line program	Program wiersza poleceń
+Add web app…	Dodaj aplikację internetową…
+New window	Nowe okno
+Close window(s)	Zamknij okno (okna)
+Remove from dock	Usuń z doku
+Search apps…	Szukaj aplikacji…
+Not enough room for those icons there. Remove some icons or pick a smaller size, another edge or another monitor.	Nie ma tam miejsca na te ikony. Usuń kilka albo wybierz mniejszy rozmiar, inną krawędź lub inny monitor.
+Those ends need more room than this dock has. Remove some icons or pick a smaller icon size first.	Te zakończenia wymagają więcej miejsca, niż ma dok. Najpierw usuń kilka ikon lub wybierz mniejsze.
+The previous look no longer fits. Remove some icons first.	Poprzedni wygląd już się nie mieści. Najpierw usuń kilka ikon.
+That margin leaves too little room for the icons on the other edges.	Ten margines zostawia za mało miejsca na ikony na innych krawędziach.
+This dock is full. Use a smaller icon size or fewer docks on this edge.	Ten dok jest pełny. Użyj mniejszych ikon lub mniejszej liczby doków na tej krawędzi.
+No room for another dock. Shrink icons or remove some apps first.	Brak miejsca na kolejny dok. Najpierw zmniejsz ikony lub usuń kilka aplikacji.
+The default icon size does not fit here. Remove some icons first.	Domyślny rozmiar ikon się tu nie mieści. Najpierw usuń kilka ikon.
+The bar's ends need more room than this dock has. Remove some icons first.	Zakończenia paska wymagają więcej miejsca, niż ma dok. Najpierw usuń kilka ikon.
+Halves	Połowy
+Thirds	Trzecie części
+Quarters	Ćwiartki
+Rails	Szyny
+Gallery	Galeria
+Focus left	Fokus po lewej
+Focus right	Fokus po prawej
+Focus top	Fokus u góry
+Focus bottom	Fokus na dole
+Center stage	Środek sceny
+Master stack	Główne i stos
+Sidebar grid	Panel boczny i siatka
+Top strip	Pas u góry
+Snap column (niri)	Przyciągnij kolumnę (niri)
+Expel	Wysuń
+Consume	Wchłoń
+Narrower column	Węższa kolumna
+Wider column	Szersza kolumna
+Screenshot screen	Zrzut ekranu
+Move window to next workspace	Przenieś okno do następnego obszaru
+Move window to previous workspace	Przenieś okno do poprzedniego obszaru
+Page Up	Page Up
+Page Down	Page Down
+Previous window in the layout	Poprzednie okno w układzie
+Glide	Ślizg
+Fold	Złożenie
+Instant	Natychmiast
+A pale, frosted glass	Jasne, matowe szkło
+Warm colours	Ciepłe kolory
+Open clipboard history	Otwórz historię schowka
+Glance face unlock	Odblokowanie twarzą Glance
+Module not installed	Moduł niezainstalowany
+Hands-free at lock	Bez użycia rąk przy blokadzie
+Indicator missing	Brak wskaźnika
+Indicator on, survives updates	Wskaźnik wł., przetrwa aktualizacje
+Scanning — look at the camera...	Skanowanie — patrz w kamerę...
+Nothing yet	Jeszcze nic
+Take region screenshot	Zrób zrzut obszaru
+Quick settings	Szybkie ustawienia
+Open Showcase desktop widgets	Otwórz widżety Showcase
+No widgets yet	Jeszcze brak widżetów
+No widgets yet · add one in Widgets	Jeszcze brak widżetów · dodaj w Widżetach
+Nothing yet. Add a widget below.	Jeszcze nic. Dodaj widżet poniżej.
+All defaults	Wszystko domyślne
+Out	Wychodzące
+In	Przychodzące
+Connecting…	Łączenie…
+Disconnecting…	Rozłączanie…
+Downloading…	Pobieranie…
+Uploading…	Wysyłanie…
+Running…	Działa…
+No notifications saved	Brak zapisanych powiadomień
+Dismiss notification	Odrzuć powiadomienie
+Idle inhibitor active — screen will not sleep	Blokada uśpienia włączona — ekran nie zgaśnie
+Idle inhibitor inactive — normal sleep behavior	Blokada uśpienia wyłączona — zwykłe usypianie
+Breathe, then type	Odetchnij, potem pisz
+Unknown player	Nieznany odtwarzacz
+Change style	Zmień styl
+Send	Wyślij
+Time for a break	Czas na przerwę
+Back to it	Wracamy do pracy
+Default AI tool	Domyślne narzędzie AI
+Made in Plume	Zrobione w Plume
+No home folder to keep the cursor in.	Brak folderu domowego, w którym można zapisać kursor.
+All settings are at their defaults	Wszystkie ustawienia są domyślne
+Changes apply instantly	Zmiany działają od razu
+Unmark	Odznacz
+What you set yourself	To, co ustawisz
+The theme's colours, live	Kolory motywu, na żywo
+Everyone their own look	Każdy ma swój wygląd
+No dock to change	Brak doku do zmiany
+Hidden keeps Showcase working with no button. Open the settings with qs ipc call showcase aequalyn.showcase settings.	Ukryte: Showcase działa bez przycisku. Ustawienia otworzysz przez qs ipc call showcase aequalyn.showcase settings.
+Search applications	Szukaj aplikacji
+All options	Wszystkie opcje
+Search removable options	Szukaj rzeczy do usunięcia
+Nothing removable by that name	Nie ma nic do usunięcia o tej nazwie
+The gaming console could not load	Konsola do gier się nie wczytała
+The desktop is shown instead. Super + Shift + E logs out.	Zamiast niej widać pulpit. Super + Shift + E wylogowuje.
+Screen for the games	Ekran do gier
+Apps on the other screen	Aplikacje na drugim ekranie
+Add an app	Dodaj aplikację
+Remove an app	Usuń aplikację
+Close it	Zamknij
+Close a game	Zamknij grę
+On: A turns it off	Wł.: A wyłącza
+On: the games here, the apps on the other screen (two screens)	Wł.: gry tutaj, aplikacje na drugim ekranie (dwa ekrany)
+Launcher	Program uruchamiający
+Calculator line	Wiersz kalkulatora
+A lone point	Samotny punkt
+Nothing to work out	Nie ma nic do obliczenia
+There is no answer yet	Nie ma jeszcze wyniku
+A graph can't store a value	Wykres nie może przechować wartości
+Path copied	Skopiowano ścieżkę
+Opened a copy: it's someone else's file, so changes stay in the copy	Otwarto kopię: to cudzy plik, więc zmiany zostają w kopii
+Name, A to Z	Nazwa, od A do Z
+Sort by	Sortuj według
+Move sidebar to the right	Przenieś panel boczny na prawo
+This share isn't connected	Ten udział nie jest połączony
+This folder can't be opened	Nie można otworzyć tego folderu
+Drop files here, or right-click to make something.	Upuść tu pliki albo kliknij prawym, by coś utworzyć.
+Pick something to see it here	Wybierz coś, by zobaczyć to tutaj
+Pages	Strony
+Moved	Przeniesiono
+Up	W górę
+Package ready	Pakiet gotowy
+Open Plume	Otwórz Plume
+Open Control Center	Otwórz Centrum sterowania
+The cursor designer ships with Aequalyn. Open it here and wear what you make.	Projektant kursorów jest częścią Aequalyn. Otwórz go tutaj i noś to, co zrobisz.
+These ensembles ship with the shell. Open Control Center to wear one, then fine tune it.	Te zestawy są częścią powłoki. Otwórz Centrum sterowania, by założyć jeden, a potem go dostrój.
+No web apps in this category.	Brak aplikacji internetowych w tej kategorii.
+No default set	Nie ustawiono domyślnej
+Installed from elsewhere	Zainstalowane skądinąd
+Everything is up to date: no source has a newer commit than the one you have.	Wszystko jest aktualne: żadne źródło nie ma nowszego commita niż twój.
+Missing	Brak
+Install Arch packages	Zainstaluj pakiety Arch
+Installs the staged package names with pacman (--needed --noconfirm).	Instaluje przygotowane pakiety przez pacman (--needed --noconfirm).
+Remove Arch packages	Usuń pakiety Arch
+Removes the staged package names with pacman (-Rns --noconfirm).	Usuwa przygotowane pakiety przez pacman (-Rns --noconfirm).
+Publish the bar's colour to the browsers	Przekaż kolor paska przeglądarkom
+Remove the browsers' colour policy	Usuń zasadę koloru przeglądarek
+Set the login screen theme	Ustaw motyw ekranu logowania
+Writes which theme SDDM shows at the login screen.	Zapisuje, który motyw SDDM pokazuje przy logowaniu.
+Give the login screens the theme's colours	Nadaj ekranom logowania kolory motywu
+Turn autologin on or off	Włącz lub wyłącz automatyczne logowanie
+Writes or removes the SDDM autologin configuration (boots straight into the session, no greeter).	Zapisuje lub usuwa konfigurację automatycznego logowania SDDM (start prosto do sesji, bez ekranu logowania).
+Run the Aequalyn installer	Uruchom instalator Aequalyn
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland. The live ISO's 'Install Aequalyn' launcher.	Uruchamia kreator instalacji (jego interfejs Quickshell) jako root, w Wayland tej sesji. To program uruchamiający „Zainstaluj Aequalyn” z live ISO.
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland.	Uruchamia kreator instalacji (jego interfejs Quickshell) jako root, w Wayland tej sesji.
+Show a saved Wi-Fi password	Pokaż zapisane hasło Wi-Fi
+Reads the saved password of the selected network from NetworkManager so Settings can display it.	Odczytuje zapisane hasło wybranej sieci z NetworkManagera, by Ustawienia mogły je pokazać.
+List the system snapshots	Wyświetl migawki systemu
+Reads Snapper's snapshot list, the Limine boot entries and the boot partition usage for the Backup page.	Odczytuje listę migawek Snappera, wpisy Limine i zajętość partycji startowej dla strony Kopia zapasowa.
+Take a system snapshot	Utwórz migawkę systemu
+Creates a Snapper snapshot of the system with the description staged by the Backup page.	Tworzy migawkę systemu Snapperem z opisem podanym na stronie Kopia zapasowa.
+Delete system snapshots	Usuń migawki systemu
+Deletes the Snapper snapshots selected in the Backup page and their Limine boot entries.	Usuwa migawki Snappera wybrane na stronie Kopia zapasowa i ich wpisy w Limine.
+Restore the running snapshot	Przywróć uruchomioną migawkę
+Restores the snapshot this session was booted from, replacing the system with its contents.	Przywraca migawkę, z której uruchomiono tę sesję, zastępując system jej zawartością.
+These come from aequalyn-niri-keys; Super is niri's Mod on a TTY.	Te pochodzą z aequalyn-niri-keys; Super to Mod niri na TTY.
+Run aequalyn-niri-keys again after updating Aequalyn to refresh the generated binds.	Po aktualizacji Aequalyn uruchom ponownie aequalyn-niri-keys, by odświeżyć wygenerowane skróty.
+Use aequalyn-update for Aequalyn-managed components.	Do składników zarządzanych przez Aequalyn używaj aequalyn-update.
+Persistence disabled — the screens are set again at login by aequalyn-labwc-monitors restore.	Zapisywanie wyłączone — ekrany ustawia przy logowaniu aequalyn-labwc-monitors restore.
+%1 left	zostało %1
+%1 so far	dotąd %1
+%1 new notifications	Nowe powiadomienia: %1
+Do not disturb on	Nie przeszkadzać: wł.
+Bluetooth: connected to %1	Bluetooth: połączono z %1
+Volume: %1%	Głośność: %1%
+Brightness: %1%	Jasność: %1%
+Adding %1	Dodawanie %1
+Adding category %1	Dodawanie kategorii %1
+Removing category %1	Usuwanie kategorii %1
+Changing %1	Zmienianie %1
+Changing the browser of %1	Zmienianie przeglądarki dla %1
+Checking %1	Sprawdzanie %1
+Importing %1	Importowanie %1
+Updating %1	Aktualizowanie %1
+Wearing %1	Nosi %1
+Opening web apps with %1	Otwieranie aplikacji internetowych przez %1
+Nothing to set here. %1 calls it up while it is on.	Nie ma tu nic do ustawienia. %1 wywołuje to, gdy jest włączone.
+Needs the AUR	Wymaga AUR
+Needs Flathub	Wymaga Flathub
+Needs Snap	Wymaga Snap
+Failed (%1)	Niepowodzenie (%1)
+Closing %1	Zamykanie %1
+Closing the app	Zamykanie aplikacji
+The console and the games: on %1	Konsola i gry: na %1
+Now on %1: A for the next one	Teraz na %1: A wybiera następny
+Pick apps for the Applications tab  ·  %1 / %2	Wybierz aplikacje do karty Aplikacje  ·  %1 / %2
+Terminal  ·  exit, or %1, to close it	Terminal  ·  exit lub %1 zamyka
+Could not join: %1	Nie udało się dołączyć: %1
+Could not run %1	Nie udało się uruchomić %1
+Count down %1 minute	Odlicz %1 min
+Count down %1 minutes	Odlicz %1 min
+Stop the timer	Zatrzymaj minutnik
+Stop the stopwatch	Zatrzymaj stoper
+Stop the Pomodoro	Zatrzymaj Pomodoro
+Current default: %1	Obecnie domyślna: %1
+Paste the %1 marked	Wklej zaznaczone (%1)
+Delete the %1 marked	Usuń zaznaczone (%1)
+Nothing matches “%1”.	Nic nie pasuje do „%1”.
+Nothing here in %1.	Nic tu nie ma w: %1.
+this filter	ten filtr
+Denied automatically in %1 s	Automatyczna odmowa za %1 s
+for: %1	dla: %1
+Focus: %1	Skupienie: %1
+Focusing: %1 min left	Skupienie: zostało %1 min
+Full in %1	Pełna za %1
+Lasts %1	Starczy na %1
+Record %1	Nagraj %1
+Image · %1	Obraz · %1
+In the app: %1	W aplikacji: %1
+Installing %1	Instalowanie %1
+Removing %1	Usuwanie %1
+See also: %1	Zobacz też: %1
+L1 and L2 need as many numbers each (%1 and %2)	L1 i L2 muszą mieć tyle samo liczb (%1 i %2)
+Maximum of %1 docks.	Maksymalna liczba doków: %1.
+To %1	Do %1
+Turn off %1	Wyłącz %1
+Turn on %1	Włącz %1
+Plugin · on	Wtyczka · wł.
+Plugin · off	Wtyczka · wył.
+Updated %1	Zaktualizowano %1
+1–4 widths · M maximize · C center · F float · Esc close	1–4 szerokości · M maksymalizuj · C wyśrodkuj · F pływające · Esc zamknij
+↑↓ navigate · ⏎ paste · esc close	↑↓ poruszanie · ⏎ wklej · esc zamknij
+Updating…	Aktualizowanie…
+The update	Aktualizacja
+Memory for installs	Pamięć na instalacje
+How much memory an install or a build from the Store may use. One that needs more is stopped, so it can't slow the whole desktop down. The update itself has no limit.	Ile pamięci może użyć instalacja lub kompilacja ze Sklepu. Gdy potrzebuje więcej, zostaje zatrzymana, by nie spowalniać całego pulpitu. Sama aktualizacja nie ma limitu.
+A quarter	Jedna czwarta
+Half (recommended)	Połowa (zalecane)
+Three quarters	Trzy czwarte
+No limit	Bez limitu
+Stopped: it used all the memory it may	Zatrzymano: zużyto całą dozwoloną pamięć
+It needed more memory than a run may use, so it was stopped before it could slow the desktop down. Allow more in Control Center, Updates, and try again.	Potrzebowało więcej pamięci, niż wolno, więc zatrzymano je, zanim spowolniło pulpit. Zezwól na więcej w Centrum sterowania, Aktualizacje, i spróbuj ponownie.
+Updating asks for your password here, gets the newest Aequalyn and its shell, puts your settings back in place and restarts the shell. Your settings, themes and wallpapers stay as they are.	Aktualizacja pyta tu o hasło, pobiera najnowszy Aequalyn i jego powłokę, przywraca twoje ustawienia i uruchamia powłokę ponownie. Ustawienia, motywy i tapety zostają bez zmian.
+Internet	Internet

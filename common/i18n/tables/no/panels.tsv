@@ -1,0 +1,252 @@
+Lock screen	Låseskjerm
+Reboot	Start på nytt
+Shutdown	Slå av
+Other apps	Andre apper
+All	Alle
+While in DND	Under Ikke forstyrr
+Notification	Varsel
+An app	En app
+Notification history	Varselhistorikk
+Search notifications	Søk i varsler
+No notifications match this view	Ingen varsler passer til denne visningen
+Copy	Kopier
+Delete	Slett
+Clear all	Tøm alle
+Type to search...	Skriv for å søke...
+Application	Program
+Install apps…	Installer apper…
+Web apps	Nettapper
+Development	Utvikling
+Office	Kontor
+Utilities	Verktøy
+Command line program	Kommandolinjeprogram
+Add web app…	Legg til nettapp…
+New window	Nytt vindu
+Close window(s)	Lukk vindu(er)
+Remove from dock	Fjern fra dokken
+Search apps…	Søk etter apper…
+Not enough room for those icons there. Remove some icons or pick a smaller size, another edge or another monitor.	Det er ikke plass til de ikonene der. Fjern noen, eller velg en mindre størrelse, en annen kant eller en annen skjerm.
+Those ends need more room than this dock has. Remove some icons or pick a smaller icon size first.	De endene trenger mer plass enn dokken har. Fjern noen ikoner eller velg mindre først.
+The previous look no longer fits. Remove some icons first.	Det forrige utseendet får ikke plass lenger. Fjern noen ikoner først.
+That margin leaves too little room for the icons on the other edges.	Den margen gir for lite plass til ikonene på de andre kantene.
+This dock is full. Use a smaller icon size or fewer docks on this edge.	Dokken er full. Bruk mindre ikoner eller færre dokker på denne kanten.
+No room for another dock. Shrink icons or remove some apps first.	Ikke plass til en dokk til. Gjør ikonene mindre eller fjern noen apper først.
+The default icon size does not fit here. Remove some icons first.	Standardstørrelsen på ikonene får ikke plass her. Fjern noen ikoner først.
+The bar's ends need more room than this dock has. Remove some icons first.	Endene på linjen trenger mer plass enn dokken har. Fjern noen ikoner først.
+Halves	Halvdeler
+Thirds	Tredjedeler
+Quarters	Fjerdedeler
+Rails	Skinner
+Gallery	Galleri
+Focus left	Fokus til venstre
+Focus right	Fokus til høyre
+Focus top	Fokus oppe
+Focus bottom	Fokus nede
+Center stage	Midt på scenen
+Master stack	Hoved og stabel
+Sidebar grid	Sidefelt og rutenett
+Top strip	Stripe øverst
+Snap column (niri)	Fest kolonne (niri)
+Expel	Skyv ut
+Consume	Ta inn
+Narrower column	Smalere kolonne
+Wider column	Bredere kolonne
+Screenshot screen	Skjermbilde av skjermen
+Move window to next workspace	Flytt vinduet til neste arbeidsområde
+Move window to previous workspace	Flytt vinduet til forrige arbeidsområde
+Page Up	Page Up
+Page Down	Page Down
+Previous window in the layout	Forrige vindu i oppsettet
+Glide	Gli
+Fold	Brett
+Instant	Umiddelbart
+A pale, frosted glass	Et lyst, frostet glass
+Warm colours	Varme farger
+Open clipboard history	Åpne utklippshistorikken
+Glance face unlock	Glance ansiktsopplåsing
+Module not installed	Modulen er ikke installert
+Hands-free at lock	Håndfri ved låsen
+Indicator missing	Indikatoren mangler
+Indicator on, survives updates	Indikator på, overlever oppdateringer
+Scanning — look at the camera...	Skanner — se i kameraet...
+Nothing yet	Ingenting ennå
+Take region screenshot	Ta skjermbilde av et område
+Quick settings	Hurtiginnstillinger
+Open Showcase desktop widgets	Åpne widgetene i Showcase
+No widgets yet	Ingen widgeter ennå
+No widgets yet · add one in Widgets	Ingen widgeter ennå · legg til en i Widgeter
+Nothing yet. Add a widget below.	Ingenting ennå. Legg til en widget nedenfor.
+All defaults	Alt som standard
+Out	Ut
+In	Inn
+Connecting…	Kobler til…
+Disconnecting…	Kobler fra…
+Downloading…	Laster ned…
+Uploading…	Laster opp…
+Running…	Kjører…
+No notifications saved	Ingen lagrede varsler
+Dismiss notification	Lukk varselet
+Idle inhibitor active — screen will not sleep	Hvilesperre på — skjermen sovner ikke
+Idle inhibitor inactive — normal sleep behavior	Hvilesperre av — vanlig hvile
+Breathe, then type	Pust, så skriv
+Unknown player	Ukjent spiller
+Change style	Bytt stil
+Send	Send
+Time for a break	Tid for en pause
+Back to it	Tilbake til arbeidet
+Default AI tool	Standard KI-verktøy
+Made in Plume	Laget i Plume
+No home folder to keep the cursor in.	Ingen hjemmemappe å lagre musepekeren i.
+All settings are at their defaults	Alle innstillinger er på standard
+Changes apply instantly	Endringer gjelder med en gang
+Unmark	Fjern merking
+What you set yourself	Det du stiller inn selv
+The theme's colours, live	Fargene i temaet, direkte
+Everyone their own look	Hver sitt utseende
+No dock to change	Ingen dokk å endre
+Hidden keeps Showcase working with no button. Open the settings with qs ipc call showcase aequalyn.showcase settings.	Skjult lar Showcase virke uten knapp. Åpne innstillingene med qs ipc call showcase aequalyn.showcase settings.
+Search applications	Søk i programmer
+All options	Alle valg
+Search removable options	Søk i det som kan fjernes
+Nothing removable by that name	Ingenting med det navnet kan fjernes
+The gaming console could not load	Spillkonsollen kunne ikke lastes
+The desktop is shown instead. Super + Shift + E logs out.	Skrivebordet vises i stedet. Super + Shift + E logger ut.
+Screen for the games	Skjerm for spillene
+Apps on the other screen	Apper på den andre skjermen
+Add an app	Legg til en app
+Remove an app	Fjern en app
+Close it	Lukk den
+Close a game	Lukk et spill
+On: A turns it off	På: A slår av
+On: the games here, the apps on the other screen (two screens)	På: spillene her, appene på den andre skjermen (to skjermer)
+Launcher	Starter
+Calculator line	Regnelinje
+A lone point	Et enslig punkt
+Nothing to work out	Ingenting å regne ut
+There is no answer yet	Det er ikke noe svar ennå
+A graph can't store a value	En graf kan ikke lagre en verdi
+Path copied	Stien er kopiert
+Opened a copy: it's someone else's file, so changes stay in the copy	En kopi er åpnet: filen tilhører noen andre, så endringer blir i kopien
+Name, A to Z	Navn, A til Å
+Sort by	Sorter etter
+Move sidebar to the right	Flytt sidefeltet til høyre
+This share isn't connected	Delingen er ikke tilkoblet
+This folder can't be opened	Mappen kan ikke åpnes
+Drop files here, or right-click to make something.	Slipp filer her, eller høyreklikk for å lage noe.
+Pick something to see it here	Velg noe for å se det her
+Pages	Sider
+Moved	Flyttet
+Up	Opp
+Package ready	Pakken er klar
+Open Plume	Åpne Plume
+Open Control Center	Åpne Kontrollsenter
+The cursor designer ships with Aequalyn. Open it here and wear what you make.	Pekerdesigneren følger med Aequalyn. Åpne den her og bruk det du lager.
+These ensembles ship with the shell. Open Control Center to wear one, then fine tune it.	Disse ensemblene følger med skallet. Åpne Kontrollsenter for å bruke ett, og finjuster det så.
+No web apps in this category.	Ingen nettapper i denne kategorien.
+No default set	Ingen standard valgt
+Installed from elsewhere	Installert fra et annet sted
+Everything is up to date: no source has a newer commit than the one you have.	Alt er oppdatert: ingen kilde har en nyere commit enn den du har.
+Missing	Mangler
+Install Arch packages	Installer Arch-pakker
+Installs the staged package names with pacman (--needed --noconfirm).	Installerer de klargjorte pakkene med pacman (--needed --noconfirm).
+Remove Arch packages	Fjern Arch-pakker
+Removes the staged package names with pacman (-Rns --noconfirm).	Fjerner de klargjorte pakkene med pacman (-Rns --noconfirm).
+Publish the bar's colour to the browsers	Gi nettleserne fargen til linjen
+Remove the browsers' colour policy	Fjern fargeregelen til nettleserne
+Set the login screen theme	Velg tema for innloggingsskjermen
+Writes which theme SDDM shows at the login screen.	Skriver hvilket tema SDDM viser ved innlogging.
+Give the login screens the theme's colours	Gi innloggingsskjermene fargene til temaet
+Turn autologin on or off	Slå automatisk innlogging på eller av
+Writes or removes the SDDM autologin configuration (boots straight into the session, no greeter).	Skriver eller fjerner SDDM-oppsettet for automatisk innlogging (starter rett i økten, uten innloggingsskjerm).
+Run the Aequalyn installer	Kjør installasjonen av Aequalyn
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland. The live ISO's 'Install Aequalyn' launcher.	Starter installasjonsveiviseren (Quickshell-grensesnittet) som root, i Wayland for denne økten. Live-ISO-ens starter «Installer Aequalyn».
+Starts the install wizard (its Quickshell GUI) as root, on this session's Wayland.	Starter installasjonsveiviseren (Quickshell-grensesnittet) som root, i Wayland for denne økten.
+Show a saved Wi-Fi password	Vis et lagret Wi-Fi-passord
+Reads the saved password of the selected network from NetworkManager so Settings can display it.	Leser det lagrede passordet til det valgte nettverket fra NetworkManager så Innstillinger kan vise det.
+List the system snapshots	List øyeblikksbildene av systemet
+Reads Snapper's snapshot list, the Limine boot entries and the boot partition usage for the Backup page.	Leser øyeblikksbildene i Snapper, oppføringene i Limine og bruken av oppstartspartisjonen for siden Sikkerhetskopi.
+Take a system snapshot	Ta et øyeblikksbilde av systemet
+Creates a Snapper snapshot of the system with the description staged by the Backup page.	Tar et øyeblikksbilde av systemet med Snapper, med beskrivelsen fra siden Sikkerhetskopi.
+Delete system snapshots	Slett øyeblikksbilder av systemet
+Deletes the Snapper snapshots selected in the Backup page and their Limine boot entries.	Sletter øyeblikksbildene som er valgt på siden Sikkerhetskopi, og oppføringene deres i Limine.
+Restore the running snapshot	Gjenopprett øyeblikksbildet som kjører
+Restores the snapshot this session was booted from, replacing the system with its contents.	Gjenoppretter øyeblikksbildet denne økten ble startet fra, og erstatter systemet med innholdet.
+These come from aequalyn-niri-keys; Super is niri's Mod on a TTY.	Disse kommer fra aequalyn-niri-keys; Super er Mod i niri på en TTY.
+Run aequalyn-niri-keys again after updating Aequalyn to refresh the generated binds.	Kjør aequalyn-niri-keys på nytt etter en oppdatering av Aequalyn for å fornye de genererte tastene.
+Use aequalyn-update for Aequalyn-managed components.	Bruk aequalyn-update til det Aequalyn styrer.
+Persistence disabled — the screens are set again at login by aequalyn-labwc-monitors restore.	Lagring er av — skjermene stilles inn igjen ved innlogging av aequalyn-labwc-monitors restore.
+%1 left	%1 igjen
+%1 so far	%1 så langt
+%1 new notifications	%1 nye varsler
+Do not disturb on	Ikke forstyrr på
+Bluetooth: connected to %1	Bluetooth: koblet til %1
+Volume: %1%	Volum: %1%
+Brightness: %1%	Lysstyrke: %1%
+Adding %1	Legger til %1
+Adding category %1	Legger til kategorien %1
+Removing category %1	Fjerner kategorien %1
+Changing %1	Endrer %1
+Changing the browser of %1	Bytter nettleser for %1
+Checking %1	Sjekker %1
+Importing %1	Importerer %1
+Updating %1	Oppdaterer %1
+Wearing %1	Bruker %1
+Opening web apps with %1	Åpner nettapper med %1
+Nothing to set here. %1 calls it up while it is on.	Ingenting å stille inn her. %1 henter det fram mens det er på.
+Needs the AUR	Krever AUR
+Needs Flathub	Krever Flathub
+Needs Snap	Krever Snap
+Failed (%1)	Mislyktes (%1)
+Closing %1	Lukker %1
+Closing the app	Lukker appen
+The console and the games: on %1	Konsollen og spillene: på %1
+Now on %1: A for the next one	Nå på %1: A for neste
+Pick apps for the Applications tab  ·  %1 / %2	Velg apper til fanen Programmer  ·  %1 / %2
+Terminal  ·  exit, or %1, to close it	Terminal  ·  exit eller %1 lukker den
+Could not join: %1	Kunne ikke koble til: %1
+Could not run %1	Kunne ikke kjøre %1
+Count down %1 minute	Tell ned %1 minutt
+Count down %1 minutes	Tell ned %1 minutter
+Stop the timer	Stopp nedtellingen
+Stop the stopwatch	Stopp stoppeklokken
+Stop the Pomodoro	Stopp Pomodoro
+Current default: %1	Nåværende standard: %1
+Paste the %1 marked	Lim inn de %1 merkede
+Delete the %1 marked	Slett de %1 merkede
+Nothing matches “%1”.	Ingenting passer til «%1».
+Nothing here in %1.	Ingenting her i %1.
+this filter	dette filteret
+Denied automatically in %1 s	Avslås automatisk om %1 s
+for: %1	for: %1
+Focus: %1	Fokus: %1
+Focusing: %1 min left	Fokus: %1 min igjen
+Full in %1	Fullt om %1
+Lasts %1	Varer %1
+Record %1	Ta opp %1
+Image · %1	Bilde · %1
+In the app: %1	I appen: %1
+Installing %1	Installerer %1
+Removing %1	Fjerner %1
+See also: %1	Se også: %1
+L1 and L2 need as many numbers each (%1 and %2)	L1 og L2 må ha like mange tall (%1 og %2)
+Maximum of %1 docks.	Høyst %1 dokker.
+To %1	Til %1
+Turn off %1	Slå av %1
+Turn on %1	Slå på %1
+Plugin · on	Tillegg · på
+Plugin · off	Tillegg · av
+Updated %1	Oppdatert %1
+1–4 widths · M maximize · C center · F float · Esc close	1–4 bredder · M maksimer · C midtstill · F flytende · Esc lukk
+↑↓ navigate · ⏎ paste · esc close	↑↓ flytt · ⏎ lim inn · esc lukk
+Updating…	Oppdaterer…
+The update	Oppdateringen
+Memory for installs	Minne til installasjoner
+How much memory an install or a build from the Store may use. One that needs more is stopped, so it can't slow the whole desktop down. The update itself has no limit.	Hvor mye minne en installasjon eller bygging fra butikken kan bruke. En som trenger mer, stoppes så den ikke gjør hele skrivebordet tregt. Selve oppdateringen har ingen grense.
+A quarter	En fjerdedel
+Half (recommended)	Halvparten (anbefalt)
+Three quarters	Tre fjerdedeler
+No limit	Ingen grense
+Stopped: it used all the memory it may	Stoppet: den brukte alt minnet den kunne
+It needed more memory than a run may use, so it was stopped before it could slow the desktop down. Allow more in Control Center, Updates, and try again.	Den trengte mer minne enn tillatt, så den ble stoppet før den kunne gjøre skrivebordet tregt. Tillat mer i Kontrollsenter, Oppdateringer, og prøv igjen.
+Updating asks for your password here, gets the newest Aequalyn and its shell, puts your settings back in place and restarts the shell. Your settings, themes and wallpapers stay as they are.	Oppdateringen spør etter passordet ditt her, henter nyeste Aequalyn og skallet, legger innstillingene dine på plass og starter skallet på nytt. Innstillinger, temaer og bakgrunnsbilder blir som de er.
+Internet	Internet

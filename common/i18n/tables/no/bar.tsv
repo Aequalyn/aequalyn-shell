@@ -1,0 +1,209 @@
+Power saver	Strømsparing
+Balanced	Balansert
+Performance	Ytelse
+Power	Strøm
+Not here	Ikke her
+Notifications are off	Varsler er av
+Notifications wait	Varsler venter
+Nothing locks or sleeps	Ingenting låses eller sovner
+The plugin is off	Tillegget er av
+Muted	Dempet
+No radios	Ingen radioer
+Every radio is off	All radio er av
+Volume (click the icon to mute)	Volum (klikk på ikonet for å dempe)
+Microphone (click the icon to mute)	Mikrofon (klikk på ikonet for å dempe)
+Playing	Spiller
+Play or pause	Spill av eller pause
+Screenshot of an area	Skjermbilde av et område
+Stop recording	Stopp opptaket
+Record the screen	Ta opp skjermen
+Pick a colour	Velg en farge
+Clipboard history	Utklippshistorikk
+Keyboard shortcuts (Super + /)	Tastatursnarveier (Super + /)
+Open the control center	Åpne kontrollsenteret
+Disconnected	Frakoblet
+Discharging	Lader ut
+Turned off	Slått av
+Window switcher settings	Innstillinger for vindusbytteren
+Show every window	Vis alle vinduer
+How it lays them out	Hvordan den legger dem ut
+Super + D finds one by name	Super + D finner et etter navn
+Get apps	Hent apper
+Find an app	Finn en app
+By category	Etter kategori
+Links, files and mail	Lenker, filer og e-post
+Sites as apps	Nettsteder som apper
+Get more apps	Hent flere apper
+Theme picker settings	Innstillinger for temavelgeren
+Any wallpaper	Et hvilket som helst bakgrunnsbilde
+Windows on this workspace	Vinduer på dette arbeidsområdet
+The layout before	Forrige oppsett
+The next layout	Neste oppsett
+Charging	Lader
+On battery	På batteri
+Lock and sleep settings	Innstillinger for lås og hvile
+Working it out…	Regner ut…
+Saver	Spar
+Fast	Rask
+Bluetooth on	Bluetooth på
+Bluetooth off	Bluetooth av
+No Bluetooth adapter	Ingen Bluetooth-adapter
+Not paired	Ikke sammenkoblet
+Bluetooth settings	Bluetooth-innstillinger
+Pairing mode on yours	Sammenkoblingsmodus på din enhet
+Your devices	Enhetene dine
+Looking for devices… put yours in pairing mode.	Ser etter enheter… sett din i sammenkoblingsmodus.
+No devices yet. Look for devices to pair one.	Ingen enheter ennå. Se etter enheter for å koble sammen en.
+This screen sets its own	Denne skjermen styrer sin egen
+Screens settings	Skjerminnstillinger
+Schedule	Tidsplan
+Caffeine on (idle inhibited)	Caffeine på (hvile sperret)
+Caffeine off	Caffeine av
+The screen locks and sleeps as set	Skjermen låses og sovner som innstilt
+For a while	En stund
+Until you turn it off	Til du slår det av
+Lock now	Lås nå
+Clock settings	Klokkeinnstillinger
+The month before	Måneden før
+The month after	Måneden etter
+Back to today	Tilbake til i dag
+Capture	Opptak
+Recording the screen	Tar opp skjermen
+Screenshots and recordings	Skjermbilder og opptak
+Open the Screenshots folder	Åpne mappen med skjermbilder
+Screenshot	Skjermbilde
+A part	En del
+Saved and copied	Lagret og kopiert
+The whole screen	Hele skjermen
+A part, saved	En del, lagret
+Not copied	Ikke kopiert
+The screen, saved	Skjermen, lagret
+Recording	Opptak
+Saved to Videos when it stops	Lagres i Videoer når det stopper
+To Videos, until you stop it	Til Videoer, til du stopper det
+Open the Videos folder	Åpne mappen Videoer
+Clipboard settings	Innstillinger for utklippstavlen
+Paused	På pause
+Copies aren't kept	Kopier tas ikke vare på
+Every copy is kept	Alle kopier tas vare på
+Search all	Søk i alt
+Copied last · a click copies it again	Sist kopiert · et klikk kopierer på nytt
+Nothing copied yet.	Ingenting kopiert ennå.
+Click again to clear (pinned stay)	Klikk igjen for å tømme (festede blir)
+Clear the history	Tøm historikken
+Focus	Fokus
+Do not disturb, for a while	Ikke forstyrr, en stund
+Focus settings	Fokusinnstillinger
+Messages that come meanwhile wait in the corner.	Meldinger som kommer imens, venter i hjørnet.
+End now	Avslutt nå
+Start again, for	Start på nytt, i
+Focus for	Fokus i
+Unlocked	Låst opp
+No match	Ingen treff
+Spoof denied	Forfalskning avvist
+Timed out	Tidsavbrudd
+No face seen	Ingen ansikt sett
+Not armed	Ikke aktivert
+Error	Feil
+Locked out	Utestengt
+Checking...	Sjekker...
+Daemon offline	Tjenesten er av
+Scanning...	Skanner...
+Models missing	Modeller mangler
+Not enrolled	Ikke registrert
+Disarmed	Deaktivert
+Start daemon	Start tjenesten
+Download models	Last ned modeller
+Enroll	Registrer
+No face enrolled yet.	Ingen ansikt registrert ennå.
+Enrollment is encrypted; the daemon needs the passphrase to scan.	Registreringen er kryptert; tjenesten trenger passfrasen for å skanne.
+Arm	Aktiver
+This opens a terminal and asks for your password:	Dette åpner en terminal og spør etter passordet ditt:
+Wire lock screen	Koble til låseskjermen
+Add lock indicator	Legg til låseindikator
+Not wired	Ikke koblet
+Indicator on, no update hook	Indikator på, uten oppdateringskrok
+Passphrase	Passfrase
+Arm and remember	Aktiver og husk
+Enrolled	Registrert
+Enable sudo face auth	Slå på ansikt for sudo
+Last scan	Siste skanning
+Install the glanced package, or set 'glancectl path' in settings.	Installer pakken glanced, eller sett «glancectl path» i innstillingene.
+Install glanced	Installer glanced
+Disarm	Deaktiver
+Scan	Skann
+Nothing playing	Ingenting spilles
+Media settings	Medieinnstillinger
+Nothing is playing. Start a song or a video and it shows here.	Ingenting spilles. Start en sang eller video, så vises den her.
+How far into it	Hvor langt inn
+Shuffle	Tilfeldig
+Repeat	Gjenta
+This player's volume	Volumet til denne spilleren
+Players	Spillere
+Cover on the bar	Omslag på linjen
+Hidden	Skjult
+Before the title	Før tittelen
+Round	Rund
+Still	I ro
+How fast it turns	Hvor raskt det snurrer
+Ready-made looks	Ferdige utseender
+Wear a look	Bruk et utseende
+Undo	Angre
+Network speed	Nettverkshastighet
+Right now, every two seconds	Akkurat nå, hvert andre sekund
+Network speed settings	Innstillinger for nettverkshastighet
+The last minute	Det siste minuttet
+No new notifications	Ingen nye varsler
+Do not disturb: they wait in the history	Ikke forstyrr: de venter i historikken
+Notifications in the Store	Varsler i butikken
+Do not disturb	Ikke forstyrr
+On: no pop-ups, all kept	På: ingen sprettopp, alt beholdes
+Latest	Siste
+No notifications	Ingen varsler
+History	Historikk
+Pointer effects on	Pekereffekter på
+Pointer effects off	Pekereffekter av
+Trails and halos follow the pointer	Spor og glorier følger pekeren
+Just the pointer	Bare pekeren
+Cursor settings	Innstillinger for musepekeren
+Pointer effects	Pekereffekter
+Rings around it	Ringer rundt den
+The look before	Forrige utseende
+The next look	Neste utseende
+The lock screen	Låseskjermen
+Lock, then sleep	Lås, så hvile
+Close every app	Lukk alle apper
+Restart	Start på nytt
+Start again	Start igjen
+Shut down	Slå av
+Start recording	Start opptak
+Hidden · your widgets are kept	Skjult · widgetene dine beholdes
+Showcase settings	Showcase-innstillinger
+Show or hide	Vis eller skjul
+Looks	Utseender
+No output	Ingen utgang
+Sound settings	Lydinnstillinger
+Play through	Spill gjennom
+Every three seconds while it's open	Hvert tredje sekund mens den er åpen
+Open the system monitor	Åpne systemovervåkeren
+Turn on the system monitor	Slå på systemovervåkeren
+Using the most	Bruker mest
+Timer	Nedtelling
+Nothing running	Ingenting er i gang
+Counting up	Teller oppover
+Timer settings	Innstillinger for nedtelling
+Go on	Fortsett
+Pause	Pause
+Stop	Stopp
+Start another	Start en til
+Stopwatch	Stoppeklokke
+Other minutes	Andre minutter
+Looking it up	Slår det opp
+Weather settings	Værinnstillinger
+The next days	De neste dagene
+Wi-Fi settings	Wi-Fi-innstillinger
+Networks	Nettverk
+No networks around.	Ingen nettverk i nærheten.
+This screen · until you stop it	Denne skjermen · til du stopper
+Until you stop it	Til du stopper
+Pomodoro	Pomodoro
