@@ -500,7 +500,8 @@ on the bar volume widget to change the level and click it to mute.
 ### How do I change keyboard layout and touchpad scrolling?
 
 Devices → Input offers the keyboard layouts Aequalyn ships with — English (US), English
-(UK), Romanian, German and French — and natural scrolling on the touchpad (on by
+(UK), Romanian, German, French, Spanish, Portuguese, Polish, Swedish, Norwegian, Danish and
+Finnish — and natural scrolling on the touchpad (on by
 default): the page moves the way your fingers do. The keys themselves are on the
 Keybinds page; on Hyprland, Input has a row linking straight to it.
 
@@ -579,8 +580,8 @@ with what left and right clicks on the bar clock do. **Time zone**, on the same 
 main cities, a search over every zone and a plain UTC offset; **Setting the time** takes it from
 the internet, or lets you set it yourself.
 
-System → Language picks the desktop's language — English, Romanian, Dutch, French or
-Spanish — or **Auto**, which follows the system's `LANG` (the language chosen when
+System → Language picks the desktop's language — English, Romanian, Dutch, French,
+Spanish, German, Portuguese, Polish, Swedish, Norwegian, Danish or Finnish — or **Auto**, which follows the system's `LANG` (the language chosen when
 installing). Apps follow the system's language themselves, and any text without a
 translation yet shows in English.
 

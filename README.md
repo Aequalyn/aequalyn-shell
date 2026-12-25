@@ -317,14 +317,14 @@ launcher, gets an icon, and has a `Super + Shift + <letter>` shortcut.
 
 ## Languages
 
-The desktop speaks English, Romanian, Dutch, French and Spanish: Control Center → System →
-Language. "Auto" follows the system's `LANG` (the installer sets it from the language picked
+The desktop speaks twelve languages: English, Romanian, Dutch, French, Spanish, German,
+Portuguese, Polish, Swedish, Norwegian, Danish and Finnish: Control Center → System → Language. "Auto" follows the system's `LANG` (the installer sets it from the language picked
 there); apps keep following the system's language themselves.
 
 - `common/i18n/` (each session's `i18n/` links to it): `Tr.qml` is the singleton,
   `Tr.t("Some text", [args])` the text in the desktop's language, `%1`, `%2` filled from
   `args`; `Tr.maybe(x)` translates `x` when it is a text with a translation and passes
-  anything else through. Reading `Tr.lang` in a binding makes it follow a change at once.
+  anything else through. Reading `Tr.catalog` in a binding makes it follow a change at once.
 - The translations are `common/i18n/tables/`: `*.tsv` has one row per English text (English,
   then Romanian, Dutch, French and Spanish, separated by tabs), and every later language a
   folder of its own, `tables/<lang>/*.tsv` (English and that language), with its name and
