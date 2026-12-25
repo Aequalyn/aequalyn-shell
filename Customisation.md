@@ -2218,6 +2218,13 @@ Center."*
   edge gets every change as soon as pushed. Before a first stable release they are the
   same. Changing channel triggers `u.check()`.
 - The update runs in a terminal inside the page, the Store's own, with its tabs.
+- **Firmware** (`aequalyn-firmware`, through fwupd; no setting of its own): where fwupd is missing,
+  **Set up** installs it through the approval window. **Check** fetches the makers' list and names
+  the devices; opening the page asks none of them. A device with newer firmware has **See more**:
+  what is new, what to mind, whether it finishes at a restart, a warning when a disk is encrypted,
+  then **Install** or **Not now**. It installs one device at a time, only what its maker signed,
+  only with the charger in and the battery at 20% or more, and the computer does not sleep or turn
+  off meanwhile. An install goes on when the page closes or the shell restarts.
 - **Memory for installs** (`tasks.memory`, default `"auto"`): how much memory an install or a
   build from the Store may use. One that needs more is stopped, so it can't slow the whole
   desktop down. The update itself has no limit.
