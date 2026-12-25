@@ -1,0 +1,177 @@
+Keybindings	Combinações de teclas
+Apps and shell	Aplicações e interface
+Super + Return — Open terminal	Super + Return — Abrir o terminal
+Super + E — Open files	Super + E — Abrir os ficheiros
+Super + Alt + F — Open Aequalyn file manager	Super + Alt + F — Abrir o gestor de ficheiros do Aequalyn
+Super + B — Open browser	Super + B — Abrir o navegador
+Super + Space — Programs menu	Super + Espaço — Menu de programas
+Super + D — App launcher	Super + D — Lançador de aplicações
+Super + Alt + A — Default apps launcher	Super + Alt + A — Lançador das aplicações predefinidas
+Super + Alt + S — Store	Super + Alt + S — Loja
+Super + , — Aequalyn settings	Super + , — Definições do Aequalyn
+Super + Alt + K — Keyboard shortcuts (change any key)	Super + Alt + K — Atalhos de teclado (muda qualquer tecla)
+Super + T — Themes picker	Super + T — Seletor de temas
+Super + W — Wallpapers picker	Super + W — Seletor de fundos
+Super + Shift + W — Wallpaper rotation	Super + Shift + W — Rotação de fundos
+Super + Ctrl + Space — Next wallpaper	Super + Ctrl + Espaço — Fundo seguinte
+Super + O — Display manager	Super + O — Gestor de ecrãs
+Super + I — Install chooser	Super + I — Seletor de instalações
+Super + R — Remove chooser	Super + R — Seletor de remoções
+Super + N — Dismiss notifications	Super + N — Dispensar notificações
+Super + Shift + N — Do Not Disturb	Super + Shift + N — Não incomodar
+Super + Ctrl + Shift + L — Lock screen	Super + Ctrl + Shift + L — Bloquear o ecrã
+Windows and layouts	Janelas e disposições
+Super + Q — Close window	Super + Q — Fechar a janela
+Super + Shift + V — Toggle floating	Super + Shift + V — Alternar flutuante
+Super + F — Fullscreen	Super + F — Ecrã inteiro
+Super + J — Toggle split	Super + J — Alternar a divisão
+Super + G — Snap layouts flyout (floating)	Super + G — Disposições de encaixe (flutuante)
+Super + L / Shift + L — Next/previous layout	Super + L / Shift + L — Disposição seguinte/anterior
+Super + Alt + L — Layouts page	Super + Alt + L — Página das disposições
+Super + Arrow — Focus nearest window	Super + Seta — Focar a janela mais próxima
+Super + Shift + Arrow — Swap nearest window	Super + Shift + Seta — Trocar com a janela mais próxima
+Super + - / = — Main pane smaller/larger	Super + - / = — Painel principal menor/maior
+Alt + Tab — Window switcher	Alt + Tab — Alternador de janelas
+Super + 1..0 — Focus workspace 1..10	Super + 1..0 — Ir para a área de trabalho 1..10
+Super + Shift + 1..0 — Move window to workspace	Super + Shift + 1..0 — Mover a janela para a área de trabalho
+Super + S — Toggle special workspace	Super + S — Alternar a área de trabalho especial
+Super + Shift + S — Move window to special workspace	Super + Shift + S — Mover a janela para a área de trabalho especial
+Screenshots and recording	Capturas de ecrã e gravação
+Print — Region screenshot, saved and copied	Print — Captura de uma zona, guardada e copiada
+Shift + Print — Full screenshot, saved and copied	Shift + Print — Captura completa, guardada e copiada
+Super + Print — Region screenshot, saved only	Super + Print — Captura de uma zona, só guardada
+Super + Ctrl + S — Region screenshot, saved and copied	Super + Ctrl + S — Captura de uma zona, guardada e copiada
+Super + Ctrl + Shift + S — Full screenshot, saved and copied	Super + Ctrl + Shift + S — Captura completa, guardada e copiada
+Super + Ctrl + R — Toggle screen recording	Super + Ctrl + R — Alternar a gravação do ecrã
+Super + Shift + R — Toggle screen recording	Super + Shift + R — Alternar a gravação do ecrã
+Built-in pack	Pacote incluído
+Super + / — Key hints	Super + / — Dicas de teclas
+Super + Shift + Space — Command palette	Super + Shift + Espaço — Paleta de comandos
+Super + Alt + C — Calculator	Super + Alt + C — Calculadora
+Super + . — Emoji picker	Super + . — Seletor de emoji
+Super + Shift + P — Color picker	Super + Shift + P — Seletor de cores
+Super + Alt + N — Quick notes	Super + Alt + N — Notas rápidas
+Super + Shift + Escape — System monitor	Super + Shift + Escape — Monitor do sistema
+Super + Alt + X — Copy text from screen	Super + Alt + X — Copiar texto do ecrã
+Super + Alt + T — Timer	Super + Alt + T — Temporizador
+Super + F1 — This manual	Super + F1 — Este manual
+What it is	O que é
+Aequalyn is an Arch Linux desktop built around Hyprland and a QuickShell shell.	O Aequalyn é um ambiente de trabalho Arch Linux construído à volta do Hyprland e de uma interface QuickShell.
+Wallpaper/theme colors, bar, docks, launcher, control center, notifications, lock screen, and system tools are designed to work together.	As cores do fundo e do tema, a barra, as docas, o lançador, o centro de controlo, as notificações, o ecrã de bloqueio e as ferramentas do sistema foram pensados para funcionar em conjunto.
+Everyday commands	Comandos do dia a dia
+Important paths	Caminhos importantes
+Open with Super + , or the settings button.	Abre com Super + , ou com o botão das definições.
+Use it for Appearance, Top bar, Docks, Displays, Power, Bluetooth, Plugins, and desktop behavior.	Serve para o aspeto, a barra do topo, as docas, os ecrãs, a energia, o Bluetooth, os plugins e o comportamento do ambiente de trabalho.
+Plugins can be enabled/disabled from Store > Get > Plugins.	Os plugins podem ser ligados e desligados em Loja > Obter > Plugins.
+Config files	Ficheiros de configuração
+Useful commands	Comandos úteis
+Aequalyn manages some generated Hyprland files; prefer Settings or Aequalyn commands when available.	O Aequalyn gere alguns ficheiros gerados do Hyprland; prefere as Definições ou os comandos do Aequalyn quando existirem.
+Layout behavior is handled by Aequalyn layout modules and can be changed from layouts controls.	O comportamento das disposições é tratado pelos módulos do Aequalyn e pode ser mudado nos controlos das disposições.
+Quickshell draws the whole Aequalyn desktop: the bar, docks, launchers, control center, notifications, lock screen and these panels.	O Quickshell desenha todo o ambiente Aequalyn: a barra, as docas, os lançadores, o centro de controlo, as notificações, o ecrã de bloqueio e estes painéis.
+It is one long-running process (qs), started by Hyprland; each part is a plugin you can turn on or off in Store > Get > Plugins.	É um único processo sempre a correr (qs), iniciado pelo Hyprland; cada parte é um plugin que podes ligar ou desligar em Loja > Obter > Plugins.
+Where it lives	Onde está
+Package management	Gestão de pacotes
+Services and logs	Serviços e registos
+Maintenance	Manutenção
+Update regularly and read pacman output carefully.	Atualiza com regularidade e lê com atenção o que o pacman diz.
+Check .pacnew files after updates.	Verifica os ficheiros .pacnew depois das atualizações.
+Keep snapshots/backups before major changes.	Guarda instantâneos/cópias de segurança antes de grandes mudanças.
+Getting started	Primeiros passos
+Install: sudo pacman -S neovim	Instalar: sudo pacman -S neovim
+Open: nvim . or nvim file.txt	Abrir: nvim . ou nvim file.txt
+Config: ~/.config/nvim/	Configuração: ~/.config/nvim/
+Essentials	O essencial
+Esc — Normal mode	Esc — Modo normal
+Movement and editing	Movimento e edição
+Common files	Ficheiros comuns
+Good habits	Bons hábitos
+Quote paths with spaces.	Põe entre aspas os caminhos com espaços.
+Use Ctrl+R for history search.	Usa Ctrl+R para procurar no histórico.
+Check scripts with bash -n script.sh before running.	Verifica os scripts com bash -n script.sh antes de os correres.
+Keep shell customizations small and backed up.	Mantém as personalizações da shell pequenas e com cópia de segurança.
+Basics	Noções básicas
+Install: sudo pacman -S tmux	Instalar: sudo pacman -S tmux
+Prefix key: Ctrl+b	Tecla de prefixo: Ctrl+b
+Common keys	Teclas comuns
+Ctrl+b, d — Detach	Ctrl+b, d — Desligar da sessão
+Ctrl+b, c — New window	Ctrl+b, c — Nova janela
+Ctrl+b, n / p — Next/previous window	Ctrl+b, n / p — Janela seguinte/anterior
+Ctrl+b, % — Split vertically	Ctrl+b, % — Dividir na vertical
+Ctrl+b, " — Split horizontally	Ctrl+b, " — Dividir na horizontal
+Ctrl+b, arrows — Move between panes	Ctrl+b, setas — Mover entre painéis
+Ctrl+b, x — Close pane	Ctrl+b, x — Fechar o painel
+Ctrl+b, [ — Scroll/copy mode	Ctrl+b, [ — Modo de deslocar/copiar
+Config	Configuração
+User config: ~/.tmux.conf	Configuração do utilizador: ~/.tmux.conf
+Reload: tmux source-file ~/.tmux.conf	Recarregar: tmux source-file ~/.tmux.conf
+Herdr is a terminal workspace/runtime for running multiple coding agents in real terminal panes.	O Herdr é um espaço de trabalho de terminal para correr vários agentes de programação em painéis de terminal reais.
+It keeps agent sessions alive in a background service, tracks agent state, and can work across local and SSH machines.	Mantém as sessões dos agentes vivas num serviço em segundo plano, acompanha o seu estado e funciona em máquinas locais e por SSH.
+Core concepts	Conceitos principais
+Workspace — Project/task container	Área de trabalho — Contentor de um projeto ou tarefa
+Tab — Layout inside a workspace	Separador — Disposição dentro de uma área de trabalho
+Pane — Real terminal	Painel — Terminal real
+Agent — Recognized agent process in a pane	Agente — Processo de agente reconhecido num painel
+States — working, blocked, done, idle, unknown	Estados — a trabalhar, bloqueado, concluído, inativo, desconhecido
+Practical use	Na prática
+Install using the official Herdr install method for your system.	Instala com o método oficial do Herdr para o teu sistema.
+Use it when you need persistent agent workspaces alongside your Aequalyn desktop.	Usa-o quando precisares de áreas de trabalho persistentes para agentes, a par do teu ambiente Aequalyn.
+Closing a client usually leaves the underlying service running; closing panes/tabs or stopping the server ends that work.	Fechar um cliente costuma deixar o serviço a correr; fechar painéis ou separadores, ou parar o servidor, termina esse trabalho.
+Participate	Participar
+Report issues with clear reproduction steps, logs, and expected/actual behavior.	Comunica problemas com passos claros para os reproduzir, registos e o comportamento esperado e o real.
+Contribute focused fixes and test before sharing.	Contribui com correções focadas e testa antes de partilhar.
+Share themes, plugins, looks, and workflows through Aequalyn repositories.	Partilha temas, plugins, visuais e métodos de trabalho através dos repositórios do Aequalyn.
+Improve docs when you find gaps or unclear steps.	Melhora a documentação quando encontrares falhas ou passos pouco claros.
+Keep changes minimal and reviewable.	Mantém as alterações pequenas e fáceis de rever.
+Protect user settings and data.	Protege as definições e os dados dos utilizadores.
+Document migrations or behavior changes.	Documenta migrações ou mudanças de comportamento.
+Be specific and helpful when answering questions.	Sê concreto e prestável ao responder a perguntas.
+Where to look	Onde procurar
+Aequalyn organization repositories on GitHub	Repositórios da organização Aequalyn no GitHub
+Issue trackers for bugs and requests	Registos de problemas para erros e pedidos
+PLUGINS.md, THEMES.md, and SKILL.md for extension workflows	PLUGINS.md, THEMES.md e SKILL.md para criar extensões
+Section	Secção
+Search keybindings, Aequalyn, Hyprland, Arch, Neovim...	Procura combinações de teclas, Aequalyn, Hyprland, Arch, Neovim...
+No manual entry matches	Nenhuma entrada do manual corresponde a
+Aequalyn is an Arch Linux desktop built around niri and a QuickShell shell.	O Aequalyn é um ambiente de trabalho Arch Linux construído à volta do niri e de uma interface QuickShell.
+Aequalyn regenerates included KDL files; edit your own user-keys.kdl for custom binds.	O Aequalyn volta a gerar os ficheiros KDL incluídos; edita o teu próprio user-keys.kdl para combinações tuas.
+It is one long-running process (qs), started by niri; each part is a plugin you can turn on or off in Store > Get > Plugins.	É um único processo sempre a correr (qs), iniciado pelo niri; cada parte é um plugin que podes ligar ou desligar em Loja > Obter > Plugins.
+Super + , — Aequalyn settings (Control Center)	Super + , — Definições do Aequalyn (Centro de Controlo)
+Super + Shift + W — Wallpaper rotation settings	Super + Shift + W — Definições da rotação de fundos
+Super + Shift + C — Idle inhibitor	Super + Shift + C — Manter acordado
+Super + O / Shift + O — Screens / refresh screens	Super + O / Shift + O — Ecrãs / atualizar ecrãs
+Super + Ctrl + B / D / K / G / C / W / M — Quick looks: bar, docks, lock screen, login screen, cursor, widgets, everything	Super + Ctrl + B / D / K / G / C / W / M — Visuais rápidos: barra, docas, ecrã de bloqueio, ecrã de início de sessão, cursor, widgets, tudo
+Super + Ctrl + N — Notification history	Super + Ctrl + N — Histórico de notificações
+Super + Ctrl + R — Start/stop recording	Super + Ctrl + R — Iniciar/parar a gravação
+Windows and scrolling columns	Janelas e colunas deslizantes
+Super + Left / Right — Focus previous/next column	Super + Esquerda / Direita — Focar a coluna anterior/seguinte
+Super + Up / Down — Focus window above/below in the column	Super + Cima / Baixo — Focar a janela acima/abaixo na coluna
+Super + Home / End — First/last column	Super + Home / End — Primeira/última coluna
+Super + Shift + arrows (or Ctrl + Left / Right) — Move the column or window	Super + Shift + setas (ou Ctrl + Esquerda / Direita) — Mover a coluna ou a janela
+Super + [ / ] — Consume or expel a window into the neighbouring column	Super + [ / ] — Juntar uma janela à coluna vizinha ou tirá-la
+Super + - / = — Make the column narrower/wider	Super + - / = — Coluna mais estreita/larga
+Super + F — Maximize column (press again to restore its tiled width)	Super + F — Maximizar a coluna (outra vez para voltar à largura anterior)
+Super + Shift + F — Fullscreen window	Super + Shift + F — Janela em ecrã inteiro
+Super + Shift + V — Float / tile window	Super + Shift + V — Janela flutuante / em mosaico
+Super + Ctrl + O — Toggle overview	Super + Ctrl + O — Alternar a vista geral
+Super + 1..9 / 0 — Focus workspace 1..9 / 10	Super + 1..9 / 0 — Ir para a área de trabalho 1..9 / 10
+Super + Shift + 1..9 / 0 — Move the column to that workspace	Super + Shift + 1..9 / 0 — Mover a coluna para essa área de trabalho
+Super + Page Up / Down — Previous/next workspace	Super + Page Up / Down — Área de trabalho anterior/seguinte
+Super + mouse wheel up/down — Previous/next workspace	Super + roda do rato para cima/baixo — Área de trabalho anterior/seguinte
+Super + Shift + Page Up / Down — Move the column to the workspace above/below	Super + Shift + Page Up / Down — Mover a coluna para a área de trabalho acima/abaixo
+The bar keeps numbered workspaces 1..N (Bar → Workspaces on the bar): empty ones stay, so a number is always the same place	A barra mantém áreas de trabalho numeradas 1..N (Barra → Áreas de trabalho na barra): as vazias ficam, por isso um número é sempre o mesmo lugar
+Print — Region screenshot, saved and copied (niri's own UI)	Print — Captura de uma zona, guardada e copiada (interface do próprio niri)
+Alt + Print — Window screenshot	Alt + Print — Captura da janela
+Super + Ctrl + S — Region screenshot (niri's own UI)	Super + Ctrl + S — Captura de uma zona (interface do próprio niri)
+Super + Ctrl + Shift + S — Full screenshot	Super + Ctrl + Shift + S — Captura completa
+Columns scroll left and right instead of switching between tiled/floating layouts: Aequalyn keeps layouts locked to scrolling.	As colunas deslizam para a esquerda e para a direita em vez de alternar entre mosaico e flutuante: o Aequalyn mantém a disposição deslizante.
+Super + Left/Right moves between columns; Super + Up/Down moves between windows in a column.	Super + Esquerda/Direita anda entre colunas; Super + Cima/Baixo entre as janelas de uma coluna.
+Windows can be floated individually, but there is no layout mode to cycle through.	As janelas podem flutuar uma a uma, mas não há modos de disposição para percorrer.
+Mod key and keybinds	Tecla Mod e combinações
+Put your own binds in ~/.config/niri/aequalyn/user-keys.kdl (included last, so they win) or edit them from Super + Alt + K.	Põe as tuas combinações em ~/.config/niri/aequalyn/user-keys.kdl (incluído por último, por isso ganham) ou edita-as com Super + Alt + K.
+It is one long-running process (qs), started by the Aequalyn session script under niri; each part is a plugin you can turn on or off in Store > Get > Plugins.	É um único processo sempre a correr (qs), iniciado pelo script de sessão do Aequalyn no niri; cada parte é um plugin que podes ligar ou desligar em Loja > Obter > Plugins.
+Search keybindings, Aequalyn, niri, Quickshell, Arch, Neovim...	Procura combinações de teclas, Aequalyn, niri, Quickshell, Arch, Neovim...
+Aequalyn is an Arch Linux desktop built around labwc and a QuickShell shell.	O Aequalyn é um ambiente de trabalho Arch Linux construído à volta do labwc e de uma interface QuickShell.
+It is one long-running process (qs), started by the labwc session; each part is a plugin you can turn on or off in Store > Get > Plugins.	É um único processo sempre a correr (qs), iniciado pela sessão labwc; cada parte é um plugin que podes ligar ou desligar em Loja > Obter > Plugins.
+Super + Ctrl + S — Region screenshot	Super + Ctrl + S — Captura de uma zona
+Workspaces and keybinds	Áreas de trabalho e combinações
+Search keybindings, Aequalyn, labwc, Quickshell, Arch, Neovim...	Procura combinações de teclas, Aequalyn, labwc, Quickshell, Arch, Neovim...

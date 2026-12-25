@@ -1,0 +1,177 @@
+Keybindings	Tangentbindningar
+Apps and shell	Appar och skal
+Super + Return — Open terminal	Super + Return — Öppna terminalen
+Super + E — Open files	Super + E — Öppna filer
+Super + Alt + F — Open Aequalyn file manager	Super + Alt + F — Öppna Aequalyns filhanterare
+Super + B — Open browser	Super + B — Öppna webbläsaren
+Super + Space — Programs menu	Super + Mellanslag — Programmenyn
+Super + D — App launcher	Super + D — Appstartare
+Super + Alt + A — Default apps launcher	Super + Alt + A — Startare för förvalda appar
+Super + Alt + S — Store	Super + Alt + S — Butiken
+Super + , — Aequalyn settings	Super + , — Aequalyns inställningar
+Super + Alt + K — Keyboard shortcuts (change any key)	Super + Alt + K — Kortkommandon (ändra valfri tangent)
+Super + T — Themes picker	Super + T — Temaväljare
+Super + W — Wallpapers picker	Super + W — Bakgrundsväljare
+Super + Shift + W — Wallpaper rotation	Super + Shift + W — Växlande bakgrundsbilder
+Super + Ctrl + Space — Next wallpaper	Super + Ctrl + Mellanslag — Nästa bakgrundsbild
+Super + O — Display manager	Super + O — Skärmhanterare
+Super + I — Install chooser	Super + I — Installationsväljare
+Super + R — Remove chooser	Super + R — Väljare för borttagning
+Super + N — Dismiss notifications	Super + N — Avfärda aviseringar
+Super + Shift + N — Do Not Disturb	Super + Shift + N — Stör ej
+Super + Ctrl + Shift + L — Lock screen	Super + Ctrl + Shift + L — Lås skärmen
+Windows and layouts	Fönster och layouter
+Super + Q — Close window	Super + Q — Stäng fönstret
+Super + Shift + V — Toggle floating	Super + Shift + V — Växla flytande
+Super + F — Fullscreen	Super + F — Helskärm
+Super + J — Toggle split	Super + J — Växla delning
+Super + G — Snap layouts flyout (floating)	Super + G — Fästlayouter (flytande)
+Super + L / Shift + L — Next/previous layout	Super + L / Shift + L — Nästa/föregående layout
+Super + Alt + L — Layouts page	Super + Alt + L — Sidan för layouter
+Super + Arrow — Focus nearest window	Super + Pil — Fokusera närmaste fönster
+Super + Shift + Arrow — Swap nearest window	Super + Shift + Pil — Byt plats med närmaste fönster
+Super + - / = — Main pane smaller/larger	Super + - / = — Huvudrutan mindre/större
+Alt + Tab — Window switcher	Alt + Tab — Fönsterväxlare
+Super + 1..0 — Focus workspace 1..10	Super + 1..0 — Gå till arbetsyta 1..10
+Super + Shift + 1..0 — Move window to workspace	Super + Shift + 1..0 — Flytta fönstret till arbetsytan
+Super + S — Toggle special workspace	Super + S — Växla särskild arbetsyta
+Super + Shift + S — Move window to special workspace	Super + Shift + S — Flytta fönstret till den särskilda arbetsytan
+Screenshots and recording	Skärmbilder och inspelning
+Print — Region screenshot, saved and copied	Print — Skärmbild av ett område, sparad och kopierad
+Shift + Print — Full screenshot, saved and copied	Shift + Print — Hela skärmen, sparad och kopierad
+Super + Print — Region screenshot, saved only	Super + Print — Skärmbild av ett område, bara sparad
+Super + Ctrl + S — Region screenshot, saved and copied	Super + Ctrl + S — Skärmbild av ett område, sparad och kopierad
+Super + Ctrl + Shift + S — Full screenshot, saved and copied	Super + Ctrl + Shift + S — Hela skärmen, sparad och kopierad
+Super + Ctrl + R — Toggle screen recording	Super + Ctrl + R — Skärminspelning av/på
+Super + Shift + R — Toggle screen recording	Super + Shift + R — Skärminspelning av/på
+Built-in pack	Inbyggt paket
+Super + / — Key hints	Super + / — Tangenttips
+Super + Shift + Space — Command palette	Super + Shift + Mellanslag — Kommandopalett
+Super + Alt + C — Calculator	Super + Alt + C — Miniräknare
+Super + . — Emoji picker	Super + . — Emojiväljare
+Super + Shift + P — Color picker	Super + Shift + P — Färgväljare
+Super + Alt + N — Quick notes	Super + Alt + N — Snabbanteckningar
+Super + Shift + Escape — System monitor	Super + Shift + Escape — Systemövervakare
+Super + Alt + X — Copy text from screen	Super + Alt + X — Kopiera text från skärmen
+Super + Alt + T — Timer	Super + Alt + T — Timer
+Super + F1 — This manual	Super + F1 — Den här handboken
+What it is	Vad det är
+Aequalyn is an Arch Linux desktop built around Hyprland and a QuickShell shell.	Aequalyn är ett Arch Linux-skrivbord byggt kring Hyprland och ett QuickShell-skal.
+Wallpaper/theme colors, bar, docks, launcher, control center, notifications, lock screen, and system tools are designed to work together.	Färger från bakgrund och tema, rad, dockor, startare, kontrollcenter, aviseringar, låsskärm och systemverktyg är gjorda för att fungera ihop.
+Everyday commands	Vardagliga kommandon
+Important paths	Viktiga sökvägar
+Open with Super + , or the settings button.	Öppna med Super + , eller inställningsknappen.
+Use it for Appearance, Top bar, Docks, Displays, Power, Bluetooth, Plugins, and desktop behavior.	Använd det för utseende, övre raden, dockor, skärmar, energi, Bluetooth, tillägg och skrivbordets beteende.
+Plugins can be enabled/disabled from Store > Get > Plugins.	Tillägg slås på och av i Butiken > Hämta > Tillägg.
+Config files	Konfigurationsfiler
+Useful commands	Användbara kommandon
+Aequalyn manages some generated Hyprland files; prefer Settings or Aequalyn commands when available.	Aequalyn sköter några genererade Hyprland-filer; använd hellre Inställningar eller Aequalyns kommandon när de finns.
+Layout behavior is handled by Aequalyn layout modules and can be changed from layouts controls.	Layouternas beteende sköts av Aequalyns layoutmoduler och kan ändras i layoutkontrollerna.
+Quickshell draws the whole Aequalyn desktop: the bar, docks, launchers, control center, notifications, lock screen and these panels.	Quickshell ritar hela Aequalyn-skrivbordet: raden, dockorna, startarna, kontrollcentret, aviseringarna, låsskärmen och de här panelerna.
+It is one long-running process (qs), started by Hyprland; each part is a plugin you can turn on or off in Store > Get > Plugins.	Det är en enda process som körs hela tiden (qs), startad av Hyprland; varje del är ett tillägg du kan slå på eller av i Butiken > Hämta > Tillägg.
+Where it lives	Var det finns
+Package management	Pakethantering
+Services and logs	Tjänster och loggar
+Maintenance	Underhåll
+Update regularly and read pacman output carefully.	Uppdatera regelbundet och läs pacmans utskrift noga.
+Check .pacnew files after updates.	Kontrollera .pacnew-filer efter uppdateringar.
+Keep snapshots/backups before major changes.	Ha ögonblicksbilder/säkerhetskopior före stora ändringar.
+Getting started	Kom igång
+Install: sudo pacman -S neovim	Installera: sudo pacman -S neovim
+Open: nvim . or nvim file.txt	Öppna: nvim . eller nvim file.txt
+Config: ~/.config/nvim/	Konfiguration: ~/.config/nvim/
+Essentials	Det viktigaste
+Esc — Normal mode	Esc — Normalläge
+Movement and editing	Förflyttning och redigering
+Common files	Vanliga filer
+Good habits	Goda vanor
+Quote paths with spaces.	Sätt sökvägar med mellanslag inom citattecken.
+Use Ctrl+R for history search.	Använd Ctrl+R för att söka i historiken.
+Check scripts with bash -n script.sh before running.	Kontrollera skript med bash -n script.sh innan du kör dem.
+Keep shell customizations small and backed up.	Håll anpassningar av skalet små och säkerhetskopierade.
+Basics	Grunder
+Install: sudo pacman -S tmux	Installera: sudo pacman -S tmux
+Prefix key: Ctrl+b	Prefixtangent: Ctrl+b
+Common keys	Vanliga tangenter
+Ctrl+b, d — Detach	Ctrl+b, d — Koppla från
+Ctrl+b, c — New window	Ctrl+b, c — Nytt fönster
+Ctrl+b, n / p — Next/previous window	Ctrl+b, n / p — Nästa/föregående fönster
+Ctrl+b, % — Split vertically	Ctrl+b, % — Dela lodrätt
+Ctrl+b, " — Split horizontally	Ctrl+b, " — Dela vågrätt
+Ctrl+b, arrows — Move between panes	Ctrl+b, pilar — Flytta mellan rutor
+Ctrl+b, x — Close pane	Ctrl+b, x — Stäng rutan
+Ctrl+b, [ — Scroll/copy mode	Ctrl+b, [ — Rullnings-/kopieringsläge
+Config	Konfiguration
+User config: ~/.tmux.conf	Användarens konfiguration: ~/.tmux.conf
+Reload: tmux source-file ~/.tmux.conf	Läs in igen: tmux source-file ~/.tmux.conf
+Herdr is a terminal workspace/runtime for running multiple coding agents in real terminal panes.	Herdr är en arbetsmiljö i terminalen för att köra flera kodningsagenter i riktiga terminalrutor.
+It keeps agent sessions alive in a background service, tracks agent state, and can work across local and SSH machines.	Det håller agenternas sessioner vid liv i en bakgrundstjänst, följer deras tillstånd och fungerar både lokalt och över SSH.
+Core concepts	Grundbegrepp
+Workspace — Project/task container	Arbetsyta — Behållare för ett projekt eller en uppgift
+Tab — Layout inside a workspace	Flik — Layout i en arbetsyta
+Pane — Real terminal	Ruta — Riktig terminal
+Agent — Recognized agent process in a pane	Agent — Igenkänd agentprocess i en ruta
+States — working, blocked, done, idle, unknown	Tillstånd — arbetar, blockerad, klar, vilande, okänd
+Practical use	I praktiken
+Install using the official Herdr install method for your system.	Installera på Herdrs officiella sätt för ditt system.
+Use it when you need persistent agent workspaces alongside your Aequalyn desktop.	Använd det när du behöver beständiga arbetsytor för agenter vid sidan av ditt Aequalyn-skrivbord.
+Closing a client usually leaves the underlying service running; closing panes/tabs or stopping the server ends that work.	Att stänga en klient lämnar oftast tjänsten igång; att stänga rutor eller flikar, eller stoppa servern, avslutar arbetet.
+Participate	Delta
+Report issues with clear reproduction steps, logs, and expected/actual behavior.	Rapportera problem med tydliga steg för att återskapa dem, loggar och förväntat och faktiskt beteende.
+Contribute focused fixes and test before sharing.	Bidra med avgränsade rättningar och testa innan du delar.
+Share themes, plugins, looks, and workflows through Aequalyn repositories.	Dela teman, tillägg, utseenden och arbetssätt via Aequalyns repon.
+Improve docs when you find gaps or unclear steps.	Förbättra dokumentationen när du hittar luckor eller oklara steg.
+Keep changes minimal and reviewable.	Håll ändringar små och lätta att granska.
+Protect user settings and data.	Skydda användarnas inställningar och data.
+Document migrations or behavior changes.	Dokumentera migreringar och ändrat beteende.
+Be specific and helpful when answering questions.	Var konkret och hjälpsam när du svarar på frågor.
+Where to look	Var du kan leta
+Aequalyn organization repositories on GitHub	Organisationen Aequalyns repon på GitHub
+Issue trackers for bugs and requests	Ärendelistor för fel och önskemål
+PLUGINS.md, THEMES.md, and SKILL.md for extension workflows	PLUGINS.md, THEMES.md och SKILL.md för den som bygger ut
+Section	Avsnitt
+Search keybindings, Aequalyn, Hyprland, Arch, Neovim...	Sök tangentbindningar, Aequalyn, Hyprland, Arch, Neovim...
+No manual entry matches	Inget i handboken matchar
+Aequalyn is an Arch Linux desktop built around niri and a QuickShell shell.	Aequalyn är ett Arch Linux-skrivbord byggt kring niri och ett QuickShell-skal.
+Aequalyn regenerates included KDL files; edit your own user-keys.kdl for custom binds.	Aequalyn genererar om de inkluderade KDL-filerna; redigera din egen user-keys.kdl för egna bindningar.
+It is one long-running process (qs), started by niri; each part is a plugin you can turn on or off in Store > Get > Plugins.	Det är en enda process som körs hela tiden (qs), startad av niri; varje del är ett tillägg du kan slå på eller av i Butiken > Hämta > Tillägg.
+Super + , — Aequalyn settings (Control Center)	Super + , — Aequalyns inställningar (Kontrollcenter)
+Super + Shift + W — Wallpaper rotation settings	Super + Shift + W — Inställningar för växlande bakgrundsbilder
+Super + Shift + C — Idle inhibitor	Super + Shift + C — Håll vaken
+Super + O / Shift + O — Screens / refresh screens	Super + O / Shift + O — Skärmar / läs in skärmar igen
+Super + Ctrl + B / D / K / G / C / W / M — Quick looks: bar, docks, lock screen, login screen, cursor, widgets, everything	Super + Ctrl + B / D / K / G / C / W / M — Snabba utseenden: rad, dockor, låsskärm, inloggningsskärm, muspekare, widgetar, allt
+Super + Ctrl + N — Notification history	Super + Ctrl + N — Aviseringshistorik
+Super + Ctrl + R — Start/stop recording	Super + Ctrl + R — Starta/stoppa inspelning
+Windows and scrolling columns	Fönster och rullande kolumner
+Super + Left / Right — Focus previous/next column	Super + Vänster / Höger — Fokusera föregående/nästa kolumn
+Super + Up / Down — Focus window above/below in the column	Super + Upp / Ner — Fokusera fönstret över/under i kolumnen
+Super + Home / End — First/last column	Super + Home / End — Första/sista kolumnen
+Super + Shift + arrows (or Ctrl + Left / Right) — Move the column or window	Super + Shift + pilar (eller Ctrl + Vänster / Höger) — Flytta kolumnen eller fönstret
+Super + [ / ] — Consume or expel a window into the neighbouring column	Super + [ / ] — Ta in ett fönster i grannkolumnen eller ta ut det
+Super + - / = — Make the column narrower/wider	Super + - / = — Smalare/bredare kolumn
+Super + F — Maximize column (press again to restore its tiled width)	Super + F — Maximera kolumnen (igen för att återställa bredden)
+Super + Shift + F — Fullscreen window	Super + Shift + F — Fönstret i helskärm
+Super + Shift + V — Float / tile window	Super + Shift + V — Fönstret flytande / sida vid sida
+Super + Ctrl + O — Toggle overview	Super + Ctrl + O — Översikt av/på
+Super + 1..9 / 0 — Focus workspace 1..9 / 10	Super + 1..9 / 0 — Gå till arbetsyta 1..9 / 10
+Super + Shift + 1..9 / 0 — Move the column to that workspace	Super + Shift + 1..9 / 0 — Flytta kolumnen till den arbetsytan
+Super + Page Up / Down — Previous/next workspace	Super + Page Up / Down — Föregående/nästa arbetsyta
+Super + mouse wheel up/down — Previous/next workspace	Super + mushjul upp/ner — Föregående/nästa arbetsyta
+Super + Shift + Page Up / Down — Move the column to the workspace above/below	Super + Shift + Page Up / Down — Flytta kolumnen till arbetsytan över/under
+The bar keeps numbered workspaces 1..N (Bar → Workspaces on the bar): empty ones stay, so a number is always the same place	Raden behåller numrerade arbetsytor 1..N (Rad → Arbetsytor i raden): tomma blir kvar, så ett nummer är alltid samma plats
+Print — Region screenshot, saved and copied (niri's own UI)	Print — Skärmbild av ett område, sparad och kopierad (niris eget gränssnitt)
+Alt + Print — Window screenshot	Alt + Print — Skärmbild av fönstret
+Super + Ctrl + S — Region screenshot (niri's own UI)	Super + Ctrl + S — Skärmbild av ett område (niris eget gränssnitt)
+Super + Ctrl + Shift + S — Full screenshot	Super + Ctrl + Shift + S — Skärmbild av hela skärmen
+Columns scroll left and right instead of switching between tiled/floating layouts: Aequalyn keeps layouts locked to scrolling.	Kolumner rullar åt vänster och höger i stället för att växla mellan layouter: Aequalyn håller layouten låst till rullande.
+Super + Left/Right moves between columns; Super + Up/Down moves between windows in a column.	Super + Vänster/Höger går mellan kolumner; Super + Upp/Ner mellan fönstren i en kolumn.
+Windows can be floated individually, but there is no layout mode to cycle through.	Enskilda fönster kan vara flytande, men det finns inga layoutlägen att bläddra mellan.
+Mod key and keybinds	Mod-tangenten och bindningar
+Put your own binds in ~/.config/niri/aequalyn/user-keys.kdl (included last, so they win) or edit them from Super + Alt + K.	Lägg egna bindningar i ~/.config/niri/aequalyn/user-keys.kdl (läses in sist, så de vinner) eller ändra dem med Super + Alt + K.
+It is one long-running process (qs), started by the Aequalyn session script under niri; each part is a plugin you can turn on or off in Store > Get > Plugins.	Det är en enda process som körs hela tiden (qs), startad av Aequalyns sessionsskript på niri; varje del är ett tillägg du kan slå på eller av i Butiken > Hämta > Tillägg.
+Search keybindings, Aequalyn, niri, Quickshell, Arch, Neovim...	Sök tangentbindningar, Aequalyn, niri, Quickshell, Arch, Neovim...
+Aequalyn is an Arch Linux desktop built around labwc and a QuickShell shell.	Aequalyn är ett Arch Linux-skrivbord byggt kring labwc och ett QuickShell-skal.
+It is one long-running process (qs), started by the labwc session; each part is a plugin you can turn on or off in Store > Get > Plugins.	Det är en enda process som körs hela tiden (qs), startad av labwc-sessionen; varje del är ett tillägg du kan slå på eller av i Butiken > Hämta > Tillägg.
+Super + Ctrl + S — Region screenshot	Super + Ctrl + S — Skärmbild av ett område
+Workspaces and keybinds	Arbetsytor och bindningar
+Search keybindings, Aequalyn, labwc, Quickshell, Arch, Neovim...	Sök tangentbindningar, Aequalyn, labwc, Quickshell, Arch, Neovim...

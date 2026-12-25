@@ -1,0 +1,177 @@
+Keybindings	Näppäinyhdistelmät
+Apps and shell	Sovellukset ja käyttöliittymä
+Super + Return — Open terminal	Super + Return — Avaa pääte
+Super + E — Open files	Super + E — Avaa tiedostot
+Super + Alt + F — Open Aequalyn file manager	Super + Alt + F — Avaa Aequalynin tiedostonhallinta
+Super + B — Open browser	Super + B — Avaa selain
+Super + Space — Programs menu	Super + Väli — Ohjelmavalikko
+Super + D — App launcher	Super + D — Sovelluskäynnistin
+Super + Alt + A — Default apps launcher	Super + Alt + A — Oletussovellusten käynnistin
+Super + Alt + S — Store	Super + Alt + S — Kauppa
+Super + , — Aequalyn settings	Super + , — Aequalynin asetukset
+Super + Alt + K — Keyboard shortcuts (change any key)	Super + Alt + K — Pikanäppäimet (vaihda mikä tahansa näppäin)
+Super + T — Themes picker	Super + T — Teemavalitsin
+Super + W — Wallpapers picker	Super + W — Taustakuvavalitsin
+Super + Shift + W — Wallpaper rotation	Super + Shift + W — Vaihtuvat taustakuvat
+Super + Ctrl + Space — Next wallpaper	Super + Ctrl + Väli — Seuraava taustakuva
+Super + O — Display manager	Super + O — Näyttöjen hallinta
+Super + I — Install chooser	Super + I — Asennusvalitsin
+Super + R — Remove chooser	Super + R — Poistovalitsin
+Super + N — Dismiss notifications	Super + N — Hylkää ilmoitukset
+Super + Shift + N — Do Not Disturb	Super + Shift + N — Älä häiritse
+Super + Ctrl + Shift + L — Lock screen	Super + Ctrl + Shift + L — Lukitse näyttö
+Windows and layouts	Ikkunat ja asettelut
+Super + Q — Close window	Super + Q — Sulje ikkuna
+Super + Shift + V — Toggle floating	Super + Shift + V — Kelluva päälle/pois
+Super + F — Fullscreen	Super + F — Koko näyttö
+Super + J — Toggle split	Super + J — Vaihda jakoa
+Super + G — Snap layouts flyout (floating)	Super + G — Kiinnitysasettelut (kelluva)
+Super + L / Shift + L — Next/previous layout	Super + L / Shift + L — Seuraava/edellinen asettelu
+Super + Alt + L — Layouts page	Super + Alt + L — Asettelusivu
+Super + Arrow — Focus nearest window	Super + Nuoli — Kohdista lähimpään ikkunaan
+Super + Shift + Arrow — Swap nearest window	Super + Shift + Nuoli — Vaihda paikkaa lähimmän ikkunan kanssa
+Super + - / = — Main pane smaller/larger	Super + - / = — Pääruutu pienemmäksi/suuremmaksi
+Alt + Tab — Window switcher	Alt + Tab — Ikkunanvaihtaja
+Super + 1..0 — Focus workspace 1..10	Super + 1..0 — Siirry työtilaan 1..10
+Super + Shift + 1..0 — Move window to workspace	Super + Shift + 1..0 — Siirrä ikkuna työtilaan
+Super + S — Toggle special workspace	Super + S — Erityistyötila päälle/pois
+Super + Shift + S — Move window to special workspace	Super + Shift + S — Siirrä ikkuna erityistyötilaan
+Screenshots and recording	Kuvakaappaukset ja tallennus
+Print — Region screenshot, saved and copied	Print — Alueen kaappaus, tallennetaan ja kopioidaan
+Shift + Print — Full screenshot, saved and copied	Shift + Print — Koko näytön kaappaus, tallennetaan ja kopioidaan
+Super + Print — Region screenshot, saved only	Super + Print — Alueen kaappaus, vain tallennetaan
+Super + Ctrl + S — Region screenshot, saved and copied	Super + Ctrl + S — Alueen kaappaus, tallennetaan ja kopioidaan
+Super + Ctrl + Shift + S — Full screenshot, saved and copied	Super + Ctrl + Shift + S — Koko näytön kaappaus, tallennetaan ja kopioidaan
+Super + Ctrl + R — Toggle screen recording	Super + Ctrl + R — Näytön tallennus päälle/pois
+Super + Shift + R — Toggle screen recording	Super + Shift + R — Näytön tallennus päälle/pois
+Built-in pack	Sisäänrakennettu paketti
+Super + / — Key hints	Super + / — Näppäinvihjeet
+Super + Shift + Space — Command palette	Super + Shift + Väli — Komentopaletti
+Super + Alt + C — Calculator	Super + Alt + C — Laskin
+Super + . — Emoji picker	Super + . — Emojivalitsin
+Super + Shift + P — Color picker	Super + Shift + P — Värivalitsin
+Super + Alt + N — Quick notes	Super + Alt + N — Pikamuistiinpanot
+Super + Shift + Escape — System monitor	Super + Shift + Escape — Järjestelmän valvonta
+Super + Alt + X — Copy text from screen	Super + Alt + X — Kopioi teksti näytöltä
+Super + Alt + T — Timer	Super + Alt + T — Ajastin
+Super + F1 — This manual	Super + F1 — Tämä käsikirja
+What it is	Mikä se on
+Aequalyn is an Arch Linux desktop built around Hyprland and a QuickShell shell.	Aequalyn on Arch Linux -työpöytä, joka rakentuu Hyprlandin ja QuickShell-käyttöliittymän ympärille.
+Wallpaper/theme colors, bar, docks, launcher, control center, notifications, lock screen, and system tools are designed to work together.	Taustakuvan ja teeman värit, palkki, telakat, käynnistin, ohjauskeskus, ilmoitukset, lukitusnäyttö ja järjestelmätyökalut on suunniteltu toimimaan yhdessä.
+Everyday commands	Arjen komennot
+Important paths	Tärkeät polut
+Open with Super + , or the settings button.	Avaa näppäimillä Super + , tai asetuspainikkeella.
+Use it for Appearance, Top bar, Docks, Displays, Power, Bluetooth, Plugins, and desktop behavior.	Sieltä säädetään ulkoasu, yläpalkki, telakat, näytöt, virta, Bluetooth, liitännäiset ja työpöydän toiminta.
+Plugins can be enabled/disabled from Store > Get > Plugins.	Liitännäiset kytketään päälle ja pois kohdassa Kauppa > Hanki > Liitännäiset.
+Config files	Asetustiedostot
+Useful commands	Hyödyllisiä komentoja
+Aequalyn manages some generated Hyprland files; prefer Settings or Aequalyn commands when available.	Aequalyn hallitsee joitakin luotuja Hyprland-tiedostoja; käytä mieluummin Asetuksia tai Aequalynin komentoja, kun niitä on.
+Layout behavior is handled by Aequalyn layout modules and can be changed from layouts controls.	Asettelujen toiminnasta vastaavat Aequalynin asettelumoduulit, ja sitä voi muuttaa asettelujen säätimistä.
+Quickshell draws the whole Aequalyn desktop: the bar, docks, launchers, control center, notifications, lock screen and these panels.	Quickshell piirtää koko Aequalyn-työpöydän: palkin, telakat, käynnistimet, ohjauskeskuksen, ilmoitukset, lukitusnäytön ja nämä paneelit.
+It is one long-running process (qs), started by Hyprland; each part is a plugin you can turn on or off in Store > Get > Plugins.	Se on yksi jatkuvasti käyvä prosessi (qs), jonka Hyprland käynnistää; jokainen osa on liitännäinen, jonka voit kytkeä päälle tai pois kohdassa Kauppa > Hanki > Liitännäiset.
+Where it lives	Missä se sijaitsee
+Package management	Pakettien hallinta
+Services and logs	Palvelut ja lokit
+Maintenance	Ylläpito
+Update regularly and read pacman output carefully.	Päivitä säännöllisesti ja lue pacmanin tuloste huolella.
+Check .pacnew files after updates.	Tarkista .pacnew-tiedostot päivitysten jälkeen.
+Keep snapshots/backups before major changes.	Ota tilannevedos/varmuuskopio ennen isoja muutoksia.
+Getting started	Alkuun pääseminen
+Install: sudo pacman -S neovim	Asenna: sudo pacman -S neovim
+Open: nvim . or nvim file.txt	Avaa: nvim . tai nvim file.txt
+Config: ~/.config/nvim/	Asetukset: ~/.config/nvim/
+Essentials	Tärkeimmät
+Esc — Normal mode	Esc — Normaalitila
+Movement and editing	Liikkuminen ja muokkaus
+Common files	Yleiset tiedostot
+Good habits	Hyvät tavat
+Quote paths with spaces.	Laita välilyöntejä sisältävät polut lainausmerkkeihin.
+Use Ctrl+R for history search.	Hae historiasta näppäimillä Ctrl+R.
+Check scripts with bash -n script.sh before running.	Tarkista skriptit komennolla bash -n script.sh ennen ajamista.
+Keep shell customizations small and backed up.	Pidä komentotulkin muokkaukset pieninä ja varmuuskopioituina.
+Basics	Perusteet
+Install: sudo pacman -S tmux	Asenna: sudo pacman -S tmux
+Prefix key: Ctrl+b	Etuliitenäppäin: Ctrl+b
+Common keys	Yleiset näppäimet
+Ctrl+b, d — Detach	Ctrl+b, d — Irrota istunnosta
+Ctrl+b, c — New window	Ctrl+b, c — Uusi ikkuna
+Ctrl+b, n / p — Next/previous window	Ctrl+b, n / p — Seuraava/edellinen ikkuna
+Ctrl+b, % — Split vertically	Ctrl+b, % — Jaa pystysuunnassa
+Ctrl+b, " — Split horizontally	Ctrl+b, " — Jaa vaakasuunnassa
+Ctrl+b, arrows — Move between panes	Ctrl+b, nuolet — Siirry ruutujen välillä
+Ctrl+b, x — Close pane	Ctrl+b, x — Sulje ruutu
+Ctrl+b, [ — Scroll/copy mode	Ctrl+b, [ — Vieritys-/kopiointitila
+Config	Asetukset
+User config: ~/.tmux.conf	Käyttäjän asetukset: ~/.tmux.conf
+Reload: tmux source-file ~/.tmux.conf	Lataa uudelleen: tmux source-file ~/.tmux.conf
+Herdr is a terminal workspace/runtime for running multiple coding agents in real terminal panes.	Herdr on päätteessä toimiva työympäristö, jossa voi ajaa useita koodausagentteja oikeissa pääteruuduissa.
+It keeps agent sessions alive in a background service, tracks agent state, and can work across local and SSH machines.	Se pitää agenttien istunnot elossa taustapalvelussa, seuraa niiden tilaa ja toimii sekä paikallisesti että SSH:n yli.
+Core concepts	Peruskäsitteet
+Workspace — Project/task container	Työtila — Projektin tai tehtävän säiliö
+Tab — Layout inside a workspace	Välilehti — Asettelu työtilan sisällä
+Pane — Real terminal	Ruutu — Oikea pääte
+Agent — Recognized agent process in a pane	Agentti — Tunnistettu agenttiprosessi ruudussa
+States — working, blocked, done, idle, unknown	Tilat — työskentelee, estynyt, valmis, jouten, tuntematon
+Practical use	Käytännössä
+Install using the official Herdr install method for your system.	Asenna Herdrin virallisella tavalla järjestelmällesi.
+Use it when you need persistent agent workspaces alongside your Aequalyn desktop.	Käytä sitä, kun tarvitset agenteille pysyviä työtiloja Aequalyn-työpöytäsi rinnalle.
+Closing a client usually leaves the underlying service running; closing panes/tabs or stopping the server ends that work.	Asiakkaan sulkeminen jättää palvelun yleensä käyntiin; ruutujen tai välilehtien sulkeminen tai palvelimen pysäyttäminen lopettaa työn.
+Participate	Osallistu
+Report issues with clear reproduction steps, logs, and expected/actual behavior.	Ilmoita ongelmista: selkeät vaiheet toistamiseen, lokit sekä odotettu ja todellinen toiminta.
+Contribute focused fixes and test before sharing.	Tee rajattuja korjauksia ja testaa ennen jakamista.
+Share themes, plugins, looks, and workflows through Aequalyn repositories.	Jaa teemoja, liitännäisiä, ulkoasuja ja työtapoja Aequalynin repositorioiden kautta.
+Improve docs when you find gaps or unclear steps.	Paranna ohjeita, kun löydät puutteita tai epäselviä vaiheita.
+Keep changes minimal and reviewable.	Pidä muutokset pieninä ja helposti tarkistettavina.
+Protect user settings and data.	Suojaa käyttäjien asetukset ja tiedot.
+Document migrations or behavior changes.	Dokumentoi siirtymät ja toiminnan muutokset.
+Be specific and helpful when answering questions.	Vastaa kysymyksiin täsmällisesti ja avuliaasti.
+Where to look	Mistä etsiä
+Aequalyn organization repositories on GitHub	Aequalyn-organisaation repositoriot GitHubissa
+Issue trackers for bugs and requests	Vikaseuranta virheille ja toiveille
+PLUGINS.md, THEMES.md, and SKILL.md for extension workflows	PLUGINS.md, THEMES.md ja SKILL.md laajennusten tekemiseen
+Section	Osio
+Search keybindings, Aequalyn, Hyprland, Arch, Neovim...	Hae: näppäinyhdistelmät, Aequalyn, Hyprland, Arch, Neovim...
+No manual entry matches	Käsikirjasta ei löydy hakua vastaavaa:
+Aequalyn is an Arch Linux desktop built around niri and a QuickShell shell.	Aequalyn on Arch Linux -työpöytä, joka rakentuu nirin ja QuickShell-käyttöliittymän ympärille.
+Aequalyn regenerates included KDL files; edit your own user-keys.kdl for custom binds.	Aequalyn luo mukaan liitetyt KDL-tiedostot uudelleen; muokkaa omia yhdistelmiäsi tiedostossa user-keys.kdl.
+It is one long-running process (qs), started by niri; each part is a plugin you can turn on or off in Store > Get > Plugins.	Se on yksi jatkuvasti käyvä prosessi (qs), jonka niri käynnistää; jokainen osa on liitännäinen, jonka voit kytkeä päälle tai pois kohdassa Kauppa > Hanki > Liitännäiset.
+Super + , — Aequalyn settings (Control Center)	Super + , — Aequalynin asetukset (Ohjauskeskus)
+Super + Shift + W — Wallpaper rotation settings	Super + Shift + W — Vaihtuvien taustakuvien asetukset
+Super + Shift + C — Idle inhibitor	Super + Shift + C — Pidä hereillä
+Super + O / Shift + O — Screens / refresh screens	Super + O / Shift + O — Näytöt / päivitä näytöt
+Super + Ctrl + B / D / K / G / C / W / M — Quick looks: bar, docks, lock screen, login screen, cursor, widgets, everything	Super + Ctrl + B / D / K / G / C / W / M — Pikaulkoasut: palkki, telakat, lukitusnäyttö, kirjautumisnäyttö, osoitin, pienoisohjelmat, kaikki
+Super + Ctrl + N — Notification history	Super + Ctrl + N — Ilmoitushistoria
+Super + Ctrl + R — Start/stop recording	Super + Ctrl + R — Aloita/lopeta tallennus
+Windows and scrolling columns	Ikkunat ja vieritettävät sarakkeet
+Super + Left / Right — Focus previous/next column	Super + Vasen / Oikea — Kohdista edelliseen/seuraavaan sarakkeeseen
+Super + Up / Down — Focus window above/below in the column	Super + Ylös / Alas — Kohdista sarakkeen ylempään/alempaan ikkunaan
+Super + Home / End — First/last column	Super + Home / End — Ensimmäinen/viimeinen sarake
+Super + Shift + arrows (or Ctrl + Left / Right) — Move the column or window	Super + Shift + nuolet (tai Ctrl + Vasen / Oikea) — Siirrä saraketta tai ikkunaa
+Super + [ / ] — Consume or expel a window into the neighbouring column	Super + [ / ] — Ota ikkuna viereiseen sarakkeeseen tai poista se siitä
+Super + - / = — Make the column narrower/wider	Super + - / = — Kapeampi/leveämpi sarake
+Super + F — Maximize column (press again to restore its tiled width)	Super + F — Suurenna sarake (uudelleen palauttaa leveyden)
+Super + Shift + F — Fullscreen window	Super + Shift + F — Ikkuna koko näytölle
+Super + Shift + V — Float / tile window	Super + Shift + V — Kelluva / laatoitettu ikkuna
+Super + Ctrl + O — Toggle overview	Super + Ctrl + O — Yleiskuva päälle/pois
+Super + 1..9 / 0 — Focus workspace 1..9 / 10	Super + 1..9 / 0 — Siirry työtilaan 1..9 / 10
+Super + Shift + 1..9 / 0 — Move the column to that workspace	Super + Shift + 1..9 / 0 — Siirrä sarake siihen työtilaan
+Super + Page Up / Down — Previous/next workspace	Super + Page Up / Down — Edellinen/seuraava työtila
+Super + mouse wheel up/down — Previous/next workspace	Super + hiiren rulla ylös/alas — Edellinen/seuraava työtila
+Super + Shift + Page Up / Down — Move the column to the workspace above/below	Super + Shift + Page Up / Down — Siirrä sarake ylempään/alempaan työtilaan
+The bar keeps numbered workspaces 1..N (Bar → Workspaces on the bar): empty ones stay, so a number is always the same place	Palkki pitää numeroidut työtilat 1..N (Palkki → Työtilat palkissa): tyhjät säilyvät, joten numero on aina sama paikka
+Print — Region screenshot, saved and copied (niri's own UI)	Print — Alueen kaappaus, tallennetaan ja kopioidaan (nirin oma käyttöliittymä)
+Alt + Print — Window screenshot	Alt + Print — Ikkunan kaappaus
+Super + Ctrl + S — Region screenshot (niri's own UI)	Super + Ctrl + S — Alueen kaappaus (nirin oma käyttöliittymä)
+Super + Ctrl + Shift + S — Full screenshot	Super + Ctrl + Shift + S — Koko näytön kaappaus
+Columns scroll left and right instead of switching between tiled/floating layouts: Aequalyn keeps layouts locked to scrolling.	Sarakkeet vierivät vasemmalle ja oikealle laatoitetun ja kelluvan vaihtelun sijaan: Aequalyn pitää asettelun vieritettävänä.
+Super + Left/Right moves between columns; Super + Up/Down moves between windows in a column.	Super + Vasen/Oikea siirtyy sarakkeiden välillä; Super + Ylös/Alas sarakkeen ikkunoiden välillä.
+Windows can be floated individually, but there is no layout mode to cycle through.	Yksittäiset ikkunat voivat kellua, mutta selattavia asettelutiloja ei ole.
+Mod key and keybinds	Mod-näppäin ja yhdistelmät
+Put your own binds in ~/.config/niri/aequalyn/user-keys.kdl (included last, so they win) or edit them from Super + Alt + K.	Kirjoita omat yhdistelmäsi tiedostoon ~/.config/niri/aequalyn/user-keys.kdl (luetaan viimeisenä, joten ne voittavat) tai muokkaa niitä näppäimillä Super + Alt + K.
+It is one long-running process (qs), started by the Aequalyn session script under niri; each part is a plugin you can turn on or off in Store > Get > Plugins.	Se on yksi jatkuvasti käyvä prosessi (qs), jonka Aequalynin istuntoskripti käynnistää nirissä; jokainen osa on liitännäinen, jonka voit kytkeä päälle tai pois kohdassa Kauppa > Hanki > Liitännäiset.
+Search keybindings, Aequalyn, niri, Quickshell, Arch, Neovim...	Hae: näppäinyhdistelmät, Aequalyn, niri, Quickshell, Arch, Neovim...
+Aequalyn is an Arch Linux desktop built around labwc and a QuickShell shell.	Aequalyn on Arch Linux -työpöytä, joka rakentuu labwc:n ja QuickShell-käyttöliittymän ympärille.
+It is one long-running process (qs), started by the labwc session; each part is a plugin you can turn on or off in Store > Get > Plugins.	Se on yksi jatkuvasti käyvä prosessi (qs), jonka labwc-istunto käynnistää; jokainen osa on liitännäinen, jonka voit kytkeä päälle tai pois kohdassa Kauppa > Hanki > Liitännäiset.
+Super + Ctrl + S — Region screenshot	Super + Ctrl + S — Alueen kaappaus
+Workspaces and keybinds	Työtilat ja näppäinyhdistelmät
+Search keybindings, Aequalyn, labwc, Quickshell, Arch, Neovim...	Hae: näppäinyhdistelmät, Aequalyn, labwc, Quickshell, Arch, Neovim...
