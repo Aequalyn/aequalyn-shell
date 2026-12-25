@@ -207,6 +207,15 @@ and `currentIndex`, exposing `columns` (for Up / Down) and emitting
 `hovered(index)` and `picked(index)`. Add it to `layouts/qmldir`, to `layoutKeys` in
 `Atelier.qml` and `PickerPreview.qml`, and to the switch in `Switcher.qml`.
 
+## Screenshots
+
+`Print` takes a part of the screen, which stands still while you choose, and opens it in the
+editor (`plugins/screenshot`): arrows, lines, boxes, a pen, a highlighter, text, numbers, blur and
+crop, then copy or save. It is the same in every session, wears the panels' look, and is set in
+Desktop → Screenshots.
+
+![](common/docs/screenshots/screenshot-editor.jpg)
+
 ## Watchdog and plugin sandbox
 
 One broken plugin must never take the desktop down. `aequalyn-watchdog`

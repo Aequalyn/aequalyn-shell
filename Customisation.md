@@ -102,7 +102,9 @@ Differences inside shared pages:
 | `Super + L`, `Super + Shift + L`, `Super + Ctrl + L` | Cycle layouts / cycle backwards / (H layouts); see Arrange |
 | `Super + Alt + S` | Store (plugins, themes, cursors, wallpapers, looks, apps) |
 | `Super + I`, `Super + R` | Install / remove what a Store item installs |
-| `Print` / screenshot, recording keys (H) | Configured by Aequalyn keybinds; see Keybinds (H) |
+| `Print` / `Super + Ctrl + S`, `Shift + Print` / `Super + Ctrl + Shift + S` | Screenshot of a part / of everything, then the editor (see Screenshots) |
+| `Super + Print` | Screenshot of a part, only saved |
+| `Alt + Print` (N/L) | Screenshot of a window |
 
 IPC helpers used by pages and scripts:
 
@@ -1280,6 +1282,44 @@ What follows is **H** and **N**, whose items differ only in **Reload Hyprland**
   15. Log out — `aequalyn-logout`
 
 ---
+
+### Screenshots
+
+Page `screenshots` (`plugins/screenshot`), the same in every session. A screenshot is saved to
+`~/Pictures/Screenshots` and opens in the editor. The settings are in
+`~/.local/state/aequalyn/screenshot/settings.json`.
+
+| Setting | Key | Default | What it does |
+|---|---|---|---|
+| After taking one | `after` | `edit` | `edit` opens the editor, `message` says where it is with an **Edit** button, `quiet` only says where it is |
+| Keep the screen still | `freeze` | `true` | Videos and menus stop while a part is chosen |
+
+The last tool, colour and thickness are kept too (`tool`, `color`, `size`).
+
+While choosing, drag over a part, or click an empty place for that whole screen; on Hyprland a
+click on a window takes the window.
+
+**In the editor**
+
+| Key | Tool | Key | Tool |
+|---|---|---|---|
+| `A` | Arrow | `H` | Highlighter |
+| `L` | Line | `T` | Text |
+| `R` | Box | `N` | Numbers, counting up |
+| `O` | Oval | `B` | Blur |
+| `P` | Pen | `C` | Crop |
+| `V` | Move what you drew, `Delete` removes it | `1` `2` `3` | Thin, medium, thick |
+
+`Enter` saves and copies, `Ctrl + C` copies, `Ctrl + S` saves, `Ctrl + Z` and
+`Ctrl + Shift + Z` step back and forward, `Esc` leaves (twice when something is drawn).
+`Shift` keeps lines straight and boxes square.
+
+An edited picture is saved next to the original, as `...-edited.png`; the original always
+stays. So after blurring something, share the edited one. A picture is only copied when
+the editor closes, so what you blur does not reach the clipboard history first.
+
+The bar's capture panel and this page open the last screenshot again; `aequalyn-screenshot edit
+[file]` opens any picture.
 
 ## Windows
 

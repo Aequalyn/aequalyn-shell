@@ -388,6 +388,12 @@ Widgets can be set to always show, only on empty workspaces, or hidden under ful
 windows. Turning Showcase off clears the desktop but keeps every widget and setting.
 Ready-made looks and 20 saved slots restyle the whole desktop at once.
 
+### How do I draw on a screenshot, or blur something in it?
+
+Press `Print` and choose a part: the picture opens in the editor, with arrows, text, blur,
+crop and more. `Enter` saves and copies it. To go straight on without the editor, choose
+*Only a message* in Desktop → Screenshots.
+
 ### Can I get a right-click menu on the desktop?
 
 On Hyprland, yes: Desktop → Context menu turns it on (it is off by default, so the
