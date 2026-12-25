@@ -1,0 +1,10 @@
+stable	stabil
+Stable	Stabil
+Edge (every change)	Edge (varje ändring)
+Channel	Kanal
+Stable gets the newest published version, now %1; edge gets every change as soon as it is pushed.	Stabil får den senaste publicerade versionen, nu %1; edge får varje ändring direkt.
+Stable gets the newest published version (until the first one, the same as edge); edge gets every change as soon as it is pushed.	Stabil får den senaste publicerade versionen (fram till den första samma som edge); edge får varje ändring direkt.
+Arch Linux, Hyprland and Quickshell	Arch Linux, Hyprland och Quickshell
+Arch Linux, niri and Quickshell	Arch Linux, niri och Quickshell
+Arch Linux, labwc and Quickshell	Arch Linux, labwc och Quickshell
+edge	edge

@@ -325,10 +325,13 @@ there); apps keep following the system's language themselves.
   `Tr.t("Some text", [args])` the text in the desktop's language, `%1`, `%2` filled from
   `args`; `Tr.maybe(x)` translates `x` when it is a text with a translation and passes
   anything else through. Reading `Tr.lang` in a binding makes it follow a change at once.
-- The translations are `common/i18n/tables/*.tsv`, one row per English text: English, then
-  Romanian, Dutch, French and Spanish, separated by tabs. `python3 common/i18n/build.py`
-  checks them (five cells, no English twice, the same `%` marks in every language) and
-  writes `ro.js`, `nl.js`, `fr.js` and `es.js`. A text with no row shows in English.
+- The translations are `common/i18n/tables/`: `*.tsv` has one row per English text (English,
+  then Romanian, Dutch, French and Spanish, separated by tabs), and every later language a
+  folder of its own, `tables/<lang>/*.tsv` (English and that language), with its name and
+  locale in `NAMES` in `build.py`. `python3 common/i18n/build.py` checks them (the cells, no
+  English twice, the same `%` marks in every language), says what a language still lacks, and
+  writes `<lang>.js` and `Languages.js`. A text with no row shows in English; a language is
+  offered once nine texts in ten are translated.
 - The Control Center's controls (`CcPage`, `CcSection`, `CcToggle`, `CcChoice`, `CcNote`,
   `CcButton`, `CcField`, `CcSlider`, `CcRow`, `CcCard`, `CcMore`) translate what they are
   given, so a page keeps writing plain English; its search matches the translated words too.
@@ -361,7 +364,7 @@ there); apps keep following the system's language themselves.
   natural width comes from its label's `implicitWidth` (not its `Row`'s), so a narrower
   button shrinks the label without a binding loop. The Control Center's pages list and the
   Store's sections list keep their font size and show names only, centered: they are as wide
-  as their longest name in any of the five languages (`Tr.every(text)`), measured over every
+  as their longest name in any of the languages (`Tr.every(text)`), measured over every
   category, so the width is the same in every category and every language.
 - Package descriptions in the Store, app and product names, and the two developer self-test plugins stay in English.
 

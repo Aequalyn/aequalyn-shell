@@ -23,8 +23,9 @@
   `Tr.maybe(expr)` around existing bindings.
 - Add the row (English + ro/nl/fr/es, tab-separated, same `%1`s) to
   `common/i18n/tables/*.tsv`, then run `python3 common/i18n/build.py`
-  (regenerates `ro/nl/fr/es.js` in `common/`). Check layout in French
-  (longest). Dates: `Tr.date(...)`, not `Qt.formatDateTime`.
+  (regenerates the catalogs in `common/`). Every later language has its own
+  `tables/<lang>/*.tsv` (English and that language): add the row there too.
+  Check layout in French, German and Finnish (longest). Dates: `Tr.date(...)`, not `Qt.formatDateTime`.
 - Single-line labels: `elide` + `fontSizeMode: Text.HorizontalFit` +
   `minimumPixelSize` 80%. Long titles wrap to two lines. Never a label in a
   `Row` without a width.

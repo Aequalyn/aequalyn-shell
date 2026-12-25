@@ -1,0 +1,60 @@
+1 day	1 dzień
+1 week	1 tydzień
+30 days	30 dni
+3 hours	3 godziny
+battery %1%	bateria %1%
+Empty %1	Puste: %1
+Not playing	Nic nie gra
+0 is square, 20 is very round.	0 to kwadrat, 20 bardzo okrągłe.
+1 is normal, 1.25 is a quarter bigger.	1 to normalnie, 1.25 o ćwierć większe.
+100 is solid.	100 to pełne krycie.
+100 is hairline thin, 900 is black. Fonts without that weight use the nearest one.	100 to bardzo cienkie, 900 najgrubsze. Czcionki bez tej grubości używają najbliższej.
+60 is smoother, 30 is lighter. Nothing is drawn while the pointer rests.	60 jest płynniejsze, 30 lżejsze. Nic nie jest rysowane, gdy wskaźnik stoi.
+Follow theme matches your theme live. Theme palette gives every tab its own color from the theme. Window borders takes the colors of your window border, gradient and all. Custom lets you choose the background, text and accent. Monochrome removes every hue.	„Jak motyw” podąża na żywo za motywem. „Paleta motywu” daje każdej karcie własny kolor z motywu. „Ramki okien” bierze kolory ramki okna razem z gradientem. „Własne” pozwala wybrać tło, tekst i akcent. „Monochromatyczne” usuwa wszelką barwę.
+Which way the shapes that point go (Slanted, Arrows, Leaf, Stepped, Tab, Drop, Sail, Bullet, Folded corner and Corbel), and which way Split, Halftone and Comet lean.	W którą stronę wskazują kształty kierunkowe (Ukośny, Strzałki, Liść, Schodkowy, Karta, Kropla, Żagiel, Pocisk, Zagięty róg i Wspornik) i w którą pochylają się Podzielony, Raster i Kometa.
+Files, terminals, editors, notes, Discord and more match your desktop. Off leaves them as they come.	Pliki, terminale, edytory, notatki, Discord i inne pasują do pulpitu. Wył. zostawia je bez zmian.
+Which apps	Które aplikacje
+Changes while it is open.	Zmienia się, gdy jest otwarta.
+Once, in Telegram: Chat Settings, Choose from file, and pick ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. After that it follows each time it opens.	Raz, w Telegramie: Ustawienia czatów, Wybierz z pliku i wskaż ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. Potem podąża przy każdym otwarciu.
+Changes the next time it opens.	Zmieni się przy następnym otwarciu.
+Open apps again so they change too	Otwórz aplikacje ponownie, by też się zmieniły
+Firefox, mail, viewers and others read their colours only as they start. They close and come back where they were, only when nothing open would be lost.	Firefox, poczta, przeglądarki plików i inne czytają kolory tylko przy starcie. Zamykają się i wracają tam, gdzie były, tylko gdy nic otwartego nie przepadnie.
+Firefox and its relatives take the whole theme. Chromium, Chrome, Brave and Edge take the bar's base colour from a managed policy, and each change of it asks for admin permission. Off removes both.	Firefox i jego krewni przejmują cały motyw. Chromium, Chrome, Brave i Edge biorą kolor bazowy paska z zarządzanej zasady, a każda jej zmiana wymaga uprawnień administratora. Wył. usuwa oba.
+VS Code and its relatives	VS Code i jego krewni
+Firefox and its relatives	Firefox i jego krewni
+KDE apps	Aplikacje KDE
+Generated GTK, editor and Discord colours from the palette. Off leaves those apps as they come.	Kolory GTK, edytorów i Discorda utworzone z palety. Wył. zostawia te aplikacje bez zmian.
+~/Downloads/Something.AppImage   (an .AppImage opened in your file manager lands here)	~/Downloads/Cokolwiek.AppImage   (plik .AppImage otwarty w menedżerze plików trafia tutaj)
+No community plugin from the Store yet. Add one with the form below.	Nie ma jeszcze wtyczki społeczności ze Sklepu. Dodaj ją formularzem poniżej.
+No community theme from the Store yet. Add one with the form below.	Nie ma jeszcze motywu społeczności ze Sklepu. Dodaj go formularzem poniżej.
+No community cursor from the Store yet. Add one with the form below.	Nie ma jeszcze kursora społeczności ze Sklepu. Dodaj go formularzem poniżej.
+No community wallpaper pack from the Store yet. Add one with the form below.	Nie ma jeszcze zestawu tapet społeczności ze Sklepu. Dodaj go formularzem poniżej.
+No community look from the Store yet. Add one with the form below.	Nie ma jeszcze wyglądu społeczności ze Sklepu. Dodaj go formularzem poniżej.
+Calm	Spokojne
+Crafted	Rzemieślnicze
+A shape for every widget	Kształt dla każdego widżetu
+A layered band with dividers between groups	Warstwowy pas z separatorami między grupami
+A floating pill, a hand's width off the edge	Unosząca się pigułka, na dłoń od krawędzi
+A pill that is only as long as its widgets	Pigułka tak długa, jak jej widżety
+A wide middle island, matching sides	Szeroka środkowa wyspa, pasujące boki
+A wave running along the band	Fala biegnąca wzdłuż pasa
+A night sky with a few stars	Nocne niebo z kilkoma gwiazdami
+A map's height lines	Poziomice z mapy
+A plain band with a soft shadow	Prosty pas z miękkim cieniem
+A rounded pill held off the edge	Zaokrąglona pigułka odsunięta od krawędzi
+A little capsule for each widget	Mała kapsułka dla każdego widżetu
+A bare shape and one bright line	Goły kształt i jedna jasna linia
+A square rail with a single line	Kanciasta szyna z jedną linią
+A lit tube with an accent glow	Świecąca rurka z poświatą akcentu
+A folded band with room to breathe	Złożony pas z miejscem na oddech
+A soft underglow, nothing else	Miękka poświata od dołu, nic więcej
+A quiet band, gently tinted	Spokojny pas, delikatnie zabarwiony
+A shelf for your apps	Półka na aplikacje
+A keyboard row	Rząd klawiszy
+A wave along the windows' side	Fala od strony okien
+A gilded frame	Złocona rama
+A lit tube	Świecąca rurka
+A folded band	Złożony pas
+A framed plaque	Tabliczka w ramie
+A crowned facade	Fasada z koroną
+WORKSPACE	OBSZAR ROBOCZY

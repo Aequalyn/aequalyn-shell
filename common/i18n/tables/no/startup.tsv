@@ -1,0 +1,33 @@
+By its own service, %1	Av sin egen tjeneste, %1
+By its own start-up entry, %1	Av sin egen oppstartsoppføring, %1
+By a line in your file %1	Av en linje i filen din %1
+not in this session	ikke i denne økten
+Starting by themselves	Starter av seg selv
+Apps that asked to start at login, and services you turned on. Off keeps the app: it only stops opening by itself, from the next login.	Apper som ba om å starte ved innlogging, og tjenester du har slått på. Av beholder appen: den slutter bare å åpne seg selv, fra neste innlogging.
+Nothing else starts by itself.	Ingenting annet starter av seg selv.
+It opens where it likes. In your list, you pick its workspace and screen.	Den åpnes der den vil. I listen din velger du arbeidsområde og skjerm.
+Move it to my list	Flytt til listen min
+No apps in your list yet.	Ingen apper i listen din ennå.
+Start-up	Oppstart
+Apps that open by themselves when you log in, each on the workspace and screen you pick.	Apper som åpnes av seg selv når du logger inn, hver på arbeidsområdet og skjermen du velger.
+%1 (not plugged in)	%1 (ikke tilkoblet)
+Workspace %1 on the main screen, until %2 is plugged in	Arbeidsområde %1 på hovedskjermen til %2 kobles til
+Workspace %1 on %2	Arbeidsområde %1 på %2
+Workspace %1 on the main screen	Arbeidsområde %1 på hovedskjermen
+Which list	Hvilken liste
+Each session can have its own apps, or open the same ones as another.	Hver økt kan ha egne apper eller åpne de samme som en annen.
+Its own list	Egen liste
+Same as %1	Samme som %1
+What you change here changes for %1 too.	Det du endrer her, endres også for %1.
+Click an app to pick its workspace and screen.	Klikk på en app for å velge arbeidsområde og skjerm.
+Workspace	Arbeidsområde
+Search your apps	Søk i appene dine
+Where an app opens when its own screen is not plugged in, on the same workspace. Automatic is the laptop's own screen, or the one at the top left.	Hvor en app åpnes når skjermen dens ikke er tilkoblet, på samme arbeidsområde. Automatisk er den bærbares egen skjerm eller den øverst til venstre.
+Now: %1	Nå: %1
+Opens the apps now, as the next login will. One that is open already may open again.	Åpner appene nå, slik neste innlogging gjør. En som allerede er åpen, kan åpnes igjen.
+Open them now	Åpne dem nå
+Apps that open at login	Apper som åpnes ved innlogging
+Add a start-up app	Legg til en oppstartsapp
+App on a workspace	App på et arbeidsområde
+App on a screen	App på en skjerm
+Same apps in every session	De samme appene i alle økter

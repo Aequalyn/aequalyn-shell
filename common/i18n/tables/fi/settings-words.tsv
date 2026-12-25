@@ -1,0 +1,60 @@
+1 day	1 päivä
+1 week	1 viikko
+30 days	30 päivää
+3 hours	3 tuntia
+battery %1%	akku %1%
+Empty %1	Tyhjä %1
+Not playing	Ei toistoa
+0 is square, 20 is very round.	0 on kulmikas, 20 hyvin pyöreä.
+1 is normal, 1.25 is a quarter bigger.	1 on normaali, 1.25 neljänneksen suurempi.
+100 is solid.	100 on täysin peittävä.
+100 is hairline thin, 900 is black. Fonts without that weight use the nearest one.	100 on hiuksenohut, 900 erittäin lihava. Fontit, joilla ei ole tätä vahvuutta, käyttävät lähintä.
+60 is smoother, 30 is lighter. Nothing is drawn while the pointer rests.	60 on sulavampi, 30 kevyempi. Mitään ei piirretä, kun osoitin on paikallaan.
+Follow theme matches your theme live. Theme palette gives every tab its own color from the theme. Window borders takes the colors of your window border, gradient and all. Custom lets you choose the background, text and accent. Monochrome removes every hue.	Seuraa teemaa mukautuu teemaasi heti. Teeman paletti antaa jokaiselle välilehdelle oman värin teemasta. Ikkunoiden reunat ottaa värit ikkunasi reunasta liukuväreineen. Omassa valitset taustan, tekstin ja korostuksen. Yksivärinen poistaa kaikki sävyt.
+Which way the shapes that point go (Slanted, Arrows, Leaf, Stepped, Tab, Drop, Sail, Bullet, Folded corner and Corbel), and which way Split, Halftone and Comet lean.	Mihin suuntaan osoittavat muodot (Vino, Nuolet, Lehti, Porrastettu, Välilehti, Pisara, Purje, Luoti, Taitettu kulma ja Konsoli) kääntyvät ja mihin Jaettu, Rasteri ja Komeetta kallistuvat.
+Files, terminals, editors, notes, Discord and more match your desktop. Off leaves them as they come.	Tiedostot, päätteet, muokkaimet, muistiinpanot, Discord ja muut sopivat työpöytääsi. Pois jättää ne ennalleen.
+Which apps	Mitkä sovellukset
+Changes while it is open.	Muuttuu sovelluksen ollessa auki.
+Once, in Telegram: Chat Settings, Choose from file, and pick ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. After that it follows each time it opens.	Kerran Telegramissa: Keskusteluasetukset, Valitse tiedostosta, ja valitse ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. Sen jälkeen se seuraa joka avauksella.
+Changes the next time it opens.	Muuttuu, kun sovellus avataan seuraavan kerran.
+Open apps again so they change too	Avaa sovellukset uudelleen, jotta nekin muuttuvat
+Firefox, mail, viewers and others read their colours only as they start. They close and come back where they were, only when nothing open would be lost.	Firefox, sähköposti, katselimet ja muut lukevat värinsä vain käynnistyessään. Ne sulkeutuvat ja palaavat paikoilleen vain, kun mitään avointa ei menetetä.
+Firefox and its relatives take the whole theme. Chromium, Chrome, Brave and Edge take the bar's base colour from a managed policy, and each change of it asks for admin permission. Off removes both.	Firefox ja sen sukulaiset käyttävät koko teemaa. Chromium, Chrome, Brave ja Edge ottavat palkin perusvärin hallitusta käytännöstä, ja jokainen muutos siihen pyytää ylläpitäjän luvan. Pois poistaa molemmat.
+VS Code and its relatives	VS Code ja sen sukulaiset
+Firefox and its relatives	Firefox ja sen sukulaiset
+KDE apps	KDE-sovellukset
+Generated GTK, editor and Discord colours from the palette. Off leaves those apps as they come.	Paletista luodut GTK:n, muokkainten ja Discordin värit. Pois jättää nämä sovellukset ennalleen.
+~/Downloads/Something.AppImage   (an .AppImage opened in your file manager lands here)	~/Downloads/Jokin.AppImage   (tiedostonhallinnassa avattu .AppImage päätyy tänne)
+No community plugin from the Store yet. Add one with the form below.	Ei vielä yhteisön liitännäisiä Kaupasta. Lisää sellainen alla olevalla lomakkeella.
+No community theme from the Store yet. Add one with the form below.	Ei vielä yhteisön teemoja Kaupasta. Lisää sellainen alla olevalla lomakkeella.
+No community cursor from the Store yet. Add one with the form below.	Ei vielä yhteisön osoittimia Kaupasta. Lisää sellainen alla olevalla lomakkeella.
+No community wallpaper pack from the Store yet. Add one with the form below.	Ei vielä yhteisön taustakuvapaketteja Kaupasta. Lisää sellainen alla olevalla lomakkeella.
+No community look from the Store yet. Add one with the form below.	Ei vielä yhteisön ulkoasuja Kaupasta. Lisää sellainen alla olevalla lomakkeella.
+Calm	Rauhallinen
+Crafted	Käsintehty
+A shape for every widget	Muoto jokaiselle pienoisohjelmalle
+A layered band with dividers between groups	Kerroksellinen nauha, jossa on jakajat ryhmien välissä
+A floating pill, a hand's width off the edge	Kelluva pilleri kämmenen leveyden päässä reunasta
+A pill that is only as long as its widgets	Pilleri, joka on vain pienoisohjelmiensa pituinen
+A wide middle island, matching sides	Leveä keskisaari ja yhteensopivat sivut
+A wave running along the band	Aalto nauhaa pitkin
+A night sky with a few stars	Yötaivas ja muutama tähti
+A map's height lines	Kartan korkeuskäyrät
+A plain band with a soft shadow	Yksinkertainen nauha pehmeällä varjolla
+A rounded pill held off the edge	Pyöristetty pilleri irti reunasta
+A little capsule for each widget	Pieni kapseli jokaiselle pienoisohjelmalle
+A bare shape and one bright line	Paljas muoto ja yksi kirkas viiva
+A square rail with a single line	Kulmikas kisko yhdellä viivalla
+A lit tube with an accent glow	Valaistu putki korostusvärin hehkulla
+A folded band with room to breathe	Taitettu nauha, jossa on ilmaa
+A soft underglow, nothing else	Pehmeä hehku alhaalta, ei muuta
+A quiet band, gently tinted	Hillitty, kevyesti sävytetty nauha
+A shelf for your apps	Hylly sovelluksillesi
+A keyboard row	Näppäinrivi
+A wave along the windows' side	Aalto ikkunoiden puolella
+A gilded frame	Kullattu kehys
+A lit tube	Valaistu putki
+A folded band	Taitettu nauha
+A framed plaque	Kehystetty laatta
+A crowned facade	Kruunattu julkisivu
+WORKSPACE	TYÖTILA

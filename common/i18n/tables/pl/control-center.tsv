@@ -1,0 +1,55 @@
+Control Center	Centrum sterowania
+Search every setting, like “dark”, “bigger bar” or “headphones”	Szukaj we wszystkich ustawieniach, np. „ciemny”, „większy pasek” lub „słuchawki”
+%1 page	%1 strona
+%1 pages	Strony: %1
+↑ ↓  move     ⏎  change or open     ← →  adjust     tab  category     esc  clear	↑ ↓  ruch     ⏎  zmień lub otwórz     ← →  dostosuj     tab  kategoria     esc  wyczyść
+↑ ↓  move     ← →  rail / list     pg up pg dn  categories     ctrl k  search     esc  close	↑ ↓  ruch     ← →  ikony / lista     pg up pg dn  kategorie     ctrl k  szukaj     esc  zamknij
+Changes are saved as you make them	Zmiany są zapisywane na bieżąco
+%1 setting	%1 ustawienie
+%1 settings	Ustawienia: %1
+Nothing matches “%1”. Try other words, like “dark”, “bigger” or “headphones”.	Nic nie pasuje do „%1”. Spróbuj innych słów, np. „ciemny”, „większy” lub „słuchawki”.
+Open  ›	Otwórz  ›
+On	Wł.
+Off	Wył.
+Look	Wygląd
+Desktop	Pulpit
+Windows	Okna
+Devices	Urządzenia
+System	System
+Home	Start
+About	O systemie
+Arranging windows	Układanie okien
+Backup	Kopia zapasowa
+Bar	Pasek
+Clipboard	Schowek
+Clock	Zegar
+Context menu	Menu kontekstowe
+Cursor	Kursor
+Keyboard and mouse	Klawiatura i mysz
+Keyboard shortcuts	Skróty klawiszowe
+Language	Język
+Lock and sleep	Blokada i uśpienie
+Login screen	Ekran logowania
+Media	Multimedia
+Screens	Ekrany
+Screensaver	Wygaszacz ekranu
+Showcase	Showcase
+Sound	Dźwięk
+Text	Tekst
+Theme	Motyw
+Theme picker	Wybór motywu
+Updates	Aktualizacje
+Wallpaper	Tapeta
+Wi-Fi	Wi-Fi
+Window decorations	Dekoracje okien
+Window look	Wygląd okien
+Window switcher	Przełącznik okien
+The language of the desktop: its bar, panels, menus and this Control Center.	Język pulpitu: pasek, panele, menu i to Centrum sterowania.
+Desktop language	Język pulpitu
+Auto speaks the system's language, the one picked when installing, or English when it is none of these.	Auto używa języka systemu, wybranego przy instalacji, albo angielskiego, gdy nie jest żadnym z tych.
+Auto	Auto
+The system's language is %1, so Auto speaks %2.	Język systemu to %1, więc Auto używa: %2.
+Apps (the browser, Files, the terminal) speak the system's language. A text with no translation yet shows in English.	Aplikacje (przeglądarka, Pliki, terminal) używają języka systemu. Tekst jeszcze bez tłumaczenia pojawia się po angielsku.
+Bluetooth	Bluetooth
+Dock	Dock
+Fastfetch	Fastfetch

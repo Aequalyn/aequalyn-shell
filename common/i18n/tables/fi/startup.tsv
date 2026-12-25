@@ -1,0 +1,33 @@
+By its own service, %1	Oman palvelunsa kautta, %1
+By its own start-up entry, %1	Oman käynnistysmerkintänsä kautta, %1
+By a line in your file %1	Tiedostosi %1 rivin kautta
+not in this session	ei tässä istunnossa
+Starting by themselves	Käynnistyvät itsestään
+Apps that asked to start at login, and services you turned on. Off keeps the app: it only stops opening by itself, from the next login.	Sovellukset, jotka pyysivät käynnistyä kirjauduttaessa, ja käyttöön ottamasi palvelut. Pois säilyttää sovelluksen: se vain lakkaa avautumasta itsestään seuraavasta kirjautumisesta alkaen.
+Nothing else starts by itself.	Mikään muu ei käynnisty itsestään.
+It opens where it likes. In your list, you pick its workspace and screen.	Se avautuu minne haluaa. Omassa luettelossasi valitset työtilan ja näytön.
+Move it to my list	Siirrä luettelooni
+No apps in your list yet.	Luettelossasi ei ole vielä sovelluksia.
+Start-up	Käynnistys
+Apps that open by themselves when you log in, each on the workspace and screen you pick.	Sovellukset, jotka avautuvat itsestään kirjautuessasi, kukin valitsemassasi työtilassa ja näytöllä.
+%1 (not plugged in)	%1 (ei kytketty)
+Workspace %1 on the main screen, until %2 is plugged in	Työtila %1 päänäytöllä, kunnes %2 kytketään
+Workspace %1 on %2	Työtila %1 näytöllä %2
+Workspace %1 on the main screen	Työtila %1 päänäytöllä
+Which list	Mikä luettelo
+Each session can have its own apps, or open the same ones as another.	Jokaisella istunnolla voi olla omat sovelluksensa tai samat kuin toisella.
+Its own list	Oma luettelo
+Same as %1	Sama kuin %1
+What you change here changes for %1 too.	Tässä tekemäsi muutokset koskevat myös istuntoa %1.
+Click an app to pick its workspace and screen.	Valitse sovelluksen työtila ja näyttö napsauttamalla sitä.
+Workspace	Työtila
+Search your apps	Hae sovelluksistasi
+Where an app opens when its own screen is not plugged in, on the same workspace. Automatic is the laptop's own screen, or the one at the top left.	Missä sovellus avautuu, kun sen näyttöä ei ole kytketty, samassa työtilassa. Automaattinen on kannettavan oma näyttö tai vasemman yläkulman näyttö.
+Now: %1	Nyt: %1
+Opens the apps now, as the next login will. One that is open already may open again.	Avaa sovellukset nyt samoin kuin seuraava kirjautuminen. Jo avoinna oleva voi avautua uudelleen.
+Open them now	Avaa ne nyt
+Apps that open at login	Kirjauduttaessa avautuvat sovellukset
+Add a start-up app	Lisää käynnistyssovellus
+App on a workspace	Sovellus työtilassa
+App on a screen	Sovellus näytöllä
+Same apps in every session	Samat sovellukset kaikissa istunnoissa

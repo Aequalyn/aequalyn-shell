@@ -1,0 +1,55 @@
+Control Center	Kontrolcenter
+Search every setting, like “dark”, “bigger bar” or “headphones”	Søg i alle indstillinger, som »mørk«, »større bjælke« eller »hovedtelefoner«
+%1 page	%1 side
+%1 pages	%1 sider
+↑ ↓  move     ⏎  change or open     ← →  adjust     tab  category     esc  clear	↑ ↓  flyt     ⏎  skift eller åbn     ← →  justér     tab  kategori     esc  ryd
+↑ ↓  move     ← →  rail / list     pg up pg dn  categories     ctrl k  search     esc  close	↑ ↓  flyt     ← →  ikoner / liste     pg up pg dn  kategorier     ctrl k  søg     esc  luk
+Changes are saved as you make them	Ændringer gemmes, mens du laver dem
+%1 setting	%1 indstilling
+%1 settings	%1 indstillinger
+Nothing matches “%1”. Try other words, like “dark”, “bigger” or “headphones”.	Intet passer til »%1«. Prøv andre ord, som »mørk«, »større« eller »hovedtelefoner«.
+Open  ›	Åbn  ›
+On	Til
+Off	Fra
+Look	Udseende
+Desktop	Skrivebord
+Windows	Vinduer
+Devices	Enheder
+System	System
+Home	Hjem
+About	Om
+Arranging windows	Arrangér vinduer
+Backup	Sikkerhedskopi
+Bar	Bjælke
+Clipboard	Udklipsholder
+Clock	Ur
+Context menu	Kontekstmenu
+Cursor	Markør
+Keyboard and mouse	Tastatur og mus
+Keyboard shortcuts	Tastaturgenveje
+Language	Sprog
+Lock and sleep	Lås og dvale
+Login screen	Loginskærm
+Media	Medier
+Screens	Skærme
+Screensaver	Pauseskærm
+Showcase	Showcase
+Sound	Lyd
+Text	Tekst
+Theme	Tema
+Theme picker	Temavælger
+Updates	Opdateringer
+Wallpaper	Baggrundsbillede
+Wi-Fi	Wi-Fi
+Window decorations	Vinduesdekorationer
+Window look	Vinduernes udseende
+Window switcher	Vinduesskifter
+The language of the desktop: its bar, panels, menus and this Control Center.	Skrivebordets sprog: bjælken, panelerne, menuerne og dette kontrolcenter.
+Desktop language	Skrivebordets sprog
+Auto speaks the system's language, the one picked when installing, or English when it is none of these.	Auto bruger systemets sprog, det der blev valgt ved installationen, eller engelsk, når det ikke er et af disse.
+Auto	Auto
+The system's language is %1, so Auto speaks %2.	Systemets sprog er %1, så Auto bruger %2.
+Apps (the browser, Files, the terminal) speak the system's language. A text with no translation yet shows in English.	Apps (browseren, Filer, terminalen) bruger systemets sprog. En tekst uden oversættelse vises på engelsk.
+Bluetooth	Bluetooth
+Dock	Dock
+Fastfetch	Fastfetch

@@ -1,0 +1,33 @@
+By its own service, %1	Durch seinen eigenen Dienst, %1
+By its own start-up entry, %1	Durch seinen eigenen Autostart-Eintrag, %1
+By a line in your file %1	Durch eine Zeile in deiner Datei %1
+not in this session	nicht in dieser Sitzung
+Starting by themselves	Starten von selbst
+Apps that asked to start at login, and services you turned on. Off keeps the app: it only stops opening by itself, from the next login.	Apps, die bei der Anmeldung starten wollen, und Dienste, die du eingeschaltet hast. Aus behält die App: Sie öffnet sich nur ab der nächsten Anmeldung nicht mehr von selbst.
+Nothing else starts by itself.	Sonst startet nichts von selbst.
+It opens where it likes. In your list, you pick its workspace and screen.	Sie öffnet sich, wo sie will. In deiner Liste wählst du Arbeitsbereich und Bildschirm.
+Move it to my list	In meine Liste verschieben
+No apps in your list yet.	Noch keine Apps in deiner Liste.
+Start-up	Autostart
+Apps that open by themselves when you log in, each on the workspace and screen you pick.	Apps, die sich beim Anmelden von selbst öffnen, jede auf dem Arbeitsbereich und Bildschirm deiner Wahl.
+%1 (not plugged in)	%1 (nicht angeschlossen)
+Workspace %1 on the main screen, until %2 is plugged in	Arbeitsbereich %1 auf dem Hauptbildschirm, bis %2 angeschlossen ist
+Workspace %1 on %2	Arbeitsbereich %1 auf %2
+Workspace %1 on the main screen	Arbeitsbereich %1 auf dem Hauptbildschirm
+Which list	Welche Liste
+Each session can have its own apps, or open the same ones as another.	Jede Sitzung kann eigene Apps haben oder dieselben wie eine andere öffnen.
+Its own list	Eigene Liste
+Same as %1	Wie %1
+What you change here changes for %1 too.	Was du hier änderst, ändert sich auch für %1.
+Click an app to pick its workspace and screen.	Klicke auf eine App, um Arbeitsbereich und Bildschirm zu wählen.
+Workspace	Arbeitsbereich
+Search your apps	Deine Apps durchsuchen
+Where an app opens when its own screen is not plugged in, on the same workspace. Automatic is the laptop's own screen, or the one at the top left.	Wo sich eine App öffnet, wenn ihr Bildschirm nicht angeschlossen ist, auf demselben Arbeitsbereich. Automatisch ist der Laptop-Bildschirm oder der oben links.
+Now: %1	Jetzt: %1
+Opens the apps now, as the next login will. One that is open already may open again.	Öffnet die Apps jetzt so wie bei der nächsten Anmeldung. Eine schon offene öffnet sich vielleicht noch einmal.
+Open them now	Jetzt öffnen
+Apps that open at login	Apps, die sich beim Anmelden öffnen
+Add a start-up app	Autostart-App hinzufügen
+App on a workspace	App auf einem Arbeitsbereich
+App on a screen	App auf einem Bildschirm
+Same apps in every session	Dieselben Apps in jeder Sitzung

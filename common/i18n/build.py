@@ -3,8 +3,8 @@
 
 tables/*.tsv holds one text a row, separated by tabs: English, then Romanian, Dutch, French
 and Spanish. Every later language has a folder of its own, tables/<lang>/*.tsv, with English
-and that language; it is offered once its folder is there. A line starting with # is a
-comment. \\n in a cell is a new line, \\t a tab. English stays the key, so a text is translated
+and that language; it is offered once nine texts in ten are translated, so nobody gets a
+desktop that is half English. A line starting with # is a comment. \\n in a cell is a new line, \\t a tab. English stays the key, so a text is translated
 wherever the desktop shows it. Checks: the right number of cells, no English twice, the same
 %1, %2 ... in every language, and no later language with an English text the first tables do
 not have. Says what a later language still lacks: those texts show in English.
@@ -49,7 +49,7 @@ def main():
 
     for table in sorted((HERE / "tables").glob("*.tsv")):
         read(table, FIRST)
-    texts = cats[FIRST[0]]
+    texts, waiting = cats[FIRST[0]], []
     for lang in NAMES:
         folder = HERE / "tables" / lang
         if lang in FIRST or not folder.is_dir():
@@ -60,11 +60,16 @@ def main():
         bad += ["%s: %r is no text of tables/*.tsv" % (lang, en) for en in cats[lang] if en not in texts]
         missing = len(texts) - len([en for en in texts if en in cats[lang]])
         if missing:
-            print("%s: %d texts not translated yet, shown in English" % (lang, missing))
+            few = missing > len(texts) // 10
+            print("%s: %d texts not translated yet, %s" % (lang, missing, "not offered until most are" if few else "shown in English"))
+            if few:
+                waiting.append(lang)
     if bad:
         print("\n".join(bad), file=sys.stderr)
         sys.exit(1)
-    langs = [c for c in NAMES if c in cats]
+    langs = [c for c in NAMES if c in cats and c not in waiting]
+    for lang in waiting:            # one that was offered before and lost its texts
+        (HERE / (lang + ".js")).unlink(missing_ok=True)
     for lang in langs:
         (HERE / (lang + ".js")).write_text(
             GENERATED + "var strings = " + json.dumps(cats[lang], ensure_ascii=False, indent=0, sort_keys=True) + ";\n",

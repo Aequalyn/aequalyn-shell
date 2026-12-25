@@ -1,0 +1,60 @@
+1 day	1 dia
+1 week	1 semana
+30 days	30 dias
+3 hours	3 horas
+battery %1%	bateria %1%
+Empty %1	%1 vazio
+Not playing	Nada a tocar
+0 is square, 20 is very round.	0 é quadrado, 20 é muito redondo.
+1 is normal, 1.25 is a quarter bigger.	1 é normal, 1.25 é um quarto maior.
+100 is solid.	100 é opaco.
+100 is hairline thin, 900 is black. Fonts without that weight use the nearest one.	100 é finíssimo, 900 é negro. As letras sem esse peso usam o mais próximo.
+60 is smoother, 30 is lighter. Nothing is drawn while the pointer rests.	60 é mais fluido, 30 é mais leve. Nada é desenhado enquanto o ponteiro está parado.
+Follow theme matches your theme live. Theme palette gives every tab its own color from the theme. Window borders takes the colors of your window border, gradient and all. Custom lets you choose the background, text and accent. Monochrome removes every hue.	Seguir o tema acompanha o teu tema em direto. Paleta do tema dá a cada separador uma cor própria do tema. Molduras das janelas usa as cores da moldura das tuas janelas, com gradiente e tudo. Personalizado deixa-te escolher o fundo, o texto e o destaque. Monocromático tira toda a cor.
+Which way the shapes that point go (Slanted, Arrows, Leaf, Stepped, Tab, Drop, Sail, Bullet, Folded corner and Corbel), and which way Split, Halftone and Comet lean.	Para que lado apontam as formas com direção (Inclinado, Setas, Folha, Degraus, Separador, Gota, Vela, Projétil, Canto dobrado e Mísula) e para que lado pendem Dividido, Meio-tom e Cometa.
+Files, terminals, editors, notes, Discord and more match your desktop. Off leaves them as they come.	Ficheiros, terminais, editores, notas, Discord e outros combinam com o teu ambiente de trabalho. Desligado deixa-os como vêm.
+Which apps	Que aplicações
+Changes while it is open.	Muda enquanto está aberta.
+Once, in Telegram: Chat Settings, Choose from file, and pick ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. After that it follows each time it opens.	Uma vez, no Telegram: Definições de conversas, Escolher de ficheiro, e escolhe ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. Depois acompanha sempre que abre.
+Changes the next time it opens.	Muda da próxima vez que abrir.
+Open apps again so they change too	Reabrir as aplicações para que também mudem
+Firefox, mail, viewers and others read their colours only as they start. They close and come back where they were, only when nothing open would be lost.	O Firefox, o correio, os visualizadores e outros só leem as cores ao arrancar. Fecham e voltam onde estavam, só quando nada do que está aberto se perderia.
+Firefox and its relatives take the whole theme. Chromium, Chrome, Brave and Edge take the bar's base colour from a managed policy, and each change of it asks for admin permission. Off removes both.	O Firefox e os seus parentes usam o tema inteiro. Chromium, Chrome, Brave e Edge usam a cor base da barra através de uma política gerida, e cada mudança pede permissão de administrador. Desligado remove ambas.
+VS Code and its relatives	VS Code e os seus parentes
+Firefox and its relatives	Firefox e os seus parentes
+KDE apps	Aplicações KDE
+Generated GTK, editor and Discord colours from the palette. Off leaves those apps as they come.	Cores para GTK, editores e Discord geradas da paleta. Desligado deixa essas aplicações como vêm.
+~/Downloads/Something.AppImage   (an .AppImage opened in your file manager lands here)	~/Downloads/Qualquer.AppImage   (uma .AppImage aberta no gestor de ficheiros vem parar aqui)
+No community plugin from the Store yet. Add one with the form below.	Ainda não há nenhum plugin da comunidade da Loja. Adiciona um com o formulário abaixo.
+No community theme from the Store yet. Add one with the form below.	Ainda não há nenhum tema da comunidade da Loja. Adiciona um com o formulário abaixo.
+No community cursor from the Store yet. Add one with the form below.	Ainda não há nenhum cursor da comunidade da Loja. Adiciona um com o formulário abaixo.
+No community wallpaper pack from the Store yet. Add one with the form below.	Ainda não há nenhum pacote de fundos da comunidade da Loja. Adiciona um com o formulário abaixo.
+No community look from the Store yet. Add one with the form below.	Ainda não há nenhum visual da comunidade da Loja. Adiciona um com o formulário abaixo.
+Calm	Calmo
+Crafted	Artesanal
+A shape for every widget	Uma forma para cada widget
+A layered band with dividers between groups	Uma faixa em camadas com divisórias entre grupos
+A floating pill, a hand's width off the edge	Uma pílula flutuante, a um palmo da margem
+A pill that is only as long as its widgets	Uma pílula com o comprimento exato dos seus widgets
+A wide middle island, matching sides	Uma ilha larga ao centro, lados a condizer
+A wave running along the band	Uma onda a correr pela faixa
+A night sky with a few stars	Um céu noturno com algumas estrelas
+A map's height lines	As curvas de nível de um mapa
+A plain band with a soft shadow	Uma faixa simples com uma sombra suave
+A rounded pill held off the edge	Uma pílula arredondada afastada da margem
+A little capsule for each widget	Uma pequena cápsula para cada widget
+A bare shape and one bright line	Uma forma simples e uma linha viva
+A square rail with a single line	Uma calha quadrada com uma só linha
+A lit tube with an accent glow	Um tubo aceso com brilho de destaque
+A folded band with room to breathe	Uma faixa dobrada com espaço para respirar
+A soft underglow, nothing else	Um brilho suave por baixo, mais nada
+A quiet band, gently tinted	Uma faixa discreta, levemente tingida
+A shelf for your apps	Uma prateleira para as tuas aplicações
+A keyboard row	Uma fila de teclas
+A wave along the windows' side	Uma onda do lado das janelas
+A gilded frame	Uma moldura dourada
+A lit tube	Um tubo aceso
+A folded band	Uma faixa dobrada
+A framed plaque	Uma placa emoldurada
+A crowned facade	Uma fachada coroada
+WORKSPACE	ÁREA DE TRABALHO

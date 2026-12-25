@@ -1,0 +1,60 @@
+1 day	1 dag
+1 week	1 uge
+30 days	30 dage
+3 hours	3 timer
+battery %1%	batteri %1%
+Empty %1	Tom %1
+Not playing	Afspiller ikke
+0 is square, 20 is very round.	0 er firkantet, 20 er meget rundt.
+1 is normal, 1.25 is a quarter bigger.	1 er normalt, 1.25 er en fjerdedel større.
+100 is solid.	100 er helt dækkende.
+100 is hairline thin, 900 is black. Fonts without that weight use the nearest one.	100 er hårtynd, 900 er ekstra fed. Skrifter uden den vægt bruger den nærmeste.
+60 is smoother, 30 is lighter. Nothing is drawn while the pointer rests.	60 er mere flydende, 30 er lettere. Intet tegnes, mens markøren hviler.
+Follow theme matches your theme live. Theme palette gives every tab its own color from the theme. Window borders takes the colors of your window border, gradient and all. Custom lets you choose the background, text and accent. Monochrome removes every hue.	Følg temaet følger dit tema live. Temapalet giver hver fane sin egen farve fra temaet. Vindueskanter tager farverne fra din vindueskant, forløb og det hele. Brugerdefineret lader dig vælge baggrund, tekst og accent. Monokrom fjerner al farve.
+Which way the shapes that point go (Slanted, Arrows, Leaf, Stepped, Tab, Drop, Sail, Bullet, Folded corner and Corbel), and which way Split, Halftone and Comet lean.	Hvilken vej retningsformerne peger (Skrå, Pile, Blad, Trappet, Fane, Dråbe, Sejl, Projektil, Foldet hjørne og Konsol), og hvilken vej Delt, Raster og Komet hælder.
+Files, terminals, editors, notes, Discord and more match your desktop. Off leaves them as they come.	Filer, terminaler, editorer, noter, Discord og mere matcher dit skrivebord. Fra lader dem være, som de er.
+Which apps	Hvilke apps
+Changes while it is open.	Ændres, mens den er åben.
+Once, in Telegram: Chat Settings, Choose from file, and pick ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. After that it follows each time it opens.	Én gang i Telegram: Chatindstillinger, Vælg fra fil, og vælg ~/.local/share/aequalyn/telegram/Aequalyn.tdesktop-theme. Derefter følger det med, hver gang det åbnes.
+Changes the next time it opens.	Ændres, næste gang den åbnes.
+Open apps again so they change too	Åbn apps igen, så de også ændres
+Firefox, mail, viewers and others read their colours only as they start. They close and come back where they were, only when nothing open would be lost.	Firefox, mail, fremvisere og andre læser kun deres farver ved start. De lukker og kommer tilbage, hvor de var, kun når intet åbent går tabt.
+Firefox and its relatives take the whole theme. Chromium, Chrome, Brave and Edge take the bar's base colour from a managed policy, and each change of it asks for admin permission. Off removes both.	Firefox og dens slægtninge tager hele temaet. Chromium, Chrome, Brave og Edge tager bjælkens grundfarve fra en administreret politik, og hver ændring af den beder om administratortilladelse. Fra fjerner begge.
+VS Code and its relatives	VS Code og dens slægtninge
+Firefox and its relatives	Firefox og dens slægtninge
+KDE apps	KDE-apps
+Generated GTK, editor and Discord colours from the palette. Off leaves those apps as they come.	Farver til GTK, editorer og Discord lavet ud fra paletten. Fra lader de apps være, som de er.
+~/Downloads/Something.AppImage   (an .AppImage opened in your file manager lands here)	~/Downloads/Noget.AppImage   (en .AppImage åbnet i filhåndteringen lander her)
+No community plugin from the Store yet. Add one with the form below.	Intet community-plugin fra butikken endnu. Tilføj et med formularen nedenfor.
+No community theme from the Store yet. Add one with the form below.	Intet community-tema fra butikken endnu. Tilføj et med formularen nedenfor.
+No community cursor from the Store yet. Add one with the form below.	Ingen community-markør fra butikken endnu. Tilføj en med formularen nedenfor.
+No community wallpaper pack from the Store yet. Add one with the form below.	Ingen baggrundspakke fra community i butikken endnu. Tilføj en med formularen nedenfor.
+No community look from the Store yet. Add one with the form below.	Intet community-look fra butikken endnu. Tilføj et med formularen nedenfor.
+Calm	Roligt
+Crafted	Håndlavet
+A shape for every widget	En form til hver widget
+A layered band with dividers between groups	Et lagdelt bånd med skillelinjer mellem grupperne
+A floating pill, a hand's width off the edge	En svævende pille, en håndsbred fra kanten
+A pill that is only as long as its widgets	En pille, der kun er så lang som sine widgets
+A wide middle island, matching sides	En bred ø i midten, matchende sider
+A wave running along the band	En bølge langs båndet
+A night sky with a few stars	En nattehimmel med et par stjerner
+A map's height lines	Højdekurverne på et kort
+A plain band with a soft shadow	Et enkelt bånd med blød skygge
+A rounded pill held off the edge	En afrundet pille holdt fri af kanten
+A little capsule for each widget	En lille kapsel til hver widget
+A bare shape and one bright line	En nøgen form og én lys linje
+A square rail with a single line	En firkantet skinne med en enkelt linje
+A lit tube with an accent glow	Et oplyst rør med accentglød
+A folded band with room to breathe	Et foldet bånd med luft omkring
+A soft underglow, nothing else	Et blødt skær nedefra, intet andet
+A quiet band, gently tinted	Et roligt bånd, let tonet
+A shelf for your apps	En hylde til dine apps
+A keyboard row	En tastaturrække
+A wave along the windows' side	En bølge langs vinduernes side
+A gilded frame	En forgyldt ramme
+A lit tube	Et oplyst rør
+A folded band	Et foldet bånd
+A framed plaque	En indrammet plakette
+A crowned facade	En kronet facade
+WORKSPACE	ARBEJDSOMRÅDE

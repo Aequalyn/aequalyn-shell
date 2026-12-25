@@ -1,0 +1,10 @@
+stable	vakaa
+Stable	Vakaa
+Edge (every change)	Edge (jokainen muutos)
+Channel	Kanava
+Stable gets the newest published version, now %1; edge gets every change as soon as it is pushed.	Vakaa saa uusimman julkaistun version, nyt %1; edge saa jokaisen muutoksen heti.
+Stable gets the newest published version (until the first one, the same as edge); edge gets every change as soon as it is pushed.	Vakaa saa uusimman julkaistun version (ensimmäiseen asti sama kuin edge); edge saa jokaisen muutoksen heti.
+Arch Linux, Hyprland and Quickshell	Arch Linux, Hyprland ja Quickshell
+Arch Linux, niri and Quickshell	Arch Linux, niri ja Quickshell
+Arch Linux, labwc and Quickshell	Arch Linux, labwc ja Quickshell
+edge	edge

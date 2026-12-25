@@ -1,0 +1,55 @@
+Control Center	Ohjauskeskus
+Search every setting, like “dark”, “bigger bar” or “headphones”	Hae kaikista asetuksista, esim. ”tumma”, ”isompi palkki” tai ”kuulokkeet”
+%1 page	%1 sivu
+%1 pages	%1 sivua
+↑ ↓  move     ⏎  change or open     ← →  adjust     tab  category     esc  clear	↑ ↓  siirry     ⏎  muuta tai avaa     ← →  säädä     tab  luokka     esc  tyhjennä
+↑ ↓  move     ← →  rail / list     pg up pg dn  categories     ctrl k  search     esc  close	↑ ↓  siirry     ← →  kuvakkeet / luettelo     pg up pg dn  luokat     ctrl k  haku     esc  sulje
+Changes are saved as you make them	Muutokset tallentuvat heti
+%1 setting	%1 asetus
+%1 settings	%1 asetusta
+Nothing matches “%1”. Try other words, like “dark”, “bigger” or “headphones”.	Mikään ei vastaa hakua ”%1”. Kokeile muita sanoja, kuten ”tumma”, ”isompi” tai ”kuulokkeet”.
+Open  ›	Avaa  ›
+On	Päällä
+Off	Pois
+Look	Ulkoasu
+Desktop	Työpöytä
+Windows	Ikkunat
+Devices	Laitteet
+System	Järjestelmä
+Home	Aloitus
+About	Tietoja
+Arranging windows	Ikkunoiden järjestys
+Backup	Varmuuskopio
+Bar	Palkki
+Clipboard	Leikepöytä
+Clock	Kello
+Context menu	Pikavalikko
+Cursor	Osoitin
+Keyboard and mouse	Näppäimistö ja hiiri
+Keyboard shortcuts	Pikanäppäimet
+Language	Kieli
+Lock and sleep	Lukitus ja lepotila
+Login screen	Kirjautumisnäyttö
+Media	Media
+Screens	Näytöt
+Screensaver	Näytönsäästäjä
+Showcase	Showcase
+Sound	Ääni
+Text	Teksti
+Theme	Teema
+Theme picker	Teemavalitsin
+Updates	Päivitykset
+Wallpaper	Taustakuva
+Wi-Fi	Wi-Fi
+Window decorations	Ikkunoiden kehykset
+Window look	Ikkunoiden ulkoasu
+Window switcher	Ikkunanvaihtaja
+The language of the desktop: its bar, panels, menus and this Control Center.	Työpöydän kieli: palkki, paneelit, valikot ja tämä ohjauskeskus.
+Desktop language	Työpöydän kieli
+Auto speaks the system's language, the one picked when installing, or English when it is none of these.	Auto käyttää järjestelmän kieltä eli asennuksessa valittua, tai englantia, jos se ei ole mikään näistä.
+Auto	Auto
+The system's language is %1, so Auto speaks %2.	Järjestelmän kieli on %1, joten Auto käyttää kieltä %2.
+Apps (the browser, Files, the terminal) speak the system's language. A text with no translation yet shows in English.	Sovellukset (selain, Tiedostot, pääte) käyttävät järjestelmän kieltä. Vielä kääntämätön teksti näkyy englanniksi.
+Bluetooth	Bluetooth
+Dock	Dock
+Fastfetch	Fastfetch

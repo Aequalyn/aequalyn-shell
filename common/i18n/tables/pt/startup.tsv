@@ -1,0 +1,33 @@
+By its own service, %1	Pelo seu próprio serviço, %1
+By its own start-up entry, %1	Pela sua própria entrada de arranque, %1
+By a line in your file %1	Por uma linha no teu ficheiro %1
+not in this session	não nesta sessão
+Starting by themselves	Arrancam sozinhas
+Apps that asked to start at login, and services you turned on. Off keeps the app: it only stops opening by itself, from the next login.	Aplicações que pediram para arrancar ao iniciar sessão e serviços que ligaste. Desligado mantém a aplicação: só deixa de abrir sozinha, a partir do próximo início de sessão.
+Nothing else starts by itself.	Mais nada arranca sozinho.
+It opens where it likes. In your list, you pick its workspace and screen.	Abre onde lhe apetece. Na tua lista, escolhes a área de trabalho e o ecrã.
+Move it to my list	Mover para a minha lista
+No apps in your list yet.	Ainda não há aplicações na tua lista.
+Start-up	Arranque
+Apps that open by themselves when you log in, each on the workspace and screen you pick.	Aplicações que abrem sozinhas ao iniciares sessão, cada uma na área de trabalho e no ecrã que escolheres.
+%1 (not plugged in)	%1 (não ligado)
+Workspace %1 on the main screen, until %2 is plugged in	Área de trabalho %1 no ecrã principal, até ligares %2
+Workspace %1 on %2	Área de trabalho %1 em %2
+Workspace %1 on the main screen	Área de trabalho %1 no ecrã principal
+Which list	Que lista
+Each session can have its own apps, or open the same ones as another.	Cada sessão pode ter as suas aplicações ou abrir as mesmas que outra.
+Its own list	Lista própria
+Same as %1	A mesma que %1
+What you change here changes for %1 too.	O que mudares aqui muda também para %1.
+Click an app to pick its workspace and screen.	Clica numa aplicação para escolheres a área de trabalho e o ecrã.
+Workspace	Área de trabalho
+Search your apps	Procura nas tuas aplicações
+Where an app opens when its own screen is not plugged in, on the same workspace. Automatic is the laptop's own screen, or the one at the top left.	Onde uma aplicação abre quando o seu ecrã não está ligado, na mesma área de trabalho. Automático é o ecrã do portátil ou o do canto superior esquerdo.
+Now: %1	Agora: %1
+Opens the apps now, as the next login will. One that is open already may open again.	Abre já as aplicações, como no próximo início de sessão. Uma que já esteja aberta pode abrir outra vez.
+Open them now	Abri-las agora
+Apps that open at login	Aplicações que abrem ao iniciar sessão
+Add a start-up app	Adicionar uma aplicação de arranque
+App on a workspace	Aplicação numa área de trabalho
+App on a screen	Aplicação num ecrã
+Same apps in every session	As mesmas aplicações em todas as sessões

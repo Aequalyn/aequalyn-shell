@@ -1,0 +1,33 @@
+By its own service, %1	Av sin egen tjänst, %1
+By its own start-up entry, %1	Av sin egen autostartpost, %1
+By a line in your file %1	Av en rad i din fil %1
+not in this session	inte i den här sessionen
+Starting by themselves	Startar av sig själva
+Apps that asked to start at login, and services you turned on. Off keeps the app: it only stops opening by itself, from the next login.	Appar som bett om att starta vid inloggning och tjänster du slagit på. Av behåller appen: den slutar bara öppnas av sig själv, från nästa inloggning.
+Nothing else starts by itself.	Inget annat startar av sig självt.
+It opens where it likes. In your list, you pick its workspace and screen.	Den öppnas där den vill. I din lista väljer du arbetsyta och skärm.
+Move it to my list	Flytta till min lista
+No apps in your list yet.	Inga appar i din lista än.
+Start-up	Autostart
+Apps that open by themselves when you log in, each on the workspace and screen you pick.	Appar som öppnas av sig själva när du loggar in, var och en på arbetsytan och skärmen du väljer.
+%1 (not plugged in)	%1 (inte ansluten)
+Workspace %1 on the main screen, until %2 is plugged in	Arbetsyta %1 på huvudskärmen tills %2 ansluts
+Workspace %1 on %2	Arbetsyta %1 på %2
+Workspace %1 on the main screen	Arbetsyta %1 på huvudskärmen
+Which list	Vilken lista
+Each session can have its own apps, or open the same ones as another.	Varje session kan ha egna appar eller öppna samma som en annan.
+Its own list	Egen lista
+Same as %1	Samma som %1
+What you change here changes for %1 too.	Det du ändrar här ändras även för %1.
+Click an app to pick its workspace and screen.	Klicka på en app för att välja arbetsyta och skärm.
+Workspace	Arbetsyta
+Search your apps	Sök bland dina appar
+Where an app opens when its own screen is not plugged in, on the same workspace. Automatic is the laptop's own screen, or the one at the top left.	Var en app öppnas när dess skärm inte är ansluten, på samma arbetsyta. Automatiskt är datorns egen skärm eller den längst upp till vänster.
+Now: %1	Nu: %1
+Opens the apps now, as the next login will. One that is open already may open again.	Öppnar apparna nu, som vid nästa inloggning. En som redan är öppen kan öppnas igen.
+Open them now	Öppna dem nu
+Apps that open at login	Appar som öppnas vid inloggning
+Add a start-up app	Lägg till en autostartapp
+App on a workspace	App på en arbetsyta
+App on a screen	App på en skärm
+Same apps in every session	Samma appar i alla sessioner
