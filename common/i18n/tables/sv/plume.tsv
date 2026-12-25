@@ -1,0 +1,271 @@
+Making your cursor…	Skapar din muspekare…
+Could not write the cursor.	Det gick inte att skriva muspekaren.
+Could not write the cursor to ~/.local/share/icons.	Det gick inte att skriva muspekaren till ~/.local/share/icons.
+Writing the cursor took too long.	Det tog för lång tid att skriva muspekaren.
+No shadow.	Ingen skugga.
+A soft shadow.	En mjuk skugga.
+A deep, wide shadow.	En djup, bred skugga.
+Hard	Hård
+A crisp shadow with no blur.	En skarp skugga utan oskärpa.
+Long	Lång
+A long flat shadow down to the right.	En lång, platt skugga ner åt höger.
+Nothing extra.	Inget extra.
+Tip	Spets
+A dot in the second color just inside the tip, right where the click lands.	En prick i den andra färgen precis innanför spetsen, där klicket landar.
+Spine	Ryggrad
+A fine line down the middle.	En fin linje längs mitten.
+Spark	Gnista
+A small sparkle on the arrow.	Ett litet glitter på pilen.
+Theme accent	Temats accent
+Theme background	Temats bakgrund
+Border, second	Ram, andra
+White	Vit
+Black	Svart
+Hand	Hand
+Arrow and dot	Pil och prick
+Beam	I-balk
+Slim	Smal
+Caret	Insättningspunkt
+The colors of the cursor made in Plume, its trail and its halo. Theme takes your theme's. Bar and Dock take the colors that one has, whichever way you set them. They change with it.	Färgerna på muspekaren gjord i Plume, dess spår och dess gloria. Tema tar ditt temas färger. Rad och Docka tar färgerna den har, hur du än har ställt in dem. De ändras med den.
+The cursor gets the surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, with the arrow nearest to its ends, and is made again when it changes. Puts on the cursor made in Plume. Without a dock, Dock is the bar.	Muspekaren får radens eller din första dockas yta, fyllning, textur, djup, linjer, ornament, skugga och opacitet, med pilen som är närmast dess ändar, och görs om när den ändras. Tar på muspekaren gjord i Plume. Utan docka är Docka raden.
+Trail	Spår
+What the pointer leaves behind as it moves.	Vad pekaren lämnar efter sig när den rör sig.
+Length	Längd
+How long the trail stays, in seconds.	Hur länge spåret stannar, i sekunder.
+Thickness	Tjocklek
+Strength	Styrka
+How solid it is: low is a faint wisp.	Hur tätt det är: lågt är en svag slöja.
+Halo	Gloria
+What sits around the pointer.	Vad som finns runt pekaren.
+While moving	I rörelse
+When still	Stilla
+When still waits a moment after the pointer stops, then fades in.	Stilla väntar ett ögonblick efter att pekaren stannat och tonar sedan in.
+Where the gradient ends.	Där toningen slutar.
+This panel	Den här panelen
+Also used anywhere when Text is set to My text color.	Används också överallt där Text är satt till Min textfärg.
+My text color	Min textfärg
+Always readable keeps the theme's text color, and switches to black or white when the panel is too light or too dark for it. My text color uses the Text color above.	Alltid läsbar behåller temats textfärg och byter till svart eller vitt när panelen är för ljus eller för mörk för den. Min textfärg använder Textfärg ovan.
+Panel outline and surface	Panelens kontur och yta
+Panel outline	Panelens kontur
+Draw the panel's edge in color instead of a plain neutral line.	Ritar panelens kant i färg i stället för en enkel neutral linje.
+When your window border is a gradient, the outline runs through all its colors, at the same angle.	När fönsterramen är en toning går konturen genom alla dess färger, i samma vinkel.
+The one color of the outline when it isn't a gradient. Falls back to the accent when your theme has no window border.	Konturens enda färg när den inte är en toning. Faller tillbaka på accenten om temat saknar fönsterram.
+How much of the accent color washes over the panel. 0 keeps it plain.	Hur mycket av accentfärgen som sköljer över panelen. 0 håller den enkel.
+How solid the panel is. Lower lets your wallpaper show through.	Hur tät panelen är. Lägre låter bakgrundsbilden synas igenom.
+As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Som systemet ställer in den lämnar muspekaren i fred. Gjord i Plume bär muspekaren du formger nedan; eller välj ett installerat tema.
+Arrow	Pil
+Tilt	Lutning
+Turns the arrow about its tip, in degrees.	Vrider pilen runt sin spets, i grader.
+Round corners	Runda hörn
+Sharp at 0, soft and pebbly at 100.	Skarpa vid 0, mjuka som en kiselsten vid 100.
+Tip to tail	Spets till svans
+Diagonal	Diagonal
+Like the window border	Som fönsterramen
+How solid the cursor is. Lower lets what is under it show through.	Hur tät muspekaren är. Lägre låter det som är under synas igenom.
+Accent tint	Accentton
+How much of the theme's accent washes over the cursor's color.	Hur mycket av temats accent som sköljer över muspekarens färg.
+Theme colors follow your theme; the cursor is made again when it changes.	Temafärger följer ditt tema; muspekaren görs om när det ändras.
+For two-tone and split surfaces, stripes and chips, ornaments, the tip dot and the badges on help, copy and link.	För tvåfärgade och delade ytor, ränder och flisor, ornament, pricken i spetsen och märkena på hjälp, kopiera och länk.
+Second custom color	Andra egna färgen
+Automatic picks dark or light, whichever stands out from the cursor's color. Subtle is a soft version of it.	Automatisk väljer mörkt eller ljust, det som sticker ut mot muspekarens färg. Diskret är en mjuk version av det.
+Custom line color	Egen linjefärg
+The line fades from its color into another.	Linjen tonar från sin färg till en annan.
+Fade direction	Toningens riktning
+Ornament size	Ornamentens storlek
+Ornaments on	Ornament på
+The arrow	Pilen
+Every cursor	Alla muspekare
+The arrow also covers the cursors built on it: help, copy, link, the menu and busy in the background.	Pilen omfattar även muspekarna som bygger på den: hjälp, kopiera, länk, menyn och upptagen i bakgrunden.
+Accent cap	Accenthätta
+At the tip	Vid spetsen
+At the tail	Vid svansen
+Both ends	Båda ändarna
+A dot of the theme's accent on the arrow's ends.	En prick i temats accent på pilens ändar.
+Detail	Detalj
+Shadow falls	Skuggan faller
+Below	Under
+All around	Runt om
+Shadow strength	Skuggans styrka
+The other cursors	De andra muspekarna
+Over links	Över länkar
+Over text	Över text
+Busy	Upptagen
+Busy speed	Hastighet för upptagen
+Slow	Långsam
+Hide when idle	Göm när den vilar
+As the system sets it	Som systemet ställer in den
+Hide the pointer after it rests this long.	Gömmer pekaren när den vilat så här länge.
+Hide while typing	Göm medan du skriver
+Find	Hitta
+Shake to find	Skaka för att hitta
+Shake the mouse left and right and rings rush out of the pointer.	Skaka musen åt vänster och höger så rusar ringar ut från pekaren.
+Low needs a big shake, high a little wiggle.	Lågt kräver en stor skakning, högt en liten vickning.
+The trail, the halo and the find rings. The bar button turns them on and off too.	Spåret, glorian och ringarna som hittar pekaren. Radknappen slår också på och av dem.
+Over fullscreen windows	Över fönster i helskärm
+Hide	Göm
+Games and videos in fullscreen stay clean unless you say otherwise.	Spel och videor i helskärm hålls rena om du inte säger något annat.
+Smoothness	Mjukhet
+Start every session with one of your saved places.	Börja varje session med en av dina sparade platser.
+Ember	Glöd
+Bubbles	Bubblor
+Echo	Eko
+Drift	Drift
+Presenter	Presentatör
+Crosshair	Hårkors
+Target	Måltavla
+Ink	Bläck
+Paper	Papper
+Sharp	Skarp
+Barb	Hulling
+A barbed arrowhead with hooked edges and a strong silhouette.	En pilspets med hullingar, krokiga kanter och stark siluett.
+Bloom	Blom
+An organic petal arrow that blooms from a sharp tip.	En organisk kronbladspil som slår ut från en skarp spets.
+A pointed nose on a straight body.	En spetsig nos på en rak kropp.
+Chevron	Vinkelpil
+Two arms meeting at the tip, open below.	Två armar som möts i spetsen, öppen nedtill.
+Chunky	Bastant
+Short and wide, with a stout tail. Easy to spot.	Kort och bred, med en kraftig svans. Lätt att se.
+The familiar arrow, a straight left edge and a short tail.	Den välbekanta pilen, rak vänsterkant och kort svans.
+Club	Klöver
+A club suit symbol with three lobes and a stem.	Kortfärgen klöver, med tre flikar och en stjälk.
+A pointed comet with a flared tail.	En spetsig komet med utsvängd svans.
+A shield, its point at the top.	En sköld med spetsen uppåt.
+Crystal	Kristall
+A faceted crystal arrow with sharp, angular cuts.	En fasetterad kristallpil med skarpa, kantiga snitt.
+Dart	Kastpil
+A symmetric arrowhead with a deep notch.	En symmetrisk pilspets med ett djupt hack.
+Diamond	Ruter
+A diamond suit symbol, sharp and perfectly symmetrical.	Kortfärgen ruter, skarp och helt symmetrisk.
+A round dot. The click lands in its middle.	En rund prick. Klicket landar i mitten.
+Feather	Fjäder
+A feather with a notch in its side and a short quill.	En fjäder med ett hack i sidan och kort penna.
+Fin	Fena
+A sleek fin-shaped arrow with fast, flowing lines.	En strömlinjeformad fenpil med snabba, flytande linjer.
+Glint	Glimt
+A star-tipped pointer with a sharp, minimalist body.	En pekare med stjärnspets och en skarp, minimalistisk kropp.
+Heart	Hjärter
+A heart suit symbol, as on a card. The click lands on its upper left.	Kortfärgen hjärter, som på ett kort. Klicket landar uppe till vänster.
+Kite	Drake
+A kite shape, sharp at the top and blunt at the bottom.	En drakform, skarp upptill och trubbig nedtill.
+A leaf, pointed at both ends.	Ett blad, spetsigt i båda ändar.
+Long and thin, for exact work.	Lång och tunn, för exakt arbete.
+A sleek pointer with an orbital ring cut through its body.	En strömlinjeformad pekare med en omloppsring genom kroppen.
+Pixel	Pixel
+A retro blocky arrow with chunky pixel steps.	En kantig retropil med grova pixelsteg.
+Prism	Prisma
+A crystalline pointer with clean geometric facets.	En kristallklar pekare med rena geometriska fasetter.
+Rune	Runa
+An angular runic arrow with a carved, ancient feel.	En kantig runpil med en ristad, uråldrig känsla.
+Shard	Skärva
+An asymmetric shard with a sharp, edgy silhouette.	En asymmetrisk skärva med skarp, kantig siluett.
+A narrow arrow with a thin tail.	En smal pil med tunn svans.
+Spade	Spader
+A spade suit symbol with a sharp point and a stem.	Kortfärgen spader, med skarp spets och stjälk.
+Spear	Spjut
+A long, narrow spearhead for a sharp, precise look.	En lång, smal spjutspets för ett skarpt, precist utseende.
+Talon	Klo
+A curved claw-like arrow with a fierce, predatory tip.	En böjd klopil med en vild rovdjursspets.
+Teardrop	Tår
+A round drop that runs to a point.	En rund droppe som smalnar av till en spets.
+Volt	Volt
+A lightning bolt with a sharp electric zigzag.	En blixt med skarp elektrisk sicksack.
+Wedge	Kil
+The arrow's head on its own, with a notched back and no tail.	Bara pilens huvud, med ett hack baktill och ingen svans.
+The colors of your active window border, as the same gradient.	Färgerna på det aktiva fönstrets ram, som samma toning.
+One color of your choosing.	En färg du väljer.
+Starts on your accent and drifts slowly around the color wheel.	Börjar på din accent och glider sakta runt färghjulet.
+From your first color at the pointer to your second at the end of the tail.	Från din första färg vid pekaren till din andra i slutet av spåret.
+Runs through every color of your theme, from the pointer to the tail.	Går genom alla färger i ditt tema, från pekaren till svansen.
+Every hue along the tail, slowly turning.	Varje nyans längs spåret, i långsam rotation.
+Cool blue when the pointer moves slowly, hot red when it flies.	Svalt blått när pekaren rör sig sakta, hett rött när den flyger.
+Your theme's accent color, all the way.	Ditt temas accentfärg, hela vägen.
+Thin lines across the screen through the pointer, for lining things up.	Tunna linjer över skärmen genom pekaren, för att rikta in saker.
+A soft light around the pointer.	Ett mjukt ljus runt pekaren.
+Nothing around the pointer.	Inget runt pekaren.
+Pulse	Puls
+A breathing ring that sends out a wave now and then.	En andande ring som då och då skickar ut en våg.
+A thin ring with a faint fill, like a touch indicator.	En tunn ring med svag fyllning, som en pekindikator.
+Spotlight	Strålkastare
+Dims the screen except a soft circle around the pointer. Best with Show set to When still.	Dämpar skärmen utom en mjuk cirkel runt pekaren. Bäst med Visa satt till Stilla.
+Four corner brackets around the pointer, turning slowly.	Fyra hörnhakar runt pekaren, i långsam rotation.
+No line.	Ingen linje.
+One clean line.	En ren linje.
+A thinner line inside a gap.	En tunnare linje innanför, med ett mellanrum.
+Three fine lines.	Tre fina linjer.
+A line that shines softly.	En linje som lyser mjukt.
+Glows, with a bright core.	Lyser, med en klar kärna.
+Dashes all the way round.	Streck runt om.
+Dots all the way round.	Prickar runt om.
+A dash, then a dot.	Ett streck, sedan en prick.
+Sewn like leather, just inside the edge.	Sydd som läder, precis innanför kanten.
+A line a little way inside.	En linje en bit in.
+A light band inside, like a picture behind glass.	Ett ljust band innanför, som en tavla bakom glas.
+A heavy line on the lower right side only.	En kraftig linje bara nere till höger.
+Waves all the way round.	Vågor runt om.
+Zigzags all the way round.	Sicksack runt om.
+Twists like rope.	Tvinnad som ett rep.
+Links all the way round, one flat and one on its side.	Länkar runt om, en platt och en på sidan.
+Beads strung round the edge.	Pärlor trädda runt kanten.
+Rungs between two lines.	Pinnar mellan två linjer.
+Drawn by hand, twice over.	Ritad för hand, två gånger om.
+A gold-leaf frame in your line color.	En bladguldsram i din linjefärg.
+Slips into cyan and magenta.	Glider isär i cyan och magenta.
+No ornaments.	Inga ornament.
+Studs in the corners.	Nitar i hörnen.
+Rivets along the long sides.	Nitar längs långsidorna.
+Pearls strung along the long sides.	Pärlor på rad längs långsidorna.
+Crosses in the corners.	Kors i hörnen.
+Brackets mark the corners around the cursor.	Hakar markerar hörnen runt muspekaren.
+Rosettes in the corners.	Rosetter i hörnen.
+Diamonds in the middle of the long sides.	Romber mitt på långsidorna.
+Little leaves in the middle of the long sides.	Små blad mitt på långsidorna.
+A fine frame inside, with rosettes and diamonds.	En fin inre ram med rosetter och romber.
+A swirl from the middle of the cursor.	En virvel från muspekarens mitt.
+Scrolls curl at the tail.	Voluter rullar sig vid svansen.
+Chevrons point out of the tip and the tail.	Vinkelpilar pekar ut ur spetsen och svansen.
+Little fans open in the corners.	Små solfjädrar öppnar sig i hörnen.
+Three stepped lines into each corner, the way the twenties did it.	Tre trappade linjer i varje hörn, som man gjorde på tjugotalet.
+A little crown inside, near the tail.	En liten krona inuti, nära svansen.
+Two half wreaths hold the cursor.	Två halva kransar håller muspekaren.
+Filled in, nothing more.	Ifylld, inget mer.
+A light wash you can see through.	En lätt lasyr man ser igenom.
+Two halves side by side, in the first and the second color.	Två halvor sida vid sida, i den första och den andra färgen.
+The tail cut off in the second color.	Svansen avskuren i den andra färgen.
+Milky and speckled.	Mjölkig och spräcklig.
+Pressed out, lit from the top left.	Upptryckt, belyst uppifrån vänster.
+Stands on a darker side, like a key.	Står på en mörkare sida, som en tangent.
+Brushed metal in your color.	Borstad metall i din färg.
+Woven carbon fibre.	Vävd kolfiber.
+Scanlines on a glowing screen.	Bildlinjer på en lysande skärm.
+Wide stripes, glossy like a sweet.	Breda ränder, blanka som en karamell.
+Dots that grow toward the tail.	Prickar som växer mot svansen.
+A rainbow sheen.	Ett skimmer i regnbågens färger.
+Fades in from nothing at the tail.	Tonar in från ingenting vid svansen.
+An old wallpaper pattern.	Ett gammalt tapetmönster.
+Deep, with a soft sheen.	Djup, med ett mjukt skimmer.
+Pale stone with winding veins.	Ljus sten med slingrande ådror.
+A thick darker strip along the bottom.	En tjock mörkare remsa längs nederkanten.
+A soft stripe of the second color through the middle.	En mjuk rand av den andra färgen genom mitten.
+Light in the second color spills out underneath.	Ljus i den andra färgen spiller ut undertill.
+A web spun from the tip.	Ett nät spunnet från spetsen.
+Grain around a knot.	Ådring runt en kvist.
+Chips of stone in your colors.	Stenflisor i dina färger.
+A cracked glaze.	En sprucken glasyr.
+The lines of a map.	Linjerna på en karta.
+Clouds and stars.	Moln och stjärnor.
+A pebbled grain.	En narvig yta.
+Panes of color held by dark lead.	Färgade rutor hållna av mörkt bly.
+Nothing but the shadow, and the lines and ornaments.	Bara skuggan, linjerna och ornamenten.
+Nothing at all, so only the lines and ornaments are left.	Ingenting alls, så bara linjerna och ornamenten är kvar.
+Evenly spaced dots along the path, shrinking toward the end.	Jämnt fördelade prickar längs vägen som krymper mot slutet.
+Bubbles let go along the path, swaying as they float up.	Bubblor som släpps längs vägen och gungar medan de stiger.
+A tail that tapers away behind the pointer, brightest at its head.	En svans som smalnar av bakom pekaren, ljusast längst fram.
+Echoes	Ekon
+Rings left along the path, widening as they fade.	Ringar längs vägen som vidgas medan de tonar bort.
+No trail: only the halo, if one is picked.	Inget spår: bara glorian, om en är vald.
+A smooth glowing band that follows every curve.	Ett mjukt lysande band som följer varje kurva.
+Sparks fly off the pointer as it moves, then fall and burn out.	Gnistor flyger från pekaren när den rör sig, faller och slocknar.
+Pick Made in Plume above to wear this cursor.	Välj Gjord i Plume ovan för att bära den här muspekaren.
+Sets the trail, the halo and their colors in one click. Anything can be changed afterwards.	Ställer in spåret, glorian och deras färger med ett klick. Allt kan ändras efteråt.
+Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor.	Tar på muspekaren gjord i Plume, med det här utseendet. Form, färger och linjer kan ändras i Muspekare.
+No cursor themes found in ~/.local/share/icons, ~/.icons or /usr/share/icons.	Inga muspekarteman hittades i ~/.local/share/icons, ~/.icons eller /usr/share/icons.

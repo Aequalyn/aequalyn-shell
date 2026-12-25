@@ -1,0 +1,271 @@
+Making your cursor…	Luodaan osoitinta…
+Could not write the cursor.	Osoitinta ei voitu kirjoittaa.
+Could not write the cursor to ~/.local/share/icons.	Osoitinta ei voitu kirjoittaa kansioon ~/.local/share/icons.
+Writing the cursor took too long.	Osoittimen kirjoittaminen kesti liian kauan.
+No shadow.	Ei varjoa.
+A soft shadow.	Pehmeä varjo.
+A deep, wide shadow.	Syvä, leveä varjo.
+Hard	Kova
+A crisp shadow with no blur.	Terävä varjo ilman sumennusta.
+Long	Pitkä
+A long flat shadow down to the right.	Pitkä, litteä varjo alas oikealle.
+Nothing extra.	Ei mitään ylimääräistä.
+Tip	Kärki
+A dot in the second color just inside the tip, right where the click lands.	Piste toisella värillä aivan kärjen sisällä, siinä mihin napsautus osuu.
+Spine	Selkäranka
+A fine line down the middle.	Ohut viiva keskellä.
+Spark	Kipinä
+A small sparkle on the arrow.	Pieni tuike nuolessa.
+Theme accent	Teeman korostus
+Theme background	Teeman tausta
+Border, second	Reuna, toinen
+White	Valkoinen
+Black	Musta
+Hand	Käsi
+Arrow and dot	Nuoli ja piste
+Beam	I-palkki
+Slim	Hoikka
+Caret	Kohdistin
+The colors of the cursor made in Plume, its trail and its halo. Theme takes your theme's. Bar and Dock take the colors that one has, whichever way you set them. They change with it.	Plumessa tehdyn osoittimen, sen vanan ja kehän värit. Teema käyttää teemasi värejä. Palkki ja Telakka käyttävät niiden värejä, asetitpa ne miten tahansa. Ne muuttuvat mukana.
+The cursor gets the surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, with the arrow nearest to its ends, and is made again when it changes. Puts on the cursor made in Plume. Without a dock, Dock is the bar.	Osoitin saa palkin tai ensimmäisen telakkasi pinnan, täytön, tekstuurin, syvyyden, viivat, koristeet, varjon ja peittävyyden sekä sen päitä lähimmän nuolen, ja se tehdään uudelleen, kun nämä muuttuvat. Ottaa käyttöön Plumessa tehdyn osoittimen. Ilman telakkaa Telakka tarkoittaa palkkia.
+Trail	Vana
+What the pointer leaves behind as it moves.	Mitä osoitin jättää jälkeensä liikkuessaan.
+Length	Pituus
+How long the trail stays, in seconds.	Kuinka kauan vana pysyy, sekunteina.
+Thickness	Paksuus
+Strength	Voimakkuus
+How solid it is: low is a faint wisp.	Kuinka vahva se on: pienellä se on vain aavistus.
+Halo	Kehä
+What sits around the pointer.	Mitä osoittimen ympärillä on.
+While moving	Liikkeessä
+When still	Paikallaan
+When still waits a moment after the pointer stops, then fades in.	Paikallaan odottaa hetken osoittimen pysähdyttyä ja häivyttyy sitten esiin.
+Where the gradient ends.	Mihin liukuväri päättyy.
+This panel	Tämä paneeli
+Also used anywhere when Text is set to My text color.	Käytetään myös kaikkialla, missä Teksti-asetus on Oma tekstin väri.
+My text color	Oma tekstin väri
+Always readable keeps the theme's text color, and switches to black or white when the panel is too light or too dark for it. My text color uses the Text color above.	Aina luettava pitää teeman tekstin värin ja vaihtaa mustaan tai valkoiseen, kun paneeli on sille liian vaalea tai tumma. Oma tekstin väri käyttää yllä olevaa tekstin väriä.
+Panel outline and surface	Paneelin ääriviiva ja pinta
+Panel outline	Paneelin ääriviiva
+Draw the panel's edge in color instead of a plain neutral line.	Piirtää paneelin reunan värillisenä pelkän neutraalin viivan sijaan.
+When your window border is a gradient, the outline runs through all its colors, at the same angle.	Kun ikkunan reuna on liukuväri, ääriviiva kulkee sen kaikkien värien läpi samassa kulmassa.
+The one color of the outline when it isn't a gradient. Falls back to the accent when your theme has no window border.	Ääriviivan ainoa väri, kun se ei ole liukuväri. Käyttää korostusta, jos teemassa ei ole ikkunan reunaa.
+How much of the accent color washes over the panel. 0 keeps it plain.	Kuinka paljon korostusväriä paneelin yllä on. 0 pitää sen pelkistettynä.
+How solid the panel is. Lower lets your wallpaper show through.	Kuinka peittävä paneeli on. Pienemmällä taustakuva näkyy läpi.
+As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Järjestelmän asettama jättää osoittimesi rauhaan. Plumessa tehty käyttää alla suunnittelemaasi osoitinta; tai valitse asennettu teema.
+Arrow	Nuoli
+Tilt	Kallistus
+Turns the arrow about its tip, in degrees.	Kääntää nuolta kärkensä ympäri, asteina.
+Round corners	Pyöreät kulmat
+Sharp at 0, soft and pebbly at 100.	Terävät arvolla 0, pehmeät kuin pikkukivi arvolla 100.
+Tip to tail	Kärjestä häntään
+Diagonal	Vinottain
+Like the window border	Kuin ikkunan reuna
+How solid the cursor is. Lower lets what is under it show through.	Kuinka peittävä osoitin on. Pienemmällä alla oleva näkyy läpi.
+Accent tint	Korostussävytys
+How much of the theme's accent washes over the cursor's color.	Kuinka paljon teeman korostusta osoittimen värin yllä on.
+Theme colors follow your theme; the cursor is made again when it changes.	Teeman värit seuraavat teemaasi; osoitin tehdään uudelleen, kun se vaihtuu.
+For two-tone and split surfaces, stripes and chips, ornaments, the tip dot and the badges on help, copy and link.	Kaksisävyisille ja jaetuille pinnoille, raidoille ja siruille, koristeille, kärjen pisteelle sekä ohjeen, kopioinnin ja linkin merkeille.
+Second custom color	Toinen oma väri
+Automatic picks dark or light, whichever stands out from the cursor's color. Subtle is a soft version of it.	Automaattinen valitsee tumman tai vaalean sen mukaan, kumpi erottuu osoittimen väristä. Hillitty on siitä pehmeä versio.
+Custom line color	Oma viivan väri
+The line fades from its color into another.	Viiva liukuu väristään toiseen.
+Fade direction	Häivytyksen suunta
+Ornament size	Koristeiden koko
+Ornaments on	Koristeet kohteessa
+The arrow	Nuoli
+Every cursor	Kaikki osoittimet
+The arrow also covers the cursors built on it: help, copy, link, the menu and busy in the background.	Nuoli kattaa myös sen pohjalta tehdyt osoittimet: ohje, kopiointi, linkki, valikko ja varattu taustalla.
+Accent cap	Korostuspää
+At the tip	Kärjessä
+At the tail	Hännässä
+Both ends	Molemmissa päissä
+A dot of the theme's accent on the arrow's ends.	Teeman korostuksen värinen piste nuolen päissä.
+Detail	Yksityiskohta
+Shadow falls	Varjo lankeaa
+Below	Alle
+All around	Joka puolelle
+Shadow strength	Varjon voimakkuus
+The other cursors	Muut osoittimet
+Over links	Linkkien päällä
+Over text	Tekstin päällä
+Busy	Varattu
+Busy speed	Varattu-osoittimen nopeus
+Slow	Hidas
+Hide when idle	Piilota levossa
+As the system sets it	Järjestelmän asettama
+Hide the pointer after it rests this long.	Piilottaa osoittimen, kun se on ollut näin kauan paikallaan.
+Hide while typing	Piilota kirjoittaessa
+Find	Etsi
+Shake to find	Etsi ravistamalla
+Shake the mouse left and right and rings rush out of the pointer.	Ravista hiirtä vasemmalle ja oikealle, niin osoittimesta syöksyy renkaita.
+Low needs a big shake, high a little wiggle.	Pienellä tarvitaan iso ravistus, suurella pieni heilautus.
+The trail, the halo and the find rings. The bar button turns them on and off too.	Vana, kehä ja etsintärenkaat. Myös palkin painike kytkee ne päälle ja pois.
+Over fullscreen windows	Koko näytön ikkunoiden päällä
+Hide	Piilota
+Games and videos in fullscreen stay clean unless you say otherwise.	Koko näytön pelit ja videot pysyvät puhtaina, ellet toisin päätä.
+Smoothness	Pehmeys
+Start every session with one of your saved places.	Aloita jokainen istunto jollakin tallennetuista paikoistasi.
+Ember	Hiillos
+Bubbles	Kuplat
+Echo	Kaiku
+Drift	Ajelehdinta
+Presenter	Esittäjä
+Crosshair	Hiusristikko
+Target	Maali
+Ink	Muste
+Paper	Paperi
+Sharp	Terävä
+Barb	Väkänen
+A barbed arrowhead with hooked edges and a strong silhouette.	Väkäsellinen nuolenkärki, jossa on koukkumaiset reunat ja vahva siluetti.
+Bloom	Kukinto
+An organic petal arrow that blooms from a sharp tip.	Orgaaninen terälehtinuoli, joka puhkeaa terävästä kärjestä.
+A pointed nose on a straight body.	Terävä nokka suorassa rungossa.
+Chevron	Kulmanuoli
+Two arms meeting at the tip, open below.	Kaksi haaraa kohtaa kärjessä, alhaalta avoin.
+Chunky	Tanakka
+Short and wide, with a stout tail. Easy to spot.	Lyhyt ja leveä, paksuhäntäinen. Helppo huomata.
+The familiar arrow, a straight left edge and a short tail.	Tuttu nuoli, suora vasen reuna ja lyhyt häntä.
+Club	Risti
+A club suit symbol with three lobes and a stem.	Korttien ristisymboli, kolme lehdykkää ja varsi.
+A pointed comet with a flared tail.	Teräväkärkinen komeetta, jonka pyrstö levenee.
+A shield, its point at the top.	Kilpi, kärki ylhäällä.
+Crystal	Kristalli
+A faceted crystal arrow with sharp, angular cuts.	Särmikäs kristallinuoli, jossa on terävät, kulmikkaat leikkaukset.
+Dart	Tikka
+A symmetric arrowhead with a deep notch.	Symmetrinen nuolenkärki, jossa on syvä lovi.
+Diamond	Ruutu
+A diamond suit symbol, sharp and perfectly symmetrical.	Korttien ruutusymboli, terävä ja täysin symmetrinen.
+A round dot. The click lands in its middle.	Pyöreä piste. Napsautus osuu sen keskelle.
+Feather	Sulka
+A feather with a notch in its side and a short quill.	Sulka, jonka sivussa on lovi ja jolla on lyhyt ruoti.
+Fin	Evä
+A sleek fin-shaped arrow with fast, flowing lines.	Sulava evänmuotoinen nuoli, jossa on nopeat, virtaavat linjat.
+Glint	Välke
+A star-tipped pointer with a sharp, minimalist body.	Tähtikärkinen osoitin, jolla on terävä, pelkistetty runko.
+Heart	Hertta
+A heart suit symbol, as on a card. The click lands on its upper left.	Korttien herttasymboli. Napsautus osuu sen vasempaan yläreunaan.
+Kite	Leija
+A kite shape, sharp at the top and blunt at the bottom.	Leijan muoto, ylhäältä terävä ja alhaalta tylppä.
+A leaf, pointed at both ends.	Lehti, molemmista päistä terävä.
+Long and thin, for exact work.	Pitkä ja ohut, tarkkaan työhön.
+A sleek pointer with an orbital ring cut through its body.	Sulava osoitin, jonka rungon läpi kulkee kiertoratarengas.
+Pixel	Pikseli
+A retro blocky arrow with chunky pixel steps.	Palikkamainen retronuoli, jossa on karkeat pikseliportaat.
+Prism	Prisma
+A crystalline pointer with clean geometric facets.	Kristallimainen osoitin, jossa on selkeät geometriset särmät.
+Rune	Riimu
+An angular runic arrow with a carved, ancient feel.	Kulmikas riimunuoli, kuin muinoin kaiverrettu.
+Shard	Sirpale
+An asymmetric shard with a sharp, edgy silhouette.	Epäsymmetrinen sirpale, jonka siluetti on terävä ja särmikäs.
+A narrow arrow with a thin tail.	Kapea nuoli, jolla on ohut häntä.
+Spade	Pata
+A spade suit symbol with a sharp point and a stem.	Korttien patasymboli, terävä kärki ja varsi.
+Spear	Keihäs
+A long, narrow spearhead for a sharp, precise look.	Pitkä, kapea keihäänkärki terävään, tarkkaan ulkoasuun.
+Talon	Kynsi
+A curved claw-like arrow with a fierce, predatory tip.	Kaareva kynsimäinen nuoli, jolla on hurja petokärki.
+Teardrop	Kyynel
+A round drop that runs to a point.	Pyöreä pisara, joka suippenee kärjeksi.
+Volt	Voltti
+A lightning bolt with a sharp electric zigzag.	Salama, jossa on terävä sähköinen siksak.
+Wedge	Kiila
+The arrow's head on its own, with a notched back and no tail.	Pelkkä nuolen kärki, takana lovi eikä häntää.
+The colors of your active window border, as the same gradient.	Aktiivisen ikkunan reunan värit samana liukuvärinä.
+One color of your choosing.	Yksi valitsemasi väri.
+Starts on your accent and drifts slowly around the color wheel.	Alkaa korostuksestasi ja kiertää hitaasti väriympyrää.
+From your first color at the pointer to your second at the end of the tail.	Ensimmäisestä väristäsi osoittimen luona toiseen vanan lopussa.
+Runs through every color of your theme, from the pointer to the tail.	Kulkee teemasi kaikkien värien läpi osoittimesta häntään.
+Every hue along the tail, slowly turning.	Kaikki sävyt vanaa pitkin, hitaasti kiertäen.
+Cool blue when the pointer moves slowly, hot red when it flies.	Viileä sininen, kun osoitin liikkuu hitaasti, kuuma punainen, kun se lentää.
+Your theme's accent color, all the way.	Teemasi korostusväri koko matkalla.
+Thin lines across the screen through the pointer, for lining things up.	Ohuet viivat koko näytön poikki osoittimen kautta, kohdistamiseen.
+A soft light around the pointer.	Pehmeä valo osoittimen ympärillä.
+Nothing around the pointer.	Ei mitään osoittimen ympärillä.
+Pulse	Syke
+A breathing ring that sends out a wave now and then.	Hengittävä rengas, joka lähettää silloin tällöin aallon.
+A thin ring with a faint fill, like a touch indicator.	Ohut rengas, jossa on hento täyttö, kuin kosketuksen merkki.
+Spotlight	Valokeila
+Dims the screen except a soft circle around the pointer. Best with Show set to When still.	Himmentää näytön lukuun ottamatta pehmeää ympyrää osoittimen ympärillä. Paras, kun Näytä-asetus on Paikallaan.
+Four corner brackets around the pointer, turning slowly.	Neljä kulmamerkkiä osoittimen ympärillä, hitaasti kiertäen.
+No line.	Ei viivaa.
+One clean line.	Yksi selkeä viiva.
+A thinner line inside a gap.	Ohuempi viiva sisäpuolella, välin päässä.
+Three fine lines.	Kolme ohutta viivaa.
+A line that shines softly.	Viiva, joka loistaa pehmeästi.
+Glows, with a bright core.	Hehkuu, kirkas ydin.
+Dashes all the way round.	Katkoviivaa koko matkan ympäri.
+Dots all the way round.	Pisteitä koko matkan ympäri.
+A dash, then a dot.	Viiva, sitten piste.
+Sewn like leather, just inside the edge.	Ommeltu kuin nahka, aivan reunan sisäpuolella.
+A line a little way inside.	Viiva hieman sisempänä.
+A light band inside, like a picture behind glass.	Vaalea nauha sisäpuolella, kuin kuva lasin takana.
+A heavy line on the lower right side only.	Vahva viiva vain oikealla alhaalla.
+Waves all the way round.	Aaltoja koko matkan ympäri.
+Zigzags all the way round.	Siksakkia koko matkan ympäri.
+Twists like rope.	Kiertyy kuin köysi.
+Links all the way round, one flat and one on its side.	Lenkkejä koko matkan ympäri, yksi litteänä ja yksi kyljellään.
+Beads strung round the edge.	Helmiä pujotettuna reunan ympäri.
+Rungs between two lines.	Puolia kahden viivan välissä.
+Drawn by hand, twice over.	Käsin piirretty, kahteen kertaan.
+A gold-leaf frame in your line color.	Lehtikultakehys viivasi värissä.
+Slips into cyan and magenta.	Lipsuu syaaniin ja magentaan.
+No ornaments.	Ei koristeita.
+Studs in the corners.	Niittejä kulmissa.
+Rivets along the long sides.	Niittejä pitkillä sivuilla.
+Pearls strung along the long sides.	Helmiä pitkillä sivuilla.
+Crosses in the corners.	Ristejä kulmissa.
+Brackets mark the corners around the cursor.	Kulmamerkit merkitsevät kulmat osoittimen ympärillä.
+Rosettes in the corners.	Ruusukkeita kulmissa.
+Diamonds in the middle of the long sides.	Salmiakkeja pitkien sivujen keskellä.
+Little leaves in the middle of the long sides.	Pieniä lehtiä pitkien sivujen keskellä.
+A fine frame inside, with rosettes and diamonds.	Hieno sisäkehys, jossa on ruusukkeita ja salmiakkeja.
+A swirl from the middle of the cursor.	Kiehkura osoittimen keskeltä.
+Scrolls curl at the tail.	Voluutat kiertyvät hännässä.
+Chevrons point out of the tip and the tail.	Kulmanuolet osoittavat ulos kärjestä ja hännästä.
+Little fans open in the corners.	Pienet viuhkat avautuvat kulmissa.
+Three stepped lines into each corner, the way the twenties did it.	Kolme porrastettua viivaa joka kulmassa, kuten 20-luvulla tehtiin.
+A little crown inside, near the tail.	Pieni kruunu sisällä, lähellä häntää.
+Two half wreaths hold the cursor.	Kaksi puolikasta seppelettä pitelee osoitinta.
+Filled in, nothing more.	Täytetty, ei muuta.
+A light wash you can see through.	Kevyt sävy, jonka läpi näkee.
+Two halves side by side, in the first and the second color.	Kaksi puolikasta vierekkäin, ensimmäisessä ja toisessa värissä.
+The tail cut off in the second color.	Häntä leikattu toiseen väriin.
+Milky and speckled.	Maitomainen ja pilkullinen.
+Pressed out, lit from the top left.	Koholla, valo vasemmalta ylhäältä.
+Stands on a darker side, like a key.	Seisoo tummemman kyljen päällä kuin näppäin.
+Brushed metal in your color.	Harjattua metallia valitsemassasi värissä.
+Woven carbon fibre.	Kudottua hiilikuitua.
+Scanlines on a glowing screen.	Juovia hehkuvalla näytöllä.
+Wide stripes, glossy like a sweet.	Leveitä raitoja, kiiltäviä kuin karamelli.
+Dots that grow toward the tail.	Pisteitä, jotka kasvavat häntää kohti.
+A rainbow sheen.	Sateenkaaren kiiltoa.
+Fades in from nothing at the tail.	Häivyttyy esiin tyhjästä hännän kohdalla.
+An old wallpaper pattern.	Vanha tapettikuvio.
+Deep, with a soft sheen.	Syvä, pehmeästi kiiltävä.
+Pale stone with winding veins.	Vaaleaa kiveä, jossa kiemurtelee suonia.
+A thick darker strip along the bottom.	Paksu tummempi kaistale alareunassa.
+A soft stripe of the second color through the middle.	Pehmeä raita toista väriä keskellä.
+Light in the second color spills out underneath.	Toisen värin valoa valuu alta.
+A web spun from the tip.	Kärjestä kudottu verkko.
+Grain around a knot.	Syitä oksankohdan ympärillä.
+Chips of stone in your colors.	Kivensiruja omissa väreissäsi.
+A cracked glaze.	Säröillyt lasite.
+The lines of a map.	Kartan viivat.
+Clouds and stars.	Pilviä ja tähtiä.
+A pebbled grain.	Nystyräinen pinta.
+Panes of color held by dark lead.	Värilasiruutuja tummissa lyijypuitteissa.
+Nothing but the shadow, and the lines and ornaments.	Vain varjo, viivat ja koristeet.
+Nothing at all, so only the lines and ornaments are left.	Ei mitään, joten vain viivat ja koristeet jäävät.
+Evenly spaced dots along the path, shrinking toward the end.	Tasavälein pisteitä reitillä, loppua kohti pieneneviä.
+Bubbles let go along the path, swaying as they float up.	Matkan varrelle päästettyjä kuplia, jotka huojuvat noustessaan.
+A tail that tapers away behind the pointer, brightest at its head.	Osoittimen perässä kapeneva pyrstö, kirkkain edestä.
+Echoes	Kaiut
+Rings left along the path, widening as they fade.	Matkan varrelle jääviä renkaita, jotka laajenevat häipyessään.
+No trail: only the halo, if one is picked.	Ei vanaa: vain kehä, jos sellainen on valittu.
+A smooth glowing band that follows every curve.	Sileä hehkuva nauha, joka seuraa jokaista kaarta.
+Sparks fly off the pointer as it moves, then fall and burn out.	Osoittimesta lentää liikkuessa kipinöitä, jotka putoavat ja sammuvat.
+Pick Made in Plume above to wear this cursor.	Ota tämä osoitin käyttöön valitsemalla yltä Plumessa tehty.
+Sets the trail, the halo and their colors in one click. Anything can be changed afterwards.	Asettaa vanan, kehän ja niiden värit yhdellä napsautuksella. Kaikkea voi muuttaa jälkeenpäin.
+Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor.	Ottaa käyttöön Plumessa tehdyn osoittimen, joka näyttää tältä. Muotoa, värejä ja viivoja voi muuttaa kohdassa Osoitin.
+No cursor themes found in ~/.local/share/icons, ~/.icons or /usr/share/icons.	Osoitinteemoja ei löytynyt kansioista ~/.local/share/icons, ~/.icons tai /usr/share/icons.

@@ -1,0 +1,52 @@
+Ready-made	Valmiit
+WEARING	KÄYTÖSSÄ
+ONE LOOK	YKSI ULKOASU
+PAIRED	PARITETTU
+The strip along the top: workspaces, clock, media and your widgets.	Yläreunan kaistale: työtilat, kello, media ja pienoisohjelmasi.
+Your apps at the edges of the screen.	Sovelluksesi näytön reunoilla.
+Messages from apps, in the corner. Super + Shift + N: do not disturb. Super + Ctrl + N: re-read saved notifications. The bar's bell counts new ones and opens them in its quick panel.	Sovellusten viestit kulmassa. Super + Shift + N: älä häiritse. Super + Ctrl + N: lue tallennetut ilmoitukset uudelleen. Palkin kello laskee uudet ja avaa ne pikapaneelissaan.
+Shows the volume and brightness as they change.	Näyttää äänenvoimakkuuden ja kirkkauden niiden muuttuessa.
+The snap grid on floating windows, opened from the maximize corner.	Kelluvien ikkunoiden kiinnitysruudukko, avautuu suurennuskulmasta.
+What is playing, on the bar: a live visualizer, the cover and the buttons.	Mitä soi, palkissa: elävä visualisointi, kansikuva ja painikkeet.
+Find and open apps.	Etsi ja avaa sovelluksia.
+Aequalyn's own lock screen (Quickshell session lock) with password and Glance PAM.	Aequalynin oma lukitusnäyttö (Quickshellin istuntolukko), jossa on salasana ja Glance-PAM.
+Plugins, themes, cursors, wallpapers and looks from git, checked before they are kept.	Liitännäisiä, teemoja, osoittimia, taustakuvia ja ulkoasuja gitistä, tarkistettuina ennen säilyttämistä.
+Every program, desktop and command line, by category.	Kaikki ohjelmat, työpöydältä ja komentoriviltä, luokittain.
+Curated install options by group: AI, Service, Development, Editor, Style, Gaming, Browser and Terminal.	Valikoituja asennuksia ryhmittäin: tekoäly, palvelu, kehitys, editori, tyyli, pelaaminen, selain ja pääte.
+Choose the apps that open your links, files and mail.	Valitse sovellukset, jotka avaavat linkkisi, tiedostosi ja sähköpostisi.
+The theme and wallpaper pickers, and the look pages here.	Teeman ja taustakuvan valitsimet sekä täällä olevat ulkoasusivut.
+Every window, in one of twelve layouts, with live previews.	Kaikki ikkunat jossakin kahdestatoista asettelusta, elävin esikatseluin.
+Aequalyn FM: tabs, bookmarks, preview, network drives and every app's Open/Save dialog.	Aequalyn FM: välilehdet, kirjanmerkit, esikatselu, verkkoasemat ja kaikkien sovellusten avaa/tallenna-ikkuna.
+Change every shortcut: press your own keys for what Aequalyn does.	Vaihda mikä tahansa pikanäppäin: paina omat näppäimesi Aequalynin toiminnoille.
+Everything you copied, text and images.	Kaikki kopioimasi, teksti ja kuvat.
+Desktop widgets behind your windows: clocks, dates, system readings, media and notes.	Työpöydän pienoisohjelmia ikkunoiden takana: kellot, päivämäärät, järjestelmän lukemat, media ja muistiinpanot.
+Lock, log out, restart, shut down.	Lukitse, kirjaudu ulos, käynnistä uudelleen, sammuta.
+The screen map: arrange, scale and turn screens on and off.	Näyttökartta: järjestä, skaalaa ja kytke näyttöjä päälle ja pois.
+Keeps the screen awake while it is on.	Pitää näytön hereillä ollessaan päällä.
+Your own cursor, and trails and halos around the pointer.	Oma osoittimesi sekä vanat ja kehät sen ympärillä.
+A graphing calculator with its keys: sums with the answer as you type, equations solved, graphs, tables and lists.	Graafinen laskin näppäimineen: laskut, joiden tulos näkyy kirjoittaessa, ratkaistut yhtälöt, kuvaajat, taulukot ja luettelot.
+Click any pixel on the screen; its colour is copied as #rrggbb.	Napsauta mitä tahansa näytön kuvapistettä; sen väri kopioidaan muodossa #rrggbb.
+Find an emoji by name; Enter copies it.	Etsi emoji nimellä; Enter kopioi sen.
+One page to jot things down, saved as you type to ~/Documents/Notes.md.	Yksi sivu muistiinpanoille, tallentuu kirjoittaessa tiedostoon ~/Documents/Notes.md.
+Every key binding, searchable: what to press and what it does.	Kaikki näppäinyhdistelmät haettavina: mitä painaa ja mitä se tekee.
+A quick guide to Aequalyn, keybindings, Hyprland, Arch, Neovim, Bash, tmux, Herdr, and the community.	Pikaopas Aequalyniin, pikanäppäimiin, Hyprlandiin, Archiin, Neovimiin, Bashiin, tmuxiin, Herdriin ja yhteisöön.
+Pick UI and mono fonts for the whole desktop.	Valitse käyttöliittymän ja tasalevyinen fontti koko työpöydälle.
+Switch the bar (B), docks (D), lock screen (K), login screen (G), cursor (C), Showcase (W) and all of them at once (M) with Super + Ctrl.	Vaihda palkki (B), telakat (D), lukitusnäyttö (K), kirjautumisnäyttö (G), osoitin (C), Showcase (W) ja kaikki kerralla (M) näppäimillä Super + Ctrl.
+Every setting, plugin and action in one search.	Kaikki asetukset, liitännäiset ja toiminnot yhdessä haussa.
+How busy the computer is, and what uses the most.	Kuinka kuormitettu kone on ja mikä kuluttaa eniten.
+Box any text on the screen and it is copied as text. Needs tesseract.	Rajaa mikä tahansa näytön teksti, niin se kopioidaan tekstinä. Vaatii tesseractin.
+A countdown, a pomodoro or a stopwatch, shown on the bar while it runs.	Ajastin, pomodoro tai sekuntikello, joka näkyy palkissa käydessään.
+Do not disturb for a while, with a message when the time is up.	Älä häiritse hetkeen, ja viesti, kun aika on täynnä.
+The weather where you are, on the bar, and the next days.	Sää siellä missä olet, palkissa, sekä lähipäivät.
+How fast things come in and go out, on the bar.	Kuinka nopeasti dataa tulee ja lähtee, palkissa.
+Warmer colours in the evening, on a schedule or by hand.	Lämpimämmät värit illalla, aikataulun mukaan tai käsin.
+A message when the battery runs low, nearly empty, or is full.	Viesti, kun akku on vähissä, melkein tyhjä tai täynnä.
+Every 20 minutes, a reminder to rest your eyes.	20 minuutin välein muistutus lepuuttaa silmiä.
+A message when a disk is nearly full.	Viesti, kun levy on melkein täynnä.
+Column widths and window arrangement on niri, opened with Super + G.	Sarakeleveydet ja ikkunoiden järjestys nirissä, avautuu näppäimillä Super + G.
+Every window, in one of twelve layouts, opened with Alt + Tab.	Kaikki ikkunat jossakin kahdestatoista asettelusta, avautuu näppäimillä Alt + Tab.
+Your XCursor theme and size (no pointer effects on niri).	XCursor-teemasi ja koko (ei osoitintehosteita nirissä).
+A quick guide to Aequalyn, keybindings, niri, Arch, Neovim, Bash, tmux, Herdr, and the community.	Pikaopas Aequalyniin, pikanäppäimiin, niriin, Archiin, Neovimiin, Bashiin, tmuxiin, Herdriin ja yhteisöön.
+Column widths and window arrangement on labwc, opened with Super + G.	Sarakeleveydet ja ikkunoiden järjestys labwc:ssä, avautuu näppäimillä Super + G.
+Your XCursor theme and size (no pointer effects on labwc).	XCursor-teemasi ja koko (ei osoitintehosteita labwc:ssä).
+A quick guide to Aequalyn, keybindings, labwc, Arch, Neovim, Bash, tmux, Herdr, and the community.	Pikaopas Aequalyniin, pikanäppäimiin, labwc:hen, Archiin, Neovimiin, Bashiin, tmuxiin, Herdriin ja yhteisöön.

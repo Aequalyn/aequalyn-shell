@@ -1,0 +1,449 @@
+Showcase: Arrange could not load	Showcase: Ordna gick inte att läsa in
+Theme palette	Temats palett
+Duplicate	Duplicera
+No widgets on this screen. Add one from the bar at the top.	Inga widgetar på skärmen. Lägg till en från raden högst upp.
+Snap to grid	Fäst mot rutnät
+Done	Klar
+Drag to move	Dra för att flytta
+Network	Nätverk
+Load	Last
+Uptime	Drifttid
+Place	Plats
+How tall it is, in pixels. Drag its corner in Arrange to change it by hand.	Hur hög den är, i pixlar. Dra i hörnet i Ordna för att ändra för hand.
+Wider or narrower than the style's own shape, in percent.	Bredare eller smalare än stilens egen form, i procent.
+Across	I sidled
+Where its middle is, from the left edge (0) to the right (100).	Var mitten är, från vänsterkanten (0) till höger (100).
+Where its middle is, from the top (0) to the bottom (100).	Var mitten är, uppifrån (0) och ner (100).
+Show on	Visa på
+Main screen	Huvudskärmen
+Your main screen, every screen (each with its own copy in the same place), or one screen. In Arrange you can also drag it to another screen.	Huvudskärmen, alla skärmar (var och en med en egen kopia på samma plats) eller en viss. I Ordna kan du också dra den till en annan skärm.
+Like the Card tab	Som fliken Kort
+No card	Inget kort
+No card leaves just this widget's ink on the wallpaper, whatever the Card tab says.	Inget kort lämnar bara widgetens bläck på bakgrundsbilden, vad fliken Kort än säger.
+From Colors	Från Färger
+Palette 1	Palett 1
+Palette 2	Palett 2
+Palette 3	Palett 3
+Palette 4	Palett 4
+Palette 5	Palett 5
+Palette 6	Palett 6
+From Colors follows the Colors tab. A palette color takes one of your theme's own colors for this widget.	Från Färger följer fliken Färger. En palettfärg tar en av temats egna färger för widgeten.
+How strongly this widget shows.	Hur starkt widgeten syns.
+Caption	Bildtext
+A small line under the widget, like a city's name under its clock.	En liten rad under widgeten, som stadens namn under dess klocka.
+The time, in any of the faces.	Tiden, med valfri urtavla.
+How it tells the time.	Hur den visar tiden.
+Time	Tid
+Off counts to 12 and shows AM and PM where the face has room.	Av räknar till 12 och visar AM och PM där det får plats.
+Seconds	Sekunder
+Faces that have no place for them leave them out.	Urtavlor utan plats för dem utelämnar dem.
+Leading zero	Inledande nolla
+Blink the colon	Blinka kolonet
+The colon fades every other second.	Kolonet tonar bort varannan sekund.
+Time zone	Tidszon
+Empty is your own time. A zone like Asia/Tokyo makes a world clock; put the city in Caption.	Tomt är din egen tid. En zon som Asia/Tokyo ger en världsklocka; skriv staden i Bildtext.
+The date, a calendar, the year or the moon.	Datumet, en kalender, året eller månen.
+How it shows the date.	Hur den visar datumet.
+Weeks start on Monday	Veckan börjar på måndag
+Off starts them on Sunday.	Av börjar den på söndag.
+How busy your computer is: processor, memory, disk, battery and more.	Hur upptagen datorn är: processor, minne, disk, batteri och mer.
+How it shows the readings.	Hur den visar mätvärdena.
+Readings	Mätvärden
+Pick what to show, in the order you click them. Battery and Heat show only where the computer has them.	Välj vad som visas, i den ordning du klickar. Batteri och Värme visas bara där datorn har dem.
+Update every	Uppdatera var
+Seconds between readings.	Sekunder mellan mätningarna.
+Heat in °F instead of °C.	Värme i °F i stället för °C.
+The folder whose disk Disk measures.	Mappen vars disk mäts.
+What is playing, from any music or video app.	Vad som spelas, från vilken musik- eller videoapp som helst.
+How it shows the music.	Hur den visar musiken.
+Music	Musik
+Hide it	Dölj den
+Say so	Säg det
+Hide it keeps the desktop clear until something plays.	Dölj den håller skrivbordet rent tills något spelas.
+Only from	Bara från
+Empty follows whatever is playing. A name keeps it to that app.	Tomt följer det som spelas. Ett namn håller det till den appen.
+Your own words: a note, quotes, a greeting or a countdown.	Dina egna ord: en anteckning, citat, en hälsning eller en nedräkning.
+How it sets the text.	Hur den sätter texten.
+Shows	Visar
+A note	En anteckning
+Quotes	Citat
+A greeting	En hälsning
+A countdown	En nedräkning
+Time since	Tid sedan
+A note is your text. Quotes takes a new one each day from the ones you write, split by |. A greeting changes with the time of day. A countdown counts down to a date; Time since counts up from one.	En anteckning är din text. Citat tar ett nytt varje dag av dem du skriver, åtskilda med |. En hälsning ändras med tiden på dagen. En nedräkning räknar ner till ett datum; Tid sedan räknar upp från ett.
+Make something beautiful today.	Skapa något vackert i dag.
+The note, your quotes (split by |, an author after —), what a countdown is for, or a line under a greeting.	Anteckningen, dina citat (åtskilda med |, författare efter —), vad en nedräkning gäller eller en rad under en hälsning.
+Small line	Liten rad
+A smaller line: the author of a note, or the name a greeting says.	En mindre rad: anteckningens författare eller namnet i hälsningen.
+Countdown	Nedräkning
+YYYY-MM-DD, with a time if you like: 2027-05-15 21:00.	ÅÅÅÅ-MM-DD, med tid om du vill: 2027-05-15 21:00.
+Count in	Räkna i
+Best fit	Det som passar bäst
+Days	Dagar
+Days, hours, minutes	Dagar, timmar, minuter
+Best fit uses days, then hours, then minutes as it gets close.	Det som passar bäst använder dagar, sedan timmar, sedan minuter när det närmar sig.
+When it's here	När det är dags
+It's here!	Nu är det dags!
+What a countdown says once the date has come.	Vad en nedräkning säger när dagen är inne.
+Good night	God natt
+Set a date for this countdown in its settings	Ange ett datum för nedräkningen i dess inställningar
+Not yet	Inte än
+Quiet	Tyst
+Every day is a page you get to write — the desk	Varje dag är en sida du får skriva — skrivbordet
+Morning edition	Morgonupplagan
+Form follows function	Formen följer funktionen
+Widgets on the desktop	Widgetar på skrivbordet
+Off clears the desktop, with all your widgets and settings kept.	Av rensar skrivbordet, med alla widgetar och inställningar kvar.
+Start from a look	Börja från ett utseende
+Sets the widgets, their cards, colors and type in one go. Change anything after, it's yours.	Ställer in widgetar, kort, färger och typsnitt på en gång. Ändra vad du vill efteråt, det är ditt.
+Keep my widgets	Behåll mina widgetar
+On, a look only changes how your widgets look, not which ones there are or where.	På: ett utseende ändrar bara hur widgetarna ser ut, inte vilka som finns eller var.
+Your looks	Dina utseenden
+Twenty places to keep the desktop as it is now, widgets and all.	Tjugo platser att spara skrivbordet som det är nu, med widgetar och allt.
+Widgets	Widgetar
+On your desktop	På ditt skrivbord
+Add widgets, pick one to change it, or arrange them on the desktop by hand.	Lägg till widgetar, välj en att ändra eller ordna dem för hand på skrivbordet.
+Follow Aequalyn	Följ Aequalyn
+My own	Mina egna
+Theme takes your theme's colors. Bar and Dock take the colors that one has, whichever way you set them. They change with it, and the Colors tab waits until you choose My own.	Tema tar temats färger. Rad och Docka tar de färger den har, hur du än ställt in dem. De ändras med den, och fliken Färger väntar tills du väljer Mina egna.
+Shape and surface	Form och yta
+Every card gets the shape, surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, and changes with it. The tabs for those wait until you choose My own. Without a dock, Dock is the bar.	Varje kort får radens eller din första dockas form, yta, fyllning, textur, djup, linjer, ornament, skugga och opacitet och ändras med den. De flikarna väntar tills du väljer Mina egna. Utan docka är Docka raden.
+The card each widget sits on.	Kortet varje widget ligger på.
+On top	Upptill
+At the bottom	Nedtill
+Keeps the corners on one side square, the other side stays round. Also for the ends that round their corners.	Håller hörnen på ena sidan raka, den andra förblir rund. Även för ändar som rundar sina hörn.
+For the shapes with round corners.	För former med runda hörn.
+Room inside	Plats inuti
+Space between the card's edge and the widget, as a part of the widget's size.	Avstånd mellan kortets kant och widgeten, som en del av widgetens storlek.
+What the card is made of.	Vad kortet är gjort av.
+Card opacity	Kortets opacitet
+How much of the wallpaper shows through.	Hur mycket av bakgrundsbilden som syns igenom.
+Gradient fades into a second color, set below. Glass adds a shine along the top.	Toning går över i en andra färg, vald nedan. Glas lägger till en glans längs toppen.
+Next theme color	Temats nästa färg
+Theme colors	Temats färger
+The color the gradient ends in. Theme colors runs the card through several colors of your Aequalyn theme.	Färgen toningen slutar i. Temats färger låter kortet gå genom flera färger i ditt Aequalyn-tema.
+Gradient runs	Toningen går
+Which way the card fades.	Åt vilket håll kortet tonar.
+A faint texture over the card.	En svag textur över kortet.
+A light and a dark edge make the card stand out or sink in.	En ljus och en mörk kant får kortet att stå ut eller sjunka in.
+Deep	Djup
+Lifted	Lyft
+Under the card. Glow shines in the accent instead.	Under kortet. Sken lyser i accenten i stället.
+The edge of the card. Lines follow the card's shape.	Kortets kant. Linjer följer kortets form.
+Color and width	Färg och bredd
+Window border draws the lines like your windows' border, with the same gradient and angle. Custom uses a color you choose.	Fönsterram ritar linjerna som dina fönsterramar, med samma toning och vinkel. Egen använder en färg du väljer.
+Line's own color	Linjens egen färg
+The color of the lines, with Line color set to Custom.	Linjernas färg, när Linjefärg är Egen.
+Rail on	Skena på
+Top and bottom	Upptill och nedtill
+Which side of the card the rail runs along. Line width sets how thick it is.	Vilken sida av kortet skenan löper längs. Linjebredd anger hur tjock den är.
+Fades the lines from their own color into a second one.	Tonar linjerna från sin egen färg till en andra.
+Fade into	Tona till
+The second color. Theme colors runs the lines, and the rails and brackets drawn with them, through several colors of your Aequalyn theme.	Den andra färgen. Temats färger låter linjerna, och skenorna och hakarna som ritas med dem, gå genom flera färger i ditt Aequalyn-tema.
+Decoration	Dekoration
+Decoration on the card, in the accent. Ornaments sit where the card's shape has its corners.	Dekoration på kortet, i accenten. Ornament sitter där kortets form har sina hörn.
+Type	Typsnitt
+UI font and Mono font follow the ones you choose in Text, live. The others come with Showcase. Search finds every font on your computer.	Gränssnittstypsnitt och Mono-typsnitt följer dem du väljer i Text direkt. De andra följer med Showcase. Sökningen hittar alla typsnitt på datorn.
+Styles with their own lettering	Stilar med egna bokstäver
+Keep theirs	Behåll deras
+Use this font too	Använd det här även där
+Some widgets bring a serif, a mono or a display font of their own. Use this font too writes those in your font as well; with the UI font, mono lettering is in the Mono font. Picking a font turns it on.	Vissa widgetar har ett eget serif-, mono- eller rubriktypsnitt. Använd det här även där skriver dem i ditt också; med gränssnittstypsnittet står mono-delar i Mono-typsnittet. Att välja ett typsnitt slår på det.
+Weight	Vikt
+On the wallpaper	På bakgrundsbilden
+Text effect	Texteffekt
+Soft shadow	Mjuk skugga
+Deep shadow	Djup skugga
+Helps widgets without a card read on any wallpaper. Glow shines in the accent.	Hjälper widgetar utan kort att synas på alla bakgrundsbilder. Sken lyser i accenten.
+Scheme	Färgschema
+Follow theme matches your Aequalyn theme live. Theme palette gives every widget its own color from the theme. Window borders takes your windows' border colors and spreads them across the screen. Custom lets you choose them yourself. Monochrome uses no color at all.	Följ temat matchar ditt Aequalyn-tema direkt. Temats palett ger varje widget en egen färg ur temat. Fönsterramar sprider dina fönsterramars färger över skärmen. Egen låter dig välja själv. Monokrom använder ingen färg alls.
+Custom colors	Egna färger
+The card, the text and the accent.	Kortet, texten och accenten.
+Text without a card	Text utan kort
+Theme text	Temats text
+Bar text	Radens text
+The color of widgets that sit straight on the wallpaper.	Färgen på widgetar som sitter direkt på bakgrundsbilden.
+Widget opacity	Widgetarnas opacitet
+How strongly every widget shows. Each widget can be lighter still.	Hur starkt alla widgetar syns. Var och en kan vara ännu svagare.
+Motion	Rörelse
+Appear	Visas
+Appearing	Hur de visas
+Rise	Stig
+Slide	Glid
+Pop	Poppa upp
+Unfold	Vik ut
+How the widgets come in: when the shell starts, when you switch them on, and when a look changes them.	Hur widgetarna kommer in: när skalet startar, när du slår på dem och när ett utseende ändrar dem.
+One after another	En efter en
+Each widget comes in a moment after the one before.	Varje widget kommer strax efter den förra.
+Speed	Hastighet
+Milliseconds. 0 turns every animation off.	Millisekunder. 0 stänger av alla animationer.
+Clocks	Klockor
+Sweeping second hands	Svepande sekundvisare
+Second hands glide instead of ticking. Uses a little more power.	Sekundvisarna glider i stället för att ticka. Drar lite mer ström.
+Flip and roll	Fälla och rulla
+Flip and Odometer animate as the digits change.	Flip och Vägmätare rör sig när siffrorna ändras.
+Show widgets	Visa widgetar
+On empty workspaces	På tomma arbetsytor
+Unless fullscreen	Utom i helskärm
+They always sit behind your windows. On empty workspaces hides them while windows are open; Unless fullscreen hides them under a fullscreen window.	De ligger alltid bakom fönstren. På tomma arbetsytor döljer dem medan fönster är öppna; Utom i helskärm döljer dem under ett helskärmsfönster.
+Milliseconds the widgets take to hide and come back.	Millisekunder det tar för widgetarna att döljas och komma tillbaka.
+Everything's size	Storlek på allt
+Makes every widget bigger or smaller at once, for a high resolution screen.	Gör alla widgetar större eller mindre på en gång, för en högupplöst skärm.
+Sizes follow	Storlekar följer
+Pixels	Pixlar
+Each screen's height	Varje skärms höjd
+Pixels keeps a widget the same size everywhere. Each screen's height grows it on a tall screen and shrinks it on a small one, so a widget shown on every screen looks the same on all of them.	Pixlar håller widgeten lika stor överallt. Varje skärms höjd gör den större på en hög skärm och mindre på en liten, så den ser likadan ut på alla.
+Where widgets set to Main screen go. Automatic takes the first screen Hyprland lists.	Vart widgetar på Huvudskärmen hamnar. Automatiskt tar den första skärm Hyprland listar.
+When a screen is unplugged	När en skärm kopplas ur
+Move its widgets to the main screen	Flytta dess widgetar till huvudskärmen
+Hide them until it's back	Dölj dem tills den är tillbaka
+Widgets keep their screen in their settings either way, and go back to it when you plug it in again.	Widgetarna minns sin skärm oavsett och går tillbaka dit när du ansluter den igen.
+Snap to a grid	Fäst mot ett rutnät
+Widgets you drag in Arrange line up on a grid. Hold Shift to place freely.	Widgetar du drar i Ordna radas upp i ett rutnät. Håll Shift för att placera fritt.
+Grid size	Rutnätets storlek
+Pixels between the grid lines.	Pixlar mellan rutnätets linjer.
+Shade while arranging	Skugga medan du ordnar
+How dark the desktop gets behind the widgets you arrange.	Hur mörkt skrivbordet blir bakom widgetarna du ordnar.
+Panel	Panel
+Button	Knapp
+Bar button	Radknapp
+Button text	Knappens text
+Desk	Skrivbord
+Shown when the button shows text.	Visas när knappen visar text.
+Show / hide	Visa / dölj
+What a middle click on the button does.	Vad ett mittenklick på knappen gör.
+What a right click on the button does.	Vad ett högerklick på knappen gör.
+Where the button opens the settings. You can always pop it out or dock it back from the header.	Var knappen öppnar inställningarna. Du kan alltid lossa eller docka dem från huvudet.
+Panel width	Panelens bredd
+How wide the panel opens.	Hur bred panelen öppnas.
+Panel height	Panelens höjd
+How tall the panel opens.	Hur hög panelen öppnas.
+Spacing	Mellanrum
+Compact	Kompakt
+Comfortable	Bekvämt
+Spacious	Luftigt
+How much air there is between things in this panel.	Hur mycket luft det är mellan sakerna i panelen.
+Panel roundness	Panelens rundning
+Draw the panel edge in color instead of a plain neutral line.	Rita panelens kant i färg i stället för en enkel neutral linje.
+When your theme's window border is a gradient, the panel outline runs through all its colors, at the same angle.	När temats fönsterram är en toning går panelens kontur genom alla dess färger, i samma vinkel.
+Outline color	Konturens färg
+Border's first	Ramens första
+Border's middle	Ramens mittersta
+Border's last	Ramens sista
+The one color of the outline when it isn't a gradient.	Konturens enda färg när den inte är en toning.
+Panel tint	Panelens ton
+How much of the accent color washes over the panel background.	Hur mycket av accentfärgen som tonar panelens bakgrund.
+Panel opacity	Panelens opacitet
+Background of this panel.	Den här panelens bakgrund.
+Sun	Sön
+Mon	Mån
+Tue	Tis
+Wed	Ons
+Thu	Tor
+Fri	Fre
+Sat	Lör
+Jan	Jan
+Feb	Feb
+Mar	Mar
+Apr	Apr
+May	Maj
+Jun	Jun
+Jul	Jul
+Aug	Aug
+Sep	Sep
+Oct	Okt
+Nov	Nov
+Dec	Dec
+New moon	Nymåne
+Waxing crescent	Tilltagande skära
+First quarter	Första kvarteret
+Waxing gibbous	Tilltagande måne
+Full moon	Fullmåne
+Waning gibbous	Avtagande måne
+Last quarter	Sista kvarteret
+Waning crescent	Avtagande skära
+One line	En rad
+One line writes the day and the date.	En rad skriver dagen och datumet.
+Stacked	Staplad
+Stacked sets a big day of the month between the weekday and the month.	Staplad sätter en stor dag i månaden mellan veckodag och månad.
+Tear-off	Avrivningsblad
+Tear-off is a calendar page: the month on a colored band, the day big under it.	Avrivningsblad är en kalendersida: månaden på ett färgat band, dagen stor under.
+Letter	Brev
+Letter writes it out the old way: Friday, the sixteenth of October.	Brev skriver ut det på gammalt vis: fredag den sextonde oktober.
+ISO is the date as numbers, with the week and the day of the year under it.	ISO är datumet i siffror, med veckan och dagen på året under.
+Week	Vecka
+Week shows the seven days of this week, today marked.	Vecka visar veckans sju dagar, med i dag markerad.
+Month	Månad
+Month is this month's calendar, today circled.	Månad är månadens kalender, med i dag inringad.
+Year dots	Årsprickar
+Year dots is the whole year, a row of dots for each month: the days gone are filled in.	Årsprickar är hela året, en rad prickar per månad: dagar som gått är ifyllda.
+Progress shows how far through the year, the month, the week and the day you are.	Förlopp visar hur långt året, månaden, veckan och dagen har kommit.
+Year	År
+Moon	Måne
+Moon shows tonight's moon, lit the way it is, with the date beside it.	Måne visar nattens måne, belyst som den är, med datumet bredvid.
+Plain	Enkel
+Plain is the time and nothing else, as big as it fits.	Enkel är bara tiden, så stor den får plats.
+Stacked puts the minutes under the hours.	Staplad sätter minuterna under timmarna.
+Sidecar	Sidovagn
+Sidecar keeps the seconds and AM or PM small beside the time.	Sidovagn håller sekunderna och AM eller PM små bredvid tiden.
+Editorial	Magasin
+Editorial sets a huge hour beside the minutes and the day, like a magazine cover.	Magasin sätter en enorm timme bredvid minuterna och dagen, som ett tidningsomslag.
+In words	I ord
+In words spells the time out, to the minute.	I ord skriver ut tiden, på minuten.
+Roughly	Ungefär
+Roughly says it the way a person would: almost half past four.	Ungefär säger det som en människa skulle: nästan halv fem.
+Letter grid	Bokstavsruta
+Letter grid lights up the words in a square of letters. The dots count the minutes past each five.	Bokstavsruta tänder orden i en kvadrat av bokstäver. Prickarna räknar minuterna efter varje femma.
+Binary shows each digit as a column of lights, read from the bottom up: 1, 2, 4, 8.	Binär visar varje siffra som en kolumn av ljus, läst nerifrån: 1, 2, 4, 8.
+LCD draws digits from seven segments, with the unlit ones faintly there.	LCD ritar siffror av sju segment, med de släckta svagt synliga.
+Flip turns its cards over each minute.	Flip vänder sina kort varje minut.
+Dot matrix	Punktmatris
+Dot matrix builds the digits out of little lights.	Punktmatris bygger siffrorna av små ljus.
+Nixie glows in glass tubes, the way the first digital clocks did.	Nixie lyser i glasrör, som de första digitala klockorna.
+Odometer	Vägmätare
+Odometer rolls each digit up into place.	Vägmätare rullar upp varje siffra på plats.
+Roman	Romersk
+Roman writes the hour and the minute in Roman numerals, between two fine rules.	Romersk skriver timme och minut med romerska siffror mellan två fina linjer.
+Totem	Totem
+Totem stacks the four digits in a column, for a narrow spot.	Totem staplar de fyra siffrorna i en kolumn, för en smal plats.
+Day bars	Dagstaplar
+Day bars fill up as the day, the hour and the minute go by.	Dagstaplar fylls medan dagen, timmen och minuten går.
+Classic is a round dial with numbers, minute marks and three hands.	Klassisk är en rund urtavla med siffror, minutstreck och tre visare.
+Minimal keeps four marks and slim hands.	Minimal har fyra streck och smala visare.
+Ornate	Utsmyckad
+Ornate has Roman numerals, a beaded double ring and carved hands.	Utsmyckad har romerska siffror, en dubbel pärlring och snidade visare.
+Orbit sends a dot round a ring for the hours, the minutes and the seconds.	Orbit skickar en prick runt en ring för timmar, minuter och sekunder.
+Rings	Ringar
+Rings fill three arcs as the hours, minutes and seconds go round.	Ringar fyller tre bågar medan timmar, minuter och sekunder går runt.
+Bauhaus tells the time with a disc, a triangle and a square.	Bauhaus visar tiden med en skiva, en triangel och en kvadrat.
+Pie	Tårta
+Pie fills a slice for the hours and rings round for the minutes.	Tårta fyller en bit för timmarna och en ring för minuterna.
+Radar sweeps round once a minute and marks the hour and the minute as blips.	Radar sveper runt en gång i minuten och markerar timmen och minuten som prickar.
+Day dial	Dygnstavla
+Day dial goes round once a day: noon at the top, midnight at the bottom, the night shaded.	Dygnstavla går runt en gång per dygn: mitt på dagen överst, midnatt nederst, natten skuggad.
+No card leaves the widget on your wallpaper, like ink on the desktop.	Inget kort lämnar widgeten på bakgrundsbilden, som bläck på skrivbordet.
+Cut corners are clipped at an angle.	Kapade hörn är snett avskurna.
+Ticket	Biljett
+Ticket has its corners bitten out.	Biljett har hörnen utbitna.
+Stamp has a perforated edge, like a postage stamp.	Frimärke har en tandad kant, som ett frimärke.
+Scalloped has a beaded edge all the way round.	Uddig har en pärlkant hela vägen runt.
+Arched	Välvd
+Arched rounds the top, like a window or a mirror.	Välvd rundar toppen, som ett fönster eller en spegel.
+Ogee	Kölbåge
+Ogee rises to an onion point, like a palace window.	Kölbåge stiger till en lökspets, som ett palatsfönster.
+Cartouche curls in at the corners and swells at the sides, the old framed label.	Kartusch rullar in sig i hörnen och sväller i sidorna, den gamla inramade etiketten.
+Crest	Vapen
+Crest ends in a point at the bottom, like a shield.	Vapen slutar i en spets nedtill, som en sköld.
+Hexagon	Sexhörning
+Hexagon comes to a point on the left and the right.	Sexhörning har en spets till vänster och höger.
+Folder	Mapp
+Folder has a tab on its top edge.	Mapp har en flik i överkanten.
+Instant photo	Direktbild
+Instant photo leaves a wide border at the bottom.	Direktbild lämnar en bred kant nedtill.
+Circle keeps the widget square, so it suits round clocks.	Cirkel håller widgeten kvadratisk, så den passar runda klockor.
+Slanted leans its sides, like a parallelogram.	Lutande lutar sidorna som ett parallellogram.
+Arrows points one way, or both.	Pilar pekar åt ett håll, eller båda.
+Stepped steps in halfway down.	Trappad kliver in halvvägs ner.
+Sail sweeps one corner across the whole height.	Segel sveper ett hörn över hela höjden.
+Scalloped ends	Uddiga ändar
+Scalloped ends have two round bites on each side.	Uddiga ändar har två runda tuggor på varje sida.
+Wave runs a soft S down each end.	Våg drar ett mjukt S nedför varje ände.
+Braces puts the card between curly brackets.	Klamrar sätter kortet mellan klammerparenteser.
+Carved corners	Snidade hörn
+Carved corners scoop the corners in, like an old picture frame.	Snidade hörn gröper in hörnen, som en gammal tavelram.
+Scroll curls a volute inside each round end.	Rullar en volut i varje rund ände.
+Inset	Indragen
+Inset runs a few pixels inside the edge.	Indragen löper några pixlar innanför kanten.
+Rail is a bar of the accent on one side, set below.	Skena är en stapel i accenten på en sida, vald nedan.
+Glow shines softly around the card.	Sken lyser mjukt runt kortet.
+Neon is a bright tube with a halo.	Neon är ett klart rör med en gloria.
+Wavy waves all the way round.	Vågig vågar hela vägen runt.
+Sawtooth zigzags all the way round.	Sågtand går i sicksack hela vägen runt.
+Stitched sews it a little way inside, like leather.	Sydd syr den en bit in, som läder.
+Rope twists all the way round.	Rep tvinnas hela vägen runt.
+Beads string round the edge.	Pärlband träs runt kanten.
+Sketched looks drawn by hand, twice and not quite on top.	Skissad ser handritad ut, två gånger och inte riktigt ovanpå.
+Gilded	Förgylld
+Gilded is a carved frame in your accent: a bright shine, a dark crease, and a thin inner line.	Förgylld är en snidad ram i din accent: en ljus glans, ett mörkt veck och en tunn inre linje.
+Unknown track	Okänd låt
+Cover puts the album art beside the title, the artist and how far along it is.	Omslag sätter albumbilden bredvid titeln, artisten och hur långt den har kommit.
+Album	Album
+Album shows the cover big, the title and artist under it.	Album visar omslaget stort, titeln och artisten under.
+One line fits the title and the artist on a single line, with a hairline of progress.	En rad får plats med titel och artist på en rad, med en hårfin förloppslinje.
+Vinyl	Vinyl
+Vinyl spins a record with the cover as its label while the music plays.	Vinyl snurrar en skiva med omslaget som etikett medan musiken spelar.
+Big title	Stor titel
+Big title sets the song's name large, the artist under it.	Stor titel sätter låtens namn stort, artisten under.
+Rings fill a circle for each reading.	Ringar fyller en cirkel per mätvärde.
+Bars gives each reading a row with its name, a bar and the number.	Staplar ger varje mätvärde en rad med namn, stapel och siffra.
+Readout	Utskrift
+Readout prints the readings in a column, like a terminal.	Utskrift skriver mätvärdena i en kolumn, som en terminal.
+Graphs	Grafer
+Graphs draws the last minute of each reading as a line.	Grafer ritar varje mätvärdes senaste minut som en linje.
+Dots lights ten dots per reading, like an old stereo.	Prickar tänder tio prickar per mätvärde, som en gammal stereo.
+Gauges	Visarmätare
+Gauges swings a needle across a half dial for each reading.	Visarmätare svänger en nål över en halv tavla för varje mätvärde.
+Big number	Stor siffra
+Big number shows your first reading huge, the rest small beneath it.	Stor siffra visar det första mätvärdet enormt, resten smått under.
+Plain sets your text in your font, the smaller line under it.	Enkel sätter texten i ditt typsnitt, den mindre raden under.
+Quote sets it in italics between big quote marks, with the author under it.	Citat sätter den kursivt mellan stora citattecken, med författaren under.
+Headline	Rubrik
+Headline shouts it in tall capitals.	Rubrik ropar ut den i höga versaler.
+Terminal types it after a prompt, with a blinking cursor.	Terminal skriver den efter en prompt, med en blinkande markör.
+Banner	Banderoll
+Banner spaces it out in capitals between two rules.	Banderoll spärrar den i versaler mellan två linjer.
+Counter	Räknare
+Counter makes the number huge, for countdowns, with what it counts beside it.	Räknare gör siffran enorm, för nedräkningar, med det den räknar bredvid.
+Blackletter writes it in an old gothic hand.	Blackletter skriver den med gammal gotisk hand.
+Rivets run all the way round, a little inside.	Nitrader löper hela vägen runt, en bit in.
+Pearls string all the way round the edge, each with a shine.	Pärlor ligger runt hela kanten, var och en med en glans.
+Rosettes bloom in the corners.	Rosetter blommar i hörnen.
+Diamonds sit in the corners and the middles of the long sides.	Romber sitter i hörnen och mitt på långsidorna.
+Fleurons crown the top and the bottom.	Fleuroner kröner toppen och botten.
+Filigree curls fine lines out of each corner.	Filigran slingrar fina linjer ut ur varje hörn.
+Flourish sweeps a pen stroke across the top and the bottom.	Krusidull drar ett penndrag över toppen och botten.
+Scrolls curl in the corners, like the top of an old column.	Voluter rullar sig i hörnen, som toppen på en gammal kolonn.
+Chevrons point out of the left and the right side.	Vinkelpilar pekar ut från vänster och höger sida.
+Crown sets a little crown on the top edge.	Krona sätter en liten krona på överkanten.
+Laurels grow up both sides from the bottom.	Lagrar växer upp längs båda sidorna nerifrån.
+Check out my other plugins ↗	Kolla in mina andra tillägg ↗
+Empty	Tom
+All places taken	Alla platser upptagna
+Show all	Visa alla
+Save over	Skriv över
+Use	Använd
+Starting…	Startar…
+Reset all	Återställ allt
+Pop out	Lossa
+Alt+← →  groups  ·  changes show right away	Alt+← →  grupper  ·  ändringar syns direkt
+Every screen	Alla skärmar
+Search the fonts on your computer	Sök bland datorns typsnitt
+Search every setting	Sök i alla inställningar
+Changed only	Bara ändrade
+Popped out, the window manager sizes the window.	Lossat styr fönsterhanteraren storleken.
+Arrange on the desktop	Ordna på skrivbordet
+%1 marked	%1 markerade
+%1 pinned	%1 fästa
+%1 setting differs from the defaults	%1 inställning skiljer sig från standard
+%1 settings differ from the defaults	%1 inställningar skiljer sig från standard
+1 setting changed	1 inställning ändrad
+%1 settings changed	%1 inställningar ändrade
+Version %1	Version %1
+%1 widgets	%1 widgetar
+%1 is unplugged	%1 är urkopplad
+on every screen	på alla skärmar
+main screen	huvudskärmen
+Drag to move, onto another screen too  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  S: next screen  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Dra för att flytta, även till en annan skärm  ·  hörnet ändrar storlek  ·  Shift: inget rutnät  ·  pilarna knuffar  ·  S: nästa skärm  ·  D duplicerar  ·  Delete tar bort  ·  dubbelklicka för inställningar  ·  Esc klar
+Drag to move  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Dra för att flytta  ·  hörnet ändrar storlek  ·  Shift: inget rutnät  ·  pilarna knuffar  ·  D duplicerar  ·  Delete tar bort  ·  dubbelklicka för inställningar  ·  Esc klar
+%1 of %2 used	%1 av %2 använda
+Look %1	Utseende %1
+%1 of %2. Pick one to change it. Arrange lets you drag them on the desktop itself.	%1 av %2. Välj en att ändra. Med Ordna drar du dem direkt på skrivbordet.
+%1 window	%1 fönster
+%1 windows	%1 fönster
+click one to switch	klicka på ett för att byta
+hex, like #ff6a1f	hex, till exempel #ff6a1f
+recording	spelar in
+Settings for %1	Inställningar för %1
+Swap	Swap
+Zoom	Zoom
+Radar	Radar
+%1 widget	%1 widget

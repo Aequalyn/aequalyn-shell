@@ -1,0 +1,449 @@
+Showcase: Arrange could not load	Showcase: Järjestelyä ei voitu ladata
+Theme palette	Teeman paletti
+Duplicate	Monista
+No widgets on this screen. Add one from the bar at the top.	Tällä näytöllä ei ole pienoisohjelmia. Lisää sellainen yläreunan palkista.
+Snap to grid	Kohdista ruudukkoon
+Done	Valmis
+Drag to move	Siirrä vetämällä
+Network	Verkko
+Load	Kuorma
+Uptime	Käyntiaika
+Place	Paikka
+How tall it is, in pixels. Drag its corner in Arrange to change it by hand.	Korkeus kuvapisteinä. Muuta käsin vetämällä kulmasta Järjestelyssä.
+Wider or narrower than the style's own shape, in percent.	Leveämpi tai kapeampi kuin tyylin oma muoto, prosentteina.
+Across	Vaakasuunnassa
+Where its middle is, from the left edge (0) to the right (100).	Missä keskikohta on, vasemmasta reunasta (0) oikeaan (100).
+Where its middle is, from the top (0) to the bottom (100).	Missä keskikohta on, ylhäältä (0) alas (100).
+Show on	Näytä kohteessa
+Main screen	Päänäyttö
+Your main screen, every screen (each with its own copy in the same place), or one screen. In Arrange you can also drag it to another screen.	Päänäyttö, kaikki näytöt (kullakin oma kopio samassa paikassa) tai yksi näyttö. Järjestelyssä voit myös vetää sen toiselle näytölle.
+Like the Card tab	Kuten Kortti-välilehdellä
+No card	Ei korttia
+No card leaves just this widget's ink on the wallpaper, whatever the Card tab says.	Ei korttia jättää taustakuvalle vain pienoisohjelman jäljen, sanoi Kortti-välilehti mitä tahansa.
+From Colors	Väreistä
+Palette 1	Paletti 1
+Palette 2	Paletti 2
+Palette 3	Paletti 3
+Palette 4	Paletti 4
+Palette 5	Paletti 5
+Palette 6	Paletti 6
+From Colors follows the Colors tab. A palette color takes one of your theme's own colors for this widget.	Väreistä seuraa Värit-välilehteä. Palettiväri ottaa tälle pienoisohjelmalle jonkin teeman omista väreistä.
+How strongly this widget shows.	Kuinka voimakkaasti pienoisohjelma näkyy.
+Caption	Kuvateksti
+A small line under the widget, like a city's name under its clock.	Pieni rivi pienoisohjelman alla, kuten kaupungin nimi sen kellon alla.
+The time, in any of the faces.	Kellonaika millä tahansa taululla.
+How it tells the time.	Miten se näyttää ajan.
+Time	Aika
+Off counts to 12 and shows AM and PM where the face has room.	Pois laskee 12:een ja näyttää AM ja PM, jos tilaa on.
+Seconds	Sekunnit
+Faces that have no place for them leave them out.	Taulut, joissa niille ei ole paikkaa, jättävät ne pois.
+Leading zero	Etunolla
+Blink the colon	Vilkuta kaksoispistettä
+The colon fades every other second.	Kaksoispiste himmenee joka toinen sekunti.
+Time zone	Aikavyöhyke
+Empty is your own time. A zone like Asia/Tokyo makes a world clock; put the city in Caption.	Tyhjä on oma aikasi. Vyöhyke, kuten Asia/Tokyo, tekee maailmankellon; kirjoita kaupunki Kuvatekstiin.
+The date, a calendar, the year or the moon.	Päivämäärä, kalenteri, vuosi tai kuu.
+How it shows the date.	Miten se näyttää päivämäärän.
+Weeks start on Monday	Viikko alkaa maanantaista
+Off starts them on Sunday.	Pois aloittaa sen sunnuntaista.
+How busy your computer is: processor, memory, disk, battery and more.	Kuinka kiireinen tietokone on: suoritin, muisti, levy, akku ja muuta.
+How it shows the readings.	Miten se näyttää lukemat.
+Readings	Lukemat
+Pick what to show, in the order you click them. Battery and Heat show only where the computer has them.	Valitse näytettävät napsautusjärjestyksessä. Akku ja Lämpö näkyvät vain, jos tietokoneessa on ne.
+Update every	Päivitysväli
+Seconds between readings.	Sekunnit lukemien välillä.
+Heat in °F instead of °C.	Lämpö °F-asteina °C-asteiden sijaan.
+The folder whose disk Disk measures.	Kansio, jonka levyä mitataan.
+What is playing, from any music or video app.	Mitä soi, mistä tahansa musiikki- tai videosovelluksesta.
+How it shows the music.	Miten se näyttää musiikin.
+Music	Musiikki
+Hide it	Piilota
+Say so	Kerro siitä
+Hide it keeps the desktop clear until something plays.	Piilota pitää työpöydän tyhjänä, kunnes jokin soi.
+Only from	Vain sovelluksesta
+Empty follows whatever is playing. A name keeps it to that app.	Tyhjä seuraa mitä tahansa soivaa. Nimi rajaa siihen sovellukseen.
+Your own words: a note, quotes, a greeting or a countdown.	Omia sanojasi: muistiinpano, sitaatteja, tervehdys tai lähtölaskenta.
+How it sets the text.	Miten se latoo tekstin.
+Shows	Näyttää
+A note	Muistiinpanon
+Quotes	Sitaatteja
+A greeting	Tervehdyksen
+A countdown	Lähtölaskennan
+Time since	Aika alkaen
+A note is your text. Quotes takes a new one each day from the ones you write, split by |. A greeting changes with the time of day. A countdown counts down to a date; Time since counts up from one.	Muistiinpano on oma tekstisi. Sitaatteja ottaa joka päivä uuden kirjoittamistasi, erottimena |. Tervehdys vaihtuu vuorokaudenajan mukaan. Lähtölaskenta laskee päivään; Aika alkaen laskee siitä eteenpäin.
+Make something beautiful today.	Tee tänään jotain kaunista.
+The note, your quotes (split by |, an author after —), what a countdown is for, or a line under a greeting.	Muistiinpano, sitaatit (erottimena |, tekijä merkin — jälkeen), mitä lähtölaskenta koskee tai rivi tervehdyksen alla.
+Small line	Pieni rivi
+A smaller line: the author of a note, or the name a greeting says.	Pienempi rivi: muistiinpanon tekijä tai tervehdyksessä sanottava nimi.
+Countdown	Lähtölaskenta
+YYYY-MM-DD, with a time if you like: 2027-05-15 21:00.	VVVV-KK-PP, halutessasi kellonaika: 2027-05-15 21:00.
+Count in	Laske yksikössä
+Best fit	Parhaiten sopiva
+Days	Päivät
+Days, hours, minutes	Päivät, tunnit, minuutit
+Best fit uses days, then hours, then minutes as it gets close.	Parhaiten sopiva käyttää päiviä, sitten tunteja, sitten minuutteja hetken lähestyessä.
+When it's here	Kun hetki koittaa
+It's here!	Nyt se on täällä!
+What a countdown says once the date has come.	Mitä lähtölaskenta sanoo, kun päivä on tullut.
+Good night	Hyvää yötä
+Set a date for this countdown in its settings	Aseta lähtölaskennan päivä sen asetuksissa
+Not yet	Ei vielä
+Quiet	Hiljaista
+Every day is a page you get to write — the desk	Jokainen päivä on sivu, jonka saat kirjoittaa — työpöytä
+Morning edition	Aamupainos
+Form follows function	Muoto seuraa tarkoitusta
+Widgets on the desktop	Pienoisohjelmat työpöydällä
+Off clears the desktop, with all your widgets and settings kept.	Pois tyhjentää työpöydän, mutta pienoisohjelmat ja asetukset säilyvät.
+Start from a look	Aloita ulkoasusta
+Sets the widgets, their cards, colors and type in one go. Change anything after, it's yours.	Asettaa pienoisohjelmat, kortit, värit ja fontin kerralla. Muuta sitten mitä haluat, se on sinun.
+Keep my widgets	Säilytä pienoisohjelmani
+On, a look only changes how your widgets look, not which ones there are or where.	Päällä: ulkoasu muuttaa vain pienoisohjelmien ulkonäköä, ei sitä, mitä niitä on tai missä.
+Your looks	Omat ulkoasusi
+Twenty places to keep the desktop as it is now, widgets and all.	Kaksikymmentä paikkaa säilyttää työpöytä nykyisellään pienoisohjelmineen.
+Widgets	Pienoisohjelmat
+On your desktop	Työpöydälläsi
+Add widgets, pick one to change it, or arrange them on the desktop by hand.	Lisää pienoisohjelmia, valitse muutettava tai järjestä ne käsin työpöydällä.
+Follow Aequalyn	Seuraa Aequalynia
+My own	Omat
+Theme takes your theme's colors. Bar and Dock take the colors that one has, whichever way you set them. They change with it, and the Colors tab waits until you choose My own.	Teema käyttää teemasi värejä. Palkki ja Telakka ottavat sen värit, asetit ne miten tahansa. Ne vaihtuvat sen mukana, ja Värit-välilehti odottaa, kunnes valitset Omat.
+Shape and surface	Muoto ja pinta
+Every card gets the shape, surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, and changes with it. The tabs for those wait until you choose My own. Without a dock, Dock is the bar.	Jokainen kortti saa palkin tai ensimmäisen telakkasi muodon, pinnan, täytön, kuvioinnin, syvyyden, viivat, koristeet, varjon ja peittävyyden ja muuttuu sen mukana. Niiden välilehdet odottavat, kunnes valitset Omat. Ilman telakkaa Telakka on palkki.
+The card each widget sits on.	Kortti, jonka päällä kukin pienoisohjelma on.
+On top	Ylhäällä
+At the bottom	Alhaalla
+Keeps the corners on one side square, the other side stays round. Also for the ends that round their corners.	Pitää yhden puolen kulmat suorina, toinen pysyy pyöreänä. Koskee myös kulmansa pyöristäviä päitä.
+For the shapes with round corners.	Pyöreäkulmaisille muodoille.
+Room inside	Tila sisällä
+Space between the card's edge and the widget, as a part of the widget's size.	Kortin reunan ja pienoisohjelman väli osana sen kokoa.
+What the card is made of.	Mistä kortti on tehty.
+Card opacity	Kortin peittävyys
+How much of the wallpaper shows through.	Kuinka paljon taustakuvaa näkyy läpi.
+Gradient fades into a second color, set below. Glass adds a shine along the top.	Liukuväri vaihtuu toiseen, alla asetettuun väriin. Lasi lisää kiillon yläreunaan.
+Next theme color	Teeman seuraava väri
+Theme colors	Teeman värit
+The color the gradient ends in. Theme colors runs the card through several colors of your Aequalyn theme.	Väri, johon liukuväri päättyy. Teeman värit kuljettaa kortin useiden Aequalyn-teemasi värien läpi.
+Gradient runs	Liukuvärin suunta
+Which way the card fades.	Mihin suuntaan kortti liukuu.
+A faint texture over the card.	Hento kuviointi kortin päällä.
+A light and a dark edge make the card stand out or sink in.	Vaalea ja tumma reuna saavat kortin kohoamaan tai uppoamaan.
+Deep	Syvä
+Lifted	Kohotettu
+Under the card. Glow shines in the accent instead.	Kortin alla. Hehku loistaa korostusvärillä.
+The edge of the card. Lines follow the card's shape.	Kortin reuna. Viivat noudattavat kortin muotoa.
+Color and width	Väri ja leveys
+Window border draws the lines like your windows' border, with the same gradient and angle. Custom uses a color you choose.	Ikkunan reuna piirtää viivat kuin ikkunoidesi reunan, samalla liukuvärillä ja kulmalla. Oma käyttää valitsemaasi väriä.
+Line's own color	Viivan oma väri
+The color of the lines, with Line color set to Custom.	Viivojen väri, kun Viivan väri on Oma.
+Rail on	Kisko puolella
+Top and bottom	Ylhäällä ja alhaalla
+Which side of the card the rail runs along. Line width sets how thick it is.	Millä puolella korttia kisko kulkee. Viivan leveys määrää sen paksuuden.
+Fades the lines from their own color into a second one.	Liu’uttaa viivat omasta väristään toiseen.
+Fade into	Liu’uta väriin
+The second color. Theme colors runs the lines, and the rails and brackets drawn with them, through several colors of your Aequalyn theme.	Toinen väri. Teeman värit kuljettaa viivat sekä niiden kiskot ja kulmamerkit useiden Aequalyn-teemasi värien läpi.
+Decoration	Koristelu
+Decoration on the card, in the accent. Ornaments sit where the card's shape has its corners.	Koristelu kortissa korostusvärillä. Koristeet ovat kortin muodon kulmissa.
+Type	Fontti
+UI font and Mono font follow the ones you choose in Text, live. The others come with Showcase. Search finds every font on your computer.	Käyttöliittymän fontti ja Mono-fontti seuraavat heti Tekstissä valitsemiasi. Muut tulevat Showcasen mukana. Haku löytää kaikki tietokoneen fontit.
+Styles with their own lettering	Tyylit, joilla on omat kirjaimet
+Keep theirs	Säilytä niiden omat
+Use this font too	Käytä tätä fonttia myös niissä
+Some widgets bring a serif, a mono or a display font of their own. Use this font too writes those in your font as well; with the UI font, mono lettering is in the Mono font. Picking a font turns it on.	Joillakin pienoisohjelmilla on oma antiikva-, mono- tai otsikkofontti. Käytä tätä fonttia myös niissä kirjoittaa nekin sinun fontillasi; käyttöliittymän fontilla mono-osat ovat Mono-fontilla. Fontin valinta ottaa tämän käyttöön.
+Weight	Paino
+On the wallpaper	Taustakuvan päällä
+Text effect	Tekstitehoste
+Soft shadow	Pehmeä varjo
+Deep shadow	Syvä varjo
+Helps widgets without a card read on any wallpaper. Glow shines in the accent.	Auttaa kortittomia pienoisohjelmia erottumaan kaikista taustakuvista. Hehku loistaa korostusvärillä.
+Scheme	Värimalli
+Follow theme matches your Aequalyn theme live. Theme palette gives every widget its own color from the theme. Window borders takes your windows' border colors and spreads them across the screen. Custom lets you choose them yourself. Monochrome uses no color at all.	Seuraa teemaa mukautuu heti Aequalyn-teemaasi. Teeman paletti antaa kullekin pienoisohjelmalle oman värin teemasta. Ikkunoiden reunat levittää reunojen värit näytölle. Oma antaa valita itse. Yksivärinen ei käytä väriä lainkaan.
+Custom colors	Omat värit
+The card, the text and the accent.	Kortti, teksti ja korostus.
+Text without a card	Teksti ilman korttia
+Theme text	Teeman teksti
+Bar text	Palkin teksti
+The color of widgets that sit straight on the wallpaper.	Suoraan taustakuvan päällä olevien pienoisohjelmien väri.
+Widget opacity	Pienoisohjelmien peittävyys
+How strongly every widget shows. Each widget can be lighter still.	Kuinka voimakkaasti kaikki pienoisohjelmat näkyvät. Kukin voi olla vielä himmeämpi.
+Motion	Liike
+Appear	Ilmestyminen
+Appearing	Ilmestymistapa
+Rise	Nouse
+Slide	Liu’u
+Pop	Ponnahda
+Unfold	Avaudu
+How the widgets come in: when the shell starts, when you switch them on, and when a look changes them.	Miten pienoisohjelmat tulevat esiin: käyttöliittymän käynnistyessä, kun otat ne käyttöön ja kun ulkoasu muuttaa niitä.
+One after another	Yksi toisensa jälkeen
+Each widget comes in a moment after the one before.	Kukin pienoisohjelma tulee hetken edellisen jälkeen.
+Speed	Nopeus
+Milliseconds. 0 turns every animation off.	Millisekunteja. 0 poistaa kaikki animaatiot käytöstä.
+Clocks	Kellot
+Sweeping second hands	Liukuvat sekuntiviisarit
+Second hands glide instead of ticking. Uses a little more power.	Sekuntiviisarit liukuvat tikittämisen sijaan. Kuluttaa hieman enemmän virtaa.
+Flip and roll	Käännä ja rullaa
+Flip and Odometer animate as the digits change.	Flip ja Matkamittari liikkuvat numeroiden vaihtuessa.
+Show widgets	Näytä pienoisohjelmat
+On empty workspaces	Tyhjissä työtiloissa
+Unless fullscreen	Paitsi koko näytön tilassa
+They always sit behind your windows. On empty workspaces hides them while windows are open; Unless fullscreen hides them under a fullscreen window.	Ne ovat aina ikkunoidesi takana. Tyhjissä työtiloissa piilottaa ne ikkunoiden ollessa auki; Paitsi koko näytön tilassa piilottaa ne koko näytön ikkunan alla.
+Milliseconds the widgets take to hide and come back.	Millisekunnit, jotka pienoisohjelmilta kuluu piiloutumiseen ja paluuseen.
+Everything's size	Kaiken koko
+Makes every widget bigger or smaller at once, for a high resolution screen.	Suurentaa tai pienentää kaikki pienoisohjelmat kerralla, tarkkaa näyttöä varten.
+Sizes follow	Koot seuraavat
+Pixels	Kuvapisteitä
+Each screen's height	Kunkin näytön korkeutta
+Pixels keeps a widget the same size everywhere. Each screen's height grows it on a tall screen and shrinks it on a small one, so a widget shown on every screen looks the same on all of them.	Kuvapisteet pitävät koon samana kaikkialla. Kunkin näytön korkeus suurentaa korkealla ja pienentää pienellä näytöllä, joten se näyttää samalta kaikilla.
+Where widgets set to Main screen go. Automatic takes the first screen Hyprland lists.	Mihin Päänäyttö-pienoisohjelmat menevät. Automaattinen ottaa ensimmäisen Hyprlandin luetteleman näytön.
+When a screen is unplugged	Kun näyttö irrotetaan
+Move its widgets to the main screen	Siirrä sen pienoisohjelmat päänäytölle
+Hide them until it's back	Piilota ne, kunnes se palaa
+Widgets keep their screen in their settings either way, and go back to it when you plug it in again.	Pienoisohjelmat muistavat näyttönsä joka tapauksessa ja palaavat sille, kun liität sen uudelleen.
+Snap to a grid	Kohdista ruudukkoon
+Widgets you drag in Arrange line up on a grid. Hold Shift to place freely.	Järjestelyssä vetämäsi pienoisohjelmat asettuvat ruudukkoon. Sijoita vapaasti pitämällä Shift pohjassa.
+Grid size	Ruudukon koko
+Pixels between the grid lines.	Kuvapisteet ruudukon viivojen välissä.
+Shade while arranging	Tummenna järjesteltäessä
+How dark the desktop gets behind the widgets you arrange.	Kuinka tummaksi työpöytä muuttuu järjesteltävien pienoisohjelmien takana.
+Panel	Paneeli
+Button	Painike
+Bar button	Palkin painike
+Button text	Painikkeen teksti
+Desk	Työpöytä
+Shown when the button shows text.	Näytetään, kun painike näyttää tekstiä.
+Show / hide	Näytä / piilota
+What a middle click on the button does.	Mitä keskipainike tekee painikkeessa.
+What a right click on the button does.	Mitä kakkospainike tekee painikkeessa.
+Where the button opens the settings. You can always pop it out or dock it back from the header.	Missä painike avaa asetukset. Voit aina irrottaa tai telakoida ne otsakkeesta.
+Panel width	Paneelin leveys
+How wide the panel opens.	Kuinka leveänä paneeli avautuu.
+Panel height	Paneelin korkeus
+How tall the panel opens.	Kuinka korkeana paneeli avautuu.
+Spacing	Välit
+Compact	Tiivis
+Comfortable	Mukava
+Spacious	Väljä
+How much air there is between things in this panel.	Kuinka väljästi asiat ovat tässä paneelissa.
+Panel roundness	Paneelin pyöreys
+Draw the panel edge in color instead of a plain neutral line.	Piirtää paneelin reunan värillisenä neutraalin viivan sijaan.
+When your theme's window border is a gradient, the panel outline runs through all its colors, at the same angle.	Kun teeman ikkunan reuna on liukuväri, paneelin ääriviiva kulkee kaikkien sen värien läpi samassa kulmassa.
+Outline color	Ääriviivan väri
+Border's first	Reunan ensimmäinen
+Border's middle	Reunan keskimmäinen
+Border's last	Reunan viimeinen
+The one color of the outline when it isn't a gradient.	Ääriviivan ainoa väri, kun se ei ole liukuväri.
+Panel tint	Paneelin sävytys
+How much of the accent color washes over the panel background.	Kuinka paljon korostusväri sävyttää paneelin taustaa.
+Panel opacity	Paneelin peittävyys
+Background of this panel.	Tämän paneelin tausta.
+Sun	Su
+Mon	Ma
+Tue	Ti
+Wed	Ke
+Thu	To
+Fri	Pe
+Sat	La
+Jan	Tammi
+Feb	Helmi
+Mar	Maalis
+Apr	Huhti
+May	Touko
+Jun	Kesä
+Jul	Heinä
+Aug	Elo
+Sep	Syys
+Oct	Loka
+Nov	Marras
+Dec	Joulu
+New moon	Uusikuu
+Waxing crescent	Kasvava sirppi
+First quarter	Ensimmäinen neljännes
+Waxing gibbous	Kasvava kuu
+Full moon	Täysikuu
+Waning gibbous	Vähenevä kuu
+Last quarter	Viimeinen neljännes
+Waning crescent	Vähenevä sirppi
+One line	Yksi rivi
+One line writes the day and the date.	Yksi rivi kirjoittaa päivän ja päivämäärän.
+Stacked	Pinottu
+Stacked sets a big day of the month between the weekday and the month.	Pinottu asettaa suuren päivän numeron viikonpäivän ja kuukauden väliin.
+Tear-off	Repäisylehti
+Tear-off is a calendar page: the month on a colored band, the day big under it.	Repäisylehti on kalenterin sivu: kuukausi värillisellä nauhalla, päivä suurena sen alla.
+Letter	Kirje
+Letter writes it out the old way: Friday, the sixteenth of October.	Kirje kirjoittaa sen vanhaan tapaan: perjantai, lokakuun kuudestoista.
+ISO is the date as numbers, with the week and the day of the year under it.	ISO on päivämäärä numeroina, viikko ja vuodenpäivä alla.
+Week	Viikko
+Week shows the seven days of this week, today marked.	Viikko näyttää tämän viikon seitsemän päivää, tänään merkittynä.
+Month	Kuukausi
+Month is this month's calendar, today circled.	Kuukausi on tämän kuun kalenteri, tänään ympyröitynä.
+Year dots	Vuosipisteet
+Year dots is the whole year, a row of dots for each month: the days gone are filled in.	Vuosipisteet on koko vuosi, pisterivi kuukautta kohti: menneet päivät on täytetty.
+Progress shows how far through the year, the month, the week and the day you are.	Edistyminen näyttää, kuinka pitkällä vuosi, kuukausi, viikko ja päivä ovat.
+Year	Vuosi
+Moon	Kuu
+Moon shows tonight's moon, lit the way it is, with the date beside it.	Kuu näyttää tämän yön kuun valaistuna kuten se on, päivämäärä vieressä.
+Plain	Pelkkä
+Plain is the time and nothing else, as big as it fits.	Pelkkä on vain kellonaika niin suurena kuin mahtuu.
+Stacked puts the minutes under the hours.	Pinottu asettaa minuutit tuntien alle.
+Sidecar	Sivuvaunu
+Sidecar keeps the seconds and AM or PM small beside the time.	Sivuvaunu pitää sekunnit ja AM:n tai PM:n pieninä ajan vieressä.
+Editorial	Aikakauslehti
+Editorial sets a huge hour beside the minutes and the day, like a magazine cover.	Aikakauslehti asettaa valtavan tunnin minuuttien ja päivän viereen kuin lehden kanteen.
+In words	Sanoina
+In words spells the time out, to the minute.	Sanoina kirjoittaa ajan minuutilleen.
+Roughly	Suunnilleen
+Roughly says it the way a person would: almost half past four.	Suunnilleen sanoo sen kuten ihminen: melkein puoli viisi.
+Letter grid	Kirjainruudukko
+Letter grid lights up the words in a square of letters. The dots count the minutes past each five.	Kirjainruudukko sytyttää sanat kirjainten neliössä. Pisteet laskevat minuutit kunkin viiden jälkeen.
+Binary shows each digit as a column of lights, read from the bottom up: 1, 2, 4, 8.	Binääri näyttää kunkin numeron valopylväänä, luettuna alhaalta: 1, 2, 4, 8.
+LCD draws digits from seven segments, with the unlit ones faintly there.	LCD piirtää numerot seitsemästä segmentistä, sammuneet himmeinä näkyvissä.
+Flip turns its cards over each minute.	Flip kääntää korttinsa joka minuutti.
+Dot matrix	Pistematriisi
+Dot matrix builds the digits out of little lights.	Pistematriisi rakentaa numerot pienistä valoista.
+Nixie glows in glass tubes, the way the first digital clocks did.	Nixie hehkuu lasiputkissa kuin ensimmäiset digitaalikellot.
+Odometer	Matkamittari
+Odometer rolls each digit up into place.	Matkamittari rullaa kunkin numeron paikalleen.
+Roman	Roomalainen
+Roman writes the hour and the minute in Roman numerals, between two fine rules.	Roomalainen kirjoittaa tunnin ja minuutin roomalaisin numeroin kahden ohuen viivan väliin.
+Totem	Toteemi
+Totem stacks the four digits in a column, for a narrow spot.	Toteemi pinoaa neljä numeroa pylvääksi kapeaan paikkaan.
+Day bars	Päiväpalkit
+Day bars fill up as the day, the hour and the minute go by.	Päiväpalkit täyttyvät päivän, tunnin ja minuutin kuluessa.
+Classic is a round dial with numbers, minute marks and three hands.	Perinteinen on pyöreä taulu, jossa on numerot, minuuttimerkit ja kolme viisaria.
+Minimal keeps four marks and slim hands.	Pelkistetyssä on neljä merkkiä ja ohuet viisarit.
+Ornate	Koristeellinen
+Ornate has Roman numerals, a beaded double ring and carved hands.	Koristeellisessa on roomalaiset numerot, kaksinkertainen helmirengas ja veistetyt viisarit.
+Orbit sends a dot round a ring for the hours, the minutes and the seconds.	Orbit kierrättää pistettä renkaalla tunneille, minuuteille ja sekunneille.
+Rings	Renkaat
+Rings fill three arcs as the hours, minutes and seconds go round.	Renkaat täyttävät kolme kaarta tuntien, minuuttien ja sekuntien kiertäessä.
+Bauhaus tells the time with a disc, a triangle and a square.	Bauhaus näyttää ajan kiekolla, kolmiolla ja neliöllä.
+Pie	Piirakka
+Pie fills a slice for the hours and rings round for the minutes.	Piirakka täyttää palan tunneille ja renkaan minuuteille.
+Radar sweeps round once a minute and marks the hour and the minute as blips.	Radar pyyhkäisee ympäri kerran minuutissa ja merkitsee tunnin ja minuutin pisteinä.
+Day dial	Vuorokausitaulu
+Day dial goes round once a day: noon at the top, midnight at the bottom, the night shaded.	Vuorokausitaulu kiertää kerran päivässä: keskipäivä ylhäällä, keskiyö alhaalla, yö varjostettuna.
+No card leaves the widget on your wallpaper, like ink on the desktop.	Ei korttia jättää pienoisohjelman taustakuvalle kuin musteen työpöydälle.
+Cut corners are clipped at an angle.	Leikatut kulmat on viistetty.
+Ticket	Lippu
+Ticket has its corners bitten out.	Lipun kulmista on puraistu palat.
+Stamp has a perforated edge, like a postage stamp.	Postimerkissä on hammastettu reuna kuin postimerkissä.
+Scalloped has a beaded edge all the way round.	Pykälöidyssä on helmireuna ympäri.
+Arched	Kaareva
+Arched rounds the top, like a window or a mirror.	Kaareva pyöristää yläosan kuin ikkunassa tai peilissä.
+Ogee	Kölikaari
+Ogee rises to an onion point, like a palace window.	Kölikaari kohoaa sipulikärkeen kuin palatsin ikkuna.
+Cartouche curls in at the corners and swells at the sides, the old framed label.	Kartussi kiertyy kulmissa ja paisuu sivuilta, kuin vanha kehystetty nimilappu.
+Crest	Vaakuna
+Crest ends in a point at the bottom, like a shield.	Vaakuna päättyy alhaalla kärkeen kuin kilpi.
+Hexagon	Kuusikulmio
+Hexagon comes to a point on the left and the right.	Kuusikulmiossa on kärki vasemmalla ja oikealla.
+Folder	Kansio
+Folder has a tab on its top edge.	Kansiossa on kieleke yläreunassa.
+Instant photo	Pikakuva
+Instant photo leaves a wide border at the bottom.	Pikakuva jättää alas leveän reunan.
+Circle keeps the widget square, so it suits round clocks.	Ympyrä pitää pienoisohjelman neliönä, joten se sopii pyöreille kelloille.
+Slanted leans its sides, like a parallelogram.	Vino kallistaa sivut kuin suunnikkaassa.
+Arrows points one way, or both.	Nuolet osoittavat yhteen suuntaan tai molempiin.
+Stepped steps in halfway down.	Porrastettu sisenee puolivälissä.
+Sail sweeps one corner across the whole height.	Purje kaartaa yhden kulman koko korkeudelta.
+Scalloped ends	Pykälöidyt päät
+Scalloped ends have two round bites on each side.	Pykälöidyissä päissä on kaksi pyöreää puraisua kummallakin puolella.
+Wave runs a soft S down each end.	Aalto vetää pehmeän S:n kumpaakin päätä alas.
+Braces puts the card between curly brackets.	Aaltosulkeet asettaa kortin aaltosulkeiden väliin.
+Carved corners	Veistetyt kulmat
+Carved corners scoop the corners in, like an old picture frame.	Veistetyt kulmat kovertaa kulmat sisäänpäin kuin vanhassa taulunkehyksessä.
+Scroll curls a volute inside each round end.	Kiertää voluutan kumpaankin pyöreään päähän.
+Inset	Sisennetty
+Inset runs a few pixels inside the edge.	Sisennetty kulkee muutaman kuvapisteen reunan sisäpuolella.
+Rail is a bar of the accent on one side, set below.	Kisko on korostusvärinen palkki yhdellä puolella, joka asetetaan alla.
+Glow shines softly around the card.	Hehku loistaa pehmeästi kortin ympärillä.
+Neon is a bright tube with a halo.	Neon on kirkas putki, jolla on kehä.
+Wavy waves all the way round.	Aaltoileva kiertää aaltona ympäri.
+Sawtooth zigzags all the way round.	Sahanterä kiertää siksakkina ympäri.
+Stitched sews it a little way inside, like leather.	Ommeltu ompelee sen hieman sisempää kuin nahkan.
+Rope twists all the way round.	Köysi kiertyy ympäri.
+Beads string round the edge.	Helminauha kiertää reunaa.
+Sketched looks drawn by hand, twice and not quite on top.	Luonnosteltu näyttää käsin piirretyltä, kahdesti eikä aivan päällekkäin.
+Gilded	Kullattu
+Gilded is a carved frame in your accent: a bright shine, a dark crease, and a thin inner line.	Kullattu on veistetty kehys korostusvärissäsi: kirkas kiilto, tumma uurre ja ohut sisäviiva.
+Unknown track	Tuntematon kappale
+Cover puts the album art beside the title, the artist and how far along it is.	Kansikuva asettaa albumin kannen nimen, artistin ja edistymisen viereen.
+Album	Albumi
+Album shows the cover big, the title and artist under it.	Albumi näyttää kannen suurena, nimen ja artistin sen alla.
+One line fits the title and the artist on a single line, with a hairline of progress.	Yksi rivi mahduttaa nimen ja artistin samalle riville, hiuksenhieno edistymisviiva mukana.
+Vinyl	Vinyyli
+Vinyl spins a record with the cover as its label while the music plays.	Vinyyli pyörittää levyä, jonka etikettinä on kansikuva, musiikin soidessa.
+Big title	Suuri nimi
+Big title sets the song's name large, the artist under it.	Suuri nimi näyttää kappaleen nimen suurena, artistin sen alla.
+Rings fill a circle for each reading.	Renkaat täyttävät ympyrän kullekin lukemalle.
+Bars gives each reading a row with its name, a bar and the number.	Pylväät antaa kullekin lukemalle rivin, jossa on nimi, palkki ja luku.
+Readout	Tuloste
+Readout prints the readings in a column, like a terminal.	Tuloste kirjoittaa lukemat sarakkeeseen kuin pääte.
+Graphs	Käyrät
+Graphs draws the last minute of each reading as a line.	Käyrät piirtää kunkin lukeman viimeisen minuutin viivana.
+Dots lights ten dots per reading, like an old stereo.	Pisteet sytyttää kymmenen pistettä lukemaa kohti kuin vanhassa stereossa.
+Gauges	Osoitinmittarit
+Gauges swings a needle across a half dial for each reading.	Osoitinmittarit heilauttaa neulaa puolitaululla kullekin lukemalle.
+Big number	Suuri luku
+Big number shows your first reading huge, the rest small beneath it.	Suuri luku näyttää ensimmäisen lukeman valtavana, muut pieninä sen alla.
+Plain sets your text in your font, the smaller line under it.	Pelkkä latoo tekstin omalla fontillasi, pienempi rivi sen alla.
+Quote sets it in italics between big quote marks, with the author under it.	Lainaus kursivoi sen suurten lainausmerkkien väliin, tekijä alla.
+Headline	Otsikko
+Headline shouts it in tall capitals.	Otsikko huutaa sen korkein suuraakkosin.
+Terminal types it after a prompt, with a blinking cursor.	Terminal kirjoittaa sen kehotteen perään, vilkkuva kohdistin mukana.
+Banner	Banneri
+Banner spaces it out in capitals between two rules.	Banneri harventaa sen suuraakkosin kahden viivan väliin.
+Counter	Laskuri
+Counter makes the number huge, for countdowns, with what it counts beside it.	Laskuri tekee luvusta valtavan lähtölaskentoja varten, laskettava asia vieressä.
+Blackletter writes it in an old gothic hand.	Blackletter kirjoittaa sen vanhalla goottilaisella käsialalla.
+Rivets run all the way round, a little inside.	Niittirivit kiertävät ympäri hieman reunan sisäpuolella.
+Pearls string all the way round the edge, each with a shine.	Helmet kiertävät koko reunan, kukin kiiltäen.
+Rosettes bloom in the corners.	Ruusukkeet kukkivat kulmissa.
+Diamonds sit in the corners and the middles of the long sides.	Salmiakit ovat kulmissa ja pitkien sivujen keskellä.
+Fleurons crown the top and the bottom.	Kukkakoristeet kruunaavat ylä- ja alareunan.
+Filigree curls fine lines out of each corner.	Filigraani kiertää ohuita viivoja joka kulmasta.
+Flourish sweeps a pen stroke across the top and the bottom.	Kiehkura vetää kynänvedon ylä- ja alareunaan.
+Scrolls curl in the corners, like the top of an old column.	Voluutat kiertyvät kulmissa kuin vanhan pylvään päässä.
+Chevrons point out of the left and the right side.	Kulmanuolet osoittavat ulos vasemmalta ja oikealta.
+Crown sets a little crown on the top edge.	Kruunu asettaa pienen kruunun yläreunaan.
+Laurels grow up both sides from the bottom.	Laakerit kasvavat molemmin puolin alhaalta ylös.
+Check out my other plugins ↗	Katso muutkin liitännäiseni ↗
+Empty	Tyhjä
+All places taken	Kaikki paikat käytössä
+Show all	Näytä kaikki
+Save over	Tallenna päälle
+Use	Käytä
+Starting…	Käynnistetään…
+Reset all	Palauta kaikki
+Pop out	Irrota
+Alt+← →  groups  ·  changes show right away	Alt+← →  ryhmät  ·  muutokset näkyvät heti
+Every screen	Kaikki näytöt
+Search the fonts on your computer	Hae tietokoneen fonteista
+Search every setting	Hae kaikista asetuksista
+Changed only	Vain muutetut
+Popped out, the window manager sizes the window.	Irrotettuna ikkunointiohjelma määrää koon.
+Arrange on the desktop	Järjestele työpöydällä
+%1 marked	%1 merkitty
+%1 pinned	%1 kiinnitetty
+%1 setting differs from the defaults	%1 asetus poikkeaa oletuksesta
+%1 settings differ from the defaults	%1 asetusta poikkeaa oletuksista
+1 setting changed	1 asetus muutettu
+%1 settings changed	%1 asetusta muutettu
+Version %1	Versio %1
+%1 widgets	%1 pienoisohjelmaa
+%1 is unplugged	%1 on irrotettu
+on every screen	kaikilla näytöillä
+main screen	päänäyttö
+Drag to move, onto another screen too  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  S: next screen  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Siirrä vetämällä, myös toiselle näytölle  ·  kulma muuttaa kokoa  ·  Shift: ei ruudukkoa  ·  nuolet siirtävät vähän  ·  S: seuraava näyttö  ·  D monistaa  ·  Delete poistaa  ·  kaksoisnapsautus: asetukset  ·  Esc valmis
+Drag to move  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Siirrä vetämällä  ·  kulma muuttaa kokoa  ·  Shift: ei ruudukkoa  ·  nuolet siirtävät vähän  ·  D monistaa  ·  Delete poistaa  ·  kaksoisnapsautus: asetukset  ·  Esc valmis
+%1 of %2 used	%1/%2 käytössä
+Look %1	Ulkoasu %1
+%1 of %2. Pick one to change it. Arrange lets you drag them on the desktop itself.	%1/%2. Valitse muutettava. Järjestele antaa vetää niitä suoraan työpöydällä.
+%1 window	%1 ikkuna
+%1 windows	%1 ikkunaa
+click one to switch	vaihda napsauttamalla
+hex, like #ff6a1f	heksa, kuten #ff6a1f
+recording	tallennetaan
+Settings for %1	Asetukset: %1
+Swap	Swap
+Zoom	Zoom
+Radar	Radar
+%1 widget	%1 widget

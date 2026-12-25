@@ -1,0 +1,449 @@
+Showcase: Arrange could not load	Showcase: nie udało się wczytać Rozmieszczania
+Theme palette	Paleta motywu
+Duplicate	Duplikuj
+No widgets on this screen. Add one from the bar at the top.	Brak widżetów na tym ekranie. Dodaj z paska u góry.
+Snap to grid	Przyciągaj do siatki
+Done	Gotowe
+Drag to move	Przeciągnij, by przesunąć
+Network	Sieć
+Load	Obciążenie
+Uptime	Czas działania
+Place	Miejsce
+How tall it is, in pixels. Drag its corner in Arrange to change it by hand.	Wysokość w pikselach. Przeciągnij róg w Rozmieszczaniu, by zmienić ją ręcznie.
+Wider or narrower than the style's own shape, in percent.	Szerzej lub węziej niż własny kształt stylu, w procentach.
+Across	W poziomie
+Where its middle is, from the left edge (0) to the right (100).	Gdzie jest środek, od lewej krawędzi (0) do prawej (100).
+Where its middle is, from the top (0) to the bottom (100).	Gdzie jest środek, od góry (0) do dołu (100).
+Show on	Pokaż na
+Main screen	Główny ekran
+Your main screen, every screen (each with its own copy in the same place), or one screen. In Arrange you can also drag it to another screen.	Główny ekran, wszystkie (każdy z własną kopią w tym samym miejscu) lub jeden. W Rozmieszczaniu możesz też przeciągnąć go na inny ekran.
+Like the Card tab	Jak na karcie Karta
+No card	Bez karty
+No card leaves just this widget's ink on the wallpaper, whatever the Card tab says.	Bez karty zostawia na tapecie sam rysunek widżetu, cokolwiek mówi karta Karta.
+From Colors	Z Kolorów
+Palette 1	Paleta 1
+Palette 2	Paleta 2
+Palette 3	Paleta 3
+Palette 4	Paleta 4
+Palette 5	Paleta 5
+Palette 6	Paleta 6
+From Colors follows the Colors tab. A palette color takes one of your theme's own colors for this widget.	Z Kolorów podąża za kartą Kolory. Kolor palety bierze dla tego widżetu jeden z kolorów motywu.
+How strongly this widget shows.	Jak mocno widać ten widżet.
+Caption	Podpis
+A small line under the widget, like a city's name under its clock.	Mała linijka pod widżetem, jak nazwa miasta pod zegarem.
+The time, in any of the faces.	Godzina na dowolnej z tarcz.
+How it tells the time.	Jak pokazuje godzinę.
+Time	Godzina
+Off counts to 12 and shows AM and PM where the face has room.	Wył. liczy do 12 i pokazuje AM i PM, gdzie jest miejsce.
+Seconds	Sekundy
+Faces that have no place for them leave them out.	Tarcze bez miejsca na nie je pomijają.
+Leading zero	Zero na początku
+Blink the colon	Migający dwukropek
+The colon fades every other second.	Dwukropek przygasa co drugą sekundę.
+Time zone	Strefa czasowa
+Empty is your own time. A zone like Asia/Tokyo makes a world clock; put the city in Caption.	Puste to twój własny czas. Strefa jak Asia/Tokyo tworzy zegar światowy; miasto wpisz w Podpis.
+The date, a calendar, the year or the moon.	Data, kalendarz, rok lub księżyc.
+How it shows the date.	Jak pokazuje datę.
+Weeks start on Monday	Tydzień zaczyna się w poniedziałek
+Off starts them on Sunday.	Wył. zaczyna go w niedzielę.
+How busy your computer is: processor, memory, disk, battery and more.	Jak zajęty jest komputer: procesor, pamięć, dysk, bateria i więcej.
+How it shows the readings.	Jak pokazuje odczyty.
+Readings	Odczyty
+Pick what to show, in the order you click them. Battery and Heat show only where the computer has them.	Wybierz, co pokazać, w kolejności klikania. Bateria i Temperatura widać tylko tam, gdzie komputer je ma.
+Update every	Odświeżaj co
+Seconds between readings.	Sekundy między odczytami.
+Heat in °F instead of °C.	Temperatura w °F zamiast °C.
+The folder whose disk Disk measures.	Folder, którego dysk mierzy Dysk.
+What is playing, from any music or video app.	Co jest odtwarzane, z dowolnej aplikacji muzycznej lub wideo.
+How it shows the music.	Jak pokazuje muzykę.
+Music	Muzyka
+Hide it	Ukryj
+Say so	Napisz o tym
+Hide it keeps the desktop clear until something plays.	Ukryj zostawia pulpit czysty, dopóki coś nie zagra.
+Only from	Tylko z
+Empty follows whatever is playing. A name keeps it to that app.	Puste podąża za wszystkim, co gra. Nazwa ogranicza do tej aplikacji.
+Your own words: a note, quotes, a greeting or a countdown.	Twoje słowa: notatka, cytaty, powitanie lub odliczanie.
+How it sets the text.	Jak składa tekst.
+Shows	Pokazuje
+A note	Notatkę
+Quotes	Cytaty
+A greeting	Powitanie
+A countdown	Odliczanie
+Time since	Czas od
+A note is your text. Quotes takes a new one each day from the ones you write, split by |. A greeting changes with the time of day. A countdown counts down to a date; Time since counts up from one.	Notatka to twój tekst. Cytaty bierze co dzień nowy z wpisanych, rozdzielonych |. Powitanie zmienia się z porą dnia. Odliczanie liczy do daty; Czas od liczy od niej.
+Make something beautiful today.	Stwórz dziś coś pięknego.
+The note, your quotes (split by |, an author after —), what a countdown is for, or a line under a greeting.	Notatka, cytaty (rozdzielone |, autor po —), do czego jest odliczanie albo linijka pod powitaniem.
+Small line	Mała linijka
+A smaller line: the author of a note, or the name a greeting says.	Mniejsza linijka: autor notatki lub imię w powitaniu.
+Countdown	Odliczanie
+YYYY-MM-DD, with a time if you like: 2027-05-15 21:00.	RRRR-MM-DD, z godziną, jeśli chcesz: 2027-05-15 21:00.
+Count in	Licz w
+Best fit	Najlepiej pasujące
+Days	Dni
+Days, hours, minutes	Dni, godziny, minuty
+Best fit uses days, then hours, then minutes as it gets close.	Najlepiej pasujące używa dni, potem godzin, potem minut, gdy termin się zbliża.
+When it's here	Gdy nadejdzie
+It's here!	To już!
+What a countdown says once the date has come.	Co mówi odliczanie, gdy data nadejdzie.
+Good night	Dobranoc
+Set a date for this countdown in its settings	Ustaw datę tego odliczania w jego ustawieniach
+Not yet	Jeszcze nie
+Quiet	Cisza
+Every day is a page you get to write — the desk	Każdy dzień to strona, którą możesz zapisać — biurko
+Morning edition	Wydanie poranne
+Form follows function	Forma podąża za funkcją
+Widgets on the desktop	Widżety na pulpicie
+Off clears the desktop, with all your widgets and settings kept.	Wył. czyści pulpit, a wszystkie widżety i ustawienia zostają.
+Start from a look	Zacznij od wyglądu
+Sets the widgets, their cards, colors and type in one go. Change anything after, it's yours.	Ustawia naraz widżety, karty, kolory i czcionkę. Potem zmień cokolwiek, to twoje.
+Keep my widgets	Zachowaj moje widżety
+On, a look only changes how your widgets look, not which ones there are or where.	Wł.: wygląd zmienia tylko to, jak widżety wyglądają, nie które są ani gdzie.
+Your looks	Twoje wyglądy
+Twenty places to keep the desktop as it is now, widgets and all.	Dwadzieścia miejsc na zachowanie pulpitu takiego, jaki jest teraz, z widżetami.
+Widgets	Widżety
+On your desktop	Na twoim pulpicie
+Add widgets, pick one to change it, or arrange them on the desktop by hand.	Dodaj widżety, wybierz jeden do zmiany lub rozmieść je ręcznie na pulpicie.
+Follow Aequalyn	Podążaj za Aequalyn
+My own	Moje własne
+Theme takes your theme's colors. Bar and Dock take the colors that one has, whichever way you set them. They change with it, and the Colors tab waits until you choose My own.	Motyw bierze kolory motywu. Pasek i Dok biorą kolory, które mają, jakkolwiek je ustawiono. Zmieniają się razem, a karta Kolory czeka, aż wybierzesz Moje własne.
+Shape and surface	Kształt i powierzchnia
+Every card gets the shape, surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, and changes with it. The tabs for those wait until you choose My own. Without a dock, Dock is the bar.	Każda karta dostaje kształt, powierzchnię, wypełnienie, fakturę, głębię, linie, ornamenty, cień i krycie paska lub pierwszego doku i zmienia się z nim. Karty tych ustawień czekają, aż wybierzesz Moje własne. Bez doku Dok to pasek.
+The card each widget sits on.	Karta, na której leży każdy widżet.
+On top	U góry
+At the bottom	U dołu
+Keeps the corners on one side square, the other side stays round. Also for the ends that round their corners.	Zostawia proste rogi z jednej strony, druga pozostaje okrągła. Także dla końców z zaokrąglonymi rogami.
+For the shapes with round corners.	Dla kształtów z okrągłymi rogami.
+Room inside	Miejsce wewnątrz
+Space between the card's edge and the widget, as a part of the widget's size.	Odstęp między krawędzią karty a widżetem, jako część jego rozmiaru.
+What the card is made of.	Z czego zrobiona jest karta.
+Card opacity	Krycie karty
+How much of the wallpaper shows through.	Ile tapety prześwituje.
+Gradient fades into a second color, set below. Glass adds a shine along the top.	Gradient przechodzi w drugi kolor, ustawiony poniżej. Szkło dodaje połysk u góry.
+Next theme color	Następny kolor motywu
+Theme colors	Kolory motywu
+The color the gradient ends in. Theme colors runs the card through several colors of your Aequalyn theme.	Kolor, na którym kończy się gradient. Kolory motywu prowadzi kartę przez kilka kolorów motywu Aequalyn.
+Gradient runs	Gradient biegnie
+Which way the card fades.	W którą stronę przechodzi karta.
+A faint texture over the card.	Delikatna faktura na karcie.
+A light and a dark edge make the card stand out or sink in.	Jasna i ciemna krawędź sprawia, że karta wystaje lub się zapada.
+Deep	Głęboki
+Lifted	Uniesiony
+Under the card. Glow shines in the accent instead.	Pod kartą. Blask świeci zamiast tego akcentem.
+The edge of the card. Lines follow the card's shape.	Krawędź karty. Linie podążają za jej kształtem.
+Color and width	Kolor i grubość
+Window border draws the lines like your windows' border, with the same gradient and angle. Custom uses a color you choose.	Ramka okna rysuje linie jak ramkę okien, z tym samym gradientem i kątem. Własny używa wybranego koloru.
+Line's own color	Własny kolor linii
+The color of the lines, with Line color set to Custom.	Kolor linii, gdy Kolor linii jest ustawiony na Własny.
+Rail on	Szyna po stronie
+Top and bottom	U góry i u dołu
+Which side of the card the rail runs along. Line width sets how thick it is.	Po której stronie karty biegnie szyna. Grubość linii określa jej grubość.
+Fades the lines from their own color into a second one.	Linie przechodzą z własnego koloru w drugi.
+Fade into	Przejdź w
+The second color. Theme colors runs the lines, and the rails and brackets drawn with them, through several colors of your Aequalyn theme.	Drugi kolor. Kolory motywu prowadzi linie oraz szyny i narożniki przez kilka kolorów motywu Aequalyn.
+Decoration	Ozdoba
+Decoration on the card, in the accent. Ornaments sit where the card's shape has its corners.	Ozdoba na karcie, w kolorze akcentu. Ornamenty są tam, gdzie kształt karty ma rogi.
+Type	Czcionka
+UI font and Mono font follow the ones you choose in Text, live. The others come with Showcase. Search finds every font on your computer.	Czcionka interfejsu i Czcionka mono na żywo podążają za wybranymi w Tekście. Pozostałe są w Showcase. Szukanie znajdzie każdą czcionkę na komputerze.
+Styles with their own lettering	Style z własną czcionką
+Keep theirs	Zachowaj ich własną
+Use this font too	Użyj też tej czcionki
+Some widgets bring a serif, a mono or a display font of their own. Use this font too writes those in your font as well; with the UI font, mono lettering is in the Mono font. Picking a font turns it on.	Niektóre widżety mają własną czcionkę szeryfową, mono lub ozdobną. Użyj też tej czcionki zapisuje je także twoją; przy czcionce interfejsu części mono są w Czcionce mono. Wybór czcionki to włącza.
+Weight	Grubość
+On the wallpaper	Na tapecie
+Text effect	Efekt tekstu
+Soft shadow	Miękki cień
+Deep shadow	Głęboki cień
+Helps widgets without a card read on any wallpaper. Glow shines in the accent.	Pomaga odczytać widżety bez karty na każdej tapecie. Blask świeci akcentem.
+Scheme	Schemat
+Follow theme matches your Aequalyn theme live. Theme palette gives every widget its own color from the theme. Window borders takes your windows' border colors and spreads them across the screen. Custom lets you choose them yourself. Monochrome uses no color at all.	Zgodnie z motywem na żywo podąża za motywem Aequalyn. Paleta motywu daje każdemu widżetowi własny kolor. Ramki okien rozkłada kolory ramek po ekranie. Własne pozwala wybrać samodzielnie. Monochromatycznie nie używa koloru.
+Custom colors	Własne kolory
+The card, the text and the accent.	Karta, tekst i akcent.
+Text without a card	Tekst bez karty
+Theme text	Tekst motywu
+Bar text	Tekst paska
+The color of widgets that sit straight on the wallpaper.	Kolor widżetów leżących wprost na tapecie.
+Widget opacity	Krycie widżetów
+How strongly every widget shows. Each widget can be lighter still.	Jak mocno widać wszystkie widżety. Każdy może być jeszcze lżejszy.
+Motion	Ruch
+Appear	Pojawianie się
+Appearing	Podczas pojawiania
+Rise	Wznoszenie
+Slide	Przesuwanie
+Pop	Wyskakiwanie
+Unfold	Rozkładanie
+How the widgets come in: when the shell starts, when you switch them on, and when a look changes them.	Jak pojawiają się widżety: przy starcie powłoki, po włączeniu i gdy zmienia je wygląd.
+One after another	Jeden po drugim
+Each widget comes in a moment after the one before.	Każdy widżet pojawia się chwilę po poprzednim.
+Speed	Szybkość
+Milliseconds. 0 turns every animation off.	Milisekundy. 0 wyłącza wszystkie animacje.
+Clocks	Zegary
+Sweeping second hands	Płynne wskazówki sekund
+Second hands glide instead of ticking. Uses a little more power.	Wskazówki sekund suną zamiast tykać. Zużywa trochę więcej energii.
+Flip and roll	Przerzucanie i toczenie
+Flip and Odometer animate as the digits change.	Flip i Licznik animują się przy zmianie cyfr.
+Show widgets	Pokaż widżety
+On empty workspaces	Na pustych obszarach roboczych
+Unless fullscreen	Poza pełnym ekranem
+They always sit behind your windows. On empty workspaces hides them while windows are open; Unless fullscreen hides them under a fullscreen window.	Zawsze są za oknami. Na pustych obszarach roboczych ukrywa je przy otwartych oknach; Poza pełnym ekranem ukrywa pod oknem pełnoekranowym.
+Milliseconds the widgets take to hide and come back.	Milisekundy na ukrycie i powrót widżetów.
+Everything's size	Rozmiar wszystkiego
+Makes every widget bigger or smaller at once, for a high resolution screen.	Powiększa lub zmniejsza wszystkie widżety naraz, dla ekranów o wysokiej rozdzielczości.
+Sizes follow	Rozmiary według
+Pixels	Pikseli
+Each screen's height	Wysokości każdego ekranu
+Pixels keeps a widget the same size everywhere. Each screen's height grows it on a tall screen and shrinks it on a small one, so a widget shown on every screen looks the same on all of them.	Piksele trzymają widżet w tym samym rozmiarze wszędzie. Wysokość ekranu powiększa go na wysokim i zmniejsza na małym, więc na wszystkich wygląda tak samo.
+Where widgets set to Main screen go. Automatic takes the first screen Hyprland lists.	Gdzie trafiają widżety ustawione na Główny ekran. Automatycznie bierze pierwszy z listy Hyprland.
+When a screen is unplugged	Gdy ekran zostanie odłączony
+Move its widgets to the main screen	Przenieś jego widżety na główny ekran
+Hide them until it's back	Ukryj je, aż wróci
+Widgets keep their screen in their settings either way, and go back to it when you plug it in again.	Tak czy inaczej widżety pamiętają swój ekran i wracają na niego po ponownym podłączeniu.
+Snap to a grid	Przyciągaj do siatki
+Widgets you drag in Arrange line up on a grid. Hold Shift to place freely.	Widżety przeciągane w Rozmieszczaniu układają się na siatce. Przytrzymaj Shift, by umieszczać dowolnie.
+Grid size	Rozmiar siatki
+Pixels between the grid lines.	Piksele między liniami siatki.
+Shade while arranging	Przyciemnij podczas rozmieszczania
+How dark the desktop gets behind the widgets you arrange.	Jak ciemny robi się pulpit za rozmieszczanymi widżetami.
+Panel	Panel
+Button	Przycisk
+Bar button	Przycisk paska
+Button text	Tekst przycisku
+Desk	Pulpit
+Shown when the button shows text.	Widoczny, gdy przycisk pokazuje tekst.
+Show / hide	Pokaż / ukryj
+What a middle click on the button does.	Co robi środkowe kliknięcie przycisku.
+What a right click on the button does.	Co robi prawe kliknięcie przycisku.
+Where the button opens the settings. You can always pop it out or dock it back from the header.	Gdzie przycisk otwiera ustawienia. Zawsze możesz je odłączyć lub zadokować w nagłówku.
+Panel width	Szerokość panelu
+How wide the panel opens.	Jak szeroko otwiera się panel.
+Panel height	Wysokość panelu
+How tall the panel opens.	Jak wysoko otwiera się panel.
+Spacing	Odstępy
+Compact	Zwarte
+Comfortable	Wygodne
+Spacious	Przestronne
+How much air there is between things in this panel.	Ile luzu jest między elementami w tym panelu.
+Panel roundness	Zaokrąglenie panelu
+Draw the panel edge in color instead of a plain neutral line.	Rysuje krawędź panelu kolorem zamiast neutralnej linii.
+When your theme's window border is a gradient, the panel outline runs through all its colors, at the same angle.	Gdy ramka okna motywu jest gradientem, obrys panelu przechodzi przez wszystkie jego kolory, pod tym samym kątem.
+Outline color	Kolor obrysu
+Border's first	Pierwszy z ramki
+Border's middle	Środkowy z ramki
+Border's last	Ostatni z ramki
+The one color of the outline when it isn't a gradient.	Jeden kolor obrysu, gdy nie jest gradientem.
+Panel tint	Odcień panelu
+How much of the accent color washes over the panel background.	Ile koloru akcentu zabarwia tło panelu.
+Panel opacity	Krycie panelu
+Background of this panel.	Tło tego panelu.
+Sun	Nd
+Mon	Pn
+Tue	Wt
+Wed	Śr
+Thu	Cz
+Fri	Pt
+Sat	Sb
+Jan	Sty
+Feb	Lut
+Mar	Mar
+Apr	Kwi
+May	Maj
+Jun	Cze
+Jul	Lip
+Aug	Sie
+Sep	Wrz
+Oct	Paź
+Nov	Lis
+Dec	Gru
+New moon	Nów
+Waxing crescent	Przybywający sierp
+First quarter	Pierwsza kwadra
+Waxing gibbous	Przybywający garb
+Full moon	Pełnia
+Waning gibbous	Ubywający garb
+Last quarter	Ostatnia kwadra
+Waning crescent	Ubywający sierp
+One line	Jeden wiersz
+One line writes the day and the date.	Jeden wiersz zapisuje dzień i datę.
+Stacked	Piętrowo
+Stacked sets a big day of the month between the weekday and the month.	Piętrowo umieszcza duży dzień miesiąca między dniem tygodnia a miesiącem.
+Tear-off	Kartka z kalendarza
+Tear-off is a calendar page: the month on a colored band, the day big under it.	Kartka z kalendarza: miesiąc na kolorowym pasku, a pod nim duży dzień.
+Letter	List
+Letter writes it out the old way: Friday, the sixteenth of October.	List zapisuje ją po staremu: piątek, szesnasty października.
+ISO is the date as numbers, with the week and the day of the year under it.	ISO to data w liczbach, a pod nią tydzień i dzień roku.
+Week	Tydzień
+Week shows the seven days of this week, today marked.	Tydzień pokazuje siedem dni tego tygodnia z zaznaczonym dzisiejszym.
+Month	Miesiąc
+Month is this month's calendar, today circled.	Miesiąc to kalendarz tego miesiąca z zakreślonym dzisiejszym dniem.
+Year dots	Kropki roku
+Year dots is the whole year, a row of dots for each month: the days gone are filled in.	Kropki roku to cały rok, rząd kropek na miesiąc: minione dni są wypełnione.
+Progress shows how far through the year, the month, the week and the day you are.	Postęp pokazuje, ile minęło roku, miesiąca, tygodnia i dnia.
+Year	Rok
+Moon	Księżyc
+Moon shows tonight's moon, lit the way it is, with the date beside it.	Księżyc pokazuje dzisiejszy księżyc, tak oświetlony, jak jest, z datą obok.
+Plain	Zwykły
+Plain is the time and nothing else, as big as it fits.	Zwykły to sama godzina, tak duża, jak się zmieści.
+Stacked puts the minutes under the hours.	Piętrowo umieszcza minuty pod godzinami.
+Sidecar	Boczny
+Sidecar keeps the seconds and AM or PM small beside the time.	Boczny trzyma sekundy oraz AM lub PM małe obok godziny.
+Editorial	Magazyn
+Editorial sets a huge hour beside the minutes and the day, like a magazine cover.	Magazyn umieszcza ogromną godzinę obok minut i dnia, jak okładka czasopisma.
+In words	Słownie
+In words spells the time out, to the minute.	Słownie zapisuje godzinę co do minuty.
+Roughly	Mniej więcej
+Roughly says it the way a person would: almost half past four.	Mniej więcej mówi tak, jak człowiek: prawie wpół do piątej.
+Letter grid	Siatka liter
+Letter grid lights up the words in a square of letters. The dots count the minutes past each five.	Siatka liter podświetla słowa w kwadracie liter. Kropki liczą minuty po każdej piątce.
+Binary shows each digit as a column of lights, read from the bottom up: 1, 2, 4, 8.	Binarny pokazuje każdą cyfrę jako kolumnę świateł czytaną od dołu: 1, 2, 4, 8.
+LCD draws digits from seven segments, with the unlit ones faintly there.	LCD rysuje cyfry z siedmiu segmentów, z lekko widocznymi zgaszonymi.
+Flip turns its cards over each minute.	Flip przerzuca karty co minutę.
+Dot matrix	Matryca punktowa
+Dot matrix builds the digits out of little lights.	Matryca punktowa buduje cyfry z małych światełek.
+Nixie glows in glass tubes, the way the first digital clocks did.	Nixie świeci w szklanych lampach, jak pierwsze zegary cyfrowe.
+Odometer	Licznik
+Odometer rolls each digit up into place.	Licznik wtacza każdą cyfrę na miejsce.
+Roman	Rzymski
+Roman writes the hour and the minute in Roman numerals, between two fine rules.	Rzymski zapisuje godzinę i minutę cyframi rzymskimi między dwiema cienkimi liniami.
+Totem	Totem
+Totem stacks the four digits in a column, for a narrow spot.	Totem układa cztery cyfry w kolumnę, na wąskie miejsce.
+Day bars	Słupki dnia
+Day bars fill up as the day, the hour and the minute go by.	Słupki dnia wypełniają się wraz z upływem dnia, godziny i minuty.
+Classic is a round dial with numbers, minute marks and three hands.	Klasyczny to okrągła tarcza z cyframi, kreskami minut i trzema wskazówkami.
+Minimal keeps four marks and slim hands.	Minimalistyczny ma cztery kreski i smukłe wskazówki.
+Ornate	Ozdobny
+Ornate has Roman numerals, a beaded double ring and carved hands.	Ozdobny ma cyfry rzymskie, podwójny pierścień z koralików i rzeźbione wskazówki.
+Orbit sends a dot round a ring for the hours, the minutes and the seconds.	Orbit wysyła kropkę po pierścieniu dla godzin, minut i sekund.
+Rings	Pierścienie
+Rings fill three arcs as the hours, minutes and seconds go round.	Pierścienie wypełniają trzy łuki wraz z biegiem godzin, minut i sekund.
+Bauhaus tells the time with a disc, a triangle and a square.	Bauhaus pokazuje czas kołem, trójkątem i kwadratem.
+Pie	Tort
+Pie fills a slice for the hours and rings round for the minutes.	Tort wypełnia kawałek dla godzin i pierścień dla minut.
+Radar sweeps round once a minute and marks the hour and the minute as blips.	Radar obiega raz na minutę i zaznacza godzinę i minutę punktami.
+Day dial	Tarcza dnia
+Day dial goes round once a day: noon at the top, midnight at the bottom, the night shaded.	Tarcza dnia obiega raz na dobę: południe u góry, północ na dole, noc zacieniona.
+No card leaves the widget on your wallpaper, like ink on the desktop.	Bez karty zostawia widżet na tapecie, jak tusz na pulpicie.
+Cut corners are clipped at an angle.	Ścięte rogi są ucięte pod kątem.
+Ticket	Bilet
+Ticket has its corners bitten out.	Bilet ma wygryzione rogi.
+Stamp has a perforated edge, like a postage stamp.	Znaczek ma perforowaną krawędź, jak znaczek pocztowy.
+Scalloped has a beaded edge all the way round.	Falbanka ma falowaną krawędź dookoła.
+Arched	Łukowaty
+Arched rounds the top, like a window or a mirror.	Łukowaty zaokrągla górę, jak okno lub lustro.
+Ogee	Ośli grzbiet
+Ogee rises to an onion point, like a palace window.	Ośli grzbiet wznosi się w cebulasty szpic, jak okno pałacu.
+Cartouche curls in at the corners and swells at the sides, the old framed label.	Kartusz zawija się w rogach i wybrzusza po bokach, jak dawna oprawiona etykieta.
+Crest	Herb
+Crest ends in a point at the bottom, like a shield.	Herb kończy się szpicem u dołu, jak tarcza.
+Hexagon	Sześciokąt
+Hexagon comes to a point on the left and the right.	Sześciokąt ma szpice z lewej i prawej.
+Folder	Folder
+Folder has a tab on its top edge.	Folder ma zakładkę na górnej krawędzi.
+Instant photo	Zdjęcie natychmiastowe
+Instant photo leaves a wide border at the bottom.	Zdjęcie natychmiastowe zostawia szeroki margines u dołu.
+Circle keeps the widget square, so it suits round clocks.	Koło trzyma widżet kwadratowym, więc pasuje do okrągłych zegarów.
+Slanted leans its sides, like a parallelogram.	Pochylone nachyla boki jak równoległobok.
+Arrows points one way, or both.	Strzałki wskazują w jedną stronę lub w obie.
+Stepped steps in halfway down.	Schodkowe cofa się w połowie wysokości.
+Sail sweeps one corner across the whole height.	Żagiel zatacza jeden róg przez całą wysokość.
+Scalloped ends	Falbankowe końce
+Scalloped ends have two round bites on each side.	Falbankowe końce mają po dwa okrągłe wycięcia z każdej strony.
+Wave runs a soft S down each end.	Fala prowadzi miękkie S w dół każdego końca.
+Braces puts the card between curly brackets.	Klamry umieszcza kartę między nawiasami klamrowymi.
+Carved corners	Rzeźbione rogi
+Carved corners scoop the corners in, like an old picture frame.	Rzeźbione rogi wcinają się do środka, jak stara rama obrazu.
+Scroll curls a volute inside each round end.	Zawija wolutę w każdym okrągłym końcu.
+Inset	Wewnętrzna
+Inset runs a few pixels inside the edge.	Wewnętrzna biegnie kilka pikseli od krawędzi do środka.
+Rail is a bar of the accent on one side, set below.	Szyna to pasek akcentu po jednej stronie, ustawianej poniżej.
+Glow shines softly around the card.	Blask łagodnie świeci wokół karty.
+Neon is a bright tube with a halo.	Neon to jasna rurka z poświatą.
+Wavy waves all the way round.	Falista faluje dookoła.
+Sawtooth zigzags all the way round.	Piłokształtna zygzakuje dookoła.
+Stitched sews it a little way inside, like leather.	Szyta zszywa ją trochę w głąb, jak skórę.
+Rope twists all the way round.	Lina skręca się dookoła.
+Beads string round the edge.	Koraliki nawleczone są wokół krawędzi.
+Sketched looks drawn by hand, twice and not quite on top.	Szkicowana wygląda jak rysowana ręcznie, dwa razy i nie całkiem równo.
+Gilded	Złocona
+Gilded is a carved frame in your accent: a bright shine, a dark crease, and a thin inner line.	Złocona to rzeźbiona rama w kolorze akcentu: jasny połysk, ciemne zagłębienie i cienka linia wewnętrzna.
+Unknown track	Nieznany utwór
+Cover puts the album art beside the title, the artist and how far along it is.	Okładka umieszcza obraz albumu obok tytułu, wykonawcy i postępu.
+Album	Album
+Album shows the cover big, the title and artist under it.	Album pokazuje dużą okładkę, a pod nią tytuł i wykonawcę.
+One line fits the title and the artist on a single line, with a hairline of progress.	Jeden wiersz mieści tytuł i wykonawcę w jednej linii, z cienką linią postępu.
+Vinyl	Winyl
+Vinyl spins a record with the cover as its label while the music plays.	Winyl obraca płytę z okładką jako etykietą, gdy gra muzyka.
+Big title	Duży tytuł
+Big title sets the song's name large, the artist under it.	Duży tytuł zapisuje nazwę utworu dużą czcionką, pod nią wykonawcę.
+Rings fill a circle for each reading.	Pierścienie wypełniają koło dla każdego odczytu.
+Bars gives each reading a row with its name, a bar and the number.	Słupki dają każdemu odczytowi wiersz z nazwą, słupkiem i liczbą.
+Readout	Wydruk
+Readout prints the readings in a column, like a terminal.	Wydruk wypisuje odczyty w kolumnie, jak terminal.
+Graphs	Wykresy
+Graphs draws the last minute of each reading as a line.	Wykresy rysują ostatnią minutę każdego odczytu jako linię.
+Dots lights ten dots per reading, like an old stereo.	Kropki zapalają dziesięć kropek na odczyt, jak stara wieża stereo.
+Gauges	Wskaźniki
+Gauges swings a needle across a half dial for each reading.	Wskaźniki wychylają igłę po półtarczy dla każdego odczytu.
+Big number	Duża liczba
+Big number shows your first reading huge, the rest small beneath it.	Duża liczba pokazuje pierwszy odczyt ogromny, resztę małą pod spodem.
+Plain sets your text in your font, the smaller line under it.	Zwykły zapisuje tekst twoją czcionką, a pod nim mniejszą linijkę.
+Quote sets it in italics between big quote marks, with the author under it.	Cytat zapisuje go kursywą między dużymi cudzysłowami, z autorem pod spodem.
+Headline	Nagłówek
+Headline shouts it in tall capitals.	Nagłówek wykrzykuje go wysokimi wersalikami.
+Terminal types it after a prompt, with a blinking cursor.	Terminal wpisuje go po znaku zachęty, z migającym kursorem.
+Banner	Baner
+Banner spaces it out in capitals between two rules.	Baner rozstrzeliwuje go wersalikami między dwiema liniami.
+Counter	Licznik
+Counter makes the number huge, for countdowns, with what it counts beside it.	Licznik powiększa liczbę, do odliczań, a obok pokazuje, co liczy.
+Blackletter writes it in an old gothic hand.	Blackletter zapisuje go dawnym pismem gotyckim.
+Rivets run all the way round, a little inside.	Nity biegną dookoła, trochę w głębi.
+Pearls string all the way round the edge, each with a shine.	Perły biegną wokół krawędzi, każda z połyskiem.
+Rosettes bloom in the corners.	Rozety kwitną w rogach.
+Diamonds sit in the corners and the middles of the long sides.	Romby są w rogach i pośrodku długich boków.
+Fleurons crown the top and the bottom.	Fleurony wieńczą górę i dół.
+Filigree curls fine lines out of each corner.	Filigran wywija delikatne linie z każdego rogu.
+Flourish sweeps a pen stroke across the top and the bottom.	Zawijas prowadzi pociągnięcie pióra u góry i u dołu.
+Scrolls curl in the corners, like the top of an old column.	Woluty zwijają się w rogach, jak szczyt starej kolumny.
+Chevrons point out of the left and the right side.	Szewrony wskazują na zewnątrz z lewej i prawej.
+Crown sets a little crown on the top edge.	Korona umieszcza małą koronę na górnej krawędzi.
+Laurels grow up both sides from the bottom.	Laury rosną po obu stronach od dołu.
+Check out my other plugins ↗	Zobacz moje inne wtyczki ↗
+Empty	Puste
+All places taken	Wszystkie miejsca zajęte
+Show all	Pokaż wszystkie
+Save over	Nadpisz
+Use	Użyj
+Starting…	Uruchamianie…
+Reset all	Resetuj wszystko
+Pop out	Odłącz
+Alt+← →  groups  ·  changes show right away	Alt+← →  grupy  ·  zmiany widać od razu
+Every screen	Każdy ekran
+Search the fonts on your computer	Szukaj czcionek na komputerze
+Search every setting	Szukaj we wszystkich ustawieniach
+Changed only	Tylko zmienione
+Popped out, the window manager sizes the window.	Po odłączeniu rozmiar okna ustala menedżer okien.
+Arrange on the desktop	Rozmieść na pulpicie
+%1 marked	Zaznaczone: %1
+%1 pinned	Przypięte: %1
+%1 setting differs from the defaults	Ustawienia inne niż domyślne: %1
+%1 settings differ from the defaults	Ustawienia inne niż domyślne: %1
+1 setting changed	Zmienione ustawienia: 1
+%1 settings changed	Zmienione ustawienia: %1
+Version %1	Wersja %1
+%1 widgets	Widżety: %1
+%1 is unplugged	%1 jest odłączony
+on every screen	na każdym ekranie
+main screen	główny ekran
+Drag to move, onto another screen too  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  S: next screen  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Przeciągnij, by przesunąć, także na inny ekran  ·  róg zmienia rozmiar  ·  Shift: bez siatki  ·  strzałki przesuwają lekko  ·  S: następny ekran  ·  D duplikuje  ·  Delete usuwa  ·  podwójny klik: ustawienia  ·  Esc gotowe
+Drag to move  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Przeciągnij, by przesunąć  ·  róg zmienia rozmiar  ·  Shift: bez siatki  ·  strzałki przesuwają lekko  ·  D duplikuje  ·  Delete usuwa  ·  podwójny klik: ustawienia  ·  Esc gotowe
+%1 of %2 used	Użyte: %1 z %2
+Look %1	Wygląd %1
+%1 of %2. Pick one to change it. Arrange lets you drag them on the desktop itself.	%1 z %2. Wybierz jeden do zmiany. Rozmieść pozwala przeciągać je wprost na pulpicie.
+%1 window	Okna: %1
+%1 windows	Okna: %1
+click one to switch	kliknij, by przełączyć
+hex, like #ff6a1f	hex, np. #ff6a1f
+recording	nagrywanie
+Settings for %1	Ustawienia: %1
+Swap	Swap
+Zoom	Zoom
+Radar	Radar
+%1 widget	%1 widget

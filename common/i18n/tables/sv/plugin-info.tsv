@@ -1,0 +1,52 @@
+Ready-made	Färdiga
+WEARING	BÄR
+ONE LOOK	ETT UTSEENDE
+PAIRED	IHOPPARAT
+The strip along the top: workspaces, clock, media and your widgets.	Remsan längst upp: arbetsytor, klocka, media och dina widgetar.
+Your apps at the edges of the screen.	Dina appar vid skärmens kanter.
+Messages from apps, in the corner. Super + Shift + N: do not disturb. Super + Ctrl + N: re-read saved notifications. The bar's bell counts new ones and opens them in its quick panel.	Meddelanden från appar, i hörnet. Super + Shift + N: stör ej. Super + Ctrl + N: läs sparade aviseringar igen. Radens klocka räknar nya och öppnar dem i sin snabbpanel.
+Shows the volume and brightness as they change.	Visar volymen och ljusstyrkan när de ändras.
+The snap grid on floating windows, opened from the maximize corner.	Fästrutnätet på flytande fönster, öppnas från maximeringshörnet.
+What is playing, on the bar: a live visualizer, the cover and the buttons.	Vad som spelas, på raden: en levande visualiserare, omslaget och knapparna.
+Find and open apps.	Hitta och öppna appar.
+Aequalyn's own lock screen (Quickshell session lock) with password and Glance PAM.	Aequalyns egen låsskärm (Quickshells sessionslås) med lösenord och Glance-PAM.
+Plugins, themes, cursors, wallpapers and looks from git, checked before they are kept.	Tillägg, teman, muspekare, bakgrundsbilder och utseenden från git, kontrollerade innan de behålls.
+Every program, desktop and command line, by category.	Alla program, för skrivbord och kommandorad, efter kategori.
+Curated install options by group: AI, Service, Development, Editor, Style, Gaming, Browser and Terminal.	Utvalda installationsval efter grupp: AI, Tjänst, Utveckling, Redigerare, Stil, Spel, Webbläsare och Terminal.
+Choose the apps that open your links, files and mail.	Välj apparna som öppnar dina länkar, filer och mejl.
+The theme and wallpaper pickers, and the look pages here.	Väljarna för tema och bakgrundsbild, och utseendesidorna här.
+Every window, in one of twelve layouts, with live previews.	Alla fönster, i en av tolv layouter, med levande förhandsvisning.
+Aequalyn FM: tabs, bookmarks, preview, network drives and every app's Open/Save dialog.	Aequalyn FM: flikar, bokmärken, förhandsvisning, nätverksenheter och alla appars dialogruta Öppna/Spara.
+Change every shortcut: press your own keys for what Aequalyn does.	Ändra varje kortkommando: tryck dina egna tangenter för det Aequalyn gör.
+Everything you copied, text and images.	Allt du har kopierat, text och bilder.
+Desktop widgets behind your windows: clocks, dates, system readings, media and notes.	Skrivbordswidgetar bakom dina fönster: klockor, datum, systemvärden, media och anteckningar.
+Lock, log out, restart, shut down.	Lås, logga ut, starta om, stäng av.
+The screen map: arrange, scale and turn screens on and off.	Skärmkartan: ordna, skala och slå på och av skärmar.
+Keeps the screen awake while it is on.	Håller skärmen vaken medan det är på.
+Your own cursor, and trails and halos around the pointer.	Din egen muspekare, och spår och glorior runt pekaren.
+A graphing calculator with its keys: sums with the answer as you type, equations solved, graphs, tables and lists.	En grafräknare med sina tangenter: uträkningar med svaret medan du skriver, lösta ekvationer, grafer, tabeller och listor.
+Click any pixel on the screen; its colour is copied as #rrggbb.	Klicka på valfri pixel på skärmen; färgen kopieras som #rrggbb.
+Find an emoji by name; Enter copies it.	Hitta en emoji efter namn; Enter kopierar den.
+One page to jot things down, saved as you type to ~/Documents/Notes.md.	En sida att klottra ner saker på, sparas medan du skriver i ~/Documents/Notes.md.
+Every key binding, searchable: what to press and what it does.	Varje tangentbindning, sökbar: vad du trycker och vad det gör.
+A quick guide to Aequalyn, keybindings, Hyprland, Arch, Neovim, Bash, tmux, Herdr, and the community.	En snabbguide till Aequalyn, kortkommandon, Hyprland, Arch, Neovim, Bash, tmux, Herdr och gemenskapen.
+Pick UI and mono fonts for the whole desktop.	Välj typsnitt för gränssnitt och fast bredd för hela skrivbordet.
+Switch the bar (B), docks (D), lock screen (K), login screen (G), cursor (C), Showcase (W) and all of them at once (M) with Super + Ctrl.	Byt rad (B), dockor (D), låsskärm (K), inloggningsskärm (G), muspekare (C), Showcase (W) och allt på en gång (M) med Super + Ctrl.
+Every setting, plugin and action in one search.	Varje inställning, tillägg och åtgärd i en sökning.
+How busy the computer is, and what uses the most.	Hur upptagen datorn är och vad som använder mest.
+Box any text on the screen and it is copied as text. Needs tesseract.	Rama in valfri text på skärmen så kopieras den som text. Kräver tesseract.
+A countdown, a pomodoro or a stopwatch, shown on the bar while it runs.	En nedräkning, en pomodoro eller ett stoppur som visas på raden medan det går.
+Do not disturb for a while, with a message when the time is up.	Stör ej en stund, med ett meddelande när tiden är ute.
+The weather where you are, on the bar, and the next days.	Vädret där du är, på raden, och de närmaste dagarna.
+How fast things come in and go out, on the bar.	Hur snabbt saker kommer in och går ut, på raden.
+Warmer colours in the evening, on a schedule or by hand.	Varmare färger på kvällen, enligt schema eller för hand.
+A message when the battery runs low, nearly empty, or is full.	Ett meddelande när batteriet är lågt, nästan tomt eller fullt.
+Every 20 minutes, a reminder to rest your eyes.	Var 20:e minut en påminnelse om att vila ögonen.
+A message when a disk is nearly full.	Ett meddelande när en disk är nästan full.
+Column widths and window arrangement on niri, opened with Super + G.	Kolumnbredder och fönsterordning på niri, öppnas med Super + G.
+Every window, in one of twelve layouts, opened with Alt + Tab.	Alla fönster, i en av tolv layouter, öppnas med Alt + Tab.
+Your XCursor theme and size (no pointer effects on niri).	Ditt XCursor-tema och dess storlek (inga pekareffekter på niri).
+A quick guide to Aequalyn, keybindings, niri, Arch, Neovim, Bash, tmux, Herdr, and the community.	En snabbguide till Aequalyn, kortkommandon, niri, Arch, Neovim, Bash, tmux, Herdr och gemenskapen.
+Column widths and window arrangement on labwc, opened with Super + G.	Kolumnbredder och fönsterordning på labwc, öppnas med Super + G.
+Your XCursor theme and size (no pointer effects on labwc).	Ditt XCursor-tema och dess storlek (inga pekareffekter på labwc).
+A quick guide to Aequalyn, keybindings, labwc, Arch, Neovim, Bash, tmux, Herdr, and the community.	En snabbguide till Aequalyn, kortkommandon, labwc, Arch, Neovim, Bash, tmux, Herdr och gemenskapen.

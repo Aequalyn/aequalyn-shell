@@ -1,0 +1,271 @@
+Making your cursor…	Tworzenie kursora…
+Could not write the cursor.	Nie udało się zapisać kursora.
+Could not write the cursor to ~/.local/share/icons.	Nie udało się zapisać kursora w ~/.local/share/icons.
+Writing the cursor took too long.	Zapisywanie kursora trwało zbyt długo.
+No shadow.	Bez cienia.
+A soft shadow.	Miękki cień.
+A deep, wide shadow.	Głęboki, szeroki cień.
+Hard	Twardy
+A crisp shadow with no blur.	Ostry cień bez rozmycia.
+Long	Długi
+A long flat shadow down to the right.	Długi, płaski cień w dół i w prawo.
+Nothing extra.	Nic więcej.
+Tip	Czubek
+A dot in the second color just inside the tip, right where the click lands.	Kropka w drugim kolorze tuż za czubkiem, dokładnie tam, gdzie trafia kliknięcie.
+Spine	Grzbiet
+A fine line down the middle.	Cienka linia przez środek.
+Spark	Iskra
+A small sparkle on the arrow.	Mały błysk na strzałce.
+Theme accent	Akcent motywu
+Theme background	Tło motywu
+Border, second	Ramka, drugi
+White	Biały
+Black	Czarny
+Hand	Dłoń
+Arrow and dot	Strzałka i kropka
+Beam	Belka
+Slim	Smukły
+Caret	Karetka
+The colors of the cursor made in Plume, its trail and its halo. Theme takes your theme's. Bar and Dock take the colors that one has, whichever way you set them. They change with it.	Kolory kursora zrobionego w Plume, jego smugi i poświaty. Motyw bierze kolory twojego motywu. Pasek i Dok biorą kolory, które mają, niezależnie od sposobu ich ustawienia. Zmieniają się razem z nimi.
+The cursor gets the surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, with the arrow nearest to its ends, and is made again when it changes. Puts on the cursor made in Plume. Without a dock, Dock is the bar.	Kursor dostaje powierzchnię, wypełnienie, teksturę, głębię, linie, ornamenty, cień i krycie paska albo pierwszego doku, ze strzałką najbliższą jego końcom, i jest tworzony od nowa, gdy ten się zmieni. Zakłada kursor zrobiony w Plume. Bez doku Dok oznacza pasek.
+Trail	Smuga
+What the pointer leaves behind as it moves.	Co wskaźnik zostawia za sobą, gdy się porusza.
+Length	Długość
+How long the trail stays, in seconds.	Jak długo smuga zostaje, w sekundach.
+Thickness	Grubość
+Strength	Siła
+How solid it is: low is a faint wisp.	Jak bardzo jest widoczna: nisko to ledwie mgiełka.
+Halo	Poświata
+What sits around the pointer.	Co otacza wskaźnik.
+While moving	W ruchu
+When still	W bezruchu
+When still waits a moment after the pointer stops, then fades in.	W bezruchu czeka chwilę po zatrzymaniu wskaźnika, po czym się pojawia.
+Where the gradient ends.	Gdzie kończy się gradient.
+This panel	Ten panel
+Also used anywhere when Text is set to My text color.	Używany też wszędzie tam, gdzie Tekst ma wartość Mój kolor tekstu.
+My text color	Mój kolor tekstu
+Always readable keeps the theme's text color, and switches to black or white when the panel is too light or too dark for it. My text color uses the Text color above.	Zawsze czytelny zachowuje kolor tekstu motywu i przechodzi na czarny lub biały, gdy panel jest dla niego za jasny lub za ciemny. Mój kolor tekstu używa koloru tekstu ustawionego wyżej.
+Panel outline and surface	Obrys i powierzchnia panelu
+Panel outline	Obrys panelu
+Draw the panel's edge in color instead of a plain neutral line.	Rysuje krawędź panelu w kolorze zamiast zwykłej neutralnej linii.
+When your window border is a gradient, the outline runs through all its colors, at the same angle.	Gdy ramka okna jest gradientem, obrys przechodzi przez wszystkie jej kolory pod tym samym kątem.
+The one color of the outline when it isn't a gradient. Falls back to the accent when your theme has no window border.	Jedyny kolor obrysu, gdy nie jest gradientem. Jeśli motyw nie ma ramki okna, używany jest akcent.
+How much of the accent color washes over the panel. 0 keeps it plain.	Ile koloru akcentu pokrywa panel. 0 zostawia go zwykłym.
+How solid the panel is. Lower lets your wallpaper show through.	Jak bardzo panel jest kryjący. Niżej przebija tapeta.
+As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Jak ustawia system nie rusza twojego kursora. Zrobiony w Plume nosi kursor zaprojektowany poniżej; możesz też wybrać zainstalowany motyw.
+Arrow	Strzałka
+Tilt	Pochylenie
+Turns the arrow about its tip, in degrees.	Obraca strzałkę wokół czubka, w stopniach.
+Round corners	Okrągłe rogi
+Sharp at 0, soft and pebbly at 100.	Ostre przy 0, miękkie jak otoczak przy 100.
+Tip to tail	Od czubka do ogona
+Diagonal	Po skosie
+Like the window border	Jak ramka okna
+How solid the cursor is. Lower lets what is under it show through.	Jak bardzo kursor jest kryjący. Niżej widać to, co pod nim.
+Accent tint	Odcień akcentu
+How much of the theme's accent washes over the cursor's color.	Ile akcentu motywu pokrywa kolor kursora.
+Theme colors follow your theme; the cursor is made again when it changes.	Kolory motywu podążają za motywem; kursor jest tworzony od nowa, gdy ten się zmieni.
+For two-tone and split surfaces, stripes and chips, ornaments, the tip dot and the badges on help, copy and link.	Do powierzchni dwubarwnych i dzielonych, pasków i odprysków, ornamentów, kropki na czubku oraz znaczków przy pomocy, kopiowaniu i łączu.
+Second custom color	Drugi własny kolor
+Automatic picks dark or light, whichever stands out from the cursor's color. Subtle is a soft version of it.	Automatycznie wybiera ciemny lub jasny, zależnie od tego, co odcina się od koloru kursora. Subtelny to jego łagodna wersja.
+Custom line color	Własny kolor linii
+The line fades from its color into another.	Linia przechodzi ze swojego koloru w inny.
+Fade direction	Kierunek przejścia
+Ornament size	Rozmiar ornamentów
+Ornaments on	Ornamenty na
+The arrow	Strzałce
+Every cursor	Każdym kursorze
+The arrow also covers the cursors built on it: help, copy, link, the menu and busy in the background.	Strzałka obejmuje też zbudowane na niej kursory: pomoc, kopiowanie, łącze, menu i zajęty w tle.
+Accent cap	Nasadka akcentu
+At the tip	Na czubku
+At the tail	Na ogonie
+Both ends	Na obu końcach
+A dot of the theme's accent on the arrow's ends.	Kropka w akcencie motywu na końcach strzałki.
+Detail	Szczegół
+Shadow falls	Cień pada
+Below	Poniżej
+All around	Dookoła
+Shadow strength	Siła cienia
+The other cursors	Pozostałe kursory
+Over links	Nad łączami
+Over text	Nad tekstem
+Busy	Zajęty
+Busy speed	Szybkość zajętego
+Slow	Wolno
+Hide when idle	Ukryj w bezczynności
+As the system sets it	Jak ustawia system
+Hide the pointer after it rests this long.	Ukrywa wskaźnik po takim czasie bezruchu.
+Hide while typing	Ukryj podczas pisania
+Find	Znajdź
+Shake to find	Potrząśnij, aby znaleźć
+Shake the mouse left and right and rings rush out of the pointer.	Potrząśnij myszą w lewo i w prawo, a ze wskaźnika wystrzelą pierścienie.
+Low needs a big shake, high a little wiggle.	Nisko wymaga mocnego potrząśnięcia, wysoko lekkiego poruszenia.
+The trail, the halo and the find rings. The bar button turns them on and off too.	Smuga, poświata i pierścienie wyszukiwania. Przycisk paska także je włącza i wyłącza.
+Over fullscreen windows	Nad oknami pełnoekranowymi
+Hide	Ukryj
+Games and videos in fullscreen stay clean unless you say otherwise.	Gry i filmy na pełnym ekranie pozostają czyste, chyba że zdecydujesz inaczej.
+Smoothness	Płynność
+Start every session with one of your saved places.	Zaczynaj każdą sesję od jednego z zapisanych miejsc.
+Ember	Żar
+Bubbles	Bąbelki
+Echo	Echo
+Drift	Dryf
+Presenter	Prezenter
+Crosshair	Celownik
+Target	Cel
+Ink	Atrament
+Paper	Papier
+Sharp	Ostry
+Barb	Zadzior
+A barbed arrowhead with hooked edges and a strong silhouette.	Grot z zadziorami, o hakowatych krawędziach i wyrazistej sylwetce.
+Bloom	Rozkwit
+An organic petal arrow that blooms from a sharp tip.	Organiczna strzałka-płatek rozkwitająca z ostrego czubka.
+A pointed nose on a straight body.	Spiczasty nos na prostym korpusie.
+Chevron	Szewron
+Two arms meeting at the tip, open below.	Dwa ramiona spotykające się w czubku, otwarte u dołu.
+Chunky	Masywna
+Short and wide, with a stout tail. Easy to spot.	Krótka i szeroka, z grubym ogonem. Łatwo ją dostrzec.
+The familiar arrow, a straight left edge and a short tail.	Znajoma strzałka, prosta lewa krawędź i krótki ogon.
+Club	Trefl
+A club suit symbol with three lobes and a stem.	Symbol trefla z trzema listkami i łodyżką.
+A pointed comet with a flared tail.	Spiczasta kometa z rozszerzonym ogonem.
+A shield, its point at the top.	Tarcza ze szpicem u góry.
+Crystal	Kryształ
+A faceted crystal arrow with sharp, angular cuts.	Fasetowana kryształowa strzałka o ostrych, kanciastych cięciach.
+Dart	Rzutka
+A symmetric arrowhead with a deep notch.	Symetryczny grot z głębokim wcięciem.
+Diamond	Karo
+A diamond suit symbol, sharp and perfectly symmetrical.	Symbol karo, ostry i idealnie symetryczny.
+A round dot. The click lands in its middle.	Okrągła kropka. Kliknięcie trafia w jej środek.
+Feather	Pióro
+A feather with a notch in its side and a short quill.	Pióro z nacięciem z boku i krótką stosiną.
+Fin	Płetwa
+A sleek fin-shaped arrow with fast, flowing lines.	Smukła strzałka w kształcie płetwy o szybkich, płynnych liniach.
+Glint	Błysk
+A star-tipped pointer with a sharp, minimalist body.	Wskaźnik z gwiazdą na czubku i ostrym, minimalistycznym korpusem.
+Heart	Kier
+A heart suit symbol, as on a card. The click lands on its upper left.	Symbol kiera, jak na karcie. Kliknięcie trafia w jego lewy górny róg.
+Kite	Latawiec
+A kite shape, sharp at the top and blunt at the bottom.	Kształt latawca, ostry u góry i tępy u dołu.
+A leaf, pointed at both ends.	Liść spiczasty na obu końcach.
+Long and thin, for exact work.	Długa i cienka, do precyzyjnej pracy.
+A sleek pointer with an orbital ring cut through its body.	Smukły wskaźnik z pierścieniem orbity przecinającym korpus.
+Pixel	Piksel
+A retro blocky arrow with chunky pixel steps.	Klockowata strzałka retro z grubymi stopniami pikseli.
+Prism	Pryzmat
+A crystalline pointer with clean geometric facets.	Krystaliczny wskaźnik o czystych geometrycznych fasetach.
+Rune	Runa
+An angular runic arrow with a carved, ancient feel.	Kanciasta runiczna strzałka, jakby wyryta przed wiekami.
+Shard	Odłamek
+An asymmetric shard with a sharp, edgy silhouette.	Asymetryczny odłamek o ostrej, drapieżnej sylwetce.
+A narrow arrow with a thin tail.	Wąska strzałka z cienkim ogonem.
+Spade	Pik
+A spade suit symbol with a sharp point and a stem.	Symbol pika z ostrym szpicem i łodyżką.
+Spear	Włócznia
+A long, narrow spearhead for a sharp, precise look.	Długi, wąski grot włóczni o ostrym, precyzyjnym wyglądzie.
+Talon	Szpon
+A curved claw-like arrow with a fierce, predatory tip.	Zakrzywiona strzałka-szpon z groźnym, drapieżnym czubkiem.
+Teardrop	Łza
+A round drop that runs to a point.	Okrągła kropla zwężająca się w szpic.
+Volt	Wolt
+A lightning bolt with a sharp electric zigzag.	Błyskawica o ostrym, elektrycznym zygzaku.
+Wedge	Klin
+The arrow's head on its own, with a notched back and no tail.	Sama głowica strzałki, z wcięciem z tyłu i bez ogona.
+The colors of your active window border, as the same gradient.	Kolory ramki aktywnego okna, jako ten sam gradient.
+One color of your choosing.	Jeden wybrany kolor.
+Starts on your accent and drifts slowly around the color wheel.	Zaczyna od twojego akcentu i powoli wędruje po kole barw.
+From your first color at the pointer to your second at the end of the tail.	Od pierwszego koloru przy wskaźniku do drugiego na końcu smugi.
+Runs through every color of your theme, from the pointer to the tail.	Przechodzi przez każdy kolor motywu, od wskaźnika do ogona.
+Every hue along the tail, slowly turning.	Każda barwa wzdłuż smugi, powoli się obracająca.
+Cool blue when the pointer moves slowly, hot red when it flies.	Chłodny niebieski, gdy wskaźnik porusza się powoli, gorąca czerwień, gdy pędzi.
+Your theme's accent color, all the way.	Kolor akcentu motywu na całej długości.
+Thin lines across the screen through the pointer, for lining things up.	Cienkie linie przez cały ekran i wskaźnik, do wyrównywania.
+A soft light around the pointer.	Miękkie światło wokół wskaźnika.
+Nothing around the pointer.	Nic wokół wskaźnika.
+Pulse	Puls
+A breathing ring that sends out a wave now and then.	Oddychający pierścień, który co jakiś czas wysyła falę.
+A thin ring with a faint fill, like a touch indicator.	Cienki pierścień z lekkim wypełnieniem, jak wskaźnik dotyku.
+Spotlight	Reflektor
+Dims the screen except a soft circle around the pointer. Best with Show set to When still.	Przyciemnia ekran poza miękkim kręgiem wokół wskaźnika. Najlepiej z opcją Pokaż ustawioną na W bezruchu.
+Four corner brackets around the pointer, turning slowly.	Cztery narożniki wokół wskaźnika, powoli się obracające.
+No line.	Bez linii.
+One clean line.	Jedna czysta linia.
+A thinner line inside a gap.	Cieńsza linia w środku, z odstępem.
+Three fine lines.	Trzy cienkie linie.
+A line that shines softly.	Linia, która łagodnie świeci.
+Glows, with a bright core.	Świeci, z jasnym rdzeniem.
+Dashes all the way round.	Kreski dookoła.
+Dots all the way round.	Kropki dookoła.
+A dash, then a dot.	Kreska, potem kropka.
+Sewn like leather, just inside the edge.	Szyta jak skóra, tuż przy krawędzi.
+A line a little way inside.	Linia trochę w głębi.
+A light band inside, like a picture behind glass.	Jasny pas w środku, jak obraz za szkłem.
+A heavy line on the lower right side only.	Gruba linia tylko po prawej u dołu.
+Waves all the way round.	Fale dookoła.
+Zigzags all the way round.	Zygzaki dookoła.
+Twists like rope.	Skręcona jak lina.
+Links all the way round, one flat and one on its side.	Ogniwa dookoła, jedno płasko, drugie bokiem.
+Beads strung round the edge.	Koraliki nawleczone wokół krawędzi.
+Rungs between two lines.	Szczeble między dwiema liniami.
+Drawn by hand, twice over.	Rysowana ręcznie, poprawiona drugi raz.
+A gold-leaf frame in your line color.	Rama jak ze złotej folii w kolorze twojej linii.
+Slips into cyan and magenta.	Rozjeżdża się w cyjan i magentę.
+No ornaments.	Bez ornamentów.
+Studs in the corners.	Ćwieki w rogach.
+Rivets along the long sides.	Nity wzdłuż długich boków.
+Pearls strung along the long sides.	Perły wzdłuż długich boków.
+Crosses in the corners.	Krzyżyki w rogach.
+Brackets mark the corners around the cursor.	Narożniki zaznaczają rogi wokół kursora.
+Rosettes in the corners.	Rozety w rogach.
+Diamonds in the middle of the long sides.	Romby pośrodku długich boków.
+Little leaves in the middle of the long sides.	Małe listki pośrodku długich boków.
+A fine frame inside, with rosettes and diamonds.	Delikatna wewnętrzna ramka z rozetami i rombami.
+A swirl from the middle of the cursor.	Zawijas od środka kursora.
+Scrolls curl at the tail.	Woluty zwijają się przy ogonie.
+Chevrons point out of the tip and the tail.	Szewrony wskazują na zewnątrz czubka i ogona.
+Little fans open in the corners.	Małe wachlarze otwierają się w rogach.
+Three stepped lines into each corner, the way the twenties did it.	Trzy schodkowe linie w każdym rogu, jak w latach dwudziestych.
+A little crown inside, near the tail.	Mała korona w środku, przy ogonie.
+Two half wreaths hold the cursor.	Dwa półwieńce trzymają kursor.
+Filled in, nothing more.	Wypełniona, nic więcej.
+A light wash you can see through.	Lekka warstwa, przez którą widać.
+Two halves side by side, in the first and the second color.	Dwie połowy obok siebie, w pierwszym i drugim kolorze.
+The tail cut off in the second color.	Ogon odcięty drugim kolorem.
+Milky and speckled.	Mleczna i nakrapiana.
+Pressed out, lit from the top left.	Wytłoczona, oświetlona z lewej od góry.
+Stands on a darker side, like a key.	Stoi na ciemniejszym boku, jak klawisz.
+Brushed metal in your color.	Szczotkowany metal w twoim kolorze.
+Woven carbon fibre.	Tkane włókno węglowe.
+Scanlines on a glowing screen.	Linie na świecącym ekranie.
+Wide stripes, glossy like a sweet.	Szerokie pasy, lśniące jak cukierek.
+Dots that grow toward the tail.	Kropki rosnące w stronę ogona.
+A rainbow sheen.	Tęczowy połysk.
+Fades in from nothing at the tail.	Wyłania się z niczego przy ogonie.
+An old wallpaper pattern.	Wzór starej tapety ściennej.
+Deep, with a soft sheen.	Głęboka, z miękkim połyskiem.
+Pale stone with winding veins.	Jasny kamień z wijącymi się żyłkami.
+A thick darker strip along the bottom.	Gruby ciemniejszy pas wzdłuż dołu.
+A soft stripe of the second color through the middle.	Miękki pas drugiego koloru przez środek.
+Light in the second color spills out underneath.	Światło w drugim kolorze wylewa się spod spodu.
+A web spun from the tip.	Pajęczyna utkana od czubka.
+Grain around a knot.	Słoje wokół sęka.
+Chips of stone in your colors.	Odpryski kamienia w twoich kolorach.
+A cracked glaze.	Spękana glazura.
+The lines of a map.	Linie mapy.
+Clouds and stars.	Chmury i gwiazdy.
+A pebbled grain.	Groszkowana faktura.
+Panes of color held by dark lead.	Kolorowe szybki w ciemnym ołowiu.
+Nothing but the shadow, and the lines and ornaments.	Tylko cień, linie i ornamenty.
+Nothing at all, so only the lines and ornaments are left.	Zupełnie nic, zostają tylko linie i ornamenty.
+Evenly spaced dots along the path, shrinking toward the end.	Równo rozstawione kropki wzdłuż drogi, malejące ku końcowi.
+Bubbles let go along the path, swaying as they float up.	Bąbelki puszczane po drodze, kołyszące się w górę.
+A tail that tapers away behind the pointer, brightest at its head.	Ogon zwężający się za wskaźnikiem, najjaśniejszy na przedzie.
+Echoes	Echa
+Rings left along the path, widening as they fade.	Pierścienie zostawiane po drodze, rozszerzające się przy zanikaniu.
+No trail: only the halo, if one is picked.	Bez smugi: tylko poświata, jeśli jest wybrana.
+A smooth glowing band that follows every curve.	Gładka, świecąca wstęga podążająca za każdym zakrętem.
+Sparks fly off the pointer as it moves, then fall and burn out.	Iskry lecą ze wskaźnika, gdy się porusza, potem opadają i gasną.
+Pick Made in Plume above to wear this cursor.	Wybierz powyżej Zrobiony w Plume, aby nosić ten kursor.
+Sets the trail, the halo and their colors in one click. Anything can be changed afterwards.	Ustawia smugę, poświatę i ich kolory jednym kliknięciem. Wszystko można potem zmienić.
+Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor.	Zakłada kursor zrobiony w Plume, wyglądający tak. Kształt, kolory i linie można zmienić w sekcji Kursor.
+No cursor themes found in ~/.local/share/icons, ~/.icons or /usr/share/icons.	Nie znaleziono motywów kursora w ~/.local/share/icons, ~/.icons ani /usr/share/icons.

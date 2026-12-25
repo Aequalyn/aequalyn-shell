@@ -1,0 +1,271 @@
+Making your cursor…	Lager musepekeren din…
+Could not write the cursor.	Kunne ikke skrive musepekeren.
+Could not write the cursor to ~/.local/share/icons.	Kunne ikke skrive musepekeren til ~/.local/share/icons.
+Writing the cursor took too long.	Det tok for lang tid å skrive musepekeren.
+No shadow.	Ingen skygge.
+A soft shadow.	En myk skygge.
+A deep, wide shadow.	En dyp, bred skygge.
+Hard	Hard
+A crisp shadow with no blur.	En skarp skygge uten uskarphet.
+Long	Lang
+A long flat shadow down to the right.	En lang, flat skygge ned mot høyre.
+Nothing extra.	Ikke noe ekstra.
+Tip	Spiss
+A dot in the second color just inside the tip, right where the click lands.	En prikk i den andre fargen like innenfor spissen, der klikket lander.
+Spine	Ryggrad
+A fine line down the middle.	En fin linje langs midten.
+Spark	Gnist
+A small sparkle on the arrow.	Et lite glitter på pilen.
+Theme accent	Temaets aksent
+Theme background	Temaets bakgrunn
+Border, second	Kant, andre
+White	Hvit
+Black	Svart
+Hand	Hånd
+Arrow and dot	Pil og prikk
+Beam	I-bjelke
+Slim	Slank
+Caret	Innsettingspunkt
+The colors of the cursor made in Plume, its trail and its halo. Theme takes your theme's. Bar and Dock take the colors that one has, whichever way you set them. They change with it.	Fargene på musepekeren laget i Plume, sporet og glorien. Tema bruker temaets farger. Linje og Dokk bruker fargene den har, uansett hvordan du har satt dem. De endres sammen med den.
+The cursor gets the surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, with the arrow nearest to its ends, and is made again when it changes. Puts on the cursor made in Plume. Without a dock, Dock is the bar.	Musepekeren får overflaten, fyllet, teksturen, dybden, linjene, ornamentene, skyggen og dekkevnen til linjen eller den første dokken din, med pilen som ligner mest på endene, og lages på nytt når den endres. Tar på musepekeren laget i Plume. Uten dokk er Dokk linjen.
+Trail	Spor
+What the pointer leaves behind as it moves.	Det pekeren etterlater seg når den beveger seg.
+Length	Lengde
+How long the trail stays, in seconds.	Hvor lenge sporet blir værende, i sekunder.
+Thickness	Tykkelse
+Strength	Styrke
+How solid it is: low is a faint wisp.	Hvor tett det er: lavt er et svakt drag.
+Halo	Glorie
+What sits around the pointer.	Det som ligger rundt pekeren.
+While moving	I bevegelse
+When still	I ro
+When still waits a moment after the pointer stops, then fades in.	I ro venter et øyeblikk etter at pekeren stopper, og toner så inn.
+Where the gradient ends.	Der overgangen slutter.
+This panel	Dette panelet
+Also used anywhere when Text is set to My text color.	Brukes også overalt der Tekst er satt til Min tekstfarge.
+My text color	Min tekstfarge
+Always readable keeps the theme's text color, and switches to black or white when the panel is too light or too dark for it. My text color uses the Text color above.	Alltid lesbar beholder temaets tekstfarge og bytter til svart eller hvitt når panelet er for lyst eller for mørkt til den. Min tekstfarge bruker Tekstfarge over.
+Panel outline and surface	Panelets omriss og overflate
+Panel outline	Panelets omriss
+Draw the panel's edge in color instead of a plain neutral line.	Tegner panelets kant i farge i stedet for en enkel nøytral linje.
+When your window border is a gradient, the outline runs through all its colors, at the same angle.	Når vinduskanten er en overgang, går omrisset gjennom alle fargene, i samme vinkel.
+The one color of the outline when it isn't a gradient. Falls back to the accent when your theme has no window border.	Den ene fargen på omrisset når det ikke er en overgang. Bruker aksenten hvis temaet ikke har vinduskant.
+How much of the accent color washes over the panel. 0 keeps it plain.	Hvor mye av aksentfargen som ligger over panelet. 0 holder det enkelt.
+How solid the panel is. Lower lets your wallpaper show through.	Hvor tett panelet er. Lavere lar bakgrunnsbildet skinne gjennom.
+As the system sets it leaves your cursor alone. Made in Plume wears the cursor you design below; or pick an installed theme.	Slik systemet setter den lar musepekeren være i fred. Laget i Plume bruker musepekeren du utformer nedenfor; eller velg et installert tema.
+Arrow	Pil
+Tilt	Helning
+Turns the arrow about its tip, in degrees.	Dreier pilen rundt spissen, i grader.
+Round corners	Runde hjørner
+Sharp at 0, soft and pebbly at 100.	Skarpe ved 0, myke som en rullestein ved 100.
+Tip to tail	Fra spiss til hale
+Diagonal	Diagonal
+Like the window border	Som vinduskanten
+How solid the cursor is. Lower lets what is under it show through.	Hvor tett musepekeren er. Lavere lar det som er under, skinne gjennom.
+Accent tint	Aksenttone
+How much of the theme's accent washes over the cursor's color.	Hvor mye av temaets aksent som ligger over musepekerens farge.
+Theme colors follow your theme; the cursor is made again when it changes.	Temafarger følger temaet ditt; musepekeren lages på nytt når det endres.
+For two-tone and split surfaces, stripes and chips, ornaments, the tip dot and the badges on help, copy and link.	For tofargede og delte overflater, striper og fliser, ornamenter, prikken i spissen og merkene på hjelp, kopier og lenke.
+Second custom color	Andre egne farge
+Automatic picks dark or light, whichever stands out from the cursor's color. Subtle is a soft version of it.	Automatisk velger mørk eller lys, det som skiller seg ut fra musepekerens farge. Diskret er en myk versjon av den.
+Custom line color	Egen linjefarge
+The line fades from its color into another.	Linjen går fra sin farge over i en annen.
+Fade direction	Retning på overgangen
+Ornament size	Størrelse på ornamenter
+Ornaments on	Ornamenter på
+The arrow	Pilen
+Every cursor	Alle musepekere
+The arrow also covers the cursors built on it: help, copy, link, the menu and busy in the background.	Pilen omfatter også musepekerne som bygger på den: hjelp, kopier, lenke, menyen og opptatt i bakgrunnen.
+Accent cap	Aksenthette
+At the tip	Ved spissen
+At the tail	Ved halen
+Both ends	Begge ender
+A dot of the theme's accent on the arrow's ends.	En prikk i temaets aksent på pilens ender.
+Detail	Detalj
+Shadow falls	Skyggen faller
+Below	Under
+All around	Hele veien rundt
+Shadow strength	Skyggens styrke
+The other cursors	De andre musepekerne
+Over links	Over lenker
+Over text	Over tekst
+Busy	Opptatt
+Busy speed	Hastighet for opptatt
+Slow	Langsom
+Hide when idle	Skjul når den hviler
+As the system sets it	Slik systemet setter den
+Hide the pointer after it rests this long.	Skjuler pekeren når den har hvilt så lenge.
+Hide while typing	Skjul mens du skriver
+Find	Finn
+Shake to find	Rist for å finne
+Shake the mouse left and right and rings rush out of the pointer.	Rist musen til venstre og høyre, så farer ringer ut fra pekeren.
+Low needs a big shake, high a little wiggle.	Lavt krever en kraftig risting, høyt en liten vrikking.
+The trail, the halo and the find rings. The bar button turns them on and off too.	Sporet, glorien og finneringene. Linjeknappen slår dem også av og på.
+Over fullscreen windows	Over vinduer i fullskjerm
+Hide	Skjul
+Games and videos in fullscreen stay clean unless you say otherwise.	Spill og videoer i fullskjerm holdes rene med mindre du sier noe annet.
+Smoothness	Mykhet
+Start every session with one of your saved places.	Start hver økt med et av de lagrede stedene dine.
+Ember	Glo
+Bubbles	Bobler
+Echo	Ekko
+Drift	Drift
+Presenter	Presentatør
+Crosshair	Trådkors
+Target	Blink
+Ink	Blekk
+Paper	Papir
+Sharp	Skarp
+Barb	Mothake
+A barbed arrowhead with hooked edges and a strong silhouette.	En pilspiss med mothaker, krokete kanter og sterk silhuett.
+Bloom	Blomst
+An organic petal arrow that blooms from a sharp tip.	En organisk kronbladpil som blomstrer ut fra en skarp spiss.
+A pointed nose on a straight body.	En spiss nese på en rett kropp.
+Chevron	Vinkelpil
+Two arms meeting at the tip, open below.	To armer som møtes i spissen, åpen nederst.
+Chunky	Kraftig
+Short and wide, with a stout tail. Easy to spot.	Kort og bred, med en solid hale. Lett å se.
+The familiar arrow, a straight left edge and a short tail.	Den velkjente pilen, en rett venstrekant og en kort hale.
+Club	Kløver
+A club suit symbol with three lobes and a stem.	Kortfargen kløver, med tre fliker og en stilk.
+A pointed comet with a flared tail.	En spiss komet med utsvingt hale.
+A shield, its point at the top.	Et skjold med spissen øverst.
+Crystal	Krystall
+A faceted crystal arrow with sharp, angular cuts.	En fasettert krystallpil med skarpe, kantete snitt.
+Dart	Dartpil
+A symmetric arrowhead with a deep notch.	En symmetrisk pilspiss med et dypt hakk.
+Diamond	Ruter
+A diamond suit symbol, sharp and perfectly symmetrical.	Kortfargen ruter, skarp og helt symmetrisk.
+A round dot. The click lands in its middle.	En rund prikk. Klikket lander i midten.
+Feather	Fjær
+A feather with a notch in its side and a short quill.	En fjær med et hakk i siden og et kort skaft.
+Fin	Finne
+A sleek fin-shaped arrow with fast, flowing lines.	En strømlinjeformet finnepil med raske, flytende linjer.
+Glint	Glimt
+A star-tipped pointer with a sharp, minimalist body.	En peker med stjernespiss og en skarp, minimalistisk kropp.
+Heart	Hjerter
+A heart suit symbol, as on a card. The click lands on its upper left.	Kortfargen hjerter, som på et kort. Klikket lander øverst til venstre.
+Kite	Drage
+A kite shape, sharp at the top and blunt at the bottom.	En drageform, skarp øverst og butt nederst.
+A leaf, pointed at both ends.	Et blad, spisst i begge ender.
+Long and thin, for exact work.	Lang og tynn, for nøyaktig arbeid.
+A sleek pointer with an orbital ring cut through its body.	En strømlinjeformet peker med en banering gjennom kroppen.
+Pixel	Piksel
+A retro blocky arrow with chunky pixel steps.	En blokkete retropil med grove pikseltrinn.
+Prism	Prisme
+A crystalline pointer with clean geometric facets.	En krystallinsk peker med rene geometriske fasetter.
+Rune	Rune
+An angular runic arrow with a carved, ancient feel.	En kantete runepil med et risset, eldgammelt preg.
+Shard	Skår
+An asymmetric shard with a sharp, edgy silhouette.	Et asymmetrisk skår med skarp, kantete silhuett.
+A narrow arrow with a thin tail.	En smal pil med tynn hale.
+Spade	Spar
+A spade suit symbol with a sharp point and a stem.	Kortfargen spar, med skarp spiss og stilk.
+Spear	Spyd
+A long, narrow spearhead for a sharp, precise look.	En lang, smal spydspiss for et skarpt, presist utseende.
+Talon	Klo
+A curved claw-like arrow with a fierce, predatory tip.	En buet klopil med en vill rovdyrspiss.
+Teardrop	Tåre
+A round drop that runs to a point.	En rund dråpe som smalner til en spiss.
+Volt	Volt
+A lightning bolt with a sharp electric zigzag.	Et lyn med skarp elektrisk sikksakk.
+Wedge	Kile
+The arrow's head on its own, with a notched back and no tail.	Bare pilens hode, med hakk bak og uten hale.
+The colors of your active window border, as the same gradient.	Fargene på kanten til det aktive vinduet, som samme overgang.
+One color of your choosing.	Én farge du velger.
+Starts on your accent and drifts slowly around the color wheel.	Starter på aksenten din og glir sakte rundt fargehjulet.
+From your first color at the pointer to your second at the end of the tail.	Fra den første fargen ved pekeren til den andre i enden av sporet.
+Runs through every color of your theme, from the pointer to the tail.	Går gjennom alle fargene i temaet ditt, fra pekeren til halen.
+Every hue along the tail, slowly turning.	Hver fargetone langs sporet, sakte roterende.
+Cool blue when the pointer moves slowly, hot red when it flies.	Kjølig blått når pekeren går sakte, glohett rødt når den flyr.
+Your theme's accent color, all the way.	Temaets aksentfarge, hele veien.
+Thin lines across the screen through the pointer, for lining things up.	Tynne linjer over skjermen gjennom pekeren, for å rette inn ting.
+A soft light around the pointer.	Et mykt lys rundt pekeren.
+Nothing around the pointer.	Ingenting rundt pekeren.
+Pulse	Puls
+A breathing ring that sends out a wave now and then.	En pustende ring som sender ut en bølge nå og da.
+A thin ring with a faint fill, like a touch indicator.	En tynn ring med svakt fyll, som en berøringsmarkør.
+Spotlight	Lyskaster
+Dims the screen except a soft circle around the pointer. Best with Show set to When still.	Demper skjermen unntatt en myk sirkel rundt pekeren. Best med Vis satt til I ro.
+Four corner brackets around the pointer, turning slowly.	Fire hjørnevinkler rundt pekeren, sakte roterende.
+No line.	Ingen linje.
+One clean line.	Én ren linje.
+A thinner line inside a gap.	En tynnere linje innenfor, med et mellomrom.
+Three fine lines.	Tre fine linjer.
+A line that shines softly.	En linje som skinner mykt.
+Glows, with a bright core.	Gløder, med en klar kjerne.
+Dashes all the way round.	Streker hele veien rundt.
+Dots all the way round.	Prikker hele veien rundt.
+A dash, then a dot.	En strek, så en prikk.
+Sewn like leather, just inside the edge.	Sydd som lær, like innenfor kanten.
+A line a little way inside.	En linje et lite stykke inn.
+A light band inside, like a picture behind glass.	Et lyst bånd innenfor, som et bilde bak glass.
+A heavy line on the lower right side only.	En kraftig linje bare nede til høyre.
+Waves all the way round.	Bølger hele veien rundt.
+Zigzags all the way round.	Sikksakk hele veien rundt.
+Twists like rope.	Tvunnet som et tau.
+Links all the way round, one flat and one on its side.	Ledd hele veien rundt, ett flatt og ett på siden.
+Beads strung round the edge.	Perler tredd rundt kanten.
+Rungs between two lines.	Trinn mellom to linjer.
+Drawn by hand, twice over.	Tegnet for hånd, to ganger over.
+A gold-leaf frame in your line color.	En bladgullramme i linjefargen din.
+Slips into cyan and magenta.	Glir ut i cyan og magenta.
+No ornaments.	Ingen ornamenter.
+Studs in the corners.	Nagler i hjørnene.
+Rivets along the long sides.	Nagler langs langsidene.
+Pearls strung along the long sides.	Perler på rad langs langsidene.
+Crosses in the corners.	Kors i hjørnene.
+Brackets mark the corners around the cursor.	Vinkler markerer hjørnene rundt musepekeren.
+Rosettes in the corners.	Rosetter i hjørnene.
+Diamonds in the middle of the long sides.	Ruter midt på langsidene.
+Little leaves in the middle of the long sides.	Små blader midt på langsidene.
+A fine frame inside, with rosettes and diamonds.	En fin indre ramme med rosetter og ruter.
+A swirl from the middle of the cursor.	En virvel fra midten av musepekeren.
+Scrolls curl at the tail.	Volutter krøller seg ved halen.
+Chevrons point out of the tip and the tail.	Vinkelpiler peker ut av spissen og halen.
+Little fans open in the corners.	Små vifter åpner seg i hjørnene.
+Three stepped lines into each corner, the way the twenties did it.	Tre trappede linjer i hvert hjørne, slik tjueårene gjorde det.
+A little crown inside, near the tail.	En liten krone inni, nær halen.
+Two half wreaths hold the cursor.	To halve kranser holder musepekeren.
+Filled in, nothing more.	Fylt, ikke noe mer.
+A light wash you can see through.	Et lett strøk du kan se gjennom.
+Two halves side by side, in the first and the second color.	To halvdeler side om side, i den første og den andre fargen.
+The tail cut off in the second color.	Halen skåret av i den andre fargen.
+Milky and speckled.	Melkeaktig og spettet.
+Pressed out, lit from the top left.	Presset ut, belyst fra øverst til venstre.
+Stands on a darker side, like a key.	Står på en mørkere side, som en tast.
+Brushed metal in your color.	Børstet metall i din farge.
+Woven carbon fibre.	Vevd karbonfiber.
+Scanlines on a glowing screen.	Skannelinjer på en glødende skjerm.
+Wide stripes, glossy like a sweet.	Brede striper, blanke som et drops.
+Dots that grow toward the tail.	Prikker som vokser mot halen.
+A rainbow sheen.	Et skimmer i regnbuens farger.
+Fades in from nothing at the tail.	Toner inn fra ingenting ved halen.
+An old wallpaper pattern.	Et gammelt tapetmønster.
+Deep, with a soft sheen.	Dyp, med et mykt skimmer.
+Pale stone with winding veins.	Lys stein med buktende årer.
+A thick darker strip along the bottom.	En tykk, mørkere stripe langs bunnen.
+A soft stripe of the second color through the middle.	En myk stripe av den andre fargen gjennom midten.
+Light in the second color spills out underneath.	Lys i den andre fargen siver ut under.
+A web spun from the tip.	Et nett spunnet fra spissen.
+Grain around a knot.	Årer rundt en kvist.
+Chips of stone in your colors.	Steinfliser i fargene dine.
+A cracked glaze.	En sprukken glasur.
+The lines of a map.	Linjene på et kart.
+Clouds and stars.	Skyer og stjerner.
+A pebbled grain.	En narvet struktur.
+Panes of color held by dark lead.	Fargede ruter holdt av mørkt bly.
+Nothing but the shadow, and the lines and ornaments.	Bare skyggen, linjene og ornamentene.
+Nothing at all, so only the lines and ornaments are left.	Ingenting i det hele tatt, så bare linjene og ornamentene er igjen.
+Evenly spaced dots along the path, shrinking toward the end.	Prikker med jevn avstand langs veien som krymper mot slutten.
+Bubbles let go along the path, swaying as they float up.	Bobler som slippes langs veien og gynger mens de stiger.
+A tail that tapers away behind the pointer, brightest at its head.	En hale som smalner bak pekeren, lysest fremst.
+Echoes	Ekkoer
+Rings left along the path, widening as they fade.	Ringer langs veien som vider seg mens de toner ut.
+No trail: only the halo, if one is picked.	Ikke noe spor: bare glorien, hvis en er valgt.
+A smooth glowing band that follows every curve.	Et glatt, glødende bånd som følger hver kurve.
+Sparks fly off the pointer as it moves, then fall and burn out.	Gnister flyr av pekeren når den beveger seg, faller og slokner.
+Pick Made in Plume above to wear this cursor.	Velg Laget i Plume ovenfor for å bruke denne musepekeren.
+Sets the trail, the halo and their colors in one click. Anything can be changed afterwards.	Setter sporet, glorien og fargene deres med ett klikk. Alt kan endres etterpå.
+Puts on the cursor made in Plume, looking like this. Shape, colors and lines can be changed in Cursor.	Tar på musepekeren laget i Plume, med dette utseendet. Form, farger og linjer kan endres i Musepeker.
+No cursor themes found in ~/.local/share/icons, ~/.icons or /usr/share/icons.	Fant ingen musepekertemaer i ~/.local/share/icons, ~/.icons eller /usr/share/icons.

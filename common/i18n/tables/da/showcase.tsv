@@ -1,0 +1,449 @@
+Showcase: Arrange could not load	Showcase: Arrangér kunne ikke indlæses
+Theme palette	Temaets palet
+Duplicate	Duplikér
+No widgets on this screen. Add one from the bar at the top.	Ingen widgets på denne skærm. Tilføj en fra bjælken øverst.
+Snap to grid	Fastgør til gitter
+Done	Færdig
+Drag to move	Træk for at flytte
+Network	Netværk
+Load	Belastning
+Uptime	Oppetid
+Place	Sted
+How tall it is, in pixels. Drag its corner in Arrange to change it by hand.	Hvor høj den er, i pixels. Træk i hjørnet i Arrangér for at ændre den i hånden.
+Wider or narrower than the style's own shape, in percent.	Bredere eller smallere end stilens egen form, i procent.
+Across	På tværs
+Where its middle is, from the left edge (0) to the right (100).	Hvor midten er, fra venstre kant (0) til højre (100).
+Where its middle is, from the top (0) to the bottom (100).	Hvor midten er, fra toppen (0) til bunden (100).
+Show on	Vis på
+Main screen	Hovedskærmen
+Your main screen, every screen (each with its own copy in the same place), or one screen. In Arrange you can also drag it to another screen.	Hovedskærmen, alle skærme (hver med sin egen kopi samme sted) eller én skærm. I Arrangér kan du også trække den til en anden skærm.
+Like the Card tab	Som fanen Kort
+No card	Intet kort
+No card leaves just this widget's ink on the wallpaper, whatever the Card tab says.	Intet kort efterlader kun widgettens blæk på baggrundsbilledet, uanset hvad fanen Kort siger.
+From Colors	Fra Farver
+Palette 1	Palet 1
+Palette 2	Palet 2
+Palette 3	Palet 3
+Palette 4	Palet 4
+Palette 5	Palet 5
+Palette 6	Palet 6
+From Colors follows the Colors tab. A palette color takes one of your theme's own colors for this widget.	Fra Farver følger fanen Farver. En paletfarve tager en af temaets egne farver til denne widget.
+How strongly this widget shows.	Hvor kraftigt denne widget vises.
+Caption	Billedtekst
+A small line under the widget, like a city's name under its clock.	En lille linje under widgetten, som en bys navn under dens ur.
+The time, in any of the faces.	Klokken, med en hvilken som helst skive.
+How it tells the time.	Hvordan den viser klokken.
+Time	Klokkeslæt
+Off counts to 12 and shows AM and PM where the face has room.	Fra tæller til 12 og viser AM og PM, hvor der er plads.
+Seconds	Sekunder
+Faces that have no place for them leave them out.	Skiver uden plads til dem udelader dem.
+Leading zero	Foranstillet nul
+Blink the colon	Blink kolonet
+The colon fades every other second.	Kolonet toner ud hvert andet sekund.
+Time zone	Tidszone
+Empty is your own time. A zone like Asia/Tokyo makes a world clock; put the city in Caption.	Tomt er din egen tid. En zone som Asia/Tokyo giver et verdensur; skriv byen i Billedtekst.
+The date, a calendar, the year or the moon.	Datoen, en kalender, året eller månen.
+How it shows the date.	Hvordan den viser datoen.
+Weeks start on Monday	Ugen starter om mandagen
+Off starts them on Sunday.	Fra starter den om søndagen.
+How busy your computer is: processor, memory, disk, battery and more.	Hvor travl computeren er: processor, hukommelse, disk, batteri og mere.
+How it shows the readings.	Hvordan den viser målingerne.
+Readings	Målinger
+Pick what to show, in the order you click them. Battery and Heat show only where the computer has them.	Vælg, hvad der vises, i den rækkefølge, du klikker. Batteri og Varme vises kun, hvor computeren har dem.
+Update every	Opdatér hver
+Seconds between readings.	Sekunder mellem målingerne.
+Heat in °F instead of °C.	Varme i °F i stedet for °C.
+The folder whose disk Disk measures.	Mappen, hvis disk måles.
+What is playing, from any music or video app.	Hvad der spiller, fra enhver musik- eller videoapp.
+How it shows the music.	Hvordan den viser musikken.
+Music	Musik
+Hide it	Skjul den
+Say so	Sig det
+Hide it keeps the desktop clear until something plays.	Skjul den holder skrivebordet rent, indtil noget spiller.
+Only from	Kun fra
+Empty follows whatever is playing. A name keeps it to that app.	Tomt følger det, der spiller. Et navn holder det til den app.
+Your own words: a note, quotes, a greeting or a countdown.	Dine egne ord: en note, citater, en hilsen eller en nedtælling.
+How it sets the text.	Hvordan den sætter teksten.
+Shows	Viser
+A note	En note
+Quotes	Citater
+A greeting	En hilsen
+A countdown	En nedtælling
+Time since	Tid siden
+A note is your text. Quotes takes a new one each day from the ones you write, split by |. A greeting changes with the time of day. A countdown counts down to a date; Time since counts up from one.	En note er din tekst. Citater tager et nyt hver dag af dem, du skriver, adskilt af |. En hilsen skifter med tiden på dagen. En nedtælling tæller ned til en dato; Tid siden tæller op fra en.
+Make something beautiful today.	Skab noget smukt i dag.
+The note, your quotes (split by |, an author after —), what a countdown is for, or a line under a greeting.	Noten, dine citater (adskilt af |, forfatter efter —), hvad en nedtælling gælder, eller en linje under en hilsen.
+Small line	Lille linje
+A smaller line: the author of a note, or the name a greeting says.	En mindre linje: forfatteren til en note, eller navnet i en hilsen.
+Countdown	Nedtælling
+YYYY-MM-DD, with a time if you like: 2027-05-15 21:00.	ÅÅÅÅ-MM-DD, med klokkeslæt, hvis du vil: 2027-05-15 21:00.
+Count in	Tæl i
+Best fit	Det, der passer bedst
+Days	Dage
+Days, hours, minutes	Dage, timer, minutter
+Best fit uses days, then hours, then minutes as it gets close.	Det, der passer bedst, bruger dage, så timer, så minutter, når det nærmer sig.
+When it's here	Når det er her
+It's here!	Nu er det her!
+What a countdown says once the date has come.	Hvad en nedtælling siger, når datoen er kommet.
+Good night	Godnat
+Set a date for this countdown in its settings	Vælg en dato for nedtællingen i dens indstillinger
+Not yet	Ikke endnu
+Quiet	Stille
+Every day is a page you get to write — the desk	Hver dag er en side, du får lov at skrive — skrivebordet
+Morning edition	Morgenudgaven
+Form follows function	Form følger funktion
+Widgets on the desktop	Widgets på skrivebordet
+Off clears the desktop, with all your widgets and settings kept.	Fra rydder skrivebordet, og alle widgets og indstillinger beholdes.
+Start from a look	Start fra et look
+Sets the widgets, their cards, colors and type in one go. Change anything after, it's yours.	Sætter widgets, kort, farver og skrift på én gang. Ret alt bagefter, det er dit.
+Keep my widgets	Behold mine widgets
+On, a look only changes how your widgets look, not which ones there are or where.	Til: et look ændrer kun, hvordan dine widgets ser ud, ikke hvilke der er eller hvor.
+Your looks	Dine looks
+Twenty places to keep the desktop as it is now, widgets and all.	Tyve pladser til at gemme skrivebordet, som det er nu, med widgets og det hele.
+Widgets	Widgets
+On your desktop	På dit skrivebord
+Add widgets, pick one to change it, or arrange them on the desktop by hand.	Tilføj widgets, vælg en for at ændre den, eller arrangér dem i hånden på skrivebordet.
+Follow Aequalyn	Følg Aequalyn
+My own	Mine egne
+Theme takes your theme's colors. Bar and Dock take the colors that one has, whichever way you set them. They change with it, and the Colors tab waits until you choose My own.	Tema tager temaets farver. Bjælke og Dock tager de farver, den har, uanset hvordan du sætter dem. De skifter med den, og fanen Farver venter, til du vælger Mine egne.
+Shape and surface	Form og overflade
+Every card gets the shape, surface, fill, texture, depth, lines, ornaments, shadow and opacity of the bar or of your first dock, and changes with it. The tabs for those wait until you choose My own. Without a dock, Dock is the bar.	Hvert kort får form, overflade, udfyldning, tekstur, dybde, linjer, ornamenter, skygge og opacitet fra bjælken eller din første dock og skifter med den. Fanerne til det venter, til du vælger Mine egne. Uden dock er Dock bjælken.
+The card each widget sits on.	Kortet, hver widget ligger på.
+On top	Øverst
+At the bottom	Nederst
+Keeps the corners on one side square, the other side stays round. Also for the ends that round their corners.	Holder hjørnerne på én side lige, den anden forbliver rund. Også for ender, der afrunder hjørnerne.
+For the shapes with round corners.	Til former med runde hjørner.
+Room inside	Plads indeni
+Space between the card's edge and the widget, as a part of the widget's size.	Afstand mellem kortets kant og widgetten, som en del af widgettens størrelse.
+What the card is made of.	Hvad kortet er lavet af.
+Card opacity	Kortets opacitet
+How much of the wallpaper shows through.	Hvor meget af baggrundsbilledet der skinner igennem.
+Gradient fades into a second color, set below. Glass adds a shine along the top.	Forløb går over i en anden farve, valgt nedenfor. Glas tilføjer en glans langs toppen.
+Next theme color	Temaets næste farve
+Theme colors	Temaets farver
+The color the gradient ends in. Theme colors runs the card through several colors of your Aequalyn theme.	Farven, forløbet slutter i. Temaets farver lader kortet gå gennem flere farver i dit Aequalyn-tema.
+Gradient runs	Forløbet går
+Which way the card fades.	Hvilken vej kortet toner.
+A faint texture over the card.	En svag tekstur over kortet.
+A light and a dark edge make the card stand out or sink in.	En lys og en mørk kant får kortet til at træde frem eller synke ind.
+Deep	Dyb
+Lifted	Løftet
+Under the card. Glow shines in the accent instead.	Under kortet. Glød skinner i accenten i stedet.
+The edge of the card. Lines follow the card's shape.	Kortets kant. Linjer følger kortets form.
+Color and width	Farve og bredde
+Window border draws the lines like your windows' border, with the same gradient and angle. Custom uses a color you choose.	Vindueskant tegner linjerne som dine vinduers kant, med samme forløb og vinkel. Egen bruger en farve, du vælger.
+Line's own color	Linjens egen farve
+The color of the lines, with Line color set to Custom.	Linjernes farve, når Linjefarve er sat til Egen.
+Rail on	Skinne på
+Top and bottom	Øverst og nederst
+Which side of the card the rail runs along. Line width sets how thick it is.	Hvilken side af kortet skinnen løber langs. Linjebredde bestemmer, hvor tyk den er.
+Fades the lines from their own color into a second one.	Toner linjerne fra deres egen farve til en anden.
+Fade into	Ton til
+The second color. Theme colors runs the lines, and the rails and brackets drawn with them, through several colors of your Aequalyn theme.	Den anden farve. Temaets farver lader linjerne, og skinnerne og vinklerne tegnet med dem, gå gennem flere farver i dit Aequalyn-tema.
+Decoration	Pynt
+Decoration on the card, in the accent. Ornaments sit where the card's shape has its corners.	Pynt på kortet, i accenten. Ornamenter sidder, hvor kortets form har sine hjørner.
+Type	Skrift
+UI font and Mono font follow the ones you choose in Text, live. The others come with Showcase. Search finds every font on your computer.	Brugerfladeskrift og Mono-skrift følger dem, du vælger i Tekst, med det samme. De andre følger med Showcase. Søgning finder alle skrifttyper på computeren.
+Styles with their own lettering	Stilarter med egen skrift
+Keep theirs	Behold deres
+Use this font too	Brug også denne skrift
+Some widgets bring a serif, a mono or a display font of their own. Use this font too writes those in your font as well; with the UI font, mono lettering is in the Mono font. Picking a font turns it on.	Nogle widgets har en egen serif-, mono- eller displayskrift. Brug også denne skrift skriver dem i din også; med brugerfladeskriften står mono-dele i Mono-skriften. At vælge en skrift slår det til.
+Weight	Vægt
+On the wallpaper	På baggrundsbilledet
+Text effect	Teksteffekt
+Soft shadow	Blød skygge
+Deep shadow	Dyb skygge
+Helps widgets without a card read on any wallpaper. Glow shines in the accent.	Hjælper widgets uden kort til at kunne læses på ethvert baggrundsbillede. Glød skinner i accenten.
+Scheme	Farveskema
+Follow theme matches your Aequalyn theme live. Theme palette gives every widget its own color from the theme. Window borders takes your windows' border colors and spreads them across the screen. Custom lets you choose them yourself. Monochrome uses no color at all.	Følg temaet passer til dit Aequalyn-tema med det samme. Temaets palet giver hver widget sin egen farve fra temaet. Vindueskanter spreder dine vindueskanters farver over skærmen. Egen lader dig vælge selv. Monokrom bruger slet ingen farve.
+Custom colors	Egne farver
+The card, the text and the accent.	Kortet, teksten og accenten.
+Text without a card	Tekst uden kort
+Theme text	Temaets tekst
+Bar text	Bjælkens tekst
+The color of widgets that sit straight on the wallpaper.	Farven på widgets, der ligger direkte på baggrundsbilledet.
+Widget opacity	Widgets' opacitet
+How strongly every widget shows. Each widget can be lighter still.	Hvor kraftigt alle widgets vises. Hver kan være endnu svagere.
+Motion	Bevægelse
+Appear	Fremkomst
+Appearing	Hvordan de kommer
+Rise	Stig
+Slide	Glid
+Pop	Pop
+Unfold	Fold ud
+How the widgets come in: when the shell starts, when you switch them on, and when a look changes them.	Hvordan widgets kommer ind: når skallen starter, når du slår dem til, og når et look ændrer dem.
+One after another	Efter hinanden
+Each widget comes in a moment after the one before.	Hver widget kommer et øjeblik efter den forrige.
+Speed	Hastighed
+Milliseconds. 0 turns every animation off.	Millisekunder. 0 slår alle animationer fra.
+Clocks	Ure
+Sweeping second hands	Glidende sekundvisere
+Second hands glide instead of ticking. Uses a little more power.	Sekundviserne glider i stedet for at tikke. Bruger lidt mere strøm.
+Flip and roll	Vippe og rulle
+Flip and Odometer animate as the digits change.	Flip og Kilometertæller bevæger sig, når cifrene skifter.
+Show widgets	Vis widgets
+On empty workspaces	På tomme arbejdsområder
+Unless fullscreen	Undtagen i fuld skærm
+They always sit behind your windows. On empty workspaces hides them while windows are open; Unless fullscreen hides them under a fullscreen window.	De ligger altid bag dine vinduer. På tomme arbejdsområder skjuler dem, mens vinduer er åbne; Undtagen i fuld skærm skjuler dem under et vindue i fuld skærm.
+Milliseconds the widgets take to hide and come back.	Millisekunder det tager widgets at forsvinde og komme igen.
+Everything's size	Størrelse på alt
+Makes every widget bigger or smaller at once, for a high resolution screen.	Gør alle widgets større eller mindre på én gang, til en skærm med høj opløsning.
+Sizes follow	Størrelser følger
+Pixels	Pixels
+Each screen's height	Hver skærms højde
+Pixels keeps a widget the same size everywhere. Each screen's height grows it on a tall screen and shrinks it on a small one, so a widget shown on every screen looks the same on all of them.	Pixels holder en widget lige stor overalt. Hver skærms højde gør den større på en høj skærm og mindre på en lille, så den ser ens ud på dem alle.
+Where widgets set to Main screen go. Automatic takes the first screen Hyprland lists.	Hvor widgets sat til Hovedskærmen havner. Automatisk tager den første skærm, Hyprland lister.
+When a screen is unplugged	Når en skærm tages fra
+Move its widgets to the main screen	Flyt dens widgets til hovedskærmen
+Hide them until it's back	Skjul dem, til den er tilbage
+Widgets keep their screen in their settings either way, and go back to it when you plug it in again.	Widgets husker deres skærm under alle omstændigheder og vender tilbage, når du tilslutter den igen.
+Snap to a grid	Fastgør til et gitter
+Widgets you drag in Arrange line up on a grid. Hold Shift to place freely.	Widgets, du trækker i Arrangér, retter sig efter et gitter. Hold Shift for at placere frit.
+Grid size	Gitterets størrelse
+Pixels between the grid lines.	Pixels mellem gitterlinjerne.
+Shade while arranging	Mørk, mens du arrangerer
+How dark the desktop gets behind the widgets you arrange.	Hvor mørkt skrivebordet bliver bag de widgets, du arrangerer.
+Panel	Panel
+Button	Knap
+Bar button	Bjælkeknap
+Button text	Knappens tekst
+Desk	Skrivebord
+Shown when the button shows text.	Vises, når knappen viser tekst.
+Show / hide	Vis / skjul
+What a middle click on the button does.	Hvad et midterklik på knappen gør.
+What a right click on the button does.	Hvad et højreklik på knappen gør.
+Where the button opens the settings. You can always pop it out or dock it back from the header.	Hvor knappen åbner indstillingerne. Du kan altid løsne eller docke dem fra toppen.
+Panel width	Panelets bredde
+How wide the panel opens.	Hvor bredt panelet åbner.
+Panel height	Panelets højde
+How tall the panel opens.	Hvor højt panelet åbner.
+Spacing	Mellemrum
+Compact	Kompakt
+Comfortable	Behageligt
+Spacious	Rummeligt
+How much air there is between things in this panel.	Hvor meget luft der er mellem tingene i dette panel.
+Panel roundness	Panelets afrunding
+Draw the panel edge in color instead of a plain neutral line.	Tegner panelets kant i farve i stedet for en enkel, neutral linje.
+When your theme's window border is a gradient, the panel outline runs through all its colors, at the same angle.	Når temaets vindueskant er et forløb, går panelets omrids gennem alle farverne i samme vinkel.
+Outline color	Omridsets farve
+Border's first	Kantens første
+Border's middle	Kantens midterste
+Border's last	Kantens sidste
+The one color of the outline when it isn't a gradient.	Omridsets ene farve, når det ikke er et forløb.
+Panel tint	Panelets tone
+How much of the accent color washes over the panel background.	Hvor meget af accentfarven der toner panelets baggrund.
+Panel opacity	Panelets opacitet
+Background of this panel.	Baggrunden i dette panel.
+Sun	Søn
+Mon	Man
+Tue	Tir
+Wed	Ons
+Thu	Tor
+Fri	Fre
+Sat	Lør
+Jan	Jan
+Feb	Feb
+Mar	Mar
+Apr	Apr
+May	Maj
+Jun	Jun
+Jul	Jul
+Aug	Aug
+Sep	Sep
+Oct	Okt
+Nov	Nov
+Dec	Dec
+New moon	Nymåne
+Waxing crescent	Tiltagende månesegl
+First quarter	Første kvarter
+Waxing gibbous	Tiltagende måne
+Full moon	Fuldmåne
+Waning gibbous	Aftagende måne
+Last quarter	Sidste kvarter
+Waning crescent	Aftagende månesegl
+One line	Én linje
+One line writes the day and the date.	Én linje skriver dagen og datoen.
+Stacked	Stablet
+Stacked sets a big day of the month between the weekday and the month.	Stablet sætter en stor dag i måneden mellem ugedagen og måneden.
+Tear-off	Afrivningsblad
+Tear-off is a calendar page: the month on a colored band, the day big under it.	Afrivningsblad er en kalenderside: måneden på et farvet bånd, dagen stor nedenunder.
+Letter	Brev
+Letter writes it out the old way: Friday, the sixteenth of October.	Brev skriver det ud på gammeldags vis: fredag den sekstende oktober.
+ISO is the date as numbers, with the week and the day of the year under it.	ISO er datoen i tal, med ugen og dagen i året nedenunder.
+Week	Uge
+Week shows the seven days of this week, today marked.	Uge viser ugens syv dage, i dag markeret.
+Month	Måned
+Month is this month's calendar, today circled.	Måned er denne måneds kalender med ring om i dag.
+Year dots	Årsprikker
+Year dots is the whole year, a row of dots for each month: the days gone are filled in.	Årsprikker er hele året, en række prikker pr. måned: dage, der er gået, er udfyldt.
+Progress shows how far through the year, the month, the week and the day you are.	Forløb viser, hvor langt året, måneden, ugen og dagen er.
+Year	År
+Moon	Måne
+Moon shows tonight's moon, lit the way it is, with the date beside it.	Måne viser nattens måne, belyst som den er, med datoen ved siden af.
+Plain	Enkel
+Plain is the time and nothing else, as big as it fits.	Enkel er klokken og intet andet, så stor som muligt.
+Stacked puts the minutes under the hours.	Stablet sætter minutterne under timerne.
+Sidecar	Sidevogn
+Sidecar keeps the seconds and AM or PM small beside the time.	Sidevogn holder sekunderne og AM eller PM små ved siden af klokken.
+Editorial	Magasin
+Editorial sets a huge hour beside the minutes and the day, like a magazine cover.	Magasin sætter en enorm time ved siden af minutterne og dagen, som en magasinforside.
+In words	Med ord
+In words spells the time out, to the minute.	Med ord skriver klokken ud, på minuttet.
+Roughly	Cirka
+Roughly says it the way a person would: almost half past four.	Cirka siger det, som et menneske ville: næsten halv fem.
+Letter grid	Bogstavfelt
+Letter grid lights up the words in a square of letters. The dots count the minutes past each five.	Bogstavfelt lyser ordene op i en firkant af bogstaver. Prikkerne tæller minutterne efter hver femte.
+Binary shows each digit as a column of lights, read from the bottom up: 1, 2, 4, 8.	Binær viser hvert ciffer som en søjle af lys, læst nedefra: 1, 2, 4, 8.
+LCD draws digits from seven segments, with the unlit ones faintly there.	LCD tegner cifre af syv segmenter, med de slukkede svagt synlige.
+Flip turns its cards over each minute.	Flip vender sine kort hvert minut.
+Dot matrix	Punktmatrix
+Dot matrix builds the digits out of little lights.	Punktmatrix bygger cifrene af små lys.
+Nixie glows in glass tubes, the way the first digital clocks did.	Nixie gløder i glasrør, som de første digitale ure.
+Odometer	Kilometertæller
+Odometer rolls each digit up into place.	Kilometertæller ruller hvert ciffer på plads.
+Roman	Romersk
+Roman writes the hour and the minute in Roman numerals, between two fine rules.	Romersk skriver time og minut med romertal mellem to fine linjer.
+Totem	Totem
+Totem stacks the four digits in a column, for a narrow spot.	Totem stabler de fire cifre i en søjle, til en smal plads.
+Day bars	Dagsbjælker
+Day bars fill up as the day, the hour and the minute go by.	Dagsbjælker fyldes, mens dagen, timen og minuttet går.
+Classic is a round dial with numbers, minute marks and three hands.	Klassisk er en rund skive med tal, minutstreger og tre visere.
+Minimal keeps four marks and slim hands.	Minimal har fire streger og slanke visere.
+Ornate	Udsmykket
+Ornate has Roman numerals, a beaded double ring and carved hands.	Udsmykket har romertal, en dobbelt perlering og udskårne visere.
+Orbit sends a dot round a ring for the hours, the minutes and the seconds.	Orbit sender en prik rundt i en ring for timer, minutter og sekunder.
+Rings	Ringe
+Rings fill three arcs as the hours, minutes and seconds go round.	Ringe fylder tre buer, mens timer, minutter og sekunder går rundt.
+Bauhaus tells the time with a disc, a triangle and a square.	Bauhaus viser klokken med en skive, en trekant og en firkant.
+Pie	Lagkage
+Pie fills a slice for the hours and rings round for the minutes.	Lagkage fylder et stykke for timerne og en ring for minutterne.
+Radar sweeps round once a minute and marks the hour and the minute as blips.	Radar fejer rundt en gang i minuttet og markerer time og minut som prikker.
+Day dial	Døgnskive
+Day dial goes round once a day: noon at the top, midnight at the bottom, the night shaded.	Døgnskive går rundt en gang i døgnet: middag øverst, midnat nederst, natten skygget.
+No card leaves the widget on your wallpaper, like ink on the desktop.	Intet kort lader widgetten ligge på baggrundsbilledet, som blæk på skrivebordet.
+Cut corners are clipped at an angle.	Afskårne hjørner er skåret skråt.
+Ticket	Billet
+Ticket has its corners bitten out.	Billet har hjørnerne bidt ud.
+Stamp has a perforated edge, like a postage stamp.	Frimærke har en takket kant, som et frimærke.
+Scalloped has a beaded edge all the way round.	Tunget har en perlekant hele vejen rundt.
+Arched	Buet
+Arched rounds the top, like a window or a mirror.	Buet afrunder toppen, som et vindue eller et spejl.
+Ogee	Kølbue
+Ogee rises to an onion point, like a palace window.	Kølbue stiger til en løgspids, som et paladsvindue.
+Cartouche curls in at the corners and swells at the sides, the old framed label.	Kartouche ruller ind i hjørnerne og svulmer i siderne, den gamle indrammede etiket.
+Crest	Våbenskjold
+Crest ends in a point at the bottom, like a shield.	Våbenskjold ender i en spids forneden, som et skjold.
+Hexagon	Sekskant
+Hexagon comes to a point on the left and the right.	Sekskant har en spids til venstre og højre.
+Folder	Mappe
+Folder has a tab on its top edge.	Mappe har en fane på overkanten.
+Instant photo	Øjebliksfoto
+Instant photo leaves a wide border at the bottom.	Øjebliksfoto efterlader en bred kant forneden.
+Circle keeps the widget square, so it suits round clocks.	Cirkel holder widgetten kvadratisk, så den passer til runde ure.
+Slanted leans its sides, like a parallelogram.	Skrå hælder siderne som et parallelogram.
+Arrows points one way, or both.	Pile peger én vej eller begge.
+Stepped steps in halfway down.	Trappet går ind halvvejs nede.
+Sail sweeps one corner across the whole height.	Sejl svinger et hjørne over hele højden.
+Scalloped ends	Tungede ender
+Scalloped ends have two round bites on each side.	Tungede ender har to runde bid på hver side.
+Wave runs a soft S down each end.	Bølge trækker et blødt S ned ad hver ende.
+Braces puts the card between curly brackets.	Tuborgklammer sætter kortet mellem krøllede parenteser.
+Carved corners	Udskårne hjørner
+Carved corners scoop the corners in, like an old picture frame.	Udskårne hjørner huler hjørnerne indad, som en gammel billedramme.
+Scroll curls a volute inside each round end.	Ruller en volut i hver rund ende.
+Inset	Indrykket
+Inset runs a few pixels inside the edge.	Indrykket løber et par pixels inden for kanten.
+Rail is a bar of the accent on one side, set below.	Skinne er en stribe i accenten på én side, valgt nedenfor.
+Glow shines softly around the card.	Glød skinner blødt omkring kortet.
+Neon is a bright tube with a halo.	Neon er et klart rør med en glorie.
+Wavy waves all the way round.	Bølget bølger hele vejen rundt.
+Sawtooth zigzags all the way round.	Savtak går i zigzag hele vejen rundt.
+Stitched sews it a little way inside, like leather.	Syet syr den et stykke inde, som læder.
+Rope twists all the way round.	Reb snor sig hele vejen rundt.
+Beads string round the edge.	Perlesnor går rundt om kanten.
+Sketched looks drawn by hand, twice and not quite on top.	Skitseret ser håndtegnet ud, to gange og ikke helt ovenpå.
+Gilded	Forgyldt
+Gilded is a carved frame in your accent: a bright shine, a dark crease, and a thin inner line.	Forgyldt er en udskåret ramme i din accent: en lys glans, en mørk fold og en tynd indre linje.
+Unknown track	Ukendt nummer
+Cover puts the album art beside the title, the artist and how far along it is.	Cover sætter albumbilledet ved siden af titlen, kunstneren og hvor langt det er.
+Album	Album
+Album shows the cover big, the title and artist under it.	Album viser coveret stort med titel og kunstner nedenunder.
+One line fits the title and the artist on a single line, with a hairline of progress.	Én linje har titel og kunstner på en enkelt linje med en hårfin forløbslinje.
+Vinyl	Vinyl
+Vinyl spins a record with the cover as its label while the music plays.	Vinyl drejer en plade med coveret som etiket, mens musikken spiller.
+Big title	Stor titel
+Big title sets the song's name large, the artist under it.	Stor titel sætter nummerets navn stort med kunstneren nedenunder.
+Rings fill a circle for each reading.	Ringe fylder en cirkel for hver måling.
+Bars gives each reading a row with its name, a bar and the number.	Søjler giver hver måling en række med navn, søjle og tal.
+Readout	Udskrift
+Readout prints the readings in a column, like a terminal.	Udskrift skriver målingerne i en kolonne, som en terminal.
+Graphs	Grafer
+Graphs draws the last minute of each reading as a line.	Grafer tegner det seneste minut af hver måling som en linje.
+Dots lights ten dots per reading, like an old stereo.	Prikker tænder ti prikker pr. måling, som et gammelt stereoanlæg.
+Gauges	Viserinstrumenter
+Gauges swings a needle across a half dial for each reading.	Viserinstrumenter svinger en nål over en halv skive for hver måling.
+Big number	Stort tal
+Big number shows your first reading huge, the rest small beneath it.	Stort tal viser den første måling enormt, resten småt nedenunder.
+Plain sets your text in your font, the smaller line under it.	Enkel sætter teksten i din skrift med den mindre linje nedenunder.
+Quote sets it in italics between big quote marks, with the author under it.	Citat sætter den i kursiv mellem store citationstegn med forfatteren nedenunder.
+Headline	Overskrift
+Headline shouts it in tall capitals.	Overskrift råber den ud med høje versaler.
+Terminal types it after a prompt, with a blinking cursor.	Terminal skriver den efter en prompt med blinkende markør.
+Banner	Banner
+Banner spaces it out in capitals between two rules.	Banner spærrer den i versaler mellem to linjer.
+Counter	Tæller
+Counter makes the number huge, for countdowns, with what it counts beside it.	Tæller gør tallet enormt, til nedtællinger, med det, den tæller, ved siden af.
+Blackletter writes it in an old gothic hand.	Blackletter skriver den med gammel gotisk hånd.
+Rivets run all the way round, a little inside.	Nitterækker løber hele vejen rundt, et stykke inde.
+Pearls string all the way round the edge, each with a shine.	Perler ligger rundt om hele kanten, hver med en glans.
+Rosettes bloom in the corners.	Rosetter blomstrer i hjørnerne.
+Diamonds sit in the corners and the middles of the long sides.	Ruder sidder i hjørnerne og midt på de lange sider.
+Fleurons crown the top and the bottom.	Fleuroner kroner toppen og bunden.
+Filigree curls fine lines out of each corner.	Filigran slynger fine linjer ud af hvert hjørne.
+Flourish sweeps a pen stroke across the top and the bottom.	Snirkel trækker et penselstrøg over toppen og bunden.
+Scrolls curl in the corners, like the top of an old column.	Volutter ruller sig i hjørnerne, som toppen af en gammel søjle.
+Chevrons point out of the left and the right side.	Vinkelpile peger ud af venstre og højre side.
+Crown sets a little crown on the top edge.	Krone sætter en lille krone på overkanten.
+Laurels grow up both sides from the bottom.	Laurbær vokser op ad begge sider fra bunden.
+Check out my other plugins ↗	Se mine andre plugins ↗
+Empty	Tom
+All places taken	Alle pladser er optaget
+Show all	Vis alle
+Save over	Gem oveni
+Use	Brug
+Starting…	Starter…
+Reset all	Nulstil alt
+Pop out	Løsn
+Alt+← →  groups  ·  changes show right away	Alt+← →  grupper  ·  ændringer ses med det samme
+Every screen	Alle skærme
+Search the fonts on your computer	Søg i computerens skrifttyper
+Search every setting	Søg i alle indstillinger
+Changed only	Kun ændrede
+Popped out, the window manager sizes the window.	Løsnet styrer vindueshåndteringen størrelsen.
+Arrange on the desktop	Arrangér på skrivebordet
+%1 marked	%1 markeret
+%1 pinned	%1 fastgjort
+%1 setting differs from the defaults	%1 indstilling afviger fra standard
+%1 settings differ from the defaults	%1 indstillinger afviger fra standard
+1 setting changed	1 indstilling ændret
+%1 settings changed	%1 indstillinger ændret
+Version %1	Version %1
+%1 widgets	%1 widgets
+%1 is unplugged	%1 er taget fra
+on every screen	på alle skærme
+main screen	hovedskærmen
+Drag to move, onto another screen too  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  S: next screen  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Træk for at flytte, også til en anden skærm  ·  hjørnet ændrer størrelse  ·  Shift: intet gitter  ·  pilene skubber  ·  S: næste skærm  ·  D duplikerer  ·  Delete fjerner  ·  dobbeltklik for indstillinger  ·  Esc færdig
+Drag to move  ·  the corner resizes  ·  Shift: no grid  ·  arrows nudge  ·  D duplicates  ·  Delete removes  ·  double click for settings  ·  Esc done	Træk for at flytte  ·  hjørnet ændrer størrelse  ·  Shift: intet gitter  ·  pilene skubber  ·  D duplikerer  ·  Delete fjerner  ·  dobbeltklik for indstillinger  ·  Esc færdig
+%1 of %2 used	%1 af %2 brugt
+Look %1	Look %1
+%1 of %2. Pick one to change it. Arrange lets you drag them on the desktop itself.	%1 af %2. Vælg en for at ændre den. Med Arrangér trækker du dem direkte på skrivebordet.
+%1 window	%1 vindue
+%1 windows	%1 vinduer
+click one to switch	klik på et for at skifte
+hex, like #ff6a1f	hex, for eksempel #ff6a1f
+recording	optager
+Settings for %1	Indstillinger for %1
+Swap	Swap
+Zoom	Zoom
+Radar	Radar
+%1 widget	%1 widget

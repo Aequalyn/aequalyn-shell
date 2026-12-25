@@ -1,0 +1,52 @@
+Ready-made	Gotowe
+WEARING	NOSISZ
+ONE LOOK	JEDEN WYGLĄD
+PAIRED	W PARZE
+The strip along the top: workspaces, clock, media and your widgets.	Pas u góry: obszary robocze, zegar, multimedia i twoje widżety.
+Your apps at the edges of the screen.	Twoje aplikacje na krawędziach ekranu.
+Messages from apps, in the corner. Super + Shift + N: do not disturb. Super + Ctrl + N: re-read saved notifications. The bar's bell counts new ones and opens them in its quick panel.	Wiadomości od aplikacji, w rogu. Super + Shift + N: nie przeszkadzać. Super + Ctrl + N: ponowne czytanie zapisanych powiadomień. Dzwonek na pasku liczy nowe i otwiera je w swoim szybkim panelu.
+Shows the volume and brightness as they change.	Pokazuje głośność i jasność, gdy się zmieniają.
+The snap grid on floating windows, opened from the maximize corner.	Siatka przyciągania na pływających oknach, otwierana z rogu maksymalizacji.
+What is playing, on the bar: a live visualizer, the cover and the buttons.	Co jest odtwarzane, na pasku: wizualizator na żywo, okładka i przyciski.
+Find and open apps.	Znajduj i otwieraj aplikacje.
+Aequalyn's own lock screen (Quickshell session lock) with password and Glance PAM.	Własny ekran blokady Aequalyn (blokada sesji Quickshell) z hasłem i PAM Glance.
+Plugins, themes, cursors, wallpapers and looks from git, checked before they are kept.	Wtyczki, motywy, kursory, tapety i wyglądy z gita, sprawdzane przed zachowaniem.
+Every program, desktop and command line, by category.	Każdy program, graficzny i wiersza poleceń, według kategorii.
+Curated install options by group: AI, Service, Development, Editor, Style, Gaming, Browser and Terminal.	Wybrane opcje instalacji według grup: AI, Usługa, Programowanie, Edytor, Styl, Gry, Przeglądarka i Terminal.
+Choose the apps that open your links, files and mail.	Wybierz aplikacje otwierające łącza, pliki i pocztę.
+The theme and wallpaper pickers, and the look pages here.	Wybór motywu i tapety oraz strony wyglądu tutaj.
+Every window, in one of twelve layouts, with live previews.	Każde okno, w jednym z dwunastu układów, z podglądem na żywo.
+Aequalyn FM: tabs, bookmarks, preview, network drives and every app's Open/Save dialog.	Aequalyn FM: karty, zakładki, podgląd, dyski sieciowe i okno Otwórz/Zapisz każdej aplikacji.
+Change every shortcut: press your own keys for what Aequalyn does.	Zmień każdy skrót: naciśnij własne klawisze dla tego, co robi Aequalyn.
+Everything you copied, text and images.	Wszystko, co skopiowano, tekst i obrazy.
+Desktop widgets behind your windows: clocks, dates, system readings, media and notes.	Widżety pulpitu za oknami: zegary, daty, odczyty systemu, multimedia i notatki.
+Lock, log out, restart, shut down.	Zablokuj, wyloguj, uruchom ponownie, wyłącz.
+The screen map: arrange, scale and turn screens on and off.	Mapa ekranów: rozmieszczanie, skalowanie oraz włączanie i wyłączanie ekranów.
+Keeps the screen awake while it is on.	Nie pozwala ekranowi zasnąć, gdy jest włączone.
+Your own cursor, and trails and halos around the pointer.	Twój własny kursor oraz smugi i poświaty wokół wskaźnika.
+A graphing calculator with its keys: sums with the answer as you type, equations solved, graphs, tables and lists.	Kalkulator graficzny z klawiszami: działania z wynikiem w trakcie pisania, rozwiązywanie równań, wykresy, tabele i listy.
+Click any pixel on the screen; its colour is copied as #rrggbb.	Kliknij dowolny piksel na ekranie; jego kolor zostanie skopiowany jako #rrggbb.
+Find an emoji by name; Enter copies it.	Znajdź emoji po nazwie; Enter je kopiuje.
+One page to jot things down, saved as you type to ~/Documents/Notes.md.	Jedna strona na notatki, zapisywana podczas pisania w ~/Documents/Notes.md.
+Every key binding, searchable: what to press and what it does.	Każdy skrót klawiszowy, z wyszukiwaniem: co nacisnąć i co to robi.
+A quick guide to Aequalyn, keybindings, Hyprland, Arch, Neovim, Bash, tmux, Herdr, and the community.	Krótki przewodnik po Aequalyn, skrótach, Hyprlandzie, Archu, Neovimie, Bashu, tmuxie, Herdr i społeczności.
+Pick UI and mono fonts for the whole desktop.	Wybierz czcionkę interfejsu i o stałej szerokości dla całego pulpitu.
+Switch the bar (B), docks (D), lock screen (K), login screen (G), cursor (C), Showcase (W) and all of them at once (M) with Super + Ctrl.	Przełączaj pasek (B), doki (D), ekran blokady (K), ekran logowania (G), kursor (C), Showcase (W) i wszystko naraz (M) za pomocą Super + Ctrl.
+Every setting, plugin and action in one search.	Każde ustawienie, wtyczka i działanie w jednym wyszukiwaniu.
+How busy the computer is, and what uses the most.	Jak bardzo komputer jest obciążony i co zużywa najwięcej.
+Box any text on the screen and it is copied as text. Needs tesseract.	Zaznacz ramką dowolny tekst na ekranie, a zostanie skopiowany jako tekst. Wymaga tesseract.
+A countdown, a pomodoro or a stopwatch, shown on the bar while it runs.	Odliczanie, pomodoro lub stoper, widoczne na pasku podczas działania.
+Do not disturb for a while, with a message when the time is up.	Nie przeszkadzać przez jakiś czas, z wiadomością, gdy czas minie.
+The weather where you are, on the bar, and the next days.	Pogoda w twojej okolicy, na pasku, oraz najbliższe dni.
+How fast things come in and go out, on the bar.	Jak szybko dane przychodzą i wychodzą, na pasku.
+Warmer colours in the evening, on a schedule or by hand.	Cieplejsze kolory wieczorem, według harmonogramu lub ręcznie.
+A message when the battery runs low, nearly empty, or is full.	Wiadomość, gdy bateria jest słaba, prawie pusta lub pełna.
+Every 20 minutes, a reminder to rest your eyes.	Co 20 minut przypomnienie, by dać odpocząć oczom.
+A message when a disk is nearly full.	Wiadomość, gdy dysk jest prawie pełny.
+Column widths and window arrangement on niri, opened with Super + G.	Szerokości kolumn i rozmieszczenie okien w niri, otwierane przez Super + G.
+Every window, in one of twelve layouts, opened with Alt + Tab.	Każde okno, w jednym z dwunastu układów, otwierane przez Alt + Tab.
+Your XCursor theme and size (no pointer effects on niri).	Motyw XCursor i jego rozmiar (bez efektów wskaźnika w niri).
+A quick guide to Aequalyn, keybindings, niri, Arch, Neovim, Bash, tmux, Herdr, and the community.	Krótki przewodnik po Aequalyn, skrótach, niri, Archu, Neovimie, Bashu, tmuxie, Herdr i społeczności.
+Column widths and window arrangement on labwc, opened with Super + G.	Szerokości kolumn i rozmieszczenie okien w labwc, otwierane przez Super + G.
+Your XCursor theme and size (no pointer effects on labwc).	Motyw XCursor i jego rozmiar (bez efektów wskaźnika w labwc).
+A quick guide to Aequalyn, keybindings, labwc, Arch, Neovim, Bash, tmux, Herdr, and the community.	Krótki przewodnik po Aequalyn, skrótach, labwc, Archu, Neovimie, Bashu, tmuxie, Herdr i społeczności.
