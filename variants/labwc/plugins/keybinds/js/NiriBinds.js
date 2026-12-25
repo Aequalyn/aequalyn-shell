@@ -123,7 +123,11 @@ function translate(bind) {
     const parts = bind.action.split(/\s+/);
     const first = parts[0];
     let label = bind.action, group = "other";
-    if (first === "spawn" || first === "spawn-sh") {
+    const shot = /aequalyn-screenshot\W+(region|full|window)-(clip|file)/.exec(bind.action);
+    if (shot) {
+        label = shot[1] === "region" ? "Screenshot" : shot[1] === "full" ? "Screenshot screen" : "Screenshot window";
+        group = "shots";
+    } else if (first === "spawn" || first === "spawn-sh") {
         label = callLabel(parts);
         const low = label.toLowerCase();
         if (low.indexOf("wallpaper") >= 0 || low.indexOf("terminal") >= 0 ||
