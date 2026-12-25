@@ -30,6 +30,7 @@ QuickPopup {
         QuickTile { glyph: "\u{F0A6B}"; title: "A part, saved"; sub: "Not copied"; onToggled: q.shot("region-file") }
         QuickTile { glyph: "\u{F0379}"; title: "The screen, saved"; sub: "Not copied"; onToggled: q.shot("full-file") }
     }
+    QuickWide { glyph: "\u{F03EB}"; label: "Edit the last screenshot"; onClicked: { q.dismissed(); Quickshell.execDetached(["aequalyn-screenshot", "edit"]) } }
     QuickLabel { text: "Recording" }
     QuickTile {
         visible: q.bar.recordingActive
