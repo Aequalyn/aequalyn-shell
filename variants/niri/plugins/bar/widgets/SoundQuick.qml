@@ -1,10 +1,12 @@
-// Sound's quick panel: the volume and the microphone, and where the sound goes; last,
-// the Sound page.
+// Sound's quick panel: the volume and the microphone, the equaliser and the noise removal,
+// and where the sound goes; last, the Sound page.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
 import "root:/plugins/bar/quick"
+import "root:/plugins/sound"
+import "root:/plugins/sound/js/Equalizer.js" as Equalizer
 
 QuickPopup {
     id: q
@@ -12,7 +14,8 @@ QuickPopup {
     readonly property var sink: Pipewire.defaultAudioSink
     readonly property var source: Pipewire.defaultAudioSource
     PwObjectTracker { objects: [q.sink, q.source] }
-    readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio && !n.isStream)
+    readonly property var nodes: Pipewire.nodes.values.filter(n => n.audio && !n.isStream && !SoundTune.ours(n))
+    Component.onCompleted: SoundTune.refresh()
     readonly property var outputs: nodes.filter(n => n.isSink)
     function name(n) { return n.description || n.nickname || n.name }
 
@@ -39,6 +42,29 @@ QuickPopup {
         value: q.source && q.source.audio ? Math.min(1, q.source.audio.volume) : 0
         onMoved: v => { if (q.source && q.source.audio) q.source.audio.volume = v }
         onIconClicked: if (q.source && q.source.audio) q.source.audio.muted = !q.source.audio.muted
+    }
+
+    GridLayout {
+        Layout.fillWidth: true
+        columns: 2
+        columnSpacing: 8
+        QuickTile {
+            glyph: "\u{F0EA2}"
+            title: "Equaliser"
+            sub: SoundTune.equalizer.on ? Equalizer.label(SoundTune.equalizer.preset) : "Off"
+            on: SoundTune.equalizer.on
+            onToggled: SoundTune.change("equalizer", { on: !SoundTune.equalizer.on })
+        }
+        QuickTile {
+            glyph: "\u{F036C}"
+            title: "Noise removal"
+            sub: !SoundTune.cleaner ? "Set it up" : SoundTune.microphone.on ? "On" : "Off"
+            on: SoundTune.microphone.on
+            onToggled: {
+                if (SoundTune.cleaner) SoundTune.change("microphone", { on: !SoundTune.microphone.on })
+                else { q.dismissed(); q.bar.openPage("sound") }
+            }
+        }
     }
 
     QuickLabel { visible: q.outputs.length > 1; text: "Play through" }
