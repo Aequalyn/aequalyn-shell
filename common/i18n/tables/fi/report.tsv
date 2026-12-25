@@ -1,0 +1,34 @@
+Report a problem	Ilmoita ongelmasta
+Report a bug	Ilmoita virheestä
+Save a report	Tallenna raportti
+Say what went wrong and send it to the people who make Aequalyn. Nothing leaves this computer until you send it.	Kerro, mikä meni vikaan, ja lähetä se Aequalynin tekijöille. Mitään ei lähde tältä tietokoneelta ennen kuin lähetät sen.
+What happened	Mitä tapahtui
+What you did, what you expected, and what happened instead.	Mitä teit, mitä odotit ja mitä sen sijaan tapahtui.
+Write it here	Kirjoita tähän
+The report	Raportti
+What helps to find the problem: versions, this computer's parts, crashes and warnings. Your name, files, networks and passwords are taken out.	Mikä auttaa löytämään ongelman: versiot, tietokoneen osat, kaatumiset ja varoitukset. Nimesi, tiedostosi, verkkosi ja salasanasi on poistettu.
+Gathering the report…	Kootaan raporttia…
+The report could not be gathered.	Raporttia ei voitu koota.
+Crashes of the desktop in the last %1 days: %2	Työpöydän kaatumiset viimeisten %1 päivän aikana: %2
+The desktop has not crashed in the last %1 days	Työpöytä ei ole kaatunut viimeisten %1 päivän aikana
+This is all of it: nothing else is sent.	Tässä on kaikki: mitään muuta ei lähetetä.
+Gather it again	Kokoa uudelleen
+Send it	Lähetä
+On GitHub	GitHubissa
+The best place: it is followed until it is solved. You need an account, and everyone can read it.	Paras paikka: sitä seurataan, kunnes se on ratkaistu. Tarvitset tilin, ja kaikki voivat lukea sen.
+Open GitHub	Avaa GitHub
+On Discord	Discordissa
+The report is saved in Downloads, to attach to your message.	Raportti tallennetaan Lataukset-kansioon, jotta voit liittää sen viestiisi.
+Open Discord	Avaa Discord
+Keep it for later	Säilytä myöhempää varten
+As a file in Downloads, or copied to paste anywhere.	Tiedostona Lataukset-kansiossa tai kopioituna liitettäväksi minne vain.
+The report is copied. Paste it into the form in your browser, read it once more, then send it.	Raportti on kopioitu. Liitä se selaimessa olevaan lomakkeeseen, lue se vielä kerran ja lähetä se sitten.
+What you wrote and the report are copied.	Kirjoittamasi teksti ja raportti on kopioitu.
+Saved as %1	Tallennettu nimellä %1
+Saved as %1. Attach that file in your browser.	Tallennettu nimellä %1. Liitä tiedosto selaimessasi.
+It could not be done.	Se ei onnistunut.
+The report has to be gathered first	Raportti on ensin koottava
+It could not be copied	Kopiointi ei onnistunut
+The browser could not be opened	Selainta ei voitu avata
+Something does not work	Jokin ei toimi
+Say what happened and send what helps to find it.	Kerro, mitä tapahtui, ja lähetä se, mikä auttaa löytämään vian.

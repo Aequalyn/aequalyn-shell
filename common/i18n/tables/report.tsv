@@ -1,0 +1,35 @@
+# Report a problem, in the Control Center
+Report a problem	Raportează o problemă	Een probleem melden	Signaler un problème	Informar de un problema
+Report a bug	Raportează o eroare	Een fout melden	Signaler un bug	Informar de un error
+Save a report	Salvează un raport	Een rapport opslaan	Enregistrer un rapport	Guardar un informe
+Say what went wrong and send it to the people who make Aequalyn. Nothing leaves this computer until you send it.	Spune ce n-a mers și trimite celor care fac Aequalyn. Nimic nu pleacă de pe acest calculator până nu trimiți tu.	Vertel wat er misging en stuur het naar de makers van Aequalyn. Niets verlaat deze computer tot jij het verstuurt.	Dites ce qui n'a pas marché et envoyez-le à ceux qui font Aequalyn. Rien ne quitte cet ordinateur tant que vous ne l'envoyez pas.	Cuenta qué ha fallado y envíalo a quienes hacen Aequalyn. Nada sale de este equipo hasta que tú lo envías.
+What happened	Ce s-a întâmplat	Wat er gebeurde	Ce qui s'est passé	Qué ha pasado
+What you did, what you expected, and what happened instead.	Ce ai făcut, ce te așteptai să se întâmple și ce s-a întâmplat de fapt.	Wat je deed, wat je verwachtte en wat er in plaats daarvan gebeurde.	Ce que vous avez fait, ce que vous attendiez et ce qui s'est passé à la place.	Qué hiciste, qué esperabas y qué pasó en su lugar.
+Write it here	Scrie aici	Schrijf het hier	Écrivez ici	Escríbelo aquí
+The report	Raportul	Het rapport	Le rapport	El informe
+What helps to find the problem: versions, this computer's parts, crashes and warnings. Your name, files, networks and passwords are taken out.	Ce ajută la găsirea problemei: versiuni, componentele calculatorului, blocări și avertismente. Numele, fișierele, rețelele și parolele tale sunt scoase.	Wat helpt om het probleem te vinden: versies, de onderdelen van deze computer, crashes en waarschuwingen. Je naam, bestanden, netwerken en wachtwoorden zijn eruit gehaald.	Ce qui aide à trouver le problème : versions, composants de l'ordinateur, plantages et avertissements. Votre nom, vos fichiers, vos réseaux et vos mots de passe en sont retirés.	Lo que ayuda a encontrar el problema: versiones, componentes del equipo, cierres inesperados y avisos. Se quitan tu nombre, archivos, redes y contraseñas.
+Gathering the report…	Se adună raportul…	Het rapport wordt verzameld…	Préparation du rapport…	Reuniendo el informe…
+The report could not be gathered.	Raportul nu a putut fi adunat.	Het rapport kon niet worden verzameld.	Le rapport n'a pas pu être préparé.	No se pudo reunir el informe.
+Crashes of the desktop in the last %1 days: %2	Blocări ale desktopului în ultimele %1 zile: %2	Crashes van het bureaublad in de laatste %1 dagen: %2	Plantages du bureau ces %1 derniers jours : %2	Cierres inesperados del escritorio en los últimos %1 días: %2
+The desktop has not crashed in the last %1 days	Desktopul nu s-a blocat în ultimele %1 zile	Het bureaublad is de laatste %1 dagen niet gecrasht	Le bureau n'a pas planté ces %1 derniers jours	El escritorio no se ha cerrado de forma inesperada en los últimos %1 días
+This is all of it: nothing else is sent.	Asta e tot: nimic altceva nu se trimite.	Dit is alles: er wordt niets anders verstuurd.	C'est tout : rien d'autre n'est envoyé.	Esto es todo: no se envía nada más.
+Gather it again	Adună-l din nou	Opnieuw verzamelen	Préparer à nouveau	Reunir de nuevo
+Send it	Trimite	Versturen	Envoyer	Enviar
+On GitHub	Pe GitHub	Op GitHub	Sur GitHub	En GitHub
+The best place: it is followed until it is solved. You need an account, and everyone can read it.	Cel mai bun loc: e urmărită până se rezolvă. Ai nevoie de un cont și oricine o poate citi.	De beste plek: het wordt gevolgd tot het is opgelost. Je hebt een account nodig en iedereen kan het lezen.	Le meilleur endroit : il est suivi jusqu'à sa résolution. Il faut un compte, et tout le monde peut le lire.	El mejor sitio: se sigue hasta que se resuelve. Necesitas una cuenta y cualquiera puede leerlo.
+Open GitHub	Deschide GitHub	GitHub openen	Ouvrir GitHub	Abrir GitHub
+On Discord	Pe Discord	Op Discord	Sur Discord	En Discord
+The report is saved in Downloads, to attach to your message.	Raportul e salvat în Descărcări, ca să-l atașezi la mesaj.	Het rapport wordt opgeslagen in Downloads, om bij je bericht te voegen.	Le rapport est enregistré dans Téléchargements, à joindre à votre message.	El informe se guarda en Descargas, para adjuntarlo a tu mensaje.
+Open Discord	Deschide Discord	Discord openen	Ouvrir Discord	Abrir Discord
+Keep it for later	Păstrează-l pentru mai târziu	Bewaren voor later	Garder pour plus tard	Guardar para después
+As a file in Downloads, or copied to paste anywhere.	Ca fișier în Descărcări sau copiat, ca să-l lipești oriunde.	Als bestand in Downloads, of gekopieerd om ergens te plakken.	En fichier dans Téléchargements, ou copié pour le coller où vous voulez.	Como archivo en Descargas, o copiado para pegarlo donde quieras.
+The report is copied. Paste it into the form in your browser, read it once more, then send it.	Raportul e copiat. Lipește-l în formularul din browser, mai citește-l o dată, apoi trimite-l.	Het rapport is gekopieerd. Plak het in het formulier in je browser, lees het nog eens en verstuur het dan.	Le rapport est copié. Collez-le dans le formulaire de votre navigateur, relisez-le, puis envoyez-le.	El informe está copiado. Pégalo en el formulario de tu navegador, léelo una vez más y envíalo.
+What you wrote and the report are copied.	Ce ai scris și raportul sunt copiate.	Wat je schreef en het rapport zijn gekopieerd.	Votre texte et le rapport sont copiés.	Lo que escribiste y el informe están copiados.
+Saved as %1	Salvat ca %1	Opgeslagen als %1	Enregistré sous %1	Guardado como %1
+Saved as %1. Attach that file in your browser.	Salvat ca %1. Atașează fișierul în browser.	Opgeslagen als %1. Voeg dat bestand toe in je browser.	Enregistré sous %1. Joignez ce fichier dans votre navigateur.	Guardado como %1. Adjunta ese archivo en tu navegador.
+It could not be done.	Nu a reușit.	Het is niet gelukt.	Cela n'a pas fonctionné.	No se pudo hacer.
+The report has to be gathered first	Raportul trebuie adunat mai întâi	Het rapport moet eerst worden verzameld	Le rapport doit d'abord être préparé	Primero hay que reunir el informe
+It could not be copied	Nu a putut fi copiat	Het kon niet worden gekopieerd	La copie a échoué	No se pudo copiar
+The browser could not be opened	Browserul nu a putut fi deschis	De browser kon niet worden geopend	Le navigateur n'a pas pu être ouvert	No se pudo abrir el navegador
+Something does not work	Ceva nu merge	Er werkt iets niet	Quelque chose ne marche pas	Algo no funciona
+Say what happened and send what helps to find it.	Spune ce s-a întâmplat și trimite ce ajută la găsirea problemei.	Vertel wat er gebeurde en stuur mee wat helpt om het te vinden.	Dites ce qui s'est passé et envoyez ce qui aide à trouver le problème.	Cuenta qué ha pasado y envía lo que ayuda a encontrarlo.
