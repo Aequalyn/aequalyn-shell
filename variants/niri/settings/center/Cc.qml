@@ -24,6 +24,8 @@ Singleton {
     property var updates: null
     property var backup: null
     property var webapps: null
+    // what was written on Report a problem, kept while the page or the window is closed
+    property string problem: ""
 
     // the sub page a page opens on (set by the window before it makes the page)
     property int startTab: 0

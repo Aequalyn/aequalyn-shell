@@ -69,5 +69,12 @@ CcPage {
             action: "Open the folder"
             onActivated: Cc.run(["xdg-open", Quickshell.env("HOME") + "/.config/aequalyn"])
         }
+        CcRow {
+            icon: "\u{F00E4}"
+            title: "Something does not work"
+            sub: "Say what happened and send what helps to find it."
+            action: "Report a problem"
+            onActivated: Cc.go("report")
+        }
     }
 }

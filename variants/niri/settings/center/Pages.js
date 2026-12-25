@@ -16,7 +16,7 @@ var categories = [
     { key: "desktop", title: "Desktop", icon: "\u{F10AB}", pages: ["bar", "dock", "notifications", "media", "clipboard", "files", "screenshots", "showcase", "contextmenu"] },
     { key: "windows", title: "Windows", icon: "\u{F05AF}", pages: ["arrange", "windows", "winrules", "layerrules", "switcher"] },
     { key: "devices", title: "Devices", icon: "\u{F0379}", pages: ["screens", "sound", "input", "keybinds", "bluetooth", "wifi", "vpn", "printers"] },
-    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["niri", "startup", "sleep", "clock", "language", "updates", "backup", "firewall", "about"] }
+    { key: "system",  title: "System",  icon: "\u{F0493}", pages: ["niri", "startup", "sleep", "clock", "language", "updates", "backup", "firewall", "report", "about"] }
 ];
 // the same, as the flat groups other parts of the shell read
 var groups = [{ title: "", pages: ["home"] }].concat(categories.map(function (c) { return { title: c.title, pages: c.pages }; }));
@@ -161,6 +161,9 @@ var pages = {
                  words: ["Save my setup", "Bring a setup back", "System snapshots", "Take a snapshot",
                          "Delete snapshots", "Restore snapshot"],
                  also: "export import restore move snapshot snapshots rollback btrfs snapper limine" },
+    report:    { label: "Report a problem", icon: "\u{F00E4}", file: "Report",
+                 words: ["Report a bug", "Save a report"],
+                 also: "report problem bug crash freeze help support issue github discord log logs feedback broken" },
     about:     { label: "About", icon: "\u{F02FC}", file: "About",
                  words: ["Version"],
                  also: "info system aequalyn" }
