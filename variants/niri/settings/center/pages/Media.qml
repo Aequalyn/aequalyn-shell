@@ -10,6 +10,8 @@ import "root:/settings"
 import "root:/plugins/media"
 import "root:/plugins/media/qml/js/Schema.js" as Schema
 import "root:/plugins/media/qml/panel" as MediaPanel
+import "root:/plugins/media/qml/js/Style.js" as PlateStyle
+import "root:/plugins/atelier"
 import ".."
 
 CcPage {
@@ -83,8 +85,32 @@ CcPage {
         }
     }
 
+    // what moves, as pictures that move
+    readonly property bool onLive: !!page.svc && !!page.categoryData && page.categoryData.key === "live"
+    function hex(c) { return "#" + PlateStyle.rgb(c).map(v => ("0" + Math.round(v).toString(16)).slice(-2)).join("") }
+    CcSection {
+        visible: page.onLive
+        title: "Movement"
+        hint: "The plate behind the widget moves."
+        CcNote {
+            visible: !page.cfg.plate
+            text: "The plate is off. Turn it on in the Shape tab, and its lines, surface and ornaments can move."
+        }
+        Loader {
+            active: page.onLive && page.cfg.plate === true
+            visible: active
+            Layout.fillWidth: true
+            sourceComponent: LiveParts {
+                look: Object.assign({}, page.cfg, { border: page.cfg.border === "window" ? "border" : page.cfg.border })
+                pal: ({ bg: page.hex(page.stylePalette.bg), fg: page.hex(page.stylePalette.fg), ac: page.hex(page.stylePalette.ac),
+                        spectrum: page.svc.themePalette, borders: page.plateColors })
+                onPicked: (key, value) => page.svc.setSetting(key, value)
+            }
+        }
+    }
+
     Repeater {
-        model: page.svc && page.categoryData ? page.categoryData.groups : []
+        model: page.svc && page.categoryData && !page.onLive ? page.categoryData.groups : []
         delegate: CcSection {
             required property var modelData
             title: modelData.title

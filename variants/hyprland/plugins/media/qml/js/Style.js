@@ -63,6 +63,13 @@ function radiusOf(d) {
     return 0;
 }
 
+// for style/live/Live.qml: who paints the plate, where its shape is, and whether it is only clear
+var live = {
+    paint: Paint.paint,
+    box: function (p) { return { x: p.margin, y: p.margin, w: Math.max(1, p.width - 2 * p.margin), h: Math.max(1, p.height - 2 * p.margin) }; },
+    clear: function (p) { return (Surfaces.byKey[p.surface] || {}).noFill === true; }
+};
+
 // ---- the parameters Paint.js draws from ------------------------------------------------
 //
 // d: the settings, pal: { bg, fg, ac, border: ["#rrggbb"...], borderAngle },

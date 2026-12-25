@@ -262,7 +262,15 @@ function draw(ctx, p, W, H) {
     }
 
     // fill, with its shadow
-    const fills = S.noFill !== true;
+    // `only` one part of it, for what moves over it (style/live/Live.qml): the shape itself...
+    const only = p.only || "";
+    if (only === "surface") {
+        ctx.fillStyle = "#ffffff";
+        outline(ctx, x0, y0, L, T, r, ends, edge, flat, dir, inner);
+        ctx.fill();
+        return;
+    }
+    const fills = S.noFill !== true && !only;
     if (fills) {
         if (num(p.shadowBlur, 0) > 0 && p.shadow) {
             ctx.shadowBlur = p.shadowBlur;
@@ -347,7 +355,9 @@ function draw(ctx, p, W, H) {
     // the accent, for ornaments and the lines that use it (Rail), a gradient when lines fade
     g.mw = Math.max(1, num(p.markWidth, 2));
     g.markStyle = p.markGrad && p.markGrad.length > 1 ? angled(ctx, x0, y0, L, T, p.lineAngle, p.markGrad) : p.mark;
-    if (Ln.draw) Ln.draw(g);
+    // ...or its lines, or its ornaments
+    if (Ln.draw && only !== "ornaments") Ln.draw(g);
+    if (only === "lines") return;
 
     // ornaments
     if (O.draw) O.draw(g);

@@ -2,6 +2,7 @@
 .import "Visuals.js" as Visuals
 .import "Colors.js" as Colors
 .import "Style.js" as Style
+.import "../../../../style/live/Live.js" as Moves
 
 // Every setting Media has: where it shows in the settings panel, its options and its
 // default, plus the ready made looks. Plain functions, so they can be tested.
@@ -24,6 +25,8 @@ function lr(extra) {
     for (const k in extra || {}) out[k] = extra[k];
     return out;
 }
+
+function moveLabels(options) { const out = {}; for (const k of options) out[k] = Moves.label(k); return out; }
 
 var tabs = [
     { key: "looks", title: "Looks", kind: "looks", groups: [] },
@@ -237,6 +240,20 @@ var tabs = [
               hint: "Decoration on top of the plate.", when: PLATE }
         ] }
     ] },
+    { key: "live", title: "Live", groups: [
+        { title: "Movement", items: [
+            { key: "liveLines", label: "Lines", kind: "enum", fallback: "none", options: Moves.parts.lines.options,
+              labels: moveLabels(Moves.parts.lines.options), hint: "Along the plate's edge.", when: PLATE },
+            { key: "liveSurface", label: "Surface", kind: "enum", fallback: "none", options: Moves.parts.surface.options,
+              labels: moveLabels(Moves.parts.surface.options), hint: "Over the plate, faint enough to read on.", when: PLATE },
+            { key: "liveOrnaments", label: "Ornaments", kind: "enum", fallback: "none", options: Moves.parts.ornaments.options,
+              labels: moveLabels(Moves.parts.ornaments.options), hint: "The plate's decoration.", when: PLATE },
+            { key: "liveSpeed", label: "Speed", kind: "enum", fallback: "normal", options: ["slow", "normal", "fast"],
+              labels: { slow: "Slow", normal: "Normal", fast: "Fast" }, hint: "", when: PLATE },
+            { key: "liveStrength", label: "Strength", kind: "enum", fallback: "normal", options: ["soft", "normal", "strong"],
+              labels: { soft: "Soft", normal: "Normal", strong: "Strong" }, hint: "", when: PLATE }
+        ] }
+    ] },
     { key: "effects", title: "Effects", groups: [
         { title: "Visualizer", items: [
             { key: "vizGlow", label: "Glow", kind: "enum", fallback: "none",
@@ -428,7 +445,7 @@ function active(it, values) {
 // plate behind them. Which
 // player it follows and what the mouse does are left alone.
 
-var lookTabs = ["visual", "colors", "text", "cover", "shape", "surface", "edge", "effects"];
+var lookTabs = ["visual", "colors", "text", "cover", "shape", "surface", "edge", "live", "effects"];
 var lookExclude = { engine: true, fps: true, panelColor: true, panelCustomColor: true, panelBgColor: true, panelTextColor: true,
                     panelText: true, panelOutline: true, panelOutlineGradient: true, panelOpacity: true, panelWidth: true,
                     panelHeight: true, openAs: true, showAlbumArt: true, seekBar: true };

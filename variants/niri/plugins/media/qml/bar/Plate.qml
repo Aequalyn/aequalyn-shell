@@ -1,6 +1,8 @@
 import QtQuick
 import "../js/Style.js" as Style
 import "../js/Paint.js" as Paint
+import "../../../../style/Style.js" as Looks
+import "../../../../style/live"
 
 // The plate behind the widget: one shape with its ends, surface, edge and ornaments,
 // drawn by js/Paint.js. It is a little bigger than the plate itself, so a shadow or a
@@ -9,7 +11,7 @@ Canvas {
     id: root
 
     property var cfg: ({})
-    property var pal: ({})              // { bg, fg, ac, border, borderAngle }
+    property var pal: ({})              // { bg, fg, ac, border, borderAngle, spectrum }
     property string edge: "top"         // the side of the screen the bar is on
     property real plateWidth: 100       // along the bar
     property real plateHeight: 20       // across it
@@ -32,5 +34,18 @@ Canvas {
         if (width < 4 || height < 4) { ctx.reset(); return }
         try { Paint.paint(ctx, Style.params(root.cfg, root.pal, width, height, root.margin, root.edge)) }
         catch (e) { ctx.reset(); console.warn("Media: plate: " + e) }
+    }
+
+    // what moves over it
+    function hex(c) { return "#" + Style.rgb(c).map(v => ("0" + Math.round(v).toString(16)).slice(-2)).join("") }
+    Loader {
+        anchors.fill: parent
+        active: Looks.isLive(root.cfg) && root.width >= 4 && root.height >= 4
+        sourceComponent: Live {
+            look: root.cfg
+            pal: ({ bg: root.hex(root.pal.bg), fg: root.hex(root.pal.fg), ac: root.hex(root.pal.ac), spectrum: root.pal.spectrum || [] })
+            params: Style.params(root.cfg, root.pal, root.width, root.height, root.margin, root.edge)
+            painter: Style.live
+        }
     }
 }

@@ -48,6 +48,15 @@ const codes = Object.keys(Live.kinds).map(k => Live.kinds[k].code);
 eq(new Set(codes).size, codes.length);
 for (const part in Live.parts) for (const k of Live.parts[part].options) ok(k === "none" || (Live.label(k) !== "Still" && Live.about(k)), k);
 ok(fs.statSync(S("live/live.frag.qsb")).size > 4000, "compiled");
-for (const v of ["niri", "labwc"]) for (const f of ["style/live/Live.js", "style/live/Live.qml", "style/live/live.frag", "style/live/live.frag.qsb", "style/PanelBody.qml", "style/Paint.js", "settings/LiveClock.qml"])
+// Showcase's words and cards, and the media plate
+const Ink = Object.assign(Style.defaults(), { liveInk: "drift" });
+ok(Live.inkMoving(Ink).length === 1 && !Live.inkMoving(Style.defaults()).length && !Live.inkMoving({}).length, "words are still until chosen");
+for (const k of Live.ink.options) ok(k === "none" || Live.kinds[k], "words: " + k);
+ok(src.includes("ground"), "what is written in the background's colour stays readable");
+for (const f of ["plugins/showcase/qml/js/Schema.js", "plugins/media/qml/js/Schema.js", "style/Follow.js"]) {
+    const t = fs.readFileSync(path.join(V, "hyprland", f), "utf8");
+    for (const k of ["liveLines", "liveSurface", "liveOrnaments", "liveSpeed", "liveStrength"]) ok(t.includes(k), f + " has " + k);
+}
+for (const v of ["niri", "labwc"]) for (const f of ["plugins/atelier/LiveParts.qml", "plugins/showcase/qml/desk/WidgetView.qml", "plugins/showcase/qml/js/Card.js", "plugins/media/qml/bar/Plate.qml", "plugins/media/qml/js/Paint.js", "style/live/Live.js", "style/live/Live.qml", "style/live/live.frag", "style/live/live.frag.qsb", "style/PanelBody.qml", "style/Paint.js", "settings/LiveClock.qml"])
     ok(fs.readFileSync(path.join(V, v, f)).equals(fs.readFileSync(path.join(V, "hyprland", f))), v + " has the same " + f);
 console.log("live looks: " + n + " ok");

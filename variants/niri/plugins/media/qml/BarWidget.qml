@@ -201,7 +201,8 @@ Item {
             bg: root.rgbOf(root.barColor),
             fg: root.rgbOf(root.fg), ac: root.rgbOf(root.accent),
             border: root.service ? root.service.borderColors : [],
-            borderAngle: root.service ? root.service.borderAngle : 0
+            borderAngle: root.service ? root.service.borderAngle : 0,
+            spectrum: root.service ? root.service.themePalette : []
         })
     }
 
