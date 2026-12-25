@@ -1,5 +1,5 @@
-// Window look on labwc: borders, rounding, opacity, blur and shadows are set
-// in ~/.config/labwc/rc.xml and applied with labwc --reconfigure.
+// Window look on labwc: its rc.xml, and the live window border. labwc has no opacity
+// or blur for windows.
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -9,7 +9,7 @@ import ".."
 CcPage {
     id: page
     title: "Window look"
-    sub: "labwc handles borders, corners, opacity, blur and shadows in rc.xml."
+    sub: "The borders, corners and shadows of labwc's windows."
 
     CcSection {
         title: "Configure in rc.xml"
@@ -17,7 +17,7 @@ CcPage {
         CcRow {
             icon: "\u{F033E}"
             title: "Open rc.xml"
-            sub: "~/.config/labwc/rc.xml (border, rounding, opacity, blur, shadows)"
+            sub: "~/.config/labwc/rc.xml (corners, shadows)"
             action: "Open"
             onActivated: Cc.run(["kitty", "vim", "~/.config/labwc/rc.xml"])
         }

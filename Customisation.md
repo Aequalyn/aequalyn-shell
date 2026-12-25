@@ -1403,7 +1403,7 @@ floating natively; window layout is set in rc.xml keybinds."
 
 - Section **labwc** (hint "Window arrangement is managed by the compositor itself."): highlighted row **Tiling and floating** — "Windows tile or float according to labwc's built-in rules and keybinds."
 - Section **Not controlled by the shell** (hint "Aequalyn's shell does not override labwc's window layout."): disabled rows **Shell-side layout cycling** — "labwc does not expose per-workspace layout cycling to the shell."; **Aequalyn presets** — "Portrait, Landscape, Stage, Bento, Mosaic and the rest."
-- Section **Space and borders** (hint "Around every window, as soon as you let go."): sliders **Border width** `borderSize` 0–12 px, **Corner radius** `rounding` 0–40 px, **Inactive opacity** `inactiveOpacity` 0.2–1 step 0.05 (2 decimals).
+- Section **Space and borders** (hint "Around every window, as soon as you let go."): sliders **Border width** `borderSize` 0–12 px, **Corner radius** `rounding` 0–40 px. labwc has no opacity for windows.
 - Note: "Window layout is configured in ~/.config/labwc/rc.xml; run labwc --reconfigure to apply."
 
 ### Window look
@@ -1500,12 +1500,11 @@ once."
 
 #### Window look on labwc (L)
 
-Title/sub: "Window look" — "labwc handles borders, corners, opacity, blur and shadows in
-rc.xml." A single read/action page:
+Title/sub: "Window look" — "The borders, corners and shadows of labwc's windows." A single read/action page:
 
 - Section **Configure in rc.xml** (hint "Edit ~/.config/labwc/rc.xml, then run labwc
   --reconfigure to apply."):
-  - Row **Open rc.xml** — sub `~/.config/labwc/rc.xml (border, rounding, opacity, blur, shadows)`, action **Open** runs `kitty vim ~/.config/labwc/rc.xml`.
+  - Row **Open rc.xml** — sub `~/.config/labwc/rc.xml (corners, shadows)`, action **Open** runs `kitty vim ~/.config/labwc/rc.xml`.
   - Row **Apply changes** — sub "Reload labwc's configuration after editing rc.xml.", action **Reload** runs `labwc --reconfigure`.
 - Note: "Window layout (tiling/floating) is controlled by labwc keybinds in rc.xml, not by the shell."
 
