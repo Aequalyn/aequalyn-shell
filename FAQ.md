@@ -388,6 +388,16 @@ Widgets can be set to always show, only on empty workspaces, or hidden under ful
 windows. Turning Showcase off clears the desktop but keeps every widget and setting.
 Ready-made looks and 20 saved slots restyle the whole desktop at once.
 
+### Can I change the bass, or take the noise out of my microphone?
+
+Yes, in Devices → Sound. The equaliser has ready-made curves and ten bands to drag, and works
+for every app and for headphones you plug in later. *Remove background noise* takes fans, keys
+and the street out of the microphone in every app; it asks to install one small package the
+first time. Both are also in the bar's Sound panel.
+
+If an app shows *Aequalyn equaliser* or *Aequalyn microphone* in its own list, you do not need
+to choose it: keep your usual speakers and microphone.
+
 ### How do I draw on a screenshot, or blur something in it?
 
 Press `Print` and choose a part: the picture opens in the editor, with arrows, text, blur,

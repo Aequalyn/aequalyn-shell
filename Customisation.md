@@ -1686,15 +1686,23 @@ mirroring on H) are edited in the Arrange screens panel, not on this page.
 ### Sound
 
 *Page: Sound — "How loud, and what it plays through."* Works against PipeWire live nodes
-(no `settings.json` key for levels; only `showVolume` is stored).
+(no `settings.json` key for levels; only `showVolume` is stored). The equaliser and the noise
+removal are done by `aequalyn-sound`, which keeps them in
+`~/.local/state/aequalyn/sound/settings.json`.
 
 | Section / control | Key / range | Default | Effect |
 |---|---|---|---|
 | **Volume** | PipeWire default sink volume, 0–150% step 5% | current node | Hint "Above 100% can distort."; uses `Pipewire.defaultAudioSink` |
 | **Mute** | boolean (sink muted) | current | Mutes/unmutes default sink |
 | **Play sound through** | choice of `isSink` nodes labelled `description || nickname || name`; empty note "Nothing to play through was found." | current sink | Sets `Pipewire.preferredDefaultAudioSink` |
+| **Equaliser: Shape the sound** | `equalizer.on` boolean | `false` | Ten bands between every app and whatever it plays through; your outputs and volumes stay as they are |
+| **Equaliser: preset** | `equalizer.preset`: `flat`, `bass`, `treble`, `voice`, `lively`, `soft`, `laptop`, `own` | `flat` | A ready-made curve; `own` brings back the last one you made |
+| **Equaliser: bands** | `equalizer.bands`, 31 Hz to 16 kHz, −12 to 12 dB | all 0 | Drag a point, double click for 0. What is raised is taken off the whole, so nothing distorts |
 | **Microphone** | choice of source nodes; empty note "No microphone was found." | current source | Sets `Pipewire.preferredDefaultAudioSource` |
 | **Microphone level** | source volume 0–150% step 5% | current source audio | Shown when selected source has audio |
+| **Remove background noise** | `microphone.on` boolean | `false` | RNNoise in front of the chosen microphone, for every app; needs `noise-suppression-for-voice`, which **Install noise removal** installs |
+| **Strength** | `microphone.strength`: `light`, `normal`, `strong` | `normal` | `light` only cleans; the others are silent until somebody speaks |
+| **Hear yourself** | button | | Records five seconds and plays them back; nothing is kept |
 | **Volume on the bar** | `showVolume` boolean, default `true` | `true` | Sub "Scroll on it to change the volume, click it to mute." |
 
 ### Input

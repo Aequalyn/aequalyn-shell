@@ -71,7 +71,8 @@ adds a WireGuard or OpenVPN file from a provider, a router or work (`tools/vpn/a
 through NetworkManager); the Wi-Fi quick panel has a switch for each, and the bar a lock while
 one is on. Devices → Printers finds a printer on the network or on USB, adds it, and shows its
 paper, ink and what waits (`aequalyn-printing`, through CUPS); Aequalyn FM prints files with a
-right click.
+right click. Devices → Sound has an equaliser and takes background noise out of the microphone
+(`aequalyn-sound`, through PipeWire).
 
 ## Themes and wallpapers
 
