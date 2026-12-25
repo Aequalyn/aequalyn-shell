@@ -4,3 +4,4 @@ ControlCenter 1.0 ControlCenter.qml
 singleton UserPlugins 1.0 UserPlugins.qml
 singleton AppEntries 1.0 AppEntries.qml
 singleton LiveClock 1.0 LiveClock.qml
+singleton WindowBorder 1.0 WindowBorder.qml

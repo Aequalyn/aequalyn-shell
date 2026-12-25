@@ -82,7 +82,7 @@ var pages = {
                  words: ["Titlebar buttons", "Button order", "Button position", "Button shape", "Padding", "Border", "Titlebar colors", "Button colors", "Corner radius"],
                  also: "titlebar buttons iconify maximize close minimize icon menu shade desk order layout left right padding border shape colors gradient accent" },
     windows:   { label: "Window look", icon: "\u{F05AF}", file: "Windows",
-                 words: ["Space between windows", "Rounded corners", "Window border", "Blur", "Animations", "See-through windows",
+                 words: ["Space between windows", "Rounded corners", "Window border", "Live window border", "Blur", "Animations", "See-through windows",
                          "Behind panels", "Blur behind panels", "Smooth blur", "Frost", "Maelstrom", "Darkness", "Colour of the blur"],
                  also: "gaps rounding border opacity transparency effects hyprland backdrop dim zoom iris mosaic swirl" },
     switcher:  { label: "Window switcher", icon: "\u{F05B1}", file: "WindowSwitcher",

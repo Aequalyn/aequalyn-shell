@@ -66,6 +66,9 @@ Scope {
     theme: ts.theme
   }
 
+  // the focused window's live border, in this theme's colours
+  Binding { target: WindowBorder; property: "theme"; value: ts.theme }
+
   // the internet speed test's panel, made the first time it is opened
   SpeedTest {
     theme: ts.theme

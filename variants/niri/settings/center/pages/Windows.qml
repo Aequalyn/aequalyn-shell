@@ -103,6 +103,8 @@ CcPage {
         }
     }
 
+    WindowBorderSection {}
+
     CcSection {
         title: "Tab indicator"
         hint: "Drawn beside columns in tabbed display (Super + W toggles a column)."

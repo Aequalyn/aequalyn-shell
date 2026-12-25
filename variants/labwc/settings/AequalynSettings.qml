@@ -237,6 +237,9 @@ QtObject {
     // on battery: "same", "slow" or "still"
     property bool liveStyles: true
     property string liveBattery: "slow"
+    // the focused window's border, moving (settings/WindowBorder.qml): none, flow or run
+    property string windowBorder: "none"
+    property string windowBorderSpeed: "normal"
     // ---- the gaming session's console (Control Center -> Gaming console) ---------------------
     // what its look and its colors follow (style/ConsoleLook.js). The console runs in the
     // gaming session only; it is set from any desktop, and kept by all of them.
@@ -817,6 +820,8 @@ QtObject {
             livePanelLook: root.livePanelLook,
             liveStyles: root.liveStyles,
             liveBattery: root.liveBattery,
+            windowBorder: root.windowBorder,
+            windowBorderSpeed: root.windowBorderSpeed,
             wifi: {
                 allowRestricted: root.wifiAllowRestricted
             },
@@ -1173,6 +1178,8 @@ QtObject {
         root.livePanelLook = d.livePanelLook !== false
         root.liveStyles = d.liveStyles !== false
         root.liveBattery = ["same", "slow", "still"].indexOf(d.liveBattery) >= 0 ? d.liveBattery : "slow"
+        root.windowBorder = ["none", "flow", "run"].indexOf(d.windowBorder) >= 0 ? d.windowBorder : "none"
+        root.windowBorderSpeed = ["slow", "normal", "fast"].indexOf(d.windowBorderSpeed) >= 0 ? d.windowBorderSpeed : "normal"
         root.panelLookCfg = d.panelLook && typeof d.panelLook === "object" && !Array.isArray(d.panelLook) ? d.panelLook : ({ all: {} })
         // the plugins: worked out whole and set once (every change rebuilds them all)
         {

@@ -76,7 +76,7 @@ var pages = {
                  words: ["Window layout", "Layouts in Super + L", "Built-in arrangement"],
                  also: "tiling layout master dwindle scrolling grid focus" },
     windows:   { label: "Window look", icon: "\u{F05AF}", file: "Windows",
-                 words: ["Space between windows", "Rounded corners", "Window border", "Blur", "Animations", "See-through windows",
+                 words: ["Space between windows", "Rounded corners", "Window border", "Live window border", "Blur", "Animations", "See-through windows",
                          "Behind panels", "Blur behind panels", "Smooth blur", "Frost", "Maelstrom", "Darkness", "Colour of the blur"],
                  also: "gaps rounding border opacity transparency effects hyprland backdrop dim zoom iris mosaic swirl" },
     switcher:  { label: "Window switcher", icon: "\u{F05B1}", file: "WindowSwitcher",

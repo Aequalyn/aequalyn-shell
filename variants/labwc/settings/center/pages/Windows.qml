@@ -30,6 +30,8 @@ CcPage {
         }
     }
 
+    WindowBorderSection {}
+
     CcNote {
         text: "Window layout (tiling/floating) is controlled by labwc keybinds in rc.xml, not by the shell."
     }

@@ -77,6 +77,7 @@ CcPage {
         CcToggle { setting: "blurEnabled"; title: "Blur behind see-through windows"; sub: "The bar, menus and see-through windows soften what is behind them." }
         CcToggle { setting: "animationsEnabled"; title: "Animations"; sub: "Windows glide when they open, close and move." }
     }
+    WindowBorderSection { visible: page.tab === 0 }
     CcMore {
         visible: page.tab === 0
         CcSlider { setting: "blurSize"; title: "Blur strength"; from: 1; to: 20; step: 1; enabled: AequalynSettings.blurEnabled }
