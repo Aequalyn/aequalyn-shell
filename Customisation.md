@@ -23,7 +23,7 @@ A page or control with no tag is the same in all three variants.
 - [Devices](#devices)
   - [Screens](#screens) · [Sound](#sound) · [Input](#input) · [Keybinds](#keybinds) · [Bluetooth](#bluetooth) · [Wi-Fi](#wi-fi) · [VPN](#vpn) · [Printers](#printers)
 - [System](#system)
-  - [niri (N)](#niri-n) · [labwc (L)](#labwc-l) · [Start-up](#start-up) · [Lock and sleep](#lock-and-sleep) · [Clock](#clock) · [Language](#language) · [Updates](#updates) · [Backup](#backup) · [Firewall](#firewall) · [About](#about)
+  - [niri (N)](#niri-n) · [labwc (L)](#labwc-l) · [Start-up](#start-up) · [Lock and sleep](#lock-and-sleep) · [Clock](#clock) · [Language](#language) · [Updates](#updates) · [Backup](#backup) · [Firewall](#firewall) · [Report a problem](#report-a-problem) · [About](#about)
 - [Appendix A — Style parts and options](#appendix-a--style-parts-and-options)
 - [Appendix B — Built-in bar, dock and ensemble looks](#appendix-b--built-in-bar-dock-and-ensemble-looks)
 - [Appendix C — Built-in window layouts (38)](#appendix-c--built-in-window-layouts-38)
@@ -69,7 +69,7 @@ Sidebar categories and pages (`settings/center/Pages.js`):
 | **Desktop** | Bar, Dock, Notifications, Media, Clipboard, Showcase, Context menu |
 | **Windows** | Arrange, Window look, Window switcher; **L** also Window decorations |
 | **Devices** | Screens, Sound, Input, Keybinds, Bluetooth, Wi-Fi, VPN |
-| **System** | **N** starts with `niri`; **L** starts with `labwc`; **H** has no compositor page. Then Start-up, Lock and sleep, Clock, Language, Updates, Backup, Firewall, About |
+| **System** | **N** starts with `niri`; **L** starts with `labwc`; **H** has no compositor page. Then Start-up, Lock and sleep, Clock, Language, Updates, Backup, Firewall, Report a problem, About |
 
 Differences inside shared pages:
 
@@ -2302,6 +2302,20 @@ Changing any switch first saves with `aequalyn-settings set .firewall <json>` th
   `allowed`; toggling writes `firewall.allow[key]`. Disabled while busy.
 - If foreign nftables is detected, the page is effectively read-only (status says Aequalyn
   leaves it; service section hidden, toggle disabled).
+
+### Report a problem
+
+*Page: Report a problem — the report from `aequalyn-report collect`; no setting of its own.*
+
+- **What happened**: your own words. They stay while the page or the window is closed.
+- **The report**: all of what would be sent, to read first: versions, the session, the computer's
+  parts, the desktop's own crashes of the last 14 days and the warnings in its logs. Names, files,
+  networks, addresses, links and passwords are taken out; settings, the clipboard and window
+  titles are never read.
+- **Send it**: **Open GitHub** copies the report and opens the form with your words in it; **Open
+  Discord** saves the report in Downloads and opens the invite; **Save** and **Copy** keep it for
+  later. Nothing is sent by itself.
+- Without the desktop: `aequalyn-report save` in a text console.
 
 ### About
 
