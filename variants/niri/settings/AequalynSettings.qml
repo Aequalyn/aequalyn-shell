@@ -1151,7 +1151,7 @@ QtObject {
         const dk = d.dock || {}
         const w = d.wifi || {}
         const pick = (v, fallback) => (v === undefined || v === null) ? fallback : v
-        root.language = ["auto", "en", "ro", "nl", "fr", "es"].indexOf(d.language) >= 0 ? d.language : "auto"
+        root.language = /^(auto|[a-z][a-z])$/.test(d.language || "") ? d.language : "auto"   // Tr takes the system's for one it does not speak
         root.updateChannel = d.updateChannel === "edge" ? "edge" : "stable"
 
         root.wifiAllowRestricted = pick(w.allowRestricted, false) === true

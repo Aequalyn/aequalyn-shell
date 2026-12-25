@@ -1,25 +1,25 @@
-// The catalogs behind Tr (Tr.qml): languages, the locale each one is, and the lookup.
+// The catalogs behind Tr (Tr.qml): languages, the locale each one is, and the lookup. Which
+// languages there are is Languages.js, written by build.py.
 .pragma library
-.import "ro.js" as Ro
-.import "nl.js" as Nl
-.import "fr.js" as Fr
-.import "es.js" as Es
+.import "Languages.js" as L
 
-var languages = [
-    { code: "en", name: "English" },
-    { code: "ro", name: "Română" },
-    { code: "nl", name: "Nederlands" },
-    { code: "fr", name: "Français" },
-    { code: "es", name: "Español" }
-];
-var catalogs = { ro: Ro.strings, nl: Nl.strings, fr: Fr.strings, es: Es.strings };
+var languages = L.languages;
+var catalogs = L.catalogs;
 
 function has(code) { return code === "en" || !!catalogs[code]; }
 
-// "ro_RO.UTF-8", "fr_BE", "nl" -> its language; English for any other
+// "ro_RO.UTF-8", "fr_BE", "nl" -> its language; English for any other. Both of Norway's
+// written languages are "no" here.
 function fromLocale(loc) {
     var code = String(loc || "").toLowerCase().split(/[_.@-]/)[0];
+    if (code === "nb" || code === "nn") code = "no";
     return has(code) ? code : "en";
+}
+
+// the locale a language's dates are written in
+function localeOf(code) {
+    for (var i = 0; i < languages.length; i++) if (languages[i].code === code) return languages[i].locale;
+    return "en_US";
 }
 
 function look(cat, text) {

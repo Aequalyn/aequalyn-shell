@@ -4,9 +4,10 @@
 // take `args` in order. Reading `Tr.lang` (as t() does) makes a binding follow a change
 // of language at once.
 //
-// The translations are tables/*.tsv (English, then ro, nl, fr, es, one row per text);
-// `python3 build.py` turns them into ro.js, nl.js, fr.js and es.js. Shared by every
-// session: variants/<session>/i18n links here.
+// The translations are tables/*.tsv (English, then ro, nl, fr, es, one row per text) and,
+// for every later language, tables/<lang>/*.tsv (English and that language); `python3
+// build.py` turns them into <lang>.js and Languages.js. Shared by every session:
+// variants/<session>/i18n links here.
 pragma Singleton
 import QtQuick
 import Quickshell
@@ -22,7 +23,7 @@ Singleton {
 
     function t(text, args) { return Catalogs.tr(tr.lang, text, args); }
     // dates and times in the desktop's language: day and month names, AM/PM
-    readonly property var locale: Qt.locale(({ en: "en_US", ro: "ro_RO", nl: "nl_NL", fr: "fr_FR", es: "es_ES" })[tr.lang] || "en_US")
+    readonly property var locale: Qt.locale(Catalogs.localeOf(tr.lang))
     function date(d, format) { return (d instanceof Date ? d : new Date(d)).toLocaleString(tr.locale, format); }
     // a text already shown somewhere in English, or empty: translated when it can be
     function maybe(text) { return text ? Catalogs.tr(tr.lang, String(text)) : text; }
@@ -36,6 +37,6 @@ Singleton {
     readonly property string communityDir: "file://" + (Quickshell.env("HOME") || "") + "/.local/share/aequalyn/plugins/"
     function ours(obj) { return !obj || decodeURIComponent(String(Qt.resolvedUrl(".", obj))).indexOf(tr.communityDir) !== 0; }
     function maybeIf(on, text) { return on ? tr.maybe(text) : text; }
-    // the text in each of the five languages: to size a box once for all of them
+    // the text in each language: to size a box once for all of them
     function every(text) { return Catalogs.languages.map(l => Catalogs.tr(l.code, String(text || ""))); }
 }
