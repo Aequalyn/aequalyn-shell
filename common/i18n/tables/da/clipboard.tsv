@@ -1,0 +1,149 @@
+Pinned	Fastgjort
+Links	Links
+Images	Billeder
+Code	Kode
+(hidden)	(skjult)
+Link	Link
+Email	E-mail
+Number	Tal
+Image	Billede
+Title Case	Stort Bogstav I Hvert Ord
+Trim spaces	Trim mellemrum
+Remove empty lines	Fjern tomme linjer
+Sort lines	Sortér linjer
+Remove repeated lines	Fjern gentagne linjer
+Format JSON	Formatér JSON
+Minify JSON	Minificér JSON
+URL encode	URL-kod
+URL decode	URL-afkod
+Base64 encode	Base64-kod
+Base64 decode	Base64-afkod
+Markdown link	Markdown-link
+Quote lines (>)	Citér linjer (>)
+Clips kept	Gemte udklip
+Keeping	Opbevaring
+The most clips kept. The oldest go first; pinned clips don't count and are never dropped.	Flest udklip, der gemmes. De ældste ryger først; fastgjorte tæller ikke og fjernes aldrig.
+Forget clips after	Glem udklip efter
+Clips not copied or used again in this time are forgotten. Pinned clips stay.	Udklip, der ikke kopieres eller bruges igen i den tid, glemmes. Fastgjorte bliver.
+Keep pictures	Gem billeder
+What is kept	Hvad der gemmes
+Screenshots and copied images, kept in Clipscape's own folder.	Skærmbilleder og kopierede billeder i Clipscapes egen mappe.
+Largest picture	Største billede
+Pictures bigger than this many megabytes are not kept.	Billeder større end så mange megabyte gemmes ikke.
+Longest text	Længste tekst
+Text longer than this many kilobytes is not kept.	Tekst længere end så mange kilobyte gemmes ikke.
+Never keep copies from	Gem aldrig kopier fra
+Privacy	Privatliv
+Apps, by window class and separated by commas, whose copies are never kept. Copies a password manager marks as secret are never kept anyway.	Apps, efter vinduesklasse og adskilt af komma, hvis kopier aldrig gemmes. Det, en adgangskodeadministrator mærker som hemmeligt, gemmes alligevel aldrig.
+Clips that look like secrets	Udklip, der ligner hemmeligheder
+Hide and forget	Skjul og glem
+Don't keep	Gem ikke
+Keep as is	Gem, som de er
+Passwords, tokens, keys and card numbers. Hide and forget shows them as dots, leaves them out of search and forgets them after a while.	Adgangskoder, tokens, nøgler og kortnumre. Skjul og glem viser dem som prikker, holder dem ude af søgningen og glemmer dem efter et stykke tid.
+Forget secrets after	Glem hemmeligheder efter
+Minutes before a hidden secret is forgotten, unless you pin it.	Minutter, før en skjult hemmelighed glemmes, medmindre du fastgør den.
+Clear a pasted secret after	Ryd en indsat hemmelighed efter
+Seconds before the clipboard is emptied after you paste a secret from Clipscape, if it still holds it. 0 leaves it.	Sekunder, før udklipsholderen tømmes, efter du indsætter en hemmelighed fra Clipscape, hvis den stadig er der. 0 lader den være.
+Pasting	Indsætning
+Enter and click	Enter og klik
+Picking	Vælge
+Paste it	Indsæt det
+Copy it	Kopiér det
+Paste it puts the clip in the window you came from. Copy it only puts it on the clipboard. Shift+Enter always does the other.	Indsæt det sætter udklippet i det vindue, du kom fra. Kopiér det lægger det kun i udklipsholderen. Shift+Enter gør altid det andet.
+Paste with	Indsæt med
+The keys pressed for you. Shift+Insert works in apps and terminals alike. Type it out types the text, for fields that block pasting.	Tasterne, der trykkes for dig. Shift+Insert virker i både apps og terminaler. Skriv det ud taster teksten, til felter, der blokerer indsætning.
+Used clips move up	Brugte udklip rykker op
+Order	Rækkefølge
+A clip you paste or copy from Clipscape goes back to the top of the history.	Et udklip, du indsætter eller kopierer fra Clipscape, ryger tilbage øverst i historikken.
+Pinned clips first	Fastgjorte udklip først
+Pinned clips sit above the history in All. Off keeps them where they were copied.	Fastgjorte udklip ligger over historikken i Alle. Fra lader dem blive, hvor de blev kopieret.
+Join marked clips with	Saml markerede udklip med
+Several at once	Flere på én gang
+New line	Ny linje
+Space	Mellemrum
+Mark clips with Ctrl+Space, then Enter pastes them together, in the order you marked them.	Markér udklip med Ctrl+mellemrum, så indsætter Enter dem samlet i den rækkefølge, du markerede dem.
+Picker	Vælger
+Opens	Åbner
+In the middle	I midten
+At the mouse	Ved musen
+Where Super+Ctrl+V opens the picker.	Hvor Super+Ctrl+V åbner vælgeren.
+Picker width	Vælgerens bredde
+How wide the picker is.	Hvor bred vælgeren er.
+Picker height	Vælgerens højde
+How tall the picker is.	Hvor høj vælgeren er.
+Darken behind	Gør mørkere bagved
+How much the desktop behind the picker is darkened. 0 leaves it.	Hvor meget skrivebordet bag vælgeren gøres mørkere. 0 lader det være.
+The whole clip beside the list: all of the text, the picture, the color, the files.	Hele udklippet ved siden af listen: al teksten, billedet, farven, filerne.
+Rows	Rækker
+Two lines	To linjer
+Two lines adds what each clip is, its size, the app and when it was copied.	To linjer tilføjer, hvad hvert udklip er, størrelsen, appen, og hvornår det blev kopieret.
+App names	Appnavne
+The app each clip was copied from, on the second line.	Appen, hvert udklip blev kopieret fra, på anden linje.
+Numbers 1 to 9	Tallene 1 til 9
+The first nine rows show Alt+1 to Alt+9, which paste that row straight away.	De første ni rækker viser Alt+1 til Alt+9, der indsætter rækken med det samme.
+Opens on	Åbner på
+The last filter	Det seneste filter
+The filter the picker opens with.	Filteret, vælgeren åbner med.
+Follow theme matches your Aequalyn theme live. Window borders takes the accent from your theme's window border. Custom lets you choose the background, text and accent. Monochrome removes every hue.	Følg temaet passer til dit Aequalyn-tema med det samme. Vindueskanter tager accenten fra temaets vindueskant. Egen lader dig vælge baggrund, tekst og accent. Monokrom fjerner alle kulører.
+Choose Background, Text or Accent, then pick a swatch or type a hex. Each is used exactly as you pick it.	Vælg Baggrund, Tekst eller Accent, så en farveprøve, eller skriv en hex. Hver bruges præcis, som du vælger den.
+Always readable keeps your theme's text color, and switches to black or white when the window is too light or too dark for it. My text color uses the Text color from Custom colors.	Altid læsbar beholder temaets tekstfarve og skifter til sort eller hvid, når vinduet er for lyst eller mørkt. Min tekstfarve bruger tekstfarven fra egne farver.
+Appearance	Udseende
+Row style	Rækkestil
+Outline	Omrids
+Soft fills the rows lightly, outline draws a border only, flat has neither.	Blød fylder rækkerne let, omrids tegner kun en kant, flad har ingen af delene.
+How much air there is between things.	Hvor meget luft der er mellem tingene.
+How wide the bar panel opens.	Hvor bredt bjælkepanelet åbner.
+How tall the bar panel opens.	Hvor højt bjælkepanelet åbner.
+Where the bar button opens Clipscape. You can always pop it out or dock it back from the header.	Hvor bjælkeknappen åbner Clipscape. Du kan altid løsne eller docke det fra toppen.
+Draw the edge in your window border's colors instead of a plain neutral line. The picker gets it too.	Tegner kanten i vindueskantens farver i stedet for en enkel, neutral linje. Vælgeren får den også.
+The one color the outline takes when it isn't a gradient.	Den ene farve, omridset får, når det ikke er et forløb.
+Window tint	Vinduets tone
+How much of the accent washes over the background. 0 keeps it plain.	Hvor meget af accenten der toner baggrunden. 0 holder den ren.
+Bar button shows	Bjælkeknappen viser
+Icon and count	Ikon og antal
+Icon and last clip	Ikon og seneste udklip
+What sits on the bar. The last clip is cut short, and a secret is never shown.	Hvad der står på bjælken. Det seneste udklip afkortes, og en hemmelighed vises aldrig.
+Open the picker	Åbn vælgeren
+Pause or resume	Pause eller genoptag
+What a middle click on the bar button does.	Hvad et midterklik på bjælkeknappen gør.
+Resume	Genoptag
+Clips	Udklip
+Not used in a pop-out window: your window manager sizes it. Dock it to use this.	Bruges ikke i et løsnet vindue: vindueshåndteringen styrer størrelsen. Dock det for at bruge dette.
+No setting matches that.	Ingen indstilling passer.
+Clear clipboard cache	Ryd udklipscachen
+Click again to delete every saved clip, including pinned ones.	Klik igen for at slette alle gemte udklip, også fastgjorte.
+Deletes every saved clip, including pinned ones. The current clipboard is left alone.	Sletter alle gemte udklip, også fastgjorte. Den aktuelle udklipsholder lades i fred.
+Confirm clear	Bekræft rydning
+Type it out	Skriv det ud
+Unpin	Frigør
+Pin	Fastgør
+Give it a name	Giv det et navn
+Move up	Flyt op
+Move down	Flyt ned
+Mark	Markér
+Transform ›	Omdan ›
+Open the link	Åbn linket
+Show the folder	Vis mappen
+Show secrets	Vis hemmeligheder
+Hide secrets	Skjul hemmeligheder
+Type to search · is:pinned  type:link  app:firefox	Skriv for at søge · is:pinned  type:link  app:firefox
+Reading the history…	Læser historikken…
+Recording is paused. Click Paused to start again.	Registreringen er på pause. Klik på Pause for at starte igen.
+Nothing copied yet. Copy something and it shows up here.	Intet kopieret endnu. Kopiér noget, så dukker det op her.
+A name for this pinned clip (Enter keeps it, Esc cancels)	Et navn til dette fastgjorte udklip (Enter gemmer, Esc annullerer)
+Clear the history? Pinned clips stay.	Ryd historikken? Fastgjorte udklip bliver.
+Cancel (Esc)	Annullér (Esc)
+Clear (Enter)	Ryd (Enter)
+Transform into a new clip	Omdan til et nyt udklip
+Ctrl+Enter keep the edit · Esc cancel	Ctrl+Enter gem ændringen · Esc annullér
+Enter copy · Shift+Enter paste	Enter kopiér · Shift+Enter indsæt
+Ctrl+Enter keep · Esc cancel	Ctrl+Enter gem · Esc annullér
+Picture	Billede
+File	Fil
+Copied	Kopieret
+Last used	Sidst brugt
+Used	Brugt
+Ctrl+Enter keeps it as a new clip and puts it on the clipboard · Esc cancels	Ctrl+Enter gemmer det som et nyt udklip og lægger det i udklipsholderen · Esc annullerer
+Nothing selected	Intet valgt
+Search history…	Søg i historikken…
+No clipboard history yet. Copy something with SUPER+C.	Ingen udklipshistorik endnu. Kopiér noget med SUPER+C.

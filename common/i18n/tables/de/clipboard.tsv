@@ -1,0 +1,149 @@
+Pinned	Angeheftet
+Links	Links
+Images	Bilder
+Code	Code
+(hidden)	(verborgen)
+Link	Link
+Email	E-Mail
+Number	Zahl
+Image	Bild
+Title Case	Jedes Wort Groß
+Trim spaces	Leerzeichen kürzen
+Remove empty lines	Leere Zeilen entfernen
+Sort lines	Zeilen sortieren
+Remove repeated lines	Doppelte Zeilen entfernen
+Format JSON	JSON formatieren
+Minify JSON	JSON verkleinern
+URL encode	URL kodieren
+URL decode	URL dekodieren
+Base64 encode	Base64 kodieren
+Base64 decode	Base64 dekodieren
+Markdown link	Markdown-Link
+Quote lines (>)	Zeilen zitieren (>)
+Clips kept	Behaltene Einträge
+Keeping	Behalten
+The most clips kept. The oldest go first; pinned clips don't count and are never dropped.	Höchstzahl der Einträge. Die ältesten gehen zuerst; angeheftete zählen nicht und fallen nie weg.
+Forget clips after	Einträge vergessen nach
+Clips not copied or used again in this time are forgotten. Pinned clips stay.	Einträge, die in dieser Zeit nicht wieder kopiert oder genutzt werden, werden vergessen. Angeheftete bleiben.
+Keep pictures	Bilder behalten
+What is kept	Was behalten wird
+Screenshots and copied images, kept in Clipscape's own folder.	Bildschirmfotos und kopierte Bilder, im eigenen Ordner von Clipscape.
+Largest picture	Größtes Bild
+Pictures bigger than this many megabytes are not kept.	Bilder über so vielen Megabyte werden nicht behalten.
+Longest text	Längster Text
+Text longer than this many kilobytes is not kept.	Text über so vielen Kilobyte wird nicht behalten.
+Never keep copies from	Nie Kopien behalten von
+Privacy	Privatsphäre
+Apps, by window class and separated by commas, whose copies are never kept. Copies a password manager marks as secret are never kept anyway.	Apps, nach Fensterklasse und durch Kommas getrennt, deren Kopien nie behalten werden. Was ein Passwortmanager als geheim markiert, wird ohnehin nie behalten.
+Clips that look like secrets	Einträge, die wie Geheimnisse aussehen
+Hide and forget	Verbergen und vergessen
+Don't keep	Nicht behalten
+Keep as is	Behalten, wie sie sind
+Passwords, tokens, keys and card numbers. Hide and forget shows them as dots, leaves them out of search and forgets them after a while.	Passwörter, Tokens, Schlüssel und Kartennummern. „Verbergen und vergessen“ zeigt sie als Punkte, lässt sie aus der Suche und vergisst sie nach einer Weile.
+Forget secrets after	Geheimnisse vergessen nach
+Minutes before a hidden secret is forgotten, unless you pin it.	Minuten, bis ein verborgenes Geheimnis vergessen wird, außer du heftest es an.
+Clear a pasted secret after	Eingefügtes Geheimnis leeren nach
+Seconds before the clipboard is emptied after you paste a secret from Clipscape, if it still holds it. 0 leaves it.	Sekunden, bis die Zwischenablage geleert wird, nachdem du ein Geheimnis aus Clipscape eingefügt hast, falls es noch darin ist. 0 lässt es.
+Pasting	Einfügen
+Enter and click	Enter und Klick
+Picking	Auswählen
+Paste it	Einfügen
+Copy it	Kopieren
+Paste it puts the clip in the window you came from. Copy it only puts it on the clipboard. Shift+Enter always does the other.	Einfügen setzt den Eintrag in das Fenster, aus dem du kommst. Kopieren legt ihn nur in die Zwischenablage. Shift+Enter tut immer das andere.
+Paste with	Einfügen mit
+The keys pressed for you. Shift+Insert works in apps and terminals alike. Type it out types the text, for fields that block pasting.	Die Tasten, die für dich gedrückt werden. Shift+Insert geht in Apps wie in Terminals. „Eintippen“ tippt den Text, für Felder, die Einfügen sperren.
+Used clips move up	Genutzte Einträge rücken hoch
+Order	Reihenfolge
+A clip you paste or copy from Clipscape goes back to the top of the history.	Ein Eintrag, den du aus Clipscape einfügst oder kopierst, kommt wieder ganz nach oben im Verlauf.
+Pinned clips first	Angeheftete zuerst
+Pinned clips sit above the history in All. Off keeps them where they were copied.	Angeheftete stehen bei „Alle“ über dem Verlauf. Aus lässt sie, wo sie kopiert wurden.
+Join marked clips with	Markierte Einträge verbinden mit
+Several at once	Mehrere auf einmal
+New line	Neue Zeile
+Space	Leerzeichen
+Mark clips with Ctrl+Space, then Enter pastes them together, in the order you marked them.	Markiere Einträge mit Ctrl+Leertaste, dann fügt Enter sie zusammen ein, in der Reihenfolge der Markierung.
+Picker	Auswahl
+Opens	Öffnet sich
+In the middle	In der Mitte
+At the mouse	Bei der Maus
+Where Super+Ctrl+V opens the picker.	Wo Super+Ctrl+V die Auswahl öffnet.
+Picker width	Breite der Auswahl
+How wide the picker is.	Wie breit die Auswahl ist.
+Picker height	Höhe der Auswahl
+How tall the picker is.	Wie hoch die Auswahl ist.
+Darken behind	Dahinter abdunkeln
+How much the desktop behind the picker is darkened. 0 leaves it.	Wie stark der Desktop hinter der Auswahl abgedunkelt wird. 0 lässt ihn.
+The whole clip beside the list: all of the text, the picture, the color, the files.	Der ganze Eintrag neben der Liste: der volle Text, das Bild, die Farbe, die Dateien.
+Rows	Zeilen
+Two lines	Zwei Zeilen
+Two lines adds what each clip is, its size, the app and when it was copied.	Zwei Zeilen ergänzt, was jeder Eintrag ist, seine Größe, die App und wann er kopiert wurde.
+App names	App-Namen
+The app each clip was copied from, on the second line.	Die App, aus der jeder Eintrag kopiert wurde, in der zweiten Zeile.
+Numbers 1 to 9	Zahlen 1 bis 9
+The first nine rows show Alt+1 to Alt+9, which paste that row straight away.	Die ersten neun Zeilen zeigen Alt+1 bis Alt+9, womit du die Zeile sofort einfügst.
+Opens on	Öffnet sich mit
+The last filter	Dem letzten Filter
+The filter the picker opens with.	Der Filter, mit dem sich die Auswahl öffnet.
+Follow theme matches your Aequalyn theme live. Window borders takes the accent from your theme's window border. Custom lets you choose the background, text and accent. Monochrome removes every hue.	„Theme folgen“ passt sich live deinem Aequalyn-Theme an. „Fensterrahmen“ nimmt den Akzent vom Fensterrahmen deines Themes. „Eigene“ lässt dich Hintergrund, Text und Akzent wählen. „Einfarbig“ entfernt jeden Farbton.
+Choose Background, Text or Accent, then pick a swatch or type a hex. Each is used exactly as you pick it.	Wähle Hintergrund, Text oder Akzent, dann ein Farbfeld, oder tippe einen Hex-Wert. Jede Farbe wird genau so genutzt.
+Always readable keeps your theme's text color, and switches to black or white when the window is too light or too dark for it. My text color uses the Text color from Custom colors.	„Immer lesbar“ behält die Textfarbe deines Themes und wechselt zu Schwarz oder Weiß, wenn das Fenster dafür zu hell oder zu dunkel ist. „Meine Textfarbe“ nutzt die Textfarbe aus den eigenen Farben.
+Appearance	Aussehen
+Row style	Zeilenstil
+Outline	Umriss
+Soft fills the rows lightly, outline draws a border only, flat has neither.	Weich füllt die Zeilen leicht, Umriss zeichnet nur einen Rand, flach hat keins von beiden.
+How much air there is between things.	Wie viel Luft zwischen den Dingen ist.
+How wide the bar panel opens.	Wie breit sich das Leistenpanel öffnet.
+How tall the bar panel opens.	Wie hoch sich das Leistenpanel öffnet.
+Where the bar button opens Clipscape. You can always pop it out or dock it back from the header.	Wo die Leistentaste Clipscape öffnet. Du kannst es im Kopf jederzeit lösen oder wieder andocken.
+Draw the edge in your window border's colors instead of a plain neutral line. The picker gets it too.	Zeichnet den Rand in den Farben deines Fensterrahmens statt als neutrale Linie. Die Auswahl bekommt ihn auch.
+The one color the outline takes when it isn't a gradient.	Die eine Farbe des Umrisses, wenn er kein Verlauf ist.
+Window tint	Fenstertönung
+How much of the accent washes over the background. 0 keeps it plain.	Wie viel Akzent über den Hintergrund läuft. 0 lässt ihn schlicht.
+Bar button shows	Leistentaste zeigt
+Icon and count	Symbol und Anzahl
+Icon and last clip	Symbol und letzter Eintrag
+What sits on the bar. The last clip is cut short, and a secret is never shown.	Was in der Leiste steht. Der letzte Eintrag wird gekürzt, ein Geheimnis nie gezeigt.
+Open the picker	Auswahl öffnen
+Pause or resume	Pausieren oder fortsetzen
+What a middle click on the bar button does.	Was ein Mittelklick auf die Leistentaste tut.
+Resume	Fortsetzen
+Clips	Einträge
+Not used in a pop-out window: your window manager sizes it. Dock it to use this.	Gilt nicht im gelösten Fenster: Seine Größe bestimmt dein Fenstermanager. Docke es an, um das zu nutzen.
+No setting matches that.	Keine Einstellung passt dazu.
+Clear clipboard cache	Zwischenablage-Cache leeren
+Click again to delete every saved clip, including pinned ones.	Klicke erneut, um jeden gespeicherten Eintrag zu löschen, auch angeheftete.
+Deletes every saved clip, including pinned ones. The current clipboard is left alone.	Löscht jeden gespeicherten Eintrag, auch angeheftete. Die aktuelle Zwischenablage bleibt.
+Confirm clear	Leeren bestätigen
+Type it out	Eintippen
+Unpin	Lösen
+Pin	Anheften
+Give it a name	Namen geben
+Move up	Nach oben
+Move down	Nach unten
+Mark	Markieren
+Transform ›	Umwandeln ›
+Open the link	Link öffnen
+Show the folder	Ordner zeigen
+Show secrets	Geheimnisse zeigen
+Hide secrets	Geheimnisse verbergen
+Type to search · is:pinned  type:link  app:firefox	Zum Suchen tippen · is:pinned  type:link  app:firefox
+Reading the history…	Verlauf wird gelesen…
+Recording is paused. Click Paused to start again.	Die Aufzeichnung ist pausiert. Klicke auf Pausiert, um fortzufahren.
+Nothing copied yet. Copy something and it shows up here.	Noch nichts kopiert. Kopiere etwas, und es erscheint hier.
+A name for this pinned clip (Enter keeps it, Esc cancels)	Ein Name für diesen angehefteten Eintrag (Enter behält ihn, Esc bricht ab)
+Clear the history? Pinned clips stay.	Verlauf leeren? Angeheftete Einträge bleiben.
+Cancel (Esc)	Abbrechen (Esc)
+Clear (Enter)	Leeren (Enter)
+Transform into a new clip	In einen neuen Eintrag umwandeln
+Ctrl+Enter keep the edit · Esc cancel	Ctrl+Enter Änderung behalten · Esc abbrechen
+Enter copy · Shift+Enter paste	Enter kopieren · Shift+Enter einfügen
+Ctrl+Enter keep · Esc cancel	Ctrl+Enter behalten · Esc abbrechen
+Picture	Bild
+File	Datei
+Copied	Kopiert
+Last used	Zuletzt genutzt
+Used	Genutzt
+Ctrl+Enter keeps it as a new clip and puts it on the clipboard · Esc cancels	Ctrl+Enter behält es als neuen Eintrag und legt es in die Zwischenablage · Esc bricht ab
+Nothing selected	Nichts ausgewählt
+Search history…	Verlauf durchsuchen…
+No clipboard history yet. Copy something with SUPER+C.	Noch kein Verlauf der Zwischenablage. Kopiere etwas mit SUPER+C.

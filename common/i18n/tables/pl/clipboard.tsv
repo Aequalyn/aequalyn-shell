@@ -1,0 +1,149 @@
+Pinned	Przypięte
+Links	Linki
+Images	Obrazy
+Code	Kod
+(hidden)	(ukryte)
+Link	Link
+Email	E-mail
+Number	Liczba
+Image	Obraz
+Title Case	Każde Słowo Wielką Literą
+Trim spaces	Przytnij spacje
+Remove empty lines	Usuń puste wiersze
+Sort lines	Sortuj wiersze
+Remove repeated lines	Usuń powtórzone wiersze
+Format JSON	Sformatuj JSON
+Minify JSON	Zminimalizuj JSON
+URL encode	Zakoduj URL
+URL decode	Odkoduj URL
+Base64 encode	Zakoduj Base64
+Base64 decode	Odkoduj Base64
+Markdown link	Link Markdown
+Quote lines (>)	Cytuj wiersze (>)
+Clips kept	Zachowane wycinki
+Keeping	Przechowywanie
+The most clips kept. The oldest go first; pinned clips don't count and are never dropped.	Najwięcej zachowanych wycinków. Najstarsze znikają pierwsze; przypięte się nie liczą i nigdy nie przepadają.
+Forget clips after	Zapominaj wycinki po
+Clips not copied or used again in this time are forgotten. Pinned clips stay.	Wycinki nieskopiowane i nieużyte ponownie w tym czasie są zapominane. Przypięte zostają.
+Keep pictures	Zachowuj obrazy
+What is kept	Co jest zachowywane
+Screenshots and copied images, kept in Clipscape's own folder.	Zrzuty i skopiowane obrazy, w folderze samego Clipscape.
+Largest picture	Największy obraz
+Pictures bigger than this many megabytes are not kept.	Obrazy większe niż tyle megabajtów nie są zachowywane.
+Longest text	Najdłuższy tekst
+Text longer than this many kilobytes is not kept.	Tekst dłuższy niż tyle kilobajtów nie jest zachowywany.
+Never keep copies from	Nigdy nie zachowuj kopii z
+Privacy	Prywatność
+Apps, by window class and separated by commas, whose copies are never kept. Copies a password manager marks as secret are never kept anyway.	Aplikacje, według klasy okna i oddzielone przecinkami, których kopie nigdy nie są zachowywane. Kopie oznaczone przez menedżer haseł jako tajne i tak nigdy nie są.
+Clips that look like secrets	Wycinki wyglądające na sekrety
+Hide and forget	Ukryj i zapomnij
+Don't keep	Nie zachowuj
+Keep as is	Zachowaj bez zmian
+Passwords, tokens, keys and card numbers. Hide and forget shows them as dots, leaves them out of search and forgets them after a while.	Hasła, tokeny, klucze i numery kart. Ukryj i zapomnij pokazuje je jako kropki, pomija w wyszukiwaniu i po pewnym czasie zapomina.
+Forget secrets after	Zapominaj sekrety po
+Minutes before a hidden secret is forgotten, unless you pin it.	Ile minut do zapomnienia ukrytego sekretu, chyba że go przypniesz.
+Clear a pasted secret after	Wyczyść wklejony sekret po
+Seconds before the clipboard is emptied after you paste a secret from Clipscape, if it still holds it. 0 leaves it.	Ile sekund do opróżnienia schowka po wklejeniu sekretu z Clipscape, jeśli nadal tam jest. 0 zostawia go.
+Pasting	Wklejanie
+Enter and click	Enter i kliknięcie
+Picking	Wybieranie
+Paste it	Wklej
+Copy it	Skopiuj
+Paste it puts the clip in the window you came from. Copy it only puts it on the clipboard. Shift+Enter always does the other.	Wklej wstawia wycinek do okna, z którego przychodzisz. Skopiuj tylko umieszcza go w schowku. Shift+Enter zawsze robi to drugie.
+Paste with	Wklejaj za pomocą
+The keys pressed for you. Shift+Insert works in apps and terminals alike. Type it out types the text, for fields that block pasting.	Klawisze naciskane za ciebie. Shift+Insert działa w aplikacjach i terminalach. Wpisz znak po znaku wpisuje tekst w pola blokujące wklejanie.
+Used clips move up	Użyte wycinki idą w górę
+Order	Kolejność
+A clip you paste or copy from Clipscape goes back to the top of the history.	Wycinek wklejony lub skopiowany z Clipscape wraca na górę historii.
+Pinned clips first	Najpierw przypięte
+Pinned clips sit above the history in All. Off keeps them where they were copied.	Przypięte wycinki są nad historią w widoku Wszystko. Wył. zostawia je tam, gdzie je skopiowano.
+Join marked clips with	Łącz zaznaczone wycinki za pomocą
+Several at once	Kilka naraz
+New line	Nowy wiersz
+Space	Spacja
+Mark clips with Ctrl+Space, then Enter pastes them together, in the order you marked them.	Zaznaczaj wycinki przez Ctrl+Spacja, potem Enter wkleja je razem, w kolejności zaznaczania.
+Picker	Wybór
+Opens	Otwiera się
+In the middle	Na środku
+At the mouse	Przy myszy
+Where Super+Ctrl+V opens the picker.	Gdzie Super+Ctrl+V otwiera wybór.
+Picker width	Szerokość wyboru
+How wide the picker is.	Jak szeroki jest wybór.
+Picker height	Wysokość wyboru
+How tall the picker is.	Jak wysoki jest wybór.
+Darken behind	Przyciemnij tło
+How much the desktop behind the picker is darkened. 0 leaves it.	Jak mocno przyciemniany jest pulpit za wyborem. 0 zostawia go.
+The whole clip beside the list: all of the text, the picture, the color, the files.	Cały wycinek obok listy: cały tekst, obraz, kolor, pliki.
+Rows	Wiersze
+Two lines	Dwa wiersze
+Two lines adds what each clip is, its size, the app and when it was copied.	Dwa wiersze dodaje, czym jest wycinek, jego rozmiar, aplikację i czas skopiowania.
+App names	Nazwy aplikacji
+The app each clip was copied from, on the second line.	Aplikacja, z której skopiowano wycinek, w drugim wierszu.
+Numbers 1 to 9	Cyfry od 1 do 9
+The first nine rows show Alt+1 to Alt+9, which paste that row straight away.	Pierwszych dziewięć wierszy pokazuje Alt+1 do Alt+9, które od razu wklejają dany wiersz.
+Opens on	Otwiera się na
+The last filter	Ostatni filtr
+The filter the picker opens with.	Filtr, z którym otwiera się wybór.
+Follow theme matches your Aequalyn theme live. Window borders takes the accent from your theme's window border. Custom lets you choose the background, text and accent. Monochrome removes every hue.	Zgodnie z motywem na żywo podąża za motywem Aequalyn. Ramki okien bierze akcent z ramki okna motywu. Własne pozwala wybrać tło, tekst i akcent. Monochromatycznie usuwa wszelkie barwy.
+Choose Background, Text or Accent, then pick a swatch or type a hex. Each is used exactly as you pick it.	Wybierz Tło, Tekst lub Akcent, potem próbkę albo wpisz hex. Każdy kolor jest używany dokładnie tak, jak wybrano.
+Always readable keeps your theme's text color, and switches to black or white when the window is too light or too dark for it. My text color uses the Text color from Custom colors.	Zawsze czytelny zachowuje kolor tekstu motywu, a przy zbyt jasnym lub ciemnym oknie przechodzi na czarny lub biały. Mój kolor tekstu używa koloru z własnych kolorów.
+Appearance	Wygląd
+Row style	Styl wierszy
+Outline	Obrys
+Soft fills the rows lightly, outline draws a border only, flat has neither.	Miękki lekko wypełnia wiersze, obrys rysuje tylko krawędź, płaski nie ma nic.
+How much air there is between things.	Ile luzu jest między elementami.
+How wide the bar panel opens.	Jak szeroko otwiera się panel paska.
+How tall the bar panel opens.	Jak wysoko otwiera się panel paska.
+Where the bar button opens Clipscape. You can always pop it out or dock it back from the header.	Gdzie przycisk paska otwiera Clipscape. Zawsze możesz go odłączyć lub zadokować w nagłówku.
+Draw the edge in your window border's colors instead of a plain neutral line. The picker gets it too.	Rysuje krawędź w kolorach ramki okna zamiast neutralnej linii. Wybór też ją dostaje.
+The one color the outline takes when it isn't a gradient.	Jeden kolor obrysu, gdy nie jest gradientem.
+Window tint	Odcień okna
+How much of the accent washes over the background. 0 keeps it plain.	Ile akcentu zabarwia tło. 0 zostawia je czyste.
+Bar button shows	Przycisk paska pokazuje
+Icon and count	Ikona i liczba
+Icon and last clip	Ikona i ostatni wycinek
+What sits on the bar. The last clip is cut short, and a secret is never shown.	Co widać na pasku. Ostatni wycinek jest skracany, a sekret nigdy nie jest pokazywany.
+Open the picker	Otwórz wybór
+Pause or resume	Wstrzymaj lub wznów
+What a middle click on the bar button does.	Co robi środkowe kliknięcie przycisku paska.
+Resume	Wznów
+Clips	Wycinki
+Not used in a pop-out window: your window manager sizes it. Dock it to use this.	Nie działa w odłączonym oknie: rozmiar ustala menedżer okien. Zadokuj je, by z tego korzystać.
+No setting matches that.	Żadne ustawienie nie pasuje.
+Clear clipboard cache	Wyczyść pamięć schowka
+Click again to delete every saved clip, including pinned ones.	Kliknij ponownie, by usunąć wszystkie zapisane wycinki, także przypięte.
+Deletes every saved clip, including pinned ones. The current clipboard is left alone.	Usuwa wszystkie zapisane wycinki, także przypięte. Bieżący schowek pozostaje.
+Confirm clear	Potwierdź czyszczenie
+Type it out	Wpisz znak po znaku
+Unpin	Odepnij
+Pin	Przypnij
+Give it a name	Nadaj nazwę
+Move up	W górę
+Move down	W dół
+Mark	Zaznacz
+Transform ›	Przekształć ›
+Open the link	Otwórz link
+Show the folder	Pokaż folder
+Show secrets	Pokaż sekrety
+Hide secrets	Ukryj sekrety
+Type to search · is:pinned  type:link  app:firefox	Pisz, by szukać · is:pinned  type:link  app:firefox
+Reading the history…	Odczytywanie historii…
+Recording is paused. Click Paused to start again.	Zapisywanie jest wstrzymane. Kliknij Wstrzymano, by wznowić.
+Nothing copied yet. Copy something and it shows up here.	Nic jeszcze nie skopiowano. Skopiuj coś, a pojawi się tutaj.
+A name for this pinned clip (Enter keeps it, Esc cancels)	Nazwa tego przypiętego wycinka (Enter zapisuje, Esc anuluje)
+Clear the history? Pinned clips stay.	Wyczyścić historię? Przypięte wycinki zostaną.
+Cancel (Esc)	Anuluj (Esc)
+Clear (Enter)	Wyczyść (Enter)
+Transform into a new clip	Przekształć w nowy wycinek
+Ctrl+Enter keep the edit · Esc cancel	Ctrl+Enter zachowaj zmianę · Esc anuluj
+Enter copy · Shift+Enter paste	Enter kopiuj · Shift+Enter wklej
+Ctrl+Enter keep · Esc cancel	Ctrl+Enter zachowaj · Esc anuluj
+Picture	Obraz
+File	Plik
+Copied	Skopiowano
+Last used	Ostatnio użyto
+Used	Użyto
+Ctrl+Enter keeps it as a new clip and puts it on the clipboard · Esc cancels	Ctrl+Enter zachowuje jako nowy wycinek i umieszcza w schowku · Esc anuluje
+Nothing selected	Nic nie zaznaczono
+Search history…	Szukaj w historii…
+No clipboard history yet. Copy something with SUPER+C.	Brak jeszcze historii schowka. Skopiuj coś przez SUPER+C.

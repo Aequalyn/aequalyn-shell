@@ -1,0 +1,149 @@
+Pinned	Kiinnitetyt
+Links	Linkit
+Images	Kuvat
+Code	Koodi
+(hidden)	(piilotettu)
+Link	Linkki
+Email	Sähköposti
+Number	Luku
+Image	Kuva
+Title Case	Joka Sana Isolla
+Trim spaces	Siisti välilyönnit
+Remove empty lines	Poista tyhjät rivit
+Sort lines	Lajittele rivit
+Remove repeated lines	Poista toistuvat rivit
+Format JSON	Muotoile JSON
+Minify JSON	Tiivistä JSON
+URL encode	URL-koodaa
+URL decode	Pura URL-koodaus
+Base64 encode	Base64-koodaa
+Base64 decode	Pura Base64
+Markdown link	Markdown-linkki
+Quote lines (>)	Lainaa rivit (>)
+Clips kept	Säilytetyt leikkeet
+Keeping	Säilytys
+The most clips kept. The oldest go first; pinned clips don't count and are never dropped.	Säilytettävien leikkeiden enimmäismäärä. Vanhimmat lähtevät ensin; kiinnitettyjä ei lasketa eikä poisteta.
+Forget clips after	Unohda leikkeet
+Clips not copied or used again in this time are forgotten. Pinned clips stay.	Leikkeet, joita ei kopioida tai käytetä uudelleen tässä ajassa, unohdetaan. Kiinnitetyt jäävät.
+Keep pictures	Säilytä kuvat
+What is kept	Mitä säilytetään
+Screenshots and copied images, kept in Clipscape's own folder.	Kuvakaappaukset ja kopioidut kuvat Clipscapen omassa kansiossa.
+Largest picture	Suurin kuva
+Pictures bigger than this many megabytes are not kept.	Tätä megatavumäärää suurempia kuvia ei säilytetä.
+Longest text	Pisin teksti
+Text longer than this many kilobytes is not kept.	Tätä kilotavumäärää pidempää tekstiä ei säilytetä.
+Never keep copies from	Älä koskaan säilytä kopioita sovelluksista
+Privacy	Yksityisyys
+Apps, by window class and separated by commas, whose copies are never kept. Copies a password manager marks as secret are never kept anyway.	Sovellukset ikkunaluokan mukaan pilkuin erotettuina, joiden kopioita ei säilytetä. Salasanojen hallinnan salaisiksi merkitsemiä ei säilytetä muutenkaan.
+Clips that look like secrets	Salaisuuksilta näyttävät leikkeet
+Hide and forget	Piilota ja unohda
+Don't keep	Älä säilytä
+Keep as is	Säilytä sellaisenaan
+Passwords, tokens, keys and card numbers. Hide and forget shows them as dots, leaves them out of search and forgets them after a while.	Salasanat, tunnisteet, avaimet ja korttinumerot. Piilota ja unohda näyttää ne pisteinä, jättää ne pois hausta ja unohtaa ne hetken päästä.
+Forget secrets after	Unohda salaisuudet
+Minutes before a hidden secret is forgotten, unless you pin it.	Minuutit, joiden jälkeen piilotettu salaisuus unohdetaan, ellet kiinnitä sitä.
+Clear a pasted secret after	Tyhjennä liitetty salaisuus
+Seconds before the clipboard is emptied after you paste a secret from Clipscape, if it still holds it. 0 leaves it.	Sekunnit, joiden jälkeen leikepöytä tyhjennetään, kun olet liittänyt salaisuuden Clipscapesta, jos se on yhä siellä. 0 jättää sen.
+Pasting	Liittäminen
+Enter and click	Enter ja napsautus
+Picking	Valitseminen
+Paste it	Liitä se
+Copy it	Kopioi se
+Paste it puts the clip in the window you came from. Copy it only puts it on the clipboard. Shift+Enter always does the other.	Liitä se vie leikkeen ikkunaan, josta tulit. Kopioi se vie sen vain leikepöydälle. Shift+Enter tekee aina toisin.
+Paste with	Liitä näppäimillä
+The keys pressed for you. Shift+Insert works in apps and terminals alike. Type it out types the text, for fields that block pasting.	Puolestasi painettavat näppäimet. Shift+Insert toimii sovelluksissa ja päätteissä. Kirjoita se näppäilee tekstin kenttiin, jotka estävät liittämisen.
+Used clips move up	Käytetyt leikkeet nousevat
+Order	Järjestys
+A clip you paste or copy from Clipscape goes back to the top of the history.	Clipscapesta liitetty tai kopioitu leike palaa historian kärkeen.
+Pinned clips first	Kiinnitetyt leikkeet ensin
+Pinned clips sit above the history in All. Off keeps them where they were copied.	Kiinnitetyt leikkeet ovat historian yläpuolella Kaikki-näkymässä. Pois jättää ne kopiointikohtaansa.
+Join marked clips with	Yhdistä merkityt leikkeet
+Several at once	Useita kerralla
+New line	Rivinvaihto
+Space	Välilyönti
+Mark clips with Ctrl+Space, then Enter pastes them together, in the order you marked them.	Merkitse leikkeet painamalla Ctrl+välilyönti, sitten Enter liittää ne yhdessä merkitsemisjärjestyksessä.
+Picker	Valitsin
+Opens	Avautuu
+In the middle	Keskelle
+At the mouse	Hiiren kohdalle
+Where Super+Ctrl+V opens the picker.	Missä Super+Ctrl+V avaa valitsimen.
+Picker width	Valitsimen leveys
+How wide the picker is.	Kuinka leveä valitsin on.
+Picker height	Valitsimen korkeus
+How tall the picker is.	Kuinka korkea valitsin on.
+Darken behind	Tummenna tausta
+How much the desktop behind the picker is darkened. 0 leaves it.	Kuinka paljon valitsimen takana oleva työpöytä tummennetaan. 0 jättää sen.
+The whole clip beside the list: all of the text, the picture, the color, the files.	Koko leike luettelon vieressä: koko teksti, kuva, väri, tiedostot.
+Rows	Rivit
+Two lines	Kaksi riviä
+Two lines adds what each clip is, its size, the app and when it was copied.	Kaksi riviä lisää leikkeen tyypin, koon, sovelluksen ja kopiointiajan.
+App names	Sovellusten nimet
+The app each clip was copied from, on the second line.	Sovellus, josta leike kopioitiin, toisella rivillä.
+Numbers 1 to 9	Numerot 1–9
+The first nine rows show Alt+1 to Alt+9, which paste that row straight away.	Yhdeksällä ensimmäisellä rivillä on Alt+1–Alt+9, jotka liittävät rivin heti.
+Opens on	Avautuu näkymään
+The last filter	Viimeisin suodatin
+The filter the picker opens with.	Suodatin, jolla valitsin avautuu.
+Follow theme matches your Aequalyn theme live. Window borders takes the accent from your theme's window border. Custom lets you choose the background, text and accent. Monochrome removes every hue.	Seuraa teemaa mukautuu heti Aequalyn-teemaasi. Ikkunoiden reunat ottaa korostuksen teeman ikkunan reunasta. Oma antaa valita taustan, tekstin ja korostuksen. Yksivärinen poistaa kaikki sävyt.
+Choose Background, Text or Accent, then pick a swatch or type a hex. Each is used exactly as you pick it.	Valitse Tausta, Teksti tai Korostus, sitten värinäyte, tai kirjoita heksakoodi. Kutakin käytetään täsmälleen valittuna.
+Always readable keeps your theme's text color, and switches to black or white when the window is too light or too dark for it. My text color uses the Text color from Custom colors.	Aina luettava säilyttää teeman tekstin värin ja vaihtaa mustaan tai valkoiseen, kun ikkuna on liian vaalea tai tumma. Oma tekstin väri käyttää omien värien tekstin väriä.
+Appearance	Ulkonäkö
+Row style	Rivien tyyli
+Outline	Ääriviiva
+Soft fills the rows lightly, outline draws a border only, flat has neither.	Pehmeä täyttää rivit kevyesti, ääriviiva piirtää vain reunan, litteässä ei ole kumpaakaan.
+How much air there is between things.	Kuinka väljästi asiat ovat.
+How wide the bar panel opens.	Kuinka leveänä palkin paneeli avautuu.
+How tall the bar panel opens.	Kuinka korkeana palkin paneeli avautuu.
+Where the bar button opens Clipscape. You can always pop it out or dock it back from the header.	Missä palkin painike avaa Clipscapen. Voit aina irrottaa tai telakoida sen otsakkeesta.
+Draw the edge in your window border's colors instead of a plain neutral line. The picker gets it too.	Piirtää reunan ikkunan reunan väreillä neutraalin viivan sijaan. Valitsin saa sen myös.
+The one color the outline takes when it isn't a gradient.	Ääriviivan ainoa väri, kun se ei ole liukuväri.
+Window tint	Ikkunan sävytys
+How much of the accent washes over the background. 0 keeps it plain.	Kuinka paljon korostus sävyttää taustaa. 0 pitää sen puhtaana.
+Bar button shows	Palkin painike näyttää
+Icon and count	Kuvake ja määrä
+Icon and last clip	Kuvake ja viimeisin leike
+What sits on the bar. The last clip is cut short, and a secret is never shown.	Mitä palkissa on. Viimeisin leike lyhennetään, eikä salaisuutta koskaan näytetä.
+Open the picker	Avaa valitsin
+Pause or resume	Keskeytä tai jatka
+What a middle click on the bar button does.	Mitä keskipainikkeen napsautus palkin painikkeessa tekee.
+Resume	Jatka
+Clips	Leikkeet
+Not used in a pop-out window: your window manager sizes it. Dock it to use this.	Ei käytössä irrotetussa ikkunassa: ikkunointiohjelma määrää koon. Telakoi se käyttääksesi tätä.
+No setting matches that.	Mikään asetus ei vastaa.
+Clear clipboard cache	Tyhjennä leikepöydän välimuisti
+Click again to delete every saved clip, including pinned ones.	Napsauta uudelleen poistaaksesi kaikki tallennetut leikkeet, myös kiinnitetyt.
+Deletes every saved clip, including pinned ones. The current clipboard is left alone.	Poistaa kaikki tallennetut leikkeet, myös kiinnitetyt. Nykyinen leikepöytä jätetään ennalleen.
+Confirm clear	Vahvista tyhjennys
+Type it out	Kirjoita se
+Unpin	Irrota
+Pin	Kiinnitä
+Give it a name	Anna sille nimi
+Move up	Siirrä ylös
+Move down	Siirrä alas
+Mark	Merkitse
+Transform ›	Muunna ›
+Open the link	Avaa linkki
+Show the folder	Näytä kansio
+Show secrets	Näytä salaisuudet
+Hide secrets	Piilota salaisuudet
+Type to search · is:pinned  type:link  app:firefox	Hae kirjoittamalla · is:pinned  type:link  app:firefox
+Reading the history…	Luetaan historiaa…
+Recording is paused. Click Paused to start again.	Tallennus on keskeytetty. Jatka napsauttamalla Keskeytetty.
+Nothing copied yet. Copy something and it shows up here.	Mitään ei ole vielä kopioitu. Kopioi jotain, niin se näkyy tässä.
+A name for this pinned clip (Enter keeps it, Esc cancels)	Nimi tälle kiinnitetylle leikkeelle (Enter tallentaa, Esc peruuttaa)
+Clear the history? Pinned clips stay.	Tyhjennetäänkö historia? Kiinnitetyt leikkeet jäävät.
+Cancel (Esc)	Peruuta (Esc)
+Clear (Enter)	Tyhjennä (Enter)
+Transform into a new clip	Muunna uudeksi leikkeeksi
+Ctrl+Enter keep the edit · Esc cancel	Ctrl+Enter säilytä muutos · Esc peruuta
+Enter copy · Shift+Enter paste	Enter kopioi · Shift+Enter liitä
+Ctrl+Enter keep · Esc cancel	Ctrl+Enter säilytä · Esc peruuta
+Picture	Kuva
+File	Tiedosto
+Copied	Kopioitu
+Last used	Viimeksi käytetty
+Used	Käytetty
+Ctrl+Enter keeps it as a new clip and puts it on the clipboard · Esc cancels	Ctrl+Enter säilyttää sen uutena leikkeenä ja vie leikepöydälle · Esc peruuttaa
+Nothing selected	Mitään ei ole valittu
+Search history…	Hae historiasta…
+No clipboard history yet. Copy something with SUPER+C.	Ei vielä leikepöydän historiaa. Kopioi jotain painamalla SUPER+C.

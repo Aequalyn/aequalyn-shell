@@ -1,0 +1,149 @@
+Pinned	Fästa
+Links	Länkar
+Images	Bilder
+Code	Kod
+(hidden)	(dold)
+Link	Länk
+Email	E-post
+Number	Tal
+Image	Bild
+Title Case	Stor Bokstav I Varje Ord
+Trim spaces	Rensa mellanslag
+Remove empty lines	Ta bort tomma rader
+Sort lines	Sortera rader
+Remove repeated lines	Ta bort upprepade rader
+Format JSON	Formatera JSON
+Minify JSON	Minifiera JSON
+URL encode	URL-koda
+URL decode	URL-avkoda
+Base64 encode	Base64-koda
+Base64 decode	Base64-avkoda
+Markdown link	Markdown-länk
+Quote lines (>)	Citera rader (>)
+Clips kept	Sparade urklipp
+Keeping	Bevarande
+The most clips kept. The oldest go first; pinned clips don't count and are never dropped.	Flest urklipp som sparas. De äldsta går först; fästa räknas inte och försvinner aldrig.
+Forget clips after	Glöm urklipp efter
+Clips not copied or used again in this time are forgotten. Pinned clips stay.	Urklipp som inte kopieras eller används igen under tiden glöms. Fästa är kvar.
+Keep pictures	Spara bilder
+What is kept	Vad som sparas
+Screenshots and copied images, kept in Clipscape's own folder.	Skärmbilder och kopierade bilder, i Clipscapes egen mapp.
+Largest picture	Största bild
+Pictures bigger than this many megabytes are not kept.	Bilder större än så här många megabyte sparas inte.
+Longest text	Längsta text
+Text longer than this many kilobytes is not kept.	Text längre än så här många kilobyte sparas inte.
+Never keep copies from	Spara aldrig kopior från
+Privacy	Integritet
+Apps, by window class and separated by commas, whose copies are never kept. Copies a password manager marks as secret are never kept anyway.	Appar, efter fönsterklass och åtskilda med komma, vars kopior aldrig sparas. Det en lösenordshanterare märker som hemligt sparas ändå aldrig.
+Clips that look like secrets	Urklipp som ser ut som hemligheter
+Hide and forget	Dölj och glöm
+Don't keep	Spara inte
+Keep as is	Spara som de är
+Passwords, tokens, keys and card numbers. Hide and forget shows them as dots, leaves them out of search and forgets them after a while.	Lösenord, token, nycklar och kortnummer. Dölj och glöm visar dem som prickar, håller dem utanför sökningen och glömmer dem efter en stund.
+Forget secrets after	Glöm hemligheter efter
+Minutes before a hidden secret is forgotten, unless you pin it.	Minuter innan en dold hemlighet glöms, om du inte fäster den.
+Clear a pasted secret after	Rensa en inklistrad hemlighet efter
+Seconds before the clipboard is emptied after you paste a secret from Clipscape, if it still holds it. 0 leaves it.	Sekunder innan urklipp töms efter att du klistrat in en hemlighet från Clipscape, om den är kvar. 0 låter den vara.
+Pasting	Klistra in
+Enter and click	Enter och klick
+Picking	Välja
+Paste it	Klistra in det
+Copy it	Kopiera det
+Paste it puts the clip in the window you came from. Copy it only puts it on the clipboard. Shift+Enter always does the other.	Klistra in det sätter urklippet i fönstret du kom från. Kopiera det lägger det bara i urklipp. Shift+Enter gör alltid det andra.
+Paste with	Klistra in med
+The keys pressed for you. Shift+Insert works in apps and terminals alike. Type it out types the text, for fields that block pasting.	Tangenterna som trycks åt dig. Shift+Insert fungerar i både appar och terminaler. Skriv ut det skriver texten, för fält som blockerar inklistring.
+Used clips move up	Använda urklipp flyttas upp
+Order	Ordning
+A clip you paste or copy from Clipscape goes back to the top of the history.	Ett urklipp du klistrar in eller kopierar från Clipscape går tillbaka överst i historiken.
+Pinned clips first	Fästa urklipp först
+Pinned clips sit above the history in All. Off keeps them where they were copied.	Fästa urklipp ligger ovanför historiken i Alla. Av lämnar dem där de kopierades.
+Join marked clips with	Foga ihop markerade urklipp med
+Several at once	Flera på en gång
+New line	Ny rad
+Space	Mellanslag
+Mark clips with Ctrl+Space, then Enter pastes them together, in the order you marked them.	Markera urklipp med Ctrl+mellanslag, sedan klistrar Enter in dem ihop, i den ordning du markerade dem.
+Picker	Väljare
+Opens	Öppnas
+In the middle	I mitten
+At the mouse	Vid musen
+Where Super+Ctrl+V opens the picker.	Var Super+Ctrl+V öppnar väljaren.
+Picker width	Väljarens bredd
+How wide the picker is.	Hur bred väljaren är.
+Picker height	Väljarens höjd
+How tall the picker is.	Hur hög väljaren är.
+Darken behind	Mörka bakom
+How much the desktop behind the picker is darkened. 0 leaves it.	Hur mycket skrivbordet bakom väljaren mörkas. 0 låter det vara.
+The whole clip beside the list: all of the text, the picture, the color, the files.	Hela urklippet bredvid listan: all text, bilden, färgen, filerna.
+Rows	Rader
+Two lines	Två rader
+Two lines adds what each clip is, its size, the app and when it was copied.	Två rader lägger till vad varje urklipp är, storleken, appen och när det kopierades.
+App names	Appnamn
+The app each clip was copied from, on the second line.	Appen varje urklipp kopierades från, på andra raden.
+Numbers 1 to 9	Siffrorna 1 till 9
+The first nine rows show Alt+1 to Alt+9, which paste that row straight away.	De första nio raderna visar Alt+1 till Alt+9, som klistrar in raden direkt.
+Opens on	Öppnas på
+The last filter	Det senaste filtret
+The filter the picker opens with.	Filtret väljaren öppnas med.
+Follow theme matches your Aequalyn theme live. Window borders takes the accent from your theme's window border. Custom lets you choose the background, text and accent. Monochrome removes every hue.	Följ temat matchar ditt Aequalyn-tema direkt. Fönsterramar tar accenten från temats fönsterram. Egen låter dig välja bakgrund, text och accent. Monokrom tar bort alla kulörer.
+Choose Background, Text or Accent, then pick a swatch or type a hex. Each is used exactly as you pick it.	Välj Bakgrund, Text eller Accent, sedan en färgruta eller skriv en hexkod. Var och en används precis som du väljer den.
+Always readable keeps your theme's text color, and switches to black or white when the window is too light or too dark for it. My text color uses the Text color from Custom colors.	Alltid läsbar behåller temats textfärg och byter till svart eller vitt när fönstret är för ljust eller mörkt. Min textfärg använder textfärgen från dina egna färger.
+Appearance	Utseende
+Row style	Radstil
+Outline	Kontur
+Soft fills the rows lightly, outline draws a border only, flat has neither.	Mjuk fyller raderna lätt, kontur ritar bara en kant, platt har inget av det.
+How much air there is between things.	Hur mycket luft det är mellan sakerna.
+How wide the bar panel opens.	Hur bred radpanelen öppnas.
+How tall the bar panel opens.	Hur hög radpanelen öppnas.
+Where the bar button opens Clipscape. You can always pop it out or dock it back from the header.	Var radknappen öppnar Clipscape. Du kan alltid lossa eller docka det från huvudet.
+Draw the edge in your window border's colors instead of a plain neutral line. The picker gets it too.	Rita kanten i fönsterramens färger i stället för en enkel neutral linje. Väljaren får den också.
+The one color the outline takes when it isn't a gradient.	Den enda färg konturen får när den inte är en toning.
+Window tint	Fönstrets ton
+How much of the accent washes over the background. 0 keeps it plain.	Hur mycket av accenten som tonar bakgrunden. 0 håller den ren.
+Bar button shows	Radknappen visar
+Icon and count	Ikon och antal
+Icon and last clip	Ikon och senaste urklipp
+What sits on the bar. The last clip is cut short, and a secret is never shown.	Vad som står i raden. Det senaste urklippet kortas, och en hemlighet visas aldrig.
+Open the picker	Öppna väljaren
+Pause or resume	Pausa eller återuppta
+What a middle click on the bar button does.	Vad ett mittenklick på radknappen gör.
+Resume	Återuppta
+Clips	Urklipp
+Not used in a pop-out window: your window manager sizes it. Dock it to use this.	Används inte i ett lossat fönster: fönsterhanteraren styr storleken. Docka det för att använda detta.
+No setting matches that.	Ingen inställning matchar.
+Clear clipboard cache	Rensa urklippscachen
+Click again to delete every saved clip, including pinned ones.	Klicka igen för att radera alla sparade urklipp, även fästa.
+Deletes every saved clip, including pinned ones. The current clipboard is left alone.	Raderar alla sparade urklipp, även fästa. Det aktuella urklippet lämnas i fred.
+Confirm clear	Bekräfta rensning
+Type it out	Skriv ut det
+Unpin	Lossa
+Pin	Fäst
+Give it a name	Ge det ett namn
+Move up	Flytta upp
+Move down	Flytta ner
+Mark	Markera
+Transform ›	Omvandla ›
+Open the link	Öppna länken
+Show the folder	Visa mappen
+Show secrets	Visa hemligheter
+Hide secrets	Dölj hemligheter
+Type to search · is:pinned  type:link  app:firefox	Skriv för att söka · is:pinned  type:link  app:firefox
+Reading the history…	Läser historiken…
+Recording is paused. Click Paused to start again.	Inspelningen är pausad. Klicka på Pausad för att börja igen.
+Nothing copied yet. Copy something and it shows up here.	Inget kopierat än. Kopiera något så visas det här.
+A name for this pinned clip (Enter keeps it, Esc cancels)	Ett namn på det fästa urklippet (Enter sparar, Esc avbryter)
+Clear the history? Pinned clips stay.	Rensa historiken? Fästa urklipp är kvar.
+Cancel (Esc)	Avbryt (Esc)
+Clear (Enter)	Rensa (Enter)
+Transform into a new clip	Omvandla till ett nytt urklipp
+Ctrl+Enter keep the edit · Esc cancel	Ctrl+Enter spara ändringen · Esc avbryt
+Enter copy · Shift+Enter paste	Enter kopiera · Shift+Enter klistra in
+Ctrl+Enter keep · Esc cancel	Ctrl+Enter spara · Esc avbryt
+Picture	Bild
+File	Fil
+Copied	Kopierat
+Last used	Senast använt
+Used	Använt
+Ctrl+Enter keeps it as a new clip and puts it on the clipboard · Esc cancels	Ctrl+Enter sparar det som ett nytt urklipp och lägger det i urklipp · Esc avbryter
+Nothing selected	Inget valt
+Search history…	Sök i historiken…
+No clipboard history yet. Copy something with SUPER+C.	Ingen urklippshistorik än. Kopiera något med SUPER+C.

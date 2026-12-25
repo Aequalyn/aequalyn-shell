@@ -1,0 +1,191 @@
+Backspace	Askelpalautin
+Insert	Insert
+Page up	Page Up
+Page down	Page Down
+Scroll lock	Scroll Lock
+Caps lock	Caps Lock
+Num lock	Num Lock
+Apps and the shell	Sovellukset ja käyttöliittymä
+The built-in pack	Sisäänrakennettu paketti
+Media and brightness	Media ja kirkkaus
+The mouse	Hiiri
+Other keys	Muut näppäimet
+Each of these works only while its plugin is on: control center › Plugins.	Kukin näistä toimii vain, kun sen liitännäinen on käytössä: ohjauskeskus › Liitännäiset.
+Keys on a laptop or a media keyboard. To change one, press the key itself.	Kannettavan tai medianäppäimistön näppäimiä. Muuta painamalla itse näppäintä.
+Held with Super. A key on the keyboard cannot take their place.	Super pohjassa. Näppäimistön näppäin ei voi korvata niitä.
+Open your files	Avaa tiedostosi
+Aequalyn file manager	Aequalynin tiedostonhallinta
+Open the browser	Avaa selain
+This control center	Tämä ohjauskeskus
+Next window arrangement	Seuraava ikkuna-asettelu
+Previous window arrangement	Edellinen ikkuna-asettelu
+All the arrangements	Kaikki asettelut
+Swap with the previous window	Vaihda edellisen ikkunan kanssa
+Swap with the next window	Vaihda seuraavan ikkunan kanssa
+Wallpaper settings	Taustakuvan asetukset
+The screen map	Näyttökartta
+Refresh the screen layout	Päivitä näyttöjen järjestys
+Keep the screen awake	Pidä näyttö hereillä
+Remove chooser	Poistovalitsin
+Dismiss notifications	Hylkää ilmoitukset
+Quick looks: the bar	Pikaulkoasut: palkki
+Quick looks: the docks	Pikaulkoasut: telakat
+Quick looks: the lock screen	Pikaulkoasut: lukitusnäyttö
+Quick looks: the login screen	Pikaulkoasut: kirjautumisnäyttö
+Quick looks: the cursor	Pikaulkoasut: osoitin
+Quick looks: Showcase's widgets	Pikaulkoasut: Showcasen pienoisohjelmat
+Quick looks: one look everywhere	Pikaulkoasut: sama kaikkialla
+Copy text from the screen	Kopioi teksti näytöltä
+Close the window	Sulje ikkuna
+Float the window	Kelluta ikkuna
+Pseudo-tile	Pseudoasettelu
+Full screen	Koko näyttö
+Turn the split	Käännä jako
+Scratchpad workspace	Aputyötila
+Move the window to the scratchpad	Siirrä ikkuna aputyötilaan
+Screenshot a part, saved and copied	Kuvakaappaus osasta, tallennettu ja kopioitu
+Screenshot everything, saved and copied	Kuvakaappaus kaikesta, tallennettu ja kopioitu
+Screenshot a part, saved only	Kuvakaappaus osasta, vain tallennettu
+Screenshot a part, without a Print key	Kuvakaappaus osasta ilman Print-näppäintä
+Screenshot everything, without a Print key	Kuvakaappaus kaikesta ilman Print-näppäintä
+Record the screen: start or stop	Tallenna näyttöä: aloita tai lopeta
+The screenshot key on some keyboards	Joidenkin näppäimistöjen kuvakaappausnäppäin
+Volume up	Lisää äänenvoimakkuutta
+Volume down	Vähennä äänenvoimakkuutta
+Mute the microphone	Mykistä mikrofoni
+Brighter	Kirkkaammaksi
+Previous track	Edellinen kappale
+Next workspace	Seuraava työtila
+Previous workspace	Edellinen työtila
+Move a window	Siirrä ikkunaa
+Resize a window	Muuta ikkunan kokoa
+Pseudo-tile the window	Aseta ikkuna pseudoasetteluun
+Move the window	Siirrä ikkuna
+The scratchpad workspace	Aputyötila
+Run a command	Suorita komento
+A key binding	Näppäinsidos
+Select all, in any app	Valitse kaikki missä tahansa sovelluksessa
+Copy, in any app	Kopioi missä tahansa sovelluksessa
+Paste, in any app	Liitä missä tahansa sovelluksessa
+Cut, in any app	Leikkaa missä tahansa sovelluksessa
+Clipboard history (Clipscape)	Leikepöydän historia (Clipscape)
+Focus the window that way: one of the layouts' keys	Kohdista ikkunaan siinä suunnassa: asettelujen näppäin
+Swap two windows: one of the layouts' keys	Vaihda kahden ikkunan paikkaa: asettelujen näppäin
+Make the focused window the main one: one of the layouts' keys	Tee kohdistetusta ikkunasta pääikkuna: asettelujen näppäin
+The main window smaller: one of the layouts' keys	Pienempi pääikkuna: asettelujen näppäin
+The main window larger: one of the layouts' keys	Suurempi pääikkuna: asettelujen näppäin
+Pick an arrangement: one of the layouts' keys	Valitse asettelu: asettelujen näppäin
+The window switcher	Ikkunanvaihtaja
+The window switcher, backwards	Ikkunanvaihtaja taaksepäin
+The window switcher, when it is set to Super	Ikkunanvaihtaja, kun näppäimeksi on asetettu Super
+The window switcher backwards, when it is set to Super	Ikkunanvaihtaja taaksepäin, kun näppäimeksi on asetettu Super
+The switcher's settings	Vaihtajan asetukset
+This page	Tämä sivu
+Aequalyn no longer ships it	Ei enää kuulu Aequalyniin
+The mark breathing in a soft light	Tunnus hengittää pehmeässä valossa
+The mark drawn stroke by stroke and taken back	Tunnus piirtyy veto vedolta ja perutaan
+Small marks circling a large one	Pienet tunnukset kiertävät suurta
+A twinkling sky over the name	Tuikkiva taivas nimen yllä
+Bands of light drifting above the name	Valonauhat ajelehtivat nimen yllä
+The mark riding waves of dots	Tunnus ratsastaa pisteaalloilla
+The name's letters falling like rain	Nimen kirjaimet satavat alas
+Every colour turning behind a white mark	Kaikki värit pyörivät valkoisen tunnuksen takana
+A wave of light through a field of squares	Valoaalto neliökentän läpi
+Rings spreading out from the mark	Renkaat leviävät tunnuksesta
+A turning rosette of marks	Pyörivä tunnusten ruusuke
+The mark gliding from wall to wall	Tunnus liukuu seinästä seinään
+The name typed and taken back	Nimi kirjoitetaan ja pyyhitään
+The mark as a humming neon sign	Tunnus surisevana neonkylttinä
+Dust drifting through a beam of light	Pöly leijuu valokeilassa
+A sunflower spiral turning around the mark	Auringonkukkaspiraali kiertää tunnusta
+The a's ring passing before a light	a-kirjaimen rengas kulkee valon editse
+Tiles turning colour in waves	Laatat vaihtavat väriä aaltoina
+Slanted stripes sliding behind the mark	Vinot raidat liukuvat tunnuksen takana
+A trail of light tracing a closed figure	Valojuova piirtää suljetun kuvion
+Pendulums drifting apart and meeting again	Heilurit ajautuvat erilleen ja kohtaavat taas
+Petals opening around the mark	Terälehdet avautuvat tunnuksen ympärillä
+Marks of every size rising past each other	Kaikenkokoiset tunnukset nousevat toistensa ohi
+A whole day over the name on the horizon	Kokonainen päivä nimen yllä horisontissa
+Bands of light adding up where they cross	Valonauhat summautuvat risteyskohdissaan
+A wave running through the name	Aalto kulkee nimen läpi
+A ring of light turning around the mark	Valorengas kiertää tunnusta
+Rings rushing out of the dark	Renkaat syöksyvät pimeydestä
+Soft blobs melting into each other	Pehmeät möykyt sulavat toisiinsa
+The time, with a ring of seconds	Kellonaika ja sekuntien rengas
+Plugin runs as root	Liitännäinen toimii rootina
+Plugin asks for root	Liitännäinen pyytää root-oikeuksia
+You allowed this action before. Only the password is asked for again.	Olet sallinut toiminnon aiemmin. Vain salasana kysytään uudelleen.
+Deny	Estä
+Always allow this	Salli tämä aina
+Allow once	Salli kerran
+Plugin turned off	Liitännäinen poistettu käytöstä
+Erase	Pyyhi
+Screen text needs tesseract	Teksti näytöltä vaatii tesseractin
+Install it with: sudo pacman -S tesseract tesseract-data-eng	Asenna komennolla: sudo pacman -S tesseract tesseract-data-eng
+No text found there.	Tekstiä ei löytynyt.
+Text copied	Teksti kopioitu
+A second press of Maximize restores the tiled width.	Toinen Suurenna-painallus palauttaa asettelun leveyden.
+Workspace 0 is the first one.	Työtila 0 on ensimmäinen.
+Keys held by the compositor or a plugin are shown as written in the KDL.	Koostimen tai liitännäisen näppäimet näytetään kuten KDL-tiedostossa.
+Microphone mute	Mikrofonin mykistys
+Install apps	Asenna sovelluksia
+Remove apps	Poista sovelluksia
+Emoji picker	Emojivalitsin
+Idle inhibitor	Hereilläpito
+Quick looks	Pikaulkoasut
+Snap layouts	Kohdistusasettelut
+Colour picker	Värivalitsin
+Font sizes	Fonttikoot
+Aequalyn helper	Aequalynin apuri
+Start / stop recording	Aloita / lopeta tallennus
+Restart the shell	Käynnistä käyttöliittymä uudelleen
+Screenshot window	Kuvakaappaus ikkunasta
+Maximize / restore	Suurenna / palauta
+Maximize to edges	Suurenna reunoihin asti
+Fullscreen	Koko näyttö
+Close window	Sulje ikkuna
+Float / tile window	Kelluva / aseteltu ikkuna
+The keybind helper refused the change.	Näppäinapuri hylkäsi muutoksen.
+These come from rc.xml; Super is the Windows key.	Nämä tulevat rc.xml-tiedostosta; Super on Windows-näppäin.
+Window actions come from labwc's built-in commands.	Ikkunatoiminnot tulevat labwc:n sisäisistä komennoista.
+Keys held by the compositor or a plugin are shown as written in rc.xml.	Koostimen tai liitännäisen näppäimet näytetään kuten rc.xml-tiedostossa.
+Go to workspace 1	Siirry työtilaan 1
+Move the window to workspace 1	Siirrä ikkuna työtilaan 1
+Move window to workspace 1	Siirrä ikkuna työtilaan 1
+Move to workspace 1	Siirrä työtilaan 1
+Go to workspace 2	Siirry työtilaan 2
+Move the window to workspace 2	Siirrä ikkuna työtilaan 2
+Move window to workspace 2	Siirrä ikkuna työtilaan 2
+Move to workspace 2	Siirrä työtilaan 2
+Go to workspace 3	Siirry työtilaan 3
+Move the window to workspace 3	Siirrä ikkuna työtilaan 3
+Move window to workspace 3	Siirrä ikkuna työtilaan 3
+Move to workspace 3	Siirrä työtilaan 3
+Go to workspace 4	Siirry työtilaan 4
+Move the window to workspace 4	Siirrä ikkuna työtilaan 4
+Move window to workspace 4	Siirrä ikkuna työtilaan 4
+Move to workspace 4	Siirrä työtilaan 4
+Go to workspace 5	Siirry työtilaan 5
+Move the window to workspace 5	Siirrä ikkuna työtilaan 5
+Move window to workspace 5	Siirrä ikkuna työtilaan 5
+Move to workspace 5	Siirrä työtilaan 5
+Go to workspace 6	Siirry työtilaan 6
+Move the window to workspace 6	Siirrä ikkuna työtilaan 6
+Move window to workspace 6	Siirrä ikkuna työtilaan 6
+Move to workspace 6	Siirrä työtilaan 6
+Go to workspace 7	Siirry työtilaan 7
+Move the window to workspace 7	Siirrä ikkuna työtilaan 7
+Move window to workspace 7	Siirrä ikkuna työtilaan 7
+Move to workspace 7	Siirrä työtilaan 7
+Go to workspace 8	Siirry työtilaan 8
+Move the window to workspace 8	Siirrä ikkuna työtilaan 8
+Move window to workspace 8	Siirrä ikkuna työtilaan 8
+Move to workspace 8	Siirrä työtilaan 8
+Go to workspace 9	Siirry työtilaan 9
+Move the window to workspace 9	Siirrä ikkuna työtilaan 9
+Move window to workspace 9	Siirrä ikkuna työtilaan 9
+Move to workspace 9	Siirrä työtilaan 9
+Go to workspace 10	Siirry työtilaan 10
+Move the window to workspace 10	Siirrä ikkuna työtilaan 10
+Move window to workspace 10	Siirrä ikkuna työtilaan 10
+Move to workspace 10	Siirrä työtilaan 10

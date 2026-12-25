@@ -1,0 +1,509 @@
+Local file	Lokal fil
+Missing dependency: pw-record (pipewire-audio) or cava for the chosen engine	Saknas: pw-record (pipewire-audio) eller cava för den valda motorn
+Play	Spela
+Normal	Normal
+Upside down	Upp och ner
+Mirrored	Spegelvänd
+Turned	Vriden
+Player	Spelare
+Pause the old player	Pausa den gamla spelaren
+When another player starts playing, pause the one that was playing before.	När en annan spelare börjar spela pausas den som spelade innan.
+At login	Vid inloggning
+Follow at login	Följ vid inloggning
+The last one picked	Den senast valda
+Keep following the player you picked last time, or start on Auto.	Fortsätt följa spelaren du valde senast, eller börja på Auto.
+Start playing at login	Börja spela vid inloggning
+Asks the followed player to play once the shell is up. Only works for players that are already open.	Ber den följda spelaren att spela när skalet är igång. Fungerar bara med spelare som redan är öppna.
+Visual	Visualisering
+Style	Stil
+How the music is drawn. Scroll the wheel over the widget to flip through them.	Hur musiken ritas. Rulla med hjulet över widgeten för att bläddra.
+Placement	Placering
+Both	Båda
+Which side of the text it sits on. Both mirrors it.	Vilken sida om texten den sitter på. Båda speglar den.
+Width	Bredd
+How wide it is. Round styles always stay square.	Hur bred den är. Runda stilar förblir alltid kvadratiska.
+Left one	Vänster
+Upside down hangs it from the top, mirrored runs it right to left, turned does both. Also used on a side bar.	Upp och ner hänger den från toppen, spegelvänd går den från höger till vänster, vriden gör båda. Gäller även en rad på sidan.
+Right one	Höger
+Auto mirrors it when both sides show, so the two face each other.	Auto speglar den när båda sidorna visas, så att de möter varandra.
+Bar count	Antal staplar
+Fewer looks chunky, more looks fine. Used by bar-like styles.	Färre ser grovt ut, fler ser fint ut. Används av stapelliknande stilar.
+Response	Respons
+Sensitivity	Känslighet
+How tall it gets. 1 is normal, 2 is twice as tall.	Hur hög den blir. 1 är normalt, 2 är dubbelt så högt.
+Smoothing	Utjämning
+Higher means bars fall more gently.	Högre gör att staplarna faller mjukare.
+Frame rate	Bildfrekvens
+Smoother motion, but uses more CPU.	Mjukare rörelse, men drar mer processorkraft.
+Engine	Motor
+Auto uses cava when installed, otherwise the built-in analyzer.	Auto använder cava om det är installerat, annars den inbyggda analysatorn.
+Color	Färg
+Theme follows your bar.	Tema följer din rad.
+Custom color	Egen färg
+Pick one, or type a hex like #7aa2f7.	Välj en, eller skriv en hexkod som #7aa2f7.
+Second color	Andra färgen
+Where the gradient ends, on the right.	Där toningen slutar, till höger.
+What	Vad
+Show track text	Visa låttext
+Artist and title next to the visualizer.	Artist och titel bredvid visualiseringen.
+Format	Format
+Artist – Title	Artist – Titel
+Title – Artist	Titel – Artist
+Title	Titel
+Artist	Artist
+What to show, and in which order.	Vad som visas, och i vilken ordning.
+Separator	Avskiljare
+Goes between artist and title.	Står mellan artist och titel.
+Size and motion	Storlek och rörelse
+Shrink to short titles	Krymp till korta titlar
+Short titles sit right next to the buttons. Off keeps a fixed width.	Korta titlar hamnar precis intill knapparna. Av behåller en fast bredd.
+Max text width	Största textbredd
+Longer titles scroll instead of growing the widget.	Längre titlar rullar i stället för att göra widgeten bredare.
+Scroll	Rulla
+Bounce	Studsa
+How long titles move. Off cuts them short instead.	Hur långa titlar rör sig. Av kortar dem i stället.
+Scroll speed	Rullhastighet
+Higher is faster.	Högre är snabbare.
+Pause before scroll	Paus före rullning
+Seconds the text waits so you can read the start.	Sekunder texten väntar så att du hinner läsa början.
+Alignment	Justering
+Center	Mitten
+For text short enough to fit without scrolling.	För text som får plats utan att rulla.
+Cover	Omslag
+On the bar	I raden
+Show the song's cover on the bar. Center puts it right before the text.	Visa låtens omslag i raden. Mitten sätter det precis före texten.
+Cover size	Omslagets storlek
+How big the cover is on the bar.	Hur stort omslaget är i raden.
+Circle	Cirkel
+On the bar and in this panel.	I raden och i den här panelen.
+Spin like a record	Snurra som en skiva
+To the left	Åt vänster
+To the right	Åt höger
+A round cover turns while the music plays and stops when it pauses.	Ett runt omslag snurrar medan musiken spelar och stannar vid paus.
+Seconds per turn	Sekunder per varv
+Lower spins faster.	Lägre snurrar snabbare.
+In this panel	I den här panelen
+Cover in this panel	Omslag i den här panelen
+Show the current cover in the header above.	Visa det aktuella omslaget i huvudet ovan.
+Plate	Platta
+A plate behind the widget	En platta bakom widgeten
+A shape of its own behind the visualizer, the text and the buttons. Everything on this tab, Surface and Edge is about it.	En egen form bakom visualiseringen, texten och knapparna. Allt på den här fliken, Yta och Kant handlar om den.
+A shade off the bar	En nyans från raden
+Accent	Accent
+What the plate is made of.	Vad plattan är gjord av.
+Custom plate color	Egen färg på plattan
+Pick one, or type a hex.	Välj en, eller skriv en hexkod.
+Lower lets the bar show through.	Lägre låter raden synas igenom.
+How much of the bar's height it takes, in percent.	Hur mycket av radens höjd den tar, i procent.
+Room at the ends	Plats i ändarna
+Space between the ends of the plate and what is on it.	Avstånd mellan plattans ändar och det som ligger på den.
+Ends	Ändar
+How the plate ends, left and right.	Hur plattan slutar, till vänster och höger.
+Pointing	Riktning
+Both ways	Åt båda hållen
+Which way ends that point, point.	Åt vilket håll spetsiga ändar pekar.
+Square corners	Raka hörn
+Toward the edge	Mot kanten
+Toward the windows	Mot fönstren
+Square off the corners on one side, so the plate sits flush.	Gör hörnen raka på ena sidan så att plattan sluter tätt.
+Roundness	Rundning
+How round the corners are.	Hur runda hörnen är.
+Surface	Yta
+Made of	Material
+Fill	Fyllning
+Glass adds a bright line along the top.	Glas lägger en ljus linje längs toppen.
+Gradient into	Toning till
+Lighter	Ljusare
+Darker	Mörkare
+Window border	Fönsterram
+Window border runs from its first color to its last.	Fönsterram går från sin första färg till sin sista.
+Gradient across	Toning på tvären
+From the top down instead of left to right.	Uppifrån och ner i stället för vänster till höger.
+Texture	Textur
+Stripes	Ränder
+Dots	Prickar
+A faint texture on top.	En svag textur ovanpå.
+Depth	Djup
+Flat	Platt
+Raised	Upphöjd
+Sunken	Nedsänkt
+Light and shade along its edges.	Ljus och skugga längs kanterna.
+Shadow	Skugga
+Soft	Mjuk
+The bar is thin, so a shadow mostly shows at the ends.	Raden är smal, så en skugga syns mest i ändarna.
+Shadow color	Skuggans färg
+Dark	Mörk
+Accent glow	Accentglöd
+Accent turns the shadow into a glow.	Accenten gör skuggan till ett sken.
+Edge	Kant
+Lines	Linjer
+The plate's edge.	Plattans kant.
+Line color	Linjefärg
+Subtle	Diskret
+Window border draws the line in your active window border's own gradient, at its angle.	Fönsterram ritar linjen i det aktiva fönstrets egen toning, i dess vinkel.
+Line width	Linjebredd
+In pixels.	I pixlar.
+Rail side	Skenans sida
+Where a rail sits.	Var en skena sitter.
+Gradient lines	Linjer med toning
+Lines fade into a lighter shade along the plate.	Linjerna tonar mot en ljusare nyans längs plattan.
+Ornaments	Ornament
+Decoration on top of the plate.	Dekoration ovanpå plattan.
+Effects	Effekter
+Visualizer	Visualisering
+Glow	Sken
+A halo around the visualizer, in its own colors.	En gloria runt visualiseringen, i dess egna färger.
+While nothing plays	När inget spelas
+Breathe	Andas
+A thin line	En tunn linje
+Breathe moves it gently, so the widget never looks switched off.	Andas rör den försiktigt, så att widgeten aldrig ser avstängd ut.
+On the beat	I takten
+Moves with the bass	Rör sig med basen
+The cover swells a little and the plate brightens on every beat.	Omslaget sväller lite och plattan ljusnar vid varje slag.
+Song changes	Låtbyte
+New song	Ny låt
+Just change	Bara byt
+Fade in	Tona in
+Slide in	Glid in
+How the title arrives when the song changes.	Hur titeln kommer in när låten byts.
+Progress	Förlopp
+Progress line	Förloppslinje
+On hover	Vid hovring
+Always	Alltid
+A thin line under the title showing how far the song is. Click it to jump, when the player allows it.	En tunn linje under titeln visar hur långt låten har kommit. Klicka för att hoppa, om spelaren tillåter det.
+Behavior	Beteende
+Playback buttons	Uppspelningsknappar
+Previous, play/pause and next.	Föregående, spela/pausa och nästa.
+The button that goes back a song.	Knappen som går tillbaka en låt.
+Play / Pause	Spela / Pausa
+The button that plays and pauses. On a side bar it is the only button.	Knappen som spelar och pausar. I en rad på sidan är den ensam.
+The button that skips to the next song.	Knappen som hoppar till nästa låt.
+Buttons side	Knapparnas sida
+Which end of the widget holds them.	I vilken ände av widgeten de sitter.
+Settings button	Inställningsknapp
+The gear at the end of the widget. Without it, a right click on the widget still opens these settings.	Kugghjulet i slutet av widgeten. Utan det öppnar ett högerklick på widgeten fortfarande de här inställningarna.
+Mouse	Mus
+Next track	Nästa låt
+On the visualizer or text. Middle click always skips.	På visualiseringen eller texten. Mittenklick hoppar alltid.
+Scroll wheel	Mushjul
+Skip tracks	Hoppa mellan låtar
+Volume changes the player's own volume, when it has one. Style changes are saved as you scroll.	Volym ändrar spelarens egen volym, när den har en. Stilbyten sparas medan du rullar.
+Showing	Visning
+Hide the widget	Dölj widgeten
+Never	Aldrig
+When nothing plays	När inget spelas
+When paused too	Även vid paus
+When nothing plays: off the bar while no player has a song, and a paused song keeps it there. When paused too: only on the bar while music plays.	När inget spelas: borta från raden så länge ingen spelare har en låt; en pausad låt håller den kvar. Även vid paus: bara i raden medan musik spelas.
+Look at login	Utseende vid inloggning
+As I left it	Som jag lämnade det
+Start every session with one of your saved looks, whatever was changed the day before.	Starta varje session med ett av dina sparade utseenden, vad som än ändrades dagen innan.
+Window	Fönster
+Panel colors	Panelens färger
+Follow theme	Följ temat
+Window borders	Fönsterramar
+Monochrome	Monokrom
+The colors of this window. Follow theme matches your theme, Window borders takes the accent from your theme's window border, Custom uses the three colors below, Monochrome removes every hue.	Fönstrets färger. Följ temat matchar ditt tema, Fönsterramar tar accenten från temats fönsterram, Egen använder de tre färgerna nedan, Monokrom tar bort alla kulörer.
+Background	Bakgrund
+Used exactly as you pick it.	Används precis som du väljer den.
+Tabs, switches, sliders and what is selected.	Flikar, reglage, skjutreglage och det som är valt.
+Text color	Textfärg
+Always readable	Alltid läsbar
+Always readable keeps your theme's text color, and switches to black or white when the window is too light or too dark for it.	Alltid läsbar behåller temats textfärg och byter till svart eller vitt när fönstret är för ljust eller mörkt för den.
+Window outline	Fönstrets kontur
+Draw the edge in your window border's colors instead of a plain neutral line.	Rita kanten i fönsterramens färger i stället för en enkel neutral linje.
+Outline gradient	Konturens toning
+Use the window border's whole gradient, at its angle, when it has more than one color.	Använd fönsterramens hela toning, i dess vinkel, när den har mer än en färg.
+Window opacity	Fönstrets opacitet
+Window width	Fönstrets bredd
+How wide the settings open.	Hur breda inställningarna öppnas.
+Window height	Fönstrets höjd
+How tall the settings open. Docked, they also stop where the screen does.	Hur höga inställningarna öppnas. Dockade slutar de också där skärmen gör det.
+Open as	Öppna som
+Bar panel	Radpanel
+Own window	Eget fönster
+Where the settings open. Pop out and Dock in the header switch until the next restart.	Var inställningarna öppnas. Lossa och Docka i huvudet växlar till nästa omstart.
+City	Stad
+Waterfall	Vattenfall
+Fountain	Fontän
+Minimal	Minimal
+Green, teal and violet curtains drifting slowly across, brighter where it is loud.	Gröna, blågröna och violetta draperier som driver sakta, ljusare där det är högt.
+The colors of your theme's active window border, as the same gradient.	Färgerna i temats aktiva fönsterram, som samma toning.
+Chromatic	Kromatisk
+A hue per pitch, lows red to highs violet, each as bright and rich as it is loud.	En kulör per tonhöjd, röda låga till violetta höga, var och en så klar och mättad som den är hög.
+Colors taken from the song's cover, so every song paints it differently.	Färger från låtens omslag, så varje låt målar det på sitt sätt.
+One color of your choice.	En färg du själv väljer.
+Duotone	Tvåton
+Two colors: quiet parts in your text color, loud parts in the theme's accent.	Två färger: tysta delar i textfärgen, starka i temats accent.
+Fade	Toning ut
+The bar's text color, faint on the left and solid on the right.	Radens textfärg, svag till vänster och hel till höger.
+Fire	Eld
+Embers when quiet, deep red through orange to white-hot yellow when loud.	Glöd när det är tyst, djuprött genom orange till vitglödande gult när det är högt.
+From your first custom color on the left to the second on the right.	Från din första egna färg till vänster till den andra till höger.
+Heat	Värme
+Cool blue when quiet, through yellow, to red when loud.	Kallt blått när det är tyst, genom gult, till rött när det är högt.
+Ocean	Hav
+Deep blue when quiet, through teal, to sea foam when loud, like a wave breaking.	Djupblått när det är tyst, genom blågrönt till havsskum när det är högt, som en våg som bryter.
+Palette	Palett
+Your theme's own colors, one after the other across the visual.	Temats egna färger, en efter en över visualiseringen.
+Your theme's accent, flaring brighter on every beat.	Temats accent, som flammar upp vid varje slag.
+Rainbow	Regnbåge
+Red through to violet, across the visual.	Från rött till violett, över visualiseringen.
+Sunset	Solnedgång
+Gold through coral and rose to violet, the loud parts glowing brighter.	Guld genom korall och rosa till violett, de starka delarna glöder klarare.
+Hot pink and electric cyan in turns across, the loud parts lit up to a glow.	Knallrosa och elektrisk cyan om vartannat, de starka delarna tända till ett sken.
+The bar's own text color.	Radens egen textfärg.
+Rounded	Rundad
+Rounded ends follow the Roundness setting.	Rundade ändar följer inställningen Rundning.
+Capsule	Kapsel
+Capsule is fully round at both ends.	Kapsel är helt rund i båda ändar.
+Square is a plain rectangle.	Fyrkantig är en enkel rektangel.
+Cut corners	Kapade hörn
+Cut corners clips the corners at an angle.	Kapade hörn skär av hörnen snett.
+Slanted	Lutande
+Slanted leans its ends, like a parallelogram.	Lutande lutar ändarna som ett parallellogram.
+Arrows	Pilar
+Arrows point one way, or both.	Pilar pekar åt ett håll, eller båda.
+Ribbon	Band
+Ribbon has a notch cut into each end.	Band har ett hack i varje ände.
+Scooped	Urgröpt
+Scooped hollows out each end.	Urgröpt gör en grop i varje ände.
+Leaf	Blad
+Leaf rounds two opposite corners and keeps the others sharp.	Blad rundar två motsatta hörn och lämnar de andra skarpa.
+Stepped	Trappad
+Stepped steps in halfway across.	Trappad kliver in halvvägs.
+Tab	Flik
+Tab rounds the end it points to and keeps the other square.	Flik rundar änden den pekar mot och håller den andra rak.
+Drop	Droppe
+Drop points one way and is round at the back.	Droppe pekar åt ett håll och är rund baktill.
+Sail	Segel
+Sail sweeps one corner across the whole thickness.	Segel sveper ett hörn över hela tjockleken.
+Bullet	Kula
+Bullet has a curved point in front and a round back.	Kula har en böjd spets fram och en rund baksida.
+Folded corner	Vikt hörn
+Folded corner turns a corner over, like a page.	Vikt hörn viker ett hörn, som en sida.
+Zigzag cuts each end in a zigzag.	Sicksack skär varje ände i sicksack.
+Scalloped	Uddig
+Scalloped has two round bites in each end.	Uddig har två runda tuggor i varje ände.
+Bulging	Buktande
+Bulging swells out at each end.	Buktande sväller ut i varje ände.
+Wave	Våg
+Wave runs a soft S across each end.	Våg drar ett mjukt S över varje ände.
+Braces	Klamrar
+Braces puts the shape between curly brackets.	Klamrar sätter formen mellan klammerparenteser.
+Battlement	Krenelering
+Battlement cuts a square notch in each end.	Krenelering skär ett fyrkantigt hack i varje ände.
+Teeth	Tänder
+Teeth gives each end three square teeth.	Tänder ger varje ände tre fyrkantiga tänder.
+Puzzle	Pussel
+Puzzle has a knob on each end, like a puzzle piece.	Pussel har en knopp i varje ände, som en pusselbit.
+Needle	Nål
+Needle shoots a thin spike out of each end.	Nål skjuter ut en tunn spets i varje ände.
+Cloud	Moln
+Cloud puffs out three soft bumps at each end.	Moln puffar ut tre mjuka bulor i varje ände.
+Cartouche	Kartusch
+Cartouche scoops the corners in, like an old picture frame.	Kartusch gröper in hörnen, som en gammal tavelram.
+Fleur	Lilja
+Fleur ends in a lily: a pointed petal between two round ones.	Lilja slutar i en lilja: ett spetsigt kronblad mellan två runda.
+Plaque	Plakett
+Plaque steps in at the corners, like an engraved brass plate.	Plakett kliver in i hörnen, som en graverad mässingsskylt.
+Oval	Oval
+Oval ends in half an ellipse, longer than a round end.	Oval slutar i en halv ellips, längre än en rund ände.
+Stamp	Frimärke
+Stamp has perforated ends, like a postage stamp.	Frimärke har tandade ändar, som ett frimärke.
+Onion dome	Lökkupol
+Onion dome swells into a bulb with a sharp tip, on its side.	Lökkupol sväller till en lök med vass spets, på sidan.
+Corbel	Konsol
+Corbel steps two rounds in toward one side, like a carved molding.	Konsol trappar två rundningar mot ena sidan, som en snidad list.
+Solid	Hel
+Double	Dubbel
+Double adds a thinner line inside.	Dubbel lägger till en tunnare linje på insidan.
+Triple	Trippel
+Triple adds two.	Trippel lägger till två.
+Glow ring	Ljusring
+Glow ring shines softly.	Ljusring lyser mjukt.
+Neon tube	Neonrör
+Neon tube glows with a bright core.	Neonrör lyser med en klar kärna.
+Dashed	Streckad
+Dotted	Prickad
+Dash and dot	Streck och prick
+Stitched	Sydd
+Stitched sews it like leather.	Sydd syr den som läder.
+Inset line	Indragen linje
+Inset sits a few pixels in.	Indragen sitter några pixlar in.
+Mat	Passepartout
+Mat frames the inside with a light band, like a picture behind glass.	Passepartout ramar in insidan med ett ljust band, som en tavla bakom glas.
+Rail	Skena
+Rail is a line on one side only.	Skena är en linje på bara en sida.
+Wavy	Vågig
+Wavy waves all the way round, ends included.	Vågig vågar runt om, även i ändarna.
+Sawtooth	Sågtand
+Sawtooth zigzags all the way round, ends included.	Sågtand går i sicksack runt om, även i ändarna.
+Rope	Rep
+Rope twists.	Rep är tvinnat.
+Chain	Kedja
+Chain links all the way round, one flat and one on its side.	Kedja länkar runt om, en länk platt och en på sidan.
+Beads	Pärlband
+Beads string all the way round the edge.	Pärlband träs runt hela kanten.
+Ladder	Stege
+Ladder has rungs between two lines.	Stege har pinnar mellan två linjer.
+Sketched	Skissad
+Sketched looks drawn by hand.	Skissad ser handritad ut.
+Gilded frame	Förgylld ram
+Gilded frame shines in your color.	Förgylld ram glänser i din färg.
+Glitch slips into cyan and magenta.	Glitch glider isär i cyan och magenta.
+Studs	Nitar
+Studs sit in the corners.	Nitar sitter i hörnen.
+Rivets	Nitrader
+Rivets run along the long sides.	Nitrader löper längs långsidorna.
+Pearls	Pärlor
+Pearls string along the long sides.	Pärlor ligger längs långsidorna.
+Crosses	Kors
+Crosses sit in the corners.	Kors sitter i hörnen.
+Stars	Stjärnor
+Stars sparkle in the corners.	Stjärnor gnistrar i hörnen.
+Brackets	Hakar
+Brackets mark the corners.	Hakar markerar hörnen.
+Rosettes	Rosetter
+Rosettes sit in the corners.	Rosetter sitter i hörnen.
+Diamonds	Romber
+Diamonds sit in the middle of the long sides.	Romber sitter mitt på långsidorna.
+Fleurons	Fleuroner
+Fleurons sit in the middle of the long sides.	Fleuroner sitter mitt på långsidorna.
+Filigree	Filigran
+Filigree adds a fine inner frame with rosettes and diamonds.	Filigran lägger till en fin inre ram med rosetter och romber.
+Flourish	Krusidull
+Flourish swirls out from the middle.	Krusidull virvlar ut från mitten.
+Scrolls	Voluter
+Scrolls curl inside each end, and what is on the plate moves in to clear them.	Voluter rullar sig i varje ände, och det som ligger på plattan flyttar in.
+Chevrons	Vinkelpilar
+Chevrons point out of each end.	Vinkelpilar pekar ut ur varje ände.
+Fans	Solfjädrar
+Fans open in the corners.	Solfjädrar öppnar sig i hörnen.
+Deco steps three lines into each corner, the way the twenties did it.	Deco trappar tre linjer i varje hörn, som på tjugotalet.
+Crown	Krona
+Crown sets a little crown inside each end, and what is on the plate moves in to clear it.	Krona sätter en liten krona i varje ände, och det som ligger på plattan flyttar in.
+Laurels	Lagrar
+Laurels hold the plate between two half wreaths, and what is on it moves in to clear them.	Lagrar håller plattan mellan två halva kransar, och det som ligger på den flyttar in.
+Faint	Svag
+Faint is a light wash.	Svag är en lätt lasyr.
+Two-tone	Tvåfärgad
+Two-tone colors the half on the screen edge side.	Tvåfärgad färgar halvan mot skärmkanten.
+Split cuts the far end off in your color.	Delad skär av den bortre änden i din färg.
+Frost	Frost
+Frost is milky and speckled.	Frost är mjölkig och prickig.
+Bevel	Fasad
+Bevel looks pressed out, lit from the top left.	Fasad ser utpressad ut, belyst uppifrån vänster.
+Keycap	Tangent
+Keycap stands on a darker side, like a key.	Tangent står på en mörkare sida, som en tangent.
+Metal	Metall
+Metal is brushed.	Metall är borstad.
+Carbon	Kolfiber
+Carbon is woven.	Kolfiber är vävd.
+Old screen has scanlines.	Gammal skärm har skannlinjer.
+Candy	Karamell
+Candy has wide stripes.	Karamell har breda ränder.
+Halftone	Halvton
+Halftone has dots that grow.	Halvton har prickar som växer.
+Hologram	Hologram
+Hologram has a rainbow sheen.	Hologram har en regnbågsglans.
+Comet	Komet
+A Comet fades in from nothing.	Komet tonar in från ingenting.
+Damask	Damast
+Damask is an old wallpaper.	Damast är en gammal tapet.
+Velvet	Sammet
+Velvet has a soft sheen.	Sammet har en mjuk lyster.
+Marble	Marmor
+Marble has winding veins.	Marmor har slingrande ådror.
+Ledge	Hylla
+Ledge is a thick strip toward your windows.	Hylla är en tjock remsa mot fönstren.
+Band runs a soft stripe through the middle.	Band drar en mjuk rand genom mitten.
+Underglow	Underljus
+Underglow lets light spill toward your windows.	Underljus låter ljus falla mot fönstren.
+Spiderweb	Spindelnät
+Spiderweb spins a web in two corners.	Spindelnät spinner ett nät i två hörn.
+Wood	Trä
+Wood has grain around a knot.	Trä har ådring runt en kvist.
+Terrazzo	Terrazzo
+Terrazzo has chips of stone.	Terrazzo har stenflisor.
+Crackle	Krackelerad
+Crackle is a cracked glaze.	Krackelerad är en sprucken glasyr.
+Contours	Höjdkurvor
+Contours draws the lines of a map.	Höjdkurvor ritar linjerna på en karta.
+Nebula	Nebulosa
+Nebula has clouds and stars.	Nebulosa har moln och stjärnor.
+Leather	Läder
+Leather has a pebbled grain.	Läder har en knottrig narv.
+Stained glass	Målat glas
+Stained glass has panes of color held by dark lead.	Målat glas har färgade rutor i mörkt bly.
+Only a shadow	Bara en skugga
+Only a shadow leaves just the shadow.	Bara en skugga lämnar bara skuggan.
+Clear shows nothing at all, so only the lines and ornaments are left.	Klar visar ingenting alls, så bara linjerna och ornamenten är kvar.
+Area	Yta
+A filled mountain with a bright ridge.	Ett fyllt berg med en ljus ås.
+Barcode	Streckkod
+Full-height lines packed close, each as thick and bright as its part of the music.	Linjer i full höjd tätt ihop, var och en så tjock och ljus som sin del av musiken.
+Bars	Staplar
+One bar per band, growing up from the bottom.	En stapel per band, som växer nerifrån.
+A ball per band, kicked up by the music and pulled back down by gravity.	En boll per band, uppsparkad av musiken och neddragen av gravitationen.
+Capsules	Kapslar
+Thin rounded pills growing out from the middle.	Tunna rundade piller som växer från mitten.
+A bright head that sits where the energy is, dragging a tail.	Ett ljust huvud där energin finns, med en svans efter.
+One dot per band, riding up and down.	En prick per band, som rider upp och ner.
+Sparks thrown up by each band, higher the louder it is, falling back down.	Gnistor som varje band kastar upp, högre ju starkare det är, och som faller tillbaka.
+Heartbeat	Hjärtslag
+An ECG trace, one beat per band, as tall as that band is loud.	En EKG-kurva, ett slag per band, så högt som bandet är starkt.
+Helix	Helix
+Two twisting strands joined by rungs.	Två vridna strängar förenade av pinnar.
+A segmented meter, lit from the bottom.	En segmenterad mätare, tänd nerifrån.
+Lightning	Blixt
+A jagged bolt through the middle.	En taggig blixt genom mitten.
+The wave against itself a moment later, as an X-Y scope draws it: loops, knots, clouds.	Vågen mot sig själv en stund senare, som ett X-Y-oscilloskop ritar den: öglor, knutar, moln.
+Meter	Mätare
+A level meter with a falling peak marker.	En nivåmätare med en fallande toppmarkör.
+Mirror	Spegel
+Bars that grow up and down from the middle.	Staplar som växer upp och ner från mitten.
+A glowing spectrum line.	En lysande spektrumlinje.
+Orb	Klot
+A pulsing sphere: the core swells with loudness, the rings with the bass.	En pulserande sfär: kärnan sväller med styrkan, ringarna med basen.
+Peaks	Toppar
+Bars with a little cap that hangs at the top and falls slowly.	Staplar med en liten hatt som hänger kvar högst upp och faller sakta.
+Polar	Polär
+The spectrum as a closed shape round the middle, swelling where the music is loud.	Spektrumet som en sluten form runt mitten, som sväller där musiken är stark.
+Ridges	Åsar
+The last moments stacked as hills, the newest in front, hiding those behind.	De senaste ögonblicken staplade som kullar, den nyaste främst, som döljer dem bakom.
+Ring	Ring
+Spokes round a circle, one per band.	Ekrar runt en cirkel, en per band.
+Ripple	Krusning
+A travelling sine as tall as the spectrum, with a faint reflection.	En vandrande sinus så hög som spektrumet, med en svag spegling.
+Scope	Oscilloskop
+A real oscilloscope: the sound wave itself.	Ett riktigt oscilloskop: själva ljudvågen.
+Skyline	Stadssiluett
+A city at night: one building per band, its windows lit as loud as the band.	En stad på natten: en byggnad per band, fönstren tända så starkt som bandet är.
+A radar sweep that leaves blips where it passes, farther out for higher sounds.	Ett radarsvep som lämnar prickar där det går, längre ut för högre toner.
+Spiral	Spiral
+An endless spiral flowing inwards, its arm pushed out by the music; louder turns faster.	En ändlös spiral som flyter inåt, armen trycks ut av musiken; starkare snurrar snabbare.
+Stellar	Stellär
+Little stars, one per band, that swell and sparkle with the music.	Små stjärnor, en per band, som sväller och gnistrar med musiken.
+Steps	Trappsteg
+A blocky staircase silhouette.	En kantig trappsiluett.
+Strings	Strängar
+Strings across, one per range of the music, shaking as hard as it is loud.	Strängar tvärs över, en per område i musiken, som skakar så hårt som det är starkt.
+Tunnel	Tunnel
+Frames rushing out from the middle towards you, a new one on every beat.	Ramar som rusar ut från mitten mot dig, en ny vid varje slag.
+A turning record, faster when the music gets loud, with the spectrum round its rim.	En snurrande skiva, snabbare när musiken blir stark, med spektrumet runt kanten.
+VU needles	VU-nålar
+Two analog needles, the lows and the highs, swinging up and falling back gently.	Två analoga nålar, låga och höga toner, som slår ut och faller mjukt tillbaka.
+A spectrogram: every frame is a new line at the top, older ones slide down.	Ett spektrogram: varje bild är en ny rad högst upp, äldre glider nedåt.
+A smooth blob, as thick as the music is loud.	En mjuk klick, så tjock som musiken är stark.
+Ready made	Färdiga
+Undo the last look	Ångra senaste utseendet
+Sets the visual, its colors, the text, the cover and the plate in one click. Anything can be changed afterwards.	Ställer in visualiseringen, färgerna, texten, omslaget och plattan med ett klick. Allt kan ändras efteråt.
+Yours	Dina
+Save in a free place	Spara på en ledig plats
+Each place keeps every setting, not only the look. Click an empty place to keep everything as it is now, and a full one to go back to it. Right click a place to save over it, middle click to clear it.	Varje plats sparar alla inställningar, inte bara utseendet. Klicka på en tom för att behålla allt som det är, och på en full för att gå tillbaka till den. Högerklick skriver över, mittenklick tömmer.
+Radio	Radio
+Synthwave	Synthwave
+Zigzag	Zigzag
+Glitch	Glitch
+Lissajous	Lissajous
+Sonar	Sonar
