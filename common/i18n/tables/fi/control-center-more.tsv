@@ -1,0 +1,475 @@
+Couldn't read the snapshots.	Tilannevedoksia ei voitu lukea.
+Done.	Valmis.
+The snapshot command failed.	Tilannevedoksen komento epäonnistui.
+This session is a temporary copy. Open Settings → Backup and restore it before rebooting, or changes made now will be lost.	Tämä istunto on väliaikainen kopio. Avaa Asetukset → Varmuuskopio ja palauta se ennen uudelleenkäynnistystä, tai nyt tehdyt muutokset katoavat.
+The restore failed.	Palautus epäonnistui.
+More options	Lisää valintoja
+Turned off: nothing of it runs, and the settings below wait until it is back on.	Pois käytöstä: mikään siitä ei ole käynnissä, ja alla olevat asetukset odottavat, kunnes se on taas päällä.
+Search...	Hae...
+Classic	Perinteinen
+The time, your name and the password over the blurred wallpaper.	Kellonaika, nimesi ja salasana sumennetun taustakuvan päällä.
+Clean	Selkeä
+A big clock and the date over a soft blur, a round password line under them.	Iso kello ja päiväys pehmeän sumennuksen päällä, alla pyöreä salasanarivi.
+Only your theme's colour: a large clock, the date, the password line at the bottom.	Vain teemasi väri: iso kello, päiväys ja salasanarivi alhaalla.
+Corner	Kulma
+The wallpaper as it is; the time in the lower left, the password in the lower right.	Taustakuva sellaisenaan; aika vasemmassa alakulmassa, salasana oikeassa.
+Pill	Pilleri
+One pill in the middle holding the time and the password.	Yksi pilleri keskellä, siinä aika ja salasana.
+Split	Jaettu
+A panel down the left with the time, the date and your name; the wallpaper beside it.	Vasemmalla paneeli, jossa on aika, päiväys ja nimesi; vieressä taustakuva.
+Stack	Pino
+Hours over minutes, large, the minutes in the accent colour.	Tunnit minuuttien päällä isolla, minuutit korostusvärissä.
+Dot	Piste
+Nothing but a greeting and the dots you type, on your theme's colour.	Vain tervehdys ja kirjoittamasi pisteet teemasi värillä.
+Frame	Kehys
+The wallpaper inside a thin accent frame, the time at the top.	Taustakuva ohuessa korostuskehyksessä, aika ylhäällä.
+Glass	Lasi
+A see-through card on a deep blur, with the time, the date and the password.	Läpikuultava kortti syvän sumennuksen päällä: aika, päiväys ja salasana.
+Line	Viiva
+A single accent line to type on, and the time small at the top.	Yksi korostusviiva, jolle kirjoittaa, ja aika pienenä ylhäällä.
+A prompt in the corner: the seconds ticking, your name, and a password: line to type after.	Komentokehote kulmassa: juoksevat sekunnit, nimesi ja password:-rivi, jonka perään kirjoitat.
+Neon	Neon
+A glowing clock, date and password ring in your accent colours on the dark.	Hehkuva kello, päiväys ja salasanarengas korostusväreissäsi tummalla.
+Poster	Juliste
+Today's name across the whole screen, faint, with the time small over it.	Päivän nimi haaleana koko näytön yli, aika pienenä sen päällä.
+Orbit	Kiertorata
+A ring in your two accents around the time and the date.	Rengas kahdessa korostusvärissäsi ajan ja päiväyksen ympärillä.
+Dashboard	Koontinäyttö
+The time, then the battery, how long it has been on, and what is playing.	Aika, sitten akku, kuinka kauan kone on ollut päällä ja mitä soi.
+No clock to watch: a greeting for the time of day over a deep blur.	Ei kelloa: vuorokaudenajan tervehdys syvän sumennuksen päällä.
+Vertical	Pysty
+The time turned on its side down a dark strip on the left.	Aika kyljelleen käännettynä tummalla kaistalla vasemmalla.
+Duo	Duo
+Hours and minutes side by side, the minutes in the accent colour, split by a line.	Tunnit ja minuutit vierekkäin, minuutit korostusvärissä, välissä viiva.
+Card	Kortti
+Your picture (~/.face), your name and the password on one card at the bottom.	Kuvasi (~/.face), nimesi ja salasana yhdellä kortilla alhaalla.
+Now playing	Nyt soi
+The song's cover, large, with its title and artist, and whether it plays.	Kappaleen kansikuva isona, nimi ja esittäjä sekä soiko se.
+Binary	Binääri
+The time in dots, hours over minutes, for those who read them.	Aika pisteinä, tunnit minuuttien päällä, niille jotka osaavat niitä lukea.
+Words	Sanat
+The time as you'd say it, "twenty past eleven", large on the left.	Aika niin kuin sen sanoisit, ”kaksikymmentä yli yksitoista”, isona vasemmalla.
+Day	Päivä
+The time, and a bar of how much of today has already gone.	Aika ja palkki siitä, kuinka paljon päivästä on jo mennyt.
+Calendar	Kalenteri
+The time beside this month's calendar, on one card.	Aika tämän kuun kalenterin vieressä, samalla kortilla.
+Weather	Sää
+The time and the sky where you are, looked up every half hour.	Aika ja olinpaikkasi taivas, haetaan puolen tunnin välein.
+Quote	Lainaus
+A short line to read, a different one each day, over a deep blur.	Lyhyt luettava rivi, joka päivä eri, syvän sumennuksen päällä.
+Your picture (~/.face) large in a ring of your two accents, your name under it.	Kuvasi (~/.face) isona kahden korostusvärisi renkaassa, nimesi alla.
+Battery	Akku
+The time, the battery as a bar of blocks, and how long it has been on.	Aika, akku lohkopalkkina ja kuinka kauan kone on ollut päällä.
+Custom	Oma
+Your own layout: place elements where you want them and save.	Oma asettelusi: sijoita osat minne haluat ja tallenna.
+Drawn by Hyprland itself; needs nothing extra.	Hyprland piirtää sen itse; ei vaadi mitään ylimääräistä.
+Not checked yet	Ei vielä tarkistettu
+Aequalyn update	Aequalynin päivitys
+Aequalyn is up to date.	Aequalyn on ajan tasalla.
+Joined.	Liitytty.
+Could not join it.	Liittyminen ei onnistunut.
+Saving…	Tallennetaan…
+Saved.	Tallennettu.
+Not saved.	Ei tallennettu.
+Connected now	Yhdistetty nyt
+A network that does not announce itself; it is looked for by name.	Verkko, joka ei ilmoita itsestään; sitä etsitään nimellä.
+Metered	Rajattu tiedonsiirto
+Priority	Etusija
+IPv4 address	IPv4-osoite
+DNS servers	DNS-palvelimet
+Band	Taajuusalue
+MAC address	MAC-osoite
+Installing…	Asennetaan…
+Without a layout	Ilman asettelua
+Read the snapshots and their boot entries.	Lue tilannevedokset ja niiden käynnistysmerkinnät.
+Your system is replaced with this snapshot's files; a backup entry is kept so you can undo it. Reboot afterwards.	Järjestelmäsi korvataan tämän tilannevedoksen tiedostoilla; varmuusmerkintä säilyy, jotta voit kumota. Käynnistä sen jälkeen uudelleen.
+Changes made in this session are temporary and are lost at reboot unless you restore.	Tämän istunnon muutokset ovat väliaikaisia ja katoavat uudelleenkäynnistyksessä, ellet palauta.
+This cannot be undone. Their Limine boot entries go too.	Tätä ei voi kumota. Myös niiden Limine-merkinnät poistuvat.
+Click a snapshot above to pick it; a pre and its post go together.	Valitse tilannevedos napsauttamalla sitä yllä; ”ennen” ja sen ”jälkeen” kulkevat yhdessä.
+Shape and colours	Muoto ja värit
+Size and place	Koko ja paikka
+What it shows	Mitä se näyttää
+Middle	Keskellä
+Down	Alas
+To the part on the left	Vasemmanpuoleiseen osaan
+To the part on the right	Oikeanpuoleiseen osaan
+Notifications	Ilmoitukset
+Keep awake	Pidä hereillä
+Night light	Yövalo
+Power mode	Virtatila
+Airplane mode	Lentotila
+Themes button	Teemat-painike
+A click opens the theme picker.	Napsautus avaa teemavalitsimen.
+Layouts button	Asettelut-painike
+A click opens Arranging windows.	Napsautus avaa sivun Ikkunoiden järjestys.
+A right click	Kakkospainike
+A middle click	Keskipainike
+Click	Napsautus
+Next layout	Seuraava asettelu
+Previous layout	Edellinen asettelu
+Next wallpaper	Seuraava taustakuva
+Random wallpaper	Satunnainen taustakuva
+Themes	Teemat
+Its quick panel	Sen pikapaneeli
+Nothing	Ei mitään
+Nothing here	Ei mitään täällä
+Bluetooth is off.	Bluetooth on pois päältä.
+Pair something new, or connect what it remembers.	Muodosta uusi pari tai yhdistä muistissa olevaan.
+Pairing…	Muodostetaan paria…
+Not connected	Ei yhdistetty
+Ready to pair	Valmis pariliitokseen
+Not used here: your window manager sizes the panel.	Ei käytössä täällä: ikkunointiohjelma määrää paneelin koon.
+Plume is turned off	Plume on pois käytöstä
+The apps you keep at hand. Up to 4 docks on each edge of each screen; right-click a dock to come here.	Käden ulottuvilla pitämäsi sovellukset. Enintään 4 telakkaa jokaisen näytön joka reunalla; telakan kakkospainike tuo tänne.
+Hiding	Piilotus
+Docks are off	Telakat ovat pois käytöstä
+They show on the primary dock, Dock 1, after its pinned apps, while they are open. Delete Dock 1 and the next dock becomes primary.	Ne näkyvät päätelakalla, Telakka 1, kiinnitettyjen sovellusten jälkeen niin kauan kuin ovat auki. Jos poistat Telakka 1:n, seuraavasta tulee päätelakka.
+Docks show only the apps pinned to them.	Telakat näyttävät vain niihin kiinnitetyt sovellukset.
+The logos could not be read (is aequalyn-fastfetch installed?).	Logoja ei voitu lukea (onko aequalyn-fastfetch asennettu?).
+Your own	Omasi
+The logo now runs in your own colours.	Logo on nyt omissa väreissäsi.
+Arch Linux drawn the Aequalyn way, in your colours, and Fastfetch's own Arch Linux logos in theirs.	Arch Linux Aequalynin tyyliin omissa väreissäsi sekä Fastfetchin omat Arch Linux -logot niiden väreissä.
+Your windows	Ikkunasi
+Choose a new wallpaper	Valitse uusi taustakuva
+Try another theme	Kokeile toista teemaa
+Change how the bar looks	Muuta palkin ulkoasua
+Arrange my windows	Järjestä ikkunani
+Connect headphones	Yhdistä kuulokkeet
+Make the screen dimmer	Himmennä näyttöä
+Stop the screen locking	Estä näytön lukittuminen
+The keys of the whole desktop, made yours.	Koko työpöydän näppäimet, sinun tapaasi.
+Aequalyn's Hyprland config is not here, so there is nothing to change.	Aequalynin Hyprland-asetuksia ei ole täällä, joten muutettavaa ei ole.
+Every key as Aequalyn ships it	Kaikki näppäimet Aequalynin oletuksina
+Add Super, Ctrl, Alt or Shift: a key alone would be taken from every app.	Lisää Super, Ctrl, Alt tai Shift: pelkkä näppäin katoaisi kaikilta sovelluksilta.
+Keyboard shortcuts is turned off. Turn it on above to change keys; the ones already written stay as they are.	Pikanäppäimet on pois käytöstä. Ota se käyttöön yllä muuttaaksesi näppäimiä; jo kirjoitetut säilyvät.
+Press the keys for it. Esc cancels.	Paina haluamiasi näppäimiä. Esc peruuttaa.
+Remove this key? The command is gone with it.	Poistetaanko näppäin? Komento katoaa sen mukana.
+Now press the keys for it. Esc cancels.	Paina nyt haluamiasi näppäimiä. Esc peruuttaa.
+Press the keys for your keybind. Esc cancels.	Paina pikanäppäimesi näppäimiä. Esc peruuttaa.
+A key on the keyboard itself; press it to change	Näppäimistön oma näppäin; vaihda painamalla sitä
+Deleted: the key does nothing. The button brings it back.	Poistettu: näppäin ei tee mitään. Painike palauttaa sen.
+Press the keys for it. Esc cancels; Backspace resets.	Paina haluamiasi näppäimiä. Esc peruuttaa; askelpalautin palauttaa oletuksen.
+The Aequalyn login screens now use your theme's colours.	Aequalynin kirjautumisnäytöt käyttävät nyt teemasi värejä.
+The Aequalyn login screens are back to their own colours.	Aequalynin kirjautumisnäytöt ovat taas omissa väreissään.
+Giving the login screens your theme's colours…	Annetaan kirjautumisnäytöille teemasi värit…
+Giving the login screens their own colours back…	Palautetaan kirjautumisnäyttöjen omat värit…
+Autologin enabled.	Automaattinen kirjautuminen otettu käyttöön.
+Autologin disabled.	Automaattinen kirjautuminen poistettu käytöstä.
+Enabling autologin…	Otetaan automaattinen kirjautuminen käyttöön…
+Disabling autologin…	Poistetaan automaattinen kirjautuminen käytöstä…
+No theme set	Teemaa ei ole asetettu
+Place and size	Paikka ja koko
+Scale applies right away; positions, resolution, rotation and mirroring are set in the Arrange screens panel (Super + O).	Skaalaus vaikuttaa heti; sijainti, tarkkuus, kierto ja peilaus asetetaan Järjestä näytöt -paneelissa (Super + O).
+Scale applies right away; positions, resolution and rotation are set in the Arrange screens panel (Super + O).	Skaalaus vaikuttaa heti; sijainti, tarkkuus ja kierto asetetaan Järjestä näytöt -paneelissa (Super + O).
+Screen off	Näyttö sammuu
+Locked	Lukittu
+Asleep	Lepotilassa
+Kept awake: nothing happens	Pidetään hereillä: mitään ei tapahdu
+You step away	Poistut koneelta
+Only the screen; nothing locks or sleeps.	Vain näyttö; mikään ei lukitu tai nukahda.
+Date	Päiväys
+User name	Käyttäjänimi
+Day progress	Päivän kulku
+Binary clock	Binäärikello
+Words time	Aika sanoina
+Elements	Osat
+More	Lisää
+Used everywhere: shell, panels, terminals, and supported apps.	Käytössä kaikkialla: käyttöliittymä, paneelit, päätteet ja tuetut sovellukset.
+Pick interface and monospace fonts separately.	Valitse käyttöliittymän ja tasalevyinen fontti erikseen.
+Subpixel order	Osapikselien järjestys
+How colours are made	Miten värit luodaan
+The theme's own colours, whatever the wallpaper.	Teeman omat värit taustakuvasta riippumatta.
+On: picking a theme also puts on its first wallpaper. Off: only its colours; your wallpaper stays.	Päällä: teeman valinta vaihtaa myös sen ensimmäisen taustakuvan. Pois: vain värit; taustakuvasi säilyy.
+The bar, docks, Showcase, cursor and text can all have the same look. Super + Ctrl + M.	Palkki, telakat, Showcase, osoitin ja teksti voivat kaikki olla saman näköisiä. Super + Ctrl + M.
+The bar joins	Palkki mukaan
+The docks join	Telakat mukaan
+Showcase joins	Showcase mukaan
+The cursor joins	Osoitin mukaan
+The one made in Plume.	Plumessa tehty.
+The text joins	Teksti mukaan
+One font: Showcase is in the UI font, or the UI font is Showcase's while Showcase leads.	Yksi fontti: Showcase käyttää käyttöliittymän fonttia, tai käyttöliittymä Showcasen fonttia, kun Showcase johtaa.
+Their colours too	Myös värit
+Off: only the look; each keeps its own colours.	Pois: vain ulkoasu; kukin pitää omat värinsä.
+A theme brings back the bar, docks, Showcase, cursor and fonts you last wore with it	Teema palauttaa palkin, telakat, Showcasen, osoittimen ja fontit, joita viimeksi käytit sen kanssa
+The picture behind everything. Changing it keeps your theme's colours.	Kuva kaiken takana. Sen vaihtaminen säilyttää teemasi värit.
+Change it over time	Vaihda ajan mittaan
+Super + W shows the theme's wallpapers first, then the ones in your wallpaper folder. Other themes bring their own.	Super + W näyttää ensin teeman taustakuvat, sitten oman kansiosi. Muut teemat tuovat omansa.
+Wi-Fi is off.	Wi-Fi on pois päältä.
+Not connected.	Ei yhteyttä.
+More settings: the method, an anonymous identity, the server's domain and certificates	Lisää asetuksia: menetelmä, anonyymi identiteetti, palvelimen toimialue ja varmenteet
+CA certificate file (optional; without one, the system's certificates are used)	CA-varmennetiedosto (valinnainen; ilman sitä käytetään järjestelmän varmenteita)
+Show the password	Näytä salasana
+Needs a sign-in	Vaatii kirjautumisen
+Needs a password	Vaatii salasanan
+Alt + Tab: every window in one of twelve layouts, with live previews.	Alt + Tab: kaikki ikkunat yhdessä kahdestatoista asettelusta, elävin esikatseluin.
+Alt + Tab: every window in one of twelve layouts.	Alt + Tab: kaikki ikkunat yhdessä kahdestatoista asettelusta.
+Square	Neliö
+On by itself, for this machine: no blur, shadows or pointer effects.	Päällä itsestään tälle koneelle: ei sumennusta, varjoja eikä osoitintehosteita.
+Off by itself: this machine does well without. For old hardware: no blur, shadows or pointer effects.	Pois itsestään: tämä kone pärjää ilman. Vanhalle laitteistolle: ei sumennusta, varjoja eikä osoitintehosteita.
+No blur, shadows or pointer effects: faster on old hardware.	Ei sumennusta, varjoja eikä osoitintehosteita: nopeampi vanhalla laitteistolla.
+The theme's background as the shade, with a touch of its accent in the blur.	Teeman tausta varjostuksena, sumennuksessa ripaus sen korostusväriä.
+Light	Vaalea
+Strong	Vahva
+Window title	Ikkunan otsikko
+Drag buttons to reorder / move Left & Right. 'icon' = window icon.	Järjestä painikkeita vetämällä tai siirrä vasemman ja oikean välillä. ”icon” = ikkunan kuvake.
+Window layout is configured in ~/.config/labwc/rc.xml; run labwc --reconfigure to apply.	Ikkuna-asettelu määritetään tiedostossa ~/.config/labwc/rc.xml; ota se käyttöön komennolla labwc --reconfigure.
+Files	Tiedostot
+Browser	Selain
+App launcher	Sovelluskäynnistin
+Control center	Ohjauskeskus
+Screenshot region	Kaappaa alue
+Reconfigure labwc	Lataa labwc uudelleen
+Log out	Kirjaudu ulos
+This key runs a labwc action. Giving it a command turns it into an Execute keybind.	Tämä näppäin suorittaa labwc-toiminnon. Komennon antaminen muuttaa sen Execute-pikanäppäimeksi.
+Saved. Labwc is reloading its keys.	Tallennettu. labwc lataa näppäimiään.
+Your edits are written into rc.xml; reload after editing it by hand.	Muutoksesi kirjoitetaan rc.xml-tiedostoon; lataa uudelleen, jos muokkaat sitä käsin.
+Atelier drives wallpapers; colours are written to the labwc theme.	Atelier hoitaa taustakuvat; värit kirjoitetaan labwc-teemaan.
+Choose a colour	Valitse väri
+Theme colours and recent picks	Teeman värit ja viimeksi valitut
+Edit the layout string; drag not available in this QML environment.	Muokkaa asettelun merkkijonoa; vetäminen ei toimi tässä QML-ympäristössä.
+Generated keys live in keys.kdl; aequalyn-niri-binds keeps your own in user-keys.kdl.	Luodut näppäimet ovat tiedostossa keys.kdl; aequalyn-niri-binds pitää omasi tiedostossa user-keys.kdl.
+Atelier follows niri workspaces; colours are written to colors.kdl.	Atelier seuraa nirin työtiloja; värit kirjoitetaan tiedostoon colors.kdl.
+Needs translucent windows; niri blurs the wallpaper behind them.	Vaatii läpikuultavat ikkunat; niri sumentaa taustakuvan niiden takana.
+Measured with <a href="https://fast.com">fast.com</a>	Mitattu palvelulla <a href="https://fast.com">fast.com</a>
+Pick one	Valitse yksi
+Static	Pysyvä
+Theme set	Teeman kuvat
+Slideshow	Diaesitys
+Time of day	Vuorokaudenaika
+Pick how wallpapers change. Each mode works from the picker, a keybind or the aequalyn-wallpaper command.	Valitse, miten taustakuvat vaihtuvat. Kukin tila toimii valitsimesta, näppäimellä tai komennolla aequalyn-wallpaper.
+Videos (mp4, webm, mkv, mov) in this folder.	Tämän kansion videot (mp4, webm, mkv, mov).
+Filmstrip	Filminauha
+Carousel	Karuselli
+Grid	Ruudukko
+List	Luettelo
+Icon	Kuvake
+How Super + T lays out themes. Ctrl + 1 to 8 switches it while it is open.	Miten Super + T asettelee teemat. Ctrl + 1–8 vaihtaa sitä avoinna ollessa.
+Card based layouts use their own placement.	Korttiasettelut sijoittuvat omalla tavallaan.
+Nothing here yet	Täällä ei ole vielä mitään
+A theme brings its colours and wallpapers; the look stays.	Teema tuo värinsä ja taustakuvansa; ulkoasu säilyy.
+Choose a wallpaper	Valitse taustakuva
+Wallpaper picker	Taustakuvan valitsin
+Wallpaper by time of day	Taustakuva vuorokaudenajan mukaan
+One wallpaper per workspace	Oma taustakuva joka työtilalle
+Moving wallpapers	Liikkuvat taustakuvat
+Choose a theme	Valitse teema
+Apps use these colours	Sovellukset käyttävät näitä värejä
+Colour scheme	Värimalli
+Light or dark	Vaalea tai tumma
+A look for each theme	Ulkoasu joka teemalle
+Subpixel rendering	Osapikselipiirto
+Aequalyn font	Aequalyn-fontti
+Bar shape	Palkin muoto
+Bar look	Palkin ulkoasu
+Bar height	Palkin korkeus
+Bar see-through	Palkin läpikuultavuus
+Widgets on the bar	Pienoisohjelmat palkissa
+Hide a widget	Piilota pienoisohjelma
+Dock position	Telakan sijainti
+Hide the dock	Piilota telakka
+Dock icons	Telakan kuvakkeet
+Dock look	Telakan ulkoasu
+Picker type	Valitsimen tyyppi
+Picker shape	Valitsimen muoto
+Picker position	Valitsimen sijainti
+Picker size	Valitsimen koko
+Fastfetch logo	Fastfetch-logo
+Terminal logo	Päätteen logo
+Logo colour	Logon väri
+Aequalyn wordmark	Aequalyn-sanamerkki
+Arch Linux logo	Arch Linux -logo
+Logo as a picture	Logo kuvana
+Idle animation	Joutoanimaatio
+Screensaver scene	Näytönsäästäjän kohtaus
+Random scene	Satunnainen kohtaus
+Screensaver colours	Näytönsäästäjän värit
+Screensaver clock	Näytönsäästäjän kello
+Preview the screensaver	Esikatsele näytönsäästäjää
+SDDM theme	SDDM-teema
+Login screen theme	Kirjautumisnäytön teema
+Login screen preview	Kirjautumisnäytön esikatselu
+Layouts in Super + L	Super + L -asettelut
+Built-in arrangement	Sisäinen järjestys
+See-through windows	Läpikuultavat ikkunat
+Blur behind panels	Sumennus paneelien takana
+Colour of the blur	Sumennuksen väri
+Switch windows	Vaihda ikkunaa
+Switcher layout	Vaihtajan asettelu
+Switcher backdrop	Vaihtajan tausta
+Switcher effects	Vaihtajan tehosteet
+Design your own cursor	Suunnittele oma osoitin
+Cursor theme	Osoitinteema
+Cursor size	Osoittimen koko
+Pointer trail	Osoittimen vana
+Shake to find the pointer	Etsi osoitin ravistamalla
+Hide the cursor	Piilota osoitin
+Cursor looks	Osoittimen ulkoasut
+Cursor follows the theme	Osoitin seuraa teemaa
+Cursor follows the bar or dock	Osoitin seuraa palkkia tai telakkaa
+Natural scrolling	Luonnollinen vieritys
+Go to a workspace	Siirry työtilaan
+Take a screenshot	Ota kuvakaappaus
+Open the app launcher	Avaa sovelluskäynnistin
+Turn Wi-Fi on or off	Ota Wi-Fi käyttöön tai pois
+Connect to a network	Yhdistä verkkoon
+Forget a network	Unohda verkko
+Pair a device	Muodosta laitepari
+Forget a device	Unohda laite
+Headphones sound quality	Kuulokkeiden äänenlaatu
+Clear clipboard history	Tyhjennä leikepöydän historia
+Clipboard shortcut	Leikepöydän pikanäppäin
+Desktop widgets	Työpöydän pienoisohjelmat
+Arrange widgets	Järjestä pienoisohjelmia
+Widget looks	Pienoisohjelmien ulkoasut
+Clock faces	Kellotaulut
+System readings	Järjestelmän lukemat
+Widgets follow the theme	Pienoisohjelmat seuraavat teemaa
+Widgets follow the bar or dock	Pienoisohjelmat seuraavat palkkia tai telakkaa
+Widget font	Pienoisohjelmien fontti
+Music visualizer	Musiikin visualisointi
+Music controls	Musiikin ohjaimet
+Album cover	Albumin kansi
+Media looks	Median ulkoasut
+Go to sleep	Siirry lepotilaan
+Check for updates	Etsi päivityksiä
+Delete snapshots	Poista tilannevedoksia
+Restore snapshot	Palauta tilannevedos
+Window list	Ikkunaluettelo
+Titlebar buttons	Otsikkopalkin painikkeet
+Button order	Painikkeiden järjestys
+Button position	Painikkeiden sijainti
+Button shape	Painikkeiden muoto
+Titlebar colors	Otsikkopalkin värit
+Button colors	Painikkeiden värit
+Desktop menu	Työpöydän valikko
+Menu items	Valikon kohdat
+Autologin	Automaattinen kirjautuminen
+Countdowns	Lähtölaskennat
+Cards	Kortit
+Layouts	Asettelut
+Compositor	Koostaja
+Reorder	Järjestä uudelleen
+Any edge of every screen. Its panels open on the windows' side of it; on the left or the right its widgets stack, with their readings shortened, and the window title runs along the bar.	Mikä tahansa kunkin näytön reuna. Paneelit avautuvat ikkunoiden puolelle; vasemmalla tai oikealla pienoisohjelmat pinoutuvat lyhennetyin lukemin, ja ikkunan otsikko kulkee palkkia pitkin.
+One colour for every logo but Fastfetch's own Arch Linux ones, which keep theirs. Theme is the theme's own accent; the others are the terminal's colours, which change with the theme too.	Yksi väri kaikille logoille paitsi Fastfetchin omille Arch Linux -logoille, jotka pitävät omansa. Teema on teeman korostusväri; muut ovat päätteen värejä, jotka nekin muuttuvat teeman mukana.
+How the desktop looks behind this window, the theme and wallpaper pickers, the clipboard, the power menu, the launcher and Screens. Pick one and it plays behind this window; point at one to see it come and go.	Miltä työpöytä näyttää tämän ikkunan, teeman ja taustakuvan valitsimien, leikepöydän, virtavalikon, käynnistimen ja Näyttöjen takana. Valitse yksi, niin se toistuu tämän ikkunan takana; osoita yhtä nähdäksesi sen tulevan ja menevän.
+The logo goes where it fits best.	Logo asettuu sinne, mihin se parhaiten sopii.
+Text colour	Tekstin väri
+Back to one colour.	Takaisin yhteen väriin.
+The name on its own, large, or beside the mark. Wide logos go above the details when the layout is automatic.	Nimi yksinään isona tai merkin vieressä. Leveät logot tulevat tietojen yläpuolelle, kun asettelu on automaattinen.
+One key of yours	Yksi oma näppäin
+That key has no name to bind. Try another.	Sillä näppäimellä ei ole käytettävää nimeä. Kokeile toista.
+Say what the key should run.	Kerro, mitä näppäimen pitää suorittaa.
+Say which keys the shortcut should use.	Kerro, mitä näppäimiä pikanäppäimen pitää käyttää.
+That didn't work. Try again in a moment.	Se ei onnistunut. Yritä hetken päästä uudelleen.
+Your docks	Telakkasi
+As much as fits	Niin paljon kuin mahtuu
+Dim only has no blur.	Vain himmennys ei sumenna.
+Not darker	Ei tummempi
+As each panel sets	Kunkin paneelin mukaan
+Show the key's password (if it has one)	Näytä avaimen salasana (jos sellainen on)
+Type the network's name first.	Kirjoita ensin verkon nimi.
+Nothing brought back.	Mitään ei palautettu.
+Aequalyn is up to date	Aequalyn on ajan tasalla
+An update is ready	Päivitys on valmiina
+Couldn't reach GitHub	GitHubiin ei saatu yhteyttä
+Install Aequalyn	Asenna Aequalyn
+It is asking already: answer its approval window.	Se kysyy jo: vastaa hyväksyntäikkunaan.
+The installer is open already.	Asennusohjelma on jo auki.
+Install Aequalyn denied	Aequalynin asennus evätty
+Install Aequalyn failed	Aequalynin asennus epäonnistui
+The approval window was denied or timed out; nothing started.	Hyväksyntä evättiin tai aikaraja ylittyi; mitään ei käynnistetty.
+Clock & date	Kello ja päiväys
+CPU usage	Suorittimen käyttö
+System tray	Ilmoitusalue
+Screen recorder	Näytön tallennin
+Apps menu (Arch)	Sovellusvalikko (Arch)
+Clipscape (clipboard history)	Clipscape (leikepöydän historia)
+Showcase (desktop widgets)	Showcase (työpöydän pienoisohjelmat)
+Caffeine (idle inhibit)	Caffeine (pitää hereillä)
+Cursor effects (Plume)	Osoitintehosteet (Plume)
+Window layout	Ikkuna-asettelu
+Connected to %1.	Yhdistetty: %1.
+strong signal	vahva signaali
+good signal	hyvä signaali
+weak signal	heikko signaali
+connected	yhdistetty
+Saved password: %1	Tallennettu salasana: %1
+Sign in to “%1”	Kirjaudu verkkoon ”%1”
+The password for “%1”	Verkon ”%1” salasana
+Joining %1…	Liitytään verkkoon %1…
+Keeps %1 by number	Säilyttää %1 määrän mukaan
+%1% of the boot partition	%1% käynnistysosiosta
+%1 in the Limine menu	%1 Limine-valikossa
+Last saved: %1	Viimeksi tallennettu: %1
+Restore snapshot #%1?	Palautetaanko tilannevedos #%1?
+Snapshot #%1 is running now	Tilannevedos #%1 on nyt käynnissä
+%1 snapshots	%1 tilannevedosta
+Delete 1 snapshot?	Poistetaanko 1 tilannevedos?
+Delete %1 snapshots?	Poistetaanko %1 tilannevedosta?
+%1 selected	%1 valittu
+Snapshot #%1 taken.	Tilannevedos #%1 otettu.
+Deleted %1.	%1 poistettu.
+Nothing deleted.	Mitään ei poistettu.
+Snapshot #%1 restored. Reboot to use it.	Tilannevedos #%1 palautettu. Käynnistä uudelleen ottaaksesi sen käyttöön.
+Running from snapshot #%1	Käynnissä tilannevedoksesta #%1
+Saved to %1	Tallennettu: %1
+Couldn't save: %1	Tallennus ei onnistunut: %1
+Couldn't save (exit %1)	Tallennus ei onnistunut (koodi %1)
+Couldn't bring it back: %1	Palautus ei onnistunut: %1
+Couldn't bring it back (exit %1)	Palautus ei onnistunut (koodi %1)
+System %1  ·  shell %2	Järjestelmä %1  ·  käyttöliittymä %2
+from %1	lähteestä %1
+Install failed (exit %1).	Asennus epäonnistui (koodi %1).
+Not changed: %1	Ei muutettu: %1
+The logo is now above the details.	Logo on nyt tietojen yläpuolella.
+The logo is now below the details.	Logo on nyt tietojen alapuolella.
+The logo is now on the left of the details.	Logo on nyt tietojen vasemmalla puolella.
+The logo is now on the right of the details.	Logo on nyt tietojen oikealla puolella.
+The logo is now in the text colour.	Logo on nyt tekstin värissä.
+The logo is now in the theme's colour.	Logo on nyt teeman värissä.
+The logo is now %1.	Logo on nyt %1.
+The logo now runs in the %1 gradient.	Logossa on nyt liukuväri %1.
+The gradient now runs top to bottom.	Liukuväri kulkee nyt ylhäältä alas.
+The gradient now runs left to right.	Liukuväri kulkee nyt vasemmalta oikealle.
+The gradient now runs corner to corner.	Liukuväri kulkee nyt kulmasta kulmaan.
+In use · %1	Käytössä · %1
+In use: %1 (%2).	Käytössä: %1 (%2).
+%1 keys of yours	%1 omaa näppäintä
+one deleted	yksi poistettu
+%1 deleted	%1 poistettu
+That's %1.	Se on %1.
+Aequalyn's own: %1	Aequalynin oma: %1
+Cannot bring it back: that's %1.	Ei voi palauttaa: se on %1.
+%1 keys from niri's KDL, shown with Aequalyn's names.	%1 näppäintä nirin KDL-tiedostosta, Aequalynin nimillä.
+%1 keys from labwc's rc.xml. Click Edit to change one.	%1 näppäintä labwc:n rc.xml-tiedostosta. Vaihda valitsemalla Muokkaa.
+Could not apply the change: %1	Muutosta ei voitu ottaa käyttöön: %1
+That key is already used by %1.	Näppäintä käyttää jo %1.
+One look everywhere is on: the look here comes from %1 (Theme page). What you set is kept.	Sama ulkoasu kaikkialla on käytössä: ulkoasu tulee kohteesta %1 (Teema-sivu). Omat asetuksesi säilyvät.
+%1 is on, with %2 wallpaper.	%1 on käytössä, %2 taustakuva.
+%1 is on, with %2 wallpapers.	%1 on käytössä, %2 taustakuvaa.
+Applied %1.	%1 otettu käyttöön.
+Applying %1…	Otetaan käyttöön %1…
+Previewing %1 for 10 seconds…	Esikatsellaan %1 10 sekunnin ajan…
+Apply failed: %1	Käyttöönotto epäonnistui: %1
+Autologin change failed: %1	Automaattisen kirjautumisen muutos epäonnistui: %1
+Could not change the login screen's colours: %1	Kirjautumisnäytön värejä ei voitu vaihtaa: %1
+Current: %1	Nykyinen: %1
+Selected: %1	Valittu: %1
+Now: %1. Each phase starts at the hour shown.	Nyt: %1. Kukin vaihe alkaa näytetyllä tunnilla.
+Workspaces without an assignment get their own pick from the folder. In Wallpapers, Enter assigns the selection to workspace %1.	Työtilat, joille ei ole valittu kuvaa, saavat oman kansiosta. Taustakuvissa Enter liittää valinnan työtilaan %1.
+For themes in every picker layout. “Same as the bar” follows its shape.	Teemoille kaikissa valitsimen asetteluissa. ”Sama kuin palkki” seuraa sen muotoa.
+For wallpapers in every picker layout. “Same as the bar” follows its shape.	Taustakuville kaikissa valitsimen asetteluissa. ”Sama kuin palkki” seuraa sen muotoa.
+What the Showcase shows: theme picker	Mitä Showcase näyttää: teemavalitsin
+What the Showcase shows: wallpaper picker	Mitä Showcase näyttää: taustakuvan valitsin
+Pinned: %1	Kiinnitetty: %1
+%1 ensemble	kokonaisuus %1
+%1 of %2 docks follow the bar	%1/%2 telakasta seuraa palkkia
+%1 looks in five families. Picking one replaces the whole look except the colors.	%1 ulkoasua viidessä perheessä. Valinta korvaa koko ulkoasun värejä lukuun ottamatta.
+%1 docks, up to 16 on each screen	%1 telakkaa, enintään 16 joka näytöllä
+%1 tile	laatta %1
+Mono	Mono
+Terminal	Terminal
+Zen	Zen
+Avatar	Avatar
+Hinting	Hinting
+Dock %1	Dock %1

@@ -1,0 +1,475 @@
+Couldn't read the snapshots.	Ögonblicksbilderna gick inte att läsa.
+Done.	Klart.
+The snapshot command failed.	Kommandot för ögonblicksbilden misslyckades.
+This session is a temporary copy. Open Settings → Backup and restore it before rebooting, or changes made now will be lost.	Den här sessionen är en tillfällig kopia. Öppna Inställningar → Säkerhetskopia och återställ den före omstart, annars förloras ändringar du gör nu.
+The restore failed.	Återställningen misslyckades.
+More options	Fler alternativ
+Turned off: nothing of it runs, and the settings below wait until it is back on.	Avstängt: inget av det körs, och inställningarna nedan väntar tills det är på igen.
+Search...	Sök...
+Classic	Klassisk
+The time, your name and the password over the blurred wallpaper.	Tiden, ditt namn och lösenordet över den suddiga bakgrundsbilden.
+Clean	Ren
+A big clock and the date over a soft blur, a round password line under them.	En stor klocka och datumet över mjuk oskärpa, med en rundad lösenordsrad under.
+Only your theme's colour: a large clock, the date, the password line at the bottom.	Bara temats färg: en stor klocka, datumet och lösenordsraden längst ner.
+Corner	Hörn
+The wallpaper as it is; the time in the lower left, the password in the lower right.	Bakgrundsbilden som den är; tiden nere till vänster, lösenordet nere till höger.
+Pill	Piller
+One pill in the middle holding the time and the password.	En pillerform i mitten med tiden och lösenordet.
+Split	Delad
+A panel down the left with the time, the date and your name; the wallpaper beside it.	En panel till vänster med tiden, datumet och ditt namn; bakgrundsbilden bredvid.
+Stack	Stapel
+Hours over minutes, large, the minutes in the accent colour.	Timmar över minuter, stort, minuterna i accentfärgen.
+Dot	Punkt
+Nothing but a greeting and the dots you type, on your theme's colour.	Bara en hälsning och punkterna du skriver, på temats färg.
+Frame	Ram
+The wallpaper inside a thin accent frame, the time at the top.	Bakgrundsbilden i en tunn accentram, tiden överst.
+Glass	Glas
+A see-through card on a deep blur, with the time, the date and the password.	Ett genomskinligt kort på djup oskärpa, med tiden, datumet och lösenordet.
+Line	Linje
+A single accent line to type on, and the time small at the top.	En enda accentlinje att skriva på, och tiden liten överst.
+A prompt in the corner: the seconds ticking, your name, and a password: line to type after.	En prompt i hörnet: sekunderna som tickar, ditt namn och en rad password: att skriva efter.
+Neon	Neon
+A glowing clock, date and password ring in your accent colours on the dark.	Glödande klocka, datum och lösenordsring i dina accentfärger mot mörkret.
+Poster	Affisch
+Today's name across the whole screen, faint, with the time small over it.	Dagens namn över hela skärmen, svagt, med tiden liten ovanför.
+Orbit	Omlopp
+A ring in your two accents around the time and the date.	En ring i dina två accenter runt tiden och datumet.
+Dashboard	Översikt
+The time, then the battery, how long it has been on, and what is playing.	Tiden, sedan batteriet, hur länge datorn varit på och vad som spelas.
+No clock to watch: a greeting for the time of day over a deep blur.	Ingen klocka att titta på: en hälsning för tiden på dagen över djup oskärpa.
+Vertical	Lodrät
+The time turned on its side down a dark strip on the left.	Tiden vriden på sidan längs en mörk remsa till vänster.
+Duo	Duo
+Hours and minutes side by side, the minutes in the accent colour, split by a line.	Timmar och minuter sida vid sida, minuterna i accentfärgen, delade av en linje.
+Card	Kort
+Your picture (~/.face), your name and the password on one card at the bottom.	Din bild (~/.face), ditt namn och lösenordet på ett kort längst ner.
+Now playing	Spelas nu
+The song's cover, large, with its title and artist, and whether it plays.	Låtens omslag, stort, med titel och artist, och om den spelas.
+Binary	Binär
+The time in dots, hours over minutes, for those who read them.	Tiden i punkter, timmar över minuter, för den som kan läsa dem.
+Words	Ord
+The time as you'd say it, "twenty past eleven", large on the left.	Tiden som du skulle säga den, ”tjugo över elva”, stort till vänster.
+Day	Dag
+The time, and a bar of how much of today has already gone.	Tiden, och en stapel över hur mycket av dagen som gått.
+Calendar	Kalender
+The time beside this month's calendar, on one card.	Tiden bredvid månadens kalender, på ett kort.
+Weather	Väder
+The time and the sky where you are, looked up every half hour.	Tiden och himlen där du är, hämtad varje halvtimme.
+Quote	Citat
+A short line to read, a different one each day, over a deep blur.	En kort rad att läsa, en ny varje dag, över djup oskärpa.
+Your picture (~/.face) large in a ring of your two accents, your name under it.	Din bild (~/.face) stort i en ring av dina två accenter, ditt namn under.
+Battery	Batteri
+The time, the battery as a bar of blocks, and how long it has been on.	Tiden, batteriet som en stapel av block och hur länge datorn varit på.
+Custom	Egen
+Your own layout: place elements where you want them and save.	Din egen layout: placera element där du vill och spara.
+Drawn by Hyprland itself; needs nothing extra.	Ritas av Hyprland självt; behöver inget mer.
+Not checked yet	Inte kontrollerat än
+Aequalyn update	Uppdatering av Aequalyn
+Aequalyn is up to date.	Aequalyn är uppdaterat.
+Joined.	Ansluten.
+Could not join it.	Det gick inte att ansluta.
+Saving…	Sparar…
+Saved.	Sparat.
+Not saved.	Inte sparat.
+Connected now	Ansluten nu
+A network that does not announce itself; it is looked for by name.	Ett nätverk som inte visar sig; det söks efter namn.
+Metered	Begränsad data
+Priority	Prioritet
+IPv4 address	IPv4-adress
+DNS servers	DNS-servrar
+Band	Band
+MAC address	MAC-adress
+Installing…	Installerar…
+Without a layout	Utan layout
+Read the snapshots and their boot entries.	Läs ögonblicksbilderna och deras startposter.
+Your system is replaced with this snapshot's files; a backup entry is kept so you can undo it. Reboot afterwards.	Systemet ersätts med ögonblicksbildens filer; en säkerhetspost sparas så att du kan ångra. Starta om efteråt.
+Changes made in this session are temporary and are lost at reboot unless you restore.	Ändringar i den här sessionen är tillfälliga och försvinner vid omstart om du inte återställer.
+This cannot be undone. Their Limine boot entries go too.	Det här går inte att ångra. Deras startposter i Limine försvinner också.
+Click a snapshot above to pick it; a pre and its post go together.	Klicka på en ögonblicksbild ovan för att välja den; en före och dess efter hör ihop.
+Shape and colours	Form och färger
+Size and place	Storlek och plats
+What it shows	Vad den visar
+Middle	Mitten
+Down	Ner
+To the part on the left	Till delen till vänster
+To the part on the right	Till delen till höger
+Notifications	Aviseringar
+Keep awake	Håll vaken
+Night light	Nattljus
+Power mode	Energiläge
+Airplane mode	Flygplansläge
+Themes button	Knappen Teman
+A click opens the theme picker.	Ett klick öppnar temaväljaren.
+Layouts button	Knappen Layouter
+A click opens Arranging windows.	Ett klick öppnar Ordna fönster.
+A right click	Ett högerklick
+A middle click	Ett mittenklick
+Click	Klick
+Next layout	Nästa layout
+Previous layout	Föregående layout
+Next wallpaper	Nästa bakgrundsbild
+Random wallpaper	Slumpad bakgrundsbild
+Themes	Teman
+Its quick panel	Dess snabbpanel
+Nothing	Inget
+Nothing here	Inget här
+Bluetooth is off.	Bluetooth är av.
+Pair something new, or connect what it remembers.	Parkoppla något nytt, eller anslut det den minns.
+Pairing…	Parkopplar…
+Not connected	Inte ansluten
+Ready to pair	Redo att parkopplas
+Not used here: your window manager sizes the panel.	Används inte här: din fönsterhanterare bestämmer panelens storlek.
+Plume is turned off	Plume är avstängt
+The apps you keep at hand. Up to 4 docks on each edge of each screen; right-click a dock to come here.	Apparna du har till hands. Upp till 4 dockor på varje kant av varje skärm; högerklicka på en docka för att komma hit.
+Hiding	Döljande
+Docks are off	Dockor är av
+They show on the primary dock, Dock 1, after its pinned apps, while they are open. Delete Dock 1 and the next dock becomes primary.	De visas på huvuddockan, Docka 1, efter dess fästa appar, medan de är öppna. Tar du bort Docka 1 blir nästa docka huvuddocka.
+Docks show only the apps pinned to them.	Dockor visar bara apparna som är fästa på dem.
+The logos could not be read (is aequalyn-fastfetch installed?).	Logotyperna gick inte att läsa (är aequalyn-fastfetch installerat?).
+Your own	Dina egna
+The logo now runs in your own colours.	Logotypen har nu dina egna färger.
+Arch Linux drawn the Aequalyn way, in your colours, and Fastfetch's own Arch Linux logos in theirs.	Arch Linux på Aequalyns vis, i dina färger, och Fastfetchs egna Arch Linux-logotyper i sina.
+Your windows	Dina fönster
+Choose a new wallpaper	Välj en ny bakgrundsbild
+Try another theme	Prova ett annat tema
+Change how the bar looks	Ändra radens utseende
+Arrange my windows	Ordna mina fönster
+Connect headphones	Anslut hörlurar
+Make the screen dimmer	Gör skärmen mörkare
+Stop the screen locking	Hindra skärmen från att låsas
+The keys of the whole desktop, made yours.	Hela skrivbordets tangenter, på ditt sätt.
+Aequalyn's Hyprland config is not here, so there is nothing to change.	Aequalyns Hyprland-konfiguration finns inte här, så det finns inget att ändra.
+Every key as Aequalyn ships it	Alla tangenter som Aequalyn levererar dem
+Add Super, Ctrl, Alt or Shift: a key alone would be taken from every app.	Lägg till Super, Ctrl, Alt eller Shift: en ensam tangent skulle tas från alla appar.
+Keyboard shortcuts is turned off. Turn it on above to change keys; the ones already written stay as they are.	Kortkommandon är avstängt. Slå på det ovan för att ändra tangenter; de redan skrivna står kvar.
+Press the keys for it. Esc cancels.	Tryck tangenterna för det. Esc avbryter.
+Remove this key? The command is gone with it.	Ta bort tangenten? Kommandot försvinner med den.
+Now press the keys for it. Esc cancels.	Tryck nu tangenterna för det. Esc avbryter.
+Press the keys for your keybind. Esc cancels.	Tryck tangenterna för ditt kortkommando. Esc avbryter.
+A key on the keyboard itself; press it to change	En tangent på själva tangentbordet; tryck på den för att ändra
+Deleted: the key does nothing. The button brings it back.	Borttagen: tangenten gör inget. Knappen tar tillbaka den.
+Press the keys for it. Esc cancels; Backspace resets.	Tryck tangenterna för det. Esc avbryter; backsteg återställer.
+The Aequalyn login screens now use your theme's colours.	Aequalyns inloggningsskärmar använder nu temats färger.
+The Aequalyn login screens are back to their own colours.	Aequalyns inloggningsskärmar har sina egna färger igen.
+Giving the login screens your theme's colours…	Ger inloggningsskärmarna temats färger…
+Giving the login screens their own colours back…	Ger inloggningsskärmarna sina egna färger tillbaka…
+Autologin enabled.	Automatisk inloggning på.
+Autologin disabled.	Automatisk inloggning av.
+Enabling autologin…	Slår på automatisk inloggning…
+Disabling autologin…	Stänger av automatisk inloggning…
+No theme set	Inget tema valt
+Place and size	Plats och storlek
+Scale applies right away; positions, resolution, rotation and mirroring are set in the Arrange screens panel (Super + O).	Skalan gäller direkt; position, upplösning, rotation och spegling ställs in i panelen Ordna skärmar (Super + O).
+Scale applies right away; positions, resolution and rotation are set in the Arrange screens panel (Super + O).	Skalan gäller direkt; position, upplösning och rotation ställs in i panelen Ordna skärmar (Super + O).
+Screen off	Skärmen av
+Locked	Låst
+Asleep	I vila
+Kept awake: nothing happens	Hålls vaken: inget händer
+You step away	Du går ifrån
+Only the screen; nothing locks or sleeps.	Bara skärmen; inget låses eller somnar.
+Date	Datum
+User name	Användarnamn
+Day progress	Dagens förlopp
+Binary clock	Binär klocka
+Words time	Tiden i ord
+Elements	Element
+More	Mer
+Used everywhere: shell, panels, terminals, and supported apps.	Används överallt: skalet, paneler, terminaler och appar som stöds.
+Pick interface and monospace fonts separately.	Välj typsnitt för gränssnitt och fast bredd var för sig.
+Subpixel order	Subpixelordning
+How colours are made	Hur färger skapas
+The theme's own colours, whatever the wallpaper.	Temats egna färger, oavsett bakgrundsbild.
+On: picking a theme also puts on its first wallpaper. Off: only its colours; your wallpaper stays.	På: att välja ett tema tar även dess första bakgrundsbild. Av: bara färgerna; din bakgrundsbild är kvar.
+The bar, docks, Showcase, cursor and text can all have the same look. Super + Ctrl + M.	Raden, dockorna, Showcase, muspekaren och texten kan alla ha samma utseende. Super + Ctrl + M.
+The bar joins	Raden är med
+The docks join	Dockorna är med
+Showcase joins	Showcase är med
+The cursor joins	Muspekaren är med
+The one made in Plume.	Den som är gjord i Plume.
+The text joins	Texten är med
+One font: Showcase is in the UI font, or the UI font is Showcase's while Showcase leads.	Ett typsnitt: Showcase använder gränssnittets, eller gränssnittet Showcases när Showcase leder.
+Their colours too	Färgerna också
+Off: only the look; each keeps its own colours.	Av: bara utseendet; var och en behåller sina färger.
+A theme brings back the bar, docks, Showcase, cursor and fonts you last wore with it	Ett tema tar tillbaka raden, dockorna, Showcase, muspekaren och typsnitten du senast hade med det
+The picture behind everything. Changing it keeps your theme's colours.	Bilden bakom allt. Byter du den behålls temats färger.
+Change it over time	Byt med tiden
+Super + W shows the theme's wallpapers first, then the ones in your wallpaper folder. Other themes bring their own.	Super + W visar temats bakgrundsbilder först, sedan de i din mapp. Andra teman har egna.
+Wi-Fi is off.	Wi-Fi är av.
+Not connected.	Inte ansluten.
+More settings: the method, an anonymous identity, the server's domain and certificates	Fler inställningar: metoden, en anonym identitet, serverns domän och certifikat
+CA certificate file (optional; without one, the system's certificates are used)	CA-certifikatfil (valfritt; utan den används systemets)
+Show the password	Visa lösenordet
+Needs a sign-in	Kräver inloggning
+Needs a password	Kräver lösenord
+Alt + Tab: every window in one of twelve layouts, with live previews.	Alt + Tab: alla fönster i en av tolv layouter, med levande förhandsvisning.
+Alt + Tab: every window in one of twelve layouts.	Alt + Tab: alla fönster i en av tolv layouter.
+Square	Kvadratisk
+On by itself, for this machine: no blur, shadows or pointer effects.	På av sig själv för den här datorn: ingen oskärpa, inga skuggor eller pekareffekter.
+Off by itself: this machine does well without. For old hardware: no blur, shadows or pointer effects.	Av av sig själv: datorn klarar sig bra utan. För äldre hårdvara: ingen oskärpa, inga skuggor eller pekareffekter.
+No blur, shadows or pointer effects: faster on old hardware.	Ingen oskärpa, inga skuggor eller pekareffekter: snabbare på äldre hårdvara.
+The theme's background as the shade, with a touch of its accent in the blur.	Temats bakgrund som skugga, med en antydan av accenten i oskärpan.
+Light	Ljus
+Strong	Stark
+Window title	Fönstertitel
+Drag buttons to reorder / move Left & Right. 'icon' = window icon.	Dra knappar för att ordna dem eller flytta mellan vänster och höger. ”icon” = fönsterikon.
+Window layout is configured in ~/.config/labwc/rc.xml; run labwc --reconfigure to apply.	Fönsterlayouten ställs in i ~/.config/labwc/rc.xml; kör labwc --reconfigure för att använda den.
+Files	Filer
+Browser	Webbläsare
+App launcher	Appstartare
+Control center	Kontrollcenter
+Screenshot region	Skärmbild av område
+Reconfigure labwc	Läs in labwc igen
+Log out	Logga ut
+This key runs a labwc action. Giving it a command turns it into an Execute keybind.	Tangenten kör en labwc-åtgärd. Ger du den ett kommando blir den ett Execute-kommando.
+Saved. Labwc is reloading its keys.	Sparat. labwc läser in tangenterna igen.
+Your edits are written into rc.xml; reload after editing it by hand.	Dina ändringar skrivs i rc.xml; läs in igen efter att du redigerat för hand.
+Atelier drives wallpapers; colours are written to the labwc theme.	Atelier sköter bakgrundsbilder; färger skrivs till labwc-temat.
+Choose a colour	Välj en färg
+Theme colours and recent picks	Temats färger och senast valda
+Edit the layout string; drag not available in this QML environment.	Redigera layoutsträngen; det går inte att dra i den här QML-miljön.
+Generated keys live in keys.kdl; aequalyn-niri-binds keeps your own in user-keys.kdl.	Skapade tangenter finns i keys.kdl; aequalyn-niri-binds har dina i user-keys.kdl.
+Atelier follows niri workspaces; colours are written to colors.kdl.	Atelier följer niris arbetsytor; färger skrivs till colors.kdl.
+Needs translucent windows; niri blurs the wallpaper behind them.	Kräver genomskinliga fönster; niri gör bakgrundsbilden bakom dem suddig.
+Measured with <a href="https://fast.com">fast.com</a>	Mätt med <a href="https://fast.com">fast.com</a>
+Pick one	Välj en
+Static	Fast
+Theme set	Temats egna
+Slideshow	Bildspel
+Time of day	Tid på dagen
+Pick how wallpapers change. Each mode works from the picker, a keybind or the aequalyn-wallpaper command.	Välj hur bakgrundsbilder byts. Varje läge fungerar från väljaren, en tangent eller kommandot aequalyn-wallpaper.
+Videos (mp4, webm, mkv, mov) in this folder.	Videor (mp4, webm, mkv, mov) i den här mappen.
+Filmstrip	Filmremsa
+Carousel	Karusell
+Grid	Rutnät
+List	Lista
+Icon	Ikon
+How Super + T lays out themes. Ctrl + 1 to 8 switches it while it is open.	Hur Super + T lägger ut teman. Ctrl + 1 till 8 byter medan den är öppen.
+Card based layouts use their own placement.	Kortlayouter har sin egen placering.
+Nothing here yet	Inget här än
+A theme brings its colours and wallpapers; the look stays.	Ett tema har med sig färger och bakgrundsbilder; utseendet är kvar.
+Choose a wallpaper	Välj en bakgrundsbild
+Wallpaper picker	Bakgrundsväljare
+Wallpaper by time of day	Bakgrundsbild efter tid på dagen
+One wallpaper per workspace	En bakgrundsbild per arbetsyta
+Moving wallpapers	Rörliga bakgrundsbilder
+Choose a theme	Välj ett tema
+Apps use these colours	Appar använder de här färgerna
+Colour scheme	Färgschema
+Light or dark	Ljust eller mörkt
+A look for each theme	Ett utseende för varje tema
+Subpixel rendering	Subpixelvisning
+Aequalyn font	Typsnittet Aequalyn
+Bar shape	Radens form
+Bar look	Radens utseende
+Bar height	Radens höjd
+Bar see-through	Radens genomskinlighet
+Widgets on the bar	Widgetar i raden
+Hide a widget	Dölj en widget
+Dock position	Dockans plats
+Hide the dock	Dölj dockan
+Dock icons	Dockans ikoner
+Dock look	Dockans utseende
+Picker type	Väljarens typ
+Picker shape	Väljarens form
+Picker position	Väljarens plats
+Picker size	Väljarens storlek
+Fastfetch logo	Fastfetch-logotyp
+Terminal logo	Terminalens logotyp
+Logo colour	Logotypens färg
+Aequalyn wordmark	Aequalyns ordmärke
+Arch Linux logo	Arch Linux-logotyp
+Logo as a picture	Logotyp som bild
+Idle animation	Animation vid inaktivitet
+Screensaver scene	Skärmsläckarens scen
+Random scene	Slumpad scen
+Screensaver colours	Skärmsläckarens färger
+Screensaver clock	Skärmsläckarens klocka
+Preview the screensaver	Förhandsvisa skärmsläckaren
+SDDM theme	SDDM-tema
+Login screen theme	Inloggningsskärmens tema
+Login screen preview	Förhandsvisning av inloggningsskärmen
+Layouts in Super + L	Layouter i Super + L
+Built-in arrangement	Inbyggd ordning
+See-through windows	Genomskinliga fönster
+Blur behind panels	Oskärpa bakom paneler
+Colour of the blur	Oskärpans färg
+Switch windows	Byt fönster
+Switcher layout	Växlarens layout
+Switcher backdrop	Växlarens bakgrund
+Switcher effects	Växlarens effekter
+Design your own cursor	Rita din egen muspekare
+Cursor theme	Muspekartema
+Cursor size	Muspekarens storlek
+Pointer trail	Pekarspår
+Shake to find the pointer	Skaka för att hitta pekaren
+Hide the cursor	Dölj muspekaren
+Cursor looks	Muspekarens utseenden
+Cursor follows the theme	Muspekaren följer temat
+Cursor follows the bar or dock	Muspekaren följer raden eller dockan
+Natural scrolling	Naturlig rullning
+Go to a workspace	Gå till en arbetsyta
+Take a screenshot	Ta en skärmbild
+Open the app launcher	Öppna appstartaren
+Turn Wi-Fi on or off	Slå på eller av Wi-Fi
+Connect to a network	Anslut till ett nätverk
+Forget a network	Glöm ett nätverk
+Pair a device	Parkoppla en enhet
+Forget a device	Glöm en enhet
+Headphones sound quality	Hörlurarnas ljudkvalitet
+Clear clipboard history	Rensa urklippshistoriken
+Clipboard shortcut	Kortkommando för urklipp
+Desktop widgets	Skrivbordswidgetar
+Arrange widgets	Ordna widgetar
+Widget looks	Widgetarnas utseenden
+Clock faces	Urtavlor
+System readings	Systemets mätvärden
+Widgets follow the theme	Widgetar följer temat
+Widgets follow the bar or dock	Widgetar följer raden eller dockan
+Widget font	Widgetarnas typsnitt
+Music visualizer	Musikvisualiserare
+Music controls	Musikkontroller
+Album cover	Albumomslag
+Media looks	Medias utseenden
+Go to sleep	Gå i vila
+Check for updates	Sök efter uppdateringar
+Delete snapshots	Ta bort ögonblicksbilder
+Restore snapshot	Återställ ögonblicksbild
+Window list	Fönsterlista
+Titlebar buttons	Titelradens knappar
+Button order	Knapparnas ordning
+Button position	Knapparnas plats
+Button shape	Knapparnas form
+Titlebar colors	Titelradens färger
+Button colors	Knapparnas färger
+Desktop menu	Skrivbordsmeny
+Menu items	Menyposter
+Autologin	Automatisk inloggning
+Countdowns	Nedräkningar
+Cards	Kort
+Layouts	Layouter
+Compositor	Fönsterhanterare
+Reorder	Ordna om
+Any edge of every screen. Its panels open on the windows' side of it; on the left or the right its widgets stack, with their readings shortened, and the window title runs along the bar.	Vilken kant som helst på varje skärm. Panelerna öppnas mot fönstren; till vänster eller höger staplas widgetarna med förkortade värden, och fönstertiteln löper längs raden.
+One colour for every logo but Fastfetch's own Arch Linux ones, which keep theirs. Theme is the theme's own accent; the others are the terminal's colours, which change with the theme too.	En färg för alla logotyper utom Fastfetchs egna för Arch Linux, som behåller sina. Tema är temats egen accent; de andra är terminalens färger, som också ändras med temat.
+How the desktop looks behind this window, the theme and wallpaper pickers, the clipboard, the power menu, the launcher and Screens. Pick one and it plays behind this window; point at one to see it come and go.	Hur skrivbordet ser ut bakom det här fönstret, tema- och bakgrundsväljarna, urklipp, avstängningsmenyn, startaren och Skärmar. Välj en så spelas den bakom fönstret; peka på en för att se den komma och gå.
+The logo goes where it fits best.	Logotypen hamnar där den passar bäst.
+Text colour	Textfärg
+Back to one colour.	Tillbaka till en färg.
+The name on its own, large, or beside the mark. Wide logos go above the details when the layout is automatic.	Namnet för sig, stort, eller bredvid märket. Breda logotyper hamnar ovanför detaljerna när layouten är automatisk.
+One key of yours	En egen tangent
+That key has no name to bind. Try another.	Tangenten har inget namn att använda. Prova en annan.
+Say what the key should run.	Skriv vad tangenten ska köra.
+Say which keys the shortcut should use.	Ange vilka tangenter kortkommandot ska använda.
+That didn't work. Try again in a moment.	Det gick inte. Försök igen om en stund.
+Your docks	Dina dockor
+As much as fits	Så mycket som får plats
+Dim only has no blur.	Bara dämpa har ingen oskärpa.
+Not darker	Inte mörkare
+As each panel sets	Som varje panel anger
+Show the key's password (if it has one)	Visa nyckelns lösenord (om den har ett)
+Type the network's name first.	Skriv nätverkets namn först.
+Nothing brought back.	Inget togs tillbaka.
+Aequalyn is up to date	Aequalyn är uppdaterat
+An update is ready	En uppdatering är klar
+Couldn't reach GitHub	Det gick inte att nå GitHub
+Install Aequalyn	Installera Aequalyn
+It is asking already: answer its approval window.	Den frågar redan: svara i godkännandefönstret.
+The installer is open already.	Installeraren är redan öppen.
+Install Aequalyn denied	Installera Aequalyn: nekades
+Install Aequalyn failed	Installera Aequalyn: misslyckades
+The approval window was denied or timed out; nothing started.	Godkännandet nekades eller tog för lång tid; inget startades.
+Clock & date	Klocka och datum
+CPU usage	CPU-användning
+System tray	Systemfält
+Screen recorder	Skärminspelare
+Apps menu (Arch)	Appmeny (Arch)
+Clipscape (clipboard history)	Clipscape (urklippshistorik)
+Showcase (desktop widgets)	Showcase (skrivbordswidgetar)
+Caffeine (idle inhibit)	Caffeine (håller vaken)
+Cursor effects (Plume)	Muspekareffekter (Plume)
+Window layout	Fönsterlayout
+Connected to %1.	Ansluten till %1.
+strong signal	stark signal
+good signal	bra signal
+weak signal	svag signal
+connected	ansluten
+Saved password: %1	Sparat lösenord: %1
+Sign in to “%1”	Logga in på ”%1”
+The password for “%1”	Lösenordet till ”%1”
+Joining %1…	Ansluter till %1…
+Keeps %1 by number	Behåller %1 till antalet
+%1% of the boot partition	%1% av startpartitionen
+%1 in the Limine menu	%1 i Limine-menyn
+Last saved: %1	Senast sparat: %1
+Restore snapshot #%1?	Återställa ögonblicksbild #%1?
+Snapshot #%1 is running now	Ögonblicksbild #%1 körs nu
+%1 snapshots	%1 ögonblicksbilder
+Delete 1 snapshot?	Ta bort 1 ögonblicksbild?
+Delete %1 snapshots?	Ta bort %1 ögonblicksbilder?
+%1 selected	%1 valda
+Snapshot #%1 taken.	Ögonblicksbild #%1 skapad.
+Deleted %1.	%1 borttaget.
+Nothing deleted.	Inget togs bort.
+Snapshot #%1 restored. Reboot to use it.	Ögonblicksbild #%1 återställd. Starta om för att använda den.
+Running from snapshot #%1	Körs från ögonblicksbild #%1
+Saved to %1	Sparat i %1
+Couldn't save: %1	Det gick inte att spara: %1
+Couldn't save (exit %1)	Det gick inte att spara (kod %1)
+Couldn't bring it back: %1	Det gick inte att ta tillbaka: %1
+Couldn't bring it back (exit %1)	Det gick inte att ta tillbaka (kod %1)
+System %1  ·  shell %2	System %1  ·  skal %2
+from %1	från %1
+Install failed (exit %1).	Installationen misslyckades (kod %1).
+Not changed: %1	Inte ändrat: %1
+The logo is now above the details.	Logotypen är nu ovanför detaljerna.
+The logo is now below the details.	Logotypen är nu nedanför detaljerna.
+The logo is now on the left of the details.	Logotypen är nu till vänster om detaljerna.
+The logo is now on the right of the details.	Logotypen är nu till höger om detaljerna.
+The logo is now in the text colour.	Logotypen har nu textfärgen.
+The logo is now in the theme's colour.	Logotypen har nu temats färg.
+The logo is now %1.	Logotypen är nu %1.
+The logo now runs in the %1 gradient.	Logotypen har nu toningen %1.
+The gradient now runs top to bottom.	Toningen går nu uppifrån och ner.
+The gradient now runs left to right.	Toningen går nu från vänster till höger.
+The gradient now runs corner to corner.	Toningen går nu från hörn till hörn.
+In use · %1	Används · %1
+In use: %1 (%2).	Används: %1 (%2).
+%1 keys of yours	%1 egna tangenter
+one deleted	en borttagen
+%1 deleted	%1 borttagna
+That's %1.	Det är %1.
+Aequalyn's own: %1	Aequalyns egen: %1
+Cannot bring it back: that's %1.	Går inte att ta tillbaka: det är %1.
+%1 keys from niri's KDL, shown with Aequalyn's names.	%1 tangenter från niris KDL, visade med Aequalyns namn.
+%1 keys from labwc's rc.xml. Click Edit to change one.	%1 tangenter från labwcs rc.xml. Klicka på Redigera för att ändra en.
+Could not apply the change: %1	Ändringen gick inte att tillämpa: %1
+That key is already used by %1.	Tangenten används redan av %1.
+One look everywhere is on: the look here comes from %1 (Theme page). What you set is kept.	Ett utseende överallt är på: utseendet här kommer från %1 (sidan Tema). Det du ställer in sparas.
+%1 is on, with %2 wallpaper.	%1 är på, med %2 bakgrundsbild.
+%1 is on, with %2 wallpapers.	%1 är på, med %2 bakgrundsbilder.
+Applied %1.	%1 används nu.
+Applying %1…	Tillämpar %1…
+Previewing %1 for 10 seconds…	Förhandsvisar %1 i 10 sekunder…
+Apply failed: %1	Det gick inte att tillämpa: %1
+Autologin change failed: %1	Ändringen av automatisk inloggning misslyckades: %1
+Could not change the login screen's colours: %1	Inloggningsskärmens färger gick inte att ändra: %1
+Current: %1	Nuvarande: %1
+Selected: %1	Vald: %1
+Now: %1. Each phase starts at the hour shown.	Nu: %1. Varje fas börjar vid timmen som visas.
+Workspaces without an assignment get their own pick from the folder. In Wallpapers, Enter assigns the selection to workspace %1.	Arbetsytor utan tilldelning får en egen ur mappen. I Bakgrundsbilder tilldelar Enter valet till arbetsyta %1.
+For themes in every picker layout. “Same as the bar” follows its shape.	För teman i alla väljarens layouter. ”Samma som raden” följer dess form.
+For wallpapers in every picker layout. “Same as the bar” follows its shape.	För bakgrundsbilder i alla väljarens layouter. ”Samma som raden” följer dess form.
+What the Showcase shows: theme picker	Vad Showcase visar: temaväljare
+What the Showcase shows: wallpaper picker	Vad Showcase visar: bakgrundsväljare
+Pinned: %1	Fäst: %1
+%1 ensemble	ensemblen %1
+%1 of %2 docks follow the bar	%1 av %2 dockor följer raden
+%1 looks in five families. Picking one replaces the whole look except the colors.	%1 utseenden i fem familjer. Att välja ett ersätter hela utseendet utom färgerna.
+%1 docks, up to 16 on each screen	%1 dockor, upp till 16 på varje skärm
+%1 tile	rutan %1
+Mono	Mono
+Terminal	Terminal
+Zen	Zen
+Avatar	Avatar
+Hinting	Hinting
+Dock %1	Dock %1

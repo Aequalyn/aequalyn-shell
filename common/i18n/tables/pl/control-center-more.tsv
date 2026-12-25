@@ -1,0 +1,475 @@
+Couldn't read the snapshots.	Nie udało się odczytać migawek.
+Done.	Gotowe.
+The snapshot command failed.	Polecenie migawki nie powiodło się.
+This session is a temporary copy. Open Settings → Backup and restore it before rebooting, or changes made now will be lost.	Ta sesja to kopia tymczasowa. Otwórz Ustawienia → Kopia zapasowa i przywróć ją przed ponownym uruchomieniem, inaczej obecne zmiany przepadną.
+The restore failed.	Przywracanie nie powiodło się.
+More options	Więcej opcji
+Turned off: nothing of it runs, and the settings below wait until it is back on.	Wyłączone: nic z tego nie działa, a ustawienia poniżej czekają na ponowne włączenie.
+Search...	Szukaj...
+Classic	Klasyczny
+The time, your name and the password over the blurred wallpaper.	Godzina, twoje imię i hasło na rozmytej tapecie.
+Clean	Czysty
+A big clock and the date over a soft blur, a round password line under them.	Duży zegar i data na miękkim rozmyciu, pod nimi zaokrąglone pole hasła.
+Only your theme's colour: a large clock, the date, the password line at the bottom.	Tylko kolor motywu: duży zegar, data i pole hasła na dole.
+Corner	Róg
+The wallpaper as it is; the time in the lower left, the password in the lower right.	Tapeta bez zmian; godzina w lewym dolnym rogu, hasło w prawym.
+Pill	Pigułka
+One pill in the middle holding the time and the password.	Jedna pigułka pośrodku z godziną i hasłem.
+Split	Podzielony
+A panel down the left with the time, the date and your name; the wallpaper beside it.	Panel po lewej z godziną, datą i twoim imieniem; obok tapeta.
+Stack	Stos
+Hours over minutes, large, the minutes in the accent colour.	Godziny nad minutami, duże, minuty w kolorze akcentu.
+Dot	Kropka
+Nothing but a greeting and the dots you type, on your theme's colour.	Tylko powitanie i wpisywane kropki na kolorze motywu.
+Frame	Rama
+The wallpaper inside a thin accent frame, the time at the top.	Tapeta w cienkiej ramce akcentu, godzina u góry.
+Glass	Szkło
+A see-through card on a deep blur, with the time, the date and the password.	Przezroczysta karta na głębokim rozmyciu, z godziną, datą i hasłem.
+Line	Linia
+A single accent line to type on, and the time small at the top.	Jedna linia akcentu do pisania i mała godzina u góry.
+A prompt in the corner: the seconds ticking, your name, and a password: line to type after.	Wiersz poleceń w rogu: tykające sekundy, twoje imię i wiersz password:, po którym piszesz.
+Neon	Neon
+A glowing clock, date and password ring in your accent colours on the dark.	Świecący zegar, data i pierścień hasła w kolorach akcentu na ciemnym tle.
+Poster	Plakat
+Today's name across the whole screen, faint, with the time small over it.	Nazwa dnia na całym ekranie, blada, z małą godziną nad nią.
+Orbit	Orbita
+A ring in your two accents around the time and the date.	Pierścień w dwóch akcentach wokół godziny i daty.
+Dashboard	Pulpit danych
+The time, then the battery, how long it has been on, and what is playing.	Godzina, potem bateria, czas działania i to, co jest odtwarzane.
+No clock to watch: a greeting for the time of day over a deep blur.	Bez zegara: powitanie na porę dnia na głębokim rozmyciu.
+Vertical	Pionowy
+The time turned on its side down a dark strip on the left.	Godzina obrócona na bok na ciemnym pasie po lewej.
+Duo	Duet
+Hours and minutes side by side, the minutes in the accent colour, split by a line.	Godziny i minuty obok siebie, minuty w kolorze akcentu, rozdzielone linią.
+Card	Karta
+Your picture (~/.face), your name and the password on one card at the bottom.	Twoje zdjęcie (~/.face), imię i hasło na jednej karcie na dole.
+Now playing	Teraz odtwarzane
+The song's cover, large, with its title and artist, and whether it plays.	Okładka utworu, duża, z tytułem i wykonawcą oraz stanem odtwarzania.
+Binary	Binarny
+The time in dots, hours over minutes, for those who read them.	Godzina w kropkach, godziny nad minutami, dla tych, którzy umieją je czytać.
+Words	Słowa
+The time as you'd say it, "twenty past eleven", large on the left.	Godzina tak, jak się ją mówi, „dwadzieścia po jedenastej”, duża po lewej.
+Day	Dzień
+The time, and a bar of how much of today has already gone.	Godzina i pasek pokazujący, ile dnia już minęło.
+Calendar	Kalendarz
+The time beside this month's calendar, on one card.	Godzina obok kalendarza tego miesiąca, na jednej karcie.
+Weather	Pogoda
+The time and the sky where you are, looked up every half hour.	Godzina i niebo tam, gdzie jesteś, sprawdzane co pół godziny.
+Quote	Cytat
+A short line to read, a different one each day, over a deep blur.	Krótkie zdanie do przeczytania, codziennie inne, na głębokim rozmyciu.
+Your picture (~/.face) large in a ring of your two accents, your name under it.	Twoje zdjęcie (~/.face), duże, w pierścieniu dwóch akcentów, pod nim imię.
+Battery	Bateria
+The time, the battery as a bar of blocks, and how long it has been on.	Godzina, bateria jako pasek z bloczków i czas działania.
+Custom	Własny
+Your own layout: place elements where you want them and save.	Twój własny układ: umieść elementy, gdzie chcesz, i zapisz.
+Drawn by Hyprland itself; needs nothing extra.	Rysowane przez sam Hyprland; nie wymaga niczego więcej.
+Not checked yet	Jeszcze nie sprawdzono
+Aequalyn update	Aktualizacja Aequalyn
+Aequalyn is up to date.	Aequalyn jest aktualny.
+Joined.	Dołączono.
+Could not join it.	Nie udało się dołączyć.
+Saving…	Zapisywanie…
+Saved.	Zapisano.
+Not saved.	Nie zapisano.
+Connected now	Teraz połączono
+A network that does not announce itself; it is looked for by name.	Sieć, która się nie ogłasza; szukana jest po nazwie.
+Metered	Limitowane dane
+Priority	Priorytet
+IPv4 address	Adres IPv4
+DNS servers	Serwery DNS
+Band	Pasmo
+MAC address	Adres MAC
+Installing…	Instalowanie…
+Without a layout	Bez układu
+Read the snapshots and their boot entries.	Odczytaj migawki i ich wpisy startowe.
+Your system is replaced with this snapshot's files; a backup entry is kept so you can undo it. Reboot afterwards.	System zostanie zastąpiony plikami z tej migawki; zostaje wpis zapasowy, by można było to cofnąć. Potem uruchom ponownie.
+Changes made in this session are temporary and are lost at reboot unless you restore.	Zmiany w tej sesji są tymczasowe i przepadną po ponownym uruchomieniu, jeśli jej nie przywrócisz.
+This cannot be undone. Their Limine boot entries go too.	Tego nie można cofnąć. Ich wpisy w Limine też znikną.
+Click a snapshot above to pick it; a pre and its post go together.	Kliknij migawkę powyżej, by ją wybrać; „przed” i jej „po” idą razem.
+Shape and colours	Kształt i kolory
+Size and place	Rozmiar i miejsce
+What it shows	Co pokazuje
+Middle	Środek
+Down	W dół
+To the part on the left	Do części po lewej
+To the part on the right	Do części po prawej
+Notifications	Powiadomienia
+Keep awake	Nie usypiaj
+Night light	Nocne światło
+Power mode	Tryb zasilania
+Airplane mode	Tryb samolotowy
+Themes button	Przycisk Motywy
+A click opens the theme picker.	Kliknięcie otwiera wybór motywu.
+Layouts button	Przycisk Układy
+A click opens Arranging windows.	Kliknięcie otwiera Układanie okien.
+A right click	Prawy klik
+A middle click	Środkowy klik
+Click	Klik
+Next layout	Następny układ
+Previous layout	Poprzedni układ
+Next wallpaper	Następna tapeta
+Random wallpaper	Losowa tapeta
+Themes	Motywy
+Its quick panel	Jego szybki panel
+Nothing	Nic
+Nothing here	Nic tutaj
+Bluetooth is off.	Bluetooth jest wyłączony.
+Pair something new, or connect what it remembers.	Sparuj coś nowego albo połącz coś zapamiętanego.
+Pairing…	Parowanie…
+Not connected	Niepołączone
+Ready to pair	Gotowe do parowania
+Not used here: your window manager sizes the panel.	Tu nieużywane: rozmiar panelu ustala menedżer okien.
+Plume is turned off	Plume jest wyłączone
+The apps you keep at hand. Up to 4 docks on each edge of each screen; right-click a dock to come here.	Aplikacje, które masz pod ręką. Do 4 doków na każdej krawędzi każdego ekranu; prawy klik na doku prowadzi tutaj.
+Hiding	Ukrywanie
+Docks are off	Doki są wyłączone
+They show on the primary dock, Dock 1, after its pinned apps, while they are open. Delete Dock 1 and the next dock becomes primary.	Pojawiają się na głównym doku, Doku 1, za przypiętymi aplikacjami, dopóki są otwarte. Po usunięciu Doku 1 głównym zostaje następny.
+Docks show only the apps pinned to them.	Doki pokazują tylko przypięte do nich aplikacje.
+The logos could not be read (is aequalyn-fastfetch installed?).	Nie udało się odczytać logo (czy aequalyn-fastfetch jest zainstalowany?).
+Your own	Twoje własne
+The logo now runs in your own colours.	Logo ma teraz twoje własne kolory.
+Arch Linux drawn the Aequalyn way, in your colours, and Fastfetch's own Arch Linux logos in theirs.	Arch Linux w stylu Aequalyn, w twoich kolorach, oraz własne logo Arch Linux z Fastfetch w ich kolorach.
+Your windows	Twoje okna
+Choose a new wallpaper	Wybierz nową tapetę
+Try another theme	Wypróbuj inny motyw
+Change how the bar looks	Zmień wygląd paska
+Arrange my windows	Ułóż moje okna
+Connect headphones	Podłącz słuchawki
+Make the screen dimmer	Przyciemnij ekran
+Stop the screen locking	Wyłącz blokowanie ekranu
+The keys of the whole desktop, made yours.	Klawisze całego pulpitu po twojemu.
+Aequalyn's Hyprland config is not here, so there is nothing to change.	Nie ma tu konfiguracji Hyprland z Aequalyn, więc nie ma czego zmieniać.
+Every key as Aequalyn ships it	Każdy klawisz tak, jak dostarcza Aequalyn
+Add Super, Ctrl, Alt or Shift: a key alone would be taken from every app.	Dodaj Super, Ctrl, Alt lub Shift: sam klawisz zostałby zabrany każdej aplikacji.
+Keyboard shortcuts is turned off. Turn it on above to change keys; the ones already written stay as they are.	Skróty klawiszowe są wyłączone. Włącz je powyżej, by zmieniać klawisze; zapisane już zostają bez zmian.
+Press the keys for it. Esc cancels.	Naciśnij klawisze. Esc anuluje.
+Remove this key? The command is gone with it.	Usunąć ten klawisz? Polecenie też zniknie.
+Now press the keys for it. Esc cancels.	Teraz naciśnij klawisze. Esc anuluje.
+Press the keys for your keybind. Esc cancels.	Naciśnij klawisze swojego skrótu. Esc anuluje.
+A key on the keyboard itself; press it to change	Klawisz na samej klawiaturze; naciśnij, by zmienić
+Deleted: the key does nothing. The button brings it back.	Usunięty: klawisz nic nie robi. Przycisk go przywraca.
+Press the keys for it. Esc cancels; Backspace resets.	Naciśnij klawisze. Esc anuluje; Backspace przywraca.
+The Aequalyn login screens now use your theme's colours.	Ekrany logowania Aequalyn używają teraz kolorów twojego motywu.
+The Aequalyn login screens are back to their own colours.	Ekrany logowania Aequalyn mają znów własne kolory.
+Giving the login screens your theme's colours…	Nadawanie ekranom logowania kolorów motywu…
+Giving the login screens their own colours back…	Przywracanie ekranom logowania własnych kolorów…
+Autologin enabled.	Automatyczne logowanie włączone.
+Autologin disabled.	Automatyczne logowanie wyłączone.
+Enabling autologin…	Włączanie automatycznego logowania…
+Disabling autologin…	Wyłączanie automatycznego logowania…
+No theme set	Nie ustawiono motywu
+Place and size	Miejsce i rozmiar
+Scale applies right away; positions, resolution, rotation and mirroring are set in the Arrange screens panel (Super + O).	Skala działa od razu; położenie, rozdzielczość, obrót i klonowanie ustawisz w panelu Ułóż ekrany (Super + O).
+Scale applies right away; positions, resolution and rotation are set in the Arrange screens panel (Super + O).	Skala działa od razu; położenie, rozdzielczość i obrót ustawisz w panelu Ułóż ekrany (Super + O).
+Screen off	Ekran wyłączony
+Locked	Zablokowany
+Asleep	Uśpiony
+Kept awake: nothing happens	Nie zasypia: nic się nie dzieje
+You step away	Odchodzisz
+Only the screen; nothing locks or sleeps.	Tylko ekran; nic się nie blokuje ani nie zasypia.
+Date	Data
+User name	Nazwa użytkownika
+Day progress	Postęp dnia
+Binary clock	Zegar binarny
+Words time	Godzina słowami
+Elements	Elementy
+More	Więcej
+Used everywhere: shell, panels, terminals, and supported apps.	Używana wszędzie: powłoka, panele, terminale i obsługiwane aplikacje.
+Pick interface and monospace fonts separately.	Wybierz osobno czcionkę interfejsu i o stałej szerokości.
+Subpixel order	Kolejność subpikseli
+How colours are made	Jak powstają kolory
+The theme's own colours, whatever the wallpaper.	Własne kolory motywu, niezależnie od tapety.
+On: picking a theme also puts on its first wallpaper. Off: only its colours; your wallpaper stays.	Wł.: wybór motywu ustawia też jego pierwszą tapetę. Wył.: tylko kolory; twoja tapeta zostaje.
+The bar, docks, Showcase, cursor and text can all have the same look. Super + Ctrl + M.	Pasek, doki, Showcase, kursor i tekst mogą mieć ten sam wygląd. Super + Ctrl + M.
+The bar joins	Pasek dołącza
+The docks join	Doki dołączają
+Showcase joins	Showcase dołącza
+The cursor joins	Kursor dołącza
+The one made in Plume.	Ten zrobiony w Plume.
+The text joins	Tekst dołącza
+One font: Showcase is in the UI font, or the UI font is Showcase's while Showcase leads.	Jedna czcionka: Showcase używa czcionki interfejsu albo interfejs czcionki Showcase, gdy ono prowadzi.
+Their colours too	Także kolory
+Off: only the look; each keeps its own colours.	Wył.: tylko wygląd; każdy zachowuje swoje kolory.
+A theme brings back the bar, docks, Showcase, cursor and fonts you last wore with it	Motyw przywraca pasek, doki, Showcase, kursor i czcionki, których ostatnio z nim używano
+The picture behind everything. Changing it keeps your theme's colours.	Obraz za wszystkim. Jego zmiana zachowuje kolory motywu.
+Change it over time	Zmieniaj z czasem
+Super + W shows the theme's wallpapers first, then the ones in your wallpaper folder. Other themes bring their own.	Super + W pokazuje najpierw tapety motywu, potem te z twojego folderu. Inne motywy mają własne.
+Wi-Fi is off.	Wi-Fi jest wyłączone.
+Not connected.	Brak połączenia.
+More settings: the method, an anonymous identity, the server's domain and certificates	Więcej ustawień: metoda, tożsamość anonimowa, domena serwera i certyfikaty
+CA certificate file (optional; without one, the system's certificates are used)	Plik certyfikatu CA (opcjonalnie; bez niego używane są systemowe)
+Show the password	Pokaż hasło
+Needs a sign-in	Wymaga zalogowania
+Needs a password	Wymaga hasła
+Alt + Tab: every window in one of twelve layouts, with live previews.	Alt + Tab: wszystkie okna w jednym z dwunastu układów, z podglądem na żywo.
+Alt + Tab: every window in one of twelve layouts.	Alt + Tab: wszystkie okna w jednym z dwunastu układów.
+Square	Kwadratowe
+On by itself, for this machine: no blur, shadows or pointer effects.	Włączone samo dla tego komputera: bez rozmycia, cieni i efektów wskaźnika.
+Off by itself: this machine does well without. For old hardware: no blur, shadows or pointer effects.	Wyłączone samo: ten komputer go nie potrzebuje. Dla starego sprzętu: bez rozmycia, cieni i efektów wskaźnika.
+No blur, shadows or pointer effects: faster on old hardware.	Bez rozmycia, cieni i efektów wskaźnika: szybciej na starym sprzęcie.
+The theme's background as the shade, with a touch of its accent in the blur.	Tło motywu jako przyciemnienie, z odrobiną akcentu w rozmyciu.
+Light	Jasny
+Strong	Silny
+Window title	Tytuł okna
+Drag buttons to reorder / move Left & Right. 'icon' = window icon.	Przeciągaj przyciski, by zmienić kolejność lub stronę. „icon” = ikona okna.
+Window layout is configured in ~/.config/labwc/rc.xml; run labwc --reconfigure to apply.	Układ okien ustawia się w ~/.config/labwc/rc.xml; uruchom labwc --reconfigure, by zastosować.
+Files	Pliki
+Browser	Przeglądarka
+App launcher	Program uruchamiający
+Control center	Centrum sterowania
+Screenshot region	Zrzut obszaru
+Reconfigure labwc	Wczytaj labwc ponownie
+Log out	Wyloguj
+This key runs a labwc action. Giving it a command turns it into an Execute keybind.	Ten klawisz uruchamia akcję labwc. Podanie polecenia zmienia go w skrót Execute.
+Saved. Labwc is reloading its keys.	Zapisano. labwc wczytuje klawisze.
+Your edits are written into rc.xml; reload after editing it by hand.	Zmiany trafiają do rc.xml; wczytaj ponownie po ręcznej edycji.
+Atelier drives wallpapers; colours are written to the labwc theme.	Atelier steruje tapetami; kolory trafiają do motywu labwc.
+Choose a colour	Wybierz kolor
+Theme colours and recent picks	Kolory motywu i ostatnio wybrane
+Edit the layout string; drag not available in this QML environment.	Edytuj ciąg układu; przeciąganie jest niedostępne w tym środowisku QML.
+Generated keys live in keys.kdl; aequalyn-niri-binds keeps your own in user-keys.kdl.	Wygenerowane klawisze są w keys.kdl; aequalyn-niri-binds trzyma twoje w user-keys.kdl.
+Atelier follows niri workspaces; colours are written to colors.kdl.	Atelier podąża za obszarami niri; kolory trafiają do colors.kdl.
+Needs translucent windows; niri blurs the wallpaper behind them.	Wymaga przezroczystych okien; niri rozmywa za nimi tapetę.
+Measured with <a href="https://fast.com">fast.com</a>	Zmierzono przez <a href="https://fast.com">fast.com</a>
+Pick one	Wybierz jeden
+Static	Stała
+Theme set	Z motywu
+Slideshow	Pokaz slajdów
+Time of day	Pora dnia
+Pick how wallpapers change. Each mode works from the picker, a keybind or the aequalyn-wallpaper command.	Wybierz, jak zmieniają się tapety. Każdy tryb działa z wyboru tapety, skrótu lub polecenia aequalyn-wallpaper.
+Videos (mp4, webm, mkv, mov) in this folder.	Filmy (mp4, webm, mkv, mov) w tym folderze.
+Filmstrip	Taśma filmowa
+Carousel	Karuzela
+Grid	Siatka
+List	Lista
+Icon	Ikona
+How Super + T lays out themes. Ctrl + 1 to 8 switches it while it is open.	Jak Super + T układa motywy. Ctrl + 1 do 8 przełącza, gdy jest otwarte.
+Card based layouts use their own placement.	Układy z kart mają własne rozmieszczenie.
+Nothing here yet	Jeszcze nic tu nie ma
+A theme brings its colours and wallpapers; the look stays.	Motyw przynosi kolory i tapety; wygląd zostaje.
+Choose a wallpaper	Wybierz tapetę
+Wallpaper picker	Wybór tapety
+Wallpaper by time of day	Tapeta zależna od pory dnia
+One wallpaper per workspace	Jedna tapeta na obszar roboczy
+Moving wallpapers	Ruchome tapety
+Choose a theme	Wybierz motyw
+Apps use these colours	Aplikacje używają tych kolorów
+Colour scheme	Schemat kolorów
+Light or dark	Jasny lub ciemny
+A look for each theme	Wygląd dla każdego motywu
+Subpixel rendering	Wygładzanie subpikselowe
+Aequalyn font	Czcionka Aequalyn
+Bar shape	Kształt paska
+Bar look	Wygląd paska
+Bar height	Wysokość paska
+Bar see-through	Przezroczystość paska
+Widgets on the bar	Widżety na pasku
+Hide a widget	Ukryj widżet
+Dock position	Położenie doku
+Hide the dock	Ukryj dok
+Dock icons	Ikony doku
+Dock look	Wygląd doku
+Picker type	Rodzaj wyboru
+Picker shape	Kształt wyboru
+Picker position	Położenie wyboru
+Picker size	Rozmiar wyboru
+Fastfetch logo	Logo Fastfetch
+Terminal logo	Logo w terminalu
+Logo colour	Kolor logo
+Aequalyn wordmark	Napis Aequalyn
+Arch Linux logo	Logo Arch Linux
+Logo as a picture	Logo jako obraz
+Idle animation	Animacja bezczynności
+Screensaver scene	Scena wygaszacza
+Random scene	Losowa scena
+Screensaver colours	Kolory wygaszacza
+Screensaver clock	Zegar wygaszacza
+Preview the screensaver	Podgląd wygaszacza
+SDDM theme	Motyw SDDM
+Login screen theme	Motyw ekranu logowania
+Login screen preview	Podgląd ekranu logowania
+Layouts in Super + L	Układy w Super + L
+Built-in arrangement	Wbudowane ułożenie
+See-through windows	Przezroczyste okna
+Blur behind panels	Rozmycie za panelami
+Colour of the blur	Kolor rozmycia
+Switch windows	Przełącz okna
+Switcher layout	Układ przełącznika
+Switcher backdrop	Tło przełącznika
+Switcher effects	Efekty przełącznika
+Design your own cursor	Zaprojektuj własny kursor
+Cursor theme	Motyw kursora
+Cursor size	Rozmiar kursora
+Pointer trail	Smuga wskaźnika
+Shake to find the pointer	Potrząśnij, by znaleźć wskaźnik
+Hide the cursor	Ukryj kursor
+Cursor looks	Wyglądy kursora
+Cursor follows the theme	Kursor podąża za motywem
+Cursor follows the bar or dock	Kursor podąża za paskiem lub dokiem
+Natural scrolling	Naturalne przewijanie
+Go to a workspace	Przejdź do obszaru roboczego
+Take a screenshot	Zrób zrzut ekranu
+Open the app launcher	Otwórz program uruchamiający
+Turn Wi-Fi on or off	Włącz lub wyłącz Wi-Fi
+Connect to a network	Połącz z siecią
+Forget a network	Zapomnij sieć
+Pair a device	Sparuj urządzenie
+Forget a device	Zapomnij urządzenie
+Headphones sound quality	Jakość dźwięku słuchawek
+Clear clipboard history	Wyczyść historię schowka
+Clipboard shortcut	Skrót schowka
+Desktop widgets	Widżety pulpitu
+Arrange widgets	Ułóż widżety
+Widget looks	Wyglądy widżetów
+Clock faces	Tarcze zegarów
+System readings	Odczyty systemu
+Widgets follow the theme	Widżety podążają za motywem
+Widgets follow the bar or dock	Widżety podążają za paskiem lub dokiem
+Widget font	Czcionka widżetów
+Music visualizer	Wizualizacja muzyki
+Music controls	Sterowanie muzyką
+Album cover	Okładka albumu
+Media looks	Wyglądy Multimediów
+Go to sleep	Uśpij
+Check for updates	Sprawdź aktualizacje
+Delete snapshots	Usuń migawki
+Restore snapshot	Przywróć migawkę
+Window list	Lista okien
+Titlebar buttons	Przyciski paska tytułu
+Button order	Kolejność przycisków
+Button position	Położenie przycisków
+Button shape	Kształt przycisków
+Titlebar colors	Kolory paska tytułu
+Button colors	Kolory przycisków
+Desktop menu	Menu pulpitu
+Menu items	Pozycje menu
+Autologin	Automatyczne logowanie
+Countdowns	Odliczanie
+Cards	Karty
+Layouts	Układy
+Compositor	Kompozytor
+Reorder	Zmień kolejność
+Any edge of every screen. Its panels open on the windows' side of it; on the left or the right its widgets stack, with their readings shortened, and the window title runs along the bar.	Dowolna krawędź każdego ekranu. Panele otwierają się od strony okien; po lewej lub prawej widżety układają się w stos ze skróconymi odczytami, a tytuł okna biegnie wzdłuż paska.
+One colour for every logo but Fastfetch's own Arch Linux ones, which keep theirs. Theme is the theme's own accent; the others are the terminal's colours, which change with the theme too.	Jeden kolor dla każdego logo oprócz własnych logo Arch Linux z Fastfetch, które zachowują swoje. Motyw to akcent motywu; pozostałe to kolory terminala, które też zmieniają się z motywem.
+How the desktop looks behind this window, the theme and wallpaper pickers, the clipboard, the power menu, the launcher and Screens. Pick one and it plays behind this window; point at one to see it come and go.	Jak wygląda pulpit za tym oknem, wyborem motywu i tapety, schowkiem, menu zasilania, programem uruchamiającym i Ekranami. Wybierz jeden, a zagra za tym oknem; wskaż, by zobaczyć, jak się pojawia i znika.
+The logo goes where it fits best.	Logo trafia tam, gdzie najlepiej pasuje.
+Text colour	Kolor tekstu
+Back to one colour.	Z powrotem do jednego koloru.
+The name on its own, large, or beside the mark. Wide logos go above the details when the layout is automatic.	Sama nazwa, duża, albo obok znaku. Szerokie logo trafiają nad szczegóły, gdy układ jest automatyczny.
+One key of yours	Jeden własny klawisz
+That key has no name to bind. Try another.	Ten klawisz nie ma nazwy, do której można przypisać skrót. Spróbuj innego.
+Say what the key should run.	Podaj, co ma uruchamiać skrót.
+Say which keys the shortcut should use.	Podaj, jakich klawiszy ma używać skrót.
+That didn't work. Try again in a moment.	Nie udało się. Spróbuj ponownie za chwilę.
+Your docks	Twoje doki
+As much as fits	Tyle, ile się zmieści
+Dim only has no blur.	Samo przyciemnienie nie ma rozmycia.
+Not darker	Bez przyciemnienia
+As each panel sets	Jak ustawia każdy panel
+Show the key's password (if it has one)	Pokaż hasło klucza (jeśli je ma)
+Type the network's name first.	Najpierw wpisz nazwę sieci.
+Nothing brought back.	Niczego nie przywrócono.
+Aequalyn is up to date	Aequalyn jest aktualny
+An update is ready	Aktualizacja jest gotowa
+Couldn't reach GitHub	Nie udało się połączyć z GitHubem
+Install Aequalyn	Zainstaluj Aequalyn
+It is asking already: answer its approval window.	Już pyta: odpowiedz w oknie zatwierdzania.
+The installer is open already.	Instalator jest już otwarty.
+Install Aequalyn denied	Instalacja Aequalyn: odmowa
+Install Aequalyn failed	Instalacja Aequalyn: błąd
+The approval window was denied or timed out; nothing started.	Okno zatwierdzania odrzucono lub wygasło; nic nie uruchomiono.
+Clock & date	Zegar i data
+CPU usage	Użycie procesora
+System tray	Zasobnik systemowy
+Screen recorder	Nagrywanie ekranu
+Apps menu (Arch)	Menu aplikacji (Arch)
+Clipscape (clipboard history)	Clipscape (historia schowka)
+Showcase (desktop widgets)	Showcase (widżety pulpitu)
+Caffeine (idle inhibit)	Caffeine (nie usypia)
+Cursor effects (Plume)	Efekty kursora (Plume)
+Window layout	Układ okien
+Connected to %1.	Połączono z %1.
+strong signal	silny sygnał
+good signal	dobry sygnał
+weak signal	słaby sygnał
+connected	połączono
+Saved password: %1	Zapisane hasło: %1
+Sign in to “%1”	Zaloguj do „%1”
+The password for “%1”	Hasło do „%1”
+Joining %1…	Dołączanie do %1…
+Keeps %1 by number	Zachowuje %1 według liczby
+%1% of the boot partition	%1% partycji startowej
+%1 in the Limine menu	%1 w menu Limine
+Last saved: %1	Ostatnio zapisano: %1
+Restore snapshot #%1?	Przywrócić migawkę #%1?
+Snapshot #%1 is running now	Migawka #%1 jest teraz uruchomiona
+%1 snapshots	Migawki: %1
+Delete 1 snapshot?	Usunąć 1 migawkę?
+Delete %1 snapshots?	Usunąć migawki (%1)?
+%1 selected	Wybrano: %1
+Snapshot #%1 taken.	Utworzono migawkę #%1.
+Deleted %1.	Usunięto %1.
+Nothing deleted.	Niczego nie usunięto.
+Snapshot #%1 restored. Reboot to use it.	Przywrócono migawkę #%1. Uruchom ponownie, by jej użyć.
+Running from snapshot #%1	Działa z migawki #%1
+Saved to %1	Zapisano w %1
+Couldn't save: %1	Nie udało się zapisać: %1
+Couldn't save (exit %1)	Nie udało się zapisać (kod %1)
+Couldn't bring it back: %1	Nie udało się przywrócić: %1
+Couldn't bring it back (exit %1)	Nie udało się przywrócić (kod %1)
+System %1  ·  shell %2	System %1  ·  powłoka %2
+from %1	z %1
+Install failed (exit %1).	Instalacja nie powiodła się (kod %1).
+Not changed: %1	Nie zmieniono: %1
+The logo is now above the details.	Logo jest teraz nad szczegółami.
+The logo is now below the details.	Logo jest teraz pod szczegółami.
+The logo is now on the left of the details.	Logo jest teraz po lewej stronie szczegółów.
+The logo is now on the right of the details.	Logo jest teraz po prawej stronie szczegółów.
+The logo is now in the text colour.	Logo ma teraz kolor tekstu.
+The logo is now in the theme's colour.	Logo ma teraz kolor motywu.
+The logo is now %1.	Logo to teraz %1.
+The logo now runs in the %1 gradient.	Logo ma teraz gradient %1.
+The gradient now runs top to bottom.	Gradient biegnie teraz od góry do dołu.
+The gradient now runs left to right.	Gradient biegnie teraz od lewej do prawej.
+The gradient now runs corner to corner.	Gradient biegnie teraz od rogu do rogu.
+In use · %1	W użyciu · %1
+In use: %1 (%2).	W użyciu: %1 (%2).
+%1 keys of yours	Własne klawisze: %1
+one deleted	jeden usunięty
+%1 deleted	usunięte: %1
+That's %1.	To jest %1.
+Aequalyn's own: %1	Własny Aequalyn: %1
+Cannot bring it back: that's %1.	Nie można przywrócić: to jest %1.
+%1 keys from niri's KDL, shown with Aequalyn's names.	Klawisze z KDL niri: %1, z nazwami Aequalyn.
+%1 keys from labwc's rc.xml. Click Edit to change one.	Klawisze z rc.xml labwc: %1. Kliknij Edytuj, by zmienić.
+Could not apply the change: %1	Nie udało się zastosować zmiany: %1
+That key is already used by %1.	Tego klawisza używa już %1.
+One look everywhere is on: the look here comes from %1 (Theme page). What you set is kept.	„Jeden wygląd wszędzie” jest włączony: wygląd pochodzi z: %1 (strona Motyw). Twoje ustawienia są zachowane.
+%1 is on, with %2 wallpaper.	%1 działa, z %2 tapetą.
+%1 is on, with %2 wallpapers.	%1 działa, liczba tapet: %2.
+Applied %1.	Zastosowano %1.
+Applying %1…	Stosowanie %1…
+Previewing %1 for 10 seconds…	Podgląd %1 przez 10 sekund…
+Apply failed: %1	Nie udało się zastosować: %1
+Autologin change failed: %1	Zmiana automatycznego logowania nie powiodła się: %1
+Could not change the login screen's colours: %1	Nie udało się zmienić kolorów ekranu logowania: %1
+Current: %1	Bieżący: %1
+Selected: %1	Wybrano: %1
+Now: %1. Each phase starts at the hour shown.	Teraz: %1. Każda faza zaczyna się o podanej godzinie.
+Workspaces without an assignment get their own pick from the folder. In Wallpapers, Enter assigns the selection to workspace %1.	Obszary bez przypisania dostają własną tapetę z folderu. W Tapetach Enter przypisuje wybór do obszaru %1.
+For themes in every picker layout. “Same as the bar” follows its shape.	Dla motywów w każdym układzie wyboru. „Jak pasek” podąża za jego kształtem.
+For wallpapers in every picker layout. “Same as the bar” follows its shape.	Dla tapet w każdym układzie wyboru. „Jak pasek” podąża za jego kształtem.
+What the Showcase shows: theme picker	Co pokazuje Showcase: wybór motywu
+What the Showcase shows: wallpaper picker	Co pokazuje Showcase: wybór tapety
+Pinned: %1	Przypięte: %1
+%1 ensemble	zestaw %1
+%1 of %2 docks follow the bar	Doki podążające za paskiem: %1 z %2
+%1 looks in five families. Picking one replaces the whole look except the colors.	Wyglądy: %1, w pięciu rodzinach. Wybór zastępuje cały wygląd oprócz kolorów.
+%1 docks, up to 16 on each screen	Doki: %1, do 16 na każdym ekranie
+%1 tile	kafelek %1
+Mono	Mono
+Terminal	Terminal
+Zen	Zen
+Avatar	Avatar
+Hinting	Hinting
+Dock %1	Dock %1
