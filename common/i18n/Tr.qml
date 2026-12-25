@@ -1,7 +1,7 @@
 // The desktop's language. `Tr.t("Some text")` is that text in the language picked in
 // Control Center → System → Language ("auto": the system's own LANG, set by the
 // installer), or the English it was given when there is no translation for it. %1, %2 ...
-// take `args` in order. Reading `Tr.lang` (as t() does) makes a binding follow a change
+// take `args` in order. Reading `Tr.catalog` (as t() does) makes a binding follow a change
 // of language at once.
 //
 // The translations are tables/*.tsv (English, then ro, nl, fr, es, one row per text) and,
@@ -21,12 +21,23 @@ Singleton {
     readonly property string setting: AequalynSettings.language || "auto"
     readonly property string lang: setting === "auto" || !Catalogs.has(setting) ? system : setting
 
-    function t(text, args) { return Catalogs.tr(tr.lang, text, args); }
+    // Only the language in use is in memory: eleven of them would take some 40 MB.
+    readonly property var catalog: tr.load(tr.lang)
+    function load(code) {
+        if (code === "en") return null;
+        const o = Qt.createQmlObject('import QtQml; import "' + code + '.js" as C; QtObject { property var strings: C.strings }',
+                                     tr, Qt.resolvedUrl("catalog.qml"));
+        const strings = o.strings;
+        o.destroy();
+        return strings;
+    }
+
+    function t(text, args) { return Catalogs.tr(tr.catalog, text, args); }
     // dates and times in the desktop's language: day and month names, AM/PM
     readonly property var locale: Qt.locale(Catalogs.localeOf(tr.lang))
     function date(d, format) { return (d instanceof Date ? d : new Date(d)).toLocaleString(tr.locale, format); }
     // a text already shown somewhere in English, or empty: translated when it can be
-    function maybe(text) { return text ? Catalogs.tr(tr.lang, String(text)) : text; }
+    function maybe(text) { return text ? Catalogs.tr(tr.catalog, String(text)) : text; }
     // A community plugin (the Store puts it in ~/.local/share/aequalyn/plugins) speaks the
     // languages its creator gave it, and only those: nothing of it is translated here.
     // ours(obj): obj was placed by Aequalyn's own code, not by a community plugin's file (the
@@ -37,6 +48,4 @@ Singleton {
     readonly property string communityDir: "file://" + (Quickshell.env("HOME") || "") + "/.local/share/aequalyn/plugins/"
     function ours(obj) { return !obj || decodeURIComponent(String(Qt.resolvedUrl(".", obj))).indexOf(tr.communityDir) !== 0; }
     function maybeIf(on, text) { return on ? tr.maybe(text) : text; }
-    // the text in each language: to size a box once for all of them
-    function every(text) { return Catalogs.languages.map(l => Catalogs.tr(l.code, String(text || ""))); }
 }

@@ -1,12 +1,11 @@
-// The catalogs behind Tr (Tr.qml): languages, the locale each one is, and the lookup. Which
-// languages there are is Languages.js, written by build.py.
+// Behind Tr (Tr.qml): the languages, the locale each one is, and the lookup in a catalog.
+// Which languages there are is Languages.js, written by build.py.
 .pragma library
 .import "Languages.js" as L
 
 var languages = L.languages;
-var catalogs = L.catalogs;
 
-function has(code) { return code === "en" || !!catalogs[code]; }
+function has(code) { return languages.some(function (l) { return l.code === code; }); }
 
 // "ro_RO.UTF-8", "fr_BE", "nl" -> its language; English for any other. Both of Norway's
 // written languages are "no" here.
@@ -30,8 +29,7 @@ function look(cat, text) {
     return text;
 }
 
-function tr(lang, text, args) {
-    var cat = catalogs[lang];
+function tr(cat, text, args) {
     var s = cat ? look(cat, text) : text;
     if (args)
         for (var i = 0; i < args.length; i++)

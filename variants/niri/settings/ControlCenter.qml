@@ -50,8 +50,8 @@ Scope {
 
     readonly property var filteredOrder: Pages.order
     // the categories as shown, and the one the page is in
-    // The pages list is as wide as the longest page name in any of the five languages, so
-    // it is the same in every category and every language (never under 214), and a name
+    // The pages list is as wide as the longest page name in the desktop's language, so
+    // it is the same in every category (never under 214), and a name
     // keeps its size and is never cut.
     readonly property real sideWidth: Math.max(214, Math.ceil(navMeasure.implicitWidth) + 52)
     readonly property var categories: Pages.categories.map(c => Object.assign({}, c, {
@@ -628,12 +628,12 @@ Scope {
                     // frame of the animation. Its list slides in instead, which only moves pixels.
                     onVisibleChanged: if (visible) navIn.restart()
 
-                    // every page name in every language, one per line: its width is the widest
+                    // every page name, one per line: its width is the widest
                     Text {
                         id: navMeasure
                         visible: false
                         text: Pages.categories.reduce((all, c) => all.concat(c.pages), [])
-                            .reduce((all, k) => Pages.pages[k] ? all.concat(Tr.every(Pages.pages[k].label)) : all, []).join("\n")
+                            .reduce((all, k) => Pages.pages[k] ? all.concat(Tr.t(Pages.pages[k].label)) : all, []).join("\n")
                         font.family: Cc.sans
                         font.pixelSize: 13
                         font.weight: Font.DemiBold

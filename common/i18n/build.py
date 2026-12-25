@@ -76,9 +76,7 @@ def main():
             encoding="utf-8")
     offered = ["en"] + langs
     (HERE / "Languages.js").write_text(
-        GENERATED + "".join('.import "%s.js" as %s\n' % (c, c.capitalize()) for c in langs)
-        + "\nvar languages = [\n" + ",\n".join('    { code: "%s", name: "%s", locale: "%s" }' % ((c,) + NAMES[c]) for c in offered) + "\n];\n"
-        + "var catalogs = { " + ", ".join("%s: %s.strings" % (c, c.capitalize()) for c in langs) + " };\n", encoding="utf-8")
+        GENERATED + "\nvar languages = [\n" + ",\n".join('    { code: "%s", name: "%s", locale: "%s" }' % ((c,) + NAMES[c]) for c in offered) + "\n];\n", encoding="utf-8")
     print("%d texts, in %s" % (len(texts), ", ".join(langs)))
 
 

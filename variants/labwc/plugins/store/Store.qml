@@ -592,8 +592,8 @@ Scope {
         { key: "manage", title: "Manage", icon: "\u{F0110}", sections: ["market", "updates"] }
     ]
     readonly property var categoryNow: root.categories.find(c => c.key === root.category) || null
-    // The sections list is as wide as the longest section name in any of the five
-    // languages, so it is the same in every category and every language (never under 214),
+    // The sections list is as wide as the longest section name in the desktop's
+    // language, so it is the same in every category (never under 214),
     // and a name keeps its size and is never cut.
     readonly property real navWidth: Math.max(214, Math.ceil(navMeasure.implicitWidth) + 28)
     Text {
@@ -601,7 +601,7 @@ Scope {
         visible: false
         text: root.sections.filter(s => s.key !== "home").map(s => s.label)
             .concat(root.appCategories.map(c => c.label))
-            .reduce((all, l) => all.concat(Tr.every(l)), []).join("\n")
+            .map(l => Tr.t(l)).join("\n")
         font.family: root.sans
         font.pixelSize: 13
         font.weight: Font.DemiBold
