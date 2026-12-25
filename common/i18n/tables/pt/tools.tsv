@@ -1,0 +1,210 @@
+Type to search	Escreve para procurar
+Write where it starts, and the step: 0, 1	Escreve onde começa e o passo: 0, 1
+The step has to be above zero	O passo tem de ser maior que zero
+Graph	Gráfico
+Table	Tabela
+Lists	Listas
+No letters stored yet: 5 → a stores 5 in a	Ainda sem letras guardadas: 5 → a guarda 5 em a
+Standard	Normal
+Trig	Trig
+Fit y	Ajustar y
+Zoom in	Ampliar
+Zoom out	Reduzir
+Write a function in Graph first (Tab)	Escreve primeiro uma função em Gráfico (Tab)
+Empty: type numbers, like 1, 2, 3	Vazio: escreve números, como 1, 2, 3
+One list (L1)	Uma lista (L1)
+Numbers in L1 show their statistics here.	Os números em L1 mostram aqui as suas estatísticas.
+What fits L1 and L2	O que se ajusta a L1 e L2
+Two lists of the same length show the line and the parabola through them.	Duas listas do mesmo comprimento mostram a reta e a parábola que passam por elas.
+Line   y = ax + b	Reta   y = ax + b
+Parabola   y = ax² + bx + c	Parábola   y = ax² + bx + c
+Graph it	Desenhar no gráfico
+The points on the graph	Os pontos no gráfico
+Something is missing at the end	Falta algo no fim
+Can't work that out	Não é possível calcular isso
+That's too many steps	São passos a mais
+Not a real number	Não é um número real
+Too large (or a division by zero)	Grande demais (ou uma divisão por zero)
+Too large, below zero	Grande demais, abaixo de zero
+Write it as a sum of x, like x^2 - 1	Escreve-o como uma soma de x, como x^2 - 1
+The next key does what is written above it	A tecla seguinte faz o que está escrito por cima
+Angles in degrees or radians	Ângulos em graus ou radianos
+Store the answer in a letter: 5 → a	Guardar a resposta numa letra: 5 → a
+An equation: Enter solves it	Uma equação: Enter resolve-a
+The last answer	A última resposta
+A negative number	Um número negativo
+Search all emoji, like smile, heart or rocket	Procura emoji em inglês, como smile, heart ou rocket
+No emoji by that name	Nenhum emoji com esse nome
+Smileys	Sorrisos
+People	Pessoas
+Nature	Natureza
+Food	Comida
+Travel	Viagens
+Activities	Atividades
+Objects	Objetos
+Symbols	Símbolos
+Flags	Bandeiras
+Programs menu	Menu de programas
+Power menu	Menu de energia
+Cursor effects	Efeitos do cursor
+Color picker	Seletor de cores
+Quick notes	Notas rápidas
+Key hints	Dicas de teclas
+Command palette	Paleta de comandos
+System monitor	Monitor do sistema
+Screen text	Texto do ecrã
+Menu	Menu
+Wheel down	Roda para baixo
+Wheel up	Roda para cima
+Next window in the layout	Janela seguinte na disposição
+Bring the window to the main place	Trazer a janela para o lugar principal
+Move the focus	Mover o foco
+Swap two windows	Trocar duas janelas
+Bring the clicked window forward	Trazer a janela clicada para a frente
+Make the main place bigger	Aumentar o lugar principal
+Make the main place smaller	Reduzir o lugar principal
+What to do, or a key	O que fazer, ou uma tecla
+No key binding matches	Nenhum atalho corresponde
+Five minutes away from the screen.	Cinco minutos longe do ecrã.
+Another 25 minutes.	Mais 25 minutos.
+Time is up	O tempo acabou
+Pomodoro: work	Pomodoro: trabalho
+Pomodoro: rest	Pomodoro: descanso
+Minutes, like 10, then Enter	Minutos, como 10, depois Enter
+Counts up until you stop it	Conta para cima até o parares
+Processor	Processador
+Memory	Memória
+Disk	Disco
+Temperature	Temperatura
+No sensor	Sem sensor
+Up for	Ligado há
+Right now, by processor	Neste momento, por processador
+Open btop in a terminal	Abrir o btop num terminal
+Every process, with more detail	Todos os processos, com mais detalhe
+That place has characters it can't look up	Esse local tem caracteres que não é possível procurar
+Weather could not be fetched	Não foi possível obter o tempo
+Change the place or units	Mudar o local ou as unidades
+Plugins › Weather, in the control center	Plugins › Tempo, no centro de controlo
+Notes	Notas
+Saved as you type, in ~/Documents/Notes.md	Guardado enquanto escreves, em ~/Documents/Notes.md
+Saved	Guardado
+Lock the screen	Bloquear o ecrã
+Action	Ação
+Do not disturb on or off	Ligar ou desligar Não incomodar
+Clear notifications	Limpar as notificações
+Open a terminal	Abrir um terminal
+Pick a theme	Escolher um tema
+Pick a wallpaper	Escolher um fundo
+Next window layout	Disposição de janelas seguinte
+Settings	Definições
+A setting, a plugin, or something to do	Uma definição, um plugin ou algo para fazer
+Nothing matches	Nada corresponde
+Reset niri columns	Repor as colunas do niri
+UI font	Letra da interface
+Mono font	Letra de largura fixa
+Fonts	Letras
+Search UI fonts	Procurar letras da interface
+No font matches	Nenhuma letra corresponde
+Interface font	Letra da interface
+Use for UI	Usar na interface
+Use for Mono	Usar para largura fixa
+Focus time is over	O tempo de foco acabou
+Messages that came meanwhile are in the corner.	As mensagens que chegaram entretanto estão no canto.
+End focus now	Terminar o foco agora
+Messages show again	As mensagens voltam a aparecer
+Do not disturb until then	Não incomodar até lá
+Docks	Docas
+Same as the bar	Igual à barra
+Same as the dock	Igual à doca
+Position	Posição
+Bar and docks	Barra e docas
+Which dock	Qual doca
+Design	Desenho
+Trail and halo	Rasto e halo
+Follow shape	Seguir a forma
+Follow colours	Seguir as cores
+Follow	Segue
+What joins	O que se junta
+Each theme	Cada tema
+Follows whatever the bar wears	Segue o que a barra usar
+All docks	Todas as docas
+Looks go to every dock	Os visuais vão para todas as docas
+The bar, docks, Showcase and cursor as you set each one	A barra, as docas, o Showcase e o cursor como definires cada um
+Pick a look for any of them and the others take it	Escolhe um visual para qualquer um e os outros adotam-no
+Showcase's cards	Os cartões do Showcase
+The others always take their look from it	Os outros tiram sempre o visual dele
+Its shape, surface, lines and ornaments	A sua forma, superfície, linhas e ornamentos
+Every dock	Todas as docas
+The cards of its widgets	Os cartões dos seus widgets
+The cursor made in Plume	O cursor feito no Plume
+One font: Showcase in the UI font, or the UI font in Showcase's	Uma só letra: o Showcase na da interface, ou a interface na do Showcase
+Their colours too, not only their look	As cores também, não só o visual
+The same look with every theme	O mesmo visual com todos os temas
+A theme brings its colours and wallpapers only	Um tema traz só as suas cores e fundos
+Each theme its own look	Cada tema com o seu visual
+A theme brings back the look you last wore with it	Um tema traz de volta o último visual que usaste com ele
+Each theme its own, picked for new ones	Cada tema com o seu, escolhido para os novos
+And a ready-made look the first time a theme is worn	E um visual pronto na primeira vez que usas um tema
+The wallpaper's	As do fundo
+Colours made from your wallpaper	Cores criadas a partir do teu fundo
+Nothing by that name	Nada com esse nome
+No backlight found for this screen.	Não foi encontrada retroiluminação para este ecrã.
+Not in arrangement	Fora da disposição
+At least one monitor must remain enabled.	Pelo menos um monitor tem de ficar ligado.
+Monitors are overlapping — drag them apart before applying.	Os monitores sobrepõem-se — afasta-os antes de aplicar.
+Cannot disable the only active monitor.	Não é possível desligar o único monitor ativo.
+A display was connected or disconnected.	Um ecrã foi ligado ou desligado.
+Ignore	Ignorar
+Reload layout	Recarregar a disposição
+Brightness: only built-in screens for now (external monitors need DDC/CI).	Brilho: por agora só ecrãs integrados (os externos precisam de DDC/CI).
+Resolution	Resolução
+Scale	Escala
+Rotation	Rotação
+Mirror of	Espelho de
+Disabled	Desligado
+Enabled	Ligado
+Web pages	Páginas web
+Super + B opens it	Super + B abre-o
+AI coding tool	Ferramenta de IA para programar
+Install and manage agents in Settings → AI tools	Instala e gere agentes em Definições → Ferramentas de IA
+Folders	Pastas
+Super + E opens it	Super + E abre-o
+Super + Enter opens it	Super + Enter abre-o
+Text files	Ficheiros de texto
+Videos	Vídeos
+Choose what opens each category	Escolhe o que abre cada categoria
+Not set	Não definido
+Install an agent in Settings → AI tools, then reopen this chooser.	Instala um agente em Definições → Ferramentas de IA e reabre este seletor.
+Esc closes · Super + B opens your default browser · Super + E opens your default file manager	Esc fecha · Super + B abre o teu navegador predefinido · Super + E abre o teu gestor de ficheiros predefinido
+Volume: muted	Volume: sem som
+Battery nearly empty	Bateria quase vazia
+Battery low	Bateria fraca
+Battery full	Bateria cheia
+You can unplug the charger.	Podes desligar o carregador.
+Rest your eyes	Descansa os olhos
+Look at something far away for twenty seconds.	Olha para algo distante durante vinte segundos.
+Disk nearly full	Disco quase cheio
+Free	Livre
+Click the area you want.	Clica na área que queres.
+Choose a layout, then an area.	Escolhe uma disposição, depois uma área.
+Third	Terço
+Half	Metade
+Two thirds	Dois terços
+Maximize	Maximizar
+Float	Flutuar
+Could not read that colour.	Não foi possível ler essa cor.
+Colour copied	Cor copiada
+Pick a colour on the screen	Escolher uma cor no ecrã
+Click a pixel; it is copied as #rrggbb	Clica num píxel; é copiado como #rrggbb
+Device	Dispositivo
+Connected. Checking internet access…	Ligado. A verificar o acesso à internet…
+Asking for permission…	A pedir permissão…
+Permission denied or helper failed	Permissão recusada ou o assistente falhou
+Secured	Protegida
+The password service could not be started	Não foi possível iniciar o serviço de palavras-passe
+Incorrect password	Palavra-passe errada
+Face not recognised · Space to try again	Rosto não reconhecido · Espaço para tentar de novo
+Scanning face…	A analisar o rosto…
+Checking…	A verificar…
+Password, then Enter · Space for face unlock	Palavra-passe, depois Enter · Espaço para o rosto
+User	Utilizador

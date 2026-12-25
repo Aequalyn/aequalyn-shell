@@ -1,0 +1,123 @@
+What Aequalyn is	Was Aequalyn ist
+This is Aequalyn	Das ist Aequalyn
+Arch Linux with Hyprland and a desktop of its own, coloured from your wallpaper.	Arch Linux mit Hyprland und einem eigenen Desktop, gefärbt nach deinem Hintergrundbild.
+Arch Linux with niri and a desktop of its own, coloured from your wallpaper.	Arch Linux mit niri und einem eigenen Desktop, gefärbt nach deinem Hintergrundbild.
+Arch Linux with labwc and a desktop of its own, coloured from your wallpaper.	Arch Linux mit labwc und einem eigenen Desktop, gefärbt nach deinem Hintergrundbild.
+A few minutes here	Ein paar Minuten hier
+Each page shows one part of the desktop, with buttons that open it. Next and Back, or the steps below, move between them.	Jede Seite zeigt einen Teil des Desktops, mit Schaltflächen, die ihn öffnen. Weiter und Zurück oder die Schritte unten führen durch sie.
+Open the apps	Apps öffnen
+Open the Control Center	Kontrollzentrum öffnen
+Keys, layouts, workspaces	Tasten, Anordnungen, Arbeitsbereiche
+Windows tile on their own; a layout says how they share the screen.	Fenster kacheln sich von selbst; eine Anordnung sagt, wie sie sich den Bildschirm teilen.
+Windows open in columns on a strip that scrolls sideways; niri places them for you.	Fenster öffnen sich in Spalten auf einem Streifen, der seitlich scrollt; niri setzt sie für dich.
+Windows float and overlap, as on most desktops; the arrows snap them to an edge.	Fenster schweben und überlappen, wie auf den meisten Desktops; die Pfeiltasten rasten sie an einem Rand ein.
+Workspaces	Arbeitsbereiche
+Ten on each screen, numbered in the bar.	Zehn auf jedem Bildschirm, in der Leiste nummeriert.
+Stacked up and down on each screen, numbered in the bar.	Übereinander auf jedem Bildschirm, in der Leiste nummeriert.
+Nine, shared by every screen, numbered in the bar.	Neun, gemeinsam für alle Bildschirme, in der Leiste nummeriert.
+Every key	Alle Tasten
+Pick a layout	Anordnung wählen
+Your look	Dein Look
+Themes, wallpapers, bar	Themes, Hintergrundbilder, Leiste
+Themes and wallpapers	Themes und Hintergrundbilder
+A wallpaper colours everything after it, or a theme keeps its own colours.	Ein Hintergrundbild färbt alles nach sich, oder ein Theme behält seine eigenen Farben.
+The bar, the docks, the rest	Leiste, Docks und der Rest
+Each has looks to pick from, seen live as you go.	Jedes hat Looks zur Auswahl, die du sofort siehst.
+Bar looks	Looks der Leiste
+Apps	Apps
+Find, install, set defaults	Finden, installieren, Standards setzen
+Finding and opening	Finden und öffnen
+Installing	Installieren
+Apps, plugins and themes come from the Store; packages from Arch and the AUR from the install menu.	Apps, Plugins und Themes kommen aus dem Store; Pakete aus Arch und dem AUR aus dem Installationsmenü.
+Store	Store
+Install a package	Paket installieren
+Default apps	Standard-Apps
+Tools	Werkzeuge
+Screenshots, clipboard, more	Bildschirmfotos, Zwischenablage und mehr
+Every day	Jeden Tag
+At hand	Griffbereit
+Emoji	Emoji
+Calculator	Rechner
+Gaming	Gaming
+A console at the login screen	Eine Konsole am Anmeldebildschirm
+Pick it at the login screen: a full-screen console for a controller, in place of the desktop.	Wähle sie am Anmeldebildschirm: eine Konsole im Vollbild für einen Controller, statt des Desktops.
+Games	Spiele
+Steam's, Lutris's, Heroic's, Minecraft's instances, and the apps filed as games	Die von Steam, Lutris und Heroic, Minecraft-Instanzen und Apps, die als Spiele gelten
+Launchers	Starter
+Steam, Lutris, Heroic, Sober, the Minecraft launchers and the emulators	Steam, Lutris, Heroic, Sober, die Minecraft-Starter und die Emulatoren
+Applications	Anwendungen
+Emulators	Emulatoren
+A ROM in a folder named after its system plays in the emulator installed for it.	Ein ROM in einem Ordner, der wie sein System heißt, startet im dafür installierten Emulator.
+Get games from the Store	Spiele aus dem Store holen
+Help	Hilfe
+Updates, the manual, people	Updates, das Handbuch, Leute
+Keeping it up to date	Aktuell bleiben
+Updates bring the newest Aequalyn and Arch packages; your settings stay as they are.	Updates bringen das neueste Aequalyn und neue Arch-Pakete; deine Einstellungen bleiben, wie sie sind.
+Control Center → Updates	Kontrollzentrum → Updates
+When you are stuck	Wenn du nicht weiterkommst
+Manual	Handbuch
+Community	Gemeinschaft
+Back	Zurück
+Show at login	Beim Anmelden zeigen
+Start	Los geht’s
+Welcome	Willkommen
+is the key for nearly everything: hold it and press a letter	ist die Taste für fast alles: Halte sie und drücke einen Buchstaben
+opens the apps	öffnet die Apps
+opens a terminal	öffnet ein Terminal
+opens the Control Center, where every setting is	öffnet das Kontrollzentrum mit allen Einstellungen
+closes the window	schließt das Fenster
+full screen	Vollbild
+floats it, or tiles it again	lässt es schweben oder kachelt es wieder
+the next or the previous layout	die nächste oder vorige Anordnung
+picks a layout from all of them	wählt eine Anordnung aus allen
+goes to a workspace	geht zu einem Arbeitsbereich
+moves the window there	bewegt das Fenster dorthin
+hides a window in the scratchpad	versteckt ein Fenster in der Ablage
+shows every key	zeigt alle Tasten
+the wallpapers: stills and live ones	die Hintergrundbilder: stille und bewegte
+the themes	die Themes
+the next wallpaper	das nächste Hintergrundbild
+changes the wallpaper over time	wechselt das Hintergrundbild mit der Zeit
+the bar's looks	die Looks der Leiste
+the docks	die Docks
+the lock screen	der Sperrbildschirm
+all of them at once	alle auf einmal
+the apps, by name	die Apps, nach Namen
+the launcher	der Starter
+the browser	der Browser
+the Store	der Store
+install a package	ein Paket installieren
+remove one	eins entfernen
+the default apps (browser, files, player …)	die Standard-Apps (Browser, Dateien, Player …)
+a screenshot of a part of the screen, to a file	ein Bildschirmfoto von einem Teil des Bildschirms, in eine Datei
+the same, to the clipboard	dasselbe, in die Zwischenablage
+records the screen; again to stop	nimmt den Bildschirm auf; nochmals zum Beenden
+copy and paste, in any app (a terminal too)	kopieren und einfügen, in jeder App (auch im Terminal)
+the clipboard's history	der Verlauf der Zwischenablage
+a calculator	ein Rechner
+picks a colour off the screen	nimmt eine Farbe vom Bildschirm auf
+what runs, and what it uses	was läuft und was es verbraucht
+up to 30 apps of your own: music, a password manager, a browser	bis zu 30 eigene Apps: Musik, ein Passwortmanager, ein Browser
+brings the console back over a game	holt die Konsole über ein Spiel zurück
+what is new, and the button to update	was neu ist, und die Schaltfläche zum Aktualisieren
+the same, in a terminal	dasselbe, im Terminal
+the manual: searchable, for Aequalyn, Hyprland and Arch	das Handbuch: durchsuchbar, für Aequalyn, Hyprland und Arch
+the manual: searchable, for Aequalyn, niri and Arch	das Handbuch: durchsuchbar, für Aequalyn, niri und Arch
+the manual: searchable, for Aequalyn, labwc and Arch	das Handbuch: durchsuchbar, für Aequalyn, labwc und Arch
+every key	alle Tasten
+this welcome, again	dieses Willkommen, noch einmal
+fills the screen's width, or full screen	füllt die Breite des Bildschirms, oder Vollbild
+the column to the left or the right	die Spalte links oder rechts
+narrows or widens the column	macht die Spalte schmaler oder breiter
+moves the column there	bewegt die Spalte dorthin
+the workspace above or below	der Arbeitsbereich darüber oder darunter
+a screenshot with niri's own picker, saved and copied	ein Bildschirmfoto mit niris eigener Auswahl, gespeichert und kopiert
+the whole screen	der ganze Bildschirm
+maximizes it, or puts it back	maximiert es oder setzt es zurück
+snaps it to that edge	rastet es an diesem Rand ein
+snaps it to a top corner	rastet es in einer oberen Ecke ein
+sends the window there	schickt das Fenster dorthin
+the previous or the next workspace	der vorige oder nächste Arbeitsbereich
+every key, and changes to them	alle Tasten, und Änderungen daran
+a screenshot of a part of the screen, to the clipboard	ein Bildschirmfoto von einem Teil des Bildschirms, in die Zwischenablage
+the whole screen, to the clipboard	der ganze Bildschirm, in die Zwischenablage

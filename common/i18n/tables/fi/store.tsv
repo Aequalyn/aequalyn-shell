@@ -1,0 +1,232 @@
+Taken back before it started.	Peruttu ennen kuin se alkoi.
+Make it larger	Suurenna
+Type the password and press Enter	Kirjoita salasana ja paina Enter
+Answer here and press Enter (y, n, a number…)	Vastaa tähän ja paina Enter (y, n, numero…)
+Try again	Yritä uudelleen
+Open in a terminal	Avaa päätteessä
+Copy the log	Kopioi loki
+Installed	Asennettu
+AI tool	Tekoälytyökalu
+License	Lisenssi
+Size	Koko
+Installed Size	Koko asennettuna
+Download Size	Latauksen koko
+Developer	Kehittäjä
+Publisher	Julkaisija
+Maintainer	Ylläpitäjä
+Repository	Pakettivarasto
+Architecture	Arkkitehtuuri
+Votes	Äänet
+Popularity	Suosio
+Last updated	Viimeksi päivitetty
+Latest release	Uusin julkaisu
+Latest version	Uusin versio
+Categories	Luokat
+Package	Paketti
+Project	Projekti
+Plugins	Liitännäiset
+Cursors	Osoittimet
+All Apps	Kaikki sovellukset
+AI tools	Tekoälytyökalut
+Get	Hanki
+Manage	Hallitse
+The cursor designer that ships with Aequalyn: draw the pointer, its trail and its halo here.	Aequalynin mukana tuleva osoitinsuunnittelija: piirrä tässä osoitin, sen vana ja kehä.
+A theme shipped with Aequalyn.	Aequalynin mukana tuleva teema.
+A wallpaper shipped with Aequalyn.	Aequalynin mukana tuleva taustakuva.
+Made by others. What comes from the Market was reviewed, and is installed at the exact commit that was.	Muiden tekemiä. Marketista tuleva on tarkastettu ja asennetaan täsmälleen tarkastetusta commitista.
+These ship with Aequalyn. Install or apply them here; the published catalogue syncs when you open this page.	Nämä kuuluvat Aequalyniin. Asenna tai ota käyttöön täällä; julkaistu luettelo synkronoituu, kun avaat sivun.
+A git repo with a plugin.json: it is checked (its files, qmllint, what it may run), then installed into ~/.local/share/aequalyn/plugins and switched on at once.	Git-repo, jossa on plugin.json: se tarkistetaan (tiedostot, qmllint, mitä se saa suorittaa), asennetaan kansioon ~/.local/share/aequalyn/plugins ja otetaan heti käyttöön.
+A git repo with a theme.json (or colors.toml) and a backgrounds/ folder. It is checked, then lands in ~/.config/aequalyn/themes and shows in Super + T.	Git-repo, jossa on theme.json (tai colors.toml) ja backgrounds/-kansio. Se tarkistetaan, menee kansioon ~/.config/aequalyn/themes ja näkyy Super + T:ssä.
+A git repo with an XCursor cursors/ folder or a Hyprcursor manifest. It lands in ~/.local/share/icons; wear it here or on the Cursor page.	Git-repo, jossa on XCursorin cursors/-kansio tai Hyprcursor-manifesti. Se menee kansioon ~/.local/share/icons; ota se käyttöön täällä tai Osoitin-sivulla.
+A git repo with an index.json listing its wallpapers: each file is fetched from the pack's own repo, checked, and kept in ~/.local/share/aequalyn/wallpapers.	Git-repo, jonka index.json luettelee taustakuvat: jokainen tiedosto haetaan paketin omasta reposta, tarkistetaan ja säilytetään kansiossa ~/.local/share/aequalyn/wallpapers.
+A git repo with a look.json: a bar look, a dock look, a cursor look, a lock screen, lock and sleep timings, a login (SDDM) theme, or several. Wear all of it or one piece.	Git-repo, jossa on look.json: palkin, telakan tai osoittimen ulkoasu, lukitusnäyttö, lukituksen ja lepotilan ajat, kirjautumisteema (SDDM) tai useita. Ota kaikki tai yksi osa.
+Package action denied	Pakettitoiminto evätty
+Package action failed	Pakettitoiminto epäonnistui
+The approval window was denied or timed out; nothing was installed.	Hyväksyntä evättiin tai aikaraja ylittyi; mitään ei asennettu.
+See the install panel for what went wrong.	Katso asennuspaneelista, mikä meni vikaan.
+Renaming category	Nimetään luokka uudelleen
+Could not read the AI tool list.	Tekoälytyökalujen luetteloa ei voitu lukea.
+Refreshing the catalog	Päivitetään luettelo
+Update	Päivitä
+Install	Asenna
+Command in use	Käytössä oleva komento
+Not installed	Ei asennettu
+In use	Käytössä
+Active	Käytössä
+Inactive	Ei käytössä
+Deactivate	Poista käytöstä
+Activate	Ota käyttöön
+Wear	Käytä
+Wear all	Käytä kaikkia
+Launch	Käynnistä
+Turn off	Poista käytöstä
+Turn on	Ota käyttöön
+Details	Tiedot
+Page	Sivu
+Check	Tarkista
+Search every app, like “obsidian”	Hae kaikista sovelluksista, kuten ”obsidian”
+Everything here is checked before it is kept	Kaikki täällä tarkistetaan ennen säilyttämistä
+Plugins, themes, cursors, wallpaper packs and looks come from git. Each one goes through the same checks first: its files, its syntax (qmllint), what it may run and where it may write. Nothing that fails is installed, and the report says why. Looks dress one piece of the desktop or several: the bar, the docks, the cursor, the lock screen, the lock and sleep timings, the login screen.	Liitännäiset, teemat, osoittimet, taustakuvapaketit ja ulkoasut tulevat gitistä. Kaikki käyvät ensin läpi samat tarkistukset: tiedostot, syntaksi (qmllint), mitä ne saavat suorittaa ja mihin kirjoittaa. Mitään hylättyä ei asenneta, ja raportti kertoo syyn. Ulkoasut pukevat yhden työpöydän osan tai useita: palkin, telakat, osoittimen, lukitusnäytön, lukituksen ja lepotilan ajat, kirjautumisnäytön.
+Built-in	Sisäänrakennetut
+These ship with Aequalyn. Turn them on here, or open one for its settings; nothing to download.	Nämä kuuluvat Aequalyniin. Ota käyttöön täällä tai avaa jokin nähdäksesi asetukset; ei ladattavaa.
+Backends	Lähteet
+Where apps come from. Arch's own repositories (multilib included) are always here; the AUR, Flathub and Snap are one click away.	Mistä sovellukset tulevat. Archin omat pakettivarastot (multilib mukaan lukien) ovat aina täällä; AUR, Flathub ja Snap ovat yhden napsautuksen päässä.
+Arch repositories	Archin pakettivarastot
+Ready	Valmis
+Snap comes from the AUR: install the AUR first.	Snap tulee AURista: asenna ensin AUR.
+From the Market: built from source here, at the exact commit that was reviewed, in a terminal where sudo asks for your password.	Marketista: käännetään täällä lähdekoodista täsmälleen tarkastetusta commitista, päätteessä, jossa sudo kysyy salasanaasi.
+Popular apps	Suosittuja sovelluksia
+Every card shows all four ways to install it. A greyed button means that app has no build there; installs open in a terminal, where sudo asks for your password.	Jokainen kortti näyttää kaikki neljä asennustapaa. Harmaa painike tarkoittaa, ettei sovellusta ole siellä; asennukset avautuvat päätteeseen, jossa sudo kysyy salasanaasi.
+Everything installed from Arch, the AUR, Flathub and Snap, command-line tools included. Search to narrow this list.	Kaikki Archista, AURista, Flathubista ja Snapista asennettu, myös komentorivityökalut. Rajaa luetteloa hakemalla.
+Flathub's most installed and Snap's featured apps. Search to look through Arch, the AUR, Flathub and Snap at once.	Flathubin asennetuimmat ja Snapin suositellut sovellukset. Hae kerralla Archista, AURista, Flathubista ja Snapista.
+Search every app, like "obsidian"	Hae kaikista sovelluksista, kuten "obsidian"
+Searching…	Haetaan…
+Search	Hae
+Loading…	Ladataan…
+Each app has its install-source buttons, as in Popular apps. Click the card itself to open the app's own page.	Joka sovelluksella on lähteidensä painikkeet, kuten Suosituissa sovelluksissa. Avaa sovelluksen sivu napsauttamalla korttia.
+No apps in this group yet. Search from the title bar to add more to the list.	Tässä ryhmässä ei ole vielä sovelluksia. Lisää niitä hakemalla otsikkopalkista.
+Your web apps	Verkkosovelluksesi
+No web apps yet. Add one below; the default set can be seeded from a terminal with aequalyn-webapp seed.	Ei vielä verkkosovelluksia. Lisää yksi alta; oletusjoukon saat päätteessä komennolla aequalyn-webapp seed.
+Uncategorised	Luokittelemattomat
+Category	Luokka
+Pick one of your categories, or None to leave it uncategorised. The launcher's keywords follow the name.	Valitse jokin luokistasi tai Ei mitään jättääksesi sen luokittelematta. Käynnistimen hakusanat seuraavat nimeä.
+Any installed browser. The web app shares that browser's sessions and cookies. A Chromium-based one gives it its own window and dock icon; a Firefox-based one opens it as one of its own windows.	Mikä tahansa asennettu selain. Verkkosovellus jakaa sen istunnot ja evästeet. Chromium-pohjainen antaa sille oman ikkunan ja telakkakuvakkeen; Firefox-pohjainen avaa sen yhtenä ikkunoistaan.
+Default	Oletus
+Yours to change: add one (it can stay empty until you put a web app in it), rename it, or remove it. A removed category leaves its web apps uncategorised.	Voit muuttaa näitä: lisää luokka (se voi olla tyhjä, kunnes laitat siihen sovelluksen), nimeä se uudelleen tai poista se. Poistetun luokan sovellukset jäävät luokittelematta.
+New category, like Research	Uusi luokka, kuten Tutkimus
+Rename	Nimeä uudelleen
+New name	Uusi nimi
+Add a web app	Lisää verkkosovellus
+Name it as it should appear in the launcher, then the address, and a category if you like. Use one of the names in Categories below, or leave it empty. Then the browser it opens in. The icon comes from the site when it can.	Nimi niin kuin sen pitää näkyä käynnistimessä, sitten osoite ja halutessasi luokka: jokin alla olevista Luokista tai tyhjä. Sitten selain, jossa se avautuu. Kuvake haetaan sivustolta, jos mahdollista.
+Default browser	Oletusselain
+For every web app without a browser of its own. Every browser opens a web app signed in like the browser itself, with its sessions and cookies. Chromium-based browsers give it its own app window and dock icon; Firefox-based browsers, which have no app mode on Linux, open it as one of their own windows.	Kaikille verkkosovelluksille, joilla ei ole omaa selainta. Selain avaa sovelluksen omin kirjautumisin, istunnoin ja evästein. Chromium-pohjaiset antavat sille oman sovellusikkunan ja telakkakuvakkeen; Firefox-pohjaiset, joilla ei ole Linuxissa sovellustilaa, avaavat sen yhtenä ikkunoistaan.
+AI apps	Tekoälysovellukset
+Desktop AI apps from the same catalogue as All Apps. The agents below are command-line tools with their own update and remove actions.	Tekoälysovelluksia samasta luettelosta kuin Kaikki sovellukset. Alla olevat agentit ovat komentorivityökaluja, joilla on oma päivitys ja poisto.
+No AI apps in the catalogue yet.	Luettelossa ei ole vielä tekoälysovelluksia.
+Coding agents	Koodausagentit
+Open launches the agent in a terminal. Tools installed by Arch or a system-wide npm package can be updated and removed here too; those need sudo. Sign-in stays with each provider.	Avaa käynnistää agentin päätteessä. Myös Archista tai järjestelmänlaajuisesta npm-paketista asennetut työkalut voi päivittää ja poistaa täällä; ne vaativat sudon. Kirjautuminen jää kunkin palveluntarjoajan hoidettavaksi.
+Reading the AI tool list…	Luetaan tekoälytyökalujen luetteloa…
+Imported	Tuodut
+No AppImages imported yet. One file is the whole app: check one below, or open it in your file manager.	AppImageja ei ole vielä tuotu. Yksi tiedosto on koko sovellus: tarkista sellainen alta tai avaa se tiedostonhallinnassa.
+Remove takes one out of the launcher and out of this list. Its file is kept where it is, never deleted: delete it yourself when you truly want it gone.	Poista ottaa sen pois käynnistimestä ja luettelosta. Tiedosto jää paikalleen eikä sitä koskaan poisteta: poista se itse, kun todella haluat siitä eroon.
+Import an AppImage	Tuo AppImage
+Import	Tuo
+Opening .AppImage files here instead of asking every time: make the Store their default handler below.	Avaa .AppImage-tiedostot täällä ilman jatkuvaa kyselyä: tee Kaupasta niiden oletus alta.
+The default .AppImage handler	.AppImage-oletus
+Another handler	Toinen sovellus
+Becoming the default AppImage handler	Asetetaan AppImage-oletukseksi
+The Market	Market
+Published by others, reviewed, and installed at the exact commit that was checked. AppImages too: each pinned by the sha256 of the exact file.	Muiden julkaisemia, tarkastettuja ja täsmälleen tarkistetusta commitista asennettuja. Myös AppImaget: kukin sidottu tarkan tiedoston sha256-summaan.
+The catalog is empty for now. Publish yours: github.com/Aequalyn/aequalyn-market.	Luettelo on toistaiseksi tyhjä. Julkaise omasi: github.com/Aequalyn/aequalyn-market.
+The catalog could not be read yet (it is fetched from github.com/Aequalyn/aequalyn-market). Install from a git URL on each section's page meanwhile: the same checks run.	Luetteloa ei voitu vielä lukea (se haetaan osoitteesta github.com/Aequalyn/aequalyn-market). Asenna sillä välin git-osoitteesta kunkin osion sivulla: samat tarkistukset tehdään.
+Refresh the catalog	Päivitä luettelo
+Update available	Päivitys saatavilla
+Asking each source whether it has a newer commit…	Kysytään kultakin lähteeltä uudempaa committia…
+Could not ask the sources for newer commits (aequalyn-store outdated failed), so everything is listed.	Lähteiltä ei voitu kysyä uudempia committeja (aequalyn-store outdated epäonnistui), joten kaikki on lueteltu.
+Update fetches the newest commit of each source and runs every check again; a source that fails keeps what you have.	Päivitä hakee kunkin lähteen uusimman commitin ja tekee kaikki tarkistukset uudelleen; hylätyn lähteen osalta säilyy nykyinen.
+Updating everything	Päivitetään kaikki
+Running	Käynnissä
+Failed	Epäonnistui
+Nothing is kept that has not been checked	Mitään tarkistamatonta ei säilytetä
+Fetching details…	Haetaan tietoja…
+About this app	Tietoja sovelluksesta
+At a glance	Yhdellä silmäyksellä
+Ways to install	Asennustavat
+Nothing to set here: it works by itself while it is on.	Ei säädettävää: se toimii itsestään ollessaan käytössä.
+Pick an AppImage	Valitse AppImage
+No folders and no AppImages here.	Täällä ei ole kansioita eikä AppImageja.
+Click a folder to walk in, an AppImage to import it.	Napsauta kansiota siirtyäksesi siihen, AppImagea tuodaksesi sen.
+↑ ↓  move     ⏎  open or change     tab  filter     esc  clear	↑ ↓  liiku     ⏎  avaa tai muuta     tab  suodata     esc  tyhjennä
+esc  back to the previous page	esc  takaisin edelliselle sivulle
+↑ ↓  move     ← →  rail / list     esc  close	↑ ↓  liiku     ← →  sivu / luettelo     esc  sulje
+%1 sections	%1 osiota
+(or a folder)	(tai kansio)
+commit (optional)	commit (valinnainen)
+category (optional)	luokka (valinnainen)
+by %1	tekijä: %1
+Install %1	Asenna %1
+snapd, from the AUR	snapd, AURista
+Install a plugin from git	Asenna liitännäinen gitistä
+Install a theme from git	Asenna teema gitistä
+Install a cursor from git	Asenna osoitin gitistä
+Install a wallpaper pack from git	Asenna taustakuvapaketti gitistä
+Install a look from git	Asenna ulkoasu gitistä
+Available	Saatavilla
+Pick a group in the side list, or here, to narrow the apps.	Rajaa sovelluksia valitsemalla ryhmä sivuluettelosta tai tästä.
+Installed packages matching "%1".	Asennetut paketit, jotka vastaavat hakua "%1".
+Everything that matches "%1" in Arch, the AUR, Flathub and Snap.	Kaikki hakua "%1" vastaava Archissa, AURissa, Flathubissa ja Snapissa.
+Could not reach: %1. Search again in a moment.	Ei yhteyttä: %1. Hae hetken päästä uudelleen.
+More from Flathub (page %1 of %2)	Lisää Flathubista (sivu %1/%2)
+Category for %1	Luokka: %1
+Browser for %1	Selain: %1
+Update all %1	Päivitä kaikki %1
+Nothing matches “%1”. Try another app name or a setting, like “dark”.	Mikään ei vastaa hakua ”%1”. Kokeile toista sovelluksen nimeä tai asetusta, kuten ”tumma”.
+Not reached: %1	Ei tavoitettu: %1
+Starts when the %1 run before it is through	Alkaa, kun edelliset %1 ovat valmiit
+Waiting for %1 to be free	Odotetaan, että %1 vapautuu
+Show the log	Näytä loki
+Make it small	Pienennä
+Make it smaller	Pienennä lisää
+Default handler	On oletus
+Set again	Aseta uudelleen
+Make the Store the default	Tee Kaupasta oletus
+Nothing that updates from git yet.	Ei vielä mitään gitistä päivittyvää.
+‹ Back	‹ Takaisin
+‹ Plugins	‹ Liitännäiset
+The web browser	Verkkoselain
+The open web browser Chrome is built on	Avoin selain, johon Chrome perustuu
+A browser that blocks ads and trackers	Selain, joka estää mainokset ja seurannan
+Voice, video and text chat	Ääni-, video- ja tekstikeskustelu
+Music and podcasts	Musiikkia ja podcasteja
+Games, and Proton to play Windows ones	Pelejä, ja Proton Windows-peleille
+The code editor	Koodieditori
+Notes in plain markdown, linked	Muistiinpanoja markdownina, linkitettyinä
+Edit photos and images	Muokkaa valokuvia ja kuvia
+Mail, calendars and contacts	Sähköposti, kalenterit ja yhteystiedot
+Messages, fast and synced	Viestejä, nopeasti ja synkronoituna
+Private messages and calls	Yksityisiä viestejä ja puheluita
+Documents, spreadsheets and slides	Asiakirjoja, taulukoita ja diaesityksiä
+3D modelling, animation and rendering	3D-mallinnusta, animaatiota ja renderöintiä
+A password manager	Salasanojen hallinta
+Team chat	Tiimikeskustelu
+Video meetings	Videokokoukset
+Build and test APIs	Rakenna ja testaa rajapintoja
+Before you install %1	Ennen kuin asennat: %1
+What it can do, read from its code:	Mitä se voi tehdä, koodista luettuna:
+It cannot be installed:	Sitä ei voi asentaa:
+Reading what it can do…	Luetaan, mitä se voi tehdä…
+The plugin could not be read.	Liitännäistä ei voitu lukea.
+Runs in its own process	Toimii omassa prosessissaan
+Runs inside the shell	Toimii käyttöliittymän sisällä
+Reads or changes your files	Lukee tai muuttaa tiedostojasi
+Starts programs	Käynnistää ohjelmia
+Starts programs it picks while running, not only fixed ones	Käynnistää ajon aikana valitsemiaan ohjelmia, ei vain kiinteitä
+Uses the internet	Käyttää internetiä
+Uses your saved logins (GitHub, GitLab, keyring, SSH keys)	Käyttää tallennettuja kirjautumisiasi (GitHub, GitLab, avainnippu, SSH-avaimet)
+Talks to servers on this computer	Keskustelee tämän koneen palvelimien kanssa
+Builds code from text while running	Rakentaa koodia tekstistä ajon aikana
+Reads or changes the clipboard	Lukee tai muuttaa leikepöytää
+Takes screenshots or records the screen	Ottaa kuvakaappauksia tai tallentaa näyttöä
+Types or clicks for you	Kirjoittaa tai napsauttaa puolestasi
+Builds words out of tiny pieces, a way to hide what it does from this list	Rakentaa sanoja pienistä paloista, mikä on tapa piilottaa tekemisensä tältä luettelolta
+Controls windows and the desktop	Ohjaa ikkunoita ja työpöytää
+Nothing more than show itself	Ei muuta kuin näyttää itsensä
+Asks for root, each time through the approval window: %1	Pyytää root-oikeuksia, joka kerta hyväksyntäikkunan kautta: %1
+Like every plugin, it runs as you: it can do anything you can, whatever this list says. Install only what you trust.	Kuten kaikki liitännäiset, se toimii sinuna: se voi tehdä kaiken, mitä sinäkin, sanoi luettelo mitä tahansa. Asenna vain sellaista, johon luotat.
+Runs in its own process, behind a wall	Toimii omassa prosessissaan, seinän takana
+What its wall lets through:	Mitä sen seinä päästää läpi:
+The internet	Internet
+No internet	Ei internetiä
+%1, to read	%1, luettavaksi
+%1, to read and change	%1, luettavaksi ja muutettavaksi
+None of your files, only its own folder	Ei mitään tiedostojasi, vain oma kansionsa
+Its wall holds it to what is listed above, whatever its code tries. Install only what you trust.	Seinä pitää sen yllä luetellussa, yritti koodi mitä tahansa. Asenna vain sellaista, johon luotat.
+Full access	Täydet oikeudet
+Runs inside the shell, with full access	Toimii käyttöliittymän sisällä täysin oikeuksin
+Split: shows in the shell (checked to only display), works behind a wall	Jaettu: näkyy käyttöliittymässä (tarkistettu, että vain näyttää), toimii seinän takana
+I trust it with full access to my files and my session	Luotan siihen ja annan täydet oikeudet tiedostoihini ja istuntooni
+Install with full access	Asenna täysin oikeuksin
+Your %1 login, to read (it acts as you there)	Kirjautumisesi palveluun %1, luettavaksi (toimii siellä sinuna)
+Installed · %1	Asennettu · %1
+How loud the sound playing is, for a visualizer (never the sound itself)	Kuinka kovalla ääni soi, visualisointia varten (ei koskaan itse ääntä)
+Market	Market

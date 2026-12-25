@@ -1,0 +1,210 @@
+Type to search	Hae kirjoittamalla
+Write where it starts, and the step: 0, 1	Kirjoita alku ja askel: 0, 1
+The step has to be above zero	Askeleen on oltava yli nolla
+Graph	Kuvaaja
+Table	Taulukko
+Lists	Luettelot
+No letters stored yet: 5 → a stores 5 in a	Kirjaimia ei ole vielä tallennettu: 5 → a tallentaa 5:n a:han
+Standard	Vakio
+Trig	Trig
+Fit y	Sovita y
+Zoom in	Lähennä
+Zoom out	Loitonna
+Write a function in Graph first (Tab)	Kirjoita ensin funktio Kuvaajaan (Tab)
+Empty: type numbers, like 1, 2, 3	Tyhjä: kirjoita lukuja, kuten 1, 2, 3
+One list (L1)	Yksi luettelo (L1)
+Numbers in L1 show their statistics here.	L1:n luvut näyttävät tilastonsa tässä.
+What fits L1 and L2	Mikä sopii L1:een ja L2:een
+Two lists of the same length show the line and the parabola through them.	Kaksi yhtä pitkää luetteloa näyttää niiden kautta kulkevan suoran ja paraabelin.
+Line   y = ax + b	Suora   y = ax + b
+Parabola   y = ax² + bx + c	Paraabeli   y = ax² + bx + c
+Graph it	Piirrä kuvaaja
+The points on the graph	Kuvaajan pisteet
+Something is missing at the end	Lopusta puuttuu jotain
+Can't work that out	Sitä ei voi laskea
+That's too many steps	Liian monta vaihetta
+Not a real number	Ei reaaliluku
+Too large (or a division by zero)	Liian suuri (tai nollalla jako)
+Too large, below zero	Liian suuri, alle nollan
+Write it as a sum of x, like x^2 - 1	Kirjoita se x:n summana, kuten x^2 - 1
+The next key does what is written above it	Seuraava näppäin tekee sen yllä lukevan
+Angles in degrees or radians	Kulmat asteina tai radiaaneina
+Store the answer in a letter: 5 → a	Tallenna vastaus kirjaimeen: 5 → a
+An equation: Enter solves it	Yhtälö: Enter ratkaisee sen
+The last answer	Edellinen vastaus
+A negative number	Negatiivinen luku
+Search all emoji, like smile, heart or rocket	Hae emojeja englanniksi, kuten smile, heart tai rocket
+No emoji by that name	Ei emojia tällä nimellä
+Smileys	Hymiöt
+People	Ihmiset
+Nature	Luonto
+Food	Ruoka
+Travel	Matkailu
+Activities	Harrastukset
+Objects	Esineet
+Symbols	Symbolit
+Flags	Liput
+Programs menu	Ohjelmavalikko
+Power menu	Virtavalikko
+Cursor effects	Osoitintehosteet
+Color picker	Värivalitsin
+Quick notes	Pikamuistiinpanot
+Key hints	Näppäinvihjeet
+Command palette	Komentopaletti
+System monitor	Järjestelmän valvonta
+Screen text	Teksti näytöltä
+Menu	Valikko
+Wheel down	Rulla alas
+Wheel up	Rulla ylös
+Next window in the layout	Asettelun seuraava ikkuna
+Bring the window to the main place	Tuo ikkuna pääpaikalle
+Move the focus	Siirrä kohdistusta
+Swap two windows	Vaihda kahden ikkunan paikkaa
+Bring the clicked window forward	Tuo napsautettu ikkuna eteen
+Make the main place bigger	Suurenna pääpaikkaa
+Make the main place smaller	Pienennä pääpaikkaa
+What to do, or a key	Mitä tehdä, tai näppäin
+No key binding matches	Mikään pikanäppäin ei vastaa
+Five minutes away from the screen.	Viisi minuuttia poissa näytön äärestä.
+Another 25 minutes.	Vielä 25 minuuttia.
+Time is up	Aika loppui
+Pomodoro: work	Pomodoro: työ
+Pomodoro: rest	Pomodoro: lepo
+Minutes, like 10, then Enter	Minuutit, kuten 10, sitten Enter
+Counts up until you stop it	Laskee ylöspäin, kunnes pysäytät
+Processor	Suoritin
+Memory	Muisti
+Disk	Levy
+Temperature	Lämpötila
+No sensor	Ei anturia
+Up for	Päällä
+Right now, by processor	Juuri nyt, suorittimen mukaan
+Open btop in a terminal	Avaa btop päätteessä
+Every process, with more detail	Kaikki prosessit tarkemmin
+That place has characters it can't look up	Paikassa on merkkejä, joita ei voi hakea
+Weather could not be fetched	Säätä ei voitu hakea
+Change the place or units	Vaihda paikkaa tai yksiköitä
+Plugins › Weather, in the control center	Liitännäiset › Sää, ohjauskeskuksessa
+Notes	Muistiinpanot
+Saved as you type, in ~/Documents/Notes.md	Tallentuu kirjoittaessasi tiedostoon ~/Documents/Notes.md
+Saved	Tallennettu
+Lock the screen	Lukitse näyttö
+Action	Toiminto
+Do not disturb on or off	Älä häiritse päälle tai pois
+Clear notifications	Tyhjennä ilmoitukset
+Open a terminal	Avaa pääte
+Pick a theme	Valitse teema
+Pick a wallpaper	Valitse taustakuva
+Next window layout	Seuraava ikkuna-asettelu
+Settings	Asetukset
+A setting, a plugin, or something to do	Asetus, liitännäinen tai tehtävä
+Nothing matches	Mikään ei vastaa
+Reset niri columns	Palauta nirin sarakkeet
+UI font	Käyttöliittymän fontti
+Mono font	Tasalevyinen fontti
+Fonts	Fontit
+Search UI fonts	Hae käyttöliittymän fontteja
+No font matches	Mikään fontti ei vastaa
+Interface font	Käyttöliittymän fontti
+Use for UI	Käytä käyttöliittymässä
+Use for Mono	Käytä tasalevyisenä
+Focus time is over	Keskittymisaika päättyi
+Messages that came meanwhile are in the corner.	Sillä välin tulleet viestit ovat kulmassa.
+End focus now	Lopeta keskittyminen nyt
+Messages show again	Viestit näkyvät taas
+Do not disturb until then	Älä häiritse siihen asti
+Docks	Telakat
+Same as the bar	Sama kuin palkki
+Same as the dock	Sama kuin telakka
+Position	Sijainti
+Bar and docks	Palkki ja telakat
+Which dock	Mikä telakka
+Design	Suunnittelu
+Trail and halo	Vana ja kehä
+Follow shape	Seuraa muotoa
+Follow colours	Seuraa värejä
+Follow	Seuraa
+What joins	Mikä on mukana
+Each theme	Jokainen teema
+Follows whatever the bar wears	Seuraa palkin ulkoasua
+All docks	Kaikki telakat
+Looks go to every dock	Ulkoasut koskevat kaikkia telakoita
+The bar, docks, Showcase and cursor as you set each one	Palkki, telakat, Showcase ja osoitin kukin omin asetuksin
+Pick a look for any of them and the others take it	Valitse ulkoasu yhdelle, niin muut ottavat sen
+Showcase's cards	Showcasen kortit
+The others always take their look from it	Muut ottavat ulkoasunsa aina siitä
+Its shape, surface, lines and ornaments	Sen muoto, pinta, viivat ja koristeet
+Every dock	Jokainen telakka
+The cards of its widgets	Sen pienoisohjelmien kortit
+The cursor made in Plume	Plumessa tehty osoitin
+One font: Showcase in the UI font, or the UI font in Showcase's	Yksi fontti: Showcase käyttöliittymän fontilla tai päinvastoin
+Their colours too, not only their look	Myös värit, ei vain ulkoasu
+The same look with every theme	Sama ulkoasu kaikissa teemoissa
+A theme brings its colours and wallpapers only	Teema tuo vain värinsä ja taustakuvansa
+Each theme its own look	Joka teemalla oma ulkoasu
+A theme brings back the look you last wore with it	Teema palauttaa siinä viimeksi käyttämäsi ulkoasun
+Each theme its own, picked for new ones	Joka teemalla omansa, uusille valmiiksi valittu
+And a ready-made look the first time a theme is worn	Ja valmis ulkoasu, kun teemaa käytetään ensi kertaa
+The wallpaper's	Taustakuvan värit
+Colours made from your wallpaper	Taustakuvastasi tehdyt värit
+Nothing by that name	Ei mitään tällä nimellä
+No backlight found for this screen.	Näytölle ei löytynyt taustavaloa.
+Not in arrangement	Ei mukana järjestyksessä
+At least one monitor must remain enabled.	Vähintään yhden näytön on oltava käytössä.
+Monitors are overlapping — drag them apart before applying.	Näytöt menevät päällekkäin — vedä ne erilleen ennen käyttöönottoa.
+Cannot disable the only active monitor.	Ainoaa käytössä olevaa näyttöä ei voi poistaa käytöstä.
+A display was connected or disconnected.	Näyttö liitettiin tai irrotettiin.
+Ignore	Ohita
+Reload layout	Lataa järjestys uudelleen
+Brightness: only built-in screens for now (external monitors need DDC/CI).	Kirkkaus: toistaiseksi vain sisäiset näytöt (ulkoiset vaativat DDC/CI:n).
+Resolution	Tarkkuus
+Scale	Skaalaus
+Rotation	Kierto
+Mirror of	Peilaa näyttöä
+Disabled	Pois käytöstä
+Enabled	Käytössä
+Web pages	Verkkosivut
+Super + B opens it	Super + B avaa sen
+AI coding tool	Tekoälytyökalu koodaamiseen
+Install and manage agents in Settings → AI tools	Asenna ja hallitse agentteja: Asetukset → Tekoälytyökalut
+Folders	Kansiot
+Super + E opens it	Super + E avaa sen
+Super + Enter opens it	Super + Enter avaa sen
+Text files	Tekstitiedostot
+Videos	Videot
+Choose what opens each category	Valitse, mikä avaa kunkin luokan
+Not set	Ei asetettu
+Install an agent in Settings → AI tools, then reopen this chooser.	Asenna agentti: Asetukset → Tekoälytyökalut, ja avaa tämä valitsin uudelleen.
+Esc closes · Super + B opens your default browser · Super + E opens your default file manager	Esc sulkee · Super + B avaa oletusselaimen · Super + E avaa oletustiedostonhallinnan
+Volume: muted	Äänenvoimakkuus: mykistetty
+Battery nearly empty	Akku melkein tyhjä
+Battery low	Akku vähissä
+Battery full	Akku täynnä
+You can unplug the charger.	Voit irrottaa laturin.
+Rest your eyes	Lepuuta silmiäsi
+Look at something far away for twenty seconds.	Katso jotain kaukaista kahdenkymmenen sekunnin ajan.
+Disk nearly full	Levy melkein täynnä
+Free	Vapaana
+Click the area you want.	Napsauta haluamaasi aluetta.
+Choose a layout, then an area.	Valitse asettelu, sitten alue.
+Third	Kolmannes
+Half	Puolikas
+Two thirds	Kaksi kolmannesta
+Maximize	Suurenna
+Float	Kelluta
+Could not read that colour.	Väriä ei voitu lukea.
+Colour copied	Väri kopioitu
+Pick a colour on the screen	Poimi väri näytöltä
+Click a pixel; it is copied as #rrggbb	Napsauta kuvapistettä; se kopioidaan muodossa #rrggbb
+Device	Laite
+Connected. Checking internet access…	Yhdistetty. Tarkistetaan internetyhteyttä…
+Asking for permission…	Pyydetään lupaa…
+Permission denied or helper failed	Lupa evättiin tai apuohjelma epäonnistui
+Secured	Suojattu
+The password service could not be started	Salasanapalvelua ei voitu käynnistää
+Incorrect password	Väärä salasana
+Face not recognised · Space to try again	Kasvoja ei tunnistettu · yritä uudelleen välilyönnillä
+Scanning face…	Tunnistetaan kasvoja…
+Checking…	Tarkistetaan…
+Password, then Enter · Space for face unlock	Salasana, sitten Enter · välilyönti kasvoille
+User	Käyttäjä

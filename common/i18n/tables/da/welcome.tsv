@@ -1,0 +1,123 @@
+What Aequalyn is	Hvad Aequalyn er
+This is Aequalyn	Dette er Aequalyn
+Arch Linux with Hyprland and a desktop of its own, coloured from your wallpaper.	Arch Linux med Hyprland og sit eget skrivebord, farvet efter dit baggrundsbillede.
+Arch Linux with niri and a desktop of its own, coloured from your wallpaper.	Arch Linux med niri og sit eget skrivebord, farvet efter dit baggrundsbillede.
+Arch Linux with labwc and a desktop of its own, coloured from your wallpaper.	Arch Linux med labwc og sit eget skrivebord, farvet efter dit baggrundsbillede.
+A few minutes here	Et par minutter her
+Each page shows one part of the desktop, with buttons that open it. Next and Back, or the steps below, move between them.	Hver side viser én del af skrivebordet med knapper, der åbner den. Næste og Tilbage, eller trinnene nedenfor, går mellem dem.
+Open the apps	Åbn apps
+Open the Control Center	Åbn Kontrolcenter
+Keys, layouts, workspaces	Taster, layouts, arbejdsområder
+Windows tile on their own; a layout says how they share the screen.	Vinduer lægger sig selv ud; et layout siger, hvordan de deler skærmen.
+Windows open in columns on a strip that scrolls sideways; niri places them for you.	Vinduer åbnes i kolonner på en strimmel, der ruller til siden; niri placerer dem for dig.
+Windows float and overlap, as on most desktops; the arrows snap them to an edge.	Vinduer flyder og overlapper som på de fleste skriveborde; pilene fastgør dem til en kant.
+Workspaces	Arbejdsområder
+Ten on each screen, numbered in the bar.	Ti på hver skærm, nummereret i bjælken.
+Stacked up and down on each screen, numbered in the bar.	Stablet i højden på hver skærm, nummereret i bjælken.
+Nine, shared by every screen, numbered in the bar.	Ni, delt af alle skærme, nummereret i bjælken.
+Every key	Alle taster
+Pick a layout	Vælg et layout
+Your look	Dit look
+Themes, wallpapers, bar	Temaer, baggrundsbilleder, bjælke
+Themes and wallpapers	Temaer og baggrundsbilleder
+A wallpaper colours everything after it, or a theme keeps its own colours.	Et baggrundsbillede farver alt efter sig, eller et tema beholder sine egne farver.
+The bar, the docks, the rest	Bjælken, docks og resten
+Each has looks to pick from, seen live as you go.	Hver har looks at vælge imellem, som ses med det samme.
+Bar looks	Bjælkens looks
+Apps	Apps
+Find, install, set defaults	Find, installér, vælg standarder
+Finding and opening	Finde og åbne
+Installing	Installere
+Apps, plugins and themes come from the Store; packages from Arch and the AUR from the install menu.	Apps, plugins og temaer kommer fra butikken; pakker fra Arch og AUR fra installationsmenuen.
+Store	Butikken
+Install a package	Installér en pakke
+Default apps	Standardapps
+Tools	Værktøjer
+Screenshots, clipboard, more	Skærmbilleder, udklipsholder og mere
+Every day	Hver dag
+At hand	Ved hånden
+Emoji	Emoji
+Calculator	Lommeregner
+Gaming	Gaming
+A console at the login screen	En konsol på loginskærmen
+Pick it at the login screen: a full-screen console for a controller, in place of the desktop.	Vælg den på loginskærmen: en konsol i fuld skærm til en controller i stedet for skrivebordet.
+Games	Spil
+Steam's, Lutris's, Heroic's, Minecraft's instances, and the apps filed as games	Steams, Lutris' og Heroics, Minecrafts instanser og de apps, der regnes som spil
+Launchers	Startere
+Steam, Lutris, Heroic, Sober, the Minecraft launchers and the emulators	Steam, Lutris, Heroic, Sober, Minecraft-starterne og emulatorerne
+Applications	Programmer
+Emulators	Emulatorer
+A ROM in a folder named after its system plays in the emulator installed for it.	En ROM i en mappe med systemets navn spilles i den emulator, der er installeret til det.
+Get games from the Store	Hent spil fra butikken
+Help	Hjælp
+Updates, the manual, people	Opdateringer, manualen, folk
+Keeping it up to date	Hold det opdateret
+Updates bring the newest Aequalyn and Arch packages; your settings stay as they are.	Opdateringer giver det nyeste Aequalyn og Arch-pakker; dine indstillinger bliver, som de er.
+Control Center → Updates	Kontrolcenter → Opdateringer
+When you are stuck	Når du sidder fast
+Manual	Manual
+Community	Fællesskab
+Back	Tilbage
+Show at login	Vis ved login
+Start	Start
+Welcome	Velkommen
+is the key for nearly everything: hold it and press a letter	er tasten til næsten alt: hold den, og tryk et bogstav
+opens the apps	åbner apps
+opens a terminal	åbner en terminal
+opens the Control Center, where every setting is	åbner Kontrolcenter, hvor alle indstillinger er
+closes the window	lukker vinduet
+full screen	fuld skærm
+floats it, or tiles it again	gør det flydende eller lægger det ud igen
+the next or the previous layout	det næste eller forrige layout
+picks a layout from all of them	vælger et layout blandt alle
+goes to a workspace	går til et arbejdsområde
+moves the window there	flytter vinduet derhen
+hides a window in the scratchpad	gemmer et vindue i kladdeområdet
+shows every key	viser alle taster
+the wallpapers: stills and live ones	baggrundsbillederne: stille og levende
+the themes	temaerne
+the next wallpaper	det næste baggrundsbillede
+changes the wallpaper over time	skifter baggrundsbillede over tid
+the bar's looks	bjælkens looks
+the docks	docks
+the lock screen	låseskærmen
+all of them at once	dem alle på én gang
+the apps, by name	apps, efter navn
+the launcher	starteren
+the browser	browseren
+the Store	butikken
+install a package	installér en pakke
+remove one	fjern en
+the default apps (browser, files, player …)	standardapps (browser, filer, afspiller …)
+a screenshot of a part of the screen, to a file	et skærmbillede af en del af skærmen, til en fil
+the same, to the clipboard	det samme, til udklipsholderen
+records the screen; again to stop	optager skærmen; igen for at stoppe
+copy and paste, in any app (a terminal too)	kopiér og indsæt i alle apps (også en terminal)
+the clipboard's history	udklipshistorikken
+a calculator	en lommeregner
+picks a colour off the screen	henter en farve fra skærmen
+what runs, and what it uses	hvad der kører, og hvad det bruger
+up to 30 apps of your own: music, a password manager, a browser	op til 30 apps efter eget valg: musik, en adgangskodeadministrator, en browser
+brings the console back over a game	henter konsollen tilbage over et spil
+what is new, and the button to update	hvad der er nyt, og knappen til at opdatere
+the same, in a terminal	det samme i en terminal
+the manual: searchable, for Aequalyn, Hyprland and Arch	manualen: søgbar, for Aequalyn, Hyprland og Arch
+the manual: searchable, for Aequalyn, niri and Arch	manualen: søgbar, for Aequalyn, niri og Arch
+the manual: searchable, for Aequalyn, labwc and Arch	manualen: søgbar, for Aequalyn, labwc og Arch
+every key	alle taster
+this welcome, again	denne velkomst igen
+fills the screen's width, or full screen	fylder skærmens bredde, eller fuld skærm
+the column to the left or the right	kolonnen til venstre eller højre
+narrows or widens the column	gør kolonnen smallere eller bredere
+moves the column there	flytter kolonnen derhen
+the workspace above or below	arbejdsområdet over eller under
+a screenshot with niri's own picker, saved and copied	et skærmbillede med niris egen vælger, gemt og kopieret
+the whole screen	hele skærmen
+maximizes it, or puts it back	maksimerer det eller sætter det tilbage
+snaps it to that edge	fastgør det til den kant
+snaps it to a top corner	fastgør det i et øverste hjørne
+sends the window there	sender vinduet derhen
+the previous or the next workspace	det forrige eller næste arbejdsområde
+every key, and changes to them	alle taster, og ændringer af dem
+a screenshot of a part of the screen, to the clipboard	et skærmbillede af en del af skærmen, til udklipsholderen
+the whole screen, to the clipboard	hele skærmen, til udklipsholderen

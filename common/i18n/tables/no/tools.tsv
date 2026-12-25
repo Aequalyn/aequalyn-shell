@@ -1,0 +1,210 @@
+Type to search	Skriv for å søke
+Write where it starts, and the step: 0, 1	Skriv hvor den starter, og trinnet: 0, 1
+The step has to be above zero	Trinnet må være over null
+Graph	Graf
+Table	Tabell
+Lists	Lister
+No letters stored yet: 5 → a stores 5 in a	Ingen bokstaver lagret ennå: 5 → a lagrer 5 i a
+Standard	Standard
+Trig	Trig
+Fit y	Tilpass y
+Zoom in	Zoom inn
+Zoom out	Zoom ut
+Write a function in Graph first (Tab)	Skriv først en funksjon i Graf (Tab)
+Empty: type numbers, like 1, 2, 3	Tomt: skriv tall, for eksempel 1, 2, 3
+One list (L1)	Én liste (L1)
+Numbers in L1 show their statistics here.	Tall i L1 viser statistikken sin her.
+What fits L1 and L2	Det som passer L1 og L2
+Two lists of the same length show the line and the parabola through them.	To like lange lister viser linjen og parabelen gjennom dem.
+Line   y = ax + b	Linje   y = ax + b
+Parabola   y = ax² + bx + c	Parabel   y = ax² + bx + c
+Graph it	Tegn grafen
+The points on the graph	Punktene i grafen
+Something is missing at the end	Noe mangler på slutten
+Can't work that out	Kan ikke regne ut det
+That's too many steps	Det er for mange trinn
+Not a real number	Ikke et reelt tall
+Too large (or a division by zero)	For stort (eller deling på null)
+Too large, below zero	For stort, under null
+Write it as a sum of x, like x^2 - 1	Skriv det som en sum av x, for eksempel x^2 - 1
+The next key does what is written above it	Neste tast gjør det som står over den
+Angles in degrees or radians	Vinkler i grader eller radianer
+Store the answer in a letter: 5 → a	Lagre svaret i en bokstav: 5 → a
+An equation: Enter solves it	En ligning: Enter løser den
+The last answer	Det siste svaret
+A negative number	Et negativt tall
+Search all emoji, like smile, heart or rocket	Søk i emoji på engelsk, for eksempel smile, heart eller rocket
+No emoji by that name	Ingen emoji med det navnet
+Smileys	Smilefjes
+People	Mennesker
+Nature	Natur
+Food	Mat
+Travel	Reise
+Activities	Aktiviteter
+Objects	Gjenstander
+Symbols	Symboler
+Flags	Flagg
+Programs menu	Programmeny
+Power menu	Avslutningsmeny
+Cursor effects	Pekereffekter
+Color picker	Fargevelger
+Quick notes	Hurtignotater
+Key hints	Tastehint
+Command palette	Kommandopalett
+System monitor	Systemovervåker
+Screen text	Tekst fra skjermen
+Menu	Meny
+Wheel down	Hjul ned
+Wheel up	Hjul opp
+Next window in the layout	Neste vindu i oppsettet
+Bring the window to the main place	Hent vinduet til hovedplassen
+Move the focus	Flytt fokus
+Swap two windows	Bytt om to vinduer
+Bring the clicked window forward	Hent det klikkede vinduet fram
+Make the main place bigger	Gjør hovedplassen større
+Make the main place smaller	Gjør hovedplassen mindre
+What to do, or a key	Hva som skal gjøres, eller en tast
+No key binding matches	Ingen snarvei passer
+Five minutes away from the screen.	Fem minutter borte fra skjermen.
+Another 25 minutes.	25 minutter til.
+Time is up	Tiden er ute
+Pomodoro: work	Pomodoro: arbeid
+Pomodoro: rest	Pomodoro: hvile
+Minutes, like 10, then Enter	Minutter, for eksempel 10, så Enter
+Counts up until you stop it	Teller oppover til du stopper
+Processor	Prosessor
+Memory	Minne
+Disk	Disk
+Temperature	Temperatur
+No sensor	Ingen sensor
+Up for	På i
+Right now, by processor	Akkurat nå, etter prosessor
+Open btop in a terminal	Åpne btop i en terminal
+Every process, with more detail	Hver prosess, med flere detaljer
+That place has characters it can't look up	Stedet har tegn som ikke kan slås opp
+Weather could not be fetched	Kunne ikke hente været
+Change the place or units	Endre sted eller enheter
+Plugins › Weather, in the control center	Tillegg › Vær, i kontrollsenteret
+Notes	Notater
+Saved as you type, in ~/Documents/Notes.md	Lagres mens du skriver, i ~/Documents/Notes.md
+Saved	Lagret
+Lock the screen	Lås skjermen
+Action	Handling
+Do not disturb on or off	Ikke forstyrr på eller av
+Clear notifications	Tøm varsler
+Open a terminal	Åpne en terminal
+Pick a theme	Velg et tema
+Pick a wallpaper	Velg et bakgrunnsbilde
+Next window layout	Neste vindusoppsett
+Settings	Innstillinger
+A setting, a plugin, or something to do	En innstilling, et tillegg eller noe å gjøre
+Nothing matches	Ingenting passer
+Reset niri columns	Tilbakestill kolonnene i niri
+UI font	Skrift i grensesnittet
+Mono font	Skrift med fast bredde
+Fonts	Skrifter
+Search UI fonts	Søk i skrifter for grensesnittet
+No font matches	Ingen skrift passer
+Interface font	Skrift i grensesnittet
+Use for UI	Bruk i grensesnittet
+Use for Mono	Bruk for fast bredde
+Focus time is over	Fokustiden er over
+Messages that came meanwhile are in the corner.	Meldinger som kom imens, er i hjørnet.
+End focus now	Avslutt fokus nå
+Messages show again	Meldinger vises igjen
+Do not disturb until then	Ikke forstyrr til da
+Docks	Dokker
+Same as the bar	Samme som linjen
+Same as the dock	Samme som dokken
+Position	Plassering
+Bar and docks	Linje og dokker
+Which dock	Hvilken dokk
+Design	Design
+Trail and halo	Spor og glorie
+Follow shape	Følg formen
+Follow colours	Følg fargene
+Follow	Følg
+What joins	Hva som blir med
+Each theme	Hvert tema
+Follows whatever the bar wears	Følger det linjen bruker
+All docks	Alle dokker
+Looks go to every dock	Utseender går til alle dokker
+The bar, docks, Showcase and cursor as you set each one	Linjen, dokkene, Showcase og musepekeren slik du stiller inn hver
+Pick a look for any of them and the others take it	Velg et utseende for en av dem, så tar de andre det
+Showcase's cards	Kortene i Showcase
+The others always take their look from it	De andre tar alltid utseendet sitt fra den
+Its shape, surface, lines and ornaments	Formen, overflaten, linjene og ornamentene
+Every dock	Hver dokk
+The cards of its widgets	Kortene til widgetene
+The cursor made in Plume	Musepekeren laget i Plume
+One font: Showcase in the UI font, or the UI font in Showcase's	Én skrift: Showcase i den fra grensesnittet, eller omvendt
+Their colours too, not only their look	Fargene også, ikke bare utseendet
+The same look with every theme	Samme utseende med alle temaer
+A theme brings its colours and wallpapers only	Et tema tar bare med farger og bakgrunnsbilder
+Each theme its own look	Hvert tema sitt eget utseende
+A theme brings back the look you last wore with it	Et tema henter tilbake utseendet du sist brukte med det
+Each theme its own, picked for new ones	Hvert tema sitt eget, valgt for nye
+And a ready-made look the first time a theme is worn	Og et ferdig utseende første gang et tema brukes
+The wallpaper's	Fra bakgrunnsbildet
+Colours made from your wallpaper	Farger laget av bakgrunnsbildet ditt
+Nothing by that name	Ingenting med det navnet
+No backlight found for this screen.	Fant ingen bakgrunnsbelysning for denne skjermen.
+Not in arrangement	Ikke med i oppsettet
+At least one monitor must remain enabled.	Minst én skjerm må være på.
+Monitors are overlapping — drag them apart before applying.	Skjermene overlapper — dra dem fra hverandre før du tar det i bruk.
+Cannot disable the only active monitor.	Kan ikke slå av den eneste aktive skjermen.
+A display was connected or disconnected.	En skjerm ble koblet til eller fra.
+Ignore	Ignorer
+Reload layout	Last inn oppsettet på nytt
+Brightness: only built-in screens for now (external monitors need DDC/CI).	Lysstyrke: bare innebygde skjermer foreløpig (eksterne trenger DDC/CI).
+Resolution	Oppløsning
+Scale	Skala
+Rotation	Rotasjon
+Mirror of	Speiling av
+Disabled	Av
+Enabled	På
+Web pages	Nettsider
+Super + B opens it	Super + B åpner den
+AI coding tool	KI-verktøy for koding
+Install and manage agents in Settings → AI tools	Installer og behandle agenter i Innstillinger → KI-verktøy
+Folders	Mapper
+Super + E opens it	Super + E åpner den
+Super + Enter opens it	Super + Enter åpner den
+Text files	Tekstfiler
+Videos	Videoer
+Choose what opens each category	Velg hva som åpner hver kategori
+Not set	Ikke valgt
+Install an agent in Settings → AI tools, then reopen this chooser.	Installer en agent i Innstillinger → KI-verktøy, og åpne velgeren på nytt.
+Esc closes · Super + B opens your default browser · Super + E opens your default file manager	Esc lukker · Super + B åpner standardnettleseren · Super + E åpner standard filbehandler
+Volume: muted	Volum: dempet
+Battery nearly empty	Batteriet er nesten tomt
+Battery low	Lavt batteri
+Battery full	Batteriet er fullt
+You can unplug the charger.	Du kan koble fra laderen.
+Rest your eyes	Hvil øynene
+Look at something far away for twenty seconds.	Se på noe langt unna i tjue sekunder.
+Disk nearly full	Disken er nesten full
+Free	Ledig
+Click the area you want.	Klikk på området du vil ha.
+Choose a layout, then an area.	Velg et oppsett, så et område.
+Third	Tredjedel
+Half	Halvdel
+Two thirds	To tredjedeler
+Maximize	Maksimer
+Float	Flytende
+Could not read that colour.	Kunne ikke lese fargen.
+Colour copied	Fargen er kopiert
+Pick a colour on the screen	Velg en farge på skjermen
+Click a pixel; it is copied as #rrggbb	Klikk på en piksel; den kopieres som #rrggbb
+Device	Enhet
+Connected. Checking internet access…	Tilkoblet. Sjekker internettilgang…
+Asking for permission…	Ber om tillatelse…
+Permission denied or helper failed	Tillatelse avslått eller hjelperen mislyktes
+Secured	Sikret
+The password service could not be started	Kunne ikke starte passordtjenesten
+Incorrect password	Feil passord
+Face not recognised · Space to try again	Ansiktet ble ikke gjenkjent · mellomrom for å prøve igjen
+Scanning face…	Skanner ansiktet…
+Checking…	Sjekker…
+Password, then Enter · Space for face unlock	Passord, så Enter · mellomrom for ansikt
+User	Bruker

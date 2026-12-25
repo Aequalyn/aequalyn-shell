@@ -1,0 +1,210 @@
+Type to search	Skriv för att söka
+Write where it starts, and the step: 0, 1	Skriv var den börjar, och steget: 0, 1
+The step has to be above zero	Steget måste vara större än noll
+Graph	Graf
+Table	Tabell
+Lists	Listor
+No letters stored yet: 5 → a stores 5 in a	Inga bokstäver sparade än: 5 → a sparar 5 i a
+Standard	Standard
+Trig	Trig
+Fit y	Anpassa y
+Zoom in	Zooma in
+Zoom out	Zooma ut
+Write a function in Graph first (Tab)	Skriv först en funktion i Graf (Tab)
+Empty: type numbers, like 1, 2, 3	Tomt: skriv tal, till exempel 1, 2, 3
+One list (L1)	En lista (L1)
+Numbers in L1 show their statistics here.	Tal i L1 visar sin statistik här.
+What fits L1 and L2	Det som passar L1 och L2
+Two lists of the same length show the line and the parabola through them.	Två lika långa listor visar linjen och parabeln genom dem.
+Line   y = ax + b	Linje   y = ax + b
+Parabola   y = ax² + bx + c	Parabel   y = ax² + bx + c
+Graph it	Rita grafen
+The points on the graph	Punkterna i grafen
+Something is missing at the end	Något saknas i slutet
+Can't work that out	Det går inte att räkna ut
+That's too many steps	Det är för många steg
+Not a real number	Inte ett reellt tal
+Too large (or a division by zero)	För stort (eller en division med noll)
+Too large, below zero	För stort, under noll
+Write it as a sum of x, like x^2 - 1	Skriv det som en summa av x, till exempel x^2 - 1
+The next key does what is written above it	Nästa tangent gör det som står ovanför den
+Angles in degrees or radians	Vinklar i grader eller radianer
+Store the answer in a letter: 5 → a	Spara svaret i en bokstav: 5 → a
+An equation: Enter solves it	En ekvation: Enter löser den
+The last answer	Det senaste svaret
+A negative number	Ett negativt tal
+Search all emoji, like smile, heart or rocket	Sök emoji på engelska, till exempel smile, heart eller rocket
+No emoji by that name	Ingen emoji med det namnet
+Smileys	Smileys
+People	Människor
+Nature	Natur
+Food	Mat
+Travel	Resor
+Activities	Aktiviteter
+Objects	Föremål
+Symbols	Symboler
+Flags	Flaggor
+Programs menu	Programmeny
+Power menu	Avstängningsmeny
+Cursor effects	Muspekareffekter
+Color picker	Färgväljare
+Quick notes	Snabbanteckningar
+Key hints	Tangenttips
+Command palette	Kommandopalett
+System monitor	Systemövervakare
+Screen text	Text från skärmen
+Menu	Meny
+Wheel down	Hjul ner
+Wheel up	Hjul upp
+Next window in the layout	Nästa fönster i layouten
+Bring the window to the main place	Ta fönstret till huvudplatsen
+Move the focus	Flytta fokus
+Swap two windows	Byt plats på två fönster
+Bring the clicked window forward	Ta fram det klickade fönstret
+Make the main place bigger	Gör huvudplatsen större
+Make the main place smaller	Gör huvudplatsen mindre
+What to do, or a key	Vad som ska göras, eller en tangent
+No key binding matches	Inget kortkommando matchar
+Five minutes away from the screen.	Fem minuter från skärmen.
+Another 25 minutes.	25 minuter till.
+Time is up	Tiden är ute
+Pomodoro: work	Pomodoro: arbete
+Pomodoro: rest	Pomodoro: vila
+Minutes, like 10, then Enter	Minuter, till exempel 10, sedan Enter
+Counts up until you stop it	Räknar uppåt tills du stoppar
+Processor	Processor
+Memory	Minne
+Disk	Disk
+Temperature	Temperatur
+No sensor	Ingen sensor
+Up for	Igång i
+Right now, by processor	Just nu, efter processor
+Open btop in a terminal	Öppna btop i en terminal
+Every process, with more detail	Varje process, med fler detaljer
+That place has characters it can't look up	Platsen har tecken som inte går att slå upp
+Weather could not be fetched	Vädret gick inte att hämta
+Change the place or units	Ändra plats eller enheter
+Plugins › Weather, in the control center	Tillägg › Väder, i kontrollcentret
+Notes	Anteckningar
+Saved as you type, in ~/Documents/Notes.md	Sparas medan du skriver, i ~/Documents/Notes.md
+Saved	Sparat
+Lock the screen	Lås skärmen
+Action	Åtgärd
+Do not disturb on or off	Stör ej på eller av
+Clear notifications	Rensa aviseringar
+Open a terminal	Öppna en terminal
+Pick a theme	Välj ett tema
+Pick a wallpaper	Välj en bakgrundsbild
+Next window layout	Nästa fönsterlayout
+Settings	Inställningar
+A setting, a plugin, or something to do	En inställning, ett tillägg eller något att göra
+Nothing matches	Inget matchar
+Reset niri columns	Återställ niris kolumner
+UI font	Gränssnittets typsnitt
+Mono font	Typsnitt med fast bredd
+Fonts	Typsnitt
+Search UI fonts	Sök typsnitt för gränssnittet
+No font matches	Inget typsnitt matchar
+Interface font	Gränssnittets typsnitt
+Use for UI	Använd för gränssnittet
+Use for Mono	Använd för fast bredd
+Focus time is over	Fokustiden är slut
+Messages that came meanwhile are in the corner.	Meddelanden som kom under tiden finns i hörnet.
+End focus now	Avsluta fokus nu
+Messages show again	Meddelanden visas igen
+Do not disturb until then	Stör ej till dess
+Docks	Dockor
+Same as the bar	Samma som raden
+Same as the dock	Samma som dockan
+Position	Plats
+Bar and docks	Rad och dockor
+Which dock	Vilken docka
+Design	Design
+Trail and halo	Spår och gloria
+Follow shape	Följ formen
+Follow colours	Följ färgerna
+Follow	Följ
+What joins	Vad som är med
+Each theme	Varje tema
+Follows whatever the bar wears	Följer det raden bär
+All docks	Alla dockor
+Looks go to every dock	Utseenden går till varje docka
+The bar, docks, Showcase and cursor as you set each one	Raden, dockorna, Showcase och muspekaren som du ställer in var och en
+Pick a look for any of them and the others take it	Välj ett utseende för någon av dem så tar de andra det
+Showcase's cards	Showcases kort
+The others always take their look from it	De andra tar alltid sitt utseende från den
+Its shape, surface, lines and ornaments	Dess form, yta, linjer och ornament
+Every dock	Varje docka
+The cards of its widgets	Dess widgetars kort
+The cursor made in Plume	Muspekaren gjord i Plume
+One font: Showcase in the UI font, or the UI font in Showcase's	Ett typsnitt: Showcase i gränssnittets, eller gränssnittet i Showcases
+Their colours too, not only their look	Färgerna också, inte bara utseendet
+The same look with every theme	Samma utseende med alla teman
+A theme brings its colours and wallpapers only	Ett tema har bara med färger och bakgrundsbilder
+Each theme its own look	Varje tema sitt eget utseende
+A theme brings back the look you last wore with it	Ett tema tar tillbaka utseendet du senast hade med det
+Each theme its own, picked for new ones	Varje tema sitt eget, valt åt nya
+And a ready-made look the first time a theme is worn	Och ett färdigt utseende första gången ett tema används
+The wallpaper's	Bakgrundsbildens
+Colours made from your wallpaper	Färger gjorda av din bakgrundsbild
+Nothing by that name	Inget med det namnet
+No backlight found for this screen.	Ingen bakgrundsbelysning hittades för skärmen.
+Not in arrangement	Inte med i uppställningen
+At least one monitor must remain enabled.	Minst en skärm måste vara på.
+Monitors are overlapping — drag them apart before applying.	Skärmarna överlappar — dra isär dem innan du tillämpar.
+Cannot disable the only active monitor.	Den enda aktiva skärmen går inte att stänga av.
+A display was connected or disconnected.	En skärm anslöts eller kopplades från.
+Ignore	Ignorera
+Reload layout	Läs in uppställningen igen
+Brightness: only built-in screens for now (external monitors need DDC/CI).	Ljusstyrka: bara inbyggda skärmar tills vidare (externa kräver DDC/CI).
+Resolution	Upplösning
+Scale	Skala
+Rotation	Rotation
+Mirror of	Spegling av
+Disabled	Av
+Enabled	På
+Web pages	Webbsidor
+Super + B opens it	Super + B öppnar den
+AI coding tool	AI-verktyg för kodning
+Install and manage agents in Settings → AI tools	Installera och hantera agenter i Inställningar → AI-verktyg
+Folders	Mappar
+Super + E opens it	Super + E öppnar den
+Super + Enter opens it	Super + Enter öppnar den
+Text files	Textfiler
+Videos	Videor
+Choose what opens each category	Välj vad som öppnar varje kategori
+Not set	Inte valt
+Install an agent in Settings → AI tools, then reopen this chooser.	Installera en agent i Inställningar → AI-verktyg och öppna väljaren igen.
+Esc closes · Super + B opens your default browser · Super + E opens your default file manager	Esc stänger · Super + B öppnar din förvalda webbläsare · Super + E öppnar din förvalda filhanterare
+Volume: muted	Volym: avstängd
+Battery nearly empty	Batteriet nästan tomt
+Battery low	Låg batterinivå
+Battery full	Batteriet fulladdat
+You can unplug the charger.	Du kan koppla ur laddaren.
+Rest your eyes	Vila ögonen
+Look at something far away for twenty seconds.	Titta på något långt bort i tjugo sekunder.
+Disk nearly full	Disken nästan full
+Free	Ledigt
+Click the area you want.	Klicka på området du vill ha.
+Choose a layout, then an area.	Välj en layout, sedan ett område.
+Third	Tredjedel
+Half	Hälften
+Two thirds	Två tredjedelar
+Maximize	Maximera
+Float	Flytande
+Could not read that colour.	Färgen gick inte att läsa.
+Colour copied	Färgen kopierad
+Pick a colour on the screen	Välj en färg på skärmen
+Click a pixel; it is copied as #rrggbb	Klicka på en pixel; den kopieras som #rrggbb
+Device	Enhet
+Connected. Checking internet access…	Ansluten. Kontrollerar internetåtkomst…
+Asking for permission…	Ber om tillåtelse…
+Permission denied or helper failed	Tillåtelse nekad eller hjälparen misslyckades
+Secured	Skyddat
+The password service could not be started	Lösenordstjänsten gick inte att starta
+Incorrect password	Fel lösenord
+Face not recognised · Space to try again	Ansiktet kändes inte igen · mellanslag för nytt försök
+Scanning face…	Skannar ansiktet…
+Checking…	Kontrollerar…
+Password, then Enter · Space for face unlock	Lösenord, sedan Enter · mellanslag för ansikte
+User	Användare

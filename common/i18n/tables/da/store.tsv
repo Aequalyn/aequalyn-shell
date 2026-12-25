@@ -1,0 +1,232 @@
+Taken back before it started.	Taget tilbage, før det begyndte.
+Make it larger	Gør større
+Type the password and press Enter	Skriv adgangskoden og tryk Enter
+Answer here and press Enter (y, n, a number…)	Svar her og tryk Enter (y, n, et tal…)
+Try again	Prøv igen
+Open in a terminal	Åbn i en terminal
+Copy the log	Kopiér loggen
+Installed	Installeret
+AI tool	AI-værktøj
+License	Licens
+Size	Størrelse
+Installed Size	Installeret størrelse
+Download Size	Downloadstørrelse
+Developer	Udvikler
+Publisher	Udgiver
+Maintainer	Vedligeholder
+Repository	Repository
+Architecture	Arkitektur
+Votes	Stemmer
+Popularity	Popularitet
+Last updated	Sidst opdateret
+Latest release	Seneste udgivelse
+Latest version	Seneste version
+Categories	Kategorier
+Package	Pakke
+Project	Projekt
+Plugins	Plugins
+Cursors	Markører
+All Apps	Alle apps
+AI tools	AI-værktøjer
+Get	Hent
+Manage	Administrér
+The cursor designer that ships with Aequalyn: draw the pointer, its trail and its halo here.	Markørdesigneren, der følger med Aequalyn: tegn markøren, dens spor og glorie her.
+A theme shipped with Aequalyn.	Et tema, der følger med Aequalyn.
+A wallpaper shipped with Aequalyn.	Et baggrundsbillede, der følger med Aequalyn.
+Made by others. What comes from the Market was reviewed, and is installed at the exact commit that was.	Lavet af andre. Det, der kommer fra Market, er gennemgået og installeres i præcis det commit, der blev det.
+These ship with Aequalyn. Install or apply them here; the published catalogue syncs when you open this page.	Disse følger med Aequalyn. Installér eller anvend dem her; det udgivne katalog synkroniseres, når du åbner siden.
+A git repo with a plugin.json: it is checked (its files, qmllint, what it may run), then installed into ~/.local/share/aequalyn/plugins and switched on at once.	Et git-repo med en plugin.json: det tjekkes (filerne, qmllint, hvad det må køre), installeres så i ~/.local/share/aequalyn/plugins og slås til med det samme.
+A git repo with a theme.json (or colors.toml) and a backgrounds/ folder. It is checked, then lands in ~/.config/aequalyn/themes and shows in Super + T.	Et git-repo med en theme.json (eller colors.toml) og mappen backgrounds/. Det tjekkes, lander i ~/.config/aequalyn/themes og vises i Super + T.
+A git repo with an XCursor cursors/ folder or a Hyprcursor manifest. It lands in ~/.local/share/icons; wear it here or on the Cursor page.	Et git-repo med en XCursor-mappe cursors/ eller et Hyprcursor-manifest. Det lander i ~/.local/share/icons; brug det her eller på siden Markør.
+A git repo with an index.json listing its wallpapers: each file is fetched from the pack's own repo, checked, and kept in ~/.local/share/aequalyn/wallpapers.	Et git-repo med en index.json, der lister baggrundsbillederne: hver fil hentes fra pakkens eget repo, tjekkes og gemmes i ~/.local/share/aequalyn/wallpapers.
+A git repo with a look.json: a bar look, a dock look, a cursor look, a lock screen, lock and sleep timings, a login (SDDM) theme, or several. Wear all of it or one piece.	Et git-repo med en look.json: et look til bjælke, dock eller markør, en låseskærm, tider for lås og dvale, et logintema (SDDM), eller flere. Brug det hele eller én del.
+Package action denied	Pakkehandlingen blev afvist
+Package action failed	Pakkehandlingen mislykkedes
+The approval window was denied or timed out; nothing was installed.	Godkendelsen blev afvist eller udløb; intet blev installeret.
+See the install panel for what went wrong.	Se installationspanelet for, hvad der gik galt.
+Renaming category	Omdøber kategorien
+Could not read the AI tool list.	Listen over AI-værktøjer kunne ikke læses.
+Refreshing the catalog	Opfrisker kataloget
+Update	Opdatér
+Install	Installér
+Command in use	Kommando i brug
+Not installed	Ikke installeret
+In use	I brug
+Active	Aktiv
+Inactive	Inaktiv
+Deactivate	Deaktivér
+Activate	Aktivér
+Wear	Brug
+Wear all	Brug alt
+Launch	Start
+Turn off	Slå fra
+Turn on	Slå til
+Details	Detaljer
+Page	Side
+Check	Tjek
+Search every app, like “obsidian”	Søg i alle apps, for eksempel »obsidian«
+Everything here is checked before it is kept	Alt her tjekkes, før det beholdes
+Plugins, themes, cursors, wallpaper packs and looks come from git. Each one goes through the same checks first: its files, its syntax (qmllint), what it may run and where it may write. Nothing that fails is installed, and the report says why. Looks dress one piece of the desktop or several: the bar, the docks, the cursor, the lock screen, the lock and sleep timings, the login screen.	Plugins, temaer, markører, baggrundspakker og looks kommer fra git. Alle gennemgår først de samme tjek: filerne, syntaksen (qmllint), hvad de må køre, og hvor de må skrive. Intet, der dumper, installeres, og rapporten siger hvorfor. Looks klæder én del af skrivebordet eller flere: bjælken, docks, markøren, låseskærmen, tiderne for lås og dvale, loginskærmen.
+Built-in	Indbygget
+These ship with Aequalyn. Turn them on here, or open one for its settings; nothing to download.	Disse følger med Aequalyn. Slå dem til her, eller åbn et for dets indstillinger; intet at hente.
+Backends	Kilder
+Where apps come from. Arch's own repositories (multilib included) are always here; the AUR, Flathub and Snap are one click away.	Hvor apps kommer fra. Archs egne repositories (med multilib) er her altid; AUR, Flathub og Snap er ét klik væk.
+Arch repositories	Arch-repositories
+Ready	Klar
+Snap comes from the AUR: install the AUR first.	Snap kommer fra AUR: installér AUR først.
+From the Market: built from source here, at the exact commit that was reviewed, in a terminal where sudo asks for your password.	Fra Market: bygges her fra kildekode, i præcis det gennemgåede commit, i en terminal, hvor sudo beder om din adgangskode.
+Popular apps	Populære apps
+Every card shows all four ways to install it. A greyed button means that app has no build there; installs open in a terminal, where sudo asks for your password.	Hvert kort viser alle fire måder at installere på. En grå knap betyder, at appen ikke findes dér; installationer åbnes i en terminal, hvor sudo beder om din adgangskode.
+Everything installed from Arch, the AUR, Flathub and Snap, command-line tools included. Search to narrow this list.	Alt installeret fra Arch, AUR, Flathub og Snap, også kommandolinjeværktøjer. Søg for at afkorte listen.
+Flathub's most installed and Snap's featured apps. Search to look through Arch, the AUR, Flathub and Snap at once.	Flathubs mest installerede og Snaps udvalgte apps. Søg for at lede i Arch, AUR, Flathub og Snap på én gang.
+Search every app, like "obsidian"	Søg i alle apps, for eksempel "obsidian"
+Searching…	Søger…
+Search	Søg
+Loading…	Indlæser…
+Each app has its install-source buttons, as in Popular apps. Click the card itself to open the app's own page.	Hver app har knapper til sine kilder, som i Populære apps. Klik på selve kortet for at åbne appens side.
+No apps in this group yet. Search from the title bar to add more to the list.	Ingen apps i denne gruppe endnu. Søg i titellinjen for at tilføje flere.
+Your web apps	Dine webapps
+No web apps yet. Add one below; the default set can be seeded from a terminal with aequalyn-webapp seed.	Ingen webapps endnu. Tilføj en nedenfor; standardsættet fås i en terminal med aequalyn-webapp seed.
+Uncategorised	Uden kategori
+Category	Kategori
+Pick one of your categories, or None to leave it uncategorised. The launcher's keywords follow the name.	Vælg en af dine kategorier, eller Ingen for at lade den være uden. Starterens søgeord følger navnet.
+Any installed browser. The web app shares that browser's sessions and cookies. A Chromium-based one gives it its own window and dock icon; a Firefox-based one opens it as one of its own windows.	En vilkårlig installeret browser. Webappen deler dens sessioner og cookies. En Chromium-baseret giver den sit eget vindue og dockikon; en Firefox-baseret åbner den som et af sine vinduer.
+Default	Standard
+Yours to change: add one (it can stay empty until you put a web app in it), rename it, or remove it. A removed category leaves its web apps uncategorised.	Dine at ændre: tilføj en (den må være tom, til du lægger en webapp i den), omdøb den, eller fjern den. En fjernet kategori lader sine webapps være uden kategori.
+New category, like Research	Ny kategori, for eksempel Research
+Rename	Omdøb
+New name	Nyt navn
+Add a web app	Tilføj en webapp
+Name it as it should appear in the launcher, then the address, and a category if you like. Use one of the names in Categories below, or leave it empty. Then the browser it opens in. The icon comes from the site when it can.	Navnet, som det skal stå i starteren, så adressen og en kategori, hvis du vil: et af navnene i Kategorier nedenfor, eller tomt. Så browseren, den åbnes i. Ikonet hentes fra webstedet, når det kan lade sig gøre.
+Default browser	Standardbrowser
+For every web app without a browser of its own. Every browser opens a web app signed in like the browser itself, with its sessions and cookies. Chromium-based browsers give it its own app window and dock icon; Firefox-based browsers, which have no app mode on Linux, open it as one of their own windows.	Til alle webapps uden egen browser. Hver browser åbner en webapp logget ind, som den selv er, med sine sessioner og cookies. Chromium-baserede giver den sit eget appvindue og dockikon; Firefox-baserede, der ikke har apptilstand på Linux, åbner den som et af deres vinduer.
+AI apps	AI-apps
+Desktop AI apps from the same catalogue as All Apps. The agents below are command-line tools with their own update and remove actions.	AI-apps fra samme katalog som Alle apps. Agenterne nedenfor er kommandolinjeværktøjer med egen opdatering og fjernelse.
+No AI apps in the catalogue yet.	Ingen AI-apps i kataloget endnu.
+Coding agents	Kodeagenter
+Open launches the agent in a terminal. Tools installed by Arch or a system-wide npm package can be updated and removed here too; those need sudo. Sign-in stays with each provider.	Åbn starter agenten i en terminal. Værktøjer fra Arch eller en systemdækkende npm-pakke kan også opdateres og fjernes her; de kræver sudo. Login bliver hos den enkelte udbyder.
+Reading the AI tool list…	Læser listen over AI-værktøjer…
+Imported	Importeret
+No AppImages imported yet. One file is the whole app: check one below, or open it in your file manager.	Ingen AppImages importeret endnu. Én fil er hele appen: tjek en nedenfor, eller åbn den i filhåndteringen.
+Remove takes one out of the launcher and out of this list. Its file is kept where it is, never deleted: delete it yourself when you truly want it gone.	Fjern tager den ud af starteren og af listen. Filen bliver, hvor den er, og slettes aldrig: slet den selv, når du virkelig vil af med den.
+Import an AppImage	Importér en AppImage
+Import	Importér
+Opening .AppImage files here instead of asking every time: make the Store their default handler below.	Åbn .AppImage-filer her i stedet for at spørge hver gang: gør butikken til deres standard nedenfor.
+The default .AppImage handler	Standard for .AppImage
+Another handler	En anden app
+Becoming the default AppImage handler	Bliver standard for AppImage
+The Market	Market
+Published by others, reviewed, and installed at the exact commit that was checked. AppImages too: each pinned by the sha256 of the exact file.	Udgivet af andre, gennemgået og installeret i præcis det commit, der blev tjekket. Også AppImages: hver låst til den præcise fils sha256.
+The catalog is empty for now. Publish yours: github.com/Aequalyn/aequalyn-market.	Kataloget er tomt for nu. Udgiv dit: github.com/Aequalyn/aequalyn-market.
+The catalog could not be read yet (it is fetched from github.com/Aequalyn/aequalyn-market). Install from a git URL on each section's page meanwhile: the same checks run.	Kataloget kunne ikke læses endnu (det hentes fra github.com/Aequalyn/aequalyn-market). Installér imens fra en git-adresse på den enkelte side: de samme tjek kører.
+Refresh the catalog	Opfrisk kataloget
+Update available	Opdatering klar
+Asking each source whether it has a newer commit…	Spørger hver kilde, om den har et nyere commit…
+Could not ask the sources for newer commits (aequalyn-store outdated failed), so everything is listed.	Kilderne kunne ikke spørges om nyere commits (aequalyn-store outdated mislykkedes), så alt er listet.
+Update fetches the newest commit of each source and runs every check again; a source that fails keeps what you have.	Opdatér henter hver kildes nyeste commit og kører alle tjek igen; en kilde, der dumper, beholder det, du har.
+Updating everything	Opdaterer alt
+Running	Kører
+Failed	Mislykkedes
+Nothing is kept that has not been checked	Intet beholdes, som ikke er tjekket
+Fetching details…	Henter detaljer…
+About this app	Om appen
+At a glance	Kort fortalt
+Ways to install	Måder at installere på
+Nothing to set here: it works by itself while it is on.	Intet at indstille her: det virker af sig selv, mens det er slået til.
+Pick an AppImage	Vælg en AppImage
+No folders and no AppImages here.	Ingen mapper og ingen AppImages her.
+Click a folder to walk in, an AppImage to import it.	Klik på en mappe for at gå ind, på en AppImage for at importere den.
+↑ ↓  move     ⏎  open or change     tab  filter     esc  clear	↑ ↓  flyt     ⏎  åbn eller skift     tab  filtrér     esc  ryd
+esc  back to the previous page	esc  tilbage til forrige side
+↑ ↓  move     ← →  rail / list     esc  close	↑ ↓  flyt     ← →  side / liste     esc  luk
+%1 sections	%1 afsnit
+(or a folder)	(eller en mappe)
+commit (optional)	commit (valgfrit)
+category (optional)	kategori (valgfrit)
+by %1	af %1
+Install %1	Installér %1
+snapd, from the AUR	snapd, fra AUR
+Install a plugin from git	Installér et plugin fra git
+Install a theme from git	Installér et tema fra git
+Install a cursor from git	Installér en markør fra git
+Install a wallpaper pack from git	Installér en baggrundspakke fra git
+Install a look from git	Installér et look fra git
+Available	Tilgængelige
+Pick a group in the side list, or here, to narrow the apps.	Vælg en gruppe i sidelisten, eller her, for at indsnævre apps.
+Installed packages matching "%1".	Installerede pakker, der passer til "%1".
+Everything that matches "%1" in Arch, the AUR, Flathub and Snap.	Alt, der passer til "%1" i Arch, AUR, Flathub og Snap.
+Could not reach: %1. Search again in a moment.	Kunne ikke få fat i: %1. Søg igen om lidt.
+More from Flathub (page %1 of %2)	Mere fra Flathub (side %1 af %2)
+Category for %1	Kategori for %1
+Browser for %1	Browser til %1
+Update all %1	Opdatér alle %1
+Nothing matches “%1”. Try another app name or a setting, like “dark”.	Intet passer til »%1«. Prøv et andet appnavn eller en indstilling, for eksempel »mørk«.
+Not reached: %1	Ikke nået: %1
+Starts when the %1 run before it is through	Starter, når de %1 før er færdige
+Waiting for %1 to be free	Venter på, at %1 bliver ledig
+Show the log	Vis loggen
+Make it small	Gør lille
+Make it smaller	Gør mindre
+Default handler	Er standard
+Set again	Sæt igen
+Make the Store the default	Gør butikken til standard
+Nothing that updates from git yet.	Intet, der opdateres fra git, endnu.
+‹ Back	‹ Tilbage
+‹ Plugins	‹ Plugins
+The web browser	Webbrowseren
+The open web browser Chrome is built on	Den åbne webbrowser, som Chrome bygger på
+A browser that blocks ads and trackers	En browser, der blokerer reklamer og trackere
+Voice, video and text chat	Tale-, video- og tekstchat
+Music and podcasts	Musik og podcasts
+Games, and Proton to play Windows ones	Spil, og Proton til Windows-spil
+The code editor	Kodeeditoren
+Notes in plain markdown, linked	Noter i almindelig markdown, linket sammen
+Edit photos and images	Redigér fotos og billeder
+Mail, calendars and contacts	Mail, kalendere og kontakter
+Messages, fast and synced	Beskeder, hurtige og synkroniserede
+Private messages and calls	Private beskeder og opkald
+Documents, spreadsheets and slides	Dokumenter, regneark og slides
+3D modelling, animation and rendering	3D-modellering, animation og rendering
+A password manager	En adgangskodeadministrator
+Team chat	Teamchat
+Video meetings	Videomøder
+Build and test APIs	Byg og test API'er
+Before you install %1	Før du installerer %1
+What it can do, read from its code:	Hvad det kan, læst ud af koden:
+It cannot be installed:	Det kan ikke installeres:
+Reading what it can do…	Læser, hvad det kan…
+The plugin could not be read.	Pluginet kunne ikke læses.
+Runs in its own process	Kører i sin egen proces
+Runs inside the shell	Kører inde i skallen
+Reads or changes your files	Læser eller ændrer dine filer
+Starts programs	Starter programmer
+Starts programs it picks while running, not only fixed ones	Starter programmer, det vælger undervejs, ikke kun faste
+Uses the internet	Bruger internettet
+Uses your saved logins (GitHub, GitLab, keyring, SSH keys)	Bruger dine gemte logins (GitHub, GitLab, nøglering, SSH-nøgler)
+Talks to servers on this computer	Taler med servere på denne computer
+Builds code from text while running	Bygger kode af tekst undervejs
+Reads or changes the clipboard	Læser eller ændrer udklipsholderen
+Takes screenshots or records the screen	Tager skærmbilleder eller optager skærmen
+Types or clicks for you	Skriver eller klikker for dig
+Builds words out of tiny pieces, a way to hide what it does from this list	Bygger ord af bittesmå stykker, en måde at skjule for denne liste, hvad det gør
+Controls windows and the desktop	Styrer vinduer og skrivebordet
+Nothing more than show itself	Intet andet end at vise sig
+Asks for root, each time through the approval window: %1	Beder om root, hver gang via godkendelsesvinduet: %1
+Like every plugin, it runs as you: it can do anything you can, whatever this list says. Install only what you trust.	Som ethvert plugin kører det som dig: det kan alt, hvad du kan, uanset hvad listen siger. Installér kun det, du stoler på.
+Runs in its own process, behind a wall	Kører i sin egen proces bag en mur
+What its wall lets through:	Hvad muren lukker igennem:
+The internet	Internettet
+No internet	Intet internet
+%1, to read	%1, til læsning
+%1, to read and change	%1, til læsning og ændring
+None of your files, only its own folder	Ingen af dine filer, kun sin egen mappe
+Its wall holds it to what is listed above, whatever its code tries. Install only what you trust.	Muren holder det til listen ovenfor, uanset hvad koden prøver. Installér kun det, du stoler på.
+Full access	Fuld adgang
+Runs inside the shell, with full access	Kører inde i skallen med fuld adgang
+Split: shows in the shell (checked to only display), works behind a wall	Delt: vises i skallen (tjekket, at det kun viser), arbejder bag en mur
+I trust it with full access to my files and my session	Jeg betror det fuld adgang til mine filer og min session
+Install with full access	Installér med fuld adgang
+Your %1 login, to read (it acts as you there)	Dit login på %1, til læsning (det handler som dig dér)
+Installed · %1	Installeret · %1
+How loud the sound playing is, for a visualizer (never the sound itself)	Hvor høj den afspillede lyd er, til en visualisering (aldrig selve lyden)
+Market	Market

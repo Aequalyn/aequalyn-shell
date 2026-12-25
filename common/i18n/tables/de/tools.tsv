@@ -1,0 +1,210 @@
+Type to search	Zum Suchen tippen
+Write where it starts, and the step: 0, 1	Schreib, wo es beginnt, und die Schrittweite: 0, 1
+The step has to be above zero	Die Schrittweite muss über null sein
+Graph	Graph
+Table	Tabelle
+Lists	Listen
+No letters stored yet: 5 → a stores 5 in a	Noch keine Buchstaben belegt: 5 → a speichert 5 in a
+Standard	Standard
+Trig	Trig
+Fit y	y einpassen
+Zoom in	Vergrößern
+Zoom out	Verkleinern
+Write a function in Graph first (Tab)	Schreib zuerst eine Funktion in Graph (Tab)
+Empty: type numbers, like 1, 2, 3	Leer: Gib Zahlen ein, etwa 1, 2, 3
+One list (L1)	Eine Liste (L1)
+Numbers in L1 show their statistics here.	Zahlen in L1 zeigen hier ihre Statistik.
+What fits L1 and L2	Was zu L1 und L2 passt
+Two lists of the same length show the line and the parabola through them.	Zwei gleich lange Listen zeigen die Gerade und die Parabel durch sie.
+Line   y = ax + b	Gerade   y = ax + b
+Parabola   y = ax² + bx + c	Parabel   y = ax² + bx + c
+Graph it	Zeichnen
+The points on the graph	Die Punkte im Graphen
+Something is missing at the end	Am Ende fehlt etwas
+Can't work that out	Das lässt sich nicht berechnen
+That's too many steps	Das sind zu viele Schritte
+Not a real number	Keine reelle Zahl
+Too large (or a division by zero)	Zu groß (oder durch null geteilt)
+Too large, below zero	Zu groß, unter null
+Write it as a sum of x, like x^2 - 1	Schreib es als Summe von x, etwa x^2 - 1
+The next key does what is written above it	Die nächste Taste tut, was darüber steht
+Angles in degrees or radians	Winkel in Grad oder Bogenmaß
+Store the answer in a letter: 5 → a	Speichert das Ergebnis in einem Buchstaben: 5 → a
+An equation: Enter solves it	Eine Gleichung: Enter löst sie
+The last answer	Das letzte Ergebnis
+A negative number	Eine negative Zahl
+Search all emoji, like smile, heart or rocket	Suche Emoji auf Englisch, etwa smile, heart oder rocket
+No emoji by that name	Kein Emoji mit diesem Namen
+Smileys	Smileys
+People	Menschen
+Nature	Natur
+Food	Essen
+Travel	Reisen
+Activities	Aktivitäten
+Objects	Gegenstände
+Symbols	Symbole
+Flags	Flaggen
+Programs menu	Programm-Menü
+Power menu	Ausschaltmenü
+Cursor effects	Zeigereffekte
+Color picker	Farbwähler
+Quick notes	Schnelle Notizen
+Key hints	Tastenhinweise
+Command palette	Befehlspalette
+System monitor	Systemmonitor
+Screen text	Text vom Bildschirm
+Menu	Menü
+Wheel down	Mausrad runter
+Wheel up	Mausrad hoch
+Next window in the layout	Nächstes Fenster in der Anordnung
+Bring the window to the main place	Fenster an den Hauptplatz holen
+Move the focus	Fokus bewegen
+Swap two windows	Zwei Fenster tauschen
+Bring the clicked window forward	Angeklicktes Fenster nach vorn holen
+Make the main place bigger	Hauptplatz vergrößern
+Make the main place smaller	Hauptplatz verkleinern
+What to do, or a key	Was zu tun ist, oder eine Taste
+No key binding matches	Kein Tastenkürzel passt
+Five minutes away from the screen.	Fünf Minuten weg vom Bildschirm.
+Another 25 minutes.	Noch einmal 25 Minuten.
+Time is up	Die Zeit ist um
+Pomodoro: work	Pomodoro: Arbeit
+Pomodoro: rest	Pomodoro: Pause
+Minutes, like 10, then Enter	Minuten, etwa 10, dann Enter
+Counts up until you stop it	Zählt hoch, bis du stoppst
+Processor	Prozessor
+Memory	Speicher
+Disk	Festplatte
+Temperature	Temperatur
+No sensor	Kein Sensor
+Up for	Läuft seit
+Right now, by processor	Jetzt gerade, nach Prozessor
+Open btop in a terminal	btop in einem Terminal öffnen
+Every process, with more detail	Jeder Prozess, mit mehr Details
+That place has characters it can't look up	Dieser Ort hat Zeichen, die nicht gesucht werden können
+Weather could not be fetched	Das Wetter konnte nicht geholt werden
+Change the place or units	Ort oder Einheiten ändern
+Plugins › Weather, in the control center	Plugins › Wetter, im Kontrollzentrum
+Notes	Notizen
+Saved as you type, in ~/Documents/Notes.md	Beim Tippen gespeichert, in ~/Documents/Notes.md
+Saved	Gespeichert
+Lock the screen	Bildschirm sperren
+Action	Aktion
+Do not disturb on or off	„Nicht stören“ ein- oder ausschalten
+Clear notifications	Benachrichtigungen löschen
+Open a terminal	Terminal öffnen
+Pick a theme	Theme wählen
+Pick a wallpaper	Hintergrundbild wählen
+Next window layout	Nächste Fensteranordnung
+Settings	Einstellungen
+A setting, a plugin, or something to do	Eine Einstellung, ein Plugin oder etwas zu tun
+Nothing matches	Nichts passt
+Reset niri columns	niri-Spalten zurücksetzen
+UI font	Schrift der Oberfläche
+Mono font	Schrift mit fester Breite
+Fonts	Schriften
+Search UI fonts	Schriften der Oberfläche suchen
+No font matches	Keine Schrift passt
+Interface font	Schrift der Oberfläche
+Use for UI	Für die Oberfläche nutzen
+Use for Mono	Für feste Breite nutzen
+Focus time is over	Die Fokuszeit ist vorbei
+Messages that came meanwhile are in the corner.	Inzwischen eingegangene Nachrichten sind in der Ecke.
+End focus now	Fokus jetzt beenden
+Messages show again	Nachrichten erscheinen wieder
+Do not disturb until then	Bis dahin „Nicht stören“
+Docks	Docks
+Same as the bar	Wie die Leiste
+Same as the dock	Wie das Dock
+Position	Position
+Bar and docks	Leiste und Docks
+Which dock	Welches Dock
+Design	Entwurf
+Trail and halo	Spur und Lichthof
+Follow shape	Form übernehmen
+Follow colours	Farben übernehmen
+Follow	Folgt
+What joins	Was mitmacht
+Each theme	Jedes Theme
+Follows whatever the bar wears	Folgt dem, was die Leiste trägt
+All docks	Alle Docks
+Looks go to every dock	Looks gehen an jedes Dock
+The bar, docks, Showcase and cursor as you set each one	Leiste, Docks, Showcase und Mauszeiger, wie du sie einzeln einstellst
+Pick a look for any of them and the others take it	Wähle einen Look für eins davon, und die anderen übernehmen ihn
+Showcase's cards	Die Karten von Showcase
+The others always take their look from it	Die anderen nehmen ihren Look immer von ihm
+Its shape, surface, lines and ornaments	Seine Form, Oberfläche, Linien und Ornamente
+Every dock	Jedes Dock
+The cards of its widgets	Die Karten seiner Widgets
+The cursor made in Plume	Der in Plume gemachte Mauszeiger
+One font: Showcase in the UI font, or the UI font in Showcase's	Eine Schrift: Showcase in der der Oberfläche, oder umgekehrt
+Their colours too, not only their look	Auch ihre Farben, nicht nur ihr Look
+The same look with every theme	Derselbe Look bei jedem Theme
+A theme brings its colours and wallpapers only	Ein Theme bringt nur Farben und Hintergrundbilder mit
+Each theme its own look	Jedem Theme sein Look
+A theme brings back the look you last wore with it	Ein Theme holt den Look zurück, den du zuletzt damit hattest
+Each theme its own, picked for new ones	Jedem Theme sein eigener, für neue ausgewählt
+And a ready-made look the first time a theme is worn	Und ein fertiger Look, wenn du ein Theme zum ersten Mal trägst
+The wallpaper's	Die des Hintergrundbilds
+Colours made from your wallpaper	Farben aus deinem Hintergrundbild
+Nothing by that name	Nichts mit diesem Namen
+No backlight found for this screen.	Keine Hintergrundbeleuchtung für diesen Bildschirm gefunden.
+Not in arrangement	Nicht in der Anordnung
+At least one monitor must remain enabled.	Mindestens ein Bildschirm muss an bleiben.
+Monitors are overlapping — drag them apart before applying.	Bildschirme überlappen sich — zieh sie vor dem Anwenden auseinander.
+Cannot disable the only active monitor.	Der einzige aktive Bildschirm kann nicht abgeschaltet werden.
+A display was connected or disconnected.	Ein Bildschirm wurde angeschlossen oder getrennt.
+Ignore	Ignorieren
+Reload layout	Anordnung neu laden
+Brightness: only built-in screens for now (external monitors need DDC/CI).	Helligkeit: vorerst nur eingebaute Bildschirme (externe brauchen DDC/CI).
+Resolution	Auflösung
+Scale	Skalierung
+Rotation	Drehung
+Mirror of	Spiegelt
+Disabled	Aus
+Enabled	An
+Web pages	Webseiten
+Super + B opens it	Super + B öffnet ihn
+AI coding tool	KI-Werkzeug zum Programmieren
+Install and manage agents in Settings → AI tools	Agenten installierst und verwaltest du unter Einstellungen → KI-Werkzeuge
+Folders	Ordner
+Super + E opens it	Super + E öffnet ihn
+Super + Enter opens it	Super + Enter öffnet es
+Text files	Textdateien
+Videos	Videos
+Choose what opens each category	Wähle, was jede Kategorie öffnet
+Not set	Nicht gesetzt
+Install an agent in Settings → AI tools, then reopen this chooser.	Installiere einen Agenten unter Einstellungen → KI-Werkzeuge und öffne diese Auswahl erneut.
+Esc closes · Super + B opens your default browser · Super + E opens your default file manager	Esc schließt · Super + B öffnet deinen Standardbrowser · Super + E öffnet deinen Standard-Dateimanager
+Volume: muted	Lautstärke: stumm
+Battery nearly empty	Akku fast leer
+Battery low	Akku niedrig
+Battery full	Akku voll
+You can unplug the charger.	Du kannst das Ladegerät abziehen.
+Rest your eyes	Gönn deinen Augen eine Pause
+Look at something far away for twenty seconds.	Schau zwanzig Sekunden lang auf etwas weit Entferntes.
+Disk nearly full	Festplatte fast voll
+Free	Frei
+Click the area you want.	Klicke auf den gewünschten Bereich.
+Choose a layout, then an area.	Wähle eine Anordnung, dann einen Bereich.
+Third	Drittel
+Half	Hälfte
+Two thirds	Zwei Drittel
+Maximize	Maximieren
+Float	Schweben
+Could not read that colour.	Diese Farbe konnte nicht gelesen werden.
+Colour copied	Farbe kopiert
+Pick a colour on the screen	Farbe vom Bildschirm aufnehmen
+Click a pixel; it is copied as #rrggbb	Klicke auf einen Pixel; er wird als #rrggbb kopiert
+Device	Gerät
+Connected. Checking internet access…	Verbunden. Internetzugang wird geprüft…
+Asking for permission…	Es wird um Erlaubnis gebeten…
+Permission denied or helper failed	Erlaubnis verweigert oder Helfer fehlgeschlagen
+Secured	Gesichert
+The password service could not be started	Der Passwortdienst konnte nicht gestartet werden
+Incorrect password	Falsches Passwort
+Face not recognised · Space to try again	Gesicht nicht erkannt · Leertaste für neuen Versuch
+Scanning face…	Gesicht wird gescannt…
+Checking…	Wird geprüft…
+Password, then Enter · Space for face unlock	Passwort, dann Enter · Leertaste für Gesichtsentsperrung
+User	Benutzer

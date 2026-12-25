@@ -1,0 +1,123 @@
+What Aequalyn is	Czym jest Aequalyn
+This is Aequalyn	Oto Aequalyn
+Arch Linux with Hyprland and a desktop of its own, coloured from your wallpaper.	Arch Linux z Hyprland i własnym pulpitem, w kolorach twojej tapety.
+Arch Linux with niri and a desktop of its own, coloured from your wallpaper.	Arch Linux z niri i własnym pulpitem, w kolorach twojej tapety.
+Arch Linux with labwc and a desktop of its own, coloured from your wallpaper.	Arch Linux z labwc i własnym pulpitem, w kolorach twojej tapety.
+A few minutes here	Kilka minut tutaj
+Each page shows one part of the desktop, with buttons that open it. Next and Back, or the steps below, move between them.	Każda strona pokazuje jedną część pulpitu, z przyciskami, które ją otwierają. Dalej i Wstecz albo kroki poniżej prowadzą między nimi.
+Open the apps	Otwórz aplikacje
+Open the Control Center	Otwórz Centrum sterowania
+Keys, layouts, workspaces	Klawisze, układy, obszary robocze
+Windows tile on their own; a layout says how they share the screen.	Okna same układają się w kafelki; układ mówi, jak dzielą ekran.
+Windows open in columns on a strip that scrolls sideways; niri places them for you.	Okna otwierają się w kolumnach na taśmie przewijanej w bok; niri rozmieszcza je za ciebie.
+Windows float and overlap, as on most desktops; the arrows snap them to an edge.	Okna pływają i nachodzą na siebie, jak na większości pulpitów; strzałki przyciągają je do krawędzi.
+Workspaces	Obszary robocze
+Ten on each screen, numbered in the bar.	Dziesięć na każdym ekranie, ponumerowanych na pasku.
+Stacked up and down on each screen, numbered in the bar.	Ułożone w pionie na każdym ekranie, ponumerowane na pasku.
+Nine, shared by every screen, numbered in the bar.	Dziewięć wspólnych dla wszystkich ekranów, ponumerowanych na pasku.
+Every key	Wszystkie klawisze
+Pick a layout	Wybierz układ
+Your look	Twój wygląd
+Themes, wallpapers, bar	Motywy, tapety, pasek
+Themes and wallpapers	Motywy i tapety
+A wallpaper colours everything after it, or a theme keeps its own colours.	Tapeta nadaje kolory wszystkiemu albo motyw zachowuje własne.
+The bar, the docks, the rest	Pasek, doki i reszta
+Each has looks to pick from, seen live as you go.	Każde ma wyglądy do wyboru, widoczne na żywo.
+Bar looks	Wyglądy paska
+Apps	Aplikacje
+Find, install, set defaults	Znajdź, zainstaluj, ustaw domyślne
+Finding and opening	Szukanie i otwieranie
+Installing	Instalowanie
+Apps, plugins and themes come from the Store; packages from Arch and the AUR from the install menu.	Aplikacje, wtyczki i motywy są w Sklepie; pakiety z Archa i AUR w menu instalacji.
+Store	Sklep
+Install a package	Zainstaluj pakiet
+Default apps	Aplikacje domyślne
+Tools	Narzędzia
+Screenshots, clipboard, more	Zrzuty, schowek i więcej
+Every day	Na co dzień
+At hand	Pod ręką
+Emoji	Emoji
+Calculator	Kalkulator
+Gaming	Granie
+A console at the login screen	Konsola na ekranie logowania
+Pick it at the login screen: a full-screen console for a controller, in place of the desktop.	Wybierz ją na ekranie logowania: pełnoekranowa konsola na pada zamiast pulpitu.
+Games	Gry
+Steam's, Lutris's, Heroic's, Minecraft's instances, and the apps filed as games	Z Steam, Lutris i Heroic, instancje Minecrafta i aplikacje oznaczone jako gry
+Launchers	Programy uruchamiające
+Steam, Lutris, Heroic, Sober, the Minecraft launchers and the emulators	Steam, Lutris, Heroic, Sober, programy uruchamiające Minecrafta i emulatory
+Applications	Aplikacje
+Emulators	Emulatory
+A ROM in a folder named after its system plays in the emulator installed for it.	ROM w folderze nazwanym jak jego system uruchamia się w zainstalowanym dla niego emulatorze.
+Get games from the Store	Pobierz gry ze Sklepu
+Help	Pomoc
+Updates, the manual, people	Aktualizacje, podręcznik, ludzie
+Keeping it up to date	Bieżące aktualizacje
+Updates bring the newest Aequalyn and Arch packages; your settings stay as they are.	Aktualizacje przynoszą najnowszy Aequalyn i pakiety Archa; twoje ustawienia zostają bez zmian.
+Control Center → Updates	Centrum sterowania → Aktualizacje
+When you are stuck	Gdy utkniesz
+Manual	Podręcznik
+Community	Społeczność
+Back	Wstecz
+Show at login	Pokaż przy logowaniu
+Start	Zaczynamy
+Welcome	Witaj
+is the key for nearly everything: hold it and press a letter	to klawisz do prawie wszystkiego: przytrzymaj go i naciśnij literę
+opens the apps	otwiera aplikacje
+opens a terminal	otwiera terminal
+opens the Control Center, where every setting is	otwiera Centrum sterowania ze wszystkimi ustawieniami
+closes the window	zamyka okno
+full screen	pełny ekran
+floats it, or tiles it again	robi z niego pływające albo znów kafelek
+the next or the previous layout	następny lub poprzedni układ
+picks a layout from all of them	wybiera układ spośród wszystkich
+goes to a workspace	przechodzi do obszaru roboczego
+moves the window there	przenosi tam okno
+hides a window in the scratchpad	chowa okno w schowku okien
+shows every key	pokazuje wszystkie klawisze
+the wallpapers: stills and live ones	tapety: nieruchome i ruchome
+the themes	motywy
+the next wallpaper	następna tapeta
+changes the wallpaper over time	zmienia tapetę z czasem
+the bar's looks	wyglądy paska
+the docks	doki
+the lock screen	ekran blokady
+all of them at once	wszystkie naraz
+the apps, by name	aplikacje, według nazwy
+the launcher	program uruchamiający
+the browser	przeglądarka
+the Store	Sklep
+install a package	zainstaluj pakiet
+remove one	usuń pakiet
+the default apps (browser, files, player …)	aplikacje domyślne (przeglądarka, pliki, odtwarzacz …)
+a screenshot of a part of the screen, to a file	zrzut części ekranu, do pliku
+the same, to the clipboard	to samo, do schowka
+records the screen; again to stop	nagrywa ekran; ponownie, by zatrzymać
+copy and paste, in any app (a terminal too)	kopiuj i wklej w każdej aplikacji (także w terminalu)
+the clipboard's history	historia schowka
+a calculator	kalkulator
+picks a colour off the screen	pobiera kolor z ekranu
+what runs, and what it uses	co działa i ile zużywa
+up to 30 apps of your own: music, a password manager, a browser	do 30 własnych aplikacji: muzyka, menedżer haseł, przeglądarka
+brings the console back over a game	przywołuje konsolę na wierzch gry
+what is new, and the button to update	co nowego i przycisk aktualizacji
+the same, in a terminal	to samo, w terminalu
+the manual: searchable, for Aequalyn, Hyprland and Arch	podręcznik z wyszukiwaniem: Aequalyn, Hyprland i Arch
+the manual: searchable, for Aequalyn, niri and Arch	podręcznik z wyszukiwaniem: Aequalyn, niri i Arch
+the manual: searchable, for Aequalyn, labwc and Arch	podręcznik z wyszukiwaniem: Aequalyn, labwc i Arch
+every key	wszystkie klawisze
+this welcome, again	to powitanie, jeszcze raz
+fills the screen's width, or full screen	wypełnia szerokość ekranu lub pełny ekran
+the column to the left or the right	kolumna po lewej lub prawej
+narrows or widens the column	zwęża lub poszerza kolumnę
+moves the column there	przenosi tam kolumnę
+the workspace above or below	obszar roboczy wyżej lub niżej
+a screenshot with niri's own picker, saved and copied	zrzut z własnym wyborem niri, zapisany i skopiowany
+the whole screen	cały ekran
+maximizes it, or puts it back	maksymalizuje je lub przywraca
+snaps it to that edge	przyciąga je do tej krawędzi
+snaps it to a top corner	przyciąga je do górnego rogu
+sends the window there	wysyła tam okno
+the previous or the next workspace	poprzedni lub następny obszar roboczy
+every key, and changes to them	wszystkie klawisze i ich zmiany
+a screenshot of a part of the screen, to the clipboard	zrzut części ekranu, do schowka
+the whole screen, to the clipboard	cały ekran, do schowka

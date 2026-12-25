@@ -1,0 +1,210 @@
+Type to search	Pisz, by szukać
+Write where it starts, and the step: 0, 1	Wpisz początek i krok: 0, 1
+The step has to be above zero	Krok musi być większy od zera
+Graph	Wykres
+Table	Tabela
+Lists	Listy
+No letters stored yet: 5 → a stores 5 in a	Nie zapisano jeszcze liter: 5 → a zapisuje 5 w a
+Standard	Standardowa
+Trig	Tryg
+Fit y	Dopasuj y
+Zoom in	Przybliż
+Zoom out	Oddal
+Write a function in Graph first (Tab)	Najpierw wpisz funkcję w Wykresie (Tab)
+Empty: type numbers, like 1, 2, 3	Pusto: wpisz liczby, np. 1, 2, 3
+One list (L1)	Jedna lista (L1)
+Numbers in L1 show their statistics here.	Liczby w L1 pokazują tu swoje statystyki.
+What fits L1 and L2	Co pasuje do L1 i L2
+Two lists of the same length show the line and the parabola through them.	Dwie listy tej samej długości pokazują prostą i parabolę przez nie.
+Line   y = ax + b	Prosta   y = ax + b
+Parabola   y = ax² + bx + c	Parabola   y = ax² + bx + c
+Graph it	Narysuj wykres
+The points on the graph	Punkty na wykresie
+Something is missing at the end	Na końcu czegoś brakuje
+Can't work that out	Nie da się tego obliczyć
+That's too many steps	To zbyt wiele kroków
+Not a real number	To nie jest liczba rzeczywista
+Too large (or a division by zero)	Za duże (lub dzielenie przez zero)
+Too large, below zero	Za duże, poniżej zera
+Write it as a sum of x, like x^2 - 1	Zapisz jako sumę z x, np. x^2 - 1
+The next key does what is written above it	Następny klawisz robi to, co nad nim napisano
+Angles in degrees or radians	Kąty w stopniach lub radianach
+Store the answer in a letter: 5 → a	Zapisz wynik pod literą: 5 → a
+An equation: Enter solves it	Równanie: Enter je rozwiązuje
+The last answer	Ostatni wynik
+A negative number	Liczba ujemna
+Search all emoji, like smile, heart or rocket	Szukaj emoji po angielsku, np. smile, heart lub rocket
+No emoji by that name	Brak emoji o tej nazwie
+Smileys	Buźki
+People	Ludzie
+Nature	Przyroda
+Food	Jedzenie
+Travel	Podróże
+Activities	Aktywności
+Objects	Przedmioty
+Symbols	Symbole
+Flags	Flagi
+Programs menu	Menu programów
+Power menu	Menu zasilania
+Cursor effects	Efekty kursora
+Color picker	Próbnik kolorów
+Quick notes	Szybkie notatki
+Key hints	Podpowiedzi klawiszy
+Command palette	Paleta poleceń
+System monitor	Monitor systemu
+Screen text	Tekst z ekranu
+Menu	Menu
+Wheel down	Kółko w dół
+Wheel up	Kółko w górę
+Next window in the layout	Następne okno w układzie
+Bring the window to the main place	Przenieś okno na główne miejsce
+Move the focus	Przenieś fokus
+Swap two windows	Zamień dwa okna
+Bring the clicked window forward	Przenieś kliknięte okno na wierzch
+Make the main place bigger	Powiększ główne miejsce
+Make the main place smaller	Zmniejsz główne miejsce
+What to do, or a key	Co zrobić albo klawisz
+No key binding matches	Żaden skrót nie pasuje
+Five minutes away from the screen.	Pięć minut z dala od ekranu.
+Another 25 minutes.	Kolejne 25 minut.
+Time is up	Czas minął
+Pomodoro: work	Pomodoro: praca
+Pomodoro: rest	Pomodoro: odpoczynek
+Minutes, like 10, then Enter	Minuty, np. 10, potem Enter
+Counts up until you stop it	Liczy w górę, dopóki nie zatrzymasz
+Processor	Procesor
+Memory	Pamięć
+Disk	Dysk
+Temperature	Temperatura
+No sensor	Brak czujnika
+Up for	Działa od
+Right now, by processor	Teraz, według procesora
+Open btop in a terminal	Otwórz btop w terminalu
+Every process, with more detail	Każdy proces, bardziej szczegółowo
+That place has characters it can't look up	Ta nazwa ma znaki, których nie da się wyszukać
+Weather could not be fetched	Nie udało się pobrać pogody
+Change the place or units	Zmień miejsce lub jednostki
+Plugins › Weather, in the control center	Wtyczki › Pogoda, w centrum sterowania
+Notes	Notatki
+Saved as you type, in ~/Documents/Notes.md	Zapisywane podczas pisania w ~/Documents/Notes.md
+Saved	Zapisano
+Lock the screen	Zablokuj ekran
+Action	Działanie
+Do not disturb on or off	Włącz lub wyłącz Nie przeszkadzać
+Clear notifications	Wyczyść powiadomienia
+Open a terminal	Otwórz terminal
+Pick a theme	Wybierz motyw
+Pick a wallpaper	Wybierz tapetę
+Next window layout	Następny układ okien
+Settings	Ustawienia
+A setting, a plugin, or something to do	Ustawienie, wtyczka albo coś do zrobienia
+Nothing matches	Nic nie pasuje
+Reset niri columns	Resetuj kolumny niri
+UI font	Czcionka interfejsu
+Mono font	Czcionka o stałej szerokości
+Fonts	Czcionki
+Search UI fonts	Szukaj czcionek interfejsu
+No font matches	Żadna czcionka nie pasuje
+Interface font	Czcionka interfejsu
+Use for UI	Użyj w interfejsie
+Use for Mono	Użyj dla stałej szerokości
+Focus time is over	Czas skupienia minął
+Messages that came meanwhile are in the corner.	Wiadomości z tego czasu są w rogu.
+End focus now	Zakończ skupienie teraz
+Messages show again	Wiadomości znów się pojawiają
+Do not disturb until then	Do tego czasu Nie przeszkadzać
+Docks	Doki
+Same as the bar	Jak pasek
+Same as the dock	Jak dok
+Position	Położenie
+Bar and docks	Pasek i doki
+Which dock	Który dok
+Design	Projekt
+Trail and halo	Smuga i poświata
+Follow shape	Podążaj za kształtem
+Follow colours	Podążaj za kolorami
+Follow	Podąża
+What joins	Co dołącza
+Each theme	Każdy motyw
+Follows whatever the bar wears	Podąża za tym, co nosi pasek
+All docks	Wszystkie doki
+Looks go to every dock	Wyglądy trafiają na każdy dok
+The bar, docks, Showcase and cursor as you set each one	Pasek, doki, Showcase i kursor tak, jak każde ustawisz
+Pick a look for any of them and the others take it	Wybierz wygląd dla dowolnego, a reszta go przejmie
+Showcase's cards	Karty Showcase
+The others always take their look from it	Reszta zawsze bierze wygląd od niego
+Its shape, surface, lines and ornaments	Jego kształt, powierzchnia, linie i ornamenty
+Every dock	Każdy dok
+The cards of its widgets	Karty jego widżetów
+The cursor made in Plume	Kursor zrobiony w Plume
+One font: Showcase in the UI font, or the UI font in Showcase's	Jedna czcionka: Showcase w czcionce interfejsu albo odwrotnie
+Their colours too, not only their look	Także kolory, nie tylko wygląd
+The same look with every theme	Ten sam wygląd w każdym motywie
+A theme brings its colours and wallpapers only	Motyw przynosi tylko kolory i tapety
+Each theme its own look	Każdy motyw ma swój wygląd
+A theme brings back the look you last wore with it	Motyw przywraca wygląd, którego ostatnio z nim używano
+Each theme its own, picked for new ones	Każdy motyw ma własny, dobrany dla nowych
+And a ready-made look the first time a theme is worn	I gotowy wygląd przy pierwszym użyciu motywu
+The wallpaper's	Z tapety
+Colours made from your wallpaper	Kolory utworzone z twojej tapety
+Nothing by that name	Nic o tej nazwie
+No backlight found for this screen.	Nie znaleziono podświetlenia tego ekranu.
+Not in arrangement	Poza układem
+At least one monitor must remain enabled.	Co najmniej jeden monitor musi pozostać włączony.
+Monitors are overlapping — drag them apart before applying.	Monitory nachodzą na siebie — rozsuń je przed zastosowaniem.
+Cannot disable the only active monitor.	Nie można wyłączyć jedynego aktywnego monitora.
+A display was connected or disconnected.	Podłączono lub odłączono ekran.
+Ignore	Ignoruj
+Reload layout	Wczytaj układ ponownie
+Brightness: only built-in screens for now (external monitors need DDC/CI).	Jasność: na razie tylko wbudowane ekrany (zewnętrzne wymagają DDC/CI).
+Resolution	Rozdzielczość
+Scale	Skala
+Rotation	Obrót
+Mirror of	Klon ekranu
+Disabled	Wyłączony
+Enabled	Włączony
+Web pages	Strony internetowe
+Super + B opens it	Super + B ją otwiera
+AI coding tool	Narzędzie AI do programowania
+Install and manage agents in Settings → AI tools	Agentów zainstalujesz w Ustawieniach → Narzędzia AI
+Folders	Foldery
+Super + E opens it	Super + E go otwiera
+Super + Enter opens it	Super + Enter go otwiera
+Text files	Pliki tekstowe
+Videos	Filmy
+Choose what opens each category	Wybierz, co otwiera każdą kategorię
+Not set	Nie ustawiono
+Install an agent in Settings → AI tools, then reopen this chooser.	Zainstaluj agenta w Ustawieniach → Narzędzia AI i otwórz ten wybór ponownie.
+Esc closes · Super + B opens your default browser · Super + E opens your default file manager	Esc zamyka · Super + B otwiera domyślną przeglądarkę · Super + E otwiera domyślny menedżer plików
+Volume: muted	Głośność: wyciszono
+Battery nearly empty	Bateria prawie pusta
+Battery low	Słaba bateria
+Battery full	Bateria naładowana
+You can unplug the charger.	Możesz odłączyć ładowarkę.
+Rest your eyes	Daj oczom odpocząć
+Look at something far away for twenty seconds.	Patrz przez dwadzieścia sekund na coś daleko.
+Disk nearly full	Dysk prawie pełny
+Free	Wolne
+Click the area you want.	Kliknij wybrany obszar.
+Choose a layout, then an area.	Wybierz układ, potem obszar.
+Third	Jedna trzecia
+Half	Połowa
+Two thirds	Dwie trzecie
+Maximize	Maksymalizuj
+Float	Pływające
+Could not read that colour.	Nie udało się odczytać tego koloru.
+Colour copied	Skopiowano kolor
+Pick a colour on the screen	Pobierz kolor z ekranu
+Click a pixel; it is copied as #rrggbb	Kliknij piksel; zostanie skopiowany jako #rrggbb
+Device	Urządzenie
+Connected. Checking internet access…	Połączono. Sprawdzanie dostępu do internetu…
+Asking for permission…	Pytanie o zgodę…
+Permission denied or helper failed	Odmowa lub błąd programu pomocniczego
+Secured	Zabezpieczona
+The password service could not be started	Nie udało się uruchomić usługi haseł
+Incorrect password	Nieprawidłowe hasło
+Face not recognised · Space to try again	Nie rozpoznano twarzy · Spacja, by spróbować ponownie
+Scanning face…	Skanowanie twarzy…
+Checking…	Sprawdzanie…
+Password, then Enter · Space for face unlock	Hasło, potem Enter · Spacja dla twarzy
+User	Użytkownik

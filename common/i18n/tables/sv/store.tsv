@@ -1,0 +1,232 @@
+Taken back before it started.	Togs tillbaka innan det började.
+Make it larger	Gör större
+Type the password and press Enter	Skriv lösenordet och tryck Enter
+Answer here and press Enter (y, n, a number…)	Svara här och tryck Enter (y, n, ett tal…)
+Try again	Försök igen
+Open in a terminal	Öppna i en terminal
+Copy the log	Kopiera loggen
+Installed	Installerad
+AI tool	AI-verktyg
+License	Licens
+Size	Storlek
+Installed Size	Installerad storlek
+Download Size	Nedladdningsstorlek
+Developer	Utvecklare
+Publisher	Utgivare
+Maintainer	Ansvarig
+Repository	Repo
+Architecture	Arkitektur
+Votes	Röster
+Popularity	Popularitet
+Last updated	Senast uppdaterad
+Latest release	Senaste utgåvan
+Latest version	Senaste versionen
+Categories	Kategorier
+Package	Paket
+Project	Projekt
+Plugins	Tillägg
+Cursors	Muspekare
+All Apps	Alla appar
+AI tools	AI-verktyg
+Get	Hämta
+Manage	Hantera
+The cursor designer that ships with Aequalyn: draw the pointer, its trail and its halo here.	Muspekardesignern som följer med Aequalyn: rita pekaren, dess spår och gloria här.
+A theme shipped with Aequalyn.	Ett tema som följer med Aequalyn.
+A wallpaper shipped with Aequalyn.	En bakgrundsbild som följer med Aequalyn.
+Made by others. What comes from the Market was reviewed, and is installed at the exact commit that was.	Gjort av andra. Det som kommer från Market har granskats och installeras i exakt den commit som granskades.
+These ship with Aequalyn. Install or apply them here; the published catalogue syncs when you open this page.	De här följer med Aequalyn. Installera eller använd dem här; den publicerade katalogen synkas när du öppnar sidan.
+A git repo with a plugin.json: it is checked (its files, qmllint, what it may run), then installed into ~/.local/share/aequalyn/plugins and switched on at once.	En git-repo med en plugin.json: den kontrolleras (filer, qmllint, vad den får köra), installeras sedan i ~/.local/share/aequalyn/plugins och slås på direkt.
+A git repo with a theme.json (or colors.toml) and a backgrounds/ folder. It is checked, then lands in ~/.config/aequalyn/themes and shows in Super + T.	En git-repo med en theme.json (eller colors.toml) och mappen backgrounds/. Den kontrolleras, hamnar i ~/.config/aequalyn/themes och visas i Super + T.
+A git repo with an XCursor cursors/ folder or a Hyprcursor manifest. It lands in ~/.local/share/icons; wear it here or on the Cursor page.	En git-repo med en XCursor-mapp cursors/ eller ett Hyprcursor-manifest. Den hamnar i ~/.local/share/icons; bär den här eller på sidan Muspekare.
+A git repo with an index.json listing its wallpapers: each file is fetched from the pack's own repo, checked, and kept in ~/.local/share/aequalyn/wallpapers.	En git-repo med en index.json som listar bakgrundsbilderna: varje fil hämtas från paketets egen repo, kontrolleras och sparas i ~/.local/share/aequalyn/wallpapers.
+A git repo with a look.json: a bar look, a dock look, a cursor look, a lock screen, lock and sleep timings, a login (SDDM) theme, or several. Wear all of it or one piece.	En git-repo med en look.json: ett utseende för rad, docka eller muspekare, en låsskärm, tider för lås och viloläge, ett inloggningstema (SDDM), eller flera. Bär allt eller en del.
+Package action denied	Paketåtgärden nekades
+Package action failed	Paketåtgärden misslyckades
+The approval window was denied or timed out; nothing was installed.	Godkännandet nekades eller tog för lång tid; inget installerades.
+See the install panel for what went wrong.	Se installationspanelen för vad som gick fel.
+Renaming category	Byter namn på kategorin
+Could not read the AI tool list.	Listan över AI-verktyg gick inte att läsa.
+Refreshing the catalog	Uppdaterar katalogen
+Update	Uppdatera
+Install	Installera
+Command in use	Kommando som används
+Not installed	Inte installerad
+In use	Används
+Active	Aktiv
+Inactive	Inaktiv
+Deactivate	Inaktivera
+Activate	Aktivera
+Wear	Bär
+Wear all	Bär allt
+Launch	Starta
+Turn off	Stäng av
+Turn on	Slå på
+Details	Detaljer
+Page	Sida
+Check	Kontrollera
+Search every app, like “obsidian”	Sök bland alla appar, till exempel ”obsidian”
+Everything here is checked before it is kept	Allt här kontrolleras innan det behålls
+Plugins, themes, cursors, wallpaper packs and looks come from git. Each one goes through the same checks first: its files, its syntax (qmllint), what it may run and where it may write. Nothing that fails is installed, and the report says why. Looks dress one piece of the desktop or several: the bar, the docks, the cursor, the lock screen, the lock and sleep timings, the login screen.	Tillägg, teman, muspekare, bakgrundspaket och utseenden kommer från git. Alla går först igenom samma kontroller: filerna, syntaxen (qmllint), vad de får köra och var de får skriva. Inget som underkänns installeras, och rapporten säger varför. Utseenden klär en del av skrivbordet eller flera: raden, dockorna, muspekaren, låsskärmen, tiderna för lås och viloläge, inloggningsskärmen.
+Built-in	Inbyggda
+These ship with Aequalyn. Turn them on here, or open one for its settings; nothing to download.	De här följer med Aequalyn. Slå på dem här, eller öppna en för dess inställningar; inget att ladda ner.
+Backends	Källor
+Where apps come from. Arch's own repositories (multilib included) are always here; the AUR, Flathub and Snap are one click away.	Varifrån appar kommer. Archs egna repon (med multilib) finns alltid här; AUR, Flathub och Snap är ett klick bort.
+Arch repositories	Archs repon
+Ready	Redo
+Snap comes from the AUR: install the AUR first.	Snap kommer från AUR: installera AUR först.
+From the Market: built from source here, at the exact commit that was reviewed, in a terminal where sudo asks for your password.	Från Market: byggs här från källkod, i exakt den granskade commiten, i en terminal där sudo frågar efter ditt lösenord.
+Popular apps	Populära appar
+Every card shows all four ways to install it. A greyed button means that app has no build there; installs open in a terminal, where sudo asks for your password.	Varje kort visar alla fyra sätten att installera. En grå knapp betyder att appen inte finns där; installationer öppnas i en terminal där sudo frågar efter ditt lösenord.
+Everything installed from Arch, the AUR, Flathub and Snap, command-line tools included. Search to narrow this list.	Allt som installerats från Arch, AUR, Flathub och Snap, även kommandoradsverktyg. Sök för att korta listan.
+Flathub's most installed and Snap's featured apps. Search to look through Arch, the AUR, Flathub and Snap at once.	Flathubs mest installerade och Snaps utvalda appar. Sök för att leta i Arch, AUR, Flathub och Snap på en gång.
+Search every app, like "obsidian"	Sök bland alla appar, till exempel "obsidian"
+Searching…	Söker…
+Search	Sök
+Loading…	Laddar…
+Each app has its install-source buttons, as in Popular apps. Click the card itself to open the app's own page.	Varje app har knappar för sina källor, som i Populära appar. Klicka på själva kortet för att öppna appens sida.
+No apps in this group yet. Search from the title bar to add more to the list.	Inga appar i gruppen än. Sök i titelraden för att lägga till fler.
+Your web apps	Dina webbappar
+No web apps yet. Add one below; the default set can be seeded from a terminal with aequalyn-webapp seed.	Inga webbappar än. Lägg till en nedan; standarduppsättningen fås i en terminal med aequalyn-webapp seed.
+Uncategorised	Utan kategori
+Category	Kategori
+Pick one of your categories, or None to leave it uncategorised. The launcher's keywords follow the name.	Välj en av dina kategorier, eller Ingen för att lämna den utan. Startarens sökord följer namnet.
+Any installed browser. The web app shares that browser's sessions and cookies. A Chromium-based one gives it its own window and dock icon; a Firefox-based one opens it as one of its own windows.	Vilken installerad webbläsare som helst. Webbappen delar dess sessioner och kakor. En Chromium-baserad ger den eget fönster och dockikon; en Firefox-baserad öppnar den som ett av sina fönster.
+Default	Standard
+Yours to change: add one (it can stay empty until you put a web app in it), rename it, or remove it. A removed category leaves its web apps uncategorised.	Dina att ändra: lägg till en (den får vara tom tills du lägger en webbapp i den), byt namn eller ta bort den. En borttagen kategori lämnar sina webbappar utan kategori.
+New category, like Research	Ny kategori, till exempel Forskning
+Rename	Byt namn
+New name	Nytt namn
+Add a web app	Lägg till en webbapp
+Name it as it should appear in the launcher, then the address, and a category if you like. Use one of the names in Categories below, or leave it empty. Then the browser it opens in. The icon comes from the site when it can.	Namnet som det ska stå i startaren, sedan adressen och en kategori om du vill: ett av namnen i Kategorier nedan, eller tomt. Sedan webbläsaren den öppnas i. Ikonen hämtas från webbplatsen när det går.
+Default browser	Förvald webbläsare
+For every web app without a browser of its own. Every browser opens a web app signed in like the browser itself, with its sessions and cookies. Chromium-based browsers give it its own app window and dock icon; Firefox-based browsers, which have no app mode on Linux, open it as one of their own windows.	För varje webbapp utan egen webbläsare. Webbläsaren öppnar den inloggad som den själv är, med sina sessioner och kakor. Chromium-baserade ger den eget appfönster och dockikon; Firefox-baserade, som saknar appläge på Linux, öppnar den som ett av sina fönster.
+AI apps	AI-appar
+Desktop AI apps from the same catalogue as All Apps. The agents below are command-line tools with their own update and remove actions.	AI-appar från samma katalog som Alla appar. Agenterna nedan är kommandoradsverktyg som uppdateras och tas bort för sig.
+No AI apps in the catalogue yet.	Inga AI-appar i katalogen än.
+Coding agents	Kodningsagenter
+Open launches the agent in a terminal. Tools installed by Arch or a system-wide npm package can be updated and removed here too; those need sudo. Sign-in stays with each provider.	Öppna startar agenten i en terminal. Verktyg från Arch eller ett systemomfattande npm-paket kan också uppdateras och tas bort här; de kräver sudo. Inloggningen sköts av varje leverantör.
+Reading the AI tool list…	Läser listan över AI-verktyg…
+Imported	Importerade
+No AppImages imported yet. One file is the whole app: check one below, or open it in your file manager.	Inga AppImages importerade än. En fil är hela appen: kontrollera en nedan, eller öppna den i filhanteraren.
+Remove takes one out of the launcher and out of this list. Its file is kept where it is, never deleted: delete it yourself when you truly want it gone.	Ta bort tar den ur startaren och ur listan. Filen ligger kvar där den är och raderas aldrig: ta bort den själv när du verkligen vill bli av med den.
+Import an AppImage	Importera en AppImage
+Import	Importera
+Opening .AppImage files here instead of asking every time: make the Store their default handler below.	Öppna .AppImage-filer här i stället för att fråga varje gång: gör butiken till deras förval nedan.
+The default .AppImage handler	Förvalet för .AppImage
+Another handler	En annan app
+Becoming the default AppImage handler	Blir förval för AppImage
+The Market	Market
+Published by others, reviewed, and installed at the exact commit that was checked. AppImages too: each pinned by the sha256 of the exact file.	Publicerat av andra, granskat och installerat i exakt den commit som kontrollerades. Även AppImages: var och en låst till den exakta filens sha256.
+The catalog is empty for now. Publish yours: github.com/Aequalyn/aequalyn-market.	Katalogen är tom än så länge. Publicera ditt: github.com/Aequalyn/aequalyn-market.
+The catalog could not be read yet (it is fetched from github.com/Aequalyn/aequalyn-market). Install from a git URL on each section's page meanwhile: the same checks run.	Katalogen gick inte att läsa än (den hämtas från github.com/Aequalyn/aequalyn-market). Installera så länge från en git-adress på varje sida: samma kontroller körs.
+Refresh the catalog	Uppdatera katalogen
+Update available	Uppdatering finns
+Asking each source whether it has a newer commit…	Frågar varje källa om den har en nyare commit…
+Could not ask the sources for newer commits (aequalyn-store outdated failed), so everything is listed.	Källorna gick inte att fråga om nyare commits (aequalyn-store outdated misslyckades), så allt listas.
+Update fetches the newest commit of each source and runs every check again; a source that fails keeps what you have.	Uppdatera hämtar varje källas senaste commit och gör om alla kontroller; en källa som underkänns behåller det du har.
+Updating everything	Uppdaterar allt
+Running	Körs
+Failed	Misslyckades
+Nothing is kept that has not been checked	Inget behålls som inte har kontrollerats
+Fetching details…	Hämtar detaljer…
+About this app	Om appen
+At a glance	I korthet
+Ways to install	Sätt att installera
+Nothing to set here: it works by itself while it is on.	Inget att ställa in här: det sköter sig självt medan det är på.
+Pick an AppImage	Välj en AppImage
+No folders and no AppImages here.	Inga mappar och inga AppImages här.
+Click a folder to walk in, an AppImage to import it.	Klicka på en mapp för att gå in, på en AppImage för att importera den.
+↑ ↓  move     ⏎  open or change     tab  filter     esc  clear	↑ ↓  flytta     ⏎  öppna eller ändra     tab  filtrera     esc  rensa
+esc  back to the previous page	esc  tillbaka till förra sidan
+↑ ↓  move     ← →  rail / list     esc  close	↑ ↓  flytta     ← →  sida / lista     esc  stäng
+%1 sections	%1 avsnitt
+(or a folder)	(eller en mapp)
+commit (optional)	commit (valfritt)
+category (optional)	kategori (valfritt)
+by %1	av %1
+Install %1	Installera %1
+snapd, from the AUR	snapd, från AUR
+Install a plugin from git	Installera ett tillägg från git
+Install a theme from git	Installera ett tema från git
+Install a cursor from git	Installera en muspekare från git
+Install a wallpaper pack from git	Installera ett bakgrundspaket från git
+Install a look from git	Installera ett utseende från git
+Available	Tillgängliga
+Pick a group in the side list, or here, to narrow the apps.	Välj en grupp i sidolistan, eller här, för att korta listan.
+Installed packages matching "%1".	Installerade paket som matchar "%1".
+Everything that matches "%1" in Arch, the AUR, Flathub and Snap.	Allt som matchar "%1" i Arch, AUR, Flathub och Snap.
+Could not reach: %1. Search again in a moment.	Gick inte att nå: %1. Sök igen om en stund.
+More from Flathub (page %1 of %2)	Mer från Flathub (sida %1 av %2)
+Category for %1	Kategori för %1
+Browser for %1	Webbläsare för %1
+Update all %1	Uppdatera alla %1
+Nothing matches “%1”. Try another app name or a setting, like “dark”.	Inget matchar ”%1”. Prova ett annat appnamn eller en inställning, till exempel ”mörk”.
+Not reached: %1	Gick inte att nå: %1
+Starts when the %1 run before it is through	Börjar när de %1 före är klara
+Waiting for %1 to be free	Väntar på att %1 ska bli ledig
+Show the log	Visa loggen
+Make it small	Gör liten
+Make it smaller	Gör mindre
+Default handler	Är förval
+Set again	Ange igen
+Make the Store the default	Gör butiken till förval
+Nothing that updates from git yet.	Inget som uppdateras från git än.
+‹ Back	‹ Tillbaka
+‹ Plugins	‹ Tillägg
+The web browser	Webbläsaren
+The open web browser Chrome is built on	Den öppna webbläsaren som Chrome bygger på
+A browser that blocks ads and trackers	En webbläsare som blockerar annonser och spårare
+Voice, video and text chat	Röst-, video- och textchatt
+Music and podcasts	Musik och poddar
+Games, and Proton to play Windows ones	Spel, och Proton för Windows-spel
+The code editor	Kodredigeraren
+Notes in plain markdown, linked	Anteckningar i vanlig markdown, länkade
+Edit photos and images	Redigera foton och bilder
+Mail, calendars and contacts	E-post, kalendrar och kontakter
+Messages, fast and synced	Meddelanden, snabba och synkade
+Private messages and calls	Privata meddelanden och samtal
+Documents, spreadsheets and slides	Dokument, kalkylark och bildspel
+3D modelling, animation and rendering	3D-modellering, animation och rendering
+A password manager	En lösenordshanterare
+Team chat	Teamchatt
+Video meetings	Videomöten
+Build and test APIs	Bygg och testa API:er
+Before you install %1	Innan du installerar %1
+What it can do, read from its code:	Vad det kan göra, läst ur koden:
+It cannot be installed:	Det går inte att installera:
+Reading what it can do…	Läser vad det kan göra…
+The plugin could not be read.	Tillägget gick inte att läsa.
+Runs in its own process	Körs i en egen process
+Runs inside the shell	Körs inuti skalet
+Reads or changes your files	Läser eller ändrar dina filer
+Starts programs	Startar program
+Starts programs it picks while running, not only fixed ones	Startar program det väljer under körning, inte bara fasta
+Uses the internet	Använder internet
+Uses your saved logins (GitHub, GitLab, keyring, SSH keys)	Använder dina sparade inloggningar (GitHub, GitLab, nyckelring, SSH-nycklar)
+Talks to servers on this computer	Pratar med servrar på den här datorn
+Builds code from text while running	Bygger kod av text under körning
+Reads or changes the clipboard	Läser eller ändrar urklipp
+Takes screenshots or records the screen	Tar skärmbilder eller spelar in skärmen
+Types or clicks for you	Skriver eller klickar åt dig
+Builds words out of tiny pieces, a way to hide what it does from this list	Bygger ord av små bitar, ett sätt att dölja vad det gör för den här listan
+Controls windows and the desktop	Styr fönster och skrivbordet
+Nothing more than show itself	Inget mer än att visa sig
+Asks for root, each time through the approval window: %1	Ber om root, varje gång via godkännandefönstret: %1
+Like every plugin, it runs as you: it can do anything you can, whatever this list says. Install only what you trust.	Som alla tillägg körs det som du: det kan göra allt du kan, vad listan än säger. Installera bara det du litar på.
+Runs in its own process, behind a wall	Körs i en egen process, bakom en vägg
+What its wall lets through:	Vad väggen släpper igenom:
+The internet	Internet
+No internet	Inget internet
+%1, to read	%1, att läsa
+%1, to read and change	%1, att läsa och ändra
+None of your files, only its own folder	Inga av dina filer, bara den egna mappen
+Its wall holds it to what is listed above, whatever its code tries. Install only what you trust.	Väggen håller det till listan ovan, vad koden än försöker. Installera bara det du litar på.
+Full access	Full åtkomst
+Runs inside the shell, with full access	Körs inuti skalet, med full åtkomst
+Split: shows in the shell (checked to only display), works behind a wall	Delat: syns i skalet (kontrollerat att det bara visar), arbetar bakom en vägg
+I trust it with full access to my files and my session	Jag litar på det med full åtkomst till mina filer och min session
+Install with full access	Installera med full åtkomst
+Your %1 login, to read (it acts as you there)	Din inloggning på %1, att läsa (det agerar som du där)
+Installed · %1	Installerad · %1
+How loud the sound playing is, for a visualizer (never the sound itself)	Hur högt ljudet som spelas är, för en visualiserare (aldrig själva ljudet)
+Market	Market

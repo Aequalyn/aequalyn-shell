@@ -1,0 +1,232 @@
+Taken back before it started.	Retirado antes de começar.
+Make it larger	Aumentar
+Type the password and press Enter	Escreve a palavra-passe e prime Enter
+Answer here and press Enter (y, n, a number…)	Responde aqui e prime Enter (y, n, um número…)
+Try again	Tentar de novo
+Open in a terminal	Abrir num terminal
+Copy the log	Copiar o registo
+Installed	Instalado
+AI tool	Ferramenta de IA
+License	Licença
+Size	Tamanho
+Installed Size	Tamanho instalado
+Download Size	Tamanho da transferência
+Developer	Programador
+Publisher	Editor
+Maintainer	Responsável
+Repository	Repositório
+Architecture	Arquitetura
+Votes	Votos
+Popularity	Popularidade
+Last updated	Última atualização
+Latest release	Lançamento mais recente
+Latest version	Versão mais recente
+Categories	Categorias
+Package	Pacote
+Project	Projeto
+Plugins	Plugins
+Cursors	Cursores
+All Apps	Todas as aplicações
+AI tools	Ferramentas de IA
+Get	Obter
+Manage	Gerir
+The cursor designer that ships with Aequalyn: draw the pointer, its trail and its halo here.	O criador de cursores que vem com o Aequalyn: desenha aqui o ponteiro, o rasto e o halo.
+A theme shipped with Aequalyn.	Um tema que vem com o Aequalyn.
+A wallpaper shipped with Aequalyn.	Um fundo que vem com o Aequalyn.
+Made by others. What comes from the Market was reviewed, and is installed at the exact commit that was.	Feito por outros. O que vem do Market foi revisto e é instalado no commit exato que o foi.
+These ship with Aequalyn. Install or apply them here; the published catalogue syncs when you open this page.	Estes vêm com o Aequalyn. Instala-os ou aplica-os aqui; o catálogo publicado sincroniza quando abres esta página.
+A git repo with a plugin.json: it is checked (its files, qmllint, what it may run), then installed into ~/.local/share/aequalyn/plugins and switched on at once.	Um repositório git com um plugin.json: é verificado (os ficheiros, qmllint, o que pode executar), depois instalado em ~/.local/share/aequalyn/plugins e logo ligado.
+A git repo with a theme.json (or colors.toml) and a backgrounds/ folder. It is checked, then lands in ~/.config/aequalyn/themes and shows in Super + T.	Um repositório git com um theme.json (ou colors.toml) e uma pasta backgrounds/. É verificado, fica em ~/.config/aequalyn/themes e aparece em Super + T.
+A git repo with an XCursor cursors/ folder or a Hyprcursor manifest. It lands in ~/.local/share/icons; wear it here or on the Cursor page.	Um repositório git com uma pasta cursors/ XCursor ou um manifesto Hyprcursor. Fica em ~/.local/share/icons; usa-o aqui ou na página Cursor.
+A git repo with an index.json listing its wallpapers: each file is fetched from the pack's own repo, checked, and kept in ~/.local/share/aequalyn/wallpapers.	Um repositório git com um index.json que lista os seus fundos: cada ficheiro vem do repositório do pacote, é verificado e fica em ~/.local/share/aequalyn/wallpapers.
+A git repo with a look.json: a bar look, a dock look, a cursor look, a lock screen, lock and sleep timings, a login (SDDM) theme, or several. Wear all of it or one piece.	Um repositório git com um look.json: um visual da barra, da doca ou do cursor, um ecrã de bloqueio, tempos de bloqueio e suspensão, um tema de início de sessão (SDDM), ou vários. Usa tudo ou só uma peça.
+Package action denied	Ação de pacotes recusada
+Package action failed	A ação de pacotes falhou
+The approval window was denied or timed out; nothing was installed.	A janela de aprovação foi recusada ou expirou; nada foi instalado.
+See the install panel for what went wrong.	Vê no painel de instalação o que correu mal.
+Renaming category	A mudar o nome da categoria
+Could not read the AI tool list.	Não foi possível ler a lista de ferramentas de IA.
+Refreshing the catalog	A renovar o catálogo
+Update	Atualizar
+Install	Instalar
+Command in use	Comando em uso
+Not installed	Não instalado
+In use	Em uso
+Active	Ativo
+Inactive	Inativo
+Deactivate	Desativar
+Activate	Ativar
+Wear	Usar
+Wear all	Usar tudo
+Launch	Iniciar
+Turn off	Desligar
+Turn on	Ligar
+Details	Detalhes
+Page	Página
+Check	Verificar
+Search every app, like “obsidian”	Procura em todas as aplicações, como «obsidian»
+Everything here is checked before it is kept	Tudo aqui é verificado antes de ficar
+Plugins, themes, cursors, wallpaper packs and looks come from git. Each one goes through the same checks first: its files, its syntax (qmllint), what it may run and where it may write. Nothing that fails is installed, and the report says why. Looks dress one piece of the desktop or several: the bar, the docks, the cursor, the lock screen, the lock and sleep timings, the login screen.	Plugins, temas, cursores, pacotes de fundos e visuais vêm do git. Todos passam primeiro pelas mesmas verificações: os ficheiros, a sintaxe (qmllint), o que podem executar e onde podem escrever. Nada que falhe é instalado, e o relatório diz porquê. Os visuais vestem uma peça do ambiente de trabalho ou várias: a barra, as docas, o cursor, o ecrã de bloqueio, os tempos de bloqueio e suspensão, o ecrã de início de sessão.
+Built-in	Integrados
+These ship with Aequalyn. Turn them on here, or open one for its settings; nothing to download.	Estes vêm com o Aequalyn. Liga-os aqui, ou abre um para ver as definições; nada a transferir.
+Backends	Fontes
+Where apps come from. Arch's own repositories (multilib included) are always here; the AUR, Flathub and Snap are one click away.	De onde vêm as aplicações. Os repositórios do próprio Arch (multilib incluído) estão sempre aqui; o AUR, o Flathub e o Snap ficam a um clique.
+Arch repositories	Repositórios do Arch
+Ready	Pronto
+Snap comes from the AUR: install the AUR first.	O Snap vem do AUR: instala primeiro o AUR.
+From the Market: built from source here, at the exact commit that was reviewed, in a terminal where sudo asks for your password.	Do Market: compilado aqui a partir do código, no commit exato que foi revisto, num terminal onde o sudo pede a tua palavra-passe.
+Popular apps	Aplicações populares
+Every card shows all four ways to install it. A greyed button means that app has no build there; installs open in a terminal, where sudo asks for your password.	Cada cartão mostra as quatro formas de instalar. Um botão cinzento quer dizer que a aplicação não existe aí; as instalações abrem num terminal, onde o sudo pede a tua palavra-passe.
+Everything installed from Arch, the AUR, Flathub and Snap, command-line tools included. Search to narrow this list.	Tudo o que foi instalado do Arch, AUR, Flathub e Snap, incluindo ferramentas de linha de comandos. Procura para reduzir a lista.
+Flathub's most installed and Snap's featured apps. Search to look through Arch, the AUR, Flathub and Snap at once.	As aplicações mais instaladas do Flathub e as destacadas do Snap. Procura para ver o Arch, o AUR, o Flathub e o Snap de uma vez.
+Search every app, like "obsidian"	Procura em todas as aplicações, como "obsidian"
+Searching…	A procurar…
+Search	Procurar
+Loading…	A carregar…
+Each app has its install-source buttons, as in Popular apps. Click the card itself to open the app's own page.	Cada aplicação tem os botões das suas fontes, como em Aplicações populares. Clica no próprio cartão para abrir a página da aplicação.
+No apps in this group yet. Search from the title bar to add more to the list.	Ainda sem aplicações neste grupo. Procura na barra de título para adicionar mais.
+Your web apps	As tuas aplicações web
+No web apps yet. Add one below; the default set can be seeded from a terminal with aequalyn-webapp seed.	Ainda sem aplicações web. Adiciona uma abaixo; o conjunto predefinido cria-se num terminal com aequalyn-webapp seed.
+Uncategorised	Sem categoria
+Category	Categoria
+Pick one of your categories, or None to leave it uncategorised. The launcher's keywords follow the name.	Escolhe uma das tuas categorias, ou Nenhuma para a deixar sem categoria. As palavras-chave do lançador seguem o nome.
+Any installed browser. The web app shares that browser's sessions and cookies. A Chromium-based one gives it its own window and dock icon; a Firefox-based one opens it as one of its own windows.	Qualquer navegador instalado. A aplicação web partilha as sessões e cookies dele. Um baseado no Chromium dá-lhe janela e ícone próprios na doca; um baseado no Firefox abre-a como uma das suas janelas.
+Default	Predefinido
+Yours to change: add one (it can stay empty until you put a web app in it), rename it, or remove it. A removed category leaves its web apps uncategorised.	São tuas para mudar: adiciona uma (pode ficar vazia até lhe pores uma aplicação), muda-lhe o nome ou remove-a. Remover uma categoria deixa as suas aplicações sem categoria.
+New category, like Research	Nova categoria, como Pesquisa
+Rename	Mudar o nome
+New name	Novo nome
+Add a web app	Adicionar uma aplicação web
+Name it as it should appear in the launcher, then the address, and a category if you like. Use one of the names in Categories below, or leave it empty. Then the browser it opens in. The icon comes from the site when it can.	O nome como deve aparecer no lançador, depois o endereço e, se quiseres, uma categoria: um dos nomes em Categorias abaixo, ou vazio. Depois o navegador em que abre. O ícone vem do site quando é possível.
+Default browser	Navegador predefinido
+For every web app without a browser of its own. Every browser opens a web app signed in like the browser itself, with its sessions and cookies. Chromium-based browsers give it its own app window and dock icon; Firefox-based browsers, which have no app mode on Linux, open it as one of their own windows.	Para todas as aplicações web sem navegador próprio. Cada navegador abre-as com a sua própria sessão, com os seus cookies. Os baseados no Chromium dão-lhes janela e ícone próprios na doca; os baseados no Firefox, que não têm modo de aplicação no Linux, abrem-nas como uma das suas janelas.
+AI apps	Aplicações de IA
+Desktop AI apps from the same catalogue as All Apps. The agents below are command-line tools with their own update and remove actions.	Aplicações de IA do mesmo catálogo que Todas as aplicações. Os agentes abaixo são ferramentas de linha de comandos com ações próprias de atualizar e remover.
+No AI apps in the catalogue yet.	Ainda sem aplicações de IA no catálogo.
+Coding agents	Agentes de programação
+Open launches the agent in a terminal. Tools installed by Arch or a system-wide npm package can be updated and removed here too; those need sudo. Sign-in stays with each provider.	Abrir inicia o agente num terminal. As ferramentas instaladas pelo Arch ou por um pacote npm do sistema também se atualizam e removem aqui; essas precisam de sudo. O início de sessão fica com cada fornecedor.
+Reading the AI tool list…	A ler a lista de ferramentas de IA…
+Imported	Importadas
+No AppImages imported yet. One file is the whole app: check one below, or open it in your file manager.	Ainda não importaste nenhuma AppImage. Um ficheiro é a aplicação inteira: verifica uma abaixo, ou abre-a no gestor de ficheiros.
+Remove takes one out of the launcher and out of this list. Its file is kept where it is, never deleted: delete it yourself when you truly want it gone.	Remover tira-a do lançador e desta lista. O ficheiro fica onde está, nunca é eliminado: elimina-o tu quando o quiseres mesmo fora.
+Import an AppImage	Importar uma AppImage
+Import	Importar
+Opening .AppImage files here instead of asking every time: make the Store their default handler below.	Abrir ficheiros .AppImage aqui em vez de perguntar sempre: faz da Loja a predefinição deles abaixo.
+The default .AppImage handler	A predefinição para .AppImage
+Another handler	Outra aplicação
+Becoming the default AppImage handler	A tornar-se a predefinição para AppImage
+The Market	O Market
+Published by others, reviewed, and installed at the exact commit that was checked. AppImages too: each pinned by the sha256 of the exact file.	Publicado por outros, revisto e instalado no commit exato que foi verificado. Também AppImages: cada uma fixada pelo sha256 do ficheiro exato.
+The catalog is empty for now. Publish yours: github.com/Aequalyn/aequalyn-market.	O catálogo está vazio por agora. Publica o teu: github.com/Aequalyn/aequalyn-market.
+The catalog could not be read yet (it is fetched from github.com/Aequalyn/aequalyn-market). Install from a git URL on each section's page meanwhile: the same checks run.	Ainda não foi possível ler o catálogo (vem de github.com/Aequalyn/aequalyn-market). Entretanto instala por um endereço git na página de cada secção: correm as mesmas verificações.
+Refresh the catalog	Renovar o catálogo
+Update available	Atualização disponível
+Asking each source whether it has a newer commit…	A perguntar a cada fonte se tem um commit mais recente…
+Could not ask the sources for newer commits (aequalyn-store outdated failed), so everything is listed.	Não foi possível perguntar às fontes por commits mais recentes (aequalyn-store outdated falhou), por isso está tudo listado.
+Update fetches the newest commit of each source and runs every check again; a source that fails keeps what you have.	Atualizar obtém o commit mais recente de cada fonte e repete todas as verificações; se uma falhar, ficas com o que tens.
+Updating everything	A atualizar tudo
+Running	A executar
+Failed	Falhou
+Nothing is kept that has not been checked	Nada fica que não tenha sido verificado
+Fetching details…	A obter os detalhes…
+About this app	Sobre esta aplicação
+At a glance	Num relance
+Ways to install	Formas de instalar
+Nothing to set here: it works by itself while it is on.	Nada para definir aqui: funciona sozinho enquanto está ligado.
+Pick an AppImage	Escolher uma AppImage
+No folders and no AppImages here.	Aqui não há pastas nem AppImages.
+Click a folder to walk in, an AppImage to import it.	Clica numa pasta para entrares, numa AppImage para a importares.
+↑ ↓  move     ⏎  open or change     tab  filter     esc  clear	↑ ↓  mover     ⏎  abrir ou mudar     tab  filtrar     esc  limpar
+esc  back to the previous page	esc  voltar à página anterior
+↑ ↓  move     ← →  rail / list     esc  close	↑ ↓  mover     ← →  lateral / lista     esc  fechar
+%1 sections	%1 secções
+(or a folder)	(ou uma pasta)
+commit (optional)	commit (opcional)
+category (optional)	categoria (opcional)
+by %1	de %1
+Install %1	Instalar %1
+snapd, from the AUR	snapd, do AUR
+Install a plugin from git	Instalar um plugin do git
+Install a theme from git	Instalar um tema do git
+Install a cursor from git	Instalar um cursor do git
+Install a wallpaper pack from git	Instalar um pacote de fundos do git
+Install a look from git	Instalar um visual do git
+Available	Disponível
+Pick a group in the side list, or here, to narrow the apps.	Escolhe um grupo na lista lateral, ou aqui, para reduzir as aplicações.
+Installed packages matching "%1".	Pacotes instalados que correspondem a "%1".
+Everything that matches "%1" in Arch, the AUR, Flathub and Snap.	Tudo o que corresponde a "%1" no Arch, AUR, Flathub e Snap.
+Could not reach: %1. Search again in a moment.	Não foi possível contactar: %1. Procura de novo daqui a pouco.
+More from Flathub (page %1 of %2)	Mais do Flathub (página %1 de %2)
+Category for %1	Categoria de %1
+Browser for %1	Navegador de %1
+Update all %1	Atualizar todos os %1
+Nothing matches “%1”. Try another app name or a setting, like “dark”.	Nada corresponde a «%1». Tenta outro nome de aplicação ou uma definição, como «escuro».
+Not reached: %1	Sem contacto: %1
+Starts when the %1 run before it is through	Começa quando os %1 anteriores terminarem
+Waiting for %1 to be free	À espera que %1 fique livre
+Show the log	Mostrar o registo
+Make it small	Tornar pequeno
+Make it smaller	Tornar mais pequeno
+Default handler	É a predefinição
+Set again	Definir de novo
+Make the Store the default	Fazer da Loja a predefinição
+Nothing that updates from git yet.	Ainda nada que se atualize pelo git.
+‹ Back	‹ Voltar
+‹ Plugins	‹ Plugins
+The web browser	O navegador web
+The open web browser Chrome is built on	O navegador aberto em que o Chrome se baseia
+A browser that blocks ads and trackers	Um navegador que bloqueia anúncios e rastreadores
+Voice, video and text chat	Conversas por voz, vídeo e texto
+Music and podcasts	Música e podcasts
+Games, and Proton to play Windows ones	Jogos, e o Proton para jogar os do Windows
+The code editor	O editor de código
+Notes in plain markdown, linked	Notas em markdown simples, ligadas entre si
+Edit photos and images	Editar fotos e imagens
+Mail, calendars and contacts	Correio, calendários e contactos
+Messages, fast and synced	Mensagens, rápidas e sincronizadas
+Private messages and calls	Mensagens e chamadas privadas
+Documents, spreadsheets and slides	Documentos, folhas de cálculo e diapositivos
+3D modelling, animation and rendering	Modelação 3D, animação e renderização
+A password manager	Um gestor de palavras-passe
+Team chat	Conversas de equipa
+Video meetings	Reuniões por vídeo
+Build and test APIs	Criar e testar APIs
+Before you install %1	Antes de instalares %1
+What it can do, read from its code:	O que pode fazer, lido do seu código:
+It cannot be installed:	Não pode ser instalado:
+Reading what it can do…	A ler o que pode fazer…
+The plugin could not be read.	Não foi possível ler o plugin.
+Runs in its own process	Corre num processo próprio
+Runs inside the shell	Corre dentro da interface
+Reads or changes your files	Lê ou altera os teus ficheiros
+Starts programs	Inicia programas
+Starts programs it picks while running, not only fixed ones	Inicia programas que escolhe enquanto corre, não só fixos
+Uses the internet	Usa a internet
+Uses your saved logins (GitHub, GitLab, keyring, SSH keys)	Usa os teus inícios de sessão guardados (GitHub, GitLab, porta-chaves, chaves SSH)
+Talks to servers on this computer	Fala com servidores neste computador
+Builds code from text while running	Constrói código a partir de texto enquanto corre
+Reads or changes the clipboard	Lê ou altera a área de transferência
+Takes screenshots or records the screen	Faz capturas ou grava o ecrã
+Types or clicks for you	Escreve ou clica por ti
+Builds words out of tiny pieces, a way to hide what it does from this list	Constrói palavras com pedaços minúsculos, uma forma de esconder desta lista o que faz
+Controls windows and the desktop	Controla janelas e o ambiente de trabalho
+Nothing more than show itself	Nada mais do que mostrar-se
+Asks for root, each time through the approval window: %1	Pede root, sempre pela janela de aprovação: %1
+Like every plugin, it runs as you: it can do anything you can, whatever this list says. Install only what you trust.	Como todos os plugins, corre como tu: pode fazer tudo o que tu podes, diga esta lista o que disser. Instala só aquilo em que confias.
+Runs in its own process, behind a wall	Corre num processo próprio, atrás de uma parede
+What its wall lets through:	O que a sua parede deixa passar:
+The internet	A internet
+No internet	Sem internet
+%1, to read	%1, para ler
+%1, to read and change	%1, para ler e alterar
+None of your files, only its own folder	Nenhum dos teus ficheiros, só a sua própria pasta
+Its wall holds it to what is listed above, whatever its code tries. Install only what you trust.	A sua parede limita-o ao que está acima, tente o código o que tentar. Instala só aquilo em que confias.
+Full access	Acesso total
+Runs inside the shell, with full access	Corre dentro da interface, com acesso total
+Split: shows in the shell (checked to only display), works behind a wall	Dividido: mostra-se na interface (verificado que só mostra), trabalha atrás de uma parede
+I trust it with full access to my files and my session	Confio-lhe acesso total aos meus ficheiros e à minha sessão
+Install with full access	Instalar com acesso total
+Your %1 login, to read (it acts as you there)	O teu início de sessão em %1, para ler (age lá como tu)
+Installed · %1	Instalado · %1
+How loud the sound playing is, for a visualizer (never the sound itself)	O volume do som que está a tocar, para um visualizador (nunca o próprio som)
+Market	Market

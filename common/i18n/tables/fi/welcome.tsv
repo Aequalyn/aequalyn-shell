@@ -1,0 +1,123 @@
+What Aequalyn is	Mikä Aequalyn on
+This is Aequalyn	Tämä on Aequalyn
+Arch Linux with Hyprland and a desktop of its own, coloured from your wallpaper.	Arch Linux, Hyprland ja oma työpöytä, joka värittyy taustakuvastasi.
+Arch Linux with niri and a desktop of its own, coloured from your wallpaper.	Arch Linux, niri ja oma työpöytä, joka värittyy taustakuvastasi.
+Arch Linux with labwc and a desktop of its own, coloured from your wallpaper.	Arch Linux, labwc ja oma työpöytä, joka värittyy taustakuvastasi.
+A few minutes here	Muutama minuutti täällä
+Each page shows one part of the desktop, with buttons that open it. Next and Back, or the steps below, move between them.	Joka sivu näyttää yhden työpöydän osan ja painikkeet, jotka avaavat sen. Liiku Seuraava- ja Takaisin-painikkeilla tai alla olevilla vaiheilla.
+Open the apps	Avaa sovellukset
+Open the Control Center	Avaa Ohjauskeskus
+Keys, layouts, workspaces	Näppäimet, asettelut, työtilat
+Windows tile on their own; a layout says how they share the screen.	Ikkunat asettuvat itsestään; asettelu määrää, miten ne jakavat näytön.
+Windows open in columns on a strip that scrolls sideways; niri places them for you.	Ikkunat avautuvat sarakkeisiin sivusuunnassa vierivälle nauhalle; niri sijoittaa ne puolestasi.
+Windows float and overlap, as on most desktops; the arrows snap them to an edge.	Ikkunat kelluvat ja menevät päällekkäin kuten useimmilla työpöydillä; nuolinäppäimet kohdistavat ne reunaan.
+Workspaces	Työtilat
+Ten on each screen, numbered in the bar.	Kymmenen joka näytöllä, numeroituina palkissa.
+Stacked up and down on each screen, numbered in the bar.	Päällekkäin joka näytöllä, numeroituina palkissa.
+Nine, shared by every screen, numbered in the bar.	Yhdeksän, yhteisiä kaikille näytöille, numeroituina palkissa.
+Every key	Kaikki näppäimet
+Pick a layout	Valitse asettelu
+Your look	Ulkoasusi
+Themes, wallpapers, bar	Teemat, taustakuvat, palkki
+Themes and wallpapers	Teemat ja taustakuvat
+A wallpaper colours everything after it, or a theme keeps its own colours.	Taustakuva värittää kaiken mukaansa, tai teema pitää omat värinsä.
+The bar, the docks, the rest	Palkki, telakat ja muut
+Each has looks to pick from, seen live as you go.	Kullakin on valittavia ulkoasuja, jotka näkyvät heti.
+Bar looks	Palkin ulkoasut
+Apps	Sovellukset
+Find, install, set defaults	Etsi, asenna, aseta oletukset
+Finding and opening	Etsiminen ja avaaminen
+Installing	Asentaminen
+Apps, plugins and themes come from the Store; packages from Arch and the AUR from the install menu.	Sovellukset, liitännäiset ja teemat tulevat Kaupasta; Archin ja AURin paketit asennusvalikosta.
+Store	Kauppa
+Install a package	Asenna paketti
+Default apps	Oletussovellukset
+Tools	Työkalut
+Screenshots, clipboard, more	Kuvakaappaukset, leikepöytä ja muuta
+Every day	Joka päivä
+At hand	Käden ulottuvilla
+Emoji	Emojit
+Calculator	Laskin
+Gaming	Pelaaminen
+A console at the login screen	Konsoli kirjautumisnäytöllä
+Pick it at the login screen: a full-screen console for a controller, in place of the desktop.	Valitse se kirjautumisnäytöllä: koko näytön konsoli ohjaimelle työpöydän sijaan.
+Games	Pelit
+Steam's, Lutris's, Heroic's, Minecraft's instances, and the apps filed as games	Steamin, Lutriksen ja Heroicin pelit, Minecraft-instanssit ja peleiksi luokitellut sovellukset
+Launchers	Käynnistimet
+Steam, Lutris, Heroic, Sober, the Minecraft launchers and the emulators	Steam, Lutris, Heroic, Sober, Minecraft-käynnistimet ja emulaattorit
+Applications	Sovellukset
+Emulators	Emulaattorit
+A ROM in a folder named after its system plays in the emulator installed for it.	Järjestelmänsä mukaan nimetyssä kansiossa oleva ROM toimii sille asennetussa emulaattorissa.
+Get games from the Store	Hanki pelejä Kaupasta
+Help	Ohje
+Updates, the manual, people	Päivitykset, käsikirja, ihmiset
+Keeping it up to date	Ajan tasalla pysyminen
+Updates bring the newest Aequalyn and Arch packages; your settings stay as they are.	Päivitykset tuovat uusimman Aequalynin ja Archin paketit; asetuksesi säilyvät ennallaan.
+Control Center → Updates	Ohjauskeskus → Päivitykset
+When you are stuck	Kun jäät jumiin
+Manual	Käsikirja
+Community	Yhteisö
+Back	Takaisin
+Show at login	Näytä kirjautuessa
+Start	Aloita
+Welcome	Tervetuloa
+is the key for nearly everything: hold it and press a letter	on näppäin lähes kaikkeen: pidä pohjassa ja paina kirjainta
+opens the apps	avaa sovellukset
+opens a terminal	avaa päätteen
+opens the Control Center, where every setting is	avaa Ohjauskeskuksen, jossa kaikki asetukset ovat
+closes the window	sulkee ikkunan
+full screen	koko näyttö
+floats it, or tiles it again	kelluttaa sen tai palauttaa asetteluun
+the next or the previous layout	seuraava tai edellinen asettelu
+picks a layout from all of them	valitsee asettelun kaikista
+goes to a workspace	siirtyy työtilaan
+moves the window there	siirtää ikkunan sinne
+hides a window in the scratchpad	piilottaa ikkunan aputilaan
+shows every key	näyttää kaikki näppäimet
+the wallpapers: stills and live ones	taustakuvat: paikallaan olevat ja liikkuvat
+the themes	teemat
+the next wallpaper	seuraava taustakuva
+changes the wallpaper over time	vaihtaa taustakuvaa ajan mittaan
+the bar's looks	palkin ulkoasut
+the docks	telakat
+the lock screen	lukitusnäyttö
+all of them at once	kaikki kerralla
+the apps, by name	sovellukset nimen mukaan
+the launcher	käynnistin
+the browser	selain
+the Store	Kauppa
+install a package	asenna paketti
+remove one	poista paketti
+the default apps (browser, files, player …)	oletussovellukset (selain, tiedostot, soitin …)
+a screenshot of a part of the screen, to a file	kuvakaappaus näytön osasta tiedostoon
+the same, to the clipboard	sama leikepöydälle
+records the screen; again to stop	tallentaa näyttöä; uudelleen lopettaa
+copy and paste, in any app (a terminal too)	kopioi ja liitä missä tahansa sovelluksessa (myös päätteessä)
+the clipboard's history	leikepöydän historia
+a calculator	laskin
+picks a colour off the screen	poimii värin näytöltä
+what runs, and what it uses	mitä on käynnissä ja mitä se kuluttaa
+up to 30 apps of your own: music, a password manager, a browser	enintään 30 omaa sovellusta: musiikki, salasanojen hallinta, selain
+brings the console back over a game	tuo konsolin takaisin pelin päälle
+what is new, and the button to update	mitä uutta, ja päivityspainike
+the same, in a terminal	sama päätteessä
+the manual: searchable, for Aequalyn, Hyprland and Arch	käsikirja hakuineen: Aequalyn, Hyprland ja Arch
+the manual: searchable, for Aequalyn, niri and Arch	käsikirja hakuineen: Aequalyn, niri ja Arch
+the manual: searchable, for Aequalyn, labwc and Arch	käsikirja hakuineen: Aequalyn, labwc ja Arch
+every key	kaikki näppäimet
+this welcome, again	tämä tervetuloa-ikkuna uudelleen
+fills the screen's width, or full screen	täyttää näytön leveyden, tai koko näyttö
+the column to the left or the right	vasen tai oikea sarake
+narrows or widens the column	kaventaa tai leventää saraketta
+moves the column there	siirtää sarakkeen sinne
+the workspace above or below	ylempi tai alempi työtila
+a screenshot with niri's own picker, saved and copied	kuvakaappaus nirin omalla valitsimella, tallennettuna ja kopioituna
+the whole screen	koko näyttö
+maximizes it, or puts it back	suurentaa sen tai palauttaa ennalleen
+snaps it to that edge	kohdistaa sen siihen reunaan
+snaps it to a top corner	kohdistaa sen yläkulmaan
+sends the window there	lähettää ikkunan sinne
+the previous or the next workspace	edellinen tai seuraava työtila
+every key, and changes to them	kaikki näppäimet ja niiden muuttaminen
+a screenshot of a part of the screen, to the clipboard	kuvakaappaus näytön osasta leikepöydälle
+the whole screen, to the clipboard	koko näyttö leikepöydälle
