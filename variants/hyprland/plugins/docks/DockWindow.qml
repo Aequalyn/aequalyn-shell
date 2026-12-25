@@ -7,6 +7,7 @@ import  "../../style/Effects.js" as Fx
 import  "../../style/Style.js" as Style
 import "root:/settings"
 import  "../../style/Paint.js" as Paint
+import "../../style/live"
 import "DockFit.js" as DockFit
 import "root:/settings/AppList.js" as AppList
 import "root:/i18n"
@@ -381,9 +382,20 @@ PanelWindow {
                                                     win.cfg.edge, win.pal, width, height, AequalynSettings.softened, svc.barShown])
       onKeyChanged: requestPaint()
       onVisibleChanged: if (visible) requestPaint()
-      onPaint: {
-        const ctx = getContext("2d");
-        Paint.paint(ctx, Style.params(win.cfg, win.pal, width, height, win.glow, { edge: win.cfg.edge, blur: AequalynSettings.softened && svc.barShown, barHidden: !svc.barShown, blurEnabled: AequalynSettings.softened }));
+      function build() {
+        return Style.params(win.cfg, win.pal, width, height, win.glow, { edge: win.cfg.edge, blur: AequalynSettings.softened && svc.barShown, barHidden: !svc.barShown, blurEnabled: AequalynSettings.softened });
+      }
+      onPaint: Paint.paint(getContext("2d"), body.build())
+      // what moves over it, while the dock is out
+      Loader {
+        anchors.fill: parent
+        active: Style.isLive(win.cfg)
+        sourceComponent: Live {
+          look: win.cfg
+          pal: win.pal
+          playing: win.hideT < 0.99 && bar.visible
+          params: { void body.key; return body.build(); }
+        }
       }
     }
     // an app asking for attention: the outline pulses in the attention color
