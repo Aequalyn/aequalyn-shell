@@ -1,0 +1,236 @@
+Red	Röd
+Orange	Orange
+Yellow	Gul
+Green	Grön
+Teal	Blågrön
+Blue	Blå
+Purple	Lila
+Grey	Grå
+Trash	Papperskorg
+Recent	Senaste
+Stopping…	Stoppar…
+Nothing to undo	Inget att ångra
+Could not restore	Det gick inte att återställa
+A name can't contain “/”	Ett namn får inte innehålla ”/”
+That name is reserved	Namnet är reserverat
+Something here already has that name	Något här har redan det namnet
+Always use it for this kind of file	Använd alltid för den här filtypen
+Choose a folder	Välj en mapp
+Open a file	Öppna en fil
+Save a file	Spara en fil
+Select	Välj
+Replace	Ersätt
+Every file	Alla filer
+Pinned tabs stay open. Unpin it to close it	Fästa flikar förblir öppna. Lossa den för att stänga den
+No colour	Ingen färg
+New tab	Ny flik
+Duplicate tab	Duplicera fliken
+Unpin tab	Lossa fliken
+Pin tab	Fäst fliken
+Close tab	Stäng fliken
+Close other tabs	Stäng andra flikar
+Close tabs to the right	Stäng flikar till höger
+Reopen closed tab	Öppna stängd flik igen
+Restore it to open it	Återställ den för att öppna den
+Delete permanently?	Ta bort permanent?
+Recent only lists files; open their folder to remove them	Senaste listar bara filer; öppna deras mapp för att ta bort dem
+They won't go to the trash, and this can't be undone.	De hamnar inte i papperskorgen, och det går inte att ångra.
+Empty the trash?	Tömma papperskorgen?
+Empty trash	Töm papperskorgen
+Trash emptied	Papperskorgen tömd
+Nothing to paste	Inget att klistra in
+Could not rename	Det gick inte att byta namn
+New folder	Ny mapp
+New Folder	Ny mapp
+Create	Skapa
+Could not make the folder	Det gick inte att skapa mappen
+New document	Nytt dokument
+Could not make the file	Det gick inte att skapa filen
+No app opens this kind of file	Ingen app öppnar den här filtypen
+Open with	Öppna med
+Could not read it	Det gick inte att läsa
+Counting…	Räknar…
+Location	Plats
+Modified	Ändrad
+Opened	Öppnad
+Links to	Länkar till
+Permissions	Behörigheter
+Owner	Ägare
+Free space	Ledigt utrymme
+Contains	Innehåller
+Folders only	Bara mappar
+Could not disconnect	Det gick inte att koppla från
+Could not eject it	Det gick inte att mata ut
+Could not connect	Det gick inte att ansluta
+An administrator's password opens it.	En administratörs lösenord öppnar den.
+Opened copies: they're someone else's files, so changes stay in the copies	Kopior är öppna: filerna är någon annans, så ändringarna stannar i kopiorna
+Could not mount it	Det gick inte att montera
+Restore	Återställ
+Delete for good	Ta bort för gott
+Open in new tab	Öppna i ny flik
+Open with…	Öppna med…
+Show in folder	Visa i mappen
+Cut	Klipp ut
+Paste into folder	Klistra in i mappen
+Rename…	Byt namn…
+Make link	Skapa länk
+Compress	Komprimera
+Extract here	Packa upp här
+Extract to folder	Packa upp i mapp
+Open in terminal	Öppna i terminal
+Add to bookmarks	Lägg till i bokmärken
+Set as wallpaper	Använd som bakgrundsbild
+Copy paths	Kopiera sökvägar
+Copy path	Kopiera sökväg
+Properties	Egenskaper
+Move to trash	Flytta till papperskorgen
+Could not compress	Det gick inte att komprimera
+Could not extract it	Det gick inte att packa upp
+Name, Z to A	Namn, Ö till A
+Newest to oldest	Nyast först
+Oldest to newest	Äldst först
+Largest to smallest	Störst först
+Smallest to largest	Minst först
+Sort results	Sortera resultat
+Folders first	Mappar först
+Use for all folders	Använd för alla mappar
+Text document	Textdokument
+Empty file	Tom fil
+Select all	Markera allt
+Paste	Klistra in
+Show as list	Visa som lista
+Show as grid	Visa som rutnät
+Show hidden files	Visa dolda filer
+New File	Ny fil
+Open trash	Öppna papperskorgen
+Remove bookmark	Ta bort bokmärket
+Rename bookmark	Byt namn på bokmärket
+An empty name goes back to the folder's own.	Ett tomt namn går tillbaka till mappens eget.
+Pick a picture first	Välj en bild först
+Mount	Montera
+Eject	Mata ut
+Unmount	Avmontera
+Copy address	Kopiera adress
+Address copied	Adressen kopierad
+Connect to server…	Anslut till server…
+Icon size	Ikonstorlek
+Show sidebar	Visa sidofältet
+Move sidebar to the left	Flytta sidofältet till vänster
+Show preview	Visa förhandsvisning
+Open with one click	Öppna med ett klick
+Forward	Framåt
+Sidebar	Sidofält
+Hide preview (Alt+P)	Dölj förhandsvisning (Alt+P)
+Show preview (Alt+P)	Visa förhandsvisning (Alt+P)
+Sort	Sortera
+Name	Namn
+File type	Filtyp
+Deleted	Borttagen
+You can't open this folder	Du kan inte öppna den här mappen
+No computers found nearby	Inga datorer hittades i närheten
+Trash is empty	Papperskorgen är tom
+No recent files	Inga senaste filer
+This folder is empty	Mappen är tom
+Computers sharing folders show up here as they're found.	Datorer som delar mappar visas här när de hittas.
+Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.	För att hitta dem krävs gvfs-dnssd med Avahi igång, eller gvfs-wsdd för Windows-datorer.
+Unlock	Lås upp
+Waiting for the password…	Väntar på lösenordet…
+End search	Avsluta sökningen
+Go to a folder, or search everything	Gå till en mapp, eller sök i allt
+Items	Objekt
+Kind	Typ
+Dimensions	Mått
+Created	Skapad
+Nothing to preview	Inget att förhandsvisa
+This folder	Den här mappen
+No PDF preview here: it needs qt6-webengine	Ingen PDF-förhandsvisning här: den kräver qt6-webengine
+Unmute	Slå på ljudet
+Type the address of a server	Skriv adressen till en server
+Open a shared folder on another computer, a NAS or a server.	Öppna en delad mapp på en annan dator, en NAS eller en server.
+That didn't work. Check the name and password, and try again.	Det gick inte. Kontrollera namn och lösenord och försök igen.
+Server address	Serveradress
+Windows shares and most NAS drives (smb://) need the gvfs-smb package.	Windows-utdelningar och de flesta NAS (smb://) kräver paketet gvfs-smb.
+Registered user	Registrerad användare
+Anonymous	Anonym
+Domain	Domän
+Hide the password	Dölj lösenordet
+Remember the password	Kom ihåg lösenordet
+Bookmarks	Bokmärken
+Ctrl+D keeps the folder you're in here	Ctrl+D sparar mappen du är i här
+Connect to server	Anslut till server
+%1 item	%1 objekt
+%1 item matches “%2”	%1 objekt matchar ”%2”
+%1 items match “%2”	%1 objekt matchar ”%2”
+%1 of %2 selected	%1 av %2 markerade
+%1 result	%1 resultat
+%1 results	%1 resultat
+(stopped at %1)	(stoppade vid %1)
+so far…	hittills…
+As administrator	Som administratör
+%1 free	%1 ledigt
+%1 of %2	%1 av %2
+Copying “%1” to %2	Kopierar ”%1” till %2
+Moving “%1” to %2	Flyttar ”%1” till %2
+Copying %1 items to %2	Kopierar %1 objekt till %2
+Moving %1 items to %2	Flyttar %1 objekt till %2
+Copied “%1” to %2	Kopierade ”%1” till %2
+Moved “%1” to %2	Flyttade ”%1” till %2
+Copied %1 items to %2	Kopierade %1 objekt till %2
+Moved %1 items to %2	Flyttade %1 objekt till %2
+Copying stopped	Kopieringen stoppad
+Moving stopped	Flytten stoppad
+%1 items could not be copied	%1 objekt gick inte att kopiera
+%1 items could not be moved	%1 objekt gick inte att flytta
+Put back “%1”	Lade tillbaka ”%1”
+Put back %1 items	Lade tillbaka %1 objekt
+Restored “%1”	Återställde ”%1”
+Restored %1 items	Återställde %1 objekt
+Today %1	I dag %1
+Yesterday %1	I går %1
+Replace “%1”?	Ersätta ”%1”?
+There is already a file with this name in %1. Saving puts the new one in its place.	Det finns redan en fil med det namnet i %1. Sparar du hamnar den nya på dess plats.
+All %1	Alla %1
+All %1 files	Alla %1-filer
+Can't find “%1”	Hittar inte ”%1”
+Moved “%1” to Trash	Flyttade ”%1” till papperskorgen
+Moved %1 items to Trash	Flyttade %1 objekt till papperskorgen
+“%1” can't go to the trash here. Deleting can't be undone.	”%1” kan inte läggas i papperskorgen här. Borttagning går inte att ångra.
+%1 items can't go to the trash here. Deleting can't be undone.	%1 objekt kan inte läggas i papperskorgen här. Borttagning går inte att ångra.
+Deleted 1 item	Tog bort 1 objekt
+Deleted %1 items	Tog bort %1 objekt
+Delete “%1” for good?	Ta bort ”%1” för gott?
+Delete %1 items for good?	Ta bort %1 objekt för gott?
+Everything in it (%1 item) is deleted for good.	Allt i den (%1 objekt) tas bort för gott.
+Everything in it (%1 items) is deleted for good.	Allt i den (%1 objekt) tas bort för gott.
+1 item ready to move	1 objekt redo att flyttas
+%1 items ready to move	%1 objekt redo att flyttas
+1 item copied	1 objekt kopierat
+%1 items copied	%1 objekt kopierade
+%1 paths copied	%1 sökvägar kopierade
+Disconnected from “%1”	Frånkopplad från ”%1”
+“%1” can be removed	”%1” kan tas bort
+Not connected to %1	Inte ansluten till %1
+Every folder now sorts like “%1”	Alla mappar sorteras nu som ”%1”
+Added “%1” to bookmarks	Lade till ”%1” i bokmärken
+Removed “%1” from bookmarks	Tog bort ”%1” från bokmärken
+“%1” is in the sidebar already	”%1” finns redan i sidofältet
+“%1” is your wallpaper	”%1” är din bakgrundsbild
+Sort %1	Sortera %1
+“%1” goes in the open folder	”%1” hamnar i den öppna mappen
+%1 files go in the open folder	%1 filer hamnar i den öppna mappen
+“%1” everywhere	”%1” överallt
+This folder belongs to %1	Mappen tillhör %1
+Nothing matches “%1”	Inget matchar ”%1”
+Nothing here matches “%1”	Inget här matchar ”%1”
+Searched every folder below %1.	Sökte i alla mappar under %1.
+Connecting to %1…	Ansluter till %1…
+Connecting to %1	Ansluter till %1
+Sign in to %1	Logga in på %1
+A question from %1	En fråga från %1
+Like %1	Som %1
+Keep both	Behåll båda
+Skip	Hoppa över
+Apply to every other conflict in this transfer	Gäller alla andra konflikter i överföringen
+There is already a file with this name in %1. Replacing puts the new one in its place, and the file there now is lost.	Det finns redan en fil med det namnet i %1. Ersätter du hamnar den nya på dess plats och den gamla går förlorad.
+There is already a folder with this name in %1. Replacing it deletes the folder and everything in it.	Det finns redan en mapp med det namnet i %1. Ersätter du den tas mappen och allt i den bort.
+There is already a file with this name in %1. Replacing it deletes that file.	Det finns redan en fil med det namnet i %1. Ersätter du den tas filen bort.

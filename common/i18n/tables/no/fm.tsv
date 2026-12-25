@@ -1,0 +1,236 @@
+Red	Rød
+Orange	Oransje
+Yellow	Gul
+Green	Grønn
+Teal	Blågrønn
+Blue	Blå
+Purple	Lilla
+Grey	Grå
+Trash	Papirkurv
+Recent	Nylige
+Stopping…	Stopper…
+Nothing to undo	Ingenting å angre
+Could not restore	Kunne ikke gjenopprette
+A name can't contain “/”	Et navn kan ikke inneholde «/»
+That name is reserved	Navnet er reservert
+Something here already has that name	Noe her har allerede det navnet
+Always use it for this kind of file	Bruk alltid for denne filtypen
+Choose a folder	Velg en mappe
+Open a file	Åpne en fil
+Save a file	Lagre en fil
+Select	Velg
+Replace	Erstatt
+Every file	Alle filer
+Pinned tabs stay open. Unpin it to close it	Festede faner forblir åpne. Løsne den for å lukke den
+No colour	Ingen farge
+New tab	Ny fane
+Duplicate tab	Dupliser fanen
+Unpin tab	Løsne fanen
+Pin tab	Fest fanen
+Close tab	Lukk fanen
+Close other tabs	Lukk andre faner
+Close tabs to the right	Lukk faner til høyre
+Reopen closed tab	Åpne lukket fane igjen
+Restore it to open it	Gjenopprett den for å åpne den
+Delete permanently?	Slette for godt?
+Recent only lists files; open their folder to remove them	Nylige viser bare filer; åpne mappen deres for å fjerne dem
+They won't go to the trash, and this can't be undone.	De havner ikke i papirkurven, og dette kan ikke angres.
+Empty the trash?	Tømme papirkurven?
+Empty trash	Tøm papirkurven
+Trash emptied	Papirkurven er tømt
+Nothing to paste	Ingenting å lime inn
+Could not rename	Kunne ikke gi nytt navn
+New folder	Ny mappe
+New Folder	Ny mappe
+Create	Opprett
+Could not make the folder	Kunne ikke opprette mappen
+New document	Nytt dokument
+Could not make the file	Kunne ikke opprette filen
+No app opens this kind of file	Ingen app åpner denne filtypen
+Open with	Åpne med
+Could not read it	Kunne ikke lese det
+Counting…	Teller…
+Location	Plassering
+Modified	Endret
+Opened	Åpnet
+Links to	Lenker til
+Permissions	Tillatelser
+Owner	Eier
+Free space	Ledig plass
+Contains	Inneholder
+Folders only	Bare mapper
+Could not disconnect	Kunne ikke koble fra
+Could not eject it	Kunne ikke løse ut
+Could not connect	Kunne ikke koble til
+An administrator's password opens it.	Passordet til en administrator åpner den.
+Opened copies: they're someone else's files, so changes stay in the copies	Kopier er åpnet: filene tilhører noen andre, så endringer blir i kopiene
+Could not mount it	Kunne ikke montere
+Restore	Gjenopprett
+Delete for good	Slett for godt
+Open in new tab	Åpne i ny fane
+Open with…	Åpne med…
+Show in folder	Vis i mappen
+Cut	Klipp ut
+Paste into folder	Lim inn i mappen
+Rename…	Gi nytt navn…
+Make link	Lag lenke
+Compress	Komprimer
+Extract here	Pakk ut her
+Extract to folder	Pakk ut i mappe
+Open in terminal	Åpne i terminal
+Add to bookmarks	Legg til i bokmerker
+Set as wallpaper	Bruk som bakgrunnsbilde
+Copy paths	Kopier stier
+Copy path	Kopier sti
+Properties	Egenskaper
+Move to trash	Flytt til papirkurven
+Could not compress	Kunne ikke komprimere
+Could not extract it	Kunne ikke pakke ut
+Name, Z to A	Navn, Å til A
+Newest to oldest	Nyeste først
+Oldest to newest	Eldste først
+Largest to smallest	Største først
+Smallest to largest	Minste først
+Sort results	Sorter resultater
+Folders first	Mapper først
+Use for all folders	Bruk for alle mapper
+Text document	Tekstdokument
+Empty file	Tom fil
+Select all	Merk alt
+Paste	Lim inn
+Show as list	Vis som liste
+Show as grid	Vis som rutenett
+Show hidden files	Vis skjulte filer
+New File	Ny fil
+Open trash	Åpne papirkurven
+Remove bookmark	Fjern bokmerket
+Rename bookmark	Gi bokmerket nytt navn
+An empty name goes back to the folder's own.	Et tomt navn går tilbake til navnet på mappen.
+Pick a picture first	Velg et bilde først
+Mount	Monter
+Eject	Løs ut
+Unmount	Demonter
+Copy address	Kopier adresse
+Address copied	Adressen er kopiert
+Connect to server…	Koble til server…
+Icon size	Ikonstørrelse
+Show sidebar	Vis sidefeltet
+Move sidebar to the left	Flytt sidefeltet til venstre
+Show preview	Vis forhåndsvisning
+Open with one click	Åpne med ett klikk
+Forward	Fram
+Sidebar	Sidefelt
+Hide preview (Alt+P)	Skjul forhåndsvisning (Alt+P)
+Show preview (Alt+P)	Vis forhåndsvisning (Alt+P)
+Sort	Sorter
+Name	Navn
+File type	Filtype
+Deleted	Slettet
+You can't open this folder	Du kan ikke åpne denne mappen
+No computers found nearby	Ingen maskiner funnet i nærheten
+Trash is empty	Papirkurven er tom
+No recent files	Ingen nylige filer
+This folder is empty	Mappen er tom
+Computers sharing folders show up here as they're found.	Maskiner som deler mapper, vises her etter hvert som de blir funnet.
+Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.	For å finne dem trengs gvfs-dnssd med Avahi i gang, eller gvfs-wsdd for Windows-maskiner.
+Unlock	Lås opp
+Waiting for the password…	Venter på passordet…
+End search	Avslutt søket
+Go to a folder, or search everything	Gå til en mappe, eller søk i alt
+Items	Elementer
+Kind	Type
+Dimensions	Mål
+Created	Opprettet
+Nothing to preview	Ingenting å forhåndsvise
+This folder	Denne mappen
+No PDF preview here: it needs qt6-webengine	Ingen PDF-forhåndsvisning her: den krever qt6-webengine
+Unmute	Slå på lyden
+Type the address of a server	Skriv adressen til en server
+Open a shared folder on another computer, a NAS or a server.	Åpne en delt mappe på en annen maskin, en NAS eller en server.
+That didn't work. Check the name and password, and try again.	Det gikk ikke. Sjekk navn og passord, og prøv igjen.
+Server address	Serveradresse
+Windows shares and most NAS drives (smb://) need the gvfs-smb package.	Windows-delinger og de fleste NAS (smb://) krever pakken gvfs-smb.
+Registered user	Registrert bruker
+Anonymous	Anonym
+Domain	Domene
+Hide the password	Skjul passordet
+Remember the password	Husk passordet
+Bookmarks	Bokmerker
+Ctrl+D keeps the folder you're in here	Ctrl+D tar vare på mappen du er i, her
+Connect to server	Koble til server
+%1 item	%1 element
+%1 item matches “%2”	%1 element passer til «%2»
+%1 items match “%2”	%1 elementer passer til «%2»
+%1 of %2 selected	%1 av %2 valgt
+%1 result	%1 resultat
+%1 results	%1 resultater
+(stopped at %1)	(stoppet ved %1)
+so far…	så langt…
+As administrator	Som administrator
+%1 free	%1 ledig
+%1 of %2	%1 av %2
+Copying “%1” to %2	Kopierer «%1» til %2
+Moving “%1” to %2	Flytter «%1» til %2
+Copying %1 items to %2	Kopierer %1 elementer til %2
+Moving %1 items to %2	Flytter %1 elementer til %2
+Copied “%1” to %2	Kopierte «%1» til %2
+Moved “%1” to %2	Flyttet «%1» til %2
+Copied %1 items to %2	Kopierte %1 elementer til %2
+Moved %1 items to %2	Flyttet %1 elementer til %2
+Copying stopped	Kopieringen ble stoppet
+Moving stopped	Flyttingen ble stoppet
+%1 items could not be copied	%1 elementer kunne ikke kopieres
+%1 items could not be moved	%1 elementer kunne ikke flyttes
+Put back “%1”	La tilbake «%1»
+Put back %1 items	La tilbake %1 elementer
+Restored “%1”	Gjenopprettet «%1»
+Restored %1 items	Gjenopprettet %1 elementer
+Today %1	I dag %1
+Yesterday %1	I går %1
+Replace “%1”?	Erstatte «%1»?
+There is already a file with this name in %1. Saving puts the new one in its place.	Det finnes allerede en fil med dette navnet i %1. Lagrer du, tar den nye plassen.
+All %1	Alle %1
+All %1 files	Alle %1-filer
+Can't find “%1”	Finner ikke «%1»
+Moved “%1” to Trash	Flyttet «%1» til papirkurven
+Moved %1 items to Trash	Flyttet %1 elementer til papirkurven
+“%1” can't go to the trash here. Deleting can't be undone.	«%1» kan ikke legges i papirkurven her. Sletting kan ikke angres.
+%1 items can't go to the trash here. Deleting can't be undone.	%1 elementer kan ikke legges i papirkurven her. Sletting kan ikke angres.
+Deleted 1 item	Slettet 1 element
+Deleted %1 items	Slettet %1 elementer
+Delete “%1” for good?	Slette «%1» for godt?
+Delete %1 items for good?	Slette %1 elementer for godt?
+Everything in it (%1 item) is deleted for good.	Alt i den (%1 element) slettes for godt.
+Everything in it (%1 items) is deleted for good.	Alt i den (%1 elementer) slettes for godt.
+1 item ready to move	1 element klart til flytting
+%1 items ready to move	%1 elementer klare til flytting
+1 item copied	1 element kopiert
+%1 items copied	%1 elementer kopiert
+%1 paths copied	%1 stier kopiert
+Disconnected from “%1”	Koblet fra «%1»
+“%1” can be removed	«%1» kan fjernes
+Not connected to %1	Ikke koblet til %1
+Every folder now sorts like “%1”	Alle mapper sorterer nå som «%1»
+Added “%1” to bookmarks	La til «%1» i bokmerker
+Removed “%1” from bookmarks	Fjernet «%1» fra bokmerker
+“%1” is in the sidebar already	«%1» er allerede i sidefeltet
+“%1” is your wallpaper	«%1» er bakgrunnsbildet ditt
+Sort %1	Sorter %1
+“%1” goes in the open folder	«%1» legges i den åpne mappen
+%1 files go in the open folder	%1 filer legges i den åpne mappen
+“%1” everywhere	«%1» overalt
+This folder belongs to %1	Mappen tilhører %1
+Nothing matches “%1”	Ingenting passer til «%1»
+Nothing here matches “%1”	Ingenting her passer til «%1»
+Searched every folder below %1.	Søkte i alle mapper under %1.
+Connecting to %1…	Kobler til %1…
+Connecting to %1	Kobler til %1
+Sign in to %1	Logg inn på %1
+A question from %1	Et spørsmål fra %1
+Like %1	Som %1
+Keep both	Behold begge
+Skip	Hopp over
+Apply to every other conflict in this transfer	Bruk for alle andre konflikter i overføringen
+There is already a file with this name in %1. Replacing puts the new one in its place, and the file there now is lost.	Det finnes allerede en fil med dette navnet i %1. Erstatter du, tar den nye plassen, og den som er der nå, går tapt.
+There is already a folder with this name in %1. Replacing it deletes the folder and everything in it.	Det finnes allerede en mappe med dette navnet i %1. Erstatter du den, slettes mappen og alt i den.
+There is already a file with this name in %1. Replacing it deletes that file.	Det finnes allerede en fil med dette navnet i %1. Erstatter du den, slettes filen.

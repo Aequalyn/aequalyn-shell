@@ -1,0 +1,236 @@
+Red	Czerwony
+Orange	Pomarańczowy
+Yellow	Żółty
+Green	Zielony
+Teal	Morski
+Blue	Niebieski
+Purple	Fioletowy
+Grey	Szary
+Trash	Kosz
+Recent	Ostatnie
+Stopping…	Zatrzymywanie…
+Nothing to undo	Nie ma czego cofnąć
+Could not restore	Nie udało się przywrócić
+A name can't contain “/”	Nazwa nie może zawierać „/”
+That name is reserved	Ta nazwa jest zastrzeżona
+Something here already has that name	Coś tutaj ma już tę nazwę
+Always use it for this kind of file	Zawsze używaj do tego rodzaju plików
+Choose a folder	Wybierz folder
+Open a file	Otwórz plik
+Save a file	Zapisz plik
+Select	Wybierz
+Replace	Zastąp
+Every file	Każdy plik
+Pinned tabs stay open. Unpin it to close it	Przypięte karty zostają otwarte. Odepnij, by zamknąć
+No colour	Bez koloru
+New tab	Nowa karta
+Duplicate tab	Powiel kartę
+Unpin tab	Odepnij kartę
+Pin tab	Przypnij kartę
+Close tab	Zamknij kartę
+Close other tabs	Zamknij pozostałe karty
+Close tabs to the right	Zamknij karty po prawej
+Reopen closed tab	Otwórz ponownie zamkniętą kartę
+Restore it to open it	Przywróć, by otworzyć
+Delete permanently?	Usunąć trwale?
+Recent only lists files; open their folder to remove them	Ostatnie tylko wyświetla pliki; otwórz ich folder, by je usunąć
+They won't go to the trash, and this can't be undone.	Nie trafią do kosza i nie można tego cofnąć.
+Empty the trash?	Opróżnić kosz?
+Empty trash	Opróżnij kosz
+Trash emptied	Opróżniono kosz
+Nothing to paste	Nie ma czego wkleić
+Could not rename	Nie udało się zmienić nazwy
+New folder	Nowy folder
+New Folder	Nowy folder
+Create	Utwórz
+Could not make the folder	Nie udało się utworzyć folderu
+New document	Nowy dokument
+Could not make the file	Nie udało się utworzyć pliku
+No app opens this kind of file	Żadna aplikacja nie otwiera tego rodzaju plików
+Open with	Otwórz za pomocą
+Could not read it	Nie udało się odczytać
+Counting…	Liczenie…
+Location	Położenie
+Modified	Zmodyfikowano
+Opened	Otwarto
+Links to	Wskazuje na
+Permissions	Uprawnienia
+Owner	Właściciel
+Free space	Wolne miejsce
+Contains	Zawiera
+Folders only	Tylko foldery
+Could not disconnect	Nie udało się rozłączyć
+Could not eject it	Nie udało się wysunąć
+Could not connect	Nie udało się połączyć
+An administrator's password opens it.	Otwiera go hasło administratora.
+Opened copies: they're someone else's files, so changes stay in the copies	Otwarto kopie: to cudze pliki, więc zmiany zostają w kopiach
+Could not mount it	Nie udało się zamontować
+Restore	Przywróć
+Delete for good	Usuń na zawsze
+Open in new tab	Otwórz w nowej karcie
+Open with…	Otwórz za pomocą…
+Show in folder	Pokaż w folderze
+Cut	Wytnij
+Paste into folder	Wklej do folderu
+Rename…	Zmień nazwę…
+Make link	Utwórz dowiązanie
+Compress	Skompresuj
+Extract here	Rozpakuj tutaj
+Extract to folder	Rozpakuj do folderu
+Open in terminal	Otwórz w terminalu
+Add to bookmarks	Dodaj do zakładek
+Set as wallpaper	Ustaw jako tapetę
+Copy paths	Skopiuj ścieżki
+Copy path	Skopiuj ścieżkę
+Properties	Właściwości
+Move to trash	Przenieś do kosza
+Could not compress	Nie udało się skompresować
+Could not extract it	Nie udało się rozpakować
+Name, Z to A	Nazwa, od Z do A
+Newest to oldest	Od najnowszych
+Oldest to newest	Od najstarszych
+Largest to smallest	Od największych
+Smallest to largest	Od najmniejszych
+Sort results	Sortuj wyniki
+Folders first	Najpierw foldery
+Use for all folders	Użyj dla wszystkich folderów
+Text document	Dokument tekstowy
+Empty file	Pusty plik
+Select all	Zaznacz wszystko
+Paste	Wklej
+Show as list	Pokaż jako listę
+Show as grid	Pokaż jako siatkę
+Show hidden files	Pokaż ukryte pliki
+New File	Nowy plik
+Open trash	Otwórz kosz
+Remove bookmark	Usuń zakładkę
+Rename bookmark	Zmień nazwę zakładki
+An empty name goes back to the folder's own.	Pusta nazwa przywraca nazwę folderu.
+Pick a picture first	Najpierw wybierz obraz
+Mount	Zamontuj
+Eject	Wysuń
+Unmount	Odmontuj
+Copy address	Skopiuj adres
+Address copied	Skopiowano adres
+Connect to server…	Połącz z serwerem…
+Icon size	Rozmiar ikon
+Show sidebar	Pokaż panel boczny
+Move sidebar to the left	Przenieś panel boczny na lewo
+Show preview	Pokaż podgląd
+Open with one click	Otwieraj jednym kliknięciem
+Forward	Dalej
+Sidebar	Panel boczny
+Hide preview (Alt+P)	Ukryj podgląd (Alt+P)
+Show preview (Alt+P)	Pokaż podgląd (Alt+P)
+Sort	Sortuj
+Name	Nazwa
+File type	Typ pliku
+Deleted	Usunięto
+You can't open this folder	Nie możesz otworzyć tego folderu
+No computers found nearby	Nie znaleziono komputerów w pobliżu
+Trash is empty	Kosz jest pusty
+No recent files	Brak ostatnich plików
+This folder is empty	Ten folder jest pusty
+Computers sharing folders show up here as they're found.	Komputery udostępniające foldery pojawiają się tu, gdy zostaną znalezione.
+Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.	Ich wyszukiwanie wymaga gvfs-dnssd z działającym Avahi albo gvfs-wsdd dla komputerów z Windows.
+Unlock	Odblokuj
+Waiting for the password…	Czekam na hasło…
+End search	Zakończ wyszukiwanie
+Go to a folder, or search everything	Przejdź do folderu albo szukaj wszędzie
+Items	Elementy
+Kind	Rodzaj
+Dimensions	Wymiary
+Created	Utworzono
+Nothing to preview	Brak podglądu
+This folder	Ten folder
+No PDF preview here: it needs qt6-webengine	Brak podglądu PDF: wymaga qt6-webengine
+Unmute	Włącz dźwięk
+Type the address of a server	Wpisz adres serwera
+Open a shared folder on another computer, a NAS or a server.	Otwórz udostępniony folder na innym komputerze, NAS-ie lub serwerze.
+That didn't work. Check the name and password, and try again.	Nie udało się. Sprawdź nazwę i hasło, potem spróbuj ponownie.
+Server address	Adres serwera
+Windows shares and most NAS drives (smb://) need the gvfs-smb package.	Udziały Windows i większość NAS-ów (smb://) wymagają pakietu gvfs-smb.
+Registered user	Zarejestrowany użytkownik
+Anonymous	Anonimowo
+Domain	Domena
+Hide the password	Ukryj hasło
+Remember the password	Zapamiętaj hasło
+Bookmarks	Zakładki
+Ctrl+D keeps the folder you're in here	Ctrl+D zapisuje tu bieżący folder
+Connect to server	Połącz z serwerem
+%1 item	%1 element
+%1 item matches “%2”	%1 element pasuje do „%2”
+%1 items match “%2”	Elementy pasujące do „%2”: %1
+%1 of %2 selected	Wybrano %1 z %2
+%1 result	%1 wynik
+%1 results	Wyniki: %1
+(stopped at %1)	(zatrzymano na %1)
+so far…	do tej pory…
+As administrator	Jako administrator
+%1 free	%1 wolne
+%1 of %2	%1 z %2
+Copying “%1” to %2	Kopiowanie „%1” do %2
+Moving “%1” to %2	Przenoszenie „%1” do %2
+Copying %1 items to %2	Kopiowanie elementów (%1) do %2
+Moving %1 items to %2	Przenoszenie elementów (%1) do %2
+Copied “%1” to %2	Skopiowano „%1” do %2
+Moved “%1” to %2	Przeniesiono „%1” do %2
+Copied %1 items to %2	Skopiowano elementy (%1) do %2
+Moved %1 items to %2	Przeniesiono elementy (%1) do %2
+Copying stopped	Kopiowanie zatrzymane
+Moving stopped	Przenoszenie zatrzymane
+%1 items could not be copied	Nie udało się skopiować elementów: %1
+%1 items could not be moved	Nie udało się przenieść elementów: %1
+Put back “%1”	Odłożono „%1”
+Put back %1 items	Odłożono elementy: %1
+Restored “%1”	Przywrócono „%1”
+Restored %1 items	Przywrócono elementy: %1
+Today %1	Dziś %1
+Yesterday %1	Wczoraj %1
+Replace “%1”?	Zastąpić „%1”?
+There is already a file with this name in %1. Saving puts the new one in its place.	W %1 jest już plik o tej nazwie. Zapisanie zastąpi go nowym.
+All %1	Wszystkie %1
+All %1 files	Wszystkie pliki %1
+Can't find “%1”	Nie znaleziono „%1”
+Moved “%1” to Trash	Przeniesiono „%1” do Kosza
+Moved %1 items to Trash	Przeniesiono do Kosza elementy: %1
+“%1” can't go to the trash here. Deleting can't be undone.	„%1” nie może tu trafić do kosza. Usunięcia nie można cofnąć.
+%1 items can't go to the trash here. Deleting can't be undone.	Elementy, które nie mogą tu trafić do kosza: %1. Usunięcia nie można cofnąć.
+Deleted 1 item	Usunięto 1 element
+Deleted %1 items	Usunięto elementy: %1
+Delete “%1” for good?	Usunąć „%1” na zawsze?
+Delete %1 items for good?	Usunąć na zawsze elementy (%1)?
+Everything in it (%1 item) is deleted for good.	Cała zawartość (%1 element) zostanie usunięta na zawsze.
+Everything in it (%1 items) is deleted for good.	Cała zawartość (elementy: %1) zostanie usunięta na zawsze.
+1 item ready to move	1 element gotowy do przeniesienia
+%1 items ready to move	Elementy gotowe do przeniesienia: %1
+1 item copied	Skopiowano 1 element
+%1 items copied	Skopiowano elementy: %1
+%1 paths copied	Skopiowano ścieżki: %1
+Disconnected from “%1”	Rozłączono z „%1”
+“%1” can be removed	„%1” można odłączyć
+Not connected to %1	Brak połączenia z %1
+Every folder now sorts like “%1”	Każdy folder sortuje teraz jak „%1”
+Added “%1” to bookmarks	Dodano „%1” do zakładek
+Removed “%1” from bookmarks	Usunięto „%1” z zakładek
+“%1” is in the sidebar already	„%1” jest już w panelu bocznym
+“%1” is your wallpaper	„%1” to twoja tapeta
+Sort %1	Sortuj %1
+“%1” goes in the open folder	„%1” trafi do otwartego folderu
+%1 files go in the open folder	Pliki, które trafią do otwartego folderu: %1
+“%1” everywhere	„%1” wszędzie
+This folder belongs to %1	Właściciel tego folderu: %1
+Nothing matches “%1”	Nic nie pasuje do „%1”
+Nothing here matches “%1”	Nic tutaj nie pasuje do „%1”
+Searched every folder below %1.	Przeszukano wszystkie foldery w %1.
+Connecting to %1…	Łączenie z %1…
+Connecting to %1	Łączenie z %1
+Sign in to %1	Zaloguj do %1
+A question from %1	Pytanie od %1
+Like %1	Jak %1
+Keep both	Zachowaj oba
+Skip	Pomiń
+Apply to every other conflict in this transfer	Zastosuj do pozostałych konfliktów w tym transferze
+There is already a file with this name in %1. Replacing puts the new one in its place, and the file there now is lost.	W %1 jest już plik o tej nazwie. Zastąpienie wstawi nowy na jego miejsce, a obecny przepadnie.
+There is already a folder with this name in %1. Replacing it deletes the folder and everything in it.	W %1 jest już folder o tej nazwie. Zastąpienie usunie go wraz z zawartością.
+There is already a file with this name in %1. Replacing it deletes that file.	W %1 jest już plik o tej nazwie. Zastąpienie go usunie.

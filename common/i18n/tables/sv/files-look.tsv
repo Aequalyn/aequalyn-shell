@@ -1,0 +1,138 @@
+How Aequalyn FM looks and behaves. An open window changes as you choose.	Hur Aequalyn FM ser ut och fungerar. Ett öppet fönster ändras medan du väljer.
+Open a window to see each change.	Öppna ett fönster för att se varje ändring.
+The shape, surface, lines, ornaments and shadow of its parts.	Delarnas form, yta, linjer, ornament och skugga.
+Like the cursor	Som muspekaren
+Parts that wear it	Delar som bär det
+The folder	Mappen
+The sidebar	Sidofältet
+The preview	Förhandsvisningen
+The bar at the top	Raden överst
+Menus and dialogs	Menyer och dialoger
+It starts from the look all panels share; what you change here is for files alone.	Det börjar med utseendet alla paneler delar; det du ändrar här gäller bara filer.
+Lower lets the wallpaper show behind it.	Lägre låter bakgrundsbilden synas bakom.
+Density	Täthet
+How much room rows, places and pictures have.	Hur mycket plats rader, platser och bilder har.
+Airy	Luftig
+Space between its parts	Mellanrum mellan delarna
+Widths	Bredder
+Each column	Varje kolumn
+In the columns view, Ctrl + 3.	I kolumnvyn, Ctrl + 3.
+Always shown	Visas alltid
+With two or more	Med två eller fler
+Shown	Visas
+The line at the foot	Raden längst ner
+How many items there are, and the space left.	Hur många objekt det finns och hur mycket plats som är kvar.
+The folder alone	Bara mappen
+No bar, tabs or foot; F11 in the window turns it on and off.	Ingen rad, inga flikar eller fot; F11 i fönstret slår på och av.
+Drawn in the theme	Ritade i temat
+From the icon theme	Från ikontemat
+Like the text	Som texten
+Each its own color	Var och en sin färg
+Pictures	Bilder
+Rounded pictures	Rundade bilder
+At 50% a square one is a circle.	Vid 50% blir en kvadratisk en cirkel.
+Square pictures	Kvadratiska bilder
+Each fills the same square, cut to fit.	Var och en fyller samma kvadrat, beskuren.
+Names and cards	Namn och kort
+Lines of a name	Rader för ett namn
+Under a picture in the grid.	Under en bild i rutnätet.
+A card behind each item	Ett kort bakom varje objekt
+Striped rows	Randiga rader
+What is picked	Det som är valt
+Filled	Fyllt
+Outlined	Konturerat
+Underlined	Understruket
+Under the pointer	Under pekaren
+Opening a folder	När en mapp öppnas
+Items arriving	Objekt som kommer
+Fall	Fall
+Flip	Vänd
+Length of the animations	Animationernas längd
+At 0 nothing moves.	Vid 0 rör sig inget.
+Around the pointer	Runt pekaren
+Light around the pointer	Ljus runt pekaren
+How far it reaches	Hur långt det når
+A click	Ett klick
+Your actions	Dina åtgärder
+Commands of your own in the right-click menu. The files picked are "$@" in the command, and it starts in the open folder.	Egna kommandon i högerklicksmenyn. De valda filerna är "$@" i kommandot, och det startar i den öppna mappen.
+None yet. For example: Make smaller, with mogrify -resize 50% "$@"	Inga än. Till exempel: Gör mindre, med mogrify -resize 50% "$@"
+Add one	Lägg till en
+Its name in the menu	Dess namn i menyn
+The command to run	Kommandot som körs
+Files and folders	Filer och mappar
+Only files	Bara filer
+Only folders	Bara mappar
+The plain window again. Your actions stay.	Det enkla fönstret igen. Dina åtgärder är kvar.
+Moving around	Ta sig runt
+Looking	Titta
+Tabs and windows	Flikar och fönster
+Move between items	Flytta mellan objekt
+Folder above	Mappen ovanför
+Back and forward	Bakåt och framåt
+Home folder	Hemmapp
+Type a path	Skriv en sökväg
+Any letter	Valfri bokstav
+Show only what matches	Visa bara det som matchar
+Quick look	Snabbtitt
+Grid, list, columns	Rutnät, lista, kolumner
+Larger or smaller pictures	Större eller mindre bilder
+Hidden files	Dolda filer
+Preview beside the folder	Förhandsvisning bredvid mappen
+This list	Den här listan
+Copy, cut, paste	Kopiera, klipp ut, klistra in
+Select everything	Markera allt
+Close the tab	Stäng fliken
+Open the closed tab again	Öppna den stängda fliken igen
+Next tab	Nästa flik
+Connect to a server	Anslut till en server
+Show as columns	Visa som kolumner
+File manager look	Filhanterarens utseende
+Files follow the bar or dock	Filer följer raden eller dockan
+Columns view	Kolumnvy
+Folder colors	Mappfärger
+Only folders can be bookmarked	Bara mappar kan bokmärkas
+Added %1 folders to bookmarks	Lade till %1 mappar i bokmärken
+Track	Spår
+Genre	Genre
+Author	Författare
+Slides	Bilder
+Video	Video
+Subtitles	Undertexter
+Bitrate	Bithastighet
+Taken	Tagen
+Taken at	Tagen vid
+Camera	Kamera
+Lens	Objektiv
+Exposure	Exponering
+Made with	Gjord med
+Characters	Tecken
+Encoding	Kodning
+Unpacked	Uppackat
+Protection	Skydd
+Largest file	Största filen
+Last changed	Senast ändrad
+Not readable	Går inte att läsa
+Opens with	Öppnas med
+Git branch	Git-gren
+1 folder	1 mapp
+%1 folders	%1 mappar
+1 file	1 fil
+%1 files	%1 filer
+%1 bytes	%1 byte
+stereo	stereo
+%1 channels	%1 kanaler
+Not UTF-8	Inte UTF-8
+Documents	Dokument
+Archives	Arkiv
+Other	Övrigt
+Archive	Arkiv
+Document	Dokument
+Hidden items	Dolda objekt
+Lines of text	Textrader
+All together	Allt tillsammans
+Everything inside	Allt inuti
+On the disk	På disken
+Every detail in the preview	Alla detaljer i förhandsvisningen
+What fills a folder, a photo's camera, a song's album, and more.	Vad som fyller en mapp, ett fotos kamera, en låts album och mer.
+Aequalyn FM	Aequalyn FM
+mono	mono

@@ -1,0 +1,223 @@
+Wallpaper colours	Cores do fundo
+Made from whatever wallpaper is on	Feitas a partir do fundo que estiver ativo
+One wallpaper until you pick another.	Um só fundo até escolheres outro.
+The active theme's backgrounds. Super+Ctrl+Space steps through them.	Os fundos do tema ativo. Super+Ctrl+Space percorre-os.
+A new wallpaper from your folder on a timer.	Um fundo novo da tua pasta de tempos a tempos.
+Dawn, day, dusk and night sets that follow the clock.	Conjuntos de amanhecer, dia, anoitecer e noite que seguem o relógio.
+Every workspace keeps its own wallpaper.	Cada área de trabalho mantém o seu fundo.
+Looping videos behind your windows (mpvpaper).	Vídeos em ciclo atrás das tuas janelas (mpvpaper).
+Your own look	O teu próprio visual
+Bar and docks together	Barra e docas juntas
+An ensemble dresses the bar and every dock at once. Fine tune either afterwards; your colors stay yours.	Um conjunto veste a barra e todas as docas de uma vez. Afina depois cada uma; as tuas cores continuam tuas.
+Where the bar is painted. Off leaves the plain bar.	Onde a barra é pintada. Desligado deixa a barra simples.
+Shaped bar	Barra com forma
+Edge to edge	De ponta a ponta
+One floating shape	Uma só forma flutuante
+Isles	Ilhas
+One per group	Uma por grupo
+Pebbles	Seixos
+One per widget	Um por widget
+How far it floats and how it meets the edge	Quanto flutua e como encontra a margem
+Padding	Espaço interior
+Corners	Cantos
+Edge gap	Espaço até à margem
+Side gap	Espaço lateral
+Thicker	Mais grosso
+Merge	Fundir
+Hang from the edge	Pender da margem
+Curve into the edge	Curvar para a margem
+Only as long as the widgets	Só o comprimento dos widgets
+Sides the same width	Lados com a mesma largura
+Painted	Pintada
+Everywhere	Em todo o lado
+Sides	Lados
+Outward	Para fora
+Inward	Para dentro
+Hover marks and what sits between them	Marcas sob o ponteiro e o que fica entre eles
+Hover	Sob o ponteiro
+Underline	Sublinhado
+Between	Entre eles
+Slash	Barra oblíqua
+Dividers between groups	Divisores entre grupos
+Accent line underneath	Linha de destaque por baixo
+Widget backgrounds	Fundos dos widgets
+Theme follows your colours	O tema segue as tuas cores
+Every shape its own	Cada forma a sua
+Same	Igual
+Tinted	Tingido
+Accent edge	Borda de destaque
+Widget text	Texto dos widgets
+On the outlines	Nos contornos
+In the fill	No preenchimento
+One color per side	Uma cor por lado
+Tint	Tom
+Every part	Cada parte
+Ends, surface, lines and ornaments: the same parts the docks are made of.	Pontas, superfície, linhas e ornamentos: as mesmas partes de que são feitas as docas.
+The little things, the same parts the docks use.	Os pormenores, as mesmas partes que as docas usam.
+Line fade	Esbater da linha
+Along	Ao longo
+Theme's border	Moldura do tema
+Bracket	Parêntese
+End cap	Remate
+End	Fim
+How the shapes move and settle when things change.	Como as formas se movem e assentam quando algo muda.
+Easing	Curva do movimento
+Smooth	Suave
+Springy	Elástico
+Linear	Linear
+Resting fade	Esbater em repouso
+Fade time	Tempo a esbater
+Screen edges	Margens do ecrã
+Rounded corners and a frame, drawn over the desktop.	Cantos arredondados e uma moldura, desenhados sobre o ambiente de trabalho.
+Which	Quais
+All four	Todos os quatro
+Top two	Os dois de cima
+Bottom two	Os dois de baixo
+Bar's	Da barra
+Screen frame	Moldura do ecrã
+The button on the bar that opens these settings. The Atelier button stays as it is.	O botão na barra que abre estas definições. O botão Atelier fica como está.
+Next shape	Forma seguinte
+On / off	Ligar / desligar
+Colored outline	Contorno colorido
+Outline follows window border	O contorno segue a moldura das janelas
+First	Primeiro
+Last	Último
+Twenty places to keep a look you made. Colors stay yours.	Vinte lugares para guardar um visual que fizeste. As cores continuam tuas.
+Click an empty place to save, a filled one to load, right click to clear.	Clica num lugar vazio para guardar, num cheio para carregar, com o direito para limpar.
+Docks follow the bar	As docas seguem a barra
+Back to Horizon	Voltar ao Horizon
+Bar's look	Visual da barra
+Own look	Visual próprio
+Up to 16 on each screen, 4 on each edge. Right-click a dock to come back here.	Até 16 em cada ecrã, 4 em cada margem. Clica com o direito numa doca para voltares aqui.
+Turn the docks on to set them up.	Liga as docas para as configurares.
+Screen	Ecrã
+Main	Principal
+Along it	Ao longo dela
+Icons	Ícones
+Margin	Margem
+Full length	Comprimento total
+Keep windows clear	Manter as janelas afastadas
+Shared by every dock on this edge	Partilhado por todas as docas desta margem
+Remove this dock	Remover esta doca
+Out of the way until the pointer reaches the edge	Fora do caminho até o ponteiro chegar à margem
+Auto-hide	Esconder sozinha
+Effect	Efeito
+Show after	Mostrar após
+Hide after	Esconder após
+Edge strip	Faixa na margem
+A line where it waits	Uma linha onde espera
+Wear the bar's look and change with it, or a look of the dock's own.	Usa o visual da barra e muda com ela, ou um visual próprio da doca.
+Look from	Visual de
+Its own look	O seu próprio visual
+Apply to	Aplicar a
+Its edge	A sua margem
+Dress the bar like this dock	Vestir a barra como esta doca
+Reset dock	Repor a doca
+From the bar; a change here gives the dock its own look	Da barra; uma alteração aqui dá à doca um visual próprio
+Per app kind	Por tipo de aplicação
+Ends, surface, lines and ornaments, shared with the bar	Pontas, superfície, linhas e ornamentos, partilhados com a barra
+Panes	Painéis lado a lado
+Grids	Grelhas
+Flow	Fluxo
+Main pane	Painel principal
+Gap	Espaço
+Resize step	Passo de redimensionar
+Show the layout's name when it changes	Mostrar o nome da disposição quando muda
+As set	Como definido
+Theme's inactive	Inativo do tema
+Same as focused	Igual à janela ativa
+No outline	Sem contorno
+Light up both windows of a swap	Iluminar as duas janelas de uma troca
+Calm accents from the image's main hue. The default.	Destaques calmos a partir do tom principal da imagem. A predefinição.
+Faithful	Fiel
+Follows the image's own colours closely.	Segue de perto as cores da imagem.
+Exact	Exato
+Keeps the source colour as the accent, as-is.	Mantém a cor de origem como destaque, tal como é.
+Playful	Brincalhão
+Shifts hues for unexpected combinations.	Desloca os tons para combinações inesperadas.
+Bold	Arrojado
+Several strong hues at once.	Vários tons fortes ao mesmo tempo.
+Colourful accents on neutral surfaces.	Destaques coloridos em superfícies neutras.
+Low saturation, close to grey.	Pouca saturação, quase cinzento.
+Greyscale only.	Só tons de cinzento.
+Every new wallpaper repaints the shell, Hyprland, GTK, Qt and terminals.	Cada fundo novo repinta a interface, o Hyprland, o GTK, o Qt e os terminais.
+A fixed theme	Um tema fixo
+Your theme's colours, whatever the wallpaper. Super + T picks another theme.	As cores do teu tema, seja qual for o fundo. Super + T escolhe outro tema.
+Lock the palette	Fixar a paleta
+Keep the current colours while wallpapers keep changing, for example during a slideshow.	Mantém as cores atuais enquanto os fundos mudam, por exemplo nos diapositivos.
+Applies to wallpaper colours. Auto switches by the clock.	Aplica-se às cores do fundo. Automático muda conforme o relógio.
+Light at	Claro às
+Dark at	Escuro às
+Character	Carácter
+How matugen turns the wallpaper into a palette.	Como o matugen transforma o fundo numa paleta.
+Contrast	Contraste
+High	Alto
+Theme third-party apps	Dar tema a outras aplicações
+GTK 3 and GTK 4 colours generated with the palette. Off leaves GTK apps stock.	Cores do GTK 3 e GTK 4 criadas com a paleta. Desligado deixa as aplicações GTK de origem.
+Current palette	Paleta atual
+Base	Base
+Selected	Selecionado
+Secondary	Secundária
+Primary	Primária
+Cyan	Ciano
+Slices	Fatias
+Radial	Radial
+How Super + W lays out wallpapers.	Como Super + W dispõe os fundos.
+Shape of the preview windows	Forma das janelas de pré-visualização
+Default for this layout	Predefinição desta disposição
+Where on the screen	Em que sítio do ecrã
+Left and right make it run top to bottom.	Esquerda e direita fazem-na ir de cima para baixo.
+Theme colours on the large card	Cores do tema no cartão grande
+The theme's wallpapers in a second row, to pick one with it	Os fundos do tema numa segunda fila, para escolheres um com ele
+Neighbours as cards, not slices	Vizinhos como cartões, não fatias
+A small desktop drawn in the theme's colours	Um pequeno ambiente de trabalho nas cores do tema
+Badges: favourite, video, light or dark	Emblemas: favorito, vídeo, claro ou escuro
+Shuffle, favourite, folder and add buttons	Botões de aleatório, favorito, pasta e adicionar
+Preview themes on the whole desktop	Pré-visualizar temas em todo o ambiente de trabalho
+The bar, dock and every panel take the colours of the theme you are on, until you pick one or close the picker.	A barra, a doca e todos os painéis ganham as cores do tema em que estás, até escolheres um ou fechares o seletor.
+Mode	Modo
+Put images in dawn/, day/, dusk/ and night/ subfolders, or put the phase in the file name.	Põe as imagens nas subpastas dawn/, day/, dusk/ e night/, ou põe a fase no nome do ficheiro.
+Images in this folder and up to two levels below it.	Imagens nesta pasta e até dois níveis abaixo.
+In order	Por ordem
+Phases	Fases
+Dawn	Amanhecer
+Dusk	Anoitecer
+Night	Noite
+Recolour on every switch	Recolorir a cada mudança
+Regenerate the palette for each workspace's wallpaper. Off keeps one palette and switches faster.	Recria a paleta para o fundo de cada área de trabalho. Desligado mantém uma só paleta e muda mais depressa.
+Playback	Reprodução
+Colours come from a still frame of the video. Needs mpvpaper and ffmpeg.	As cores vêm de uma imagem parada do vídeo. Precisa do mpvpaper e do ffmpeg.
+Fit	Ajuste
+Monitors	Monitores
+Same everywhere	Igual em todos
+Different per monitor	Diferente por monitor
+Transition	Transição
+Wipe	Varrer
+Shrink	Encolher
+Centre	Centro
+Duration	Duração
+Paint one from the palette	Pintar um a partir da paleta
+A wallpaper made from the current colours, sized to your largest monitor. Needs ImageMagick.	Um fundo feito com as cores atuais, do tamanho do teu maior monitor. Precisa do ImageMagick.
+Border & shadow	Moldura e sombra
+Flat side	Lado plano
+Screen edge	Margem do ecrã
+Line side	Lado da linha
+Gradient to	Gradiente até
+Spectrum	Espetro
+From the edge to the windows instead of end to end	Da margem para as janelas em vez de ponta a ponta
+Pattern	Padrão
+Border gradient	Gradiente da moldura
+Border to	Moldura até
+Border color	Cor da moldura
+Favourite	Favorito
+Add a theme	Adicionar um tema
+Add wallpapers	Adicionar fundos
+On every screen	Em todos os ecrãs
+The same dock on each screen, the ones plugged in later too	A mesma doca em cada ecrã, também nos que ligares depois
+Also on %1	Também em %1
+Only on their own screen	Só no seu próprio ecrã
+That edge already has %1 docks.	Essa margem já tem %1 docas.
+This screen has %1 docks, the most it can have.	Este ecrã tem %1 docas, o máximo possível.
+Dock %1 can't show on %2: that edge already has %3 docks there.	A doca %1 não pode aparecer em %2: essa margem já tem %3 docas.
+Dock %1 can't show on %2: it has %3 icons and that screen holds %4 at its size.	A doca %1 não pode aparecer em %2: tem %3 ícones e nesse ecrã cabem %4 desse tamanho.
+Hex	Hex

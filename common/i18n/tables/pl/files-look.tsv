@@ -1,0 +1,138 @@
+How Aequalyn FM looks and behaves. An open window changes as you choose.	Jak wygląda i działa Aequalyn FM. Otwarte okno zmienia się podczas wybierania.
+Open a window to see each change.	Otwórz okno, by widzieć każdą zmianę.
+The shape, surface, lines, ornaments and shadow of its parts.	Kształt, powierzchnia, linie, ornamenty i cień jego części.
+Like the cursor	Jak kursor
+Parts that wear it	Części, które go noszą
+The folder	Folder
+The sidebar	Panel boczny
+The preview	Podgląd
+The bar at the top	Pasek u góry
+Menus and dialogs	Menu i okna dialogowe
+It starts from the look all panels share; what you change here is for files alone.	Zaczyna od wyglądu wspólnego dla paneli; zmiany tutaj dotyczą tylko plików.
+Lower lets the wallpaper show behind it.	Niższa pokazuje za nim tapetę.
+Density	Gęstość
+How much room rows, places and pictures have.	Ile miejsca mają wiersze, miejsca i obrazy.
+Airy	Przestronna
+Space between its parts	Odstęp między częściami
+Widths	Szerokości
+Each column	Każda kolumna
+In the columns view, Ctrl + 3.	W widoku kolumn, Ctrl + 3.
+Always shown	Zawsze widoczne
+With two or more	Od dwóch
+Shown	Widoczne
+The line at the foot	Wiersz na dole
+How many items there are, and the space left.	Liczba elementów i wolne miejsce.
+The folder alone	Sam folder
+No bar, tabs or foot; F11 in the window turns it on and off.	Bez paska, kart i stopki; F11 w oknie włącza i wyłącza.
+Drawn in the theme	Rysowane w motywie
+From the icon theme	Z motywu ikon
+Like the text	Jak tekst
+Each its own color	Każda we własnym kolorze
+Pictures	Obrazy
+Rounded pictures	Zaokrąglone obrazy
+At 50% a square one is a circle.	Przy 50% kwadratowy jest kołem.
+Square pictures	Kwadratowe obrazy
+Each fills the same square, cut to fit.	Każdy wypełnia ten sam kwadrat, przycięty.
+Names and cards	Nazwy i karty
+Lines of a name	Wiersze nazwy
+Under a picture in the grid.	Pod obrazem w siatce.
+A card behind each item	Karta za każdym elementem
+Striped rows	Wiersze w paski
+What is picked	To, co wybrane
+Filled	Wypełnione
+Outlined	Obrysowane
+Underlined	Podkreślone
+Under the pointer	Pod wskaźnikiem
+Opening a folder	Otwieranie folderu
+Items arriving	Pojawianie się elementów
+Fall	Spadanie
+Flip	Obrót
+Length of the animations	Długość animacji
+At 0 nothing moves.	Przy 0 nic się nie rusza.
+Around the pointer	Wokół wskaźnika
+Light around the pointer	Światło wokół wskaźnika
+How far it reaches	Jak daleko sięga
+A click	Kliknięcie
+Your actions	Twoje działania
+Commands of your own in the right-click menu. The files picked are "$@" in the command, and it starts in the open folder.	Własne polecenia w menu prawego przycisku. Wybrane pliki to "$@" w poleceniu, a startuje ono w otwartym folderze.
+None yet. For example: Make smaller, with mogrify -resize 50% "$@"	Jeszcze brak. Na przykład: Zmniejsz, z mogrify -resize 50% "$@"
+Add one	Dodaj
+Its name in the menu	Jego nazwa w menu
+The command to run	Polecenie do uruchomienia
+Files and folders	Pliki i foldery
+Only files	Tylko pliki
+Only folders	Tylko foldery
+The plain window again. Your actions stay.	Znów zwykłe okno. Twoje działania zostają.
+Moving around	Poruszanie się
+Looking	Oglądanie
+Tabs and windows	Karty i okna
+Move between items	Przechodź między elementami
+Folder above	Folder wyżej
+Back and forward	Wstecz i dalej
+Home folder	Folder domowy
+Type a path	Wpisz ścieżkę
+Any letter	Dowolna litera
+Show only what matches	Pokaż tylko pasujące
+Quick look	Szybki podgląd
+Grid, list, columns	Siatka, lista, kolumny
+Larger or smaller pictures	Większe lub mniejsze obrazy
+Hidden files	Ukryte pliki
+Preview beside the folder	Podgląd obok folderu
+This list	Ta lista
+Copy, cut, paste	Kopiuj, wytnij, wklej
+Select everything	Zaznacz wszystko
+Close the tab	Zamknij kartę
+Open the closed tab again	Otwórz ponownie zamkniętą kartę
+Next tab	Następna karta
+Connect to a server	Połącz z serwerem
+Show as columns	Pokaż jako kolumny
+File manager look	Wygląd menedżera plików
+Files follow the bar or dock	Pliki podążają za paskiem lub dokiem
+Columns view	Widok kolumn
+Folder colors	Kolory folderów
+Only folders can be bookmarked	Zakładkami mogą być tylko foldery
+Added %1 folders to bookmarks	Foldery dodane do zakładek: %1
+Track	Utwór
+Genre	Gatunek
+Author	Autor
+Slides	Slajdy
+Video	Film
+Subtitles	Napisy
+Bitrate	Przepływność
+Taken	Wykonano
+Taken at	Miejsce wykonania
+Camera	Aparat
+Lens	Obiektyw
+Exposure	Ekspozycja
+Made with	Utworzono w
+Characters	Znaki
+Encoding	Kodowanie
+Unpacked	Rozpakowane
+Protection	Ochrona
+Largest file	Największy plik
+Last changed	Ostatnia zmiana
+Not readable	Nieczytelne
+Opens with	Otwierane przez
+Git branch	Gałąź Git
+1 folder	1 folder
+%1 folders	Foldery: %1
+1 file	1 plik
+%1 files	Pliki: %1
+%1 bytes	Bajty: %1
+stereo	stereo
+%1 channels	Kanały: %1
+Not UTF-8	Nie UTF-8
+Documents	Dokumenty
+Archives	Archiwa
+Other	Inne
+Archive	Archiwum
+Document	Dokument
+Hidden items	Ukryte elementy
+Lines of text	Wiersze tekstu
+All together	Wszystko razem
+Everything inside	Cała zawartość
+On the disk	Na dysku
+Every detail in the preview	Wszystkie szczegóły w podglądzie
+What fills a folder, a photo's camera, a song's album, and more.	Co zapełnia folder, aparat zdjęcia, album utworu i więcej.
+Aequalyn FM	Aequalyn FM
+mono	mono

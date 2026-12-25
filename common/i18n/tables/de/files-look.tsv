@@ -1,0 +1,138 @@
+How Aequalyn FM looks and behaves. An open window changes as you choose.	Wie Aequalyn FM aussieht und sich verhält. Ein offenes Fenster ändert sich beim Wählen.
+Open a window to see each change.	Öffne ein Fenster, um jede Änderung zu sehen.
+The shape, surface, lines, ornaments and shadow of its parts.	Form, Oberfläche, Linien, Ornamente und Schatten seiner Teile.
+Like the cursor	Wie der Mauszeiger
+Parts that wear it	Teile, die ihn tragen
+The folder	Der Ordner
+The sidebar	Die Seitenleiste
+The preview	Die Vorschau
+The bar at the top	Die Leiste oben
+Menus and dialogs	Menüs und Dialoge
+It starts from the look all panels share; what you change here is for files alone.	Es beginnt mit dem Look, den alle Panels teilen; was du hier änderst, gilt nur für Dateien.
+Lower lets the wallpaper show behind it.	Niedriger lässt das Hintergrundbild durchscheinen.
+Density	Dichte
+How much room rows, places and pictures have.	Wie viel Platz Zeilen, Orte und Bilder haben.
+Airy	Luftig
+Space between its parts	Abstand zwischen den Teilen
+Widths	Breiten
+Each column	Jede Spalte
+In the columns view, Ctrl + 3.	In der Spaltenansicht, Ctrl + 3.
+Always shown	Immer sichtbar
+With two or more	Ab zwei
+Shown	Sichtbar
+The line at the foot	Die Zeile unten
+How many items there are, and the space left.	Wie viele Einträge es sind und wie viel Platz frei ist.
+The folder alone	Nur der Ordner
+No bar, tabs or foot; F11 in the window turns it on and off.	Ohne Leiste, Tabs und Fußzeile; F11 im Fenster schaltet es an und aus.
+Drawn in the theme	Im Theme gezeichnet
+From the icon theme	Aus dem Symbol-Theme
+Like the text	Wie der Text
+Each its own color	Jedes in eigener Farbe
+Pictures	Bilder
+Rounded pictures	Runde Bilder
+At 50% a square one is a circle.	Bei 50% wird ein quadratisches zum Kreis.
+Square pictures	Quadratische Bilder
+Each fills the same square, cut to fit.	Jedes füllt dasselbe Quadrat, passend beschnitten.
+Names and cards	Namen und Karten
+Lines of a name	Zeilen eines Namens
+Under a picture in the grid.	Unter einem Bild im Raster.
+A card behind each item	Eine Karte hinter jedem Eintrag
+Striped rows	Gestreifte Zeilen
+What is picked	Was ausgewählt ist
+Filled	Gefüllt
+Outlined	Umrandet
+Underlined	Unterstrichen
+Under the pointer	Unter dem Zeiger
+Opening a folder	Beim Öffnen eines Ordners
+Items arriving	Einträge kommen an
+Fall	Fallen
+Flip	Umklappen
+Length of the animations	Dauer der Animationen
+At 0 nothing moves.	Bei 0 bewegt sich nichts.
+Around the pointer	Rund um den Zeiger
+Light around the pointer	Licht um den Zeiger
+How far it reaches	Wie weit es reicht
+A click	Ein Klick
+Your actions	Deine Aktionen
+Commands of your own in the right-click menu. The files picked are "$@" in the command, and it starts in the open folder.	Eigene Befehle im Rechtsklick-Menü. Die gewählten Dateien stehen im Befehl als "$@", und er startet im offenen Ordner.
+None yet. For example: Make smaller, with mogrify -resize 50% "$@"	Noch keine. Zum Beispiel: Verkleinern, mit mogrify -resize 50% "$@"
+Add one	Eine hinzufügen
+Its name in the menu	Ihr Name im Menü
+The command to run	Der Befehl, der läuft
+Files and folders	Dateien und Ordner
+Only files	Nur Dateien
+Only folders	Nur Ordner
+The plain window again. Your actions stay.	Wieder das schlichte Fenster. Deine Aktionen bleiben.
+Moving around	Sich bewegen
+Looking	Ansehen
+Tabs and windows	Tabs und Fenster
+Move between items	Zwischen Einträgen bewegen
+Folder above	Ordner darüber
+Back and forward	Zurück und vor
+Home folder	Persönlicher Ordner
+Type a path	Pfad eingeben
+Any letter	Ein beliebiger Buchstabe
+Show only what matches	Nur zeigen, was passt
+Quick look	Schnellansicht
+Grid, list, columns	Raster, Liste, Spalten
+Larger or smaller pictures	Größere oder kleinere Bilder
+Hidden files	Versteckte Dateien
+Preview beside the folder	Vorschau neben dem Ordner
+This list	Diese Liste
+Copy, cut, paste	Kopieren, ausschneiden, einfügen
+Select everything	Alles auswählen
+Close the tab	Den Tab schließen
+Open the closed tab again	Geschlossenen Tab wieder öffnen
+Next tab	Nächster Tab
+Connect to a server	Mit einem Server verbinden
+Show as columns	Als Spalten zeigen
+File manager look	Look des Dateimanagers
+Files follow the bar or dock	Dateien folgen der Leiste oder dem Dock
+Columns view	Spaltenansicht
+Folder colors	Farben der Ordner
+Only folders can be bookmarked	Nur Ordner können Lesezeichen sein
+Added %1 folders to bookmarks	%1 Ordner zu Lesezeichen hinzugefügt
+Track	Titel
+Genre	Genre
+Author	Autor
+Slides	Folien
+Video	Video
+Subtitles	Untertitel
+Bitrate	Bitrate
+Taken	Aufgenommen
+Taken at	Aufgenommen in
+Camera	Kamera
+Lens	Objektiv
+Exposure	Belichtung
+Made with	Gemacht mit
+Characters	Zeichen
+Encoding	Kodierung
+Unpacked	Entpackt
+Protection	Schutz
+Largest file	Größte Datei
+Last changed	Zuletzt geändert
+Not readable	Nicht lesbar
+Opens with	Öffnet mit
+Git branch	Git-Zweig
+1 folder	1 Ordner
+%1 folders	%1 Ordner
+1 file	1 Datei
+%1 files	%1 Dateien
+%1 bytes	%1 Bytes
+stereo	Stereo
+%1 channels	%1 Kanäle
+Not UTF-8	Nicht UTF-8
+Documents	Dokumente
+Archives	Archive
+Other	Andere
+Archive	Archiv
+Document	Dokument
+Hidden items	Versteckte Einträge
+Lines of text	Textzeilen
+All together	Alles zusammen
+Everything inside	Alles darin
+On the disk	Auf der Festplatte
+Every detail in the preview	Alle Details in der Vorschau
+What fills a folder, a photo's camera, a song's album, and more.	Was einen Ordner füllt, die Kamera eines Fotos, das Album eines Lieds und mehr.
+Aequalyn FM	Aequalyn FM
+mono	mono

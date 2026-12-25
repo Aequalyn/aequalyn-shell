@@ -1,0 +1,223 @@
+Wallpaper colours	Bakgrundsbildens färger
+Made from whatever wallpaper is on	Görs av den bakgrundsbild som är på
+One wallpaper until you pick another.	En bakgrundsbild tills du väljer en annan.
+The active theme's backgrounds. Super+Ctrl+Space steps through them.	Det aktiva temats bakgrunder. Super+Ctrl+Space bläddrar bland dem.
+A new wallpaper from your folder on a timer.	En ny bakgrundsbild ur din mapp med jämna mellanrum.
+Dawn, day, dusk and night sets that follow the clock.	Set för gryning, dag, skymning och natt som följer klockan.
+Every workspace keeps its own wallpaper.	Varje arbetsyta har sin egen bakgrundsbild.
+Looping videos behind your windows (mpvpaper).	Videor i slinga bakom dina fönster (mpvpaper).
+Your own look	Ditt eget utseende
+Bar and docks together	Rad och dockor tillsammans
+An ensemble dresses the bar and every dock at once. Fine tune either afterwards; your colors stay yours.	En ensemble klär raden och alla dockor på en gång. Finjustera sedan var för sig; dina färger är kvar.
+Where the bar is painted. Off leaves the plain bar.	Var raden målas. Av lämnar den enkla raden.
+Shaped bar	Formad rad
+Edge to edge	Kant till kant
+One floating shape	En flytande form
+Isles	Öar
+One per group	En per grupp
+Pebbles	Småstenar
+One per widget	En per widget
+How far it floats and how it meets the edge	Hur långt den svävar och hur den möter kanten
+Padding	Inre avstånd
+Corners	Hörn
+Edge gap	Avstånd till kanten
+Side gap	Avstånd på sidorna
+Thicker	Tjockare
+Merge	Smält ihop
+Hang from the edge	Häng från kanten
+Curve into the edge	Böj in i kanten
+Only as long as the widgets	Bara så lång som widgetarna
+Sides the same width	Sidorna lika breda
+Painted	Målad
+Everywhere	Överallt
+Sides	Sidor
+Outward	Utåt
+Inward	Inåt
+Hover marks and what sits between them	Markering under pekaren och det som finns emellan
+Hover	Under pekaren
+Underline	Understrykning
+Between	Emellan
+Slash	Snedstreck
+Dividers between groups	Avdelare mellan grupper
+Accent line underneath	Accentlinje under
+Widget backgrounds	Widgetarnas bakgrund
+Theme follows your colours	Temat följer dina färger
+Every shape its own	Varje form sin egen
+Same	Samma
+Tinted	Tonad
+Accent edge	Accentkant
+Widget text	Widgetarnas text
+On the outlines	På konturerna
+In the fill	I fyllningen
+One color per side	En färg per sida
+Tint	Ton
+Every part	Varje del
+Ends, surface, lines and ornaments: the same parts the docks are made of.	Ändar, yta, linjer och ornament: samma delar som dockorna är gjorda av.
+The little things, the same parts the docks use.	Smådetaljerna, samma delar som dockorna använder.
+Line fade	Linjen tonar bort
+Along	Längs med
+Theme's border	Temats ram
+Bracket	Hake
+End cap	Ändstycke
+End	Slut
+How the shapes move and settle when things change.	Hur formerna rör sig och lägger sig när något ändras.
+Easing	Rörelsekurva
+Smooth	Mjuk
+Springy	Fjädrande
+Linear	Linjär
+Resting fade	Tona ner i vila
+Fade time	Toningens tid
+Screen edges	Skärmkanter
+Rounded corners and a frame, drawn over the desktop.	Rundade hörn och en ram, ritade över skrivbordet.
+Which	Vilka
+All four	Alla fyra
+Top two	De två övre
+Bottom two	De två nedre
+Bar's	Radens
+Screen frame	Skärmram
+The button on the bar that opens these settings. The Atelier button stays as it is.	Knappen i raden som öppnar de här inställningarna. Atelier-knappen är som den är.
+Next shape	Nästa form
+On / off	På / av
+Colored outline	Färgad kontur
+Outline follows window border	Konturen följer fönsterramen
+First	Första
+Last	Sista
+Twenty places to keep a look you made. Colors stay yours.	Tjugo platser för utseenden du gjort. Färgerna är dina.
+Click an empty place to save, a filled one to load, right click to clear.	Klicka på en tom plats för att spara, en fylld för att ladda, högerklicka för att rensa.
+Docks follow the bar	Dockorna följer raden
+Back to Horizon	Tillbaka till Horizon
+Bar's look	Radens utseende
+Own look	Eget utseende
+Up to 16 on each screen, 4 on each edge. Right-click a dock to come back here.	Upp till 16 på varje skärm, 4 på varje kant. Högerklicka på en docka för att komma hit.
+Turn the docks on to set them up.	Slå på dockorna för att ställa in dem.
+Screen	Skärm
+Main	Huvud
+Along it	Längs den
+Icons	Ikoner
+Margin	Marginal
+Full length	Full längd
+Keep windows clear	Håll fönster undan
+Shared by every dock on this edge	Gemensamt för alla dockor på den här kanten
+Remove this dock	Ta bort den här dockan
+Out of the way until the pointer reaches the edge	Ur vägen tills pekaren når kanten
+Auto-hide	Dölj automatiskt
+Effect	Effekt
+Show after	Visa efter
+Hide after	Dölj efter
+Edge strip	Kantremsa
+A line where it waits	En linje där den väntar
+Wear the bar's look and change with it, or a look of the dock's own.	Bär radens utseende och ändras med den, eller har ett eget.
+Look from	Utseende från
+Its own look	Dess eget utseende
+Apply to	Använd på
+Its edge	Dess kant
+Dress the bar like this dock	Klä raden som den här dockan
+Reset dock	Återställ dockan
+From the bar; a change here gives the dock its own look	Från raden; en ändring här ger dockan ett eget utseende
+Per app kind	Per typ av app
+Ends, surface, lines and ornaments, shared with the bar	Ändar, yta, linjer och ornament, delade med raden
+Panes	Rutor
+Grids	Rutnät
+Flow	Flöde
+Main pane	Huvudruta
+Gap	Mellanrum
+Resize step	Steg vid storleksändring
+Show the layout's name when it changes	Visa layoutens namn när den byts
+As set	Som inställt
+Theme's inactive	Temats inaktiva
+Same as focused	Samma som aktivt
+No outline	Ingen kontur
+Light up both windows of a swap	Lys upp båda fönstren vid ett byte
+Calm accents from the image's main hue. The default.	Lugna accenter ur bildens huvudton. Standard.
+Faithful	Trogen
+Follows the image's own colours closely.	Följer bildens egna färger noga.
+Exact	Exakt
+Keeps the source colour as the accent, as-is.	Behåller källfärgen som accent, precis som den är.
+Playful	Lekfull
+Shifts hues for unexpected combinations.	Flyttar toner till oväntade kombinationer.
+Bold	Djärv
+Several strong hues at once.	Flera starka toner på en gång.
+Colourful accents on neutral surfaces.	Färgglada accenter på neutrala ytor.
+Low saturation, close to grey.	Låg mättnad, nära grått.
+Greyscale only.	Bara gråskala.
+Every new wallpaper repaints the shell, Hyprland, GTK, Qt and terminals.	Varje ny bakgrundsbild målar om skalet, Hyprland, GTK, Qt och terminaler.
+A fixed theme	Ett fast tema
+Your theme's colours, whatever the wallpaper. Super + T picks another theme.	Temats färger, oavsett bakgrundsbild. Super + T väljer ett annat tema.
+Lock the palette	Lås paletten
+Keep the current colours while wallpapers keep changing, for example during a slideshow.	Behåll färgerna medan bakgrundsbilderna byts, till exempel i ett bildspel.
+Applies to wallpaper colours. Auto switches by the clock.	Gäller bakgrundsbildens färger. Automatiskt växlar efter klockan.
+Light at	Ljust från
+Dark at	Mörkt från
+Character	Karaktär
+How matugen turns the wallpaper into a palette.	Hur matugen gör en palett av bakgrundsbilden.
+Contrast	Kontrast
+High	Hög
+Theme third-party apps	Färga andra appar
+GTK 3 and GTK 4 colours generated with the palette. Off leaves GTK apps stock.	GTK 3- och GTK 4-färger skapas med paletten. Av lämnar GTK-appar som de är.
+Current palette	Nuvarande palett
+Base	Bas
+Selected	Vald
+Secondary	Sekundär
+Primary	Primär
+Cyan	Cyan
+Slices	Skivor
+Radial	Radiell
+How Super + W lays out wallpapers.	Hur Super + W lägger ut bakgrundsbilder.
+Shape of the preview windows	Förhandsvisningarnas form
+Default for this layout	Standard för den här layouten
+Where on the screen	Var på skärmen
+Left and right make it run top to bottom.	Vänster och höger gör att den löper uppifrån och ner.
+Theme colours on the large card	Temats färger på det stora kortet
+The theme's wallpapers in a second row, to pick one with it	Temats bakgrundsbilder på en andra rad, för att välja en på köpet
+Neighbours as cards, not slices	Grannar som kort, inte skivor
+A small desktop drawn in the theme's colours	Ett litet skrivbord i temats färger
+Badges: favourite, video, light or dark	Märken: favorit, video, ljus eller mörk
+Shuffle, favourite, folder and add buttons	Knappar för slump, favorit, mapp och lägg till
+Preview themes on the whole desktop	Förhandsvisa teman på hela skrivbordet
+The bar, dock and every panel take the colours of the theme you are on, until you pick one or close the picker.	Raden, dockan och alla paneler tar färgerna från temat du står på, tills du väljer ett eller stänger väljaren.
+Mode	Läge
+Put images in dawn/, day/, dusk/ and night/ subfolders, or put the phase in the file name.	Lägg bilder i undermapparna dawn/, day/, dusk/ och night/, eller skriv fasen i filnamnet.
+Images in this folder and up to two levels below it.	Bilder i den här mappen och upp till två nivåer under.
+In order	I ordning
+Phases	Faser
+Dawn	Gryning
+Dusk	Skymning
+Night	Natt
+Recolour on every switch	Färga om vid varje byte
+Regenerate the palette for each workspace's wallpaper. Off keeps one palette and switches faster.	Gör om paletten för varje arbetsytas bakgrundsbild. Av behåller en palett och byter snabbare.
+Playback	Uppspelning
+Colours come from a still frame of the video. Needs mpvpaper and ffmpeg.	Färgerna kommer från en stillbild ur videon. Kräver mpvpaper och ffmpeg.
+Fit	Anpassning
+Monitors	Skärmar
+Same everywhere	Samma överallt
+Different per monitor	Olika per skärm
+Transition	Övergång
+Wipe	Svep
+Shrink	Krymp
+Centre	Mitten
+Duration	Längd
+Paint one from the palette	Måla en ur paletten
+A wallpaper made from the current colours, sized to your largest monitor. Needs ImageMagick.	En bakgrundsbild av de aktuella färgerna, stor som din största skärm. Kräver ImageMagick.
+Border & shadow	Ram och skugga
+Flat side	Platt sida
+Screen edge	Skärmkant
+Line side	Linjens sida
+Gradient to	Toning till
+Spectrum	Spektrum
+From the edge to the windows instead of end to end	Från kanten mot fönstren i stället för ände till ände
+Pattern	Mönster
+Border gradient	Ramens toning
+Border to	Ram till
+Border color	Ramens färg
+Favourite	Favorit
+Add a theme	Lägg till ett tema
+Add wallpapers	Lägg till bakgrundsbilder
+On every screen	På varje skärm
+The same dock on each screen, the ones plugged in later too	Samma docka på varje skärm, även de som ansluts senare
+Also on %1	Även på %1
+Only on their own screen	Bara på sin egen skärm
+That edge already has %1 docks.	Den kanten har redan %1 dockor.
+This screen has %1 docks, the most it can have.	Skärmen har %1 dockor, det högsta möjliga.
+Dock %1 can't show on %2: that edge already has %3 docks there.	Docka %1 kan inte visas på %2: den kanten har redan %3 dockor där.
+Dock %1 can't show on %2: it has %3 icons and that screen holds %4 at its size.	Docka %1 kan inte visas på %2: den har %3 ikoner och skärmen rymmer %4 i den storleken.
+Hex	Hex

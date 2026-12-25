@@ -1,0 +1,236 @@
+Red	Vermelho
+Orange	Laranja
+Yellow	Amarelo
+Green	Verde
+Teal	Verde-azulado
+Blue	Azul
+Purple	Roxo
+Grey	Cinzento
+Trash	Lixo
+Recent	Recentes
+Stopping…	A parar…
+Nothing to undo	Nada para anular
+Could not restore	Não foi possível restaurar
+A name can't contain “/”	Um nome não pode conter «/»
+That name is reserved	Esse nome está reservado
+Something here already has that name	Já há aqui algo com esse nome
+Always use it for this kind of file	Usar sempre para este tipo de ficheiro
+Choose a folder	Escolher uma pasta
+Open a file	Abrir um ficheiro
+Save a file	Guardar um ficheiro
+Select	Selecionar
+Replace	Substituir
+Every file	Todos os ficheiros
+Pinned tabs stay open. Unpin it to close it	Os separadores afixados ficam abertos. Desafixa-o para o fechar
+No colour	Sem cor
+New tab	Novo separador
+Duplicate tab	Duplicar o separador
+Unpin tab	Desafixar o separador
+Pin tab	Afixar o separador
+Close tab	Fechar o separador
+Close other tabs	Fechar os outros separadores
+Close tabs to the right	Fechar os separadores à direita
+Reopen closed tab	Reabrir o separador fechado
+Restore it to open it	Restaura-o para o abrires
+Delete permanently?	Eliminar para sempre?
+Recent only lists files; open their folder to remove them	Recentes só lista ficheiros; abre a pasta deles para os remover
+They won't go to the trash, and this can't be undone.	Não vão para o lixo, e isto não pode ser anulado.
+Empty the trash?	Esvaziar o lixo?
+Empty trash	Esvaziar o lixo
+Trash emptied	Lixo esvaziado
+Nothing to paste	Nada para colar
+Could not rename	Não foi possível mudar o nome
+New folder	Nova pasta
+New Folder	Nova pasta
+Create	Criar
+Could not make the folder	Não foi possível criar a pasta
+New document	Novo documento
+Could not make the file	Não foi possível criar o ficheiro
+No app opens this kind of file	Nenhuma aplicação abre este tipo de ficheiro
+Open with	Abrir com
+Could not read it	Não foi possível ler
+Counting…	A contar…
+Location	Localização
+Modified	Modificado
+Opened	Aberto
+Links to	Aponta para
+Permissions	Permissões
+Owner	Dono
+Free space	Espaço livre
+Contains	Contém
+Folders only	Só pastas
+Could not disconnect	Não foi possível desligar
+Could not eject it	Não foi possível ejetar
+Could not connect	Não foi possível ligar
+An administrator's password opens it.	A palavra-passe de um administrador abre-a.
+Opened copies: they're someone else's files, so changes stay in the copies	Abriram-se cópias: os ficheiros são de outra pessoa, por isso as alterações ficam nas cópias
+Could not mount it	Não foi possível montar
+Restore	Restaurar
+Delete for good	Eliminar de vez
+Open in new tab	Abrir num novo separador
+Open with…	Abrir com…
+Show in folder	Mostrar na pasta
+Cut	Cortar
+Paste into folder	Colar na pasta
+Rename…	Mudar o nome…
+Make link	Criar ligação
+Compress	Comprimir
+Extract here	Extrair aqui
+Extract to folder	Extrair para uma pasta
+Open in terminal	Abrir no terminal
+Add to bookmarks	Adicionar aos marcadores
+Set as wallpaper	Definir como fundo
+Copy paths	Copiar os caminhos
+Copy path	Copiar o caminho
+Properties	Propriedades
+Move to trash	Mover para o lixo
+Could not compress	Não foi possível comprimir
+Could not extract it	Não foi possível extrair
+Name, Z to A	Nome, Z a A
+Newest to oldest	Do mais recente ao mais antigo
+Oldest to newest	Do mais antigo ao mais recente
+Largest to smallest	Do maior ao menor
+Smallest to largest	Do menor ao maior
+Sort results	Ordenar os resultados
+Folders first	Pastas primeiro
+Use for all folders	Usar em todas as pastas
+Text document	Documento de texto
+Empty file	Ficheiro vazio
+Select all	Selecionar tudo
+Paste	Colar
+Show as list	Mostrar em lista
+Show as grid	Mostrar em grelha
+Show hidden files	Mostrar ficheiros escondidos
+New File	Novo ficheiro
+Open trash	Abrir o lixo
+Remove bookmark	Remover o marcador
+Rename bookmark	Mudar o nome do marcador
+An empty name goes back to the folder's own.	Um nome vazio volta ao da própria pasta.
+Pick a picture first	Escolhe primeiro uma imagem
+Mount	Montar
+Eject	Ejetar
+Unmount	Desmontar
+Copy address	Copiar o endereço
+Address copied	Endereço copiado
+Connect to server…	Ligar a um servidor…
+Icon size	Tamanho dos ícones
+Show sidebar	Mostrar a barra lateral
+Move sidebar to the left	Mover a barra lateral para a esquerda
+Show preview	Mostrar a pré-visualização
+Open with one click	Abrir com um clique
+Forward	Avançar
+Sidebar	Barra lateral
+Hide preview (Alt+P)	Esconder a pré-visualização (Alt+P)
+Show preview (Alt+P)	Mostrar a pré-visualização (Alt+P)
+Sort	Ordenar
+Name	Nome
+File type	Tipo de ficheiro
+Deleted	Eliminado
+You can't open this folder	Não podes abrir esta pasta
+No computers found nearby	Nenhum computador encontrado por perto
+Trash is empty	O lixo está vazio
+No recent files	Sem ficheiros recentes
+This folder is empty	Esta pasta está vazia
+Computers sharing folders show up here as they're found.	Os computadores que partilham pastas aparecem aqui à medida que são encontrados.
+Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.	Para os encontrar é preciso o gvfs-dnssd com o Avahi a correr, ou o gvfs-wsdd para computadores Windows.
+Unlock	Desbloquear
+Waiting for the password…	À espera da palavra-passe…
+End search	Terminar a procura
+Go to a folder, or search everything	Ir para uma pasta, ou procurar em tudo
+Items	Itens
+Kind	Tipo
+Dimensions	Dimensões
+Created	Criado
+Nothing to preview	Nada para pré-visualizar
+This folder	Esta pasta
+No PDF preview here: it needs qt6-webengine	Sem pré-visualização de PDF aqui: precisa do qt6-webengine
+Unmute	Ligar o som
+Type the address of a server	Escreve o endereço de um servidor
+Open a shared folder on another computer, a NAS or a server.	Abre uma pasta partilhada noutro computador, num NAS ou num servidor.
+That didn't work. Check the name and password, and try again.	Não resultou. Verifica o nome e a palavra-passe e tenta de novo.
+Server address	Endereço do servidor
+Windows shares and most NAS drives (smb://) need the gvfs-smb package.	As partilhas do Windows e a maioria dos NAS (smb://) precisam do pacote gvfs-smb.
+Registered user	Utilizador registado
+Anonymous	Anónimo
+Domain	Domínio
+Hide the password	Esconder a palavra-passe
+Remember the password	Memorizar a palavra-passe
+Bookmarks	Marcadores
+Ctrl+D keeps the folder you're in here	Ctrl+D guarda aqui a pasta em que estás
+Connect to server	Ligar a um servidor
+%1 item	%1 item
+%1 item matches “%2”	%1 item corresponde a «%2»
+%1 items match “%2”	%1 itens correspondem a «%2»
+%1 of %2 selected	%1 de %2 selecionados
+%1 result	%1 resultado
+%1 results	%1 resultados
+(stopped at %1)	(parou em %1)
+so far…	até agora…
+As administrator	Como administrador
+%1 free	%1 livres
+%1 of %2	%1 de %2
+Copying “%1” to %2	A copiar «%1» para %2
+Moving “%1” to %2	A mover «%1» para %2
+Copying %1 items to %2	A copiar %1 itens para %2
+Moving %1 items to %2	A mover %1 itens para %2
+Copied “%1” to %2	«%1» copiado para %2
+Moved “%1” to %2	«%1» movido para %2
+Copied %1 items to %2	%1 itens copiados para %2
+Moved %1 items to %2	%1 itens movidos para %2
+Copying stopped	Cópia interrompida
+Moving stopped	Movimento interrompido
+%1 items could not be copied	Não foi possível copiar %1 itens
+%1 items could not be moved	Não foi possível mover %1 itens
+Put back “%1”	«%1» reposto
+Put back %1 items	%1 itens repostos
+Restored “%1”	«%1» restaurado
+Restored %1 items	%1 itens restaurados
+Today %1	Hoje %1
+Yesterday %1	Ontem %1
+Replace “%1”?	Substituir «%1»?
+There is already a file with this name in %1. Saving puts the new one in its place.	Já há um ficheiro com este nome em %1. Guardar põe o novo no lugar dele.
+All %1	Tudo: %1
+All %1 files	Todos os ficheiros %1
+Can't find “%1”	Não foi possível encontrar «%1»
+Moved “%1” to Trash	«%1» movido para o Lixo
+Moved %1 items to Trash	%1 itens movidos para o Lixo
+“%1” can't go to the trash here. Deleting can't be undone.	«%1» não pode ir para o lixo aqui. Eliminar não pode ser anulado.
+%1 items can't go to the trash here. Deleting can't be undone.	%1 itens não podem ir para o lixo aqui. Eliminar não pode ser anulado.
+Deleted 1 item	1 item eliminado
+Deleted %1 items	%1 itens eliminados
+Delete “%1” for good?	Eliminar «%1» de vez?
+Delete %1 items for good?	Eliminar %1 itens de vez?
+Everything in it (%1 item) is deleted for good.	Tudo o que contém (%1 item) é eliminado de vez.
+Everything in it (%1 items) is deleted for good.	Tudo o que contém (%1 itens) é eliminado de vez.
+1 item ready to move	1 item pronto a mover
+%1 items ready to move	%1 itens prontos a mover
+1 item copied	1 item copiado
+%1 items copied	%1 itens copiados
+%1 paths copied	%1 caminhos copiados
+Disconnected from “%1”	Desligado de «%1»
+“%1” can be removed	«%1» pode ser removido
+Not connected to %1	Não ligado a %1
+Every folder now sorts like “%1”	Todas as pastas ordenam agora como «%1»
+Added “%1” to bookmarks	«%1» adicionado aos marcadores
+Removed “%1” from bookmarks	«%1» removido dos marcadores
+“%1” is in the sidebar already	«%1» já está na barra lateral
+“%1” is your wallpaper	«%1» é o teu fundo
+Sort %1	Ordenar %1
+“%1” goes in the open folder	«%1» vai para a pasta aberta
+%1 files go in the open folder	%1 ficheiros vão para a pasta aberta
+“%1” everywhere	«%1» em todo o lado
+This folder belongs to %1	Esta pasta pertence a %1
+Nothing matches “%1”	Nada corresponde a «%1»
+Nothing here matches “%1”	Nada aqui corresponde a «%1»
+Searched every folder below %1.	Procurou-se em todas as pastas dentro de %1.
+Connecting to %1…	A ligar a %1…
+Connecting to %1	A ligar a %1
+Sign in to %1	Iniciar sessão em %1
+A question from %1	Uma pergunta de %1
+Like %1	Como %1
+Keep both	Manter ambos
+Skip	Ignorar
+Apply to every other conflict in this transfer	Aplicar a todos os outros conflitos desta transferência
+There is already a file with this name in %1. Replacing puts the new one in its place, and the file there now is lost.	Já há um ficheiro com este nome em %1. Substituir põe o novo no lugar dele, e o que lá está perde-se.
+There is already a folder with this name in %1. Replacing it deletes the folder and everything in it.	Já há uma pasta com este nome em %1. Substituí-la elimina a pasta e tudo o que contém.
+There is already a file with this name in %1. Replacing it deletes that file.	Já há um ficheiro com este nome em %1. Substituí-lo elimina esse ficheiro.

@@ -1,0 +1,138 @@
+How Aequalyn FM looks and behaves. An open window changes as you choose.	Miltä Aequalyn FM näyttää ja miten se toimii. Avoin ikkuna muuttuu valitessasi.
+Open a window to see each change.	Avaa ikkuna, niin näet jokaisen muutoksen.
+The shape, surface, lines, ornaments and shadow of its parts.	Sen osien muoto, pinta, viivat, koristeet ja varjo.
+Like the cursor	Kuin osoitin
+Parts that wear it	Osat, jotka käyttävät sitä
+The folder	Kansio
+The sidebar	Sivupalkki
+The preview	Esikatselu
+The bar at the top	Yläpalkki
+Menus and dialogs	Valikot ja valintaikkunat
+It starts from the look all panels share; what you change here is for files alone.	Se alkaa paneelien yhteisestä ulkoasusta; tässä muuttamasi koskee vain tiedostoja.
+Lower lets the wallpaper show behind it.	Pienempi päästää taustakuvan näkyviin.
+Density	Tiheys
+How much room rows, places and pictures have.	Kuinka paljon tilaa riveillä, paikoilla ja kuvilla on.
+Airy	Ilmava
+Space between its parts	Osien välinen tila
+Widths	Leveydet
+Each column	Joka sarake
+In the columns view, Ctrl + 3.	Sarakenäkymässä, Ctrl + 3.
+Always shown	Näkyy aina
+With two or more	Kun niitä on vähintään kaksi
+Shown	Näkyvissä
+The line at the foot	Alareunan rivi
+How many items there are, and the space left.	Kohteiden määrä ja jäljellä oleva tila.
+The folder alone	Pelkkä kansio
+No bar, tabs or foot; F11 in the window turns it on and off.	Ei palkkia, välilehtiä eikä alariviä; F11 ikkunassa kytkee sen.
+Drawn in the theme	Teemassa piirretyt
+From the icon theme	Kuvaketeemasta
+Like the text	Kuin teksti
+Each its own color	Jokaisella oma värinsä
+Pictures	Kuvat
+Rounded pictures	Pyöristetyt kuvat
+At 50% a square one is a circle.	50%:ssa neliökuva on ympyrä.
+Square pictures	Neliökuvat
+Each fills the same square, cut to fit.	Jokainen täyttää saman neliön rajattuna.
+Names and cards	Nimet ja kortit
+Lines of a name	Nimen rivit
+Under a picture in the grid.	Ruudukon kuvan alla.
+A card behind each item	Kortti joka kohteen takana
+Striped rows	Raidalliset rivit
+What is picked	Valittuna oleva
+Filled	Täytetty
+Outlined	Ääriviivattu
+Underlined	Alleviivattu
+Under the pointer	Osoittimen alla
+Opening a folder	Kansion avaaminen
+Items arriving	Kohteiden saapuminen
+Fall	Putoaminen
+Flip	Kääntyminen
+Length of the animations	Animaatioiden kesto
+At 0 nothing moves.	Arvolla 0 mikään ei liiku.
+Around the pointer	Osoittimen ympärillä
+Light around the pointer	Valo osoittimen ympärillä
+How far it reaches	Kuinka kauas se ulottuu
+A click	Napsautus
+Your actions	Omat toiminnot
+Commands of your own in the right-click menu. The files picked are "$@" in the command, and it starts in the open folder.	Omia komentoja kakkospainikkeen valikkoon. Valitut tiedostot ovat komennossa "$@", ja se alkaa avoimesta kansiosta.
+None yet. For example: Make smaller, with mogrify -resize 50% "$@"	Ei vielä yhtään. Esimerkiksi: Pienennä, komennolla mogrify -resize 50% "$@"
+Add one	Lisää yksi
+Its name in the menu	Sen nimi valikossa
+The command to run	Suoritettava komento
+Files and folders	Tiedostot ja kansiot
+Only files	Vain tiedostot
+Only folders	Vain kansiot
+The plain window again. Your actions stay.	Taas pelkistetty ikkuna. Toimintosi säilyvät.
+Moving around	Liikkuminen
+Looking	Katselu
+Tabs and windows	Välilehdet ja ikkunat
+Move between items	Liiku kohteiden välillä
+Folder above	Yläkansio
+Back and forward	Taakse ja eteen
+Home folder	Kotikansio
+Type a path	Kirjoita polku
+Any letter	Mikä tahansa kirjain
+Show only what matches	Näytä vain vastaavat
+Quick look	Pikakatselu
+Grid, list, columns	Ruudukko, luettelo, sarakkeet
+Larger or smaller pictures	Suuremmat tai pienemmät kuvat
+Hidden files	Piilotetut tiedostot
+Preview beside the folder	Esikatselu kansion vieressä
+This list	Tämä luettelo
+Copy, cut, paste	Kopioi, leikkaa, liitä
+Select everything	Valitse kaikki
+Close the tab	Sulje välilehti
+Open the closed tab again	Avaa suljettu välilehti uudelleen
+Next tab	Seuraava välilehti
+Connect to a server	Yhdistä palvelimeen
+Show as columns	Näytä sarakkeina
+File manager look	Tiedostonhallinnan ulkoasu
+Files follow the bar or dock	Tiedostot seuraa palkkia tai telakkaa
+Columns view	Sarakenäkymä
+Folder colors	Kansioiden värit
+Only folders can be bookmarked	Vain kansiot voi lisätä kirjanmerkkeihin
+Added %1 folders to bookmarks	Lisättiin %1 kansiota kirjanmerkkeihin
+Track	Raita
+Genre	Tyylilaji
+Author	Tekijä
+Slides	Diat
+Video	Video
+Subtitles	Tekstitykset
+Bitrate	Bittinopeus
+Taken	Otettu
+Taken at	Ottopaikka
+Camera	Kamera
+Lens	Objektiivi
+Exposure	Valotus
+Made with	Tehty ohjelmalla
+Characters	Merkit
+Encoding	Koodaus
+Unpacked	Purettuna
+Protection	Suojaus
+Largest file	Suurin tiedosto
+Last changed	Viimeksi muutettu
+Not readable	Ei luettavissa
+Opens with	Avautuu ohjelmalla
+Git branch	Git-haara
+1 folder	1 kansio
+%1 folders	%1 kansiota
+1 file	1 tiedosto
+%1 files	%1 tiedostoa
+%1 bytes	%1 tavua
+stereo	stereo
+%1 channels	%1 kanavaa
+Not UTF-8	Ei UTF-8
+Documents	Asiakirjat
+Archives	Arkistot
+Other	Muut
+Archive	Arkisto
+Document	Asiakirja
+Hidden items	Piilotetut kohteet
+Lines of text	Tekstirivit
+All together	Kaikki yhteensä
+Everything inside	Koko sisältö
+On the disk	Levyllä
+Every detail in the preview	Kaikki tiedot esikatselussa
+What fills a folder, a photo's camera, a song's album, and more.	Mikä täyttää kansion, valokuvan kamera, kappaleen albumi ja muuta.
+Aequalyn FM	Aequalyn FM
+mono	mono

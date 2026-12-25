@@ -1,0 +1,138 @@
+How Aequalyn FM looks and behaves. An open window changes as you choose.	Hvordan Aequalyn FM ser ud og opfører sig. Et åbent vindue ændres, mens du vælger.
+Open a window to see each change.	Åbn et vindue for at se hver ændring.
+The shape, surface, lines, ornaments and shadow of its parts.	Delenes form, overflade, linjer, ornamenter og skygge.
+Like the cursor	Som markøren
+Parts that wear it	Dele, der bruger det
+The folder	Mappen
+The sidebar	Sidebjælken
+The preview	Forhåndsvisningen
+The bar at the top	Bjælken øverst
+Menus and dialogs	Menuer og dialoger
+It starts from the look all panels share; what you change here is for files alone.	Det starter med det look, alle paneler deler; det, du ændrer her, gælder kun filer.
+Lower lets the wallpaper show behind it.	Lavere lader baggrundsbilledet ses bagved.
+Density	Tæthed
+How much room rows, places and pictures have.	Hvor meget plads rækker, steder og billeder har.
+Airy	Luftig
+Space between its parts	Mellemrum mellem delene
+Widths	Bredder
+Each column	Hver kolonne
+In the columns view, Ctrl + 3.	I kolonnevisningen, Ctrl + 3.
+Always shown	Vises altid
+With two or more	Med to eller flere
+Shown	Vises
+The line at the foot	Linjen nederst
+How many items there are, and the space left.	Hvor mange elementer der er, og pladsen, der er tilbage.
+The folder alone	Kun mappen
+No bar, tabs or foot; F11 in the window turns it on and off.	Ingen bjælke, faner eller fod; F11 i vinduet slår det til og fra.
+Drawn in the theme	Tegnet i temaet
+From the icon theme	Fra ikontemaet
+Like the text	Som teksten
+Each its own color	Hver sin farve
+Pictures	Billeder
+Rounded pictures	Afrundede billeder
+At 50% a square one is a circle.	Ved 50% bliver et kvadratisk til en cirkel.
+Square pictures	Kvadratiske billeder
+Each fills the same square, cut to fit.	Hvert fylder samme kvadrat, beskåret.
+Names and cards	Navne og kort
+Lines of a name	Linjer i et navn
+Under a picture in the grid.	Under et billede i gitteret.
+A card behind each item	Et kort bag hvert element
+Striped rows	Stribede rækker
+What is picked	Det, der er valgt
+Filled	Udfyldt
+Outlined	Med kontur
+Underlined	Understreget
+Under the pointer	Under markøren
+Opening a folder	Når en mappe åbnes
+Items arriving	Elementer, der kommer
+Fall	Fald
+Flip	Vend
+Length of the animations	Animationernes længde
+At 0 nothing moves.	Ved 0 bevæger intet sig.
+Around the pointer	Omkring markøren
+Light around the pointer	Lys omkring markøren
+How far it reaches	Hvor langt det når
+A click	Et klik
+Your actions	Dine handlinger
+Commands of your own in the right-click menu. The files picked are "$@" in the command, and it starts in the open folder.	Dine egne kommandoer i højrekliksmenuen. De valgte filer er "$@" i kommandoen, og den starter i den åbne mappe.
+None yet. For example: Make smaller, with mogrify -resize 50% "$@"	Ingen endnu. For eksempel: Gør mindre, med mogrify -resize 50% "$@"
+Add one	Tilføj en
+Its name in the menu	Dens navn i menuen
+The command to run	Kommandoen, der køres
+Files and folders	Filer og mapper
+Only files	Kun filer
+Only folders	Kun mapper
+The plain window again. Your actions stay.	Det enkle vindue igen. Dine handlinger bliver.
+Moving around	Komme rundt
+Looking	Se
+Tabs and windows	Faner og vinduer
+Move between items	Flyt mellem elementer
+Folder above	Mappen over
+Back and forward	Tilbage og frem
+Home folder	Hjemmemappe
+Type a path	Skriv en sti
+Any letter	Et vilkårligt bogstav
+Show only what matches	Vis kun det, der passer
+Quick look	Hurtigt kig
+Grid, list, columns	Gitter, liste, kolonner
+Larger or smaller pictures	Større eller mindre billeder
+Hidden files	Skjulte filer
+Preview beside the folder	Forhåndsvisning ved siden af mappen
+This list	Denne liste
+Copy, cut, paste	Kopiér, klip, indsæt
+Select everything	Markér alt
+Close the tab	Luk fanen
+Open the closed tab again	Åbn den lukkede fane igen
+Next tab	Næste fane
+Connect to a server	Forbind til en server
+Show as columns	Vis som kolonner
+File manager look	Filhåndteringens look
+Files follow the bar or dock	Filer følger bjælken eller docken
+Columns view	Kolonnevisning
+Folder colors	Mappefarver
+Only folders can be bookmarked	Kun mapper kan bogmærkes
+Added %1 folders to bookmarks	Føjede %1 mapper til bogmærker
+Track	Nummer
+Genre	Genre
+Author	Forfatter
+Slides	Slides
+Video	Video
+Subtitles	Undertekster
+Bitrate	Bithastighed
+Taken	Taget
+Taken at	Taget ved
+Camera	Kamera
+Lens	Objektiv
+Exposure	Eksponering
+Made with	Lavet med
+Characters	Tegn
+Encoding	Kodning
+Unpacked	Udpakket
+Protection	Beskyttelse
+Largest file	Største fil
+Last changed	Sidst ændret
+Not readable	Kan ikke læses
+Opens with	Åbnes med
+Git branch	Git-gren
+1 folder	1 mappe
+%1 folders	%1 mapper
+1 file	1 fil
+%1 files	%1 filer
+%1 bytes	%1 byte
+stereo	stereo
+%1 channels	%1 kanaler
+Not UTF-8	Ikke UTF-8
+Documents	Dokumenter
+Archives	Arkiver
+Other	Andet
+Archive	Arkiv
+Document	Dokument
+Hidden items	Skjulte elementer
+Lines of text	Tekstlinjer
+All together	Alt sammen
+Everything inside	Alt indeni
+On the disk	På disken
+Every detail in the preview	Alle detaljer i forhåndsvisningen
+What fills a folder, a photo's camera, a song's album, and more.	Hvad der fylder en mappe, et fotos kamera, en sangs album og mere.
+Aequalyn FM	Aequalyn FM
+mono	mono

@@ -1,0 +1,236 @@
+Red	Rot
+Orange	Orange
+Yellow	Gelb
+Green	Grün
+Teal	Blaugrün
+Blue	Blau
+Purple	Lila
+Grey	Grau
+Trash	Papierkorb
+Recent	Zuletzt
+Stopping…	Wird gestoppt…
+Nothing to undo	Nichts rückgängig zu machen
+Could not restore	Konnte nicht wiederhergestellt werden
+A name can't contain “/”	Ein Name darf kein „/“ enthalten
+That name is reserved	Dieser Name ist reserviert
+Something here already has that name	Hier heißt schon etwas so
+Always use it for this kind of file	Immer für diese Art von Datei nutzen
+Choose a folder	Ordner wählen
+Open a file	Datei öffnen
+Save a file	Datei speichern
+Select	Auswählen
+Replace	Ersetzen
+Every file	Jede Datei
+Pinned tabs stay open. Unpin it to close it	Angeheftete Tabs bleiben offen. Löse ihn, um ihn zu schließen
+No colour	Keine Farbe
+New tab	Neuer Tab
+Duplicate tab	Tab duplizieren
+Unpin tab	Tab lösen
+Pin tab	Tab anheften
+Close tab	Tab schließen
+Close other tabs	Andere Tabs schließen
+Close tabs to the right	Tabs rechts schließen
+Reopen closed tab	Geschlossenen Tab wieder öffnen
+Restore it to open it	Zum Öffnen wiederherstellen
+Delete permanently?	Endgültig löschen?
+Recent only lists files; open their folder to remove them	„Zuletzt“ listet nur Dateien; öffne ihren Ordner, um sie zu entfernen
+They won't go to the trash, and this can't be undone.	Sie kommen nicht in den Papierkorb, und das lässt sich nicht rückgängig machen.
+Empty the trash?	Papierkorb leeren?
+Empty trash	Papierkorb leeren
+Trash emptied	Papierkorb geleert
+Nothing to paste	Nichts einzufügen
+Could not rename	Konnte nicht umbenannt werden
+New folder	Neuer Ordner
+New Folder	Neuer Ordner
+Create	Anlegen
+Could not make the folder	Der Ordner konnte nicht angelegt werden
+New document	Neues Dokument
+Could not make the file	Die Datei konnte nicht angelegt werden
+No app opens this kind of file	Keine App öffnet diese Art von Datei
+Open with	Öffnen mit
+Could not read it	Konnte nicht gelesen werden
+Counting…	Wird gezählt…
+Location	Ort
+Modified	Geändert
+Opened	Geöffnet
+Links to	Verweist auf
+Permissions	Rechte
+Owner	Besitzer
+Free space	Freier Platz
+Contains	Enthält
+Folders only	Nur Ordner
+Could not disconnect	Trennen nicht möglich
+Could not eject it	Auswerfen nicht möglich
+Could not connect	Verbinden nicht möglich
+An administrator's password opens it.	Das Passwort eines Administrators öffnet ihn.
+Opened copies: they're someone else's files, so changes stay in the copies	Kopien geöffnet: Die Dateien gehören jemand anderem, also bleiben Änderungen in den Kopien
+Could not mount it	Einhängen nicht möglich
+Restore	Wiederherstellen
+Delete for good	Endgültig löschen
+Open in new tab	In neuem Tab öffnen
+Open with…	Öffnen mit…
+Show in folder	Im Ordner zeigen
+Cut	Ausschneiden
+Paste into folder	In Ordner einfügen
+Rename…	Umbenennen…
+Make link	Verknüpfung anlegen
+Compress	Komprimieren
+Extract here	Hier entpacken
+Extract to folder	In Ordner entpacken
+Open in terminal	Im Terminal öffnen
+Add to bookmarks	Zu Lesezeichen hinzufügen
+Set as wallpaper	Als Hintergrundbild setzen
+Copy paths	Pfade kopieren
+Copy path	Pfad kopieren
+Properties	Eigenschaften
+Move to trash	In den Papierkorb
+Could not compress	Komprimieren nicht möglich
+Could not extract it	Entpacken nicht möglich
+Name, Z to A	Name, Z bis A
+Newest to oldest	Neueste zuerst
+Oldest to newest	Älteste zuerst
+Largest to smallest	Größte zuerst
+Smallest to largest	Kleinste zuerst
+Sort results	Ergebnisse sortieren
+Folders first	Ordner zuerst
+Use for all folders	Für alle Ordner nutzen
+Text document	Textdokument
+Empty file	Leere Datei
+Select all	Alles auswählen
+Paste	Einfügen
+Show as list	Als Liste zeigen
+Show as grid	Als Raster zeigen
+Show hidden files	Versteckte Dateien zeigen
+New File	Neue Datei
+Open trash	Papierkorb öffnen
+Remove bookmark	Lesezeichen entfernen
+Rename bookmark	Lesezeichen umbenennen
+An empty name goes back to the folder's own.	Ein leerer Name bringt den des Ordners zurück.
+Pick a picture first	Wähle zuerst ein Bild
+Mount	Einhängen
+Eject	Auswerfen
+Unmount	Aushängen
+Copy address	Adresse kopieren
+Address copied	Adresse kopiert
+Connect to server…	Mit Server verbinden…
+Icon size	Größe der Symbole
+Show sidebar	Seitenleiste zeigen
+Move sidebar to the left	Seitenleiste nach links
+Show preview	Vorschau zeigen
+Open with one click	Mit einem Klick öffnen
+Forward	Vor
+Sidebar	Seitenleiste
+Hide preview (Alt+P)	Vorschau verstecken (Alt+P)
+Show preview (Alt+P)	Vorschau zeigen (Alt+P)
+Sort	Sortieren
+Name	Name
+File type	Dateityp
+Deleted	Gelöscht
+You can't open this folder	Du kannst diesen Ordner nicht öffnen
+No computers found nearby	Keine Geräte in der Nähe gefunden
+Trash is empty	Der Papierkorb ist leer
+No recent files	Keine zuletzt genutzten Dateien
+This folder is empty	Dieser Ordner ist leer
+Computers sharing folders show up here as they're found.	Geräte, die Ordner freigeben, erscheinen hier, sobald sie gefunden werden.
+Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.	Um sie zu finden, braucht es gvfs-dnssd mit laufendem Avahi oder gvfs-wsdd für Windows-Geräte.
+Unlock	Entsperren
+Waiting for the password…	Wartet auf das Passwort…
+End search	Suche beenden
+Go to a folder, or search everything	Zu einem Ordner gehen oder alles durchsuchen
+Items	Einträge
+Kind	Art
+Dimensions	Abmessungen
+Created	Erstellt
+Nothing to preview	Keine Vorschau möglich
+This folder	Dieser Ordner
+No PDF preview here: it needs qt6-webengine	Hier keine PDF-Vorschau: Sie braucht qt6-webengine
+Unmute	Ton an
+Type the address of a server	Gib die Adresse eines Servers ein
+Open a shared folder on another computer, a NAS or a server.	Öffne einen freigegebenen Ordner auf einem anderen Gerät, NAS oder Server.
+That didn't work. Check the name and password, and try again.	Das hat nicht geklappt. Prüfe Name und Passwort und versuche es erneut.
+Server address	Serveradresse
+Windows shares and most NAS drives (smb://) need the gvfs-smb package.	Windows-Freigaben und die meisten NAS-Geräte (smb://) brauchen das Paket gvfs-smb.
+Registered user	Registrierter Benutzer
+Anonymous	Anonym
+Domain	Domain
+Hide the password	Passwort verstecken
+Remember the password	Passwort merken
+Bookmarks	Lesezeichen
+Ctrl+D keeps the folder you're in here	Ctrl+D merkt sich den Ordner, in dem du bist, hier
+Connect to server	Mit Server verbinden
+%1 item	%1 Eintrag
+%1 item matches “%2”	%1 Eintrag passt zu „%2“
+%1 items match “%2”	%1 Einträge passen zu „%2“
+%1 of %2 selected	%1 von %2 ausgewählt
+%1 result	%1 Ergebnis
+%1 results	%1 Ergebnisse
+(stopped at %1)	(bei %1 gestoppt)
+so far…	bisher…
+As administrator	Als Administrator
+%1 free	%1 frei
+%1 of %2	%1 von %2
+Copying “%1” to %2	„%1“ wird nach %2 kopiert
+Moving “%1” to %2	„%1“ wird nach %2 verschoben
+Copying %1 items to %2	%1 Einträge werden nach %2 kopiert
+Moving %1 items to %2	%1 Einträge werden nach %2 verschoben
+Copied “%1” to %2	„%1“ nach %2 kopiert
+Moved “%1” to %2	„%1“ nach %2 verschoben
+Copied %1 items to %2	%1 Einträge nach %2 kopiert
+Moved %1 items to %2	%1 Einträge nach %2 verschoben
+Copying stopped	Kopieren gestoppt
+Moving stopped	Verschieben gestoppt
+%1 items could not be copied	%1 Einträge konnten nicht kopiert werden
+%1 items could not be moved	%1 Einträge konnten nicht verschoben werden
+Put back “%1”	„%1“ zurückgelegt
+Put back %1 items	%1 Einträge zurückgelegt
+Restored “%1”	„%1“ wiederhergestellt
+Restored %1 items	%1 Einträge wiederhergestellt
+Today %1	Heute %1
+Yesterday %1	Gestern %1
+Replace “%1”?	„%1“ ersetzen?
+There is already a file with this name in %1. Saving puts the new one in its place.	In %1 gibt es schon eine Datei mit diesem Namen. Speichern setzt die neue an ihre Stelle.
+All %1	Alle %1
+All %1 files	Alle %1-Dateien
+Can't find “%1”	„%1“ nicht gefunden
+Moved “%1” to Trash	„%1“ in den Papierkorb verschoben
+Moved %1 items to Trash	%1 Einträge in den Papierkorb verschoben
+“%1” can't go to the trash here. Deleting can't be undone.	„%1“ kann hier nicht in den Papierkorb. Löschen lässt sich nicht rückgängig machen.
+%1 items can't go to the trash here. Deleting can't be undone.	%1 Einträge können hier nicht in den Papierkorb. Löschen lässt sich nicht rückgängig machen.
+Deleted 1 item	1 Eintrag gelöscht
+Deleted %1 items	%1 Einträge gelöscht
+Delete “%1” for good?	„%1“ endgültig löschen?
+Delete %1 items for good?	%1 Einträge endgültig löschen?
+Everything in it (%1 item) is deleted for good.	Alles darin (%1 Eintrag) wird endgültig gelöscht.
+Everything in it (%1 items) is deleted for good.	Alles darin (%1 Einträge) wird endgültig gelöscht.
+1 item ready to move	1 Eintrag zum Verschieben bereit
+%1 items ready to move	%1 Einträge zum Verschieben bereit
+1 item copied	1 Eintrag kopiert
+%1 items copied	%1 Einträge kopiert
+%1 paths copied	%1 Pfade kopiert
+Disconnected from “%1”	Von „%1“ getrennt
+“%1” can be removed	„%1“ kann entfernt werden
+Not connected to %1	Nicht mit %1 verbunden
+Every folder now sorts like “%1”	Jeder Ordner sortiert jetzt wie „%1“
+Added “%1” to bookmarks	„%1“ zu Lesezeichen hinzugefügt
+Removed “%1” from bookmarks	„%1“ aus Lesezeichen entfernt
+“%1” is in the sidebar already	„%1“ ist schon in der Seitenleiste
+“%1” is your wallpaper	„%1“ ist dein Hintergrundbild
+Sort %1	%1 sortieren
+“%1” goes in the open folder	„%1“ kommt in den offenen Ordner
+%1 files go in the open folder	%1 Dateien kommen in den offenen Ordner
+“%1” everywhere	„%1“ überall
+This folder belongs to %1	Dieser Ordner gehört %1
+Nothing matches “%1”	Nichts passt zu „%1“
+Nothing here matches “%1”	Hier passt nichts zu „%1“
+Searched every folder below %1.	Alle Ordner unter %1 durchsucht.
+Connecting to %1…	Verbinde mit %1…
+Connecting to %1	Verbinde mit %1
+Sign in to %1	Bei %1 anmelden
+A question from %1	Eine Frage von %1
+Like %1	Wie %1
+Keep both	Beide behalten
+Skip	Überspringen
+Apply to every other conflict in this transfer	Für alle weiteren Konflikte dieser Übertragung
+There is already a file with this name in %1. Replacing puts the new one in its place, and the file there now is lost.	In %1 gibt es schon eine Datei mit diesem Namen. Ersetzen setzt die neue an ihre Stelle, und die jetzige geht verloren.
+There is already a folder with this name in %1. Replacing it deletes the folder and everything in it.	In %1 gibt es schon einen Ordner mit diesem Namen. Ersetzen löscht den Ordner und alles darin.
+There is already a file with this name in %1. Replacing it deletes that file.	In %1 gibt es schon eine Datei mit diesem Namen. Ersetzen löscht sie.

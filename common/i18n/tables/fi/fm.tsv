@@ -1,0 +1,236 @@
+Red	Punainen
+Orange	Oranssi
+Yellow	Keltainen
+Green	Vihreä
+Teal	Sinivihreä
+Blue	Sininen
+Purple	Violetti
+Grey	Harmaa
+Trash	Roskakori
+Recent	Viimeisimmät
+Stopping…	Pysäytetään…
+Nothing to undo	Ei kumottavaa
+Could not restore	Palautus ei onnistunut
+A name can't contain “/”	Nimessä ei voi olla merkkiä ”/”
+That name is reserved	Nimi on varattu
+Something here already has that name	Täällä on jo samanniminen kohde
+Always use it for this kind of file	Käytä aina tämänlaisille tiedostoille
+Choose a folder	Valitse kansio
+Open a file	Avaa tiedosto
+Save a file	Tallenna tiedosto
+Select	Valitse
+Replace	Korvaa
+Every file	Kaikki tiedostot
+Pinned tabs stay open. Unpin it to close it	Kiinnitetyt välilehdet pysyvät auki. Irrota sulkeaksesi
+No colour	Ei väriä
+New tab	Uusi välilehti
+Duplicate tab	Monista välilehti
+Unpin tab	Irrota välilehti
+Pin tab	Kiinnitä välilehti
+Close tab	Sulje välilehti
+Close other tabs	Sulje muut välilehdet
+Close tabs to the right	Sulje oikealla olevat välilehdet
+Reopen closed tab	Avaa suljettu välilehti uudelleen
+Restore it to open it	Palauta se avataksesi
+Delete permanently?	Poistetaanko pysyvästi?
+Recent only lists files; open their folder to remove them	Viimeisimmät vain luettelee tiedostoja; poista ne omasta kansiostaan
+They won't go to the trash, and this can't be undone.	Ne eivät mene roskakoriin, eikä tätä voi kumota.
+Empty the trash?	Tyhjennetäänkö roskakori?
+Empty trash	Tyhjennä roskakori
+Trash emptied	Roskakori tyhjennetty
+Nothing to paste	Ei liitettävää
+Could not rename	Nimeäminen ei onnistunut
+New folder	Uusi kansio
+New Folder	Uusi kansio
+Create	Luo
+Could not make the folder	Kansiota ei voitu luoda
+New document	Uusi asiakirja
+Could not make the file	Tiedostoa ei voitu luoda
+No app opens this kind of file	Mikään sovellus ei avaa tämänlaista tiedostoa
+Open with	Avaa ohjelmalla
+Could not read it	Lukeminen ei onnistunut
+Counting…	Lasketaan…
+Location	Sijainti
+Modified	Muokattu
+Opened	Avattu
+Links to	Linkki kohteeseen
+Permissions	Oikeudet
+Owner	Omistaja
+Free space	Vapaa tila
+Contains	Sisältää
+Folders only	Vain kansiot
+Could not disconnect	Yhteyttä ei voitu katkaista
+Could not eject it	Poistaminen ei onnistunut
+Could not connect	Yhdistäminen ei onnistunut
+An administrator's password opens it.	Ylläpitäjän salasana avaa sen.
+Opened copies: they're someone else's files, so changes stay in the copies	Avattiin kopiot: tiedostot ovat jonkun toisen, joten muutokset jäävät kopioihin
+Could not mount it	Liittäminen ei onnistunut
+Restore	Palauta
+Delete for good	Poista lopullisesti
+Open in new tab	Avaa uudessa välilehdessä
+Open with…	Avaa ohjelmalla…
+Show in folder	Näytä kansiossa
+Cut	Leikkaa
+Paste into folder	Liitä kansioon
+Rename…	Nimeä uudelleen…
+Make link	Luo linkki
+Compress	Pakkaa
+Extract here	Pura tähän
+Extract to folder	Pura kansioon
+Open in terminal	Avaa päätteessä
+Add to bookmarks	Lisää kirjanmerkkeihin
+Set as wallpaper	Aseta taustakuvaksi
+Copy paths	Kopioi polut
+Copy path	Kopioi polku
+Properties	Ominaisuudet
+Move to trash	Siirrä roskakoriin
+Could not compress	Pakkaaminen ei onnistunut
+Could not extract it	Purkaminen ei onnistunut
+Name, Z to A	Nimi, Ö–A
+Newest to oldest	Uusimmasta vanhimpaan
+Oldest to newest	Vanhimmasta uusimpaan
+Largest to smallest	Suurimmasta pienimpään
+Smallest to largest	Pienimmästä suurimpaan
+Sort results	Lajittele tulokset
+Folders first	Kansiot ensin
+Use for all folders	Käytä kaikissa kansioissa
+Text document	Tekstiasiakirja
+Empty file	Tyhjä tiedosto
+Select all	Valitse kaikki
+Paste	Liitä
+Show as list	Näytä luettelona
+Show as grid	Näytä ruudukkona
+Show hidden files	Näytä piilotetut tiedostot
+New File	Uusi tiedosto
+Open trash	Avaa roskakori
+Remove bookmark	Poista kirjanmerkki
+Rename bookmark	Nimeä kirjanmerkki uudelleen
+An empty name goes back to the folder's own.	Tyhjä nimi palauttaa kansion oman nimen.
+Pick a picture first	Valitse ensin kuva
+Mount	Liitä käyttöön
+Eject	Poista asemasta
+Unmount	Irrota käytöstä
+Copy address	Kopioi osoite
+Address copied	Osoite kopioitu
+Connect to server…	Yhdistä palvelimeen…
+Icon size	Kuvakkeiden koko
+Show sidebar	Näytä sivupalkki
+Move sidebar to the left	Siirrä sivupalkki vasemmalle
+Show preview	Näytä esikatselu
+Open with one click	Avaa yhdellä napsautuksella
+Forward	Eteenpäin
+Sidebar	Sivupalkki
+Hide preview (Alt+P)	Piilota esikatselu (Alt+P)
+Show preview (Alt+P)	Näytä esikatselu (Alt+P)
+Sort	Lajittele
+Name	Nimi
+File type	Tiedostotyyppi
+Deleted	Poistettu
+You can't open this folder	Et voi avata tätä kansiota
+No computers found nearby	Lähistöltä ei löytynyt koneita
+Trash is empty	Roskakori on tyhjä
+No recent files	Ei viimeaikaisia tiedostoja
+This folder is empty	Kansio on tyhjä
+Computers sharing folders show up here as they're found.	Kansioita jakavat koneet ilmestyvät tähän löytyessään.
+Finding them needs gvfs-dnssd with Avahi running, or gvfs-wsdd for Windows computers.	Niiden löytäminen vaatii gvfs-dnssd:n ja käynnissä olevan Avahin, tai Windows-koneille gvfs-wsdd:n.
+Unlock	Avaa lukitus
+Waiting for the password…	Odotetaan salasanaa…
+End search	Lopeta haku
+Go to a folder, or search everything	Siirry kansioon tai hae kaikkialta
+Items	Kohteet
+Kind	Laji
+Dimensions	Mitat
+Created	Luotu
+Nothing to preview	Ei esikatseltavaa
+This folder	Tämä kansio
+No PDF preview here: it needs qt6-webengine	Ei PDF-esikatselua: se vaatii qt6-webenginen
+Unmute	Poista mykistys
+Type the address of a server	Kirjoita palvelimen osoite
+Open a shared folder on another computer, a NAS or a server.	Avaa jaettu kansio toisella koneella, NASilla tai palvelimella.
+That didn't work. Check the name and password, and try again.	Se ei onnistunut. Tarkista nimi ja salasana ja yritä uudelleen.
+Server address	Palvelimen osoite
+Windows shares and most NAS drives (smb://) need the gvfs-smb package.	Windows-jaot ja useimmat NAS-laitteet (smb://) vaativat gvfs-smb-paketin.
+Registered user	Rekisteröity käyttäjä
+Anonymous	Anonyymi
+Domain	Toimialue
+Hide the password	Piilota salasana
+Remember the password	Muista salasana
+Bookmarks	Kirjanmerkit
+Ctrl+D keeps the folder you're in here	Ctrl+D tallentaa nykyisen kansion tähän
+Connect to server	Yhdistä palvelimeen
+%1 item	%1 kohde
+%1 item matches “%2”	%1 kohde vastaa hakua ”%2”
+%1 items match “%2”	%1 kohdetta vastaa hakua ”%2”
+%1 of %2 selected	%1/%2 valittu
+%1 result	%1 tulos
+%1 results	%1 tulosta
+(stopped at %1)	(pysähtyi kohtaan %1)
+so far…	tähän mennessä…
+As administrator	Ylläpitäjänä
+%1 free	%1 vapaana
+%1 of %2	%1/%2
+Copying “%1” to %2	Kopioidaan ”%1” kohteeseen %2
+Moving “%1” to %2	Siirretään ”%1” kohteeseen %2
+Copying %1 items to %2	Kopioidaan %1 kohdetta kohteeseen %2
+Moving %1 items to %2	Siirretään %1 kohdetta kohteeseen %2
+Copied “%1” to %2	Kopioitiin ”%1” kohteeseen %2
+Moved “%1” to %2	Siirrettiin ”%1” kohteeseen %2
+Copied %1 items to %2	Kopioitiin %1 kohdetta kohteeseen %2
+Moved %1 items to %2	Siirrettiin %1 kohdetta kohteeseen %2
+Copying stopped	Kopiointi keskeytetty
+Moving stopped	Siirto keskeytetty
+%1 items could not be copied	%1 kohdetta ei voitu kopioida
+%1 items could not be moved	%1 kohdetta ei voitu siirtää
+Put back “%1”	Palautettiin paikalleen ”%1”
+Put back %1 items	Palautettiin paikalleen %1 kohdetta
+Restored “%1”	Palautettiin ”%1”
+Restored %1 items	Palautettiin %1 kohdetta
+Today %1	Tänään %1
+Yesterday %1	Eilen %1
+Replace “%1”?	Korvataanko ”%1”?
+There is already a file with this name in %1. Saving puts the new one in its place.	Kohteessa %1 on jo samanniminen tiedosto. Tallennus korvaa sen uudella.
+All %1	Kaikki %1
+All %1 files	Kaikki %1-tiedostot
+Can't find “%1”	”%1” ei löydy
+Moved “%1” to Trash	Siirrettiin ”%1” roskakoriin
+Moved %1 items to Trash	Siirrettiin %1 kohdetta roskakoriin
+“%1” can't go to the trash here. Deleting can't be undone.	”%1” ei voi mennä täällä roskakoriin. Poistoa ei voi kumota.
+%1 items can't go to the trash here. Deleting can't be undone.	%1 kohdetta ei voi mennä täällä roskakoriin. Poistoa ei voi kumota.
+Deleted 1 item	Poistettiin 1 kohde
+Deleted %1 items	Poistettiin %1 kohdetta
+Delete “%1” for good?	Poistetaanko ”%1” lopullisesti?
+Delete %1 items for good?	Poistetaanko %1 kohdetta lopullisesti?
+Everything in it (%1 item) is deleted for good.	Kaikki siinä (%1 kohde) poistetaan lopullisesti.
+Everything in it (%1 items) is deleted for good.	Kaikki siinä (%1 kohdetta) poistetaan lopullisesti.
+1 item ready to move	1 kohde valmis siirrettäväksi
+%1 items ready to move	%1 kohdetta valmiina siirrettäväksi
+1 item copied	1 kohde kopioitu
+%1 items copied	%1 kohdetta kopioitu
+%1 paths copied	%1 polkua kopioitu
+Disconnected from “%1”	Yhteys kohteeseen ”%1” katkaistu
+“%1” can be removed	”%1” voidaan irrottaa
+Not connected to %1	Ei yhteyttä kohteeseen %1
+Every folder now sorts like “%1”	Kaikki kansiot lajitellaan nyt kuin ”%1”
+Added “%1” to bookmarks	Lisättiin ”%1” kirjanmerkkeihin
+Removed “%1” from bookmarks	Poistettiin ”%1” kirjanmerkeistä
+“%1” is in the sidebar already	”%1” on jo sivupalkissa
+“%1” is your wallpaper	”%1” on nyt taustakuvasi
+Sort %1	Lajittele %1
+“%1” goes in the open folder	”%1” menee avoinna olevaan kansioon
+%1 files go in the open folder	%1 tiedostoa menee avoinna olevaan kansioon
+“%1” everywhere	”%1” kaikkialla
+This folder belongs to %1	Kansion omistaa %1
+Nothing matches “%1”	Mikään ei vastaa hakua ”%1”
+Nothing here matches “%1”	Mikään täällä ei vastaa hakua ”%1”
+Searched every folder below %1.	Haettiin kaikista kansioista kohteen %1 alta.
+Connecting to %1…	Yhdistetään kohteeseen %1…
+Connecting to %1	Yhdistetään kohteeseen %1
+Sign in to %1	Kirjaudu kohteeseen %1
+A question from %1	Kysymys: %1
+Like %1	Kuten %1
+Keep both	Säilytä molemmat
+Skip	Ohita
+Apply to every other conflict in this transfer	Käytä kaikkiin tämän siirron ristiriitoihin
+There is already a file with this name in %1. Replacing puts the new one in its place, and the file there now is lost.	Kohteessa %1 on jo samanniminen tiedosto. Korvaus laittaa uuden sen tilalle, ja nykyinen menetetään.
+There is already a folder with this name in %1. Replacing it deletes the folder and everything in it.	Kohteessa %1 on jo samanniminen kansio. Korvaus poistaa kansion ja kaiken siinä.
+There is already a file with this name in %1. Replacing it deletes that file.	Kohteessa %1 on jo samanniminen tiedosto. Korvaus poistaa sen.
