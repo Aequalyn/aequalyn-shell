@@ -223,8 +223,8 @@ OSDs, notifications, etc.).*
   - Lines and border opacity `linesOpacity` 0–100 % step 5, default `100`.
   - Ornament opacity `ornamentOpacity` 0–100 % step 5, default `100`.
 - **Every part**: `StyleEditor` for the full Style system (ends, surface, lines, ornaments, fill, border & shadow, plus the extra parameters — see Appendix A). The same editor is used for the bar and docks.
-- **Live looks**: **Let looks move** (`liveStyles`, default on) is the main switch of everything chosen under **Live** in **Every part**, for the bar, docks, panels, Aequalyn FM and the gaming console; off, all of it is still and the choices are kept. **Live looks on battery** (`liveBattery`): `same` The same, `slow` Fewer pictures (default; 12 a second instead of 30), `still` Still. Nothing moves until you choose a movement, and all of it rests while an app fills the screen.
-- **Live window border** (Windows → Window look): the border of the window you use moves, **Flowing colours** or **Running light** (`windowBorder`: none, flow, run; default none), at a **Speed** (`windowBorderSpeed`: slow, normal, fast), in the theme's border colours. It follows **Let looks move** and the battery choice; on Hyprland it rests on battery unless live looks stay the same there, because Hyprland turns it at the screen's own pace. On niri and labwc it starts at the next login after it is chosen for the first time.
+- **Live looks**: **Let looks move** (`liveStyles`, default on) is the main switch of everything chosen under **Live** in **Every part**, for the bar, docks, panels, Showcase, the media plate, Aequalyn FM and the gaming console; off, all of it is still and the choices are kept. **Live looks on battery** (`liveBattery`): `same` The same, `slow` Fewer pictures (default; 12 a second instead of 30), `still` Still. Nothing moves until you choose a movement, and all of it rests while an app fills the screen.
+- **Live window border** (Windows → Window look): the border of the window you use moves, **Flowing colours** or **Running light** (`windowBorder`: none, flow, run; default none), at a **Speed** (`windowBorderSpeed`: slow, normal, fast), in the theme's border colours. It starts as soon as it is chosen and no menu is open, and follows **Let looks move** and the battery choice; with **Fewer pictures** Hyprland turns it at half the speed on battery, because it draws at the screen's own pace. On niri and labwc it starts at the next login after it is chosen for the first time.
 - When the selected family has its own override: row **It has a look of its own** ("Back to the look all panels share.") and action **Use the shared look** (clears each per-family key).
 - Colours come from the theme (`Colors.fromTheme`).
 
@@ -844,7 +844,7 @@ wait. `qs ipc call dock showOn <n> <screen|all>` and `hideOn <n> <screen|all>` d
 
 *Page: Media (plugin `media`) — "What is playing, on the bar: a live visualizer, the title,
 the cover and the buttons." Tabs: **Looks**, then the plugin schema tabs **Player**,
-**Visual**, **Colors**, **Text**, **Cover**, **Shape**, **Surface**, **Edge**, **Effects**,
+**Visual**, **Colors**, **Text**, **Cover**, **Shape**, **Surface**, **Edge**, **Live**, **Effects**,
 **Behavior**. The plugin's own Window tab and the cover's "In this panel" group are hidden
 because Aequalyn uses the bar panel/CC. Changes go through the Media service and save at
 once.*
@@ -863,6 +863,10 @@ to how it came. Your saved looks stay."
 | Players: **Pause the old player** | `pauseOthers` | bool | `false` | When another player starts, pause the one playing before |
 | At login: **Follow at login** | `startPlayer` | `last` The last one picked / `auto` Auto | `last` | Keep last picked player or start on Auto |
 | At login: **Start playing at login** | `autoPlay` | bool | `false` | Asks followed player to play once shell is up (only for already-open players) |
+
+**Live tab**: how the plate's lines, surface and ornaments move (`liveLines`, `liveSurface`,
+`liveOrnaments`, `liveSpeed`, `liveStrength`, as in Appendix A), as pictures that move. The
+plate has to be on. All still by default.
 
 **Visual tab**
 
@@ -1181,6 +1185,12 @@ All Lines rows shown when `followStyle = own` and frame ≠ none (with sub-condi
 **Ornaments tab**
 
 - `ornaments`: `none` (default), `studs`, `rivets`, `pearls`, `crosses`, `stars`, `brackets`, `rosettes`, `diamonds`, `fleurons`, `filigree`, `flourish`, `scrolls`, `chevrons`, `fans`, `deco`, `crown`, `laurels`. Decoration in accent; sit where card shape has corners. Shown when frame ≠ none and followStyle own.
+
+**Live tab**: the digits and words of every widget can move (`liveInk`: `none` Still, `drift`
+Drifting colours, `sheen` Sheen, `twinkle` Twinkle, `breathe` Breathing, `flicker` Old tube;
+default `none`), and so can the lines, surface and ornaments of their cards (`liveLines`,
+`liveSurface`, `liveOrnaments`), at `liveSpeed` and `liveStrength`. A cover never moves. The
+widgets rest behind an app that fills the screen, like all live looks.
 
 **Type tab**
 
