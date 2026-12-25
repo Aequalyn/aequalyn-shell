@@ -1,0 +1,871 @@
+0: higher wins when several are near	0: højere vinder, når flere er i nærheden
+1  2  3  4  5 — Numbers	1  2  3  4  5 — Tal
+1 screen	1 skærm
+11/16/2026 — Month first	11/16/2026 — Måned først
+16/11/2026 — Day first	16/11/2026 — Dag først
+A different scene every few minutes, never the same one twice running.	En ny scene med få minutters mellemrum, aldrig den samme to gange i træk.
+A moving scene with the ae mark or the aequalyn name when the computer has been left alone. Any key or move of the mouse brings the desktop back.	En scene i bevægelse med ae-mærket eller navnet aequalyn, når computeren står alene. En tast eller musebevægelse henter skrivebordet tilbage.
+A name, if you want one	Et navn, hvis du vil
+A new scene every	En ny scene hvert
+A restore point you can start from Limine, or restore from here.	Et gendannelsespunkt, du kan starte fra Limine eller gendanne herfra.
+A scrolling row	En rullende række
+A slider under the volume.	En skyder under lydstyrken.
+A small clock in a corner of every scene.	Et lille ur i et hjørne af hver scene.
+A theme brings its wallpapers	Et tema har sine baggrundsbilleder med
+A theme is a folder in ~/.config/aequalyn/themes: a theme.json with its name and colours, and a backgrounds folder with one or more wallpapers. It shows here and in Super + T as soon as it is there.	Et tema er en mappe i ~/.config/aequalyn/themes: en theme.json med navn og farver og en mappe backgrounds med et eller flere baggrundsbilleder. Det vises her og i Super + T, så snart det ligger der.
+A town, like Bucharest	En by, som Bukarest
+A town, or empty for where your connection says you are. From wttr.in, every half hour.	En by, eller tomt for det sted, din forbindelse angiver. Fra wttr.in, hver halve time.
+Above 100% can distort.	Over 100% kan lyden blive forvrænget.
+Active border.	Aktiv kant.
+Active colour	Aktiv farve
+Active title text.	Aktiv titeltekst.
+Add	Tilføj
+Add a dock	Tilføj en dock
+Add a keybind	Tilføj en genvej
+Add item	Tilføj punkt
+Add separator	Tilføj adskiller
+Add your own theme	Tilføj dit eget tema
+Address, like 192.168.1.20/24	Adresse, som 192.168.1.20/24
+Aequalyn presets	Forvalg fra Aequalyn
+Aequalyn's shell does not override labwc's window layout.	Aequalyns skal ændrer ikke labwcs vindueslayout.
+After	Efter
+All the accent	Alt i accentfarven
+Allow restricted networks	Tillad begrænsede netværk
+Animations	Animationer
+Anonymous identity, e.g. anonymous@example.edu (if your network asks for one)	Anonym identitet, f.eks. anonymous@example.edu (hvis dit netværk kræver en)
+Antialiasing	Kantudjævning
+Any	Alle
+Any installed font works, for the interface and for terminals, and changes apply at once. Fonts that are not monospaced are fitted to the terminal's grid.	Alle installerede skrifttyper virker, i brugerfladen og i terminaler, og ændringer gælder med det samme. Skrifttyper uden fast bredde tilpasses terminalens gitter.
+Applied	Anvendt
+Applies across the shell and supported apps/terminals.	Gælder skallen og understøttede apps/terminaler.
+Apply	Anvend
+Apply changes	Anvend ændringer
+Apply details	Anvend detaljer
+Apply selected	Anvend det valgte
+Apply the keys now	Anvend tasterne nu
+Applying…	Anvender…
+Apps use these colours too	Apps bruger også disse farver
+Arrange	Arrangér
+Arrange outputs and resolution.	Arrangér skærme og opløsning.
+Arrange screens	Arrangér skærme
+As each scene is made (in the theme's colours, in turning colours, or in greys), or all of them one way.	Som hver scene er lavet (i temaets farver, i skiftende farver eller i grå toner), eller alle på én måde.
+As made	Som lavet
+Automatic	Automatisk
+Automatic (DHCP)	Automatisk (DHCP)
+Automatic, or 576 to 9000	Automatisk, eller 576 til 9000
+Automatic, or like 1.1.1.1, 9.9.9.9	Automatisk, eller som 1.1.1.1, 9.9.9.9
+Background blur	Baggrundssløring
+Band, MAC address, IPv6 and MTU	Bånd, MAC-adresse, IPv6 og MTU
+Behind panels	Bag paneler
+Best quality for music and videos. For calls also turns on the headset's microphone, at lower quality.	Bedste kvalitet til musik og video. Til opkald tændes også headsettets mikrofon, i lavere kvalitet.
+Best-effort system text rendering settings.	Indstillinger for systemets tekstvisning, så vidt muligt.
+Black shade and a plain blur, whatever the theme.	Sort skygge og enkel sløring, uanset tema.
+Blur behind see-through windows	Slør bag gennemsigtige vinduer
+Blur strength	Sløringens styrke
+Blur windows	Slør vinduer
+Border	Kant
+Border width	Kantbredde
+Borders	Kanter
+Bottom	Nederst
+Brightness	Lysstyrke
+Brightness, scale, and where each screen sits.	Lysstyrke, skalering og hvor hver skærm står.
+Bring a setup back	Hent en opsætning tilbage
+Browse themes	Gennemse temaer
+Browse wallpapers	Gennemse baggrundsbilleder
+Browsers use these colours too	Browsere bruger også disse farver
+Button height	Knaphøjde
+Button hover background.	Knappens baggrund under markøren.
+Button hover corner radius	Knappens hjørneradius under markøren
+Button icons (active).	Knapikoner (aktive).
+Button icons (inactive).	Knapikoner (inaktive).
+Button spacing	Afstand mellem knapper
+Button width	Knapbredde
+Buttons	Knapper
+CA certificate file (optional)	CA-certifikatfil (valgfrit)
+Cancel	Annuller
+Changes are written to ~/.config/niri/aequalyn/look.kdl and applied by niri at once.	Ændringer skrives til ~/.config/niri/aequalyn/look.kdl og anvendes af niri med det samme.
+Check again	Tjek igen
+Check now	Tjek nu
+Choose a file	Vælg en fil
+Choose a player, or let Media follow whichever one is active.	Vælg en afspiller, eller lad Medier følge den, der er aktiv.
+Clear	Ryd
+Clear history	Ryd historikken
+Click a theme to preview it live for 10 seconds. Hit Apply to make it the login screen.	Klik på et tema for at se det live i 10 sekunder. Tryk på Anvend for at gøre det til loginskærm.
+Click any part of your desktop below, or just start typing.	Klik på en del af dit skrivebord nedenfor, eller begynd bare at skrive.
+Clock clicks	Klik på uret
+Clock on the bar	Ur i bjælken
+Close	Luk
+Close button icon (active).	Lukkeknappens ikon (aktiv).
+Colors	Farver
+Colour	Farve
+Colours	Farver
+Colours and wallpapers that belong together, or colours made from your wallpaper. Super + T picks one from anywhere.	Farver og baggrundsbilleder, der hører sammen, eller farver lavet ud fra dit baggrundsbillede. Super + T vælger et hvor som helst.
+Colours come from	Farverne kommer fra
+Colours follow the wallpaper	Farverne følger baggrundsbilledet
+Colours from the wallpaper	Farver fra baggrundsbilledet
+Column width	Kolonnebredde
+Command	Kommando
+Configure in rc.xml	Indstil i rc.xml
+Connect	Forbind
+Connect automatically	Forbind automatisk
+Connected	Forbundet
+Corner radius	Hjørneradius
+Corner to corner	Fra hjørne til hjørne
+Could not read it.	Kunne ikke læses.
+Current wallpaper	Nuværende baggrundsbillede
+Darkness	Mørke
+Date format	Datoformat
+Delete now	Slet nu
+Delete…	Slet…
+Description	Beskrivelse
+Design your own cursor, and give the pointer trails and halos that follow it.	Tegn din egen markør, og giv den spor og glorier, der følger den.
+Disconnect	Afbryd
+Drag elements from the palette onto the wallpaper preview. Drag placed elements to reposition. Save when ready.	Træk elementer fra paletten til forhåndsvisningen. Træk placerede elementer for at flytte dem. Gem, når du er færdig.
+Draw window shadows	Tegn vinduesskygger
+Drop shadows	Slagskygger
+Each has its own type, shape, place and size: the tabs set the one shown above.	Hver har sin egen type, form, plads og størrelse: fanerne indstiller den, der vises ovenfor.
+Each side may use	Hver side må bruge
+Each theme's look	Hvert temas look
+Edit	Redigér
+Edit this shortcut	Redigér denne genvej
+Edit ~/.config/labwc/rc.xml, then run labwc --reconfigure to apply.	Redigér ~/.config/labwc/rc.xml, og kør så labwc --reconfigure for at anvende den.
+Effects off	Effekter fra
+Effects on	Effekter til
+English (UK)	Engelsk (Storbritannien)
+English (US)	Engelsk (USA)
+Enter a new password to change it	Skriv en ny adgangskode for at ændre den
+Every	Hvert
+Every Media setting back to how it came. Your saved looks stay.	Alle Medier-indstillinger som fra start. Dine gemte looks bliver.
+Every Plume setting back to how it came. Your saved looks stay.	Alle Plume-indstillinger som fra start. Dine gemte looks bliver.
+Every account on this machine	Alle konti på denne maskine
+Every clipboard setting back to how it came. Your saved clips stay.	Alle indstillinger for udklipsholderen som fra start. Dine gemte klip bliver.
+Every colour in turn	Alle farver på skift
+Every key Hyprland uses, changed by pressing your own. Super + Alt + K.	Alle taster, Hyprland bruger, ændret ved at trykke dine egne. Super + Alt + K.
+Every key back to how Aequalyn ships it, and the keys you made here gone.	Alle taster, som Aequalyn leverer dem, og dem, du har lavet her, forsvinder.
+Every key back to how Aequalyn ships it, and your descriptions and commands gone.	Alle taster, som Aequalyn leverer dem, og dine beskrivelser og kommandoer forsvinder.
+Every new wallpaper repaints the desktop, apps and terminals.	Hvert nyt baggrundsbillede maler skrivebord, apps og terminaler om.
+Every other window	Alle andre vinduer
+Every switcher setting back to how it came. The layout you picked stays.	Alle indstillinger for skifteren som fra start. Det layout, du valgte, bliver.
+Every wallpaper repaints the desktop. Set on the Theme page.	Hvert baggrundsbillede maler skrivebordet om. Indstilles på siden Tema.
+Everything matches	Alt passer sammen
+Everything you copied, text and images: what is kept, how it pastes, and how the picker looks.	Alt, du har kopieret, tekst og billeder: hvad der gemmes, hvordan det indsættes, og hvordan vælgeren ser ud.
+External on the left, internal on the right.	Ekstern til venstre, intern til højre.
+Files, settings windows and other GTK apps match your desktop. Off leaves them as they come.	Filer, indstillingsvinduer og andre GTK-apps matcher dit skrivebord. Fra lader dem være, som de er.
+Find a shortcut	Find en genvej
+Find out	Find ud af det
+Find the pointer	Find markøren
+Fixed	Fast
+Focus ring	Fokusring
+Focused window	Vindue i fokus
+Follow a player	Følg en afspiller
+Font	Skrifttype
+Font size	Skriftstørrelse
+Fonts and text size used across the shell, terminals, and apps.	Skrifttyper og tekststørrelse i skallen, terminaler og apps.
+Forget	Glem
+Forget the looks	Glem looksene
+French	Fransk
+From	Fra
+From a file you saved before.	Fra en fil, du har gemt før.
+From the theme	Fra temaet
+Full	Fuld
+Gaps	Mellemrum
+Gaps, corners, borders, opacity, blur and shadows as niri draws them.	Mellemrum, hjørner, kanter, opacitet, sløring og skygger, som niri tegner dem.
+Gateway, like 192.168.1.1	Gateway, som 192.168.1.1
+Generated files	Genererede filer
+German	Tysk
+Go to sleep when I'm away	Gå i dvale, når jeg er væk
+Good afternoon	God eftermiddag
+Good evening	God aften
+Good morning	Godmorgen
+Gradient	Forløb
+Greys	Gråtoner
+Headphones sound	Hovedtelefonernes lyd
+Height	Højde
+Hidden network	Skjult netværk
+Hours	Timer
+How it looks when locked	Sådan ser det ud, når det er låst
+How loud, and what it plays through.	Hvor højt, og hvad det afspilles gennem.
+How much each panel darkens the desktop behind it. The middle is each panel's own shade.	Hvor meget hvert panel mørkner skrivebordet bag sig. Midten er panelets egen tone.
+How much of the bar each part may use before its widgets scroll (with the mouse wheel). A third each keeps them equal on any screen.	Hvor meget af bjælken hver del må bruge, før dens widgets ruller (med musehjulet). En tredjedel hver holder dem lige store på enhver skærm.
+How much of the screen a window takes. Applied to every open window and to new ones.	Hvor meget af skærmen et vindue fylder. Gælder alle åbne vinduer og nye.
+How often	Hvor ofte
+How solid it is	Hvor dækkende den er
+How the time shows on the bar.	Hvordan tiden vises i bjælken.
+How windows share the screen. Each workspace keeps its own choice.	Hvordan vinduer deler skærmen. Hvert arbejdsområde beholder sit eget valg.
+Hyprland layouts	Hyprland-layouts
+Hyprland's own arrangement	Hyprlands egen opstilling
+I  II  III  IV  V — Roman	I  II  III  IV  V — Romertal
+I've signed in — check again	Jeg har logget ind, tjek igen
+IPC socket	IPC-socket
+In the picker, the bar, dock and windows take the colours of the theme you are on until you pick one or close it.	I vælgeren tager bjælken, docken og vinduerne farverne fra det tema, du står på, til du vælger et eller lukker den.
+In what pattern	I hvilket mønster
+Inactive border.	Inaktiv kant.
+Inactive colour	Inaktiv farve
+Inactive opacity	Opacitet for inaktive
+Inactive title text.	Inaktiv titeltekst.
+Installed SDDM themes	Installerede SDDM-temaer
+Instant uses the blur strength of see-through windows (Windows tab).	Øjeblikkelig bruger sløringens styrke fra gennemsigtige vinduer (fanen Vinduer).
+It hides its name	Det skjuler sit navn
+It waits while something keeps the screen awake, a video for instance.	Den venter, mens noget holder skærmen vågen, for eksempel en video.
+Its own	Egen
+Its own for this network	Egen til dette netværk
+Its own, picked for new ones	Egen, valgt til nye
+Join	Tilslut
+Join a hidden network	Tilslut et skjult netværk
+Join it by itself whenever it is near.	Tilslut af sig selv, når det er i nærheden.
+Joined before	Brugt før
+Keep	Behold
+Keep awake now	Hold vågen nu
+Keep border when undecorated	Behold kanten uden dekoration
+Keep every workspace slot visible, including ones with no windows.	Vis alle arbejdsområder, også dem uden vinduer.
+Keep your setup, or move it to another computer. Snapshots go back in time.	Behold din opsætning, eller flyt den til en anden computer. Øjebliksbilleder går tilbage i tiden.
+Kept with the network on this machine. Addresses, the band and the MAC address count from the next connection: it reconnects at once.	Gemmes med netværket på denne maskine. Adresser, bånd og MAC-adresse gælder fra næste forbindelse: den forbinder igen med det samme.
+Keyboard layout	Tastaturlayout
+Keyboard shortcuts is turned off. Turn it on above to see the keys.	Tastaturgenveje er slået fra. Slå det til ovenfor for at se tasterne.
+Keys	Taster
+Keys for commands of your choosing. Pick the key after you have said what it should do.	Taster til kommandoer efter dit valg. Vælg tasten, når du har sagt, hvad den skal gøre.
+Keys may be written labwc-style (W-A-k) or in words (Super + Alt + K).	Taster kan skrives som i labwc (W-A-k) eller med ord (Super + Alt + K).
+Keys that live elsewhere	Taster, der bor andre steder
+Label	Etiket
+Layout	Layout
+Left	Venstre
+Left click	Venstreklik
+Left click does nothing	Venstreklik gør intet
+Left click opens clock settings	Venstreklik åbner urets indstillinger
+Left click opens the calendar	Venstreklik åbner kalenderen
+Left to right	Fra venstre til højre
+Less free than	Mindre ledig end
+Lighter desktop	Lettere skrivebord
+Lock	Lås
+Lock now to see it	Lås nu for at se det
+Lock screen editor	Editor til låseskærmen
+Lock the screen when I'm away	Lås skærmen, når jeg er væk
+Login screens	Loginskærme
+Logo above	Logo ovenover
+Logo below	Logo nedenunder
+Logo left	Logo til venstre
+Logo right	Logo til højre
+Look again	Kig igen
+Look at something far away for twenty seconds. Quiet while you are away.	Kig på noget langt væk i tyve sekunder. Stille, mens du er væk.
+Look for devices	Søg efter enheder
+Looking for devices…	Søger efter enheder…
+Looking for networks…	Søger efter netværk…
+Looking…	Søger…
+Low	Lav
+Lower lets the wallpaper show through.	Lavere lader baggrundsbilledet skinne igennem.
+Made from your wallpaper by matugen, or taken from a theme.	Lavet fra dit baggrundsbillede af matugen eller taget fra et tema.
+Matches	Matcher
+Media is off: the bar shows the plain Now playing. Turn it on above, and it starts at once.	Medier er slået fra: bjælken viser det enkle Afspilles nu. Slå det til ovenfor, så starter det med det samme.
+Medium	Mellem
+Microphone	Mikrofon
+Microphone level	Mikrofonniveau
+Middle click	Midterklik
+Monospace font	Skrifttype med fast bredde
+Move a widget with the arrows, or hide it with its switch. When a part is full, its widgets scroll.	Flyt en widget med pilene, eller skjul den med dens kontakt. Når en del er fuld, ruller dens widgets.
+Mute	Slå lyden fra
+NIRI_SOCKET is not set	NIRI_SOCKET er ikke sat
+Natural scrolling on the touchpad	Naturlig rulning på touchpad
+Tap to click on the touchpad	Tryk for at klikke på touchpad
+Tap with one finger to click, with two fingers to right-click.	Tryk med én finger for at klikke, med to for at højreklikke.
+Two-finger click on the touchpad	Tofingerklik på touchpad
+Press with two fingers anywhere for a right-click, three for a middle-click.	Tryk ned med to fingre hvor som helst for højreklik, tre for midterklik.
+Nearby	I nærheden
+Nearly empty	Næsten tomt
+Network details	Netværksdetaljer
+Network name	Netværksnavn
+Network sign-in	Netværkslogin
+Networks around you	Netværk omkring dig
+Neutral	Neutral
+Never locks by itself	Låser aldrig af sig selv
+New Aequalyn arrives here as soon as it is published.	Nyt Aequalyn lander her, så snart det er udgivet.
+New each time	Ny hver gang
+New network	Nyt netværk
+Next	Næste
+Next look	Næste look
+No	Nej
+No Bluetooth adapter was found.	Ingen Bluetooth-adapter fundet.
+No Bluetooth here	Ingen Bluetooth her
+No SDDM themes found. Install some into /usr/share/sddm/themes first.	Ingen SDDM-temaer fundet. Installér først nogle i /usr/share/sddm/themes.
+No Wi-Fi adapter was found.	Ingen Wi-Fi-adapter fundet.
+No Wi-Fi here	Ingen Wi-Fi her
+No adapter.	Ingen adapter.
+No description	Ingen beskrivelse
+No media players are available yet. Start a music app or play audio in a browser.	Ingen afspillere endnu. Start en musikapp, eller afspil noget i en browser.
+No microphone was found.	Ingen mikrofon fundet.
+No networks found. Look again in a moment.	Ingen netværk fundet. Kig igen om lidt.
+No themes found. A theme is a folder with a theme.json and a backgrounds folder.	Ingen temaer fundet. Et tema er en mappe med en theme.json og en mappe backgrounds.
+Noise	Støj
+None	Ingen
+Not available on niri	Findes ikke i niri
+Not controlled by the shell	Styres ikke af skallen
+Nothing here yet.	Intet her endnu.
+Nothing locks, dims or sleeps until you turn this off. Super + Shift + C does the same.	Intet låser, dæmper eller går i dvale, før du slår dette fra. Super + Shift + C gør det samme.
+Nothing to play through was found.	Intet at afspille gennem blev fundet.
+Nowhere	Ingen steder
+Off now	Fra nu
+Off: it never locks by itself, not even before sleeping.	Fra: den låser aldrig af sig selv, heller ikke før dvale.
+Off: only yours may use it.	Fra: kun din må bruge det.
+Offset	Forskydning
+On a schedule	Efter tidsplan
+On now	Til nu
+On the primary dock	På hoveddocken
+Once each time. Quiet on a computer without a battery.	Én gang hver gang. Stille på en computer uden batteri.
+One big, the rest stacked	Ét stort, resten stablet
+One look everywhere	Ét look overalt
+One that does not show in the list: its name, and its password when it has one.	Et, der ikke vises på listen: dets navn og dets adgangskode, hvis det har en.
+Only used while this switch is on.	Bruges kun, mens denne kontakt er slået til.
+Opacity	Opacitet
+Open	Åbn
+Open apps that aren't pinned	Åbne apps, der ikke er fastgjort
+Open captive portal logins and join enterprise networks like eduroam.	Åbn netværks loginsider, og tilslut virksomhedsnetværk som eduroam.
+Open folder	Åbn mappe
+Open login page	Åbn loginsiden
+Open picker	Åbn vælgeren
+Open rc.xml	Åbn rc.xml
+Open switcher	Åbn skifteren
+Open the clipboard history	Åbn udklipshistorikken
+Open the folder	Åbn mappen
+Open the labwc config folder	Åbn labwcs konfigurationsmappe
+Open the niri config folder	Åbn niris konfigurationsmappe
+Open the themes folder	Åbn temamappen
+Other windows	Andre vinduer
+Others see this computer while you look for devices.	Andre ser denne computer, mens du søger efter enheder.
+Pair	Par
+Passes	Gennemløb
+Password	Adgangskode
+Per-workspace layout cycling	Skift layout pr. arbejdsområde
+Pick a look for any of them and the others take it.	Vælg et look til et af dem, så tager de andre det.
+Pick a theme above to preview and apply it.	Vælg et tema ovenfor for at se og anvende det.
+Pick on screen	Vælg på skærmen
+Picking one goes back to a theme's colours.	At vælge et går tilbage til et temas farver.
+Play sound through	Afspil lyd gennem
+Plume draws your cursor and the trails and halos around it. Turn it on above, and it starts at once.	Plume tegner din markør og sporene og glorierne omkring den. Slå det til ovenfor, så starter det med det samme.
+Portrait, Landscape, Stage, Bento, Mosaic and the rest.	Portrait, Landscape, Stage, Bento, Mosaic og resten.
+Press “Look for devices” to find something new.	Tryk på »Søg efter enheder« for at finde noget nyt.
+Preview	Forhåndsvis
+Preview selected (10s)	Forhåndsvis det valgte (10 s)
+Previewing…	Forhåndsviser…
+Previous	Forrige
+Put your device in pairing mode. Once paired, it is remembered.	Sæt din enhed i parringstilstand. Når den er parret, huskes den.
+Quick actions	Hurtige handlinger
+Random	Tilfældig
+Reading ~/.config/labwc/rc.xml…	Læser ~/.config/labwc/rc.xml…
+Reading ~/.config/niri/aequalyn/keys.kdl and user-keys.kdl…	Læser ~/.config/niri/aequalyn/keys.kdl og user-keys.kdl…
+Reading…	Læser…
+Really clear?	Vil du virkelig rydde?
+Really reset?	Vil du virkelig nulstille?
+Refresh	Opdatér
+Refresh list	Opdatér listen
+Reload	Genindlæs
+Reload labwc after editing rc.xml by hand.	Genindlæs labwc, når du har redigeret rc.xml i hånden.
+Reload labwc's configuration after editing rc.xml.	Genindlæs labwcs konfiguration, når du har redigeret rc.xml.
+Reload niri after editing user-keys.kdl.	Genindlæs niri, når du har redigeret user-keys.kdl.
+Remembered	Husket
+Remove	Fjern
+Reset	Nulstil
+Reset Media	Nulstil Medier
+Reset Plume	Nulstil Plume
+Reset layout	Nulstil layoutet
+Reset settings	Nulstil indstillingerne
+Reset the switcher	Nulstil skifteren
+Reset to default	Nulstil til standard
+Restore now	Gendan nu
+Restore points of the whole system, kept after each change. The ones in the Limine menu can be started from the boot menu.	Gendannelsespunkter for hele systemet, gemt efter hver ændring. Dem i Limine-menuen kan startes fra opstartsmenuen.
+Restore…	Gendan…
+Reveal password	Vis adgangskoden
+Right	Højre
+Right click	Højreklik
+Right click does nothing	Højreklik gør intet
+Right click opens clock settings	Højreklik åbner urets indstillinger
+Right click opens the calendar	Højreklik åbner kalenderen
+Right now	Lige nu
+Right-click desktop menu items: reorder, edit, add, remove.	Punkterne i skrivebordets højrekliksmenu: ordn, redigér, tilføj, fjern.
+Romanian	Rumænsk
+Rounded corners	Afrundede hjørner
+Run speed test	Kør hastighedstest
+Running from a snapshot	Kører fra et øjebliksbillede
+SDDM autologin	Automatisk SDDM-login
+Same font for UI and mono	Samme skrifttype til brugerflade og terminal
+Saturation	Mætning
+Save	Gem
+Save as custom lock style	Gem som egen låsestil
+Save my setup	Gem min opsætning
+Saved on this machine	Gemt på denne maskine
+Saves the battery. Off: only the screen turns off.	Sparer på batteriet. Fra: kun skærmen slukkes.
+Say when it is full	Sig til, når det er fuldt
+Scene	Scene
+Screenshot, recording, and the colour picker, clipboard, calculator and keyboard shortcuts while their plugins are on.	Skærmbillede, optagelse og farvevælgeren, udklipsholderen, lommeregneren og genvejene, mens deres plugins er slået til.
+Scroll on it to change the volume, click it to mute.	Rul på den for at ændre lydstyrken, klik for at slå lyden fra.
+Scrolling columns	Rullende kolonner
+Search fonts for terminals and code...	Søg skrifttyper til terminaler og kode...
+Search fonts...	Søg skrifttyper...
+Search settings…	Søg i indstillinger…
+Server domain, e.g. example.edu (checks you reach the real network)	Serverdomæne, f.eks. example.edu (tjekker, at du når det rigtige netværk)
+Set	Sæt
+Around every window, as soon as you let go.	Om hvert vindue, så snart du slipper.
+Settings are written to ~/.config/niri/aequalyn/look.kdl and reloaded as soon as they change.	Indstillinger skrives til ~/.config/niri/aequalyn/look.kdl og genindlæses, så snart de ændres.
+Settings for this network	Indstillinger for dette netværk
+Settings, theme, bar, docks, layouts, pinned apps and the list of installed apps, in one file in your home folder.	Indstillinger, tema, bjælke, docks, layouts, fastgjorte apps og listen over installerede apps i én fil i din hjemmemappe.
+Several colours flowing across the logo instead of one. Theme uses the theme's colours and changes with it.	Flere farver, der flyder hen over logoet i stedet for én. Tema bruger temaets farver og skifter med det.
+Shadows	Skygger
+Shape	Form
+Shape, surface, lines, ornaments and shadow, the same on all of them.	Form, overflade, linjer, ornamenter og skygge, ens på dem alle.
+Shell-side layout cycling	Skift layout via skallen
+Shortcut	Genvej
+Show	Vis
+Show Fastfetch in a terminal	Vis Fastfetch i en terminal
+Show between one and ten workspaces on each screen.	Vis mellem ét og ti arbejdsområder på hver skærm.
+Show borders	Vis kanter
+Show each theme on the whole desktop while choosing	Vis hvert tema på hele skrivebordet, mens du vælger
+Show empty workspaces	Vis tomme arbejdsområder
+Show seconds	Vis sekunder
+Show the date on the bar	Vis datoen i bjælken
+Show the name beside the icon	Vis navnet ved siden af ikonet
+Show the screensaver	Vis pauseskærmen
+Show the time	Vis klokkeslættet
+Show window title	Vis vinduestitlen
+Showcase is off. Turn it on above, and your desktop widgets come back.	Showcase er slået fra. Slå det til ovenfor, så kommer dine skrivebordswidgets tilbage.
+Sign in	Log ind
+Sleep	Dvale
+Slight	Let
+Smooth font edges.	Bløde skriftkanter.
+Softness	Blødhed
+Solid color	Ensfarvet
+Some binds in keybinds.lua are not listed: a shape this page does not know yet.	Nogle genveje i keybinds.lua vises ikke: en form, som denne side ikke kender endnu.
+Space and borders	Mellemrum og kanter
+Space and corners	Mellemrum og hjørner
+Space at the screen's edges	Mellemrum ved skærmens kanter
+Space between windows	Mellemrum mellem vinduer
+Space, corners and effects around every window, and what shows behind panels like this one.	Mellemrum, hjørner og effekter om hvert vindue, og hvad der ses bag paneler som dette.
+Split in half, again and again	Delt i to, igen og igen
+Spread	Spredning
+Start over	Start forfra
+Stop looking	Stop med at søge
+Stop test	Stop testen
+Super + Alt + K opens the shortcut editor.	Super + Alt + K åbner editoren til genveje.
+Super + L does not change layouts on niri.	Super + L skifter ikke layout i niri.
+Super + L steps through the layouts marked with a dot, Super + Shift + L goes back. Super + Ctrl + L, then a number, picks one.	Super + L går gennem de layouts, der har en prik, Super + Shift + L går tilbage. Super + Ctrl + L og så et tal vælger et.
+Super + W opens the wallpaper picker over your desktop, from anywhere.	Super + W åbner baggrundsvælgeren over dit skrivebord, hvor som helst.
+Surprise me	Overrask mig
+System snapshots	Øjebliksbilleder af systemet
+TLS (certificate)	TLS (certifikat)
+Take	Tag
+Take a snapshot	Tag et øjebliksbillede
+Take every key back	Hent alle taster tilbage
+Text rendering	Tekstvisning
+Text size	Tekststørrelse
+The Aequalyn login screens take the colours of the theme you pick, and change with it. One login screen serves everyone on this computer.	Aequalyns loginskærme tager farverne fra det tema, du vælger, og skifter med det. Én loginskærm gælder for alle på denne computer.
+The KDL files	KDL-filerne
+The Themes and Layouts buttons	Knapperne Temaer og Layouts
+The Themes and Layouts buttons choose theirs below, with their other clicks.	Knapperne Temaer og Layouts vælger deres nedenfor, sammen med deres andre klik.
+The bar	Bjælken
+The bar, docks, Showcase and cursor match. Turning it off brings back the look each had. Super + Ctrl + M.	Bjælken, docks, Showcase og markøren matcher. Slår du det fra, får hver sit eget look tilbage. Super + Ctrl + M.
+The bar, menus and see-through windows soften what is behind them.	Bjælken, menuer og gennemsigtige vinduer blødgør det, der er bag dem.
+The card's own	Kortets eget
+The clipboard history is off. Turn it on above, and copied text and images start collecting at once.	Udklipshistorikken er slået fra. Slå den til ovenfor, så samles kopieret tekst og billeder med det samme.
+The command it runs (nautilus, kitty --class ...)	Kommandoen, der køres (nautilus, kitty --class ...)
+The config file	Konfigurationsfilen
+The cursor	Markøren
+The dock	Docken
+The key that opens the clipboard history.	Tasten, der åbner udklipshistorikken.
+The keyboard layout and the touchpad. The keys themselves are on their own page.	Tastaturlayoutet og touchpad. Selve tasterne har deres egen side.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into Hyprland, no greeter) or preview one for a few seconds.	Loginskærmen fra SDDM: vælg et tema, slå automatisk login til (starter direkte i Hyprland, uden login) eller forhåndsvis et i nogle sekunder.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into labwc, no greeter) or preview one for a few seconds.	Loginskærmen fra SDDM: vælg et tema, slå automatisk login til (starter direkte i labwc, uden login) eller forhåndsvis et i nogle sekunder.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into niri, no greeter) or preview one for a few seconds.	Loginskærmen fra SDDM: vælg et tema, slå automatisk login til (starter direkte i niri, uden login) eller forhåndsvis et i nogle sekunder.
+The logo shown beside your system details when Fastfetch runs in a terminal.	Logoet ved siden af dine systemoplysninger, når Fastfetch kører i en terminal.
+The mark in three sizes, as dots (the finest), pixels or solid blocks, and as it always was. Click one to use it.	Mærket i tre størrelser, som prikker (finest), pixels eller hele blokke, og som det altid har været. Klik på et for at bruge det.
+The middle may use	Midten må bruge
+The only arrangement on this compositor.	Den eneste opstilling i denne compositor.
+The others always take their look from it.	De andre tager altid deres look derfra.
+The page moves the way your fingers do, like on a phone.	Siden bevæger sig som dine fingre, ligesom på en telefon.
+The picture behind everything. Your colours are made from it.	Billedet bag det hele. Dine farver laves ud fra det.
+The quick panel	Hurtigpanelet
+The same with every theme	Det samme med alle temaer
+The strip along the top of the screen: how it looks and what it shows.	Striben øverst på skærmen: hvordan den ser ud, og hvad den viser.
+The theme	Temaet
+The theme's	Temaets
+The wallpaper	Baggrundsbilledet
+The weather widget shows it on the bar: add it on the Bar page.	Vejrwidgeten viser det i bjælken: tilføj den på siden Bjælke.
+The widgets' colours	Widgets' farver
+The window switcher shows every window when you press Alt + Tab. Turn it on above, and it starts at once.	Vinduesskifteren viser alle vinduer, når du trykker Alt + Tab. Slå den til ovenfor, så starter den med det samme.
+The window you're using	Vinduet, du bruger
+The workspace keys	Tasterne til arbejdsområder
+Their own	Deres egne
+Their own: each widget in its usual colour. The theme's: they take the theme's colours in turn, along the bar from left to right.	Deres egne: hver widget i sin sædvanlige farve. Temaets: de tager temaets farver på skift, langs bjælken fra venstre til højre.
+Their quick panels	Deres hurtigpaneler
+Theme page	Siden Tema
+Theme picker (Super + T)	Temavælger (Super + T)
+Theme wallpaper	Temaets baggrundsbillede
+These are not changed here: each belongs to what uses it. A key one of them has is refused above, with its name.	Disse ændres ikke her: hver hører til det, der bruger den. En optaget tast afvises ovenfor med navnet.
+These modes need window geometry or a focus grab that niri does not expose.	Disse tilstande kræver vinduesgeometri eller et fokusgreb, som niri ikke tilbyder.
+These still apply to niri's columns.	Disse gælder også for niris kolonner.
+They take the look of	De tager looket fra
+This network asks you to sign in a browser before it gives you internet access.	Dette netværk beder dig logge ind i en browser, før du får adgang til internettet.
+This session boots a copy of the system. Restore it to keep what you do here, then reboot.	Denne session kører fra en kopi af systemet. Gendan den for at beholde det, du laver her, og genstart så.
+Tiling and floating	Fliselagt og flydende
+Titlebar accent-gradient target (active).	Titellinjens accentforløb (aktiv).
+Titlebar base (active).	Titellinjens grundfarve (aktiv).
+Titlebar base (inactive).	Titellinjens grundfarve (inaktiv).
+Titlebar buttons, shape, padding, border and colours for labwc.	Titellinjens knapper, form, indre afstand, kant og farver til labwc.
+Titlebar padding height	Titellinjens indre afstand, højde
+Titlebar padding width	Titellinjens indre afstand, bredde
+Top	Øverst
+Top to bottom	Oppefra og ned
+Try it	Prøv
+Tue Nov 16 — Short	tirs. 16. nov. — Kort
+Tuesday, 16 November — Long	tirsdag 16. november — Lang
+Turn it off to save battery, or on a plane.	Slå det fra for at spare på batteriet eller på et fly.
+Turn it on above to change its settings.	Slå det til ovenfor for at ændre indstillingerne.
+Turn on “Allow restricted networks” above to join enterprise networks.	Slå »Tillad begrænsede netværk« til ovenfor for at tilslutte virksomhedsnetværk.
+Turn the screen off	Sluk skærmen
+Turn the screen off when I'm away	Sluk skærmen, når jeg er væk
+Turning colours	Skiftende farver
+Until	Indtil
+Update anyway	Opdatér alligevel
+Update now	Opdatér nu
+Urgent colour	Farve for hastende
+Use colour	Brug farve
+Use my theme's colours	Brug mit temas farver
+Use same font everywhere	Brug samme skrifttype overalt
+Use the current theme's colours	Brug det nuværende temas farver
+Use these colours	Brug disse farver
+Used by terminals, code, keys, and technical text.	Bruges i terminaler, kode, taster og teknisk tekst.
+Used on workspaces where no layout is picked.	Bruges på arbejdsområder uden valgt layout.
+Username, e.g. user@example.edu	Brugernavn, f.eks. user@example.edu
+Version	Version
+Vertical BGR	Lodret BGR
+Vertical RGB	Lodret RGB
+Volume	Lydstyrke
+Volume on the bar	Lydstyrke i bjælken
+Wallpaper picker (Super + W)	Baggrundsvælger (Super + W)
+Wallpapers	Baggrundsbilleder
+Wallpapers and themes	Baggrundsbilleder og temaer
+Warmth	Varme
+Watches /, /home, /boot and /var: one message, until the disk has room again.	Holder øje med /, /home, /boot og /var: én besked, til disken har plads igen.
+Wayland runner	Wayland-starter
+What Super + T and Super + W open, over your blurred desktop.	Det, som Super + T og Super + W åbner, over dit slørede skrivebord.
+What changed? (optional)	Hvad er ændret? (valgfrit)
+What happens when you step away. Moving the mouse or typing starts the count again.	Hvad der sker, når du går fra. Bevæger du musen eller skriver, starter optællingen forfra.
+What is playing	Hvad der afspilles
+What is playing, on the bar: a live visualizer, the title, the cover and the buttons.	Hvad der afspilles, i bjælken: en live visualisering, titlen, coveret og knapperne.
+What the gear on the bar opens: the tiles you switch most, and the rows under them.	Det, tandhjulet i bjælken åbner: de fliser, du skifter mest, og rækkerne under dem.
+When	Hvornår
+When a part of the bar is full	Når en del af bjælken er fuld
+When on, SDDM is skipped and you boot straight into Hyprland. The login theme is not shown.	Når det er slået til, springes SDDM over, og du starter direkte i Hyprland. Logintemaet vises ikke.
+When on, the selected font is used for both interface and monospace text.	Når det er slået til, bruges skrifttypen både i brugerfladen og til tekst med fast bredde.
+When to say so	Hvornår du får besked
+Where	Hvor
+Where it sits	Hvor den sidder
+Where the logo goes, always right next to the details and centred against them. Automatic puts the wide logos (aequalyn, ae aequalyn) above the details and the others beside them. On the right and below, typing fastfetch in bash or zsh goes through Aequalyn's launcher, which keeps the logo beside or under the details.	Hvor logoet står, altid lige ved oplysningerne og centreret mod dem. Automatisk sætter de brede logoer (aequalyn, ae aequalyn) over oplysningerne og de andre ved siden af. Til højre og nedenunder går fastfetch i bash eller zsh gennem Aequalyns starter, som holder logoet ved siden af eller under oplysningerne.
+Which click opens each widget's quick panel. If it takes the left click, the right click does what the left one did.	Hvilket klik der åbner hver widgets hurtigpanel. Tager det venstreklikket, gør højreklikket det, venstre gjorde.
+Whichever I change last	Det, jeg ændrer sidst
+While charging, so you can unplug it.	Under opladning, så du kan trække stikket ud.
+Widgets behind your windows: clocks, dates, readings, music and notes, with looks and cards.	Widgets bag dine vinduer: ure, datoer, målinger, musik og noter, med looks og kort.
+Window arrangement is managed by the compositor itself.	Vinduernes opstilling styres af compositoren selv.
+Window asking for attention	Vindue, der beder om opmærksomhed
+Window corner radius	Vinduernes hjørneradius
+Window layout (tiling/floating) is controlled by labwc keybinds in rc.xml, not by the shell.	Vindueslayoutet (fliselagt/flydende) styres af labwcs genveje i rc.xml, ikke af skallen.
+Windows glide when they open, close and move.	Vinduer glider, når de åbner, lukker og flyttes.
+Windows open side by side in columns you scroll through.	Vinduer åbner side om side i kolonner, du ruller igennem.
+Windows tile or float according to labwc's built-in rules and keybinds.	Vinduer fliselægges eller flyder efter labwcs indbyggede regler og genveje.
+Working…	Arbejder…
+Workspace slots	Pladser til arbejdsområder
+Workspaces on the bar	Arbejdsområder i bjælken
+Yes	Ja
+Your certificate file, e.g. /home/you/eduroam.pem	Din certifikatfil, f.eks. /home/you/eduroam.pem
+Your own colours, two to nine: #4fc1b0 #6fb7d8 #9b8cff	Dine egne farver, to til ni: #4fc1b0 #6fb7d8 #9b8cff
+Your own keys	Dine egne taster
+Your private key file	Filen med din private nøgle
+Your screen	Din skærm
+Your screens	Dine skærme
+Your settings	Dine indstillinger
+Your theme's wallpapers and your own	Dit temas baggrundsbilleder og dine egne
+Your themes	Dine temaer
+a is the theme's first colour, b its second, c its third. The bar's Palette colours (Colours, above) follow it too.	a er temaets første farve, b den anden, c den tredje. Bjælkens paletfarver (Farver, ovenfor) følger den også.
+inherit theme	arv fra temaet
+labwc config	labwc-konfiguration
+labwc does not expose per-workspace layout cycling to the shell.	labwc lader ikke skallen skifte layout pr. arbejdsområde.
+The borders, corners and shadows of labwc's windows.	Kanter, hjørner og skygger på labwcs vinduer.
+labwc · QuickShell shell variant · generated binds, look and colours.	labwc · QuickShell-variant · genererede genveje, look og farver.
+niri 26.04 · QuickShell shell variant · generated binds, look and colours.	niri 26.04 · QuickShell-variant · genererede genveje, look og farver.
+niri config	niri-konfiguration
+niri uses scrolling columns. Other layout modes are not available.	niri bruger rullende kolonner. Andre layouts findes ikke.
+~/.config/labwc/rc.xml (Aequalyn keybinds generated).	~/.config/labwc/rc.xml (Aequalyns genveje genereret).
+~/.config/labwc/rc.xml (corners, shadows)	~/.config/labwc/rc.xml (hjørner, skygger)
+~/.config/niri/config.kdl includes aequalyn.kdl at the end.	~/.config/niri/config.kdl medtager aequalyn.kdl til sidst.
+— separator —	— adskiller —
+●  ◆  ▲  ■  ★ — Symbols	●  ◆  ▲  ■  ★ — Symboler
+一  二  三  四  五 — Japanese	一  二  三  四  五 — Japansk
+Firewall	Firewall
+Reading the firewall…	Læser firewallen…
+nftables is set up on this computer by hand: Aequalyn leaves it as it is.	nftables er sat op i hånden på denne computer: Aequalyn lader det være, som det er.
+On: connections from outside are blocked, but for what you let in below.	Til: forbindelser udefra blokeres, bortset fra det, du lukker ind nedenfor.
+Off: any program can be reached from the network it is on.	Fra: ethvert program kan nås fra det netværk, det er på.
+The choice could not be saved.	Valget kunne ikke gemmes.
+The firewall is on.	Firewallen er slået til.
+The firewall is off.	Firewallen er slået fra.
+The firewall could not be changed.	Firewallen kunne ikke ændres.
+Incoming connections	Indgående forbindelser
+Outgoing connections are never blocked. Replies to what this computer started always come back.	Udgående forbindelser blokeres aldrig. Svar på det, denne computer startede, kommer altid igennem.
+Block connections from outside	Blokér forbindelser udefra
+Asks for your password. Virtual machines, containers and Waydroid keep working.	Beder om din adgangskode. Virtuelle maskiner, containere og Waydroid bliver ved med at virke.
+Let in, from your own network only	Luk ind, kun fra dit eget netværk
+Only from private addresses (your home or office network), never from the internet. Apps that are not installed are not shown.	Kun fra private adresser (hjemmet eller kontoret), aldrig fra internettet. Apps, der ikke er installeret, vises ikke.
+Printers and screens on your network (mDNS)	Printere og skærme på dit netværk (mDNS)
+Steam Remote Play and local game transfers	Steam Remote Play og lokal spiloverførsel
+Let in from your own network	Luk ind fra dit eget netværk
+Panels	Paneler
+How panels look: all of them at once, or one kind on its own.	Hvordan paneler ser ud: alle på én gang eller én slags for sig.
+Which panels	Hvilke paneler
+All panels share one look; a kind of panel set on its own keeps what you change for it.	Alle paneler deler ét look; en slags, der indstilles for sig, beholder det, du ændrer for den.
+All panels	Alle paneler
+Quick panel	Hurtigpanel
+Bar widget panels	Bjælkewidgets' paneler
+It has a look of its own	Det har sit eget look
+Back to the look all panels share.	Tilbage til det look, alle paneler deler.
+Use the shared look	Brug det fælles look
+Panel corners	Panelhjørner
+Panel border	Panelkant
+Quick panel look	Hurtigpanelets look
+Installer	Installation
+Ends, surface, lines, ornaments, fill, border and shadow, as the bar and the docks have them.	Ender, overflade, linjer, ornamenter, fyld, kant og skygge, som bjælken og docks har dem.
+Surface opacity	Overfladens opacitet
+Lines and border opacity	Linjernes og kantens opacitet
+Ornament opacity	Ornamenternes opacitet
+Dialogs	Dialoger
+The panels join	Panelerne er med
+Every panel wears the leading look; a kind of panel set on its own in Panels keeps what you set for it.	Alle paneler bærer det førende look; en slags, der er indstillet for sig i Paneler, beholder det, du vælger.
+Where notifications pop up. They never cover the bar or a dock.	Hvor notifikationer dukker op. De dækker aldrig bjælken eller en dock.
+Where they pop up	Hvor de dukker op
+On every screen, beside the bar and the docks, never over them.	På hver skærm, ved siden af bjælken og docks, aldrig ovenpå.
+Top left	Øverst til venstre
+Top middle	Øverst i midten
+Top right	Øverst til højre
+Middle left	Midt til venstre
+Middle right	Midt til højre
+Bottom left	Nederst til venstre
+Bottom middle	Nederst i midten
+Bottom right	Nederst til højre
+Sends a notification, to see where it lands.	Sender en notifikation for at se, hvor den lander.
+Send one	Send en
+This is where they pop up.	Her dukker de op.
+Notification position	Notifikationernes placering
+Where notifications pop up	Hvor notifikationer dukker op
+How it looks	Hvordan det ser ud
+In the panel look	I panelernes look
+Drawn by Aequalyn in the look Atelier gives it (Panels: Context menu). Off: labwc's own menu.	Tegnes af Aequalyn i det look, Atelier giver den (Paneler: Kontekstmenu). Fra: labwcs egen menu.
+Right-click menu	Højrekliksmenu
+Desktop right-click menu	Skrivebordets højrekliksmenu
+A right click on the desktop opens this menu, in the look Atelier gives it (Panels: Context menu).	Et højreklik på skrivebordet åbner denne menu i det look, Atelier giver den (Paneler: Kontekstmenu).
+Reload Hyprland	Genindlæs Hyprland
+Your time zone, and how the time shows on the bar.	Din tidszone, og hvordan tiden vises i bjælken.
+Now %1 (%2).	Nu %1 (%2).
+Search a city, or an offset such as UTC+2	Søg en by eller en forskydning som UTC+2
+No time zone by that name. Try a larger city near you.	Ingen tidszone med det navn. Prøv en større by i nærheden.
+Waiting for your approval…	Venter på din godkendelse…
+It could not be changed: %1	Det kunne ikke ændres: %1
+the approval was not given	godkendelsen blev ikke givet
+Setting the time	Indstilling af tiden
+Set the time from the internet	Hent tiden fra internettet
+The clock is right to the second.	Uret passer på sekundet.
+Set it yourself	Indstil det selv
+A time of your own; the internet's is then turned off.	Din egen tid; internettets slås så fra.
+Set the time	Indstil tiden
+24 hours	24 timer
+12 hours	12 timer
+Struts shrink the window area from an edge, like outer gaps. Negative values pull windows outward.	Kantmargener formindsker vinduesområdet fra en kant, som ydre mellemrum. Negative værdier trækker vinduer udad.
+Left strut	Venstre kantmargen
+Right strut	Højre kantmargen
+Top strut	Øvre kantmargen
+Bottom strut	Nedre kantmargen
+Show the insert hint	Vis, hvor vinduet indsættes
+Where a window will land while you move it.	Hvor et vindue lander, mens du flytter det.
+Insert hint colour	Indsættelsesmærkets farve
+Tab indicator	Faneindikator
+Drawn beside columns in tabbed display (Super + W toggles a column).	Tegnes ved siden af kolonner med faner (Super + W skifter en kolonne).
+Show tab indicator	Vis faneindikatoren
+Hide for a single window	Skjul ved et enkelt vindue
+X-ray blur	Røntgensløring
+Blur the wallpaper behind a window, ignoring other windows below it. Off blurs everything below (experimental, and costs more).	Slører baggrundsbilledet bag et vindue og ignorerer andre vinduer under det. Fra slører alt derunder (eksperimentelt og tungere).
+Draw behind windows	Tegn bag vinduer
+The shadow goes behind the window, not only around it, so nothing shows through rounded corners.	Skyggen ligger bag vinduet, ikke kun omkring det, så intet ses gennem de runde hjørner.
+Shadow colour	Skyggefarve
+Inactive shadow colour	Inaktiv skyggefarve
+Empty follows niri's paler shadow	Tomt følger niris blegere skygge
+How windows open, close and move. Springs also follow touchpad swipes.	Hvordan vinduer åbner, lukker og bevæger sig. Fjedrene følger også strøg på touchpad.
+Window opening	Vinduer åbner
+Opening curve	Åbningskurve
+Window closing	Vinduer lukker
+Closing curve	Lukkekurve
+Movement damping	Dæmpning af bevægelsen
+1 settles without bouncing; lower bounces at the end.	1 falder til ro uden at hoppe; lavere hopper til sidst.
+Movement stiffness	Bevægelsens stivhed
+Higher is quicker and firmer; lower is slower and softer.	Højere er hurtigere og fastere; lavere er langsommere og blødere.
+Slowdown	Langsommere fart
+The keyboard layout and options, the touchpad, the mouse and pointer focus. The keys themselves are on their own page.	Tastaturlayout og valgmuligheder, touchpad, musen og markørfokus. Selve tasterne har deres egen side.
+Layout options	Valg for layoutet
+xkb options, for example compose:ralt or ctrl:nocaps.	xkb-valg, for eksempel compose:ralt eller ctrl:nocaps.
+Num Lock at startup	Num Lock ved opstart
+Key repeat	Tastegentagelse
+Delay before repeating	Forsinkelse før gentagelse
+Repeat rate	Gentagelseshastighed
+Disable while typing	Slå fra, mens du skriver
+The touchpad stops answering while the keyboard is in use.	Touchpad holder op med at svare, mens tastaturet bruges.
+Off with an external mouse	Fra med en ekstern mus
+Ignore the touchpad while another mouse or touchpad is plugged in.	Ignorér touchpad, mens en anden mus eller touchpad er tilsluttet.
+Tap and drag	Tryk og træk
+Tap, hold and move to drag a window or select text.	Tryk, hold og bevæg for at trække et vindue eller markere tekst.
+Acceleration profile	Accelerationsprofil
+Adaptive (default)	Adaptiv (standard)
+Adaptive	Adaptiv
+Acceleration speed	Accelerationshastighed
+Scroll method	Rullemetode
+Two fingers (default)	To fingre (standard)
+Two fingers	To fingre
+Natural scrolling on the mouse	Naturlig rulning med musen
+No scrolling	Ingen rulning
+Pointer focus	Markørfokus
+Move the pointer to a focused window	Flyt markøren til vinduet i fokus
+The pointer follows keyboard focus into the newly focused window.	Markøren følger tastaturfokus ind i det nye vindue.
+Focus follows the pointer	Fokus følger markøren
+Windows gain focus as the pointer moves over them.	Vinduer får fokus, når markøren bevæger sig over dem.
+Centering and workspaces	Centrering og arbejdsområder
+Center the focused column	Centrér kolonnen i fokus
+Follow layout	Følg layoutet
+On overflow	Når den ikke kan være der
+Center a lone column	Centrér en enlig kolonne
+A workspace with a single column always centers it.	Et arbejdsområde med en enkelt kolonne centrerer den altid.
+Empty workspace above the first	Tomt arbejdsområde over det første
+Adds an empty workspace before the first one, as well as after the last.	Tilføjer et tomt arbejdsområde før det første, ligesom efter det sidste.
+Window rules	Vinduesregler
+How specific apps open: floating, on a screen, at a size, with blur. Rules run top to bottom; later ones win.	Hvordan bestemte apps åbner: flydende, på en skærm, i en størrelse, med sløring. Regler køres oppefra og ned; senere vinder.
+App id and title are regular expressions — niri's pick-window message shows a window's own, and ^…$ means an exact match. Both together must match; either alone is enough. An exclusion takes matching windows back out, and floating/active choices match the window as it is now. Only the settings you change are written, so “Off” here means niri sets it false, not “leave it alone”. New windows only: rules for opening apply when a window first opens.	App-id og titel er regulære udtryk; niris besked pick-window viser et vindues egne, og ^…$ betyder nøjagtigt match. Begge sammen skal passe; én alene er også nok. En undtagelse tager matchende vinduer ud igen, og valgene flydende/aktivt gælder vinduet, som det er nu. Kun indstillinger, du ændrer, skrives, så »Fra« betyder her, at niri slår det fra, ikke »lad det være«. Kun nye vinduer: regler for åbning gælder, når et vindue åbner første gang.
+Rule %1	Regel %1
+Needs an app id or a title — without one this rule is not saved.	Kræver et app-id eller en titel, ellers gemmes reglen ikke.
+App id	App-id
+Floating	Flydende
+Maximized	Maksimeret
+Maximized to the edges	Maksimeret helt til kanterne
+Focus when it opens	Giv fokus, når det åbner
+Display	Visning
+Tabbed	Faner
+Open on workspace	Åbn på arbejdsområde
+Open on screen	Åbn på skærm
+Blur behind the window	Sløring bag vinduet
+Hide from screen capture	Skjul for skærmoptagelse
+Blocked out of screencasts, for password managers and messengers.	Skjult i skærmudsendelser, til adgangskodehåndtering og beskedapps.
+Remove rule	Fjern reglen
+Add a window rule	Tilføj en vinduesregel
+Rules are written to ~/.config/niri/aequalyn/window-rules.kdl and included after Aequalyn's built-in rules, so yours win over them. For rules by hand (more matchers and settings than this page has), edit ~/.config/niri/config.kdl directly.	Regler skrives til ~/.config/niri/aequalyn/window-rules.kdl og medtages efter Aequalyns indbyggede, så dine vinder. Til regler i hånden (flere filtre og indstillinger end her) redigér ~/.config/niri/config.kdl direkte.
+Per-app window rules	Vinduesregler pr. app
+Open floating	Åbn flydende
+Open on a workspace	Åbn på et arbejdsområde
+Open on a screen	Åbn på en skærm
+Focused windows	Vinduer i fokus
+Touchpad acceleration profile	Touchpads accelerationsprofil
+Touchpad acceleration speed	Touchpads accelerationshastighed
+Touchpad scroll method	Touchpads rullemetode
+Mouse acceleration profile	Musens accelerationsprofil
+Mouse acceleration speed	Musens accelerationshastighed
+Mouse scroll method	Musens rullemetode
+A tap-and-drag continues even if your finger briefly leaves the pad.	Trækket fortsætter, selv om fingeren kort forlader pladen.
+Active windows only	Kun aktive vinduer
+Blur noise	Støj i sløringen
+Blur saturation	Mætning i sløringen
+Choosing the workspace you are already on returns to the previous one.	At vælge det arbejdsområde, du allerede er på, går tilbage til det forrige.
+Default (left, right, middle)	Standard (venstre, højre, midten)
+Disable while a trackpoint is used	Slå fra, mens en trackpoint bruges
+Draw border with background	Tegn kant med baggrund
+Except app id	Undtagen app-id
+Except title	Undtagen titel
+Floating offset X	Flydende, forskydning X
+Floating offset Y	Flydende, forskydning Y
+Floating position	Flydende placering
+Floating windows only	Kun flydende vinduer
+Global (default)	Global (standard)
+Hold the scroll button	Hold rulleknappen nede
+How fast this app scrolls, compared with your usual speed.	Hvor hurtigt denne app ruller i forhold til din normale hastighed.
+Keep dragging after lifting a finger	Bliv ved med at trække, når fingeren løftes
+Left, middle, right	Venstre, midten, højre
+Left, right, middle	Venstre, højre, midten
+Left-handed mouse	Mus til venstrehåndede
+Left-handed touchpad	Touchpad til venstrehåndede
+Lets a variable-refresh screen refresh with this window.	Lader en skærm med variabel opdatering følge dette vindue.
+Maximum height	Maksimal højde
+Maximum width	Maksimal bredde
+Middle-click with both buttons	Midterklik med begge knapper
+Middle-click with both buttons on the touchpad	Midterklik med begge touchpad-knapper
+Middle-click with both mouse buttons	Midterklik med begge museknapper
+Minimum height	Minimal højde
+Minimum width	Minimal bredde
+Moving the pointer to the very corner opens and closes the overview.	At føre markøren helt ud i hjørnet åbner og lukker oversigten.
+Needs something to match on — an app id, a title, an exclusion, or a floating/active choice. Without one this rule is not saved.	Kræver noget at matche: et app-id, en titel, en undtagelse eller valget flydende/aktivt. Ellers gemmes reglen ikke.
+Overview from the top-left corner	Oversigt fra øverste venstre hjørne
+Per window	Pr. vindue
+Press a workspace key twice to go back	Tryk et arbejdsområdes tast to gange for at gå tilbage
+Pressing the left and right buttons together clicks the middle button.	At trykke venstre og højre knap samtidig klikker på midterknappen.
+Pressing the left and right ends together clicks the middle button.	At trykke venstre og højre ende samtidig klikker på midterknappen.
+Remember the layout	Husk layoutet
+Swap the mouse's left and right buttons.	Byt om på musens venstre og højre knap.
+Swap the touchpad's left and right ends.	Byt om på touchpads venstre og højre ende.
+Tabbed stacks this app's windows as tabs in one column.	Faner stabler appens vinduer som faner i én kolonne.
+Tap buttons	Knapper ved tryk
+The touchpad stops answering while the trackpoint moves.	Touchpad holder op med at svare, mens trackpointen bevæger sig.
+Touchpad scroll speed	Touchpads rullehastighed
+Variable refresh rate	Variabel opdateringshastighed
+With button scrolling, one press starts it and another stops it, instead of holding the button down.	Ved rulning med knap starter ét tryk, og et andet stopper, i stedet for at holde knappen nede.
+Active in column only	Kun aktivt i kolonnen
+Add a layer rule	Tilføj en lagregel
+All captures	Alle optagelser
+At startup only	Kun ved opstart
+Blur behind pop-ups	Sløring bag pop op-vinduer
+Blur behind the surface	Sløring bag fladen
+Border active colour	Kantfarve, aktiv
+Border inactive colour	Kantfarve, inaktiv
+Border urgent colour	Kantfarve, hastende
+Clip to geometry	Beskær til formen
+Except namespace	Undtagen navnerum
+Float up and down	Svæv op og ned
+Focus ring width	Fokusringens bredde
+Focused windows only	Kun vinduer i fokus
+For wallpaper surfaces: drawn inside the overview backdrop, without input.	Til baggrundsflader: tegnes i oversigtens baggrund, uden input.
+Hide from capture	Skjul for optagelse
+How panels and surfaces look: blur, opacity, shadows and capture blocking. Rules run top to bottom; later ones win.	Hvordan paneler og flader ser ud: sløring, opacitet, skygger og optagelsesspærring. Regler køres oppefra og ned; senere vinder.
+Layer	Lag
+Layer rules	Lagregler
+Namespace	Navnerum
+Needs something to match on — a namespace, an exclusion, a layer, or a startup choice. Without one this rule is not saved.	Kræver noget at matche: et navnerum, en undtagelse, et lag eller opstartsvalget. Ellers gemmes reglen ikke.
+Niri's travelling floating surfaces.	Niris vandrende svævende flader.
+Niri's travelling floating windows.	Niris vandrende svævende vinduer.
+Panel blur	Panelernes sløring
+Per-surface layer rules	Lagregler pr. flade
+Place within the backdrop	Placér i baggrunden
+Pop-up X-ray blur	Pop op-vinduers røntgensløring
+Pop-up blur noise	Støj i pop op-vinduers sløring
+Pop-up blur saturation	Mætning i pop op-vinduers sløring
+Pop-up corner radius	Pop op-vinduers hjørneradius
+Pop-up opacity	Pop op-vinduers opacitet
+Ring active colour	Ringfarve, aktiv
+Ring inactive colour	Ringfarve, inaktiv
+Ring urgent colour	Ringfarve, hastende
+Rules are written to ~/.config/niri/aequalyn/layer-rules.kdl and included after Aequalyn's built-in rules, so yours win over them. For rules by hand (more matchers and settings than this page has), edit ~/.config/niri/config.kdl directly.	Regler skrives til ~/.config/niri/aequalyn/layer-rules.kdl og medtages efter Aequalyns indbyggede, så dine vinder. Til regler i hånden (flere filtre og indstillinger end her) redigér ~/.config/niri/config.kdl direkte.
+Screencast target only	Kun målet for skærmudsendelse
+Tab active colour	Fanefarve, aktiv
+Tab inactive colour	Fanefarve, inaktiv
+Tab urgent colour	Fanefarve, hastende
+The namespace is a regular expression — niri's layers message lists the ones open now, and ^…$ means an exact match. Only the settings you change are written, so “Off” here means niri sets it false, not “leave it alone”.	Navnerummet er et regulært udtryk; niris besked layers viser dem, der er åbne nu, og ^…$ betyder nøjagtigt match. Kun indstillinger, du ændrer, skrives, så »Fra« betyder her, at niri slår det fra, ikke »lad det være«.
+Tiled state	Fliselagt tilstand
+Urgent windows only	Kun hastende vinduer
+2026-11-16 — ISO	2026-11-16 — ISO
+Arch Linux	Arch Linux
+BGR	BGR
+Celsius	Celsius
+Dwindle, Master, Scrolling, Monocle.	Dwindle, Master, Scrolling, Monocle.
+Fahrenheit	Fahrenheit
+PEAP	PEAP
+RGB	RGB
+Super + Ctrl + V	Super + Ctrl + V
+TTLS	TTLS
+Expo	Expo
+Quad	Quad
+Cubic	Cubic

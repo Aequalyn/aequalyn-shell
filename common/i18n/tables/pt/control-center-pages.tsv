@@ -1,0 +1,871 @@
+0: higher wins when several are near	0: o mais alto ganha quando há vários por perto
+1  2  3  4  5 — Numbers	1  2  3  4  5 — Números
+1 screen	1 ecrã
+11/16/2026 — Month first	11/16/2026 — Mês primeiro
+16/11/2026 — Day first	16/11/2026 — Dia primeiro
+A different scene every few minutes, never the same one twice running.	Uma cena diferente de poucos em poucos minutos, nunca a mesma duas vezes seguidas.
+A moving scene with the ae mark or the aequalyn name when the computer has been left alone. Any key or move of the mouse brings the desktop back.	Uma cena em movimento com a marca ae ou o nome aequalyn quando o computador fica sozinho. Qualquer tecla ou movimento do rato traz o ambiente de trabalho de volta.
+A name, if you want one	Um nome, se quiseres
+A new scene every	Uma cena nova a cada
+A restore point you can start from Limine, or restore from here.	Um ponto de restauro que podes arrancar pelo Limine ou restaurar aqui.
+A scrolling row	Uma fila que desliza
+A slider under the volume.	Um controlo deslizante por baixo do volume.
+A small clock in a corner of every scene.	Um pequeno relógio num canto de cada cena.
+A theme brings its wallpapers	Um tema traz os seus fundos
+A theme is a folder in ~/.config/aequalyn/themes: a theme.json with its name and colours, and a backgrounds folder with one or more wallpapers. It shows here and in Super + T as soon as it is there.	Um tema é uma pasta em ~/.config/aequalyn/themes: um theme.json com o nome e as cores, e uma pasta backgrounds com um ou mais fundos. Aparece aqui e em Super + T assim que lá estiver.
+A town, like Bucharest	Uma cidade, como Bucareste
+A town, or empty for where your connection says you are. From wttr.in, every half hour.	Uma cidade, ou vazio para o local que a tua ligação indica. De wttr.in, a cada meia hora.
+Above 100% can distort.	Acima de 100% pode distorcer.
+Active border.	Moldura ativa.
+Active colour	Cor ativa
+Active title text.	Texto do título ativo.
+Add	Adicionar
+Add a dock	Adicionar uma doca
+Add a keybind	Adicionar um atalho
+Add item	Adicionar item
+Add separator	Adicionar separador
+Add your own theme	Adiciona o teu próprio tema
+Address, like 192.168.1.20/24	Endereço, como 192.168.1.20/24
+Aequalyn presets	Predefinições do Aequalyn
+Aequalyn's shell does not override labwc's window layout.	O Aequalyn não altera a disposição de janelas do labwc.
+After	Após
+All the accent	Tudo na cor de destaque
+Allow restricted networks	Permitir redes restritas
+Animations	Animações
+Anonymous identity, e.g. anonymous@example.edu (if your network asks for one)	Identidade anónima, p. ex. anonymous@example.edu (se a tua rede a pedir)
+Antialiasing	Suavização
+Any	Qualquer
+Any installed font works, for the interface and for terminals, and changes apply at once. Fonts that are not monospaced are fitted to the terminal's grid.	Qualquer letra instalada serve, para a interface e para os terminais, e as mudanças aplicam-se logo. As que não são de largura fixa ajustam-se à grelha do terminal.
+Applied	Aplicado
+Applies across the shell and supported apps/terminals.	Aplica-se à interface e às aplicações/terminais compatíveis.
+Apply	Aplicar
+Apply changes	Aplicar alterações
+Apply details	Aplicar detalhes
+Apply selected	Aplicar o selecionado
+Apply the keys now	Aplicar as teclas agora
+Applying…	A aplicar…
+Apps use these colours too	As aplicações também usam estas cores
+Arrange	Organizar
+Arrange outputs and resolution.	Organiza os ecrãs e a resolução.
+Arrange screens	Organizar ecrãs
+As each scene is made (in the theme's colours, in turning colours, or in greys), or all of them one way.	Como cada cena foi feita (nas cores do tema, em cores que mudam ou em cinzentos), ou todas da mesma maneira.
+As made	Como feitas
+Automatic	Automático
+Automatic (DHCP)	Automático (DHCP)
+Automatic, or 576 to 9000	Automático, ou de 576 a 9000
+Automatic, or like 1.1.1.1, 9.9.9.9	Automático, ou como 1.1.1.1, 9.9.9.9
+Background blur	Desfoque do fundo
+Band, MAC address, IPv6 and MTU	Banda, endereço MAC, IPv6 e MTU
+Behind panels	Atrás dos painéis
+Best quality for music and videos. For calls also turns on the headset's microphone, at lower quality.	Melhor qualidade para música e vídeos. Para chamadas liga também o microfone dos auscultadores, com menos qualidade.
+Best-effort system text rendering settings.	Definições de apresentação de texto do sistema, na medida do possível.
+Black shade and a plain blur, whatever the theme.	Sombra preta e um desfoque simples, seja qual for o tema.
+Blur behind see-through windows	Desfocar atrás de janelas transparentes
+Blur strength	Intensidade do desfoque
+Blur windows	Desfocar janelas
+Border	Moldura
+Border width	Largura da moldura
+Borders	Molduras
+Bottom	Em baixo
+Brightness	Brilho
+Brightness, scale, and where each screen sits.	Brilho, escala e onde fica cada ecrã.
+Bring a setup back	Recuperar uma configuração
+Browse themes	Ver temas
+Browse wallpapers	Ver fundos
+Browsers use these colours too	Os navegadores também usam estas cores
+Button height	Altura dos botões
+Button hover background.	Fundo do botão ao passar por cima.
+Button hover corner radius	Raio dos cantos do botão ao passar por cima
+Button icons (active).	Ícones dos botões (ativos).
+Button icons (inactive).	Ícones dos botões (inativos).
+Button spacing	Espaço entre botões
+Button width	Largura dos botões
+Buttons	Botões
+CA certificate file (optional)	Ficheiro de certificado CA (opcional)
+Cancel	Cancelar
+Changes are written to ~/.config/niri/aequalyn/look.kdl and applied by niri at once.	As alterações são escritas em ~/.config/niri/aequalyn/look.kdl e o niri aplica-as logo.
+Check again	Verificar de novo
+Check now	Verificar agora
+Choose a file	Escolher um ficheiro
+Choose a player, or let Media follow whichever one is active.	Escolhe um leitor, ou deixa a Multimédia seguir o que estiver ativo.
+Clear	Limpar
+Clear history	Limpar o histórico
+Click a theme to preview it live for 10 seconds. Hit Apply to make it the login screen.	Clica num tema para o pré-visualizar durante 10 segundos. Carrega em Aplicar para o tornar o ecrã de início de sessão.
+Click any part of your desktop below, or just start typing.	Clica em qualquer parte do teu ambiente de trabalho em baixo, ou começa a escrever.
+Clock clicks	Cliques no relógio
+Clock on the bar	Relógio na barra
+Close	Fechar
+Close button icon (active).	Ícone do botão de fechar (ativo).
+Colors	Cores
+Colour	Cor
+Colours	Cores
+Colours and wallpapers that belong together, or colours made from your wallpaper. Super + T picks one from anywhere.	Cores e fundos que combinam, ou cores criadas a partir do teu fundo. Super + T escolhe um em qualquer lado.
+Colours come from	As cores vêm de
+Colours follow the wallpaper	As cores seguem o fundo
+Colours from the wallpaper	Cores do fundo
+Column width	Largura da coluna
+Command	Comando
+Configure in rc.xml	Configurar no rc.xml
+Connect	Ligar
+Connect automatically	Ligar automaticamente
+Connected	Ligado
+Corner radius	Raio dos cantos
+Corner to corner	De canto a canto
+Could not read it.	Não foi possível ler.
+Current wallpaper	Fundo atual
+Darkness	Escuridão
+Date format	Formato da data
+Delete now	Eliminar agora
+Delete…	Eliminar…
+Description	Descrição
+Design your own cursor, and give the pointer trails and halos that follow it.	Desenha o teu próprio cursor e dá ao ponteiro rastos e halos que o seguem.
+Disconnect	Desligar
+Drag elements from the palette onto the wallpaper preview. Drag placed elements to reposition. Save when ready.	Arrasta elementos da paleta para a pré-visualização. Arrasta os já colocados para os mudar de sítio. Guarda quando estiver pronto.
+Draw window shadows	Desenhar sombras das janelas
+Drop shadows	Sombras projetadas
+Each has its own type, shape, place and size: the tabs set the one shown above.	Cada uma tem o seu tipo, forma, lugar e tamanho: os separadores definem a que se vê acima.
+Each side may use	Cada lado pode usar
+Each theme's look	O visual de cada tema
+Edit	Editar
+Edit this shortcut	Editar este atalho
+Edit ~/.config/labwc/rc.xml, then run labwc --reconfigure to apply.	Edita ~/.config/labwc/rc.xml e depois executa labwc --reconfigure para aplicar.
+Effects off	Efeitos desligados
+Effects on	Efeitos ligados
+English (UK)	Inglês (Reino Unido)
+English (US)	Inglês (EUA)
+Enter a new password to change it	Escreve uma nova palavra-passe para a mudar
+Every	A cada
+Every Media setting back to how it came. Your saved looks stay.	Todas as definições da Multimédia como vieram. Os teus visuais guardados ficam.
+Every Plume setting back to how it came. Your saved looks stay.	Todas as definições do Plume como vieram. Os teus visuais guardados ficam.
+Every account on this machine	Todas as contas desta máquina
+Every clipboard setting back to how it came. Your saved clips stay.	Todas as definições da área de transferência como vieram. Os teus recortes guardados ficam.
+Every colour in turn	Todas as cores, uma a uma
+Every key Hyprland uses, changed by pressing your own. Super + Alt + K.	Todas as teclas que o Hyprland usa, mudadas ao premires as tuas. Super + Alt + K.
+Every key back to how Aequalyn ships it, and the keys you made here gone.	Todas as teclas como o Aequalyn as traz, e as que fizeste aqui desaparecem.
+Every key back to how Aequalyn ships it, and your descriptions and commands gone.	Todas as teclas como o Aequalyn as traz, e as tuas descrições e comandos desaparecem.
+Every new wallpaper repaints the desktop, apps and terminals.	Cada fundo novo pinta de novo o ambiente de trabalho, as aplicações e os terminais.
+Every other window	Todas as outras janelas
+Every switcher setting back to how it came. The layout you picked stays.	Todas as definições do alternador como vieram. A disposição que escolheste fica.
+Every wallpaper repaints the desktop. Set on the Theme page.	Cada fundo pinta de novo o ambiente de trabalho. Define-se na página Tema.
+Everything matches	Tudo combina
+Everything you copied, text and images: what is kept, how it pastes, and how the picker looks.	Tudo o que copiaste, texto e imagens: o que se guarda, como cola e o aspeto do seletor.
+External on the left, internal on the right.	O externo à esquerda, o interno à direita.
+Files, settings windows and other GTK apps match your desktop. Off leaves them as they come.	Ficheiros, janelas de definições e outras aplicações GTK combinam com o ambiente de trabalho. Desligado deixa-as como vêm.
+Find a shortcut	Procurar um atalho
+Find out	Descobrir
+Find the pointer	Encontrar o ponteiro
+Fixed	Fixo
+Focus ring	Anel de foco
+Focused window	Janela em foco
+Follow a player	Seguir um leitor
+Font	Tipo de letra
+Font size	Tamanho da letra
+Fonts and text size used across the shell, terminals, and apps.	Letras e tamanho do texto na interface, nos terminais e nas aplicações.
+Forget	Esquecer
+Forget the looks	Esquecer os visuais
+French	Francês
+From	De
+From a file you saved before.	De um ficheiro que guardaste antes.
+From the theme	Do tema
+Full	Completo
+Gaps	Espaços
+Gaps, corners, borders, opacity, blur and shadows as niri draws them.	Espaços, cantos, molduras, opacidade, desfoque e sombras como o niri os desenha.
+Gateway, like 192.168.1.1	Gateway, como 192.168.1.1
+Generated files	Ficheiros gerados
+German	Alemão
+Go to sleep when I'm away	Suspender quando estou ausente
+Good afternoon	Boa tarde
+Good evening	Boa noite
+Good morning	Bom dia
+Gradient	Gradiente
+Greys	Cinzentos
+Headphones sound	Som dos auscultadores
+Height	Altura
+Hidden network	Rede oculta
+Hours	Horas
+How it looks when locked	O aspeto quando está bloqueado
+How loud, and what it plays through.	O volume e por onde toca.
+How much each panel darkens the desktop behind it. The middle is each panel's own shade.	Quanto cada painel escurece o ambiente de trabalho atrás dele. O meio é a sombra própria de cada painel.
+How much of the bar each part may use before its widgets scroll (with the mouse wheel). A third each keeps them equal on any screen.	Quanto da barra cada parte pode usar antes de os seus widgets deslizarem (com a roda do rato). Um terço para cada mantém-nas iguais em qualquer ecrã.
+How much of the screen a window takes. Applied to every open window and to new ones.	Quanto do ecrã ocupa uma janela. Aplica-se a todas as abertas e às novas.
+How often	Com que frequência
+How solid it is	Quão opaco é
+How the time shows on the bar.	Como a hora aparece na barra.
+How windows share the screen. Each workspace keeps its own choice.	Como as janelas partilham o ecrã. Cada área de trabalho mantém a sua escolha.
+Hyprland layouts	Disposições do Hyprland
+Hyprland's own arrangement	A disposição própria do Hyprland
+I  II  III  IV  V — Roman	I  II  III  IV  V — Romanos
+I've signed in — check again	Já iniciei sessão, verificar de novo
+IPC socket	Socket IPC
+In the picker, the bar, dock and windows take the colours of the theme you are on until you pick one or close it.	No seletor, a barra, a doca e as janelas usam as cores do tema em que estás até escolheres um ou o fechares.
+In what pattern	Em que padrão
+Inactive border.	Moldura inativa.
+Inactive colour	Cor inativa
+Inactive opacity	Opacidade das inativas
+Inactive title text.	Texto do título inativo.
+Installed SDDM themes	Temas SDDM instalados
+Instant uses the blur strength of see-through windows (Windows tab).	Instantâneo usa a intensidade de desfoque das janelas transparentes (separador Janelas).
+It hides its name	Esconde o nome
+It waits while something keeps the screen awake, a video for instance.	Espera enquanto algo mantiver o ecrã acordado, um vídeo por exemplo.
+Its own	Próprio
+Its own for this network	Próprio para esta rede
+Its own, picked for new ones	Próprio, escolhido para as novas
+Join	Entrar
+Join a hidden network	Entrar numa rede oculta
+Join it by itself whenever it is near.	Entrar sozinho sempre que estiver por perto.
+Joined before	Já usada antes
+Keep	Manter
+Keep awake now	Manter acordado agora
+Keep border when undecorated	Manter a moldura sem decoração
+Keep every workspace slot visible, including ones with no windows.	Mostrar todas as áreas de trabalho, mesmo as que não têm janelas.
+Keep your setup, or move it to another computer. Snapshots go back in time.	Guarda a tua configuração, ou leva-a para outro computador. Os instantâneos voltam atrás no tempo.
+Kept with the network on this machine. Addresses, the band and the MAC address count from the next connection: it reconnects at once.	Fica guardado com a rede nesta máquina. Os endereços, a banda e o endereço MAC contam a partir da próxima ligação: volta a ligar-se de imediato.
+Keyboard layout	Disposição do teclado
+Keyboard shortcuts is turned off. Turn it on above to see the keys.	Os Atalhos de teclado estão desligados. Liga-os acima para veres as teclas.
+Keys	Teclas
+Keys for commands of your choosing. Pick the key after you have said what it should do.	Teclas para comandos à tua escolha. Escolhe a tecla depois de dizeres o que deve fazer.
+Keys may be written labwc-style (W-A-k) or in words (Super + Alt + K).	As teclas podem escrever-se à maneira do labwc (W-A-k) ou por palavras (Super + Alt + K).
+Keys that live elsewhere	Teclas que vivem noutro lado
+Label	Etiqueta
+Layout	Disposição
+Left	Esquerda
+Left click	Clique esquerdo
+Left click does nothing	O clique esquerdo não faz nada
+Left click opens clock settings	O clique esquerdo abre as definições do relógio
+Left click opens the calendar	O clique esquerdo abre o calendário
+Left to right	Da esquerda para a direita
+Less free than	Menos livre do que
+Lighter desktop	Ambiente de trabalho mais leve
+Lock	Bloquear
+Lock now to see it	Bloqueia agora para ver
+Lock screen editor	Editor do ecrã de bloqueio
+Lock the screen when I'm away	Bloquear o ecrã quando estou ausente
+Login screens	Ecrãs de início de sessão
+Logo above	Logótipo por cima
+Logo below	Logótipo por baixo
+Logo left	Logótipo à esquerda
+Logo right	Logótipo à direita
+Look again	Procurar de novo
+Look at something far away for twenty seconds. Quiet while you are away.	Olha para algo distante durante vinte segundos. Em silêncio enquanto estás ausente.
+Look for devices	Procurar dispositivos
+Looking for devices…	A procurar dispositivos…
+Looking for networks…	A procurar redes…
+Looking…	A procurar…
+Low	Baixo
+Lower lets the wallpaper show through.	Mais baixo deixa ver o fundo.
+Made from your wallpaper by matugen, or taken from a theme.	Criadas a partir do teu fundo pelo matugen, ou tiradas de um tema.
+Matches	Corresponde a
+Media is off: the bar shows the plain Now playing. Turn it on above, and it starts at once.	A Multimédia está desligada: a barra mostra o simples «A tocar». Liga-a acima e arranca logo.
+Medium	Médio
+Microphone	Microfone
+Microphone level	Nível do microfone
+Middle click	Clique do meio
+Monospace font	Letra de largura fixa
+Move a widget with the arrows, or hide it with its switch. When a part is full, its widgets scroll.	Move um widget com as setas, ou esconde-o com o seu interruptor. Quando uma parte está cheia, os seus widgets deslizam.
+Mute	Silenciar
+NIRI_SOCKET is not set	NIRI_SOCKET não está definido
+Natural scrolling on the touchpad	Deslocamento natural no touchpad
+Tap to click on the touchpad	Tocar para clicar no touchpad
+Tap with one finger to click, with two fingers to right-click.	Toca com um dedo para clicar, com dois para o clique direito.
+Two-finger click on the touchpad	Clique com dois dedos no touchpad
+Press with two fingers anywhere for a right-click, three for a middle-click.	Prime com dois dedos em qualquer sítio para o clique direito, com três para o do meio.
+Nearby	Por perto
+Nearly empty	Quase vazia
+Network details	Detalhes da rede
+Network name	Nome da rede
+Network sign-in	Início de sessão na rede
+Networks around you	Redes à tua volta
+Neutral	Neutro
+Never locks by itself	Nunca bloqueia sozinho
+New Aequalyn arrives here as soon as it is published.	O novo Aequalyn chega aqui assim que é publicado.
+New each time	Novo de cada vez
+New network	Nova rede
+Next	Seguinte
+Next look	Visual seguinte
+No	Não
+No Bluetooth adapter was found.	Não foi encontrado nenhum adaptador Bluetooth.
+No Bluetooth here	Não há Bluetooth aqui
+No SDDM themes found. Install some into /usr/share/sddm/themes first.	Não foram encontrados temas SDDM. Instala alguns em /usr/share/sddm/themes primeiro.
+No Wi-Fi adapter was found.	Não foi encontrado nenhum adaptador Wi-Fi.
+No Wi-Fi here	Não há Wi-Fi aqui
+No adapter.	Sem adaptador.
+No description	Sem descrição
+No media players are available yet. Start a music app or play audio in a browser.	Ainda não há leitores disponíveis. Abre uma aplicação de música ou reproduz algo no navegador.
+No microphone was found.	Não foi encontrado nenhum microfone.
+No networks found. Look again in a moment.	Não foram encontradas redes. Procura de novo daqui a pouco.
+No themes found. A theme is a folder with a theme.json and a backgrounds folder.	Não foram encontrados temas. Um tema é uma pasta com um theme.json e uma pasta backgrounds.
+Noise	Ruído
+None	Nenhum
+Not available on niri	Não disponível no niri
+Not controlled by the shell	Não controlado pelo Aequalyn
+Nothing here yet.	Ainda não há nada aqui.
+Nothing locks, dims or sleeps until you turn this off. Super + Shift + C does the same.	Nada bloqueia, escurece ou suspende até desligares isto. Super + Shift + C faz o mesmo.
+Nothing to play through was found.	Não foi encontrado nada por onde tocar.
+Nowhere	Em lado nenhum
+Off now	Desligado agora
+Off: it never locks by itself, not even before sleeping.	Desligado: nunca bloqueia sozinho, nem antes de suspender.
+Off: only yours may use it.	Desligado: só a tua a pode usar.
+Offset	Desvio
+On a schedule	Com horário
+On now	Ligado agora
+On the primary dock	Na doca principal
+Once each time. Quiet on a computer without a battery.	Uma vez de cada. Em silêncio num computador sem bateria.
+One big, the rest stacked	Uma grande, o resto empilhado
+One look everywhere	Um só visual em todo o lado
+One that does not show in the list: its name, and its password when it has one.	Uma que não aparece na lista: o seu nome e a sua palavra-passe, se a tiver.
+Only used while this switch is on.	Só é usado enquanto este interruptor estiver ligado.
+Opacity	Opacidade
+Open	Abrir
+Open apps that aren't pinned	Aplicações abertas que não estão afixadas
+Open captive portal logins and join enterprise networks like eduroam.	Abre as páginas de início de sessão das redes e entra em redes empresariais como a eduroam.
+Open folder	Abrir pasta
+Open login page	Abrir a página de início de sessão
+Open picker	Abrir o seletor
+Open rc.xml	Abrir rc.xml
+Open switcher	Abrir o alternador
+Open the clipboard history	Abrir o histórico da área de transferência
+Open the folder	Abrir a pasta
+Open the labwc config folder	Abrir a pasta de configuração do labwc
+Open the niri config folder	Abrir a pasta de configuração do niri
+Open the themes folder	Abrir a pasta dos temas
+Other windows	Outras janelas
+Others see this computer while you look for devices.	Os outros veem este computador enquanto procuras dispositivos.
+Pair	Emparelhar
+Passes	Passagens
+Password	Palavra-passe
+Per-workspace layout cycling	Alternar a disposição por área de trabalho
+Pick a look for any of them and the others take it.	Escolhe um visual para qualquer um deles e os outros adotam-no.
+Pick a theme above to preview and apply it.	Escolhe um tema acima para o pré-visualizar e aplicar.
+Pick on screen	Escolher no ecrã
+Picking one goes back to a theme's colours.	Escolher um volta às cores de um tema.
+Play sound through	Reproduzir som por
+Plume draws your cursor and the trails and halos around it. Turn it on above, and it starts at once.	O Plume desenha o teu cursor e os rastos e halos à volta. Liga-o acima e arranca logo.
+Portrait, Landscape, Stage, Bento, Mosaic and the rest.	Portrait, Landscape, Stage, Bento, Mosaic e os restantes.
+Press “Look for devices” to find something new.	Carrega em «Procurar dispositivos» para encontrar algo novo.
+Preview	Pré-visualizar
+Preview selected (10s)	Pré-visualizar o selecionado (10 s)
+Previewing…	A pré-visualizar…
+Previous	Anterior
+Put your device in pairing mode. Once paired, it is remembered.	Põe o teu dispositivo em modo de emparelhamento. Depois de emparelhado, fica memorizado.
+Quick actions	Ações rápidas
+Random	Aleatório
+Reading ~/.config/labwc/rc.xml…	A ler ~/.config/labwc/rc.xml…
+Reading ~/.config/niri/aequalyn/keys.kdl and user-keys.kdl…	A ler ~/.config/niri/aequalyn/keys.kdl e user-keys.kdl…
+Reading…	A ler…
+Really clear?	Limpar mesmo?
+Really reset?	Repor mesmo?
+Refresh	Atualizar
+Refresh list	Atualizar a lista
+Reload	Recarregar
+Reload labwc after editing rc.xml by hand.	Recarrega o labwc depois de editares o rc.xml à mão.
+Reload labwc's configuration after editing rc.xml.	Recarrega a configuração do labwc depois de editares o rc.xml.
+Reload niri after editing user-keys.kdl.	Recarrega o niri depois de editares o user-keys.kdl.
+Remembered	Memorizados
+Remove	Remover
+Reset	Repor
+Reset Media	Repor a Multimédia
+Reset Plume	Repor o Plume
+Reset layout	Repor a disposição
+Reset settings	Repor as definições
+Reset the switcher	Repor o alternador
+Reset to default	Repor a predefinição
+Restore now	Restaurar agora
+Restore points of the whole system, kept after each change. The ones in the Limine menu can be started from the boot menu.	Pontos de restauro do sistema inteiro, guardados após cada mudança. Os que estão no menu do Limine podem arrancar pelo menu de arranque.
+Restore…	Restaurar…
+Reveal password	Mostrar a palavra-passe
+Right	Direita
+Right click	Clique direito
+Right click does nothing	O clique direito não faz nada
+Right click opens clock settings	O clique direito abre as definições do relógio
+Right click opens the calendar	O clique direito abre o calendário
+Right now	Neste momento
+Right-click desktop menu items: reorder, edit, add, remove.	Itens do menu do clique direito no ambiente de trabalho: ordenar, editar, adicionar, remover.
+Romanian	Romeno
+Rounded corners	Cantos arredondados
+Run speed test	Fazer teste de velocidade
+Running from a snapshot	A funcionar a partir de um instantâneo
+SDDM autologin	Início de sessão automático do SDDM
+Same font for UI and mono	A mesma letra para a interface e o terminal
+Saturation	Saturação
+Save	Guardar
+Save as custom lock style	Guardar como estilo de bloqueio personalizado
+Save my setup	Guardar a minha configuração
+Saved on this machine	Guardado nesta máquina
+Saves the battery. Off: only the screen turns off.	Poupa a bateria. Desligado: só o ecrã se apaga.
+Say when it is full	Avisar quando estiver cheia
+Scene	Cena
+Screenshot, recording, and the colour picker, clipboard, calculator and keyboard shortcuts while their plugins are on.	Captura de ecrã, gravação, e o seletor de cores, a área de transferência, a calculadora e os atalhos enquanto os seus plugins estiverem ligados.
+Scroll on it to change the volume, click it to mute.	Desliza sobre ele para mudar o volume, clica para silenciar.
+Scrolling columns	Colunas que deslizam
+Search fonts for terminals and code...	Procurar letras para terminais e código...
+Search fonts...	Procurar letras...
+Search settings…	Procurar definições…
+Server domain, e.g. example.edu (checks you reach the real network)	Domínio do servidor, p. ex. example.edu (confirma que é a rede verdadeira)
+Set	Definir
+Around every window, as soon as you let go.	À volta de cada janela, assim que largas.
+Settings are written to ~/.config/niri/aequalyn/look.kdl and reloaded as soon as they change.	As definições são escritas em ~/.config/niri/aequalyn/look.kdl e recarregadas assim que mudam.
+Settings for this network	Definições desta rede
+Settings, theme, bar, docks, layouts, pinned apps and the list of installed apps, in one file in your home folder.	Definições, tema, barra, docas, disposições, aplicações afixadas e a lista das instaladas, num só ficheiro na tua pasta pessoal.
+Several colours flowing across the logo instead of one. Theme uses the theme's colours and changes with it.	Várias cores a correr pelo logótipo em vez de uma. Tema usa as cores do tema e muda com ele.
+Shadows	Sombras
+Shape	Forma
+Shape, surface, lines, ornaments and shadow, the same on all of them.	Forma, superfície, linhas, ornamentos e sombra, iguais em todos.
+Shell-side layout cycling	Alternar a disposição pelo Aequalyn
+Shortcut	Atalho
+Show	Mostrar
+Show Fastfetch in a terminal	Mostrar o Fastfetch num terminal
+Show between one and ten workspaces on each screen.	Mostra entre uma e dez áreas de trabalho em cada ecrã.
+Show borders	Mostrar molduras
+Show each theme on the whole desktop while choosing	Mostrar cada tema em todo o ambiente de trabalho ao escolher
+Show empty workspaces	Mostrar áreas de trabalho vazias
+Show seconds	Mostrar segundos
+Show the date on the bar	Mostrar a data na barra
+Show the name beside the icon	Mostrar o nome ao lado do ícone
+Show the screensaver	Mostrar a proteção de ecrã
+Show the time	Mostrar a hora
+Show window title	Mostrar o título da janela
+Showcase is off. Turn it on above, and your desktop widgets come back.	O Showcase está desligado. Liga-o acima e os teus widgets voltam.
+Sign in	Iniciar sessão
+Sleep	Suspender
+Slight	Ligeiro
+Smooth font edges.	Bordos de letra suaves.
+Softness	Suavidade
+Solid color	Cor sólida
+Some binds in keybinds.lua are not listed: a shape this page does not know yet.	Alguns atalhos do keybinds.lua não aparecem: uma forma que esta página ainda não conhece.
+Space and borders	Espaço e molduras
+Space and corners	Espaço e cantos
+Space at the screen's edges	Espaço nas margens do ecrã
+Space between windows	Espaço entre janelas
+Space, corners and effects around every window, and what shows behind panels like this one.	Espaço, cantos e efeitos à volta de cada janela, e o que se vê atrás de painéis como este.
+Split in half, again and again	Dividido ao meio, vez após vez
+Spread	Expansão
+Start over	Recomeçar
+Stop looking	Parar de procurar
+Stop test	Parar o teste
+Super + Alt + K opens the shortcut editor.	Super + Alt + K abre o editor de atalhos.
+Super + L does not change layouts on niri.	Super + L não muda de disposição no niri.
+Super + L steps through the layouts marked with a dot, Super + Shift + L goes back. Super + Ctrl + L, then a number, picks one.	Super + L percorre as disposições marcadas com um ponto, Super + Shift + L volta atrás. Super + Ctrl + L e depois um número escolhe uma.
+Super + W opens the wallpaper picker over your desktop, from anywhere.	Super + W abre o seletor de fundos sobre o teu ambiente de trabalho, em qualquer lado.
+Surprise me	Surpreende-me
+System snapshots	Instantâneos do sistema
+TLS (certificate)	TLS (certificado)
+Take	Criar
+Take a snapshot	Criar um instantâneo
+Take every key back	Recuperar todas as teclas
+Text rendering	Apresentação do texto
+Text size	Tamanho do texto
+The Aequalyn login screens take the colours of the theme you pick, and change with it. One login screen serves everyone on this computer.	Os ecrãs de início de sessão do Aequalyn usam as cores do tema que escolhes e mudam com ele. Um só serve toda a gente neste computador.
+The KDL files	Os ficheiros KDL
+The Themes and Layouts buttons	Os botões Temas e Disposições
+The Themes and Layouts buttons choose theirs below, with their other clicks.	Os botões Temas e Disposições escolhem os seus em baixo, com os outros cliques.
+The bar	A barra
+The bar, docks, Showcase and cursor match. Turning it off brings back the look each had. Super + Ctrl + M.	A barra, as docas, o Showcase e o cursor combinam. Desligar traz de volta o visual que cada um tinha. Super + Ctrl + M.
+The bar, menus and see-through windows soften what is behind them.	A barra, os menus e as janelas transparentes suavizam o que está atrás deles.
+The card's own	O do próprio cartão
+The clipboard history is off. Turn it on above, and copied text and images start collecting at once.	O histórico da área de transferência está desligado. Liga-o acima e o texto e as imagens copiados começam logo a ser guardados.
+The command it runs (nautilus, kitty --class ...)	O comando que executa (nautilus, kitty --class ...)
+The config file	O ficheiro de configuração
+The cursor	O cursor
+The dock	A doca
+The key that opens the clipboard history.	A tecla que abre o histórico da área de transferência.
+The keyboard layout and the touchpad. The keys themselves are on their own page.	A disposição do teclado e o touchpad. As teclas em si estão na sua própria página.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into Hyprland, no greeter) or preview one for a few seconds.	O ecrã de início de sessão do SDDM: escolhe um tema, liga o início automático (arranca direto no Hyprland, sem ecrã de início) ou pré-visualiza um durante alguns segundos.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into labwc, no greeter) or preview one for a few seconds.	O ecrã de início de sessão do SDDM: escolhe um tema, liga o início automático (arranca direto no labwc, sem ecrã de início) ou pré-visualiza um durante alguns segundos.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into niri, no greeter) or preview one for a few seconds.	O ecrã de início de sessão do SDDM: escolhe um tema, liga o início automático (arranca direto no niri, sem ecrã de início) ou pré-visualiza um durante alguns segundos.
+The logo shown beside your system details when Fastfetch runs in a terminal.	O logótipo ao lado dos detalhes do sistema quando o Fastfetch corre num terminal.
+The mark in three sizes, as dots (the finest), pixels or solid blocks, and as it always was. Click one to use it.	A marca em três tamanhos, em pontos (o mais fino), píxeis ou blocos cheios, e como sempre foi. Clica numa para a usar.
+The middle may use	O centro pode usar
+The only arrangement on this compositor.	A única disposição neste compositor.
+The others always take their look from it.	Os outros tiram sempre daí o seu visual.
+The page moves the way your fingers do, like on a phone.	A página move-se como os teus dedos, como num telemóvel.
+The picture behind everything. Your colours are made from it.	A imagem atrás de tudo. As tuas cores são feitas a partir dela.
+The quick panel	O painel rápido
+The same with every theme	O mesmo com todos os temas
+The strip along the top of the screen: how it looks and what it shows.	A faixa no topo do ecrã: o aspeto que tem e o que mostra.
+The theme	O tema
+The theme's	As do tema
+The wallpaper	O fundo
+The weather widget shows it on the bar: add it on the Bar page.	O widget do tempo mostra-o na barra: adiciona-o na página Barra.
+The widgets' colours	As cores dos widgets
+The window switcher shows every window when you press Alt + Tab. Turn it on above, and it starts at once.	O alternador mostra todas as janelas quando premes Alt + Tab. Liga-o acima e arranca logo.
+The window you're using	A janela que estás a usar
+The workspace keys	As teclas das áreas de trabalho
+Their own	As suas próprias
+Their own: each widget in its usual colour. The theme's: they take the theme's colours in turn, along the bar from left to right.	As suas próprias: cada widget na sua cor habitual. As do tema: usam à vez as cores do tema, ao longo da barra, da esquerda para a direita.
+Their quick panels	Os seus painéis rápidos
+Theme page	Página Tema
+Theme picker (Super + T)	Seletor de temas (Super + T)
+Theme wallpaper	Fundo do tema
+These are not changed here: each belongs to what uses it. A key one of them has is refused above, with its name.	Estas não se mudam aqui: cada uma pertence a quem a usa. Uma tecla já ocupada é recusada acima, com o nome de quem a tem.
+These modes need window geometry or a focus grab that niri does not expose.	Estes modos precisam da geometria das janelas ou de uma captura de foco que o niri não disponibiliza.
+These still apply to niri's columns.	Estas também se aplicam às colunas do niri.
+They take the look of	Tiram o visual de
+This network asks you to sign in a browser before it gives you internet access.	Esta rede pede que inicies sessão num navegador antes de te dar acesso à internet.
+This session boots a copy of the system. Restore it to keep what you do here, then reboot.	Esta sessão arrancou de uma cópia do sistema. Restaura-a para manteres o que fazes aqui e depois reinicia.
+Tiling and floating	Em mosaico e flutuantes
+Titlebar accent-gradient target (active).	Gradiente de destaque da barra de título (ativa).
+Titlebar base (active).	Base da barra de título (ativa).
+Titlebar base (inactive).	Base da barra de título (inativa).
+Titlebar buttons, shape, padding, border and colours for labwc.	Botões da barra de título, forma, margem interior, moldura e cores para o labwc.
+Titlebar padding height	Margem interior da barra de título, altura
+Titlebar padding width	Margem interior da barra de título, largura
+Top	Em cima
+Top to bottom	De cima para baixo
+Try it	Experimentar
+Tue Nov 16 — Short	ter., 16 nov. — Curto
+Tuesday, 16 November — Long	terça-feira, 16 de novembro — Longo
+Turn it off to save battery, or on a plane.	Desliga-o para poupar bateria ou num avião.
+Turn it on above to change its settings.	Liga-o acima para mudares as suas definições.
+Turn on “Allow restricted networks” above to join enterprise networks.	Liga «Permitir redes restritas» acima para entrares em redes empresariais.
+Turn the screen off	Desligar o ecrã
+Turn the screen off when I'm away	Desligar o ecrã quando estou ausente
+Turning colours	Cores que mudam
+Until	Até
+Update anyway	Atualizar mesmo assim
+Update now	Atualizar agora
+Urgent colour	Cor de urgente
+Use colour	Usar cor
+Use my theme's colours	Usar as cores do meu tema
+Use same font everywhere	Usar a mesma letra em todo o lado
+Use the current theme's colours	Usar as cores do tema atual
+Use these colours	Usar estas cores
+Used by terminals, code, keys, and technical text.	Usada em terminais, código, teclas e texto técnico.
+Used on workspaces where no layout is picked.	Usada nas áreas de trabalho sem disposição escolhida.
+Username, e.g. user@example.edu	Nome de utilizador, p. ex. user@example.edu
+Version	Versão
+Vertical BGR	BGR vertical
+Vertical RGB	RGB vertical
+Volume	Volume
+Volume on the bar	Volume na barra
+Wallpaper picker (Super + W)	Seletor de fundos (Super + W)
+Wallpapers	Fundos
+Wallpapers and themes	Fundos e temas
+Warmth	Calor
+Watches /, /home, /boot and /var: one message, until the disk has room again.	Vigia /, /home, /boot e /var: um aviso, até o disco voltar a ter espaço.
+Wayland runner	Executor do Wayland
+What Super + T and Super + W open, over your blurred desktop.	O que Super + T e Super + W abrem, sobre o teu ambiente de trabalho desfocado.
+What changed? (optional)	O que mudou? (opcional)
+What happens when you step away. Moving the mouse or typing starts the count again.	O que acontece quando te afastas. Mexer o rato ou escrever recomeça a contagem.
+What is playing	O que está a tocar
+What is playing, on the bar: a live visualizer, the title, the cover and the buttons.	O que está a tocar, na barra: um visualizador em direto, o título, a capa e os botões.
+What the gear on the bar opens: the tiles you switch most, and the rows under them.	O que a roda dentada da barra abre: os mosaicos que mais usas e as linhas por baixo.
+When	Quando
+When a part of the bar is full	Quando uma parte da barra está cheia
+When on, SDDM is skipped and you boot straight into Hyprland. The login theme is not shown.	Quando ligado, o SDDM é saltado e arrancas direto no Hyprland. O tema de início de sessão não aparece.
+When on, the selected font is used for both interface and monospace text.	Quando ligado, a letra escolhida é usada na interface e no texto de largura fixa.
+When to say so	Quando avisar
+Where	Onde
+Where it sits	Onde fica
+Where the logo goes, always right next to the details and centred against them. Automatic puts the wide logos (aequalyn, ae aequalyn) above the details and the others beside them. On the right and below, typing fastfetch in bash or zsh goes through Aequalyn's launcher, which keeps the logo beside or under the details.	Onde fica o logótipo, sempre junto aos detalhes e centrado com eles. Automático põe os logótipos largos (aequalyn, ae aequalyn) por cima dos detalhes e os outros ao lado. À direita e em baixo, escrever fastfetch no bash ou no zsh passa pelo lançador do Aequalyn, que mantém o logótipo ao lado ou por baixo dos detalhes.
+Which click opens each widget's quick panel. If it takes the left click, the right click does what the left one did.	Que clique abre o painel rápido de cada widget. Se ficar com o esquerdo, o direito faz o que o esquerdo fazia.
+Whichever I change last	O que eu mudar por último
+While charging, so you can unplug it.	Durante o carregamento, para poderes desligá-lo da tomada.
+Widgets behind your windows: clocks, dates, readings, music and notes, with looks and cards.	Widgets atrás das tuas janelas: relógios, datas, medições, música e notas, com visuais e cartões.
+Window arrangement is managed by the compositor itself.	A organização das janelas é gerida pelo próprio compositor.
+Window asking for attention	Janela a pedir atenção
+Window corner radius	Raio dos cantos das janelas
+Window layout (tiling/floating) is controlled by labwc keybinds in rc.xml, not by the shell.	A disposição das janelas (mosaico/flutuante) é controlada pelos atalhos do labwc no rc.xml, não pelo Aequalyn.
+Windows glide when they open, close and move.	As janelas deslizam ao abrir, fechar e mover.
+Windows open side by side in columns you scroll through.	As janelas abrem lado a lado em colunas que percorres.
+Windows tile or float according to labwc's built-in rules and keybinds.	As janelas ficam em mosaico ou flutuam segundo as regras e atalhos do labwc.
+Working…	A trabalhar…
+Workspace slots	Lugares das áreas de trabalho
+Workspaces on the bar	Áreas de trabalho na barra
+Yes	Sim
+Your certificate file, e.g. /home/you/eduroam.pem	O teu ficheiro de certificado, p. ex. /home/you/eduroam.pem
+Your own colours, two to nine: #4fc1b0 #6fb7d8 #9b8cff	As tuas próprias cores, de duas a nove: #4fc1b0 #6fb7d8 #9b8cff
+Your own keys	As tuas próprias teclas
+Your private key file	O ficheiro da tua chave privada
+Your screen	O teu ecrã
+Your screens	Os teus ecrãs
+Your settings	As tuas definições
+Your theme's wallpapers and your own	Os fundos do teu tema e os teus
+Your themes	Os teus temas
+a is the theme's first colour, b its second, c its third. The bar's Palette colours (Colours, above) follow it too.	a é a primeira cor do tema, b a segunda, c a terceira. As cores Paleta da barra (Cores, acima) também a seguem.
+inherit theme	herdar do tema
+labwc config	configuração do labwc
+labwc does not expose per-workspace layout cycling to the shell.	O labwc não permite ao Aequalyn alternar a disposição por área de trabalho.
+The borders, corners and shadows of labwc's windows.	As molduras, os cantos e as sombras das janelas do labwc.
+labwc · QuickShell shell variant · generated binds, look and colours.	labwc · variante QuickShell · atalhos, visual e cores gerados.
+niri 26.04 · QuickShell shell variant · generated binds, look and colours.	niri 26.04 · variante QuickShell · atalhos, visual e cores gerados.
+niri config	configuração do niri
+niri uses scrolling columns. Other layout modes are not available.	O niri usa colunas que deslizam. Não há outros modos de disposição.
+~/.config/labwc/rc.xml (Aequalyn keybinds generated).	~/.config/labwc/rc.xml (atalhos do Aequalyn gerados).
+~/.config/labwc/rc.xml (corners, shadows)	~/.config/labwc/rc.xml (cantos, sombras)
+~/.config/niri/config.kdl includes aequalyn.kdl at the end.	~/.config/niri/config.kdl inclui aequalyn.kdl no fim.
+— separator —	— separador —
+●  ◆  ▲  ■  ★ — Symbols	●  ◆  ▲  ■  ★ — Símbolos
+一  二  三  四  五 — Japanese	一  二  三  四  五 — Japonês
+Firewall	Firewall
+Reading the firewall…	A ler a firewall…
+nftables is set up on this computer by hand: Aequalyn leaves it as it is.	O nftables está configurado à mão neste computador: o Aequalyn deixa-o como está.
+On: connections from outside are blocked, but for what you let in below.	Ligada: as ligações de fora estão bloqueadas, exceto o que deixares entrar em baixo.
+Off: any program can be reached from the network it is on.	Desligada: qualquer programa pode ser alcançado a partir da rede em que está.
+The choice could not be saved.	Não foi possível guardar a escolha.
+The firewall is on.	A firewall está ligada.
+The firewall is off.	A firewall está desligada.
+The firewall could not be changed.	Não foi possível alterar a firewall.
+Incoming connections	Ligações de entrada
+Outgoing connections are never blocked. Replies to what this computer started always come back.	As ligações de saída nunca são bloqueadas. As respostas ao que este computador iniciou voltam sempre.
+Block connections from outside	Bloquear ligações de fora
+Asks for your password. Virtual machines, containers and Waydroid keep working.	Pede a tua palavra-passe. As máquinas virtuais, os contentores e o Waydroid continuam a funcionar.
+Let in, from your own network only	Deixar entrar, só da tua própria rede
+Only from private addresses (your home or office network), never from the internet. Apps that are not installed are not shown.	Só de endereços privados (a rede de casa ou do escritório), nunca da internet. As aplicações não instaladas não aparecem.
+Printers and screens on your network (mDNS)	Impressoras e ecrãs na tua rede (mDNS)
+Steam Remote Play and local game transfers	Steam Remote Play e transferências locais de jogos
+Let in from your own network	Deixar entrar da tua própria rede
+Panels	Painéis
+How panels look: all of them at once, or one kind on its own.	O aspeto dos painéis: todos de uma vez ou um tipo à parte.
+Which panels	Que painéis
+All panels share one look; a kind of panel set on its own keeps what you change for it.	Todos os painéis partilham um visual; um tipo definido à parte mantém o que mudares para ele.
+All panels	Todos os painéis
+Quick panel	Painel rápido
+Bar widget panels	Painéis dos widgets da barra
+It has a look of its own	Tem um visual próprio
+Back to the look all panels share.	Voltar ao visual partilhado por todos os painéis.
+Use the shared look	Usar o visual partilhado
+Panel corners	Cantos dos painéis
+Panel border	Moldura dos painéis
+Quick panel look	Visual do painel rápido
+Installer	Instalador
+Ends, surface, lines, ornaments, fill, border and shadow, as the bar and the docks have them.	Pontas, superfície, linhas, ornamentos, preenchimento, moldura e sombra, como na barra e nas docas.
+Surface opacity	Opacidade da superfície
+Lines and border opacity	Opacidade das linhas e da moldura
+Ornament opacity	Opacidade dos ornamentos
+Dialogs	Diálogos
+The panels join	Os painéis juntam-se
+Every panel wears the leading look; a kind of panel set on its own in Panels keeps what you set for it.	Todos os painéis usam o visual principal; um tipo definido à parte em Painéis mantém o que lhe definires.
+Where notifications pop up. They never cover the bar or a dock.	Onde aparecem as notificações. Nunca tapam a barra nem uma doca.
+Where they pop up	Onde aparecem
+On every screen, beside the bar and the docks, never over them.	Em todos os ecrãs, ao lado da barra e das docas, nunca por cima.
+Top left	Em cima à esquerda
+Top middle	Em cima ao centro
+Top right	Em cima à direita
+Middle left	Ao meio à esquerda
+Middle right	Ao meio à direita
+Bottom left	Em baixo à esquerda
+Bottom middle	Em baixo ao centro
+Bottom right	Em baixo à direita
+Sends a notification, to see where it lands.	Envia uma notificação, para veres onde aparece.
+Send one	Enviar uma
+This is where they pop up.	É aqui que aparecem.
+Notification position	Posição das notificações
+Where notifications pop up	Onde aparecem as notificações
+How it looks	O aspeto que tem
+In the panel look	No visual dos painéis
+Drawn by Aequalyn in the look Atelier gives it (Panels: Context menu). Off: labwc's own menu.	Desenhado pelo Aequalyn com o visual que o Atelier lhe dá (Painéis: Menu de contexto). Desligado: o menu do próprio labwc.
+Right-click menu	Menu do clique direito
+Desktop right-click menu	Menu do clique direito no ambiente de trabalho
+A right click on the desktop opens this menu, in the look Atelier gives it (Panels: Context menu).	Um clique direito no ambiente de trabalho abre este menu, com o visual que o Atelier lhe dá (Painéis: Menu de contexto).
+Reload Hyprland	Recarregar o Hyprland
+Your time zone, and how the time shows on the bar.	O teu fuso horário e como a hora aparece na barra.
+Now %1 (%2).	Agora %1 (%2).
+Search a city, or an offset such as UTC+2	Procura uma cidade ou um desvio como UTC+2
+No time zone by that name. Try a larger city near you.	Não há nenhum fuso com esse nome. Tenta uma cidade maior perto de ti.
+Waiting for your approval…	À espera da tua aprovação…
+It could not be changed: %1	Não foi possível alterar: %1
+the approval was not given	a aprovação não foi dada
+Setting the time	Acertar a hora
+Set the time from the internet	Acertar a hora pela internet
+The clock is right to the second.	O relógio está certo ao segundo.
+Set it yourself	Acertar à mão
+A time of your own; the internet's is then turned off.	Uma hora tua; a da internet é então desligada.
+Set the time	Acertar a hora
+24 hours	24 horas
+12 hours	12 horas
+Struts shrink the window area from an edge, like outer gaps. Negative values pull windows outward.	As margens reservadas encolhem a área das janelas a partir de um lado, como espaços exteriores. Valores negativos puxam as janelas para fora.
+Left strut	Margem reservada à esquerda
+Right strut	Margem reservada à direita
+Top strut	Margem reservada em cima
+Bottom strut	Margem reservada em baixo
+Show the insert hint	Mostrar o indicador de inserção
+Where a window will land while you move it.	Onde uma janela vai ficar enquanto a moves.
+Insert hint colour	Cor do indicador de inserção
+Tab indicator	Indicador de separadores
+Drawn beside columns in tabbed display (Super + W toggles a column).	Desenhado ao lado das colunas em separadores (Super + W alterna uma coluna).
+Show tab indicator	Mostrar o indicador de separadores
+Hide for a single window	Esconder com uma só janela
+X-ray blur	Desfoque de raios X
+Blur the wallpaper behind a window, ignoring other windows below it. Off blurs everything below (experimental, and costs more).	Desfoca o fundo atrás de uma janela, ignorando outras janelas por baixo. Desligado desfoca tudo o que está por baixo (experimental e mais pesado).
+Draw behind windows	Desenhar atrás das janelas
+The shadow goes behind the window, not only around it, so nothing shows through rounded corners.	A sombra fica atrás da janela, não só à volta, para nada se ver nos cantos arredondados.
+Shadow colour	Cor da sombra
+Inactive shadow colour	Cor da sombra inativa
+Empty follows niri's paler shadow	Vazio segue a sombra mais clara do niri
+How windows open, close and move. Springs also follow touchpad swipes.	Como as janelas abrem, fecham e se movem. As molas seguem também os gestos no touchpad.
+Window opening	Abertura de janelas
+Opening curve	Curva de abertura
+Window closing	Fecho de janelas
+Closing curve	Curva de fecho
+Movement damping	Amortecimento do movimento
+1 settles without bouncing; lower bounces at the end.	1 assenta sem ressaltar; menos ressalta no fim.
+Movement stiffness	Rigidez do movimento
+Higher is quicker and firmer; lower is slower and softer.	Mais alto é mais rápido e firme; mais baixo é mais lento e suave.
+Slowdown	Abrandamento
+The keyboard layout and options, the touchpad, the mouse and pointer focus. The keys themselves are on their own page.	A disposição e as opções do teclado, o touchpad, o rato e o foco do ponteiro. As teclas em si estão na sua própria página.
+Layout options	Opções da disposição
+xkb options, for example compose:ralt or ctrl:nocaps.	Opções xkb, por exemplo compose:ralt ou ctrl:nocaps.
+Num Lock at startup	Num Lock ao arrancar
+Key repeat	Repetição de teclas
+Delay before repeating	Atraso antes de repetir
+Repeat rate	Velocidade de repetição
+Disable while typing	Desativar ao escrever
+The touchpad stops answering while the keyboard is in use.	O touchpad deixa de responder enquanto usas o teclado.
+Off with an external mouse	Desligado com um rato externo
+Ignore the touchpad while another mouse or touchpad is plugged in.	Ignorar o touchpad enquanto outro rato ou touchpad estiver ligado.
+Tap and drag	Tocar e arrastar
+Tap, hold and move to drag a window or select text.	Toca, mantém e move para arrastar uma janela ou selecionar texto.
+Acceleration profile	Perfil de aceleração
+Adaptive (default)	Adaptativo (predefinição)
+Adaptive	Adaptativo
+Acceleration speed	Velocidade de aceleração
+Scroll method	Método de deslocamento
+Two fingers (default)	Dois dedos (predefinição)
+Two fingers	Dois dedos
+Natural scrolling on the mouse	Deslocamento natural no rato
+No scrolling	Sem deslocamento
+Pointer focus	Foco do ponteiro
+Move the pointer to a focused window	Mover o ponteiro para a janela em foco
+The pointer follows keyboard focus into the newly focused window.	O ponteiro segue o foco do teclado para a nova janela em foco.
+Focus follows the pointer	O foco segue o ponteiro
+Windows gain focus as the pointer moves over them.	As janelas ganham foco quando o ponteiro passa por cima.
+Centering and workspaces	Centrar e áreas de trabalho
+Center the focused column	Centrar a coluna em foco
+Follow layout	Seguir a disposição
+On overflow	Quando não couber
+Center a lone column	Centrar uma coluna sozinha
+A workspace with a single column always centers it.	Uma área de trabalho com uma só coluna centra-a sempre.
+Empty workspace above the first	Área de trabalho vazia acima da primeira
+Adds an empty workspace before the first one, as well as after the last.	Adiciona uma área de trabalho vazia antes da primeira, tal como depois da última.
+Window rules	Regras de janelas
+How specific apps open: floating, on a screen, at a size, with blur. Rules run top to bottom; later ones win.	Como certas aplicações abrem: flutuantes, num ecrã, com um tamanho, com desfoque. As regras correm de cima para baixo; as últimas ganham.
+App id and title are regular expressions — niri's pick-window message shows a window's own, and ^…$ means an exact match. Both together must match; either alone is enough. An exclusion takes matching windows back out, and floating/active choices match the window as it is now. Only the settings you change are written, so “Off” here means niri sets it false, not “leave it alone”. New windows only: rules for opening apply when a window first opens.	O id da aplicação e o título são expressões regulares; a mensagem pick-window do niri mostra os de uma janela, e ^…$ significa correspondência exata. Os dois juntos têm de corresponder; um só também basta. Uma exclusão volta a retirar as janelas correspondentes, e as escolhas flutuante/ativa olham para a janela como está agora. Só se escrevem as definições que mudas, por isso «Desligado» aqui quer dizer que o niri o desliga, não «deixar estar». Só janelas novas: as regras de abertura aplicam-se quando uma janela abre pela primeira vez.
+Rule %1	Regra %1
+Needs an app id or a title — without one this rule is not saved.	Precisa de um id de aplicação ou de um título; sem isso esta regra não é guardada.
+App id	Id da aplicação
+Floating	Flutuante
+Maximized	Maximizada
+Maximized to the edges	Maximizada até às margens
+Focus when it opens	Dar foco ao abrir
+Display	Apresentação
+Tabbed	Em separadores
+Open on workspace	Abrir na área de trabalho
+Open on screen	Abrir no ecrã
+Blur behind the window	Desfoque atrás da janela
+Hide from screen capture	Esconder da captura de ecrã
+Blocked out of screencasts, for password managers and messengers.	Tapado nas transmissões de ecrã, para gestores de palavras-passe e mensagens.
+Remove rule	Remover a regra
+Add a window rule	Adicionar uma regra de janela
+Rules are written to ~/.config/niri/aequalyn/window-rules.kdl and included after Aequalyn's built-in rules, so yours win over them. For rules by hand (more matchers and settings than this page has), edit ~/.config/niri/config.kdl directly.	As regras são escritas em ~/.config/niri/aequalyn/window-rules.kdl e incluídas depois das do Aequalyn, por isso as tuas ganham. Para regras à mão (mais filtros e definições do que aqui), edita diretamente ~/.config/niri/config.kdl.
+Per-app window rules	Regras de janelas por aplicação
+Open floating	Abrir flutuante
+Open on a workspace	Abrir numa área de trabalho
+Open on a screen	Abrir num ecrã
+Focused windows	Janelas em foco
+Touchpad acceleration profile	Perfil de aceleração do touchpad
+Touchpad acceleration speed	Velocidade de aceleração do touchpad
+Touchpad scroll method	Método de deslocamento do touchpad
+Mouse acceleration profile	Perfil de aceleração do rato
+Mouse acceleration speed	Velocidade de aceleração do rato
+Mouse scroll method	Método de deslocamento do rato
+A tap-and-drag continues even if your finger briefly leaves the pad.	O tocar e arrastar continua mesmo que o dedo saia um instante do touchpad.
+Active windows only	Só janelas ativas
+Blur noise	Ruído do desfoque
+Blur saturation	Saturação do desfoque
+Choosing the workspace you are already on returns to the previous one.	Escolher a área de trabalho onde já estás volta à anterior.
+Default (left, right, middle)	Predefinição (esquerda, direita, meio)
+Disable while a trackpoint is used	Desativar enquanto se usa um trackpoint
+Draw border with background	Desenhar a moldura com fundo
+Except app id	Exceto id da aplicação
+Except title	Exceto título
+Floating offset X	Flutuante, desvio X
+Floating offset Y	Flutuante, desvio Y
+Floating position	Posição flutuante
+Floating windows only	Só janelas flutuantes
+Global (default)	Global (predefinição)
+Hold the scroll button	Manter o botão de deslocamento premido
+How fast this app scrolls, compared with your usual speed.	A velocidade a que esta aplicação desliza, comparada com a habitual.
+Keep dragging after lifting a finger	Continuar a arrastar depois de levantar o dedo
+Left, middle, right	Esquerda, meio, direita
+Left, right, middle	Esquerda, direita, meio
+Left-handed mouse	Rato para canhotos
+Left-handed touchpad	Touchpad para canhotos
+Lets a variable-refresh screen refresh with this window.	Deixa um ecrã de taxa variável atualizar ao ritmo desta janela.
+Maximum height	Altura máxima
+Maximum width	Largura máxima
+Middle-click with both buttons	Clique do meio com os dois botões
+Middle-click with both buttons on the touchpad	Clique do meio com os dois botões do touchpad
+Middle-click with both mouse buttons	Clique do meio com os dois botões do rato
+Minimum height	Altura mínima
+Minimum width	Largura mínima
+Moving the pointer to the very corner opens and closes the overview.	Levar o ponteiro mesmo ao canto abre e fecha a vista geral.
+Needs something to match on — an app id, a title, an exclusion, or a floating/active choice. Without one this rule is not saved.	Precisa de algo a que corresponder: um id de aplicação, um título, uma exclusão ou a escolha flutuante/ativa. Sem isso esta regra não é guardada.
+Overview from the top-left corner	Vista geral a partir do canto superior esquerdo
+Per window	Por janela
+Press a workspace key twice to go back	Premir duas vezes a tecla de uma área de trabalho para voltar
+Pressing the left and right buttons together clicks the middle button.	Premir os botões esquerdo e direito ao mesmo tempo clica no do meio.
+Pressing the left and right ends together clicks the middle button.	Premir as extremidades esquerda e direita ao mesmo tempo clica no botão do meio.
+Remember the layout	Lembrar a disposição
+Swap the mouse's left and right buttons.	Troca os botões esquerdo e direito do rato.
+Swap the touchpad's left and right ends.	Troca as extremidades esquerda e direita do touchpad.
+Tabbed stacks this app's windows as tabs in one column.	«Em separadores» empilha as janelas desta aplicação como separadores numa coluna.
+Tap buttons	Botões dos toques
+The touchpad stops answering while the trackpoint moves.	O touchpad deixa de responder enquanto o trackpoint se move.
+Touchpad scroll speed	Velocidade de deslocamento do touchpad
+Variable refresh rate	Taxa de atualização variável
+With button scrolling, one press starts it and another stops it, instead of holding the button down.	No deslocamento por botão, um toque começa e outro para, em vez de o manter premido.
+Active in column only	Só a ativa da coluna
+Add a layer rule	Adicionar uma regra de camada
+All captures	Todas as capturas
+At startup only	Só ao arrancar
+Blur behind pop-ups	Desfoque atrás dos pop-ups
+Blur behind the surface	Desfoque atrás da superfície
+Border active colour	Cor da moldura ativa
+Border inactive colour	Cor da moldura inativa
+Border urgent colour	Cor da moldura urgente
+Clip to geometry	Recortar à geometria
+Except namespace	Exceto espaço de nomes
+Float up and down	Flutuar para cima e para baixo
+Focus ring width	Largura do anel de foco
+Focused windows only	Só janelas em foco
+For wallpaper surfaces: drawn inside the overview backdrop, without input.	Para superfícies de fundo: desenhadas dentro do fundo da vista geral, sem entrada.
+Hide from capture	Esconder das capturas
+How panels and surfaces look: blur, opacity, shadows and capture blocking. Rules run top to bottom; later ones win.	O aspeto dos painéis e das superfícies: desfoque, opacidade, sombras e bloqueio de captura. As regras correm de cima para baixo; as últimas ganham.
+Layer	Camada
+Layer rules	Regras de camadas
+Namespace	Espaço de nomes
+Needs something to match on — a namespace, an exclusion, a layer, or a startup choice. Without one this rule is not saved.	Precisa de algo a que corresponder: um espaço de nomes, uma exclusão, uma camada ou a escolha de arranque. Sem isso esta regra não é guardada.
+Niri's travelling floating surfaces.	As superfícies flutuantes viajantes do niri.
+Niri's travelling floating windows.	As janelas flutuantes viajantes do niri.
+Panel blur	Desfoque dos painéis
+Per-surface layer rules	Regras de camadas por superfície
+Place within the backdrop	Colocar dentro do fundo
+Pop-up X-ray blur	Desfoque de raios X dos pop-ups
+Pop-up blur noise	Ruído do desfoque dos pop-ups
+Pop-up blur saturation	Saturação do desfoque dos pop-ups
+Pop-up corner radius	Raio dos cantos dos pop-ups
+Pop-up opacity	Opacidade dos pop-ups
+Ring active colour	Cor do anel ativo
+Ring inactive colour	Cor do anel inativo
+Ring urgent colour	Cor do anel urgente
+Rules are written to ~/.config/niri/aequalyn/layer-rules.kdl and included after Aequalyn's built-in rules, so yours win over them. For rules by hand (more matchers and settings than this page has), edit ~/.config/niri/config.kdl directly.	As regras são escritas em ~/.config/niri/aequalyn/layer-rules.kdl e incluídas depois das do Aequalyn, por isso as tuas ganham. Para regras à mão (mais filtros e definições do que aqui), edita diretamente ~/.config/niri/config.kdl.
+Screencast target only	Só o alvo da transmissão
+Tab active colour	Cor do separador ativo
+Tab inactive colour	Cor do separador inativo
+Tab urgent colour	Cor do separador urgente
+The namespace is a regular expression — niri's layers message lists the ones open now, and ^…$ means an exact match. Only the settings you change are written, so “Off” here means niri sets it false, not “leave it alone”.	O espaço de nomes é uma expressão regular; a mensagem layers do niri lista os abertos agora, e ^…$ significa correspondência exata. Só se escrevem as definições que mudas, por isso «Desligado» aqui quer dizer que o niri o desliga, não «deixar estar».
+Tiled state	Estado em mosaico
+Urgent windows only	Só janelas urgentes
+2026-11-16 — ISO	2026-11-16 — ISO
+Arch Linux	Arch Linux
+BGR	BGR
+Celsius	Celsius
+Dwindle, Master, Scrolling, Monocle.	Dwindle, Master, Scrolling, Monocle.
+Fahrenheit	Fahrenheit
+PEAP	PEAP
+RGB	RGB
+Super + Ctrl + V	Super + Ctrl + V
+TTLS	TTLS
+Expo	Expo
+Quad	Quad
+Cubic	Cubic

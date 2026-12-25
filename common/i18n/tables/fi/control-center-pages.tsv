@@ -1,0 +1,871 @@
+0: higher wins when several are near	0: suurempi voittaa, kun lähellä on useita
+1  2  3  4  5 — Numbers	1  2  3  4  5 — Numerot
+1 screen	1 näyttö
+11/16/2026 — Month first	11/16/2026 — Kuukausi ensin
+16/11/2026 — Day first	16/11/2026 — Päivä ensin
+A different scene every few minutes, never the same one twice running.	Eri kohtaus muutaman minuutin välein, ei koskaan samaa kahdesti peräkkäin.
+A moving scene with the ae mark or the aequalyn name when the computer has been left alone. Any key or move of the mouse brings the desktop back.	Liikkuva kohtaus, jossa on ae-merkki tai nimi aequalyn, kun tietokone on jätetty yksin. Mikä tahansa näppäin tai hiiren liike palauttaa työpöydän.
+A name, if you want one	Nimi, jos haluat
+A new scene every	Uusi kohtaus joka
+A restore point you can start from Limine, or restore from here.	Palautuspiste, jonka voit käynnistää Liminestä tai palauttaa täältä.
+A scrolling row	Vieritettävä rivi
+A slider under the volume.	Liukusäädin äänenvoimakkuuden alla.
+A small clock in a corner of every scene.	Pieni kello jokaisen kohtauksen kulmassa.
+A theme brings its wallpapers	Teema tuo taustakuvansa mukanaan
+A theme is a folder in ~/.config/aequalyn/themes: a theme.json with its name and colours, and a backgrounds folder with one or more wallpapers. It shows here and in Super + T as soon as it is there.	Teema on kansio sijainnissa ~/.config/aequalyn/themes: theme.json, jossa on nimi ja värit, sekä backgrounds-kansio, jossa on yksi tai useampi taustakuva. Se näkyy täällä ja Super + T -valikossa heti, kun se on siellä.
+A town, like Bucharest	Paikkakunta, esim. Bukarest
+A town, or empty for where your connection says you are. From wttr.in, every half hour.	Paikkakunta, tai tyhjä, jos käytetään yhteytesi ilmoittamaa sijaintia. Palvelusta wttr.in puolen tunnin välein.
+Above 100% can distort.	Yli 100% ääni voi säröytyä.
+Active border.	Aktiivinen reuna.
+Active colour	Aktiivinen väri
+Active title text.	Aktiivisen otsikon teksti.
+Add	Lisää
+Add a dock	Lisää telakka
+Add a keybind	Lisää pikanäppäin
+Add item	Lisää kohta
+Add separator	Lisää erotin
+Add your own theme	Lisää oma teema
+Address, like 192.168.1.20/24	Osoite, esim. 192.168.1.20/24
+Aequalyn presets	Aequalynin esiasetukset
+Aequalyn's shell does not override labwc's window layout.	Aequalyn ei muuta labwc:n ikkuna-asettelua.
+After	Jälkeen
+All the accent	Kaikki korostusvärissä
+Allow restricted networks	Salli rajoitetut verkot
+Animations	Animaatiot
+Anonymous identity, e.g. anonymous@example.edu (if your network asks for one)	Anonyymi identiteetti, esim. anonymous@example.edu (jos verkkosi pyytää sellaista)
+Antialiasing	Reunojen pehmennys
+Any	Mikä tahansa
+Any installed font works, for the interface and for terminals, and changes apply at once. Fonts that are not monospaced are fitted to the terminal's grid.	Mikä tahansa asennettu fontti toimii käyttöliittymässä ja päätteissä, ja muutokset näkyvät heti. Muut kuin tasalevyiset fontit sovitetaan päätteen ruudukkoon.
+Applied	Otettu käyttöön
+Applies across the shell and supported apps/terminals.	Koskee käyttöliittymää ja tuettuja sovelluksia/päätteitä.
+Apply	Käytä
+Apply changes	Käytä muutoksia
+Apply details	Käytä tietoja
+Apply selected	Käytä valittua
+Apply the keys now	Ota näppäimet käyttöön nyt
+Applying…	Otetaan käyttöön…
+Apps use these colours too	Sovelluksetkin käyttävät näitä värejä
+Arrange	Järjestä
+Arrange outputs and resolution.	Järjestä näytöt ja tarkkuus.
+Arrange screens	Järjestä näytöt
+As each scene is made (in the theme's colours, in turning colours, or in greys), or all of them one way.	Niin kuin kukin kohtaus on tehty (teeman väreissä, vaihtuvissa väreissä tai harmaana), tai kaikki samalla tavalla.
+As made	Kuten tehty
+Automatic	Automaattinen
+Automatic (DHCP)	Automaattinen (DHCP)
+Automatic, or 576 to 9000	Automaattinen tai 576–9000
+Automatic, or like 1.1.1.1, 9.9.9.9	Automaattinen tai esim. 1.1.1.1, 9.9.9.9
+Background blur	Taustan sumennus
+Band, MAC address, IPv6 and MTU	Taajuusalue, MAC-osoite, IPv6 ja MTU
+Behind panels	Paneelien takana
+Best quality for music and videos. For calls also turns on the headset's microphone, at lower quality.	Paras laatu musiikille ja videoille. Puheluihin otetaan käyttöön myös kuulokemikrofoni, heikommalla laadulla.
+Best-effort system text rendering settings.	Järjestelmän tekstin piirtoasetukset, sikäli kuin mahdollista.
+Black shade and a plain blur, whatever the theme.	Musta varjostus ja tavallinen sumennus teemasta riippumatta.
+Blur behind see-through windows	Sumenna läpikuultavien ikkunoiden tausta
+Blur strength	Sumennuksen voimakkuus
+Blur windows	Sumenna ikkunat
+Border	Reuna
+Border width	Reunan leveys
+Borders	Reunat
+Bottom	Alhaalla
+Brightness	Kirkkaus
+Brightness, scale, and where each screen sits.	Kirkkaus, skaalaus ja kunkin näytön sijainti.
+Bring a setup back	Palauta kokoonpano
+Browse themes	Selaa teemoja
+Browse wallpapers	Selaa taustakuvia
+Browsers use these colours too	Selaimetkin käyttävät näitä värejä
+Button height	Painikkeiden korkeus
+Button hover background.	Painikkeen tausta osoittimen alla.
+Button hover corner radius	Painikkeen kulmien säde osoittimen alla
+Button icons (active).	Painikkeiden kuvakkeet (aktiivinen).
+Button icons (inactive).	Painikkeiden kuvakkeet (ei-aktiivinen).
+Button spacing	Painikkeiden väli
+Button width	Painikkeiden leveys
+Buttons	Painikkeet
+CA certificate file (optional)	CA-varmennetiedosto (valinnainen)
+Cancel	Peruuta
+Changes are written to ~/.config/niri/aequalyn/look.kdl and applied by niri at once.	Muutokset kirjoitetaan tiedostoon ~/.config/niri/aequalyn/look.kdl, ja niri ottaa ne heti käyttöön.
+Check again	Tarkista uudelleen
+Check now	Tarkista nyt
+Choose a file	Valitse tiedosto
+Choose a player, or let Media follow whichever one is active.	Valitse soitin tai anna Median seurata sitä, joka on aktiivinen.
+Clear	Tyhjennä
+Clear history	Tyhjennä historia
+Click a theme to preview it live for 10 seconds. Hit Apply to make it the login screen.	Napsauta teemaa esikatsellaksesi sitä 10 sekuntia. Käytä tekee siitä kirjautumisnäytön.
+Click any part of your desktop below, or just start typing.	Napsauta mitä tahansa työpöytäsi osaa alla tai ala vain kirjoittaa.
+Clock clicks	Kellon napsautukset
+Clock on the bar	Kello palkissa
+Close	Sulje
+Close button icon (active).	Sulkupainikkeen kuvake (aktiivinen).
+Colors	Värit
+Colour	Väri
+Colours	Värit
+Colours and wallpapers that belong together, or colours made from your wallpaper. Super + T picks one from anywhere.	Yhteen kuuluvia värejä ja taustakuvia, tai taustakuvastasi luotuja värejä. Super + T valitsee teeman mistä tahansa.
+Colours come from	Värien lähde
+Colours follow the wallpaper	Värit seuraavat taustakuvaa
+Colours from the wallpaper	Värit taustakuvasta
+Column width	Sarakkeen leveys
+Command	Komento
+Configure in rc.xml	Määritä rc.xml-tiedostossa
+Connect	Yhdistä
+Connect automatically	Yhdistä automaattisesti
+Connected	Yhdistetty
+Corner radius	Kulmien säde
+Corner to corner	Kulmasta kulmaan
+Could not read it.	Lukeminen ei onnistunut.
+Current wallpaper	Nykyinen taustakuva
+Darkness	Tummuus
+Date format	Päiväyksen muoto
+Delete now	Poista nyt
+Delete…	Poista…
+Description	Kuvaus
+Design your own cursor, and give the pointer trails and halos that follow it.	Suunnittele oma osoittimesi ja anna sille perässä kulkevia vanoja ja kehiä.
+Disconnect	Katkaise yhteys
+Drag elements from the palette onto the wallpaper preview. Drag placed elements to reposition. Save when ready.	Vedä osia paletista esikatseluun. Siirrä sijoitettuja osia vetämällä. Tallenna, kun olet valmis.
+Draw window shadows	Piirrä ikkunoiden varjot
+Drop shadows	Heittovarjot
+Each has its own type, shape, place and size: the tabs set the one shown above.	Jokaisella on oma tyyppi, muoto, paikka ja koko: välilehdet säätävät yllä näkyvää.
+Each side may use	Kumpikin puoli saa käyttää
+Each theme's look	Kunkin teeman ulkoasu
+Edit	Muokkaa
+Edit this shortcut	Muokkaa tätä pikanäppäintä
+Edit ~/.config/labwc/rc.xml, then run labwc --reconfigure to apply.	Muokkaa tiedostoa ~/.config/labwc/rc.xml ja ota se käyttöön komennolla labwc --reconfigure.
+Effects off	Tehosteet pois
+Effects on	Tehosteet päällä
+English (UK)	Englanti (Britannia)
+English (US)	Englanti (USA)
+Enter a new password to change it	Vaihda salasana kirjoittamalla uusi
+Every	Joka
+Every Media setting back to how it came. Your saved looks stay.	Kaikki Media-asetukset alkuperäisiksi. Tallentamasi ulkoasut säilyvät.
+Every Plume setting back to how it came. Your saved looks stay.	Kaikki Plume-asetukset alkuperäisiksi. Tallentamasi ulkoasut säilyvät.
+Every account on this machine	Kaikki tämän koneen tilit
+Every clipboard setting back to how it came. Your saved clips stay.	Kaikki leikepöydän asetukset alkuperäisiksi. Tallentamasi leikkeet säilyvät.
+Every colour in turn	Jokainen väri vuorollaan
+Every key Hyprland uses, changed by pressing your own. Super + Alt + K.	Kaikki Hyprlandin käyttämät näppäimet; vaihda painamalla omaasi. Super + Alt + K.
+Every key back to how Aequalyn ships it, and the keys you made here gone.	Kaikki näppäimet Aequalynin oletuksiksi, ja täällä tekemäsi poistuvat.
+Every key back to how Aequalyn ships it, and your descriptions and commands gone.	Kaikki näppäimet Aequalynin oletuksiksi, ja kuvauksesi ja komentosi poistuvat.
+Every new wallpaper repaints the desktop, apps and terminals.	Jokainen uusi taustakuva värittää työpöydän, sovellukset ja päätteet uudelleen.
+Every other window	Kaikki muut ikkunat
+Every switcher setting back to how it came. The layout you picked stays.	Kaikki vaihtajan asetukset alkuperäisiksi. Valitsemasi asettelu säilyy.
+Every wallpaper repaints the desktop. Set on the Theme page.	Jokainen taustakuva värittää työpöydän uudelleen. Asetetaan Teema-sivulla.
+Everything matches	Kaikki sopii yhteen
+Everything you copied, text and images: what is kept, how it pastes, and how the picker looks.	Kaikki kopioimasi, teksti ja kuvat: mitä säilytetään, miten se liitetään ja miltä valitsin näyttää.
+External on the left, internal on the right.	Ulkoinen vasemmalla, sisäinen oikealla.
+Files, settings windows and other GTK apps match your desktop. Off leaves them as they come.	Tiedostot, asetusikkunat ja muut GTK-sovellukset sopivat työpöytääsi. Pois jättää ne ennalleen.
+Find a shortcut	Etsi pikanäppäin
+Find out	Ota selvää
+Find the pointer	Etsi osoitin
+Fixed	Kiinteä
+Focus ring	Kohdistusrengas
+Focused window	Kohdistettu ikkuna
+Follow a player	Seuraa soitinta
+Font	Fontti
+Font size	Fonttikoko
+Fonts and text size used across the shell, terminals, and apps.	Käyttöliittymän, päätteiden ja sovellusten fontit ja tekstikoko.
+Forget	Unohda
+Forget the looks	Unohda ulkoasut
+French	Ranska
+From	Alkaen
+From a file you saved before.	Aiemmin tallentamastasi tiedostosta.
+From the theme	Teemasta
+Full	Täysi
+Gaps	Välit
+Gaps, corners, borders, opacity, blur and shadows as niri draws them.	Välit, kulmat, reunat, peittävyys, sumennus ja varjot sellaisina kuin niri ne piirtää.
+Gateway, like 192.168.1.1	Yhdyskäytävä, esim. 192.168.1.1
+Generated files	Luodut tiedostot
+German	Saksa
+Go to sleep when I'm away	Siirry lepotilaan, kun olen poissa
+Good afternoon	Hyvää iltapäivää
+Good evening	Hyvää iltaa
+Good morning	Hyvää huomenta
+Gradient	Liukuväri
+Greys	Harmaat
+Headphones sound	Kuulokkeiden ääni
+Height	Korkeus
+Hidden network	Piilotettu verkko
+Hours	Tunnit
+How it looks when locked	Miltä lukittuna näyttää
+How loud, and what it plays through.	Kuinka kovaa ja minkä kautta soitetaan.
+How much each panel darkens the desktop behind it. The middle is each panel's own shade.	Kuinka paljon kukin paneeli tummentaa työpöytää takanaan. Keskikohta on paneelin oma sävy.
+How much of the bar each part may use before its widgets scroll (with the mouse wheel). A third each keeps them equal on any screen.	Kuinka suuren osan palkista kukin osa saa käyttää, ennen kuin sen pienoisohjelmat vierivät (hiiren rullalla). Kolmannes kullekin pitää ne tasaisina kaikilla näytöillä.
+How much of the screen a window takes. Applied to every open window and to new ones.	Kuinka suuren osan näytöstä ikkuna vie. Koskee kaikkia avoimia ja uusia ikkunoita.
+How often	Kuinka usein
+How solid it is	Kuinka peittävä se on
+How the time shows on the bar.	Miten kellonaika näkyy palkissa.
+How windows share the screen. Each workspace keeps its own choice.	Miten ikkunat jakavat näytön. Jokainen työtila pitää oman valintansa.
+Hyprland layouts	Hyprlandin asettelut
+Hyprland's own arrangement	Hyprlandin oma järjestys
+I  II  III  IV  V — Roman	I  II  III  IV  V — Roomalaiset
+I've signed in — check again	Olen kirjautunut, tarkista uudelleen
+IPC socket	IPC-pistoke
+In the picker, the bar, dock and windows take the colours of the theme you are on until you pick one or close it.	Valitsimessa palkki, telakka ja ikkunat ottavat kohdalla olevan teeman värit, kunnes valitset jonkin tai suljet sen.
+In what pattern	Millä kuviolla
+Inactive border.	Ei-aktiivinen reuna.
+Inactive colour	Ei-aktiivinen väri
+Inactive opacity	Ei-aktiivisten peittävyys
+Inactive title text.	Ei-aktiivisen otsikon teksti.
+Installed SDDM themes	Asennetut SDDM-teemat
+Instant uses the blur strength of see-through windows (Windows tab).	Heti käyttää läpikuultavien ikkunoiden sumennuksen voimakkuutta (Ikkunat-välilehti).
+It hides its name	Se piilottaa nimensä
+It waits while something keeps the screen awake, a video for instance.	Se odottaa, kun jokin pitää näytön hereillä, esimerkiksi video.
+Its own	Oma
+Its own for this network	Oma tälle verkolle
+Its own, picked for new ones	Oma, valittu uusille
+Join	Liity
+Join a hidden network	Liity piilotettuun verkkoon
+Join it by itself whenever it is near.	Liity itsestään aina, kun se on lähellä.
+Joined before	Käytetty aiemmin
+Keep	Säilytä
+Keep awake now	Pidä hereillä nyt
+Keep border when undecorated	Säilytä reuna ilman kehystä
+Keep every workspace slot visible, including ones with no windows.	Näytä kaikki työtilat, myös ne, joissa ei ole ikkunoita.
+Keep your setup, or move it to another computer. Snapshots go back in time.	Säilytä kokoonpanosi tai siirrä se toiselle tietokoneelle. Tilannevedoksilla palaat ajassa taaksepäin.
+Kept with the network on this machine. Addresses, the band and the MAC address count from the next connection: it reconnects at once.	Tallennetaan verkon mukana tälle koneelle. Osoitteet, taajuusalue ja MAC-osoite pätevät seuraavasta yhteydestä: se yhdistää heti uudelleen.
+Keyboard layout	Näppäimistöasettelu
+Keyboard shortcuts is turned off. Turn it on above to see the keys.	Pikanäppäimet on pois käytöstä. Ota se käyttöön yllä nähdäksesi näppäimet.
+Keys	Näppäimet
+Keys for commands of your choosing. Pick the key after you have said what it should do.	Näppäimet valitsemillesi komennoille. Valitse näppäin, kun olet kertonut, mitä sen pitää tehdä.
+Keys may be written labwc-style (W-A-k) or in words (Super + Alt + K).	Näppäimet voi kirjoittaa labwc:n tapaan (W-A-k) tai sanoin (Super + Alt + K).
+Keys that live elsewhere	Muualla asetettavat näppäimet
+Label	Nimiö
+Layout	Asettelu
+Left	Vasen
+Left click	Ykköspainike
+Left click does nothing	Ykköspainike ei tee mitään
+Left click opens clock settings	Ykköspainike avaa kellon asetukset
+Left click opens the calendar	Ykköspainike avaa kalenterin
+Left to right	Vasemmalta oikealle
+Less free than	Vapaana vähemmän kuin
+Lighter desktop	Kevyempi työpöytä
+Lock	Lukitse
+Lock now to see it	Lukitse nyt nähdäksesi sen
+Lock screen editor	Lukitusnäytön muokkain
+Lock the screen when I'm away	Lukitse näyttö, kun olen poissa
+Login screens	Kirjautumisnäytöt
+Logo above	Logo yllä
+Logo below	Logo alla
+Logo left	Logo vasemmalla
+Logo right	Logo oikealla
+Look again	Etsi uudelleen
+Look at something far away for twenty seconds. Quiet while you are away.	Katso jotain kaukaista kaksikymmentä sekuntia. Hiljaa, kun olet poissa.
+Look for devices	Etsi laitteita
+Looking for devices…	Etsitään laitteita…
+Looking for networks…	Etsitään verkkoja…
+Looking…	Etsitään…
+Low	Matala
+Lower lets the wallpaper show through.	Pienempi antaa taustakuvan kuultaa läpi.
+Made from your wallpaper by matugen, or taken from a theme.	Matugen luo ne taustakuvastasi, tai ne otetaan teemasta.
+Matches	Vastaa
+Media is off: the bar shows the plain Now playing. Turn it on above, and it starts at once.	Media on pois käytöstä: palkissa näkyy pelkkä Nyt soi. Ota se käyttöön yllä, niin se käynnistyy heti.
+Medium	Keskitaso
+Microphone	Mikrofoni
+Microphone level	Mikrofonin taso
+Middle click	Keskipainike
+Monospace font	Tasalevyinen fontti
+Move a widget with the arrows, or hide it with its switch. When a part is full, its widgets scroll.	Siirrä pienoisohjelmaa nuolilla tai piilota se kytkimellään. Kun osa on täynnä, sen pienoisohjelmat vierivät.
+Mute	Mykistä
+NIRI_SOCKET is not set	NIRI_SOCKET ei ole asetettu
+Natural scrolling on the touchpad	Luonnollinen vieritys kosketuslevyllä
+Tap to click on the touchpad	Napsauta napauttamalla kosketuslevyä
+Tap with one finger to click, with two fingers to right-click.	Napsauta yhdellä sormella, avaa pikavalikko kahdella.
+Two-finger click on the touchpad	Kahden sormen painallus kosketuslevyllä
+Press with two fingers anywhere for a right-click, three for a middle-click.	Paina kahdella sormella missä tahansa kakkospainiketta varten, kolmella keskipainiketta varten.
+Nearby	Lähellä
+Nearly empty	Lähes tyhjä
+Network details	Verkon tiedot
+Network name	Verkon nimi
+Network sign-in	Verkkoon kirjautuminen
+Networks around you	Verkot ympärilläsi
+Neutral	Neutraali
+Never locks by itself	Ei koskaan lukitu itsestään
+New Aequalyn arrives here as soon as it is published.	Uusi Aequalyn saapuu tänne heti, kun se julkaistaan.
+New each time	Uusi joka kerta
+New network	Uusi verkko
+Next	Seuraava
+Next look	Seuraava ulkoasu
+No	Ei
+No Bluetooth adapter was found.	Bluetooth-sovitinta ei löytynyt.
+No Bluetooth here	Ei Bluetoothia
+No SDDM themes found. Install some into /usr/share/sddm/themes first.	SDDM-teemoja ei löytynyt. Asenna ensin joitakin kansioon /usr/share/sddm/themes.
+No Wi-Fi adapter was found.	Wi-Fi-sovitinta ei löytynyt.
+No Wi-Fi here	Ei Wi-Fiä
+No adapter.	Ei sovitinta.
+No description	Ei kuvausta
+No media players are available yet. Start a music app or play audio in a browser.	Soittimia ei ole vielä saatavilla. Käynnistä musiikkisovellus tai toista ääntä selaimessa.
+No microphone was found.	Mikrofonia ei löytynyt.
+No networks found. Look again in a moment.	Verkkoja ei löytynyt. Etsi hetken päästä uudelleen.
+No themes found. A theme is a folder with a theme.json and a backgrounds folder.	Teemoja ei löytynyt. Teema on kansio, jossa on theme.json ja backgrounds-kansio.
+Noise	Kohina
+None	Ei mitään
+Not available on niri	Ei saatavilla nirissä
+Not controlled by the shell	Aequalyn ei ohjaa tätä
+Nothing here yet.	Täällä ei ole vielä mitään.
+Nothing locks, dims or sleeps until you turn this off. Super + Shift + C does the same.	Mikään ei lukitu, himmene tai nukahda, ennen kuin poistat tämän käytöstä. Super + Shift + C tekee saman.
+Nothing to play through was found.	Toistolaitetta ei löytynyt.
+Nowhere	Ei missään
+Off now	Pois nyt
+Off: it never locks by itself, not even before sleeping.	Pois: se ei koskaan lukitu itsestään, ei edes ennen lepotilaa.
+Off: only yours may use it.	Pois: vain sinun tilisi saa käyttää sitä.
+Offset	Siirtymä
+On a schedule	Aikataulun mukaan
+On now	Päällä nyt
+On the primary dock	Päätelakalla
+Once each time. Quiet on a computer without a battery.	Kerran joka kerta. Hiljaa tietokoneessa, jossa ei ole akkua.
+One big, the rest stacked	Yksi iso, loput pinossa
+One look everywhere	Sama ulkoasu kaikkialla
+One that does not show in the list: its name, and its password when it has one.	Verkko, joka ei näy luettelossa: sen nimi ja salasana, jos sellainen on.
+Only used while this switch is on.	Käytössä vain, kun tämä kytkin on päällä.
+Opacity	Peittävyys
+Open	Avaa
+Open apps that aren't pinned	Avoimet sovellukset, joita ei ole kiinnitetty
+Open captive portal logins and join enterprise networks like eduroam.	Avaa verkkojen kirjautumissivuja ja liity organisaatioverkkoihin, kuten eduroamiin.
+Open folder	Avaa kansio
+Open login page	Avaa kirjautumissivu
+Open picker	Avaa valitsin
+Open rc.xml	Avaa rc.xml
+Open switcher	Avaa vaihtaja
+Open the clipboard history	Avaa leikepöydän historia
+Open the folder	Avaa kansio
+Open the labwc config folder	Avaa labwc:n asetuskansio
+Open the niri config folder	Avaa nirin asetuskansio
+Open the themes folder	Avaa teemakansio
+Other windows	Muut ikkunat
+Others see this computer while you look for devices.	Muut näkevät tämän tietokoneen, kun etsit laitteita.
+Pair	Muodosta pari
+Passes	Kierrokset
+Password	Salasana
+Per-workspace layout cycling	Asettelun vaihto työtiloittain
+Pick a look for any of them and the others take it.	Valitse ulkoasu yhdelle niistä, niin muut ottavat saman.
+Pick a theme above to preview and apply it.	Valitse teema yltä esikatsellaksesi ja käyttääksesi sitä.
+Pick on screen	Valitse näytöltä
+Picking one goes back to a theme's colours.	Teeman valinta palauttaa sen värit.
+Play sound through	Toista ääni laitteella
+Plume draws your cursor and the trails and halos around it. Turn it on above, and it starts at once.	Plume piirtää osoittimesi ja sen ympärillä olevat vanat ja kehät. Ota se käyttöön yllä, niin se käynnistyy heti.
+Portrait, Landscape, Stage, Bento, Mosaic and the rest.	Portrait, Landscape, Stage, Bento, Mosaic ja muut.
+Press “Look for devices” to find something new.	Etsi uutta painamalla ”Etsi laitteita”.
+Preview	Esikatsele
+Preview selected (10s)	Esikatsele valittua (10 s)
+Previewing…	Esikatsellaan…
+Previous	Edellinen
+Put your device in pairing mode. Once paired, it is remembered.	Aseta laitteesi pariliitostilaan. Kun pari on muodostettu, se muistetaan.
+Quick actions	Pikatoiminnot
+Random	Satunnainen
+Reading ~/.config/labwc/rc.xml…	Luetaan ~/.config/labwc/rc.xml…
+Reading ~/.config/niri/aequalyn/keys.kdl and user-keys.kdl…	Luetaan ~/.config/niri/aequalyn/keys.kdl ja user-keys.kdl…
+Reading…	Luetaan…
+Really clear?	Tyhjennetäänkö varmasti?
+Really reset?	Palautetaanko varmasti?
+Refresh	Päivitä
+Refresh list	Päivitä luettelo
+Reload	Lataa uudelleen
+Reload labwc after editing rc.xml by hand.	Lataa labwc uudelleen, kun olet muokannut rc.xml-tiedostoa käsin.
+Reload labwc's configuration after editing rc.xml.	Lataa labwc:n asetukset uudelleen, kun olet muokannut rc.xml-tiedostoa.
+Reload niri after editing user-keys.kdl.	Lataa niri uudelleen, kun olet muokannut user-keys.kdl-tiedostoa.
+Remembered	Muistissa
+Remove	Poista
+Reset	Palauta
+Reset Media	Palauta Media
+Reset Plume	Palauta Plume
+Reset layout	Palauta asettelu
+Reset settings	Palauta asetukset
+Reset the switcher	Palauta vaihtaja
+Reset to default	Palauta oletus
+Restore now	Palauta nyt
+Restore points of the whole system, kept after each change. The ones in the Limine menu can be started from the boot menu.	Koko järjestelmän palautuspisteet, jotka tallennetaan jokaisen muutoksen jälkeen. Limine-valikossa olevat voi käynnistää käynnistysvalikosta.
+Restore…	Palauta…
+Reveal password	Näytä salasana
+Right	Oikea
+Right click	Kakkospainike
+Right click does nothing	Kakkospainike ei tee mitään
+Right click opens clock settings	Kakkospainike avaa kellon asetukset
+Right click opens the calendar	Kakkospainike avaa kalenterin
+Right now	Juuri nyt
+Right-click desktop menu items: reorder, edit, add, remove.	Työpöydän pikavalikon kohdat: järjestä, muokkaa, lisää, poista.
+Romanian	Romania
+Rounded corners	Pyöristetyt kulmat
+Run speed test	Tee nopeustesti
+Running from a snapshot	Käynnissä tilannevedoksesta
+SDDM autologin	Automaattinen SDDM-kirjautuminen
+Same font for UI and mono	Sama fontti käyttöliittymään ja päätteeseen
+Saturation	Kylläisyys
+Save	Tallenna
+Save as custom lock style	Tallenna omaksi lukitustyyliksi
+Save my setup	Tallenna kokoonpanoni
+Saved on this machine	Tallennettu tälle koneelle
+Saves the battery. Off: only the screen turns off.	Säästää akkua. Pois: vain näyttö sammuu.
+Say when it is full	Kerro, kun se on täynnä
+Scene	Kohtaus
+Screenshot, recording, and the colour picker, clipboard, calculator and keyboard shortcuts while their plugins are on.	Kuvakaappaus, tallennus sekä värivalitsin, leikepöytä, laskin ja pikanäppäimet, kun niiden liitännäiset ovat käytössä.
+Scroll on it to change the volume, click it to mute.	Säädä voimakkuutta vierittämällä sen päällä, mykistä napsauttamalla.
+Scrolling columns	Vieritettävät sarakkeet
+Search fonts for terminals and code...	Hae fontteja päätteisiin ja koodiin...
+Search fonts...	Hae fontteja...
+Search settings…	Hae asetuksista…
+Server domain, e.g. example.edu (checks you reach the real network)	Palvelimen toimialue, esim. example.edu (varmistaa, että verkko on aito)
+Set	Aseta
+Around every window, as soon as you let go.	Jokaisen ikkunan ympärillä heti, kun päästät irti.
+Settings are written to ~/.config/niri/aequalyn/look.kdl and reloaded as soon as they change.	Asetukset kirjoitetaan tiedostoon ~/.config/niri/aequalyn/look.kdl ja ladataan heti muutosten jälkeen.
+Settings for this network	Tämän verkon asetukset
+Settings, theme, bar, docks, layouts, pinned apps and the list of installed apps, in one file in your home folder.	Asetukset, teema, palkki, telakat, asettelut, kiinnitetyt sovellukset ja asennettujen luettelo yhdessä tiedostossa kotikansiossasi.
+Several colours flowing across the logo instead of one. Theme uses the theme's colours and changes with it.	Useita värejä virtaa logon yli yhden sijaan. Teema käyttää teeman värejä ja muuttuu sen mukana.
+Shadows	Varjot
+Shape	Muoto
+Shape, surface, lines, ornaments and shadow, the same on all of them.	Muoto, pinta, viivat, koristeet ja varjo, kaikissa samat.
+Shell-side layout cycling	Asettelun vaihto Aequalynilla
+Shortcut	Pikanäppäin
+Show	Näytä
+Show Fastfetch in a terminal	Näytä Fastfetch päätteessä
+Show between one and ten workspaces on each screen.	Näytä kullakin näytöllä yhdestä kymmeneen työtilaa.
+Show borders	Näytä reunat
+Show each theme on the whole desktop while choosing	Näytä kukin teema koko työpöydällä valittaessa
+Show empty workspaces	Näytä tyhjät työtilat
+Show seconds	Näytä sekunnit
+Show the date on the bar	Näytä päiväys palkissa
+Show the name beside the icon	Näytä nimi kuvakkeen vieressä
+Show the screensaver	Näytä näytönsäästäjä
+Show the time	Näytä kellonaika
+Show window title	Näytä ikkunan otsikko
+Showcase is off. Turn it on above, and your desktop widgets come back.	Showcase on pois käytöstä. Ota se käyttöön yllä, niin työpöydän pienoisohjelmat palaavat.
+Sign in	Kirjaudu
+Sleep	Lepotila
+Slight	Kevyt
+Smooth font edges.	Pehmeät kirjainten reunat.
+Softness	Pehmeys
+Solid color	Yksivärinen
+Some binds in keybinds.lua are not listed: a shape this page does not know yet.	Joitakin keybinds.lua-tiedoston näppäimiä ei näytetä: sivu ei vielä tunne niiden muotoa.
+Space and borders	Välit ja reunat
+Space and corners	Välit ja kulmat
+Space at the screen's edges	Tila näytön reunoilla
+Space between windows	Tila ikkunoiden välissä
+Space, corners and effects around every window, and what shows behind panels like this one.	Välit, kulmat ja tehosteet joka ikkunan ympärillä sekä se, mitä tällaisten paneelien takana näkyy.
+Split in half, again and again	Puolitetaan yhä uudelleen
+Spread	Leviäminen
+Start over	Aloita alusta
+Stop looking	Lopeta etsintä
+Stop test	Lopeta testi
+Super + Alt + K opens the shortcut editor.	Super + Alt + K avaa pikanäppäinten muokkaimen.
+Super + L does not change layouts on niri.	Super + L ei vaihda asettelua nirissä.
+Super + L steps through the layouts marked with a dot, Super + Shift + L goes back. Super + Ctrl + L, then a number, picks one.	Super + L käy läpi pisteellä merkityt asettelut, Super + Shift + L palaa. Super + Ctrl + L ja sitten numero valitsee yhden.
+Super + W opens the wallpaper picker over your desktop, from anywhere.	Super + W avaa taustakuvan valitsimen työpöydän päälle mistä tahansa.
+Surprise me	Yllätä minut
+System snapshots	Järjestelmän tilannevedokset
+TLS (certificate)	TLS (varmenne)
+Take	Ota
+Take a snapshot	Ota tilannevedos
+Take every key back	Palauta kaikki näppäimet
+Text rendering	Tekstin piirto
+Text size	Tekstin koko
+The Aequalyn login screens take the colours of the theme you pick, and change with it. One login screen serves everyone on this computer.	Aequalynin kirjautumisnäytöt ottavat valitsemasi teeman värit ja vaihtuvat sen mukana. Yksi kirjautumisnäyttö palvelee kaikkia tämän tietokoneen käyttäjiä.
+The KDL files	KDL-tiedostot
+The Themes and Layouts buttons	Teemat- ja Asettelut-painikkeet
+The Themes and Layouts buttons choose theirs below, with their other clicks.	Teemat- ja Asettelut-painikkeille omat valitaan alla niiden muiden napsautusten kanssa.
+The bar	Palkki
+The bar, docks, Showcase and cursor match. Turning it off brings back the look each had. Super + Ctrl + M.	Palkki, telakat, Showcase ja osoitin sopivat yhteen. Poistaminen käytöstä palauttaa kunkin aiemman ulkoasun. Super + Ctrl + M.
+The bar, menus and see-through windows soften what is behind them.	Palkki, valikot ja läpikuultavat ikkunat pehmentävät takanaan olevan.
+The card's own	Kortin oma
+The clipboard history is off. Turn it on above, and copied text and images start collecting at once.	Leikepöydän historia on pois käytöstä. Ota se käyttöön yllä, niin kopioidut tekstit ja kuvat alkavat heti kertyä.
+The command it runs (nautilus, kitty --class ...)	Suoritettava komento (nautilus, kitty --class ...)
+The config file	Asetustiedosto
+The cursor	Osoitin
+The dock	Telakka
+The key that opens the clipboard history.	Näppäin, joka avaa leikepöydän historian.
+The keyboard layout and the touchpad. The keys themselves are on their own page.	Näppäimistöasettelu ja kosketuslevy. Itse näppäimillä on oma sivunsa.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into Hyprland, no greeter) or preview one for a few seconds.	SDDM:n kirjautumisnäyttö: valitse teema, ota käyttöön automaattinen kirjautuminen (käynnistyy suoraan Hyprlandiin ilman kirjautumista) tai esikatsele teemaa muutama sekunti.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into labwc, no greeter) or preview one for a few seconds.	SDDM:n kirjautumisnäyttö: valitse teema, ota käyttöön automaattinen kirjautuminen (käynnistyy suoraan labwc:hen ilman kirjautumista) tai esikatsele teemaa muutama sekunti.
+The login screen shown by SDDM: pick a theme, turn autologin on (boots straight into niri, no greeter) or preview one for a few seconds.	SDDM:n kirjautumisnäyttö: valitse teema, ota käyttöön automaattinen kirjautuminen (käynnistyy suoraan niriin ilman kirjautumista) tai esikatsele teemaa muutama sekunti.
+The logo shown beside your system details when Fastfetch runs in a terminal.	Logo järjestelmätietojen vieressä, kun Fastfetch ajetaan päätteessä.
+The mark in three sizes, as dots (the finest), pixels or solid blocks, and as it always was. Click one to use it.	Merkki kolmessa koossa: pisteinä (hienoin), pikseleinä tai täysinä lohkoina, ja sellaisena kuin se on aina ollut. Ota käyttöön napsauttamalla.
+The middle may use	Keskiosa saa käyttää
+The only arrangement on this compositor.	Ainoa järjestys tässä koostajassa.
+The others always take their look from it.	Muut ottavat ulkoasunsa aina siitä.
+The page moves the way your fingers do, like on a phone.	Sivu liikkuu sormiesi suuntaan, kuten puhelimessa.
+The picture behind everything. Your colours are made from it.	Kuva kaiken takana. Värisi luodaan siitä.
+The quick panel	Pikapaneeli
+The same with every theme	Sama joka teemalla
+The strip along the top of the screen: how it looks and what it shows.	Näytön yläreunan kaista: miltä se näyttää ja mitä se näyttää.
+The theme	Teema
+The theme's	Teeman
+The wallpaper	Taustakuva
+The weather widget shows it on the bar: add it on the Bar page.	Sääpienoisohjelma näyttää sen palkissa: lisää se Palkki-sivulla.
+The widgets' colours	Pienoisohjelmien värit
+The window switcher shows every window when you press Alt + Tab. Turn it on above, and it starts at once.	Ikkunanvaihtaja näyttää kaikki ikkunat, kun painat Alt + Tab. Ota se käyttöön yllä, niin se käynnistyy heti.
+The window you're using	Käyttämäsi ikkuna
+The workspace keys	Työtilojen näppäimet
+Their own	Omat
+Their own: each widget in its usual colour. The theme's: they take the theme's colours in turn, along the bar from left to right.	Omat: kukin pienoisohjelma tavallisessa värissään. Teeman: ne ottavat teeman värit vuorotellen palkkia pitkin vasemmalta oikealle.
+Their quick panels	Niiden pikapaneelit
+Theme page	Teema-sivu
+Theme picker (Super + T)	Teemavalitsin (Super + T)
+Theme wallpaper	Teeman taustakuva
+These are not changed here: each belongs to what uses it. A key one of them has is refused above, with its name.	Näitä ei vaihdeta täällä: kukin kuuluu sille, joka sitä käyttää. Varattu näppäin hylätään yllä nimen kera.
+These modes need window geometry or a focus grab that niri does not expose.	Nämä tilat tarvitsevat ikkunoiden geometrian tai kohdistuksen kaappauksen, joita niri ei tarjoa.
+These still apply to niri's columns.	Nämä koskevat myös nirin sarakkeita.
+They take the look of	Ne ottavat ulkoasun kohteesta
+This network asks you to sign in a browser before it gives you internet access.	Verkko pyytää kirjautumaan selaimessa, ennen kuin se päästää sinut internetiin.
+This session boots a copy of the system. Restore it to keep what you do here, then reboot.	Tämä istunto toimii järjestelmän kopiosta. Palauta se säilyttääksesi täällä tekemäsi ja käynnistä sitten uudelleen.
+Tiling and floating	Laatoitus ja kelluvat
+Titlebar accent-gradient target (active).	Otsikkopalkin korostusliuku (aktiivinen).
+Titlebar base (active).	Otsikkopalkin perusväri (aktiivinen).
+Titlebar base (inactive).	Otsikkopalkin perusväri (ei-aktiivinen).
+Titlebar buttons, shape, padding, border and colours for labwc.	Otsikkopalkin painikkeet, muoto, täyte, reuna ja värit labwc:lle.
+Titlebar padding height	Otsikkopalkin täyte, korkeus
+Titlebar padding width	Otsikkopalkin täyte, leveys
+Top	Ylhäällä
+Top to bottom	Ylhäältä alas
+Try it	Kokeile
+Tue Nov 16 — Short	ti 16. marras — Lyhyt
+Tuesday, 16 November — Long	tiistai 16. marraskuuta — Pitkä
+Turn it off to save battery, or on a plane.	Poista käytöstä säästääksesi akkua tai lentokoneessa.
+Turn it on above to change its settings.	Ota se käyttöön yllä muuttaaksesi sen asetuksia.
+Turn on “Allow restricted networks” above to join enterprise networks.	Ota yllä käyttöön ”Salli rajoitetut verkot” liittyäksesi organisaatioverkkoihin.
+Turn the screen off	Sammuta näyttö
+Turn the screen off when I'm away	Sammuta näyttö, kun olen poissa
+Turning colours	Vaihtuvat värit
+Until	Saakka
+Update anyway	Päivitä silti
+Update now	Päivitä nyt
+Urgent colour	Kiireellisen väri
+Use colour	Käytä väriä
+Use my theme's colours	Käytä teemani värejä
+Use same font everywhere	Käytä samaa fonttia kaikkialla
+Use the current theme's colours	Käytä nykyisen teeman värejä
+Use these colours	Käytä näitä värejä
+Used by terminals, code, keys, and technical text.	Käytössä päätteissä, koodissa, näppäimissä ja teknisessä tekstissä.
+Used on workspaces where no layout is picked.	Käytössä työtiloissa, joille ei ole valittu asettelua.
+Username, e.g. user@example.edu	Käyttäjänimi, esim. user@example.edu
+Version	Versio
+Vertical BGR	Pystysuuntainen BGR
+Vertical RGB	Pystysuuntainen RGB
+Volume	Äänenvoimakkuus
+Volume on the bar	Äänenvoimakkuus palkissa
+Wallpaper picker (Super + W)	Taustakuvan valitsin (Super + W)
+Wallpapers	Taustakuvat
+Wallpapers and themes	Taustakuvat ja teemat
+Warmth	Lämpö
+Watches /, /home, /boot and /var: one message, until the disk has room again.	Valvoo osioita /, /home, /boot ja /var: yksi viesti, kunnes levyllä on taas tilaa.
+Wayland runner	Wayland-käynnistin
+What Super + T and Super + W open, over your blurred desktop.	Mitä Super + T ja Super + W avaavat sumennetun työpöydän päälle.
+What changed? (optional)	Mikä muuttui? (valinnainen)
+What happens when you step away. Moving the mouse or typing starts the count again.	Mitä tapahtuu, kun poistut. Hiiren liike tai kirjoittaminen aloittaa laskennan alusta.
+What is playing	Mitä soi
+What is playing, on the bar: a live visualizer, the title, the cover and the buttons.	Mitä soi, palkissa: elävä visualisointi, nimi, kansikuva ja painikkeet.
+What the gear on the bar opens: the tiles you switch most, and the rows under them.	Mitä palkin ratas avaa: useimmin vaihtamasi laatat ja niiden alla olevat rivit.
+When	Milloin
+When a part of the bar is full	Kun osa palkista on täynnä
+When on, SDDM is skipped and you boot straight into Hyprland. The login theme is not shown.	Kun tämä on käytössä, SDDM ohitetaan ja käynnistyt suoraan Hyprlandiin. Kirjautumisteemaa ei näytetä.
+When on, the selected font is used for both interface and monospace text.	Kun tämä on käytössä, valittua fonttia käytetään sekä käyttöliittymässä että tasalevyisessä tekstissä.
+When to say so	Milloin kerrotaan
+Where	Missä
+Where it sits	Missä se sijaitsee
+Where the logo goes, always right next to the details and centred against them. Automatic puts the wide logos (aequalyn, ae aequalyn) above the details and the others beside them. On the right and below, typing fastfetch in bash or zsh goes through Aequalyn's launcher, which keeps the logo beside or under the details.	Logon paikka, aina aivan tietojen vieressä ja niihin keskitettynä. Automaattinen asettaa leveät logot (aequalyn, ae aequalyn) tietojen yläpuolelle ja muut viereen. Oikealla ja alla fastfetch-komento kulkee bashissa ja zsh:ssa Aequalynin käynnistimen kautta, joka pitää logon tietojen vieressä tai alla.
+Which click opens each widget's quick panel. If it takes the left click, the right click does what the left one did.	Mikä napsautus avaa pienoisohjelman pikapaneelin. Jos se vie ykköspainikkeen, kakkospainike tekee sen, mitä ykkönen teki.
+Whichever I change last	Se, jota muutan viimeksi
+While charging, so you can unplug it.	Latauksen aikana, jotta voit irrottaa johdon.
+Widgets behind your windows: clocks, dates, readings, music and notes, with looks and cards.	Pienoisohjelmia ikkunoidesi takana: kelloja, päiväyksiä, lukemia, musiikkia ja muistiinpanoja, ulkoasuineen ja kortteineen.
+Window arrangement is managed by the compositor itself.	Ikkunoiden järjestystä hallitsee koostaja itse.
+Window asking for attention	Huomiota pyytävä ikkuna
+Window corner radius	Ikkunoiden kulmien säde
+Window layout (tiling/floating) is controlled by labwc keybinds in rc.xml, not by the shell.	Ikkuna-asettelua (laatoitus/kelluva) ohjaavat labwc:n pikanäppäimet rc.xml-tiedostossa, ei Aequalyn.
+Windows glide when they open, close and move.	Ikkunat liukuvat avautuessaan, sulkeutuessaan ja liikkuessaan.
+Windows open side by side in columns you scroll through.	Ikkunat avautuvat vierekkäin sarakkeisiin, joita vierität.
+Windows tile or float according to labwc's built-in rules and keybinds.	Ikkunat laatoittuvat tai kelluvat labwc:n omien sääntöjen ja pikanäppäinten mukaan.
+Working…	Työskennellään…
+Workspace slots	Työtilapaikat
+Workspaces on the bar	Työtilat palkissa
+Yes	Kyllä
+Your certificate file, e.g. /home/you/eduroam.pem	Varmennetiedostosi, esim. /home/you/eduroam.pem
+Your own colours, two to nine: #4fc1b0 #6fb7d8 #9b8cff	Omat värisi, kahdesta yhdeksään: #4fc1b0 #6fb7d8 #9b8cff
+Your own keys	Omat näppäimesi
+Your private key file	Yksityisen avaimesi tiedosto
+Your screen	Näyttösi
+Your screens	Näyttösi
+Your settings	Asetuksesi
+Your theme's wallpapers and your own	Teemasi taustakuvat ja omasi
+Your themes	Teemasi
+a is the theme's first colour, b its second, c its third. The bar's Palette colours (Colours, above) follow it too.	a on teeman ensimmäinen väri, b toinen, c kolmas. Palkin palettivärit (Värit, yllä) seuraavat sitä myös.
+inherit theme	peri teemasta
+labwc config	labwc:n asetukset
+labwc does not expose per-workspace layout cycling to the shell.	labwc ei tarjoa Aequalynille työtilakohtaista asettelun vaihtoa.
+The borders, corners and shadows of labwc's windows.	labwc:n ikkunoiden reunat, kulmat ja varjot.
+labwc · QuickShell shell variant · generated binds, look and colours.	labwc · QuickShell-versio · luodut pikanäppäimet, ulkoasu ja värit.
+niri 26.04 · QuickShell shell variant · generated binds, look and colours.	niri 26.04 · QuickShell-versio · luodut pikanäppäimet, ulkoasu ja värit.
+niri config	nirin asetukset
+niri uses scrolling columns. Other layout modes are not available.	niri käyttää vieritettäviä sarakkeita. Muita asetteluja ei ole.
+~/.config/labwc/rc.xml (Aequalyn keybinds generated).	~/.config/labwc/rc.xml (Aequalynin pikanäppäimet luotu).
+~/.config/labwc/rc.xml (corners, shadows)	~/.config/labwc/rc.xml (kulmat, varjot)
+~/.config/niri/config.kdl includes aequalyn.kdl at the end.	~/.config/niri/config.kdl sisällyttää tiedoston aequalyn.kdl lopussa.
+— separator —	— erotin —
+●  ◆  ▲  ■  ★ — Symbols	●  ◆  ▲  ■  ★ — Symbolit
+一  二  三  四  五 — Japanese	一  二  三  四  五 — Japani
+Firewall	Palomuuri
+Reading the firewall…	Luetaan palomuuria…
+nftables is set up on this computer by hand: Aequalyn leaves it as it is.	nftables on määritetty tällä tietokoneella käsin: Aequalyn jättää sen ennalleen.
+On: connections from outside are blocked, but for what you let in below.	Päällä: ulkoa tulevat yhteydet estetään, lukuun ottamatta alla sallimiasi.
+Off: any program can be reached from the network it is on.	Pois: mihin tahansa ohjelmaan saa yhteyden sen verkosta.
+The choice could not be saved.	Valintaa ei voitu tallentaa.
+The firewall is on.	Palomuuri on päällä.
+The firewall is off.	Palomuuri on pois päältä.
+The firewall could not be changed.	Palomuuria ei voitu muuttaa.
+Incoming connections	Saapuvat yhteydet
+Outgoing connections are never blocked. Replies to what this computer started always come back.	Lähteviä yhteyksiä ei koskaan estetä. Vastaukset tämän tietokoneen aloittamiin yhteyksiin pääsevät aina läpi.
+Block connections from outside	Estä ulkoa tulevat yhteydet
+Asks for your password. Virtual machines, containers and Waydroid keep working.	Kysyy salasanaasi. Virtuaalikoneet, kontit ja Waydroid toimivat edelleen.
+Let in, from your own network only	Päästä sisään vain omasta verkostasi
+Only from private addresses (your home or office network), never from the internet. Apps that are not installed are not shown.	Vain yksityisistä osoitteista (koti- tai toimistoverkko), ei koskaan internetistä. Asentamattomia sovelluksia ei näytetä.
+Printers and screens on your network (mDNS)	Verkkosi tulostimet ja näytöt (mDNS)
+Steam Remote Play and local game transfers	Steam Remote Play ja paikalliset pelisiirrot
+Let in from your own network	Päästä sisään omasta verkostasi
+Panels	Paneelit
+How panels look: all of them at once, or one kind on its own.	Miltä paneelit näyttävät: kaikki kerralla tai yksi laji erikseen.
+Which panels	Mitkä paneelit
+All panels share one look; a kind of panel set on its own keeps what you change for it.	Kaikki paneelit jakavat saman ulkoasun; erikseen asetettu laji säilyttää sille tekemäsi muutokset.
+All panels	Kaikki paneelit
+Quick panel	Pikapaneeli
+Bar widget panels	Palkin pienoisohjelmien paneelit
+It has a look of its own	Sillä on oma ulkoasu
+Back to the look all panels share.	Takaisin kaikkien paneelien yhteiseen ulkoasuun.
+Use the shared look	Käytä yhteistä ulkoasua
+Panel corners	Paneelien kulmat
+Panel border	Paneelien reuna
+Quick panel look	Pikapaneelin ulkoasu
+Installer	Asennusohjelma
+Ends, surface, lines, ornaments, fill, border and shadow, as the bar and the docks have them.	Päät, pinta, viivat, koristeet, täyttö, reuna ja varjo, kuten palkissa ja telakoissa.
+Surface opacity	Pinnan peittävyys
+Lines and border opacity	Viivojen ja reunan peittävyys
+Ornament opacity	Koristeiden peittävyys
+Dialogs	Valintaikkunat
+The panels join	Paneelit mukaan
+Every panel wears the leading look; a kind of panel set on its own in Panels keeps what you set for it.	Kaikki paneelit käyttävät johtavaa ulkoasua; Paneelit-sivulla erikseen asetettu laji pitää omat asetuksensa.
+Where notifications pop up. They never cover the bar or a dock.	Missä ilmoitukset näkyvät. Ne eivät koskaan peitä palkkia tai telakkaa.
+Where they pop up	Missä ne näkyvät
+On every screen, beside the bar and the docks, never over them.	Jokaisella näytöllä, palkin ja telakoiden vieressä, ei koskaan päällä.
+Top left	Ylävasen
+Top middle	Yläkeskellä
+Top right	Yläoikea
+Middle left	Keskivasen
+Middle right	Keskioikea
+Bottom left	Alavasen
+Bottom middle	Alakeskellä
+Bottom right	Alaoikea
+Sends a notification, to see where it lands.	Lähettää ilmoituksen, jotta näet, mihin se ilmestyy.
+Send one	Lähetä
+This is where they pop up.	Tässä ne näkyvät.
+Notification position	Ilmoitusten sijainti
+Where notifications pop up	Missä ilmoitukset näkyvät
+How it looks	Miltä se näyttää
+In the panel look	Paneelien ulkoasussa
+Drawn by Aequalyn in the look Atelier gives it (Panels: Context menu). Off: labwc's own menu.	Aequalyn piirtää sen Atelierissa valitulla ulkoasulla (Paneelit: Pikavalikko). Pois: labwc:n oma valikko.
+Right-click menu	Pikavalikko
+Desktop right-click menu	Työpöydän pikavalikko
+A right click on the desktop opens this menu, in the look Atelier gives it (Panels: Context menu).	Työpöydän napsautus kakkospainikkeella avaa tämän valikon Atelierissa valitulla ulkoasulla (Paneelit: Pikavalikko).
+Reload Hyprland	Lataa Hyprland uudelleen
+Your time zone, and how the time shows on the bar.	Aikavyöhykkeesi ja kellonajan ulkoasu palkissa.
+Now %1 (%2).	Nyt %1 (%2).
+Search a city, or an offset such as UTC+2	Hae kaupunkia tai siirtymää, kuten UTC+2
+No time zone by that name. Try a larger city near you.	Tämän nimistä aikavyöhykettä ei ole. Kokeile lähellä olevaa isompaa kaupunkia.
+Waiting for your approval…	Odotetaan hyväksyntääsi…
+It could not be changed: %1	Muuttaminen ei onnistunut: %1
+the approval was not given	hyväksyntää ei annettu
+Setting the time	Ajan asettaminen
+Set the time from the internet	Aseta aika internetistä
+The clock is right to the second.	Kello on sekunnilleen oikeassa.
+Set it yourself	Aseta itse
+A time of your own; the internet's is then turned off.	Oma aika; internetistä haettava poistetaan silloin käytöstä.
+Set the time	Aseta aika
+24 hours	24 tuntia
+12 hours	12 tuntia
+Struts shrink the window area from an edge, like outer gaps. Negative values pull windows outward.	Reunavaraukset pienentävät ikkuna-aluetta reunasta ulkovälien tapaan. Negatiiviset arvot vetävät ikkunoita ulospäin.
+Left strut	Vasen reunavaraus
+Right strut	Oikea reunavaraus
+Top strut	Ylempi reunavaraus
+Bottom strut	Alempi reunavaraus
+Show the insert hint	Näytä lisäyskohdan vihje
+Where a window will land while you move it.	Mihin ikkuna asettuu, kun siirrät sitä.
+Insert hint colour	Lisäysvihjeen väri
+Tab indicator	Välilehtien ilmaisin
+Drawn beside columns in tabbed display (Super + W toggles a column).	Piirretään välilehtinä näytettävien sarakkeiden viereen (Super + W vaihtaa sarakkeen).
+Show tab indicator	Näytä välilehtien ilmaisin
+Hide for a single window	Piilota, kun ikkunoita on yksi
+X-ray blur	Läpivalaiseva sumennus
+Blur the wallpaper behind a window, ignoring other windows below it. Off blurs everything below (experimental, and costs more).	Sumentaa ikkunan takana olevan taustakuvan muista ikkunoista välittämättä. Pois sumentaa kaiken alla olevan (kokeellinen ja raskaampi).
+Draw behind windows	Piirrä ikkunoiden taakse
+The shadow goes behind the window, not only around it, so nothing shows through rounded corners.	Varjo on ikkunan takana eikä vain sen ympärillä, joten pyöristetyistä kulmista ei näy mitään läpi.
+Shadow colour	Varjon väri
+Inactive shadow colour	Ei-aktiivisen varjon väri
+Empty follows niri's paler shadow	Tyhjä käyttää nirin vaaleampaa varjoa
+How windows open, close and move. Springs also follow touchpad swipes.	Miten ikkunat avautuvat, sulkeutuvat ja liikkuvat. Jouset seuraavat myös kosketuslevyn pyyhkäisyjä.
+Window opening	Ikkunan avautuminen
+Opening curve	Avautumiskäyrä
+Window closing	Ikkunan sulkeutuminen
+Closing curve	Sulkeutumiskäyrä
+Movement damping	Liikkeen vaimennus
+1 settles without bouncing; lower bounces at the end.	1 pysähtyy pomppimatta; pienempi pomppaa lopuksi.
+Movement stiffness	Liikkeen jäykkyys
+Higher is quicker and firmer; lower is slower and softer.	Suurempi on nopeampi ja napakampi, pienempi hitaampi ja pehmeämpi.
+Slowdown	Hidastus
+The keyboard layout and options, the touchpad, the mouse and pointer focus. The keys themselves are on their own page.	Näppäimistöasettelu ja valinnat, kosketuslevy, hiiri ja osoittimen kohdistus. Itse näppäimillä on oma sivunsa.
+Layout options	Asettelun valinnat
+xkb options, for example compose:ralt or ctrl:nocaps.	xkb-valinnat, esimerkiksi compose:ralt tai ctrl:nocaps.
+Num Lock at startup	Num Lock käynnistyessä
+Key repeat	Näppäinten toisto
+Delay before repeating	Viive ennen toistoa
+Repeat rate	Toistonopeus
+Disable while typing	Pois käytöstä kirjoitettaessa
+The touchpad stops answering while the keyboard is in use.	Kosketuslevy ei vastaa, kun näppäimistö on käytössä.
+Off with an external mouse	Pois, kun ulkoinen hiiri on kytketty
+Ignore the touchpad while another mouse or touchpad is plugged in.	Ohita kosketuslevy, kun toinen hiiri tai kosketuslevy on kytketty.
+Tap and drag	Napauta ja vedä
+Tap, hold and move to drag a window or select text.	Napauta, pidä ja liikuta vetääksesi ikkunaa tai valitaksesi tekstiä.
+Acceleration profile	Kiihdytysprofiili
+Adaptive (default)	Mukautuva (oletus)
+Adaptive	Mukautuva
+Acceleration speed	Kiihdytyksen nopeus
+Scroll method	Vieritystapa
+Two fingers (default)	Kaksi sormea (oletus)
+Two fingers	Kaksi sormea
+Natural scrolling on the mouse	Luonnollinen vieritys hiirellä
+No scrolling	Ei vieritystä
+Pointer focus	Osoittimen kohdistus
+Move the pointer to a focused window	Siirrä osoitin kohdistettuun ikkunaan
+The pointer follows keyboard focus into the newly focused window.	Osoitin seuraa näppäimistön kohdistusta uuteen ikkunaan.
+Focus follows the pointer	Kohdistus seuraa osoitinta
+Windows gain focus as the pointer moves over them.	Ikkuna saa kohdistuksen, kun osoitin liikkuu sen päälle.
+Centering and workspaces	Keskitys ja työtilat
+Center the focused column	Keskitä kohdistettu sarake
+Follow layout	Seuraa asettelua
+On overflow	Kun ei mahdu
+Center a lone column	Keskitä yksinäinen sarake
+A workspace with a single column always centers it.	Työtila, jossa on vain yksi sarake, keskittää sen aina.
+Empty workspace above the first	Tyhjä työtila ensimmäisen yläpuolelle
+Adds an empty workspace before the first one, as well as after the last.	Lisää tyhjän työtilan ennen ensimmäistä, samoin kuin viimeisen jälkeen.
+Window rules	Ikkunasäännöt
+How specific apps open: floating, on a screen, at a size, with blur. Rules run top to bottom; later ones win.	Miten tietyt sovellukset avautuvat: kelluvina, tietyllä näytöllä, tietyn kokoisina, sumennettuina. Säännöt luetaan ylhäältä alas; myöhemmät voittavat.
+App id and title are regular expressions — niri's pick-window message shows a window's own, and ^…$ means an exact match. Both together must match; either alone is enough. An exclusion takes matching windows back out, and floating/active choices match the window as it is now. Only the settings you change are written, so “Off” here means niri sets it false, not “leave it alone”. New windows only: rules for opening apply when a window first opens.	Sovelluksen tunnus ja otsikko ovat säännöllisiä lausekkeita; nirin pick-window-viesti näyttää ikkunan omat, ja ^…$ tarkoittaa täsmällistä osumaa. Jos molemmat on annettu, molempien on vastattava; yksikin riittää. Poissulku ottaa osuvat ikkunat takaisin pois, ja kelluva/aktiivinen vertaa ikkunaan sellaisena kuin se on nyt. Vain muuttamasi asetukset kirjoitetaan, joten ”Pois” tarkoittaa, että niri poistaa asetuksen käytöstä, ei ”jätä rauhaan”. Vain uudet ikkunat: avaussäännöt pätevät, kun ikkuna avautuu ensimmäisen kerran.
+Rule %1	Sääntö %1
+Needs an app id or a title — without one this rule is not saved.	Tarvitsee sovelluksen tunnuksen tai otsikon, muuten sääntöä ei tallenneta.
+App id	Sovelluksen tunnus
+Floating	Kelluva
+Maximized	Suurennettu
+Maximized to the edges	Suurennettu reunoihin asti
+Focus when it opens	Kohdista avautuessa
+Display	Esitystapa
+Tabbed	Välilehtinä
+Open on workspace	Avaa työtilassa
+Open on screen	Avaa näytöllä
+Blur behind the window	Sumennus ikkunan takana
+Hide from screen capture	Piilota näytön kaappaukselta
+Blocked out of screencasts, for password managers and messengers.	Peitetään näytön lähetyksissä; salasanojen hallintaan ja viestisovelluksiin.
+Remove rule	Poista sääntö
+Add a window rule	Lisää ikkunasääntö
+Rules are written to ~/.config/niri/aequalyn/window-rules.kdl and included after Aequalyn's built-in rules, so yours win over them. For rules by hand (more matchers and settings than this page has), edit ~/.config/niri/config.kdl directly.	Säännöt kirjoitetaan tiedostoon ~/.config/niri/aequalyn/window-rules.kdl ja luetaan Aequalynin omien jälkeen, joten sinun voittavat. Käsin tehtäviä sääntöjä varten (enemmän ehtoja ja asetuksia kuin täällä) muokkaa suoraan tiedostoa ~/.config/niri/config.kdl.
+Per-app window rules	Sovelluskohtaiset ikkunasäännöt
+Open floating	Avaa kelluvana
+Open on a workspace	Avaa tietyssä työtilassa
+Open on a screen	Avaa tietyllä näytöllä
+Focused windows	Kohdistetut ikkunat
+Touchpad acceleration profile	Kosketuslevyn kiihdytysprofiili
+Touchpad acceleration speed	Kosketuslevyn kiihdytyksen nopeus
+Touchpad scroll method	Kosketuslevyn vieritystapa
+Mouse acceleration profile	Hiiren kiihdytysprofiili
+Mouse acceleration speed	Hiiren kiihdytyksen nopeus
+Mouse scroll method	Hiiren vieritystapa
+A tap-and-drag continues even if your finger briefly leaves the pad.	Vetäminen jatkuu, vaikka sormi hetkeksi irtoaisi levystä.
+Active windows only	Vain aktiiviset ikkunat
+Blur noise	Sumennuksen kohina
+Blur saturation	Sumennuksen kylläisyys
+Choosing the workspace you are already on returns to the previous one.	Nykyisen työtilan valitseminen palaa edelliseen.
+Default (left, right, middle)	Oletus (vasen, oikea, keski)
+Disable while a trackpoint is used	Pois käytöstä ohjaustapin käytön ajaksi
+Draw border with background	Piirrä reuna taustan kanssa
+Except app id	Paitsi sovelluksen tunnus
+Except title	Paitsi otsikko
+Floating offset X	Kelluva, siirtymä X
+Floating offset Y	Kelluva, siirtymä Y
+Floating position	Kelluva sijainti
+Floating windows only	Vain kelluvat ikkunat
+Global (default)	Yhteinen (oletus)
+Hold the scroll button	Pidä vierityspainiketta
+How fast this app scrolls, compared with your usual speed.	Kuinka nopeasti tämä sovellus vierii tavalliseen nopeuteesi verrattuna.
+Keep dragging after lifting a finger	Jatka vetoa, kun sormi nousee
+Left, middle, right	Vasen, keski, oikea
+Left, right, middle	Vasen, oikea, keski
+Left-handed mouse	Vasenkätinen hiiri
+Left-handed touchpad	Vasenkätinen kosketuslevy
+Lets a variable-refresh screen refresh with this window.	Antaa vaihtuvataajuuksisen näytön päivittyä tämän ikkunan tahtiin.
+Maximum height	Enimmäiskorkeus
+Maximum width	Enimmäisleveys
+Middle-click with both buttons	Keskipainike molemmilla painikkeilla
+Middle-click with both buttons on the touchpad	Keskipainike kosketuslevyn molemmilla painikkeilla
+Middle-click with both mouse buttons	Keskipainike hiiren molemmilla painikkeilla
+Minimum height	Vähimmäiskorkeus
+Minimum width	Vähimmäisleveys
+Moving the pointer to the very corner opens and closes the overview.	Osoittimen vieminen aivan kulmaan avaa ja sulkee yleiskuvan.
+Needs something to match on — an app id, a title, an exclusion, or a floating/active choice. Without one this rule is not saved.	Tarvitsee jonkin ehdon: sovelluksen tunnuksen, otsikon, poissulun tai valinnan kelluva/aktiivinen. Ilman sitä sääntöä ei tallenneta.
+Overview from the top-left corner	Yleiskuva vasemmasta yläkulmasta
+Per window	Ikkunakohtainen
+Press a workspace key twice to go back	Palaa painamalla työtilan näppäintä kahdesti
+Pressing the left and right buttons together clicks the middle button.	Vasen ja oikea painike yhdessä toimivat keskipainikkeena.
+Pressing the left and right ends together clicks the middle button.	Vasen ja oikea pää yhdessä toimivat keskipainikkeena.
+Remember the layout	Muista asettelu
+Swap the mouse's left and right buttons.	Vaihda hiiren vasen ja oikea painike keskenään.
+Swap the touchpad's left and right ends.	Vaihda kosketuslevyn vasen ja oikea pää keskenään.
+Tabbed stacks this app's windows as tabs in one column.	Välilehtinä pinoaa sovelluksen ikkunat välilehdiksi yhteen sarakkeeseen.
+Tap buttons	Napautusten painikkeet
+The touchpad stops answering while the trackpoint moves.	Kosketuslevy ei vastaa, kun ohjaustappi liikkuu.
+Touchpad scroll speed	Kosketuslevyn vieritysnopeus
+Variable refresh rate	Vaihtuva virkistystaajuus
+With button scrolling, one press starts it and another stops it, instead of holding the button down.	Painikevierityksessä yksi painallus aloittaa ja toinen lopettaa, eikä painiketta tarvitse pitää pohjassa.
+Active in column only	Vain sarakkeen aktiivinen
+Add a layer rule	Lisää tasosääntö
+All captures	Kaikki kaappaukset
+At startup only	Vain käynnistyessä
+Blur behind pop-ups	Sumennus ponnahdusten takana
+Blur behind the surface	Sumennus pinnan takana
+Border active colour	Reunan väri, aktiivinen
+Border inactive colour	Reunan väri, ei-aktiivinen
+Border urgent colour	Reunan väri, kiireellinen
+Clip to geometry	Rajaa muotoon
+Except namespace	Paitsi nimiavaruus
+Float up and down	Kellu ylös ja alas
+Focus ring width	Kohdistusrenkaan leveys
+Focused windows only	Vain kohdistetut ikkunat
+For wallpaper surfaces: drawn inside the overview backdrop, without input.	Taustakuvapinnoille: piirretään yleiskuvan taustaan ilman syötettä.
+Hide from capture	Piilota kaappauksilta
+How panels and surfaces look: blur, opacity, shadows and capture blocking. Rules run top to bottom; later ones win.	Miltä paneelit ja pinnat näyttävät: sumennus, peittävyys, varjot ja kaappauksen esto. Säännöt luetaan ylhäältä alas; myöhemmät voittavat.
+Layer	Taso
+Layer rules	Tasosäännöt
+Namespace	Nimiavaruus
+Needs something to match on — a namespace, an exclusion, a layer, or a startup choice. Without one this rule is not saved.	Tarvitsee jonkin ehdon: nimiavaruuden, poissulun, tason tai käynnistysvalinnan. Ilman sitä sääntöä ei tallenneta.
+Niri's travelling floating surfaces.	Nirin vaeltavat kelluvat pinnat.
+Niri's travelling floating windows.	Nirin vaeltavat kelluvat ikkunat.
+Panel blur	Paneelien sumennus
+Per-surface layer rules	Pintakohtaiset tasosäännöt
+Place within the backdrop	Sijoita taustaan
+Pop-up X-ray blur	Ponnahdusten läpivalaiseva sumennus
+Pop-up blur noise	Ponnahdusten sumennuksen kohina
+Pop-up blur saturation	Ponnahdusten sumennuksen kylläisyys
+Pop-up corner radius	Ponnahdusten kulmien säde
+Pop-up opacity	Ponnahdusten peittävyys
+Ring active colour	Renkaan väri, aktiivinen
+Ring inactive colour	Renkaan väri, ei-aktiivinen
+Ring urgent colour	Renkaan väri, kiireellinen
+Rules are written to ~/.config/niri/aequalyn/layer-rules.kdl and included after Aequalyn's built-in rules, so yours win over them. For rules by hand (more matchers and settings than this page has), edit ~/.config/niri/config.kdl directly.	Säännöt kirjoitetaan tiedostoon ~/.config/niri/aequalyn/layer-rules.kdl ja luetaan Aequalynin omien jälkeen, joten sinun voittavat. Käsin tehtäviä sääntöjä varten (enemmän ehtoja ja asetuksia kuin täällä) muokkaa suoraan tiedostoa ~/.config/niri/config.kdl.
+Screencast target only	Vain lähetyksen kohde
+Tab active colour	Välilehden väri, aktiivinen
+Tab inactive colour	Välilehden väri, ei-aktiivinen
+Tab urgent colour	Välilehden väri, kiireellinen
+The namespace is a regular expression — niri's layers message lists the ones open now, and ^…$ means an exact match. Only the settings you change are written, so “Off” here means niri sets it false, not “leave it alone”.	Nimiavaruus on säännöllinen lauseke; nirin layers-viesti luettelee nyt avoinna olevat, ja ^…$ tarkoittaa täsmällistä osumaa. Vain muuttamasi asetukset kirjoitetaan, joten ”Pois” tarkoittaa, että niri poistaa asetuksen käytöstä, ei ”jätä rauhaan”.
+Tiled state	Laatoitettu tila
+Urgent windows only	Vain kiireelliset ikkunat
+2026-11-16 — ISO	2026-11-16 — ISO
+Arch Linux	Arch Linux
+BGR	BGR
+Celsius	Celsius
+Dwindle, Master, Scrolling, Monocle.	Dwindle, Master, Scrolling, Monocle.
+Fahrenheit	Fahrenheit
+PEAP	PEAP
+RGB	RGB
+Super + Ctrl + V	Super + Ctrl + V
+TTLS	TTLS
+Expo	Expo
+Quad	Quad
+Cubic	Cubic
