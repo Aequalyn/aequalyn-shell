@@ -7,7 +7,6 @@ import QtQuick.Layouts
 import "controls"
 import "root:/settings/center"
 import  "../../style/Style.js" as Style
-import "../../style/live/Live.js" as Moves
 import "root:/settings"
 import "root:/i18n"
 
@@ -48,7 +47,7 @@ ColumnLayout {
     // ends, surfaces, lines, ornaments: one tile each, painted with that part
     Flow {
         Layout.fillWidth: true
-        visible: ed.current && ed.current[2] !== null
+        visible: !!ed.current && ed.current[2] !== null
         spacing: 8
         Repeater {
             // a fresh list when community parts come or go (AequalynSettings.partsRev)
@@ -221,76 +220,17 @@ ColumnLayout {
         onPicked: v => ed.pick("shadowColor", v)
     }
 
-    // what moves: a moving picture of each choice, for each part this look has
-    Repeater {
-        model: ed.part === "live" ? [["liveLines", "Lines", "lines"], ["liveSurface", "Surface", "surface"], ["liveOrnaments", "Ornaments", "ornaments"]] : []
-        delegate: ColumnLayout {
-            id: move
-            required property var modelData
-            readonly property string chosen: ed.look[modelData[0]] || "none"
-            // nothing to move without lines or ornaments, or on a surface that is only clear
-            readonly property bool there: modelData[2] === "surface" ? Style.noFill.indexOf(ed.look.surface) < 0 : ed.look[modelData[2]] !== "none"
-            Layout.fillWidth: true
-            Layout.bottomMargin: 6
-            spacing: 9
-            Text {
-                text: Tr.maybe(move.modelData[1])
-                color: Cc.theme.textPrimary
-                font.family: Cc.sans
-                font.pixelSize: Cc.nameSize
-                font.weight: Font.DemiBold
-            }
-            CcNote {
-                visible: !move.there
-                text: move.modelData[2] === "surface" ? "This surface is clear, so there is nothing to move." : "This look has none. Choose some first."
-            }
-            GridLayout {
-                visible: move.there
-                Layout.fillWidth: true
-                columns: ed.width > 620 ? 3 : 2
-                columnSpacing: 10
-                rowSpacing: 10
-                uniformCellWidths: true
-                Repeater {
-                    model: move.there ? ed.opts(move.modelData[0]) : []
-                    delegate: LiveCard {
-                        required property string modelData
-                        Layout.fillWidth: true
-                        look: Object.assign({}, ed.look, { liveLines: "none", liveSurface: "none", liveOrnaments: "none", [move.modelData[0]]: modelData })
-                        pal: ed.pal
-                        edge: ed.edge
-                        title: Moves.label(modelData)
-                        sub: Moves.about(modelData) || "Nothing moves."
-                        lit: move.chosen === modelData
-                        onClicked: ed.pick(move.modelData[0], modelData)
-                    }
-                }
-            }
+    // what moves
+    Loader {
+        active: ed.part === "live"
+        visible: active
+        Layout.fillWidth: true
+        sourceComponent: LiveParts {
+            theme: ed.theme; font: ed.font
+            look: ed.look
+            pal: ed.pal
+            edge: ed.edge
+            onPicked: (key, value) => ed.pick(key, value)
         }
-    }
-    SettingChoice {
-        visible: ed.part === "live"
-        enabled: Style.isLive(ed.look)
-        theme: ed.theme; font: ed.font
-        label: "Speed"
-        options: ed.opts("liveSpeed")
-        labels: ({ slow: "Slow", normal: "Normal", fast: "Fast" })
-        value: ed.look.liveSpeed || "normal"
-        onPicked: v => ed.pick("liveSpeed", v)
-    }
-    SettingChoice {
-        visible: ed.part === "live"
-        enabled: Style.isLive(ed.look)
-        theme: ed.theme; font: ed.font
-        label: "Strength"
-        options: ed.opts("liveStrength")
-        labels: ({ soft: "Soft", normal: "Normal", strong: "Strong" })
-        value: ed.look.liveStrength || "normal"
-        onPicked: v => ed.pick("liveStrength", v)
-    }
-    CcNote {
-        visible: ed.part === "live" && !LiveClock.on
-        text: "Nothing moves now: live looks are off, or resting on battery (Look → Panels)."
-        color: Cc.theme.accentPrimary
     }
 }

@@ -58,6 +58,8 @@ function card(src) {
         lines: s.lines, border: s.border, borderColor: s.borderColor, borderWidth: s.borderWidth, railSide: sideOf(s.railSide, src.edge),
         outlineGradient: s.outlineGradient, outlineGradientTo: s.outlineGradientTo,
         ornaments: s.ornaments,
+        liveLines: s.liveLines, liveSurface: s.liveSurface, liveOrnaments: s.liveOrnaments,
+        liveSpeed: s.liveSpeed, liveStrength: s.liveStrength,
         followed: s, followedEdge: src.edge
     };
 }
@@ -77,7 +79,9 @@ function fromCard(c, edge) {
         shadowColor: c.shadow === "glow" ? "accent" : "dark",
         lines: c.lines, border: c.border, borderColor: c.borderColor, borderWidth: Math.min(4, c.borderWidth),
         railSide: c.railSide === "both" ? "both" : which(c.railSide),
-        outlineGradient: c.outlineGradient, outlineGradientTo: c.outlineGradientTo, ornaments: c.ornaments
+        outlineGradient: c.outlineGradient, outlineGradientTo: c.outlineGradientTo, ornaments: c.ornaments,
+        liveLines: c.liveLines, liveSurface: c.liveSurface, liveOrnaments: c.liveOrnaments,
+        liveSpeed: c.liveSpeed, liveStrength: c.liveStrength
     }, edge, c.colorMode);
 }
 

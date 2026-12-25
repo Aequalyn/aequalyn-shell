@@ -21,6 +21,7 @@ layout(std140, binding = 0) uniform buf {
     vec4 c1;
     vec4 c2;
     vec4 c3;
+    vec4 ground;        // over words: what they are written on; clear over a shape
 };
 layout(binding = 1) uniform sampler2D mask;
 
@@ -110,10 +111,18 @@ void main() {
         float r = (p.y / box.w + 0.5) - (fract(time / 8.0) * 1.6 - 0.3);
         a = 0.45 * smoothstep(0.2, 0.35, d) + 0.75 * exp(-r * r / 0.012);
         col = mix(c0.rgb, light.rgb, 0.5);
+    } else if (kind > 10.5) {                           // the theme's colours drifting through words
+        col = ramp((px.x + px.y * 0.5 - travel) / period);
+        a = 1.0;
     } else {                                            // twinkling
         vec2 cell = floor(px / 14.0);
         float r = hash(cell), f = (1.0 + floor(hash(cell + 31.0) * 3.0)) / 8.0;
         a = pow(0.5 + 0.5 * sin(TAU * (time * f + r)), 5.0);
+    }
+    if (ground.a > 0.5) {
+        // what is written in the colour of the ground, on a filled spot, stays readable
+        vec4 ink = texture(mask, qt_TexCoord0);
+        a *= smoothstep(0.15, 0.4, distance(ink.rgb / max(ink.a, 0.001), ground.rgb));
     }
     a = clamp(a, 0.0, 1.0) * m * strength * qt_Opacity;
     fragColor = vec4(col * a, a);

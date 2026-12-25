@@ -16,7 +16,8 @@ var kinds = {
     clouds:  { code: 7,  label: "Clouds", about: "Clouds in the theme's colours drift through it." },
     waves:   { code: 8,  label: "Waves", about: "Slow waves roll along the bottom." },
     scan:    { code: 9,  label: "Old screen", about: "The lines of an old screen roll down." },
-    twinkle: { code: 10, label: "Twinkle", about: "Each one shines in its own time." }
+    twinkle: { code: 10, label: "Twinkle", about: "Each one shines in its own time." },
+    drift:   { code: 11, label: "Drifting colours", about: "The theme's colours drift through the words." }
 };
 var parts = {
     lines:     { key: "liveLines", options: ["none", "run", "sparks", "flow", "breathe", "flicker"], strength: [0.45, 0.75, 1] },
@@ -24,6 +25,8 @@ var parts = {
     surface:   { key: "liveSurface", options: ["none", "sheen", "clouds", "waves", "scan", "breathe"], strength: [0.06, 0.11, 0.18] },
     ornaments: { key: "liveOrnaments", options: ["none", "twinkle", "sheen", "flow", "breathe"], strength: [0.45, 0.75, 1] }
 };
+// what is written on a look, or straight on the wallpaper (Showcase's widgets)
+var ink = { key: "liveInk", options: ["none", "drift", "sheen", "twinkle", "breathe", "flicker"], strength: [0.5, 0.8, 1] };
 var speeds = { slow: 0.5, normal: 1, fast: 2 };
 var strengths = { soft: 0, normal: 1, strong: 2 };
 
@@ -44,6 +47,11 @@ function moving(look, p, noFill) {
         out.push({ part: part, kind: k });
     }
     return out;
+}
+
+function inkMoving(look) {
+    var k = look ? look[ink.key] : "";
+    return kinds[k] && ink.options.indexOf(k) >= 0 ? [{ part: "ink", kind: k }] : [];
 }
 
 // the same picture with only that part in it, in full colour: live.frag reads how much of it
@@ -73,10 +81,11 @@ function pace(kind, box) {
     if (kind === "flow") { var f = round / Math.max(1, Math.round(round / 1500)); return { period: f, speed: f / 10 }; }
     // the sheen comes from out of sight, passes, and is out of sight again where it starts over
     if (kind === "sheen") return { period: box.w + box.h * 0.5 + 520 + 500, speed: 320 };
+    if (kind === "drift") return { period: 520, speed: 52 };
     if (kind === "scan") return { period: 6, speed: 9 };
     return { period: 1, speed: 0 };
 }
-function strengthOf(look, part) { var s = strengths[look.liveStrength]; return parts[part].strength[s === undefined ? 1 : s]; }
+function strengthOf(look, part) { var s = strengths[look.liveStrength]; return (part === "ink" ? ink : parts[part]).strength[s === undefined ? 1 : s]; }
 function speedOf(look) { return speeds[look.liveSpeed] || 1; }
 
 // ---- its colours -----------------------------------------------------------------------

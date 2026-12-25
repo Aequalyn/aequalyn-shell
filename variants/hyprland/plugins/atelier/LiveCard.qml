@@ -13,12 +13,13 @@ Rectangle {
     property var look: ({})
     property var pal
     property string edge: "bottom"
+    property string words: ""          // shown instead of the shape, when it is the words that move
     property string title: ""
     property string sub: ""
     property bool lit: false
     signal clicked()
 
-    implicitHeight: words.y + words.implicitHeight + 12
+    implicitHeight: lines.y + lines.implicitHeight + 12
     radius: 6
     color: lit ? Cc.alpha(Cc.theme.accentPrimary, 0.12)
          : Cc.alpha(Cc.theme.textPrimary, area.containsMouse ? 0.10 : 0.04)
@@ -37,6 +38,7 @@ Rectangle {
         height: 84
         Canvas {
             id: body
+            visible: card.words === ""
             readonly property int glow: Style.marginFor(card.look)
             readonly property var params: card.pal && width > 2 * glow + 8
                 ? Style.params(Object.assign({ opacity: 92, radius: 10 }, card.look), card.pal, width, height, glow, { edge: card.edge }) : null
@@ -52,13 +54,28 @@ Rectangle {
             }
             Loader {
                 anchors.fill: parent
-                active: !!body.params && Style.isLive(card.look)
+                active: card.words === "" && !!body.params && Style.isLive(card.look)
                 sourceComponent: Live { look: card.look; pal: card.pal; params: body.params }
             }
         }
+        Text {
+            id: written
+            visible: card.words !== ""
+            anchors.centerIn: parent
+            text: card.words
+            color: Cc.theme.textPrimary
+            font.family: Cc.sans
+            font.pixelSize: 40
+            font.weight: Font.Medium
+        }
+        Loader {
+            anchors.fill: written
+            active: card.words !== "" && !!card.pal
+            sourceComponent: Live { look: card.look; pal: card.pal; subject: written }
+        }
     }
     ColumnLayout {
-        id: words
+        id: lines
         x: 12
         y: desk.y + desk.height + 10
         width: card.width - 24
