@@ -2035,6 +2035,13 @@ screen you pick." Kept in `settings.json → startup` (`lists`, `same`, `main`);
 - **Apps**: one row per app with a switch. A click opens its choices: **Workspace** 1–10,
   **Screen** (**Main screen**, a connected one, or the one chosen before that is not plugged in
   now), **Remove**. **Add an app** lists the installed apps.
+- **Starting by themselves**: what else opens at login in the running session, and how: an app's
+  own service (Docker Desktop has one), its start-up entry (`~/.config/autostart`,
+  `/etc/xdg/autostart`), or a line in your own session file, which is only shown. Services
+  without an app are listed when you turned them on yourself; parts of the desktop never are.
+  Off keeps the app: a service is disabled (masked when the system wants it, so until it is on
+  again it does not start by hand either), an entry gets `Hidden=true` in `~/.config/autostart`.
+  A click on an app offers **Move it to my list**, to pick its workspace and screen.
 - **Main screen**: **Automatic** (the laptop's own screen, else the one at the top left) or a
   chosen one. An app whose screen is not plugged in opens here, on the same workspace.
 - **Try it → Open them now**: opens the running session's apps as the next login will.
