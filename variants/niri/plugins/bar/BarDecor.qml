@@ -9,6 +9,7 @@ import  "../../style/Style.js" as Style
 import  "../../style/Paint.js" as Paint
 import  "../../style/BarLooks.js" as BarLooks
 import  "../../style/Colors.js" as Colors
+import "../../style/live"
 import "root:/settings"
 
 Item {
@@ -204,6 +205,12 @@ Item {
                     Math.round(width), Math.round(height), shapeItem.r, shapeItem.attached)
                 onParamsChanged: requestPaint()
                 onPaint: Paint.paint(getContext("2d"), params)
+            }
+            // what moves over it; the little pictures of a bar (fakeSlots) stay still
+            Loader {
+                anchors.fill: parent
+                active: !deco.fakeSlots && Style.isLive(deco.look)
+                sourceComponent: Live { look: deco.look; pal: deco.pal; params: skin.params }
             }
         }
     }
