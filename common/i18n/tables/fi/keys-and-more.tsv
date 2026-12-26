@@ -115,6 +115,7 @@ The time, with a ring of seconds	Kellonaika ja sekuntien rengas
 Plugin runs as root	Liitännäinen toimii rootina
 Plugin asks for root	Liitännäinen pyytää root-oikeuksia
 You allowed this action before. Only the password is asked for again.	Olet sallinut toiminnon aiemmin. Vain salasana kysytään uudelleen.
+Wrong password. Try again.	Väärä salasana. Yritä uudelleen.
 Deny	Estä
 Always allow this	Salli tämä aina
 Allow once	Salli kerran

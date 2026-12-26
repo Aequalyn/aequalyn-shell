@@ -127,7 +127,9 @@ Item {
             nextEscalation()
             return
         }
-        wd.escQueue = req.interactive === true ? [req].concat(wd.escQueue) : wd.escQueue.concat([req])
+        // and a mistyped password is asked for again before anything else
+        wd.escQueue = req.interactive === true || req.wrongPassword === true
+            ? [req].concat(wd.escQueue) : wd.escQueue.concat([req])
         if (!wd.escCurrent) nextEscalation()
     }
     function dropEscalation(id) {

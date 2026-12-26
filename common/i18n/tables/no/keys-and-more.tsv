@@ -115,6 +115,7 @@ The time, with a ring of seconds	Klokken, med en ring av sekunder
 Plugin runs as root	Tillegget kjører som root
 Plugin asks for root	Tillegget ber om root
 You allowed this action before. Only the password is asked for again.	Du har tillatt denne handlingen før. Bare passordet spørres det om igjen.
+Wrong password. Try again.	Feil passord. Prøv igjen.
 Deny	Avslå
 Always allow this	Tillat alltid dette
 Allow once	Tillat én gang

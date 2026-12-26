@@ -116,6 +116,7 @@ The time, with a ring of seconds	Ora, cu un inel de secunde	De tijd, met een rin
 Plugin runs as root	Pluginul rulează ca root	Plug-in draait als root	Le plugin s'exécute en root	El complemento se ejecuta como root
 Plugin asks for root	Pluginul cere root	Plug-in vraagt om root	Le plugin demande root	El complemento pide root
 You allowed this action before. Only the password is asked for again.	Ai permis această acțiune înainte. Se cere din nou doar parola.	Je hebt deze actie eerder toegestaan. Alleen het wachtwoord wordt opnieuw gevraagd.	Vous avez déjà autorisé cette action. Seul le mot de passe est redemandé.	Ya permitiste esta acción. Solo se vuelve a pedir la contraseña.
+Wrong password. Try again.	Parolă greșită. Încearcă din nou.	Verkeerd wachtwoord. Probeer het opnieuw.	Mot de passe incorrect. Réessayez.	Contraseña incorrecta. Inténtalo de nuevo.
 Deny	Refuză	Weigeren	Refuser	Denegar
 Always allow this	Permite mereu asta	Dit altijd toestaan	Toujours autoriser	Permitir siempre
 Allow once	Permite o dată	Eén keer toestaan	Autoriser une fois	Permitir una vez

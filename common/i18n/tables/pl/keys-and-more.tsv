@@ -115,6 +115,7 @@ The time, with a ring of seconds	Godzina z pierścieniem sekund
 Plugin runs as root	Wtyczka działa jako root
 Plugin asks for root	Wtyczka prosi o roota
 You allowed this action before. Only the password is asked for again.	To działanie już dozwolono. Ponownie potrzebne jest tylko hasło.
+Wrong password. Try again.	Błędne hasło. Spróbuj ponownie.
 Deny	Odmów
 Always allow this	Zawsze na to zezwalaj
 Allow once	Zezwól raz

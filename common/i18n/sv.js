@@ -5467,6 +5467,7 @@ var strings = {
 "Written at the end of ~/.config/hypr/hyprland.lua, so it wins over Aequalyn's own Alt + Tab. Off gives that one back. Shift goes backwards.": "Skrivs i slutet av ~/.config/hypr/hyprland.lua, så det går före Aequalyns eget Alt + Tab. Av ger tillbaka det. Shift går bakåt.",
 "Written into ~/.config/labwc/rc.xml in place of labwc's own Alt + Tab. Off gives that one back. Shift goes backwards.": "Skrivs i ~/.config/labwc/rc.xml i stället för labwcs eget Alt + Tab. Av ger tillbaka det. Shift går bakåt.",
 "Written into ~/.config/niri/aequalyn/altscape.kdl, which niri reads last, so it wins over every other Alt + Tab. Off gives niri's own window switcher back. Shift goes backwards.": "Skrivs i ~/.config/niri/aequalyn/altscape.kdl, som niri läser sist, så det går före alla andra Alt + Tab. Av ger tillbaka niris egen fönsterväxlare. Shift går bakåt.",
+"Wrong password. Try again.": "Fel lösenord. Försök igen.",
 "X-ray blur": "Röntgenoskärpa",
 "Xbox Controllers": "Xbox-handkontroller",
 "YYYY-MM-DD, with a time if you like: 2027-05-15 21:00.": "ÅÅÅÅ-MM-DD, med tid om du vill: 2027-05-15 21:00.",

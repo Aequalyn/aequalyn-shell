@@ -236,6 +236,17 @@ Scope {
                         wrapMode: Text.WordWrap
                     }
 
+                    Text {
+                        visible: root.request !== null && root.request.wrongPassword === true
+                        Layout.fillWidth: true
+                        text: Tr.t("Wrong password. Try again.")
+                        color: root.theme.accentRed
+                        font.pixelSize: 12
+                        font.bold: true
+                        font.family: root.font
+                        wrapMode: Text.WordWrap
+                    }
+
                     // the password: straight to sudo through the supervisor
                     Rectangle {
                         Layout.fillWidth: true

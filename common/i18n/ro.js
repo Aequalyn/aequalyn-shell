@@ -5467,6 +5467,7 @@ var strings = {
 "Written at the end of ~/.config/hypr/hyprland.lua, so it wins over Aequalyn's own Alt + Tab. Off gives that one back. Shift goes backwards.": "Scris la finalul ~/.config/hypr/hyprland.lua, ca să câștige în fața Alt + Tab-ului propriu Aequalyn. Oprit îl readuce pe acela. Shift merge înapoi.",
 "Written into ~/.config/labwc/rc.xml in place of labwc's own Alt + Tab. Off gives that one back. Shift goes backwards.": "Scris în ~/.config/labwc/rc.xml în locul Alt + Tab-ului propriu labwc. Oprit îl readuce pe acela. Shift merge înapoi.",
 "Written into ~/.config/niri/aequalyn/altscape.kdl, which niri reads last, so it wins over every other Alt + Tab. Off gives niri's own window switcher back. Shift goes backwards.": "Scris în ~/.config/niri/aequalyn/altscape.kdl, pe care niri îl citește ultimul, ca să câștige în fața oricărui alt Alt + Tab. Oprit readuce comutatorul propriu niri. Shift merge înapoi.",
+"Wrong password. Try again.": "Parolă greșită. Încearcă din nou.",
 "X-ray blur": "Estompare X-ray",
 "Xbox Controllers": "Controllere Xbox",
 "YYYY-MM-DD, with a time if you like: 2027-05-15 21:00.": "AAAA-LL-ZZ, cu o oră dacă vrei: 2027-05-15 21:00.",

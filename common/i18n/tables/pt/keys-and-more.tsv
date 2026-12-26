@@ -115,6 +115,7 @@ The time, with a ring of seconds	As horas, com um anel de segundos
 Plugin runs as root	O plugin corre como root
 Plugin asks for root	O plugin pede root
 You allowed this action before. Only the password is asked for again.	Já permitiste esta ação. Só a palavra-passe é pedida de novo.
+Wrong password. Try again.	Palavra-passe errada. Tenta de novo.
 Deny	Recusar
 Always allow this	Permitir sempre isto
 Allow once	Permitir uma vez

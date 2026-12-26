@@ -115,6 +115,7 @@ The time, with a ring of seconds	Die Uhrzeit, mit einem Ring aus Sekunden
 Plugin runs as root	Plugin läuft als root
 Plugin asks for root	Plugin fragt nach root
 You allowed this action before. Only the password is asked for again.	Du hast diese Aktion schon erlaubt. Es wird nur noch einmal nach dem Passwort gefragt.
+Wrong password. Try again.	Falsches Passwort. Versuch es noch einmal.
 Deny	Ablehnen
 Always allow this	Immer erlauben
 Allow once	Einmal erlauben

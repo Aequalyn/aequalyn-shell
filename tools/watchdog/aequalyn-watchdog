@@ -2491,6 +2491,54 @@ class Supervisor:
         return (act["command"] + ["--expect", hashlib.sha256(raw).hexdigest()],
                 pacman + " -- " + " ".join(names))
 
+    PASSWORD_TRIES = 3
+
+    def ask_person(self, conn: socket.socket, rid: str, pend: dict, payload: str) -> bool:
+        """Opens the approval window and waits for its answer. False when nothing may run:
+        denied, no answer in time, whoever asked is gone (the caller has its reply)."""
+        wait = float(self.conf["escalationTimeoutSeconds"])
+        asked = self.ask_shell(payload)
+        until = time.monotonic() + wait
+        while asked and not pend["event"].wait(timeout=0.5):
+            if self.hung_up(conn):
+                self.withdraw(rid, "taken back: whoever asked is gone")
+                self.esc_reply(conn, {"ok": False, "error": "taken back"})
+                return False
+            if time.monotonic() > until:
+                self.withdraw(rid, "denied by timeout")
+                self.esc_reply(conn, {"ok": False, "error": "denied: no answer in time"})
+                return False
+            # the shell was restarted, and its window went with it: ask the new one
+            if self.shell_pid() != asked:
+                log(f"escalation {rid}: the shell was restarted, asking again")
+                asked = self.ask_shell(payload)
+                until = time.monotonic() + wait
+        if not asked and not pend["event"].is_set():
+            log(f"escalation {rid}: denied -- the shell could not be reached to ask")
+            self.esc_reply(conn, {"ok": False,
+                "error": "the shell could not be reached, so no one could approve"})
+            return False
+        if pend["decision"] == "deny":
+            log(f"escalation {rid}: denied by the user")
+            self.esc_reply(conn, {"ok": False, "error": "denied by the user"})
+            return False
+        return True
+
+    @staticmethod
+    def wrong_password(password: str) -> bool:
+        """Does sudo turn this password down? Only a plain "incorrect password" counts: for
+        anything else, and for an empty one (a command sudo runs without asking), the command
+        itself is started and says what is wrong."""
+        if not password:
+            return False
+        try:
+            r = subprocess.run(["sudo", "-k", "-S", "-p", "", "-v"], input=password + "\n",
+                               capture_output=True, text=True, env=dict(os.environ, LC_ALL="C"),
+                               start_new_session=True, umask=CHILD_UMASK, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            return False
+        return r.returncode != 0 and "incorrect password attempt" in (r.stderr or "")
+
     def escalate(self, conn: socket.socket, rid: str, pend: dict, plugin_id: str, act: dict,
                  stream: bool = False) -> None:
         action_id = act["id"]
@@ -2504,7 +2552,7 @@ class Supervisor:
             act = dict(act, command=staged[0])
             cmd_text = staged[1]
         log(f"escalation {rid}: '{plugin_id}' asks to run as root: {cmd_text}")
-        payload = json.dumps({
+        facts = {
             "requestId": rid, "plugin": plugin_id,
             "label": self.label_of(plugin_id),
             "version": self.store_version(plugin_id),
@@ -2512,35 +2560,25 @@ class Supervisor:
             "action": action_id, "actionLabel": act["label"],
             "command": cmd_text, "about": act["about"], "interactive": act["interactive"],
             "allowed": action_id in allowed_root().get(plugin_id, set()),
-        })
-        wait = float(self.conf["escalationTimeoutSeconds"])
-        asked = self.ask_shell(payload)
-        until = time.monotonic() + wait
-        while asked and not pend["event"].wait(timeout=0.5):
-            if self.hung_up(conn):
-                self.withdraw(rid, "taken back: whoever asked is gone")
-                self.esc_reply(conn, {"ok": False, "error": "taken back"})
+        }
+        # a mistyped password is asked for again, as sudo does in a terminal
+        for left in reversed(range(self.PASSWORD_TRIES)):
+            if not self.ask_person(conn, rid, pend, json.dumps(facts)):
                 return
-            if time.monotonic() > until:
-                self.withdraw(rid, "denied by timeout")
-                self.esc_reply(conn, {"ok": False, "error": "denied: no answer in time"})
+            if not self.wrong_password(pend["password"]):
+                break
+            log(f"escalation {rid}: wrong password" + (", asking again" if left else ""))
+            if not left:
+                with self.esc_lock:
+                    self.pending.pop(rid, None)
+                self.esc_reply(conn, {"ok": False, "code": 1, "error": "wrong password"})
                 return
-            # the shell was restarted, and its window went with it: ask the new one
-            if self.shell_pid() != asked:
-                log(f"escalation {rid}: the shell was restarted, asking again")
-                asked = self.ask_shell(payload)
-                until = time.monotonic() + wait
-        if not asked and not pend["event"].is_set():
-            log(f"escalation {rid}: denied -- the shell could not be reached to ask")
-            self.esc_reply(conn, {"ok": False,
-                "error": "the shell could not be reached, so no one could approve"})
-            return
+            with self.esc_lock:
+                pend["decision"], pend["password"] = "", ""
+                pend["event"].clear()
+            facts["wrongPassword"] = True
         with self.esc_lock:
             self.pending.pop(rid, None)
-        if pend["decision"] == "deny":
-            log(f"escalation {rid}: denied by the user")
-            self.esc_reply(conn, {"ok": False, "error": "denied by the user"})
-            return
         if pend["decision"] == "always":
             log(f"escalation {rid}: allowed, always, for '{action_id}'")
         else:
