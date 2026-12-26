@@ -8,6 +8,8 @@ off at once.
 
 ![The desktop](common/docs/screenshots/desktop.jpg)
 
+![A terminal and Aequalyn FM](common/docs/screenshots/desktop-apps.jpg)
+
 Installed to `~/.config/quickshell` by [aequalyn](https://github.com/Aequalyn/aequalyn)'s
 `install.sh`, which also provides the `aequalyn-*` commands the shell calls.
 
@@ -19,6 +21,8 @@ The shell ships three standalone trees: `variants/hyprland/`, `variants/niri/` a
 `~/.config/quickshell`, `~/.config/quickshell-niri` and `~/.config/quickshell-labwc`; the
 login screen's session entry (Aequalyn, Aequalyn (niri), Aequalyn (labwc)) chooses which one
 QuickShell loads. Aequalyn Gaming runs the Hyprland tree, showing only its console.
+
+![](common/docs/screenshots/gaming-console.jpg)
 
 User preferences (theme, wallpaper, bar style, dock, plugins) are shared in
 `~/.config/aequalyn/settings.json`. Before a session starts,
@@ -37,11 +41,11 @@ can and cannot do. What each session is like to use is in aequalyn's
 
 | | |
 | --- | --- |
-| **Look** | Wallpaper (pick one, or change it over time), theme and colours, panels, the theme picker, text, fastfetch, screensaver, cursor, terminal cursor, login screen |
-| **Desktop** | Bar, dock, notifications, media, clipboard, showcase, context menu |
+| **Look** | Wallpaper (pick one, or change it over time), theme and colours, panels, the theme picker, text, fastfetch, screensaver, cursor, terminal cursor, login screen, gaming console |
+| **Desktop** | Bar, dock, notifications, media, clipboard, files, screenshots, showcase, context menu |
 | **Windows** | 38 layouts for any workspace, window look, window switcher |
-| **Devices** | Screens, sound, keyboard and mouse, keyboard shortcuts, Bluetooth, Wi-Fi, VPN |
-| **System** | Start-up apps, lock and sleep, clock and time zone, language, updates, backup, firewall, about |
+| **Devices** | Screens, sound, keyboard and mouse, keyboard shortcuts, Bluetooth, Wi-Fi, VPN, printers |
+| **System** | Start-up apps, lock and sleep, clock and time zone, language, updates, backup, firewall, report a problem, about |
 
 Backup keeps your setup in one file, and also lists the system snapshots Limine can
 start: take one, pick several and delete them, or restore the one this session booted
@@ -54,8 +58,10 @@ press Show or Refresh.
 | ![](common/docs/screenshots/control-center.jpg) | ![](common/docs/screenshots/control-center-bar.jpg) | ![](common/docs/screenshots/control-center-dock.jpg) |
 | **Theme** | **Arranging windows** | **Window look** |
 | ![](common/docs/screenshots/control-center-theme.jpg) | ![](common/docs/screenshots/control-center-layouts.jpg) | ![](common/docs/screenshots/control-center-windows.jpg) |
-| **Login screen** | |
-| ![](common/docs/screenshots/control-center-login.jpg) | |
+| **Login screen** | **Files** | **Gaming console** |
+| ![](common/docs/screenshots/control-center-login.jpg) | ![](common/docs/screenshots/control-center-files.jpg) | ![](common/docs/screenshots/control-center-gaming.jpg) |
+| **Sound** | **Report a problem** | |
+| ![](common/docs/screenshots/control-center-sound.jpg) | ![](common/docs/screenshots/control-center-report.jpg) | |
 
 System → Updates checks GitHub and runs `aequalyn-update`; its **Channel** picks what an
 update gets (`updateChannel` in settings.json): **Stable**, the newest published version
@@ -111,6 +117,8 @@ script: `aequalyn-qs-ipc call contextmenu open`.
 | Battery | Clipboard |
 | --- | --- |
 | ![](common/docs/screenshots/quick-panel-battery.jpg) | ![](common/docs/screenshots/quick-panel-clipscape.jpg) |
+| **Apps** | **Clipboard history** |
+| ![](common/docs/screenshots/launcher.jpg) | ![](common/docs/screenshots/clipboard.jpg) |
 
 **Quick looks** change the bar, the docks, the lock screen, the login screen, the cursor
 (`Super + Ctrl + C`), Showcase's widgets (`Super + Ctrl + W`) and one look for all of them
