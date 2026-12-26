@@ -314,7 +314,7 @@ Scope {
                             Btn { text: "Deny"; onClicked: root.answer("deny") }
                             Btn {
                                 text: "Always allow this"
-                                visible: root.request !== null && !root.request.allowed
+                                visible: root.request !== null && !root.request.allowed && root.request.canAlways === true
                                 onClicked: root.answer("always")
                             }
                             Btn { text: "Allow once"; primary: true; onClicked: root.answer("once") }

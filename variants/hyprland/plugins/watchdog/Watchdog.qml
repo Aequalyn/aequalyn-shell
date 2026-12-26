@@ -105,6 +105,13 @@ Item {
             wd.dropEscalation(requestId)
             return "ok"
         }
+
+        // "Always allow this" was answered, the password was right and the rule is in place:
+        // remembered where the Store's plugin section can show it
+        function escalationAllowed(plugin: string, action: string): string {
+            AequalynSettings.allowRoot(plugin, action, true)
+            return "ok"
+        }
     }
 
     // ---- the escalation window --------------------------------------------
@@ -155,13 +162,6 @@ Item {
             decideRestart.restart()
         } else {
             decideProc.running = true
-        }
-        if (wd.escCurrent && wd.escCurrent.requestId === requestId
-            && decision === "always") {
-            // remembered consent, saved where the Store's plugin section can show it
-            try {
-                AequalynSettings.allowRoot(wd.escCurrent.plugin, wd.escCurrent.action, true)
-            } catch (e) { console.warn("could not remember the root allowance:", e) }
         }
         nextEscalation()
     }

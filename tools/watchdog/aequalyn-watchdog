@@ -2560,6 +2560,8 @@ class Supervisor:
             "action": action_id, "actionLabel": act["label"],
             "command": cmd_text, "about": act["about"], "interactive": act["interactive"],
             "allowed": action_id in allowed_root().get(plugin_id, set()),
+            # the window offers "Always allow this" only where it can be kept
+            "canAlways": self.allowable(plugin_id, act),
         }
         # a mistyped password is asked for again, as sudo does in a terminal
         for left in reversed(range(self.PASSWORD_TRIES)):
@@ -2597,7 +2599,9 @@ class Supervisor:
             if pend["decision"] == "always" or remembered:
                 # from now on sudo runs it without the password (the rule was
                 # missing if a remembered one still reached the window)
-                self.set_allowance("allow", act["command"], pend["password"], rid)
+                if self.set_allowance("allow", act["command"], pend["password"], rid) and not remembered:
+                    # the shell keeps it in the settings, where it can be taken back
+                    self.shell_ipc(["escalationAllowed", plugin_id, action_id], timeout=3)
             elif not act["quiet"]:
                 # taken back in Settings: so is sudo's rule, if there was one
                 self.set_allowance("disallow", act["command"], pend["password"], rid)
@@ -2613,7 +2617,7 @@ class Supervisor:
         """Whether "Always allow this" can drop the password for this action: a built-in's
         plain command only (never the installer, never Store packages), and only where the
         root-owned aequalyn-gate-rules is there to write the rule; it checks the command
-        against its own fixed list too."""
+        against its own fixed list, which is read here too."""
         if act["interactive"] or (plugin_id == "store" and act["id"] in self.STORE_PKG):
             return False
         if (STORE_DIR / plugin_id / "plugin.json").is_file():
@@ -2622,9 +2626,15 @@ class Supervisor:
             st = os.stat(self.GATE_RULES)
         except OSError:
             return False
-        return st.st_uid == 0 and not st.st_mode & 0o022
+        if st.st_uid != 0 or st.st_mode & 0o022:
+            return False
+        try:
+            rules = Path(self.GATE_RULES).read_text(encoding="utf-8")
+        except (OSError, ValueError):
+            return False
+        return f'    "{" ".join(act["command"])}"\n' in rules
 
-    def set_allowance(self, op: str, argv: list[str], password: str, rid: str) -> None:
+    def set_allowance(self, op: str, argv: list[str], password: str, rid: str) -> bool:
         """aequalyn-gate-rules allow|disallow for this user, with the password just given."""
         try:
             r = subprocess.run(["sudo", "-S", "-p", "", "--", self.GATE_RULES, op, "--"] + argv,
@@ -2633,13 +2643,14 @@ class Supervisor:
                                umask=CHILD_UMASK, timeout=30)
         except (OSError, subprocess.SubprocessError) as e:
             log(f"escalation {rid}: could not {op} it without the password: {e!r}")
-            return
+            return False
         if r.returncode == 0:
             if op == "allow":
                 log(f"escalation {rid}: from now on it runs without the password")
         else:
             log(f"escalation {rid}: could not {op} it without the password: "
                 + (r.stderr or "").strip()[:200])
+        return r.returncode == 0
 
     def run_quiet(self, argv: list[str]) -> dict | None:
         """The same without a password, where the rules have it so; None where they do not."""
