@@ -284,6 +284,7 @@ Item {
             elide: Text.ElideRight; fontSizeMode: Text.HorizontalFit; minimumPixelSize: Math.max(8, Math.round(font.pixelSize * 0.8)); minimumPointSize: Math.max(6, font.pointSize * 0.8)
             text: Tr.maybe(root.items.length > 0 ? root.labelOf(root.items[root.currentIndex]) : "Nothing matches")
             color: root.foreground
+            font.family: AequalynSettings.uiFont
             font.pixelSize: 24
             font.weight: Font.DemiBold
             style: Text.Outline
@@ -300,6 +301,7 @@ Item {
             text: Tr.maybe(root.filterText)
             color: root.foreground
             opacity: 0.85
+            font.family: AequalynSettings.uiFont
             font.pixelSize: 14
         }
     }
