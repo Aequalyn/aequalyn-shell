@@ -56,42 +56,56 @@ Item {
         target: LiveRuns
         function onFinished(command, code) {
             if (command === svc.command) svc.check()
-            if (command.indexOf(svc.pkgCommand + " update ") === 0 && code === 0)
-                svc.checkPackages(false)
+            // one that failed or was stopped may have updated some of it
+            if (svc.sourceOf(command) !== "") svc.checkPackages()
         }
     }
     onRunChanged: if (run && run.phase !== "done") state = "running"
 
     // ---- system packages ---------------------------------------------------
     readonly property string pkgCommand: "aequalyn-pkg-updates"
-    // from `detect`: { arch, aurHelper, combinedArch, flatpak, snap, appimages, sources }
-    property var caps: ({ arch: false, aurHelper: "", combinedArch: false, flatpak: false,
+    // from `detect`: { arch, aurHelper, combinedArch, restart, flatpak, snap, appimages, sources }
+    property var caps: ({ arch: false, aurHelper: "", combinedArch: false, restart: false, flatpak: false,
                           snap: false, appimages: 0, sources: [] })
-    // from `check`: each source -> { count, items, error }
+    // from `check`: each chosen source -> { count, items, error, unchecked }
     property var pkg: ({})
     // false until the first check has said what is installed
     property bool capsKnown: false
     // "" | "checking" | "done" | "failed"
     property string pkgState: ""
-    property int checkedAt: 0
-    // the updates we already told you about, so the same ones aren't repeated each interval
-    property string notifiedKey: ""
+    property double checkedAt: 0
     readonly property var sources: AequalynSettings.updateSources
-    readonly property int pkgTotal: Object.values(svc.pkg).reduce((a, v) => a + (Number(v && v.count) || 0), 0)
-    readonly property var pkgAvailable: Object.keys(svc.pkg).filter(k => svc.pkg[k] && svc.pkg[k].count > 0)
+    readonly property string sourcesKey: svc.sources.join(",")
+    onSourcesKeyChanged: if (svc.pkgState !== "") svc.checkPackages()
+    // chosen and on this computer: only these are checked, counted, announced and updated
+    readonly property var chosen: (svc.caps.sources || []).filter(k => svc.sources.indexOf(k) >= 0)
+    readonly property var pkgAvailable: svc.chosen.filter(k => svc.countOf(k) > 0)
+    readonly property int pkgTotal: svc.pkgAvailable.reduce((a, k) => a + svc.countOf(k), 0)
+    readonly property bool pkgFailed: svc.chosen.some(k => svc.errorOf(k) !== "")
     readonly property string pkgStatus: pkgState === "checking" ? "Checking packages…"
         : pkgState === "failed" ? "Couldn't check packages"
-        : pkgTotal > 0 ? Tr.t("%1 updates available", [pkgTotal])
-        : pkgState === "done" ? "Packages are up to date"
-        : "Not checked yet"
+        : pkgState === "" ? "Not checked yet"
+        : pkgTotal > 0 ? Tr.t(pkgTotal === 1 ? "%1 update available" : "%1 updates available", [pkgTotal])
+        : pkgFailed ? "Couldn't check packages"
+        : chosen.length === 0 ? "No source is chosen"
+        : "Packages are up to date"
 
     function installed(key) { return (svc.caps.sources || []).indexOf(key) >= 0 }
     function countOf(key) { return svc.pkg[key] ? (Number(svc.pkg[key].count) || 0) : 0 }
-    function running(key) {
-        return LiveRuns.tasks.some(t => t.command === svc.pkgCommand + " update " + key && t.phase !== "done")
+    function errorOf(key) { return svc.pkg[key] ? String(svc.pkg[key].error || "") : "" }
+    function counted(n) { return Tr.t(n === 1 ? "%1 update" : "%1 updates", [n]) }
+    // the source a run updates, "" when it is not one of these
+    function sourceOf(command) {
+        const start = svc.pkgCommand + " update "
+        return String(command).indexOf(start) === 0 ? String(command).slice(start.length) : ""
     }
+    readonly property var pkgRuns: LiveRuns.tasks.filter(t => svc.sourceOf(t.command) !== "")
+    function running(key) { return svc.pkgRuns.some(t => svc.sourceOf(t.command) === key && t.phase !== "done") }
+    // the one to show: what asks for a password, then what runs, waits, or has just ended
+    readonly property var pkgRun: svc.pkgRuns.find(t => t.secret) || svc.pkgRuns.find(t => t.phase === "running")
+        || svc.pkgRuns.find(t => t.phase === "waiting") || svc.pkgRuns[svc.pkgRuns.length - 1] || null
     function labelOf(key) {
-        return key === "arch" ? (svc.caps.combinedArch ? Tr.t("Arch + AUR") : "Arch")
+        return key === "arch" ? (svc.caps.combinedArch ? Tr.t("Arch + AUR") : Tr.t("Arch"))
             : key === "flatpak" ? "Flatpak"
             : key === "snap" ? "Snap" : "AppImages"
     }
@@ -102,70 +116,83 @@ Item {
             : key === "snap" ? Tr.t("Snap update") : Tr.t("AppImage update")
         LiveRuns.run(label, svc.pkgCommand + " update " + key)
     }
-    function updateSelected() {
-        for (const key of svc.sources) if (svc.installed(key)) svc.updatePackage(key)
-    }
+    function updateSelected() { for (const key of svc.pkgAvailable) svc.updatePackage(key) }
 
-    function checkPackages(notify) {
+    function checkPackages() {
+        // one that already runs may have asked before what changed since: it asks once more
+        if (pkgCheckProc.running) { pkgCheckProc.again = true; return }
         pkgState = "checking"
-        pkgCheckProc.wantNotify = notify === true
-        if (!pkgCheckProc.running) pkgCheckProc.running = true
+        pkgCheckProc.running = true
     }
-    function checkAll(notify) {
-        svc.check()
-        svc.checkPackages(notify)
+    // opening the page looks again, unless it did a moment ago
+    function openedPage() {
+        if (svc.pkgState !== "checking" && Date.now() - svc.checkedAt > 5 * 60 * 1000) svc.checkPackages()
     }
-    function notify(title, body) {
-        Quickshell.execDetached(["notify-send", "-a", "Aequalyn", String(title), String(body || "")])
-    }
-    function maybeNotify() {
-        if (!AequalynSettings.updateNotify) { notifiedKey = ""; return }
-        const bits = (state === "behind" ? ["aequalyn"] : []).concat(pkgAvailable)
-        const key = bits.join(",")
-        if (key === "" || key === notifiedKey) return
-        notifiedKey = key
-        const parts = []
-        if (state === "behind") parts.push(Tr.t("Aequalyn: an update is ready"))
-        for (const s of pkgAvailable) parts.push(Tr.t("%1: %2 updates", [svc.labelOf(s), svc.countOf(s)]))
-        svc.notify(Tr.t("Updates available"), parts.join("  ·  "))
-    }
-
-    // a check at the chosen interval, from 15 minutes to 24 hours; changing the
-    // setting restarts the timer with the new interval
-    Timer {
-        id: cycle
-        repeat: true
-        running: AequalynSettings.updateCheckMinutes > 0
-        interval: Math.max(15, AequalynSettings.updateCheckMinutes) * 60 * 1000
-        onTriggered: svc.checkAll(true)
-    }
-    // the first look a minute after the desktop starts, so a notification needn't wait for the page
-    Timer {
-        id: firstCheck
-        interval: 60 * 1000
-        running: true
-        onTriggered: svc.checkPackages(true)
-    }
-
-    // what is installed, and what has updates: one run, which reports both
     property Process pkgCheckProc: Process {
-        property bool wantNotify: false
-        command: [svc.pkgCommand, "check"]
+        property bool again: false
+        command: [svc.pkgCommand, "check", "--sources", svc.sourcesKey]
         stdout: StdioCollector {
             onStreamFinished: {
+                if (pkgCheckProc.again) return   // asked again meanwhile: that answer counts
                 try {
                     const d = JSON.parse(text)
-                    if (d.caps) { svc.caps = d.caps; svc.capsKnown = true }
                     svc.pkg = d.sources || {}
+                    svc.caps = d.caps
+                    svc.capsKnown = true
                     svc.checkedAt = Date.now()
                     svc.pkgState = "done"
-                    if (pkgCheckProc.wantNotify || AequalynSettings.updateNotify) Qt.callLater(svc.maybeNotify)
                 } catch (e) {
                     svc.pkgState = "failed"
                 }
             }
         }
-        onExited: code => { if (code !== 0) svc.pkgState = "failed" }
+        // also when it could not even start
+        onRunningChanged: if (!running) Qt.callLater(svc.pkgCheckEnded)
+    }
+    function pkgCheckEnded() {
+        if (pkgCheckProc.running) return
+        if (pkgCheckProc.again) { pkgCheckProc.again = false; svc.checkPackages(); return }
+        if (svc.pkgState === "checking") svc.pkgState = "failed"
+    }
+
+    // ---- notifications: a look in the background, only while they are on ----
+    // when it last looked, and whether that look still waits for its two answers
+    property double lookedAt: 0
+    property bool looking: false
+    readonly property bool answered: svc.state !== "checking" && svc.pkgState !== "checking"
+    // what you were told about and still waits, so it isn't repeated at every look
+    property var told: []
+    function look() {
+        if (svc.state === "running" || svc.pkgRuns.some(t => t.phase !== "done")) return
+        svc.lookedAt = Date.now()
+        svc.looking = true
+        svc.check()
+        svc.checkPackages()
+    }
+    onAnsweredChanged: if (svc.answered && svc.looking) Qt.callLater(svc.tell)
+    function tell() {
+        if (!svc.answered || !svc.looking) return
+        svc.looking = false
+        const now = (svc.state === "behind" ? ["aequalyn"] : []).concat(svc.pkgAvailable)
+        const fresh = now.some(k => svc.told.indexOf(k) < 0)
+        // what could not be asked this time is not over
+        svc.told = now.concat(svc.told.filter(k => now.indexOf(k) < 0
+            && (k === "aequalyn" ? svc.state === "failed" : svc.pkgState === "failed" || svc.errorOf(k) !== "")))
+        if (!fresh || !AequalynSettings.updateNotify) return
+        const parts = now.map(k => k === "aequalyn" ? Tr.t("Aequalyn: an update is ready")
+            : svc.labelOf(k) + ": " + svc.counted(svc.countOf(k)))
+        // its button opens the page; it waits for the answer on its own
+        Quickshell.execDetached(["sh", "-c", '[ "$(notify-send -a Aequalyn -A "open=$3" "$1" "$2")" = open ] '
+            + '&& exec qs -p "$4" ipc call aequalyn page updates', "sh",
+            Tr.t("Updates available"), parts.join("\n"), Tr.t("Open"), Quickshell.shellDir])
+    }
+    // looks at the clock every minute, so the time the computer slept counts too; the first
+    // look comes a minute after the desktop starts
+    Timer {
+        interval: 60 * 1000
+        repeat: true
+        running: AequalynSettings.updateNotify
+        onTriggered: if (Date.now() - svc.lookedAt >= AequalynSettings.updateCheckMinutes * 60 * 1000 - 5000) svc.look()
     }
 
     property Process commitProc: Process {
@@ -211,7 +238,6 @@ Item {
                 }
                 svc.behind = behind;
                 svc.state = failed ? "failed" : behind.length > 0 ? "behind" : "same";
-                if (AequalynSettings.updateNotify) Qt.callLater(svc.maybeNotify);
             }
         }
     }

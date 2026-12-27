@@ -15,30 +15,27 @@ CcPage {
     sub: "New Aequalyn arrives here as soon as it is published."
     readonly property var u: Cc.updates
     readonly property bool ready: u && u.state === "behind"
-    Component.onCompleted: { if (u) u.refresh(); if (u) u.checkPackages(false) }
+    Component.onCompleted: { if (u) u.refresh(); if (u) u.openedPage() }
 
-    function selected(key) { return (u ? u.sources : []).indexOf(key) >= 0 }
-    function has(key) { return !!u && u.installed(key) }
-    // Arch and AUR are one choice: toggling `arch` changes them together (or just
-    // Arch when no AUR helper is installed). Flatpak, Snap and AppImages stand alone.
     function setSource(key, on) {
-        const cur = (u ? u.sources : []).slice()
-        const i = cur.indexOf(key)
-        if (on && i < 0) cur.push(key)
-        if (!on && i >= 0) cur.splice(i, 1)
-        AequalynSettings.apply("updateSources", cur)
+        AequalynSettings.apply("updateSources", AequalynSettings.updateSourceKeys
+            .filter(k => k === key ? on : page.u.sources.indexOf(k) >= 0))
     }
-    function subOf(key, idle) {
-        if (!u || !u.capsKnown || u.pkgState === "checking") return Tr.t("Checking…")
-        if (!u.installed(key)) return Tr.t("Not installed")
-        if (u.countOf(key) > 0) return Tr.t("%1 updates", [u.countOf(key)])
-        if (u.pkgState === "done") return Tr.t("Up to date")
-        return idle
+    // what a source's row says under its name
+    function subOf(key) {
+        if (!u || !u.capsKnown) return u && u.pkgState === "failed" ? "Couldn't check packages" : "Checking…"
+        if (!u.installed(key)) return key === "appimage" ? "None in your Applications folder" : "Not installed"
+        if (u.running(key)) return "Updating…"
+        if (u.sources.indexOf(key) < 0) return "Left out"
+        if (u.pkgState === "checking" || !u.pkg[key]) return "Checking…"
+        const said = []
+        if (u.countOf(key) > 0) said.push(u.counted(u.countOf(key)))
+        if (u.errorOf(key) !== "") said.push(Tr.t("Couldn't check: %1", [Tr.maybe(u.errorOf(key))]))
+        const silent = Number(u.pkg[key].unchecked) || 0
+        if (silent > 0) said.push(Tr.t("%1 can't be checked", [silent]))
+        return said.length ? said.join("  ·  ") : "Up to date"
     }
-    function actionOf(key) {
-        if (!u || !u.capsKnown) return Tr.t("Checking…")
-        return u.installed(key) ? (u.running(key) ? "Updating…" : "Update") : Tr.t("Not installed")
-    }
+    property string listed: ""              // the source whose updates are listed
 
     CcRow {
         icon: page.ready ? "\u{F06B0}" : page.u && page.u.state === "same" ? "\u{F012C}" : "\u{F0450}"
@@ -60,137 +57,110 @@ CcPage {
     }
     // the update's own terminal: what it prints, and the field its password goes in
     readonly property var run: page.u ? page.u.run : null
-    readonly property bool showing: page.run !== null && page.visible && page.Window.window !== null && page.Window.window.visible
+    readonly property var pkgRun: page.u ? page.u.pkgRun : null
+    readonly property bool showing: (page.run !== null || page.pkgRun !== null) && page.visible && page.Window.window !== null && page.Window.window.visible
     onShowingChanged: LiveRuns.inPage += page.showing ? 1 : -1
     Component.onDestruction: { if (page.showing) LiveRuns.inPage--; FirmwareService.watched = false }
     CcSection {
         visible: page.run !== null
         title: "The update"
         hint: LiveRuns.stateText(page.run)
-        Rectangle {
-            Layout.fillWidth: true
-            implicitHeight: 340
-            radius: 10
-            color: Cc.theme.bgSurface
-            LiveView {
-                anchors.fill: parent
-                anchors.margins: 10
-                theme: Cc.theme
-                run: page.run
-            }
+        Terminal { run: page.run }
+    }
+    component Terminal: Rectangle {
+        id: terminal
+        property var run: null
+        Layout.fillWidth: true
+        implicitHeight: 340
+        radius: 10
+        color: Cc.theme.bgSurface
+        LiveView {
+            anchors.fill: parent
+            anchors.margins: 10
+            theme: Cc.theme
+            run: terminal.run
         }
     }
 
     // ---- system packages: Arch + AUR, Flatpak, Snap and AppImages
     CcSection {
+        visible: page.pkgRun !== null
+        title: page.pkgRun ? page.pkgRun.title : ""
+        hint: LiveRuns.stateText(page.pkgRun)
+        Terminal { run: page.pkgRun }
+    }
+    CcSection {
         title: "Packages"
-        hint: "Arch and AUR are updated together. Choose the sources to update; one that is not on this computer says so."
+        hint: "The system and its apps, from Arch and the AUR, Flatpak, Snap and AppImages. One you turn off is not checked and not updated."
         CcRow {
-            icon: page.u && page.u.pkgTotal > 0 ? "\u{F06B0}" : "\u{F012C}"
-            highlight: page.u && page.u.pkgTotal > 0
+            readonly property bool some: page.u && page.u.pkgTotal > 0 && page.u.pkgState !== "checking"
+            icon: some ? "\u{F06B0}" : page.u && page.u.pkgState === "done" && !page.u.pkgFailed && page.u.chosen.length > 0 ? "\u{F012C}" : "\u{F0450}"
+            highlight: some
             title: page.u ? page.u.pkgStatus : ""
-            sub: page.u && page.u.checkedAt > 0 ? Tr.t("Checked %1", [Tr.date(page.u.checkedAt, { hour: "2-digit", minute: "2-digit" })]) : ""
-            busy: page.u && page.u.pkgState === "checking"
-            action: page.u && page.u.pkgTotal > 0 ? "Update selected" : "Check now"
-            primary: page.u && page.u.pkgTotal > 0
-            action2: page.u && page.u.pkgTotal > 0 ? "Check again" : ""
-            onActivated: page.u && page.u.pkgTotal > 0 ? page.u.updateSelected() : page.u.checkPackages(false)
-            onActivated2: page.u.checkPackages(false)
-        }
-        CcRow {
-            readonly property bool on: page.u && page.u.installed("arch")
-            icon: "\u{F0307}"
-            highlight: on && page.selected("arch") && page.u.countOf("arch") > 0
-            title: page.u && page.u.caps.combinedArch ? "Arch + AUR" : "Arch"
-            sub: page.subOf("arch", page.u && page.u.caps.combinedArch
-                ? Tr.t("Arch and AUR via %1", [page.u.caps.aurHelper]) : "")
-            action: page.actionOf("arch")
-            enabled: on
-            busy: page.u && page.u.running("arch")
-            onActivated: page.u.updatePackage("arch")
-            CcSwitch {
-                visible: page.has("arch")
-                checked: page.selected("arch")
-                onToggled: v => page.setSource("arch", v)
-                Accessible.name: Tr.t("Update %1", [Tr.t(page.u && page.u.caps.combinedArch ? "Arch + AUR" : "Arch")])
-            }
-        }
-        CcRow {
-            readonly property bool on: page.u && page.u.installed("flatpak")
-            icon: "\u{F035B}"
-            highlight: on && page.selected("flatpak") && page.u.countOf("flatpak") > 0
-            title: "Flatpak"
-            sub: page.subOf("flatpak", "")
-            action: page.actionOf("flatpak")
-            enabled: on
-            busy: page.u && page.u.running("flatpak")
-            onActivated: page.u.updatePackage("flatpak")
-            CcSwitch {
-                visible: page.has("flatpak")
-                checked: page.selected("flatpak")
-                onToggled: v => page.setSource("flatpak", v)
-                Accessible.name: Tr.t("Update %1", ["Flatpak"])
-            }
-        }
-        CcRow {
-            readonly property bool on: page.u && page.u.installed("snap")
-            icon: "\u{F035B}"
-            highlight: on && page.selected("snap") && page.u.countOf("snap") > 0
-            title: "Snap"
-            sub: page.subOf("snap", "")
-            action: page.actionOf("snap")
-            enabled: on
-            busy: page.u && page.u.running("snap")
-            onActivated: page.u.updatePackage("snap")
-            CcSwitch {
-                visible: page.has("snap")
-                checked: page.selected("snap")
-                onToggled: v => page.setSource("snap", v)
-                Accessible.name: Tr.t("Update %1", ["Snap"])
-            }
-        }
-        CcRow {
-            readonly property bool on: page.u && page.u.installed("appimage")
-            icon: "\u{F01D4}"
-            highlight: on && page.selected("appimage") && page.u.countOf("appimage") > 0
-            title: "AppImages"
-            sub: !page.u || !page.u.capsKnown || page.u.pkgState === "checking" ? Tr.t("Checking…")
-                : !on ? Tr.t("Not installed")
-                : page.u.countOf("appimage") > 0 ? Tr.t("%1 updates", [page.u.countOf("appimage")])
-                : page.u.pkgState === "done" ? Tr.t("Up to date (%1 installed)", [page.u.caps.appimages])
-                : Tr.t("%1 installed", [page.u.caps.appimages])
-            action: page.actionOf("appimage")
-            enabled: on
-            busy: page.u && page.u.running("appimage")
-            onActivated: page.u.updatePackage("appimage")
-            CcSwitch {
-                visible: page.has("appimage")
-                checked: page.selected("appimage")
-                onToggled: v => page.setSource("appimage", v)
-                Accessible.name: Tr.t("Update %1", ["AppImages"])
-            }
+            sub: page.u && page.u.checkedAt > 0 ? Tr.t("Checked %1", [Tr.date(page.u.checkedAt, "ddd HH:mm")]) : ""
+            busy: page.u && (page.u.pkgState === "checking" || page.u.pkgAvailable.some(k => page.u.running(k)))
+            action: some ? "Update all" : "Check now"
+            primary: some
+            action2: some ? "Check again" : ""
+            onActivated: some ? page.u.updateSelected() : page.u.checkPackages()
+            onActivated2: page.u.checkPackages()
         }
         CcNote {
-            visible: text !== ""
-            color: Cc.theme.accentRed
-            text: page.u ? ["arch", "flatpak", "snap", "appimage"]
-                .map(k => page.u.pkg[k] && page.u.pkg[k].error ? Tr.maybe(page.u.pkg[k].error) : "")
-                .filter(x => x !== "").join("  ·  ") : ""
+            visible: page.u && page.u.caps.restart === true
+            color: Cc.theme.textPrimary
+            text: "The kernel was updated: restart the computer to finish."
+        }
+        // one source each: what waits, its own update, and whether it is looked at
+        Repeater {
+            model: [{ key: "arch", icon: "\u{F08C7}" }, { key: "flatpak", icon: "\u{F03D3}" },
+                { key: "snap", icon: "\u{F03D6}" }, { key: "appimage", icon: "\u{F0614}" }]
+            ColumnLayout {
+                id: source
+                required property var modelData
+                readonly property string key: modelData.key
+                readonly property bool here: page.u && page.u.installed(key)
+                readonly property bool some: here && page.u.pkgAvailable.indexOf(key) >= 0
+                readonly property bool open: some && page.listed === key
+                readonly property var items: page.u && page.u.pkg[key] ? page.u.pkg[key].items || [] : []
+                Layout.fillWidth: true
+                spacing: 12
+                CcRow {
+                    icon: source.modelData.icon
+                    title: page.u ? page.u.labelOf(source.key) : ""
+                    sub: page.subOf(source.key)
+                    enabled: source.here || !page.u || !page.u.capsKnown
+                    busy: source.here && page.u.running(source.key)
+                    action: source.some ? "Update" : ""
+                    action2: source.some ? (source.open ? "See less" : "See more") : ""
+                    onActivated: page.u.updatePackage(source.key)
+                    onActivated2: page.listed = source.open ? "" : source.key
+                    CcSwitch {
+                        visible: source.here
+                        checked: page.u && page.u.sources.indexOf(source.key) >= 0
+                        onToggled: v => page.setSource(source.key, v)
+                        Accessible.name: page.u ? page.u.labelOf(source.key) : ""
+                    }
+                }
+                // by name and version
+                CcNote {
+                    visible: source.open
+                    translated: false
+                    text: source.items.slice(0, 60).map(s => s.replace(" -> ", " → ")).join("\n")
+                        + (source.items.length > 60 ? "\n" + Tr.t("and %1 more", [source.items.length - 60]) : "")
+                }
+            }
         }
     }
-    // ---- notifications and how often to check
+    // ---- a look in the background, and how often
     CcSection {
         title: "Notifications"
-        hint: "Show a notification when updates are available."
+        hint: "Looks for updates in the background and tells you when there are some. Nothing is installed by itself."
         CcToggle {
             setting: "updateNotify"
             title: "Notify about updates"
         }
-    }
-    CcSection {
-        title: "Check interval"
-        hint: "How often to look for updates, from 15 minutes to 24 hours."
         CcChoice {
+            visible: AequalynSettings.updateNotify
             setting: "updateCheckMinutes"
             options: [
                 { key: 15, label: "15 min" }, { key: 30, label: "30 min" },
