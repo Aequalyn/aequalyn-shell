@@ -30,6 +30,13 @@ Singleton {
     // which package manager a command uses: runs of the same one take turns
     function laneOf(cmd) {
         const c = String(cmd)
+        // package checks run as one command per source; they take turns by that source
+        if (/\baequalyn-pkg-updates\b/.test(c)) {
+            if (/\bflatpak\b/.test(c)) return "flatpak"
+            if (/\bsnap\b/.test(c)) return "snap"
+            if (/\bappimage\b/.test(c)) return "appimage"
+            return "pacman"
+        }
         if (/\b(pacman|yay|paru|makepkg|exec-root|aequalyn-ai-tool|aequalyn-update|install-market)\b/.test(c)) return "pacman"
         if (/\bflatpak\b/.test(c)) return "flatpak"
         if (/\bsnap\b/.test(c)) return "snap"

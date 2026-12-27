@@ -9,3 +9,43 @@ Stable gets the newest published version (until the first one, the same as edge)
 Arch Linux, Hyprland and Quickshell	Arch Linux, Hyprland și Quickshell	Arch Linux, Hyprland en Quickshell	Arch Linux, Hyprland et Quickshell	Arch Linux, Hyprland y Quickshell
 Arch Linux, niri and Quickshell	Arch Linux, niri și Quickshell	Arch Linux, niri en Quickshell	Arch Linux, niri et Quickshell	Arch Linux, niri y Quickshell
 Arch Linux, labwc and Quickshell	Arch Linux, labwc și Quickshell	Arch Linux, labwc en Quickshell	Arch Linux, labwc et Quickshell	Arch Linux, labwc y Quickshell
+# Control Center: system packages, notifications and the check interval
+Packages	Pachete	Pakketten	Paquets	Paquetes
+Arch + AUR	Arch + AUR	Arch + AUR	Arch + AUR	Arch + AUR
+Arch	Arch	Arch	Arch	Arch
+Flatpak	Flatpak	Flatpak	Flatpak	Flatpak
+Snap	Snap	Snap	Snap	Snap
+AppImages	AppImages	AppImages	AppImages	AppImages
+Arch and AUR are updated together. Choose the sources to update; one that is not on this computer says so.	Arch și AUR se actualizează împreună. Alege sursele de actualizat; cea care nu e pe acest calculator spune asta.	Arch en AUR worden samen bijgewerkt. Kies de bronnen om bij te werken; een bron die niet op deze computer staat, zegt dat.	Arch et AUR sont mis à jour ensemble. Choisissez les sources à mettre à jour ; une source absente de cet ordinateur le signale.	Arch y AUR se actualizan juntos. Elige las fuentes que actualizar; una que no está en este equipo lo indica.
+Update selected	Actualizează selecția	Selectie bijwerken	Mettre à jour la sélection	Actualizar lo seleccionado
+Up to date	La zi	Up-to-date	À jour	Al día
+%1 updates	%1 actualizări	%1 updates	%1 mises à jour	%1 actualizaciones
+%1 updates available	%1 actualizări disponibile	%1 updates beschikbaar	%1 mises à jour disponibles	%1 actualizaciones disponibles
+Packages are up to date	Pachetele sunt la zi	Pakketten zijn up-to-date	Les paquets sont à jour	Los paquetes están al día
+Checking packages…	Se verifică pachetele…	Pakketten controleren…	Vérification des paquets…	Comprobando los paquetes…
+Couldn't check packages	Nu am putut verifica pachetele	Kon de pakketten niet controleren	Impossible de vérifier les paquets	No se pudieron comprobar los paquetes
+Checked %1	Verificat %1	Gecontroleerd %1	Vérifié %1	Comprobado %1
+Up to date (%1 installed)	La zi (%1 instalate)	Up-to-date (%1 geïnstalleerd)	À jour (%1 installées)	Al día (%1 instaladas)
+%1 installed	%1 instalate	%1 geïnstalleerd	%1 installées	%1 instaladas
+Arch and AUR via %1	Arch și AUR prin %1	Arch en AUR via %1	Arch et AUR via %1	Arch y AUR mediante %1
+Arch + AUR update	Actualizare Arch + AUR	Arch + AUR-update	Mise à jour Arch + AUR	Actualización de Arch + AUR
+Arch update	Actualizare Arch	Arch-update	Mise à jour Arch	Actualización de Arch
+Flatpak update	Actualizare Flatpak	Flatpak-update	Mise à jour Flatpak	Actualización de Flatpak
+Snap update	Actualizare Snap	Snap-update	Mise à jour Snap	Actualización de Snap
+AppImage update	Actualizare AppImage	AppImage-update	Mise à jour AppImage	Actualización de AppImage
+Aequalyn: an update is ready	Aequalyn: o actualizare e gata	Aequalyn: er is een update klaar	Aequalyn : une mise à jour est prête	Aequalyn: hay una actualización lista
+%1: %2 updates	%1: %2 actualizări	%1: %2 updates	%1 : %2 mises à jour	%1: %2 actualizaciones
+Updates available	Actualizări disponibile	Updates beschikbaar	Mises à jour disponibles	Actualizaciones disponibles
+Update %1	Actualizează %1	%1 bijwerken	Mettre à jour %1	Actualizar %1
+Notify about updates	Anunță-mă despre actualizări	Melding bij updates	Me prévenir des mises à jour	Avisarme de las actualizaciones
+Show a notification when updates are available.	Arată o notificare când sunt actualizări disponibile.	Toon een melding wanneer er updates beschikbaar zijn.	Afficher une notification quand des mises à jour sont disponibles.	Mostrar una notificación cuando haya actualizaciones disponibles.
+Check interval	Interval de verificare	Controleerinterval	Intervalle de vérification	Intervalo de comprobación
+How often to look for updates, from 15 minutes to 24 hours.	Cât de des caută actualizări, de la 15 minute la 24 de ore.	Hoe vaak er naar updates wordt gezocht, van 15 minuten tot 24 uur.	Fréquence de recherche des mises à jour, de 15 minutes à 24 heures.	Cada cuánto buscar actualizaciones, de 15 minutos a 24 horas.
+15 min	15 min	15 min	15 min	15 min
+30 min	30 min	30 min	30 min	30 min
+1 hr	1 h	1 u	1 h	1 h
+2 hrs	2 h	2 u	2 h	2 h
+4 hrs	4 h	4 u	4 h	4 h
+6 hrs	6 h	6 u	6 h	6 h
+12 hrs	12 h	12 u	12 h	12 h
+24 hrs	24 h	24 u	24 h	24 h

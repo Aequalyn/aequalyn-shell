@@ -1,5 +1,5 @@
-// Updates: which commit this machine runs, whether GitHub has newer ones, and the
-// update itself.
+// Updates: which commit this machine runs, whether GitHub has newer ones, the
+// update itself, and the system packages (Arch + AUR, Flatpak, Snap, AppImages).
 //
 // Aequalyn on this machine is a few git clones, all owned by root: the system tree
 // (/usr/share/aequalyn, from Aequalyn/aequalyn), the shell inside it (shell/, from
@@ -7,6 +7,10 @@
 // package lists and installer (/var/lib/aequalyn/src; a missing one counts as behind:
 // the next update makes it). Reading them as the user needs git's safe.directory, given
 // per command so nothing has to be set up first.
+//
+// The system packages are checked and updated by aequalyn-pkg-updates. Arch and AUR
+// are one source: with yay, paru or another AUR helper installed they always go
+// together, otherwise AUR is left out.
 import QtQuick
 import Quickshell
 import Quickshell.Io
@@ -14,7 +18,7 @@ import "root:/settings"
 import "root:/plugins/store"
 import "root:/i18n"
 
-QtObject {
+Item {
     id: svc
     property string systemCommit: ""
     property string systemDate: ""
@@ -50,9 +54,119 @@ QtObject {
     readonly property var run: LiveRuns.tasks.find(t => t.command === svc.command) || null
     readonly property Connections runEnds: Connections {
         target: LiveRuns
-        function onFinished(command, code) { if (command === svc.command) svc.check() }
+        function onFinished(command, code) {
+            if (command === svc.command) svc.check()
+            if (command.indexOf(svc.pkgCommand + " update ") === 0 && code === 0)
+                svc.checkPackages(false)
+        }
     }
     onRunChanged: if (run && run.phase !== "done") state = "running"
+
+    // ---- system packages ---------------------------------------------------
+    readonly property string pkgCommand: "aequalyn-pkg-updates"
+    // from `detect`: { arch, aurHelper, combinedArch, flatpak, snap, appimages, sources }
+    property var caps: ({ arch: false, aurHelper: "", combinedArch: false, flatpak: false,
+                          snap: false, appimages: 0, sources: [] })
+    // from `check`: each source -> { count, items, error }
+    property var pkg: ({})
+    // false until the first check has said what is installed
+    property bool capsKnown: false
+    // "" | "checking" | "done" | "failed"
+    property string pkgState: ""
+    property int checkedAt: 0
+    // the updates we already told you about, so the same ones aren't repeated each interval
+    property string notifiedKey: ""
+    readonly property var sources: AequalynSettings.updateSources
+    readonly property int pkgTotal: Object.values(svc.pkg).reduce((a, v) => a + (Number(v && v.count) || 0), 0)
+    readonly property var pkgAvailable: Object.keys(svc.pkg).filter(k => svc.pkg[k] && svc.pkg[k].count > 0)
+    readonly property string pkgStatus: pkgState === "checking" ? "Checking packages…"
+        : pkgState === "failed" ? "Couldn't check packages"
+        : pkgTotal > 0 ? Tr.t("%1 updates available", [pkgTotal])
+        : pkgState === "done" ? "Packages are up to date"
+        : "Not checked yet"
+
+    function installed(key) { return (svc.caps.sources || []).indexOf(key) >= 0 }
+    function countOf(key) { return svc.pkg[key] ? (Number(svc.pkg[key].count) || 0) : 0 }
+    function running(key) {
+        return LiveRuns.tasks.some(t => t.command === svc.pkgCommand + " update " + key && t.phase !== "done")
+    }
+    function labelOf(key) {
+        return key === "arch" ? (svc.caps.combinedArch ? Tr.t("Arch + AUR") : "Arch")
+            : key === "flatpak" ? "Flatpak"
+            : key === "snap" ? "Snap" : "AppImages"
+    }
+    function updatePackage(key) {
+        if (!svc.installed(key)) return
+        const label = key === "arch" ? (svc.caps.combinedArch ? Tr.t("Arch + AUR update") : Tr.t("Arch update"))
+            : key === "flatpak" ? Tr.t("Flatpak update")
+            : key === "snap" ? Tr.t("Snap update") : Tr.t("AppImage update")
+        LiveRuns.run(label, svc.pkgCommand + " update " + key)
+    }
+    function updateSelected() {
+        for (const key of svc.sources) if (svc.installed(key)) svc.updatePackage(key)
+    }
+
+    function checkPackages(notify) {
+        pkgState = "checking"
+        pkgCheckProc.wantNotify = notify === true
+        if (!pkgCheckProc.running) pkgCheckProc.running = true
+    }
+    function checkAll(notify) {
+        svc.check()
+        svc.checkPackages(notify)
+    }
+    function notify(title, body) {
+        Quickshell.execDetached(["notify-send", "-a", "Aequalyn", String(title), String(body || "")])
+    }
+    function maybeNotify() {
+        if (!AequalynSettings.updateNotify) { notifiedKey = ""; return }
+        const bits = (state === "behind" ? ["aequalyn"] : []).concat(pkgAvailable)
+        const key = bits.join(",")
+        if (key === "" || key === notifiedKey) return
+        notifiedKey = key
+        const parts = []
+        if (state === "behind") parts.push(Tr.t("Aequalyn: an update is ready"))
+        for (const s of pkgAvailable) parts.push(Tr.t("%1: %2 updates", [svc.labelOf(s), svc.countOf(s)]))
+        svc.notify(Tr.t("Updates available"), parts.join("  ·  "))
+    }
+
+    // a check at the chosen interval, from 15 minutes to 24 hours; changing the
+    // setting restarts the timer with the new interval
+    Timer {
+        id: cycle
+        repeat: true
+        running: AequalynSettings.updateCheckMinutes > 0
+        interval: Math.max(15, AequalynSettings.updateCheckMinutes) * 60 * 1000
+        onTriggered: svc.checkAll(true)
+    }
+    // the first look a minute after the desktop starts, so a notification needn't wait for the page
+    Timer {
+        id: firstCheck
+        interval: 60 * 1000
+        running: true
+        onTriggered: svc.checkPackages(true)
+    }
+
+    // what is installed, and what has updates: one run, which reports both
+    property Process pkgCheckProc: Process {
+        property bool wantNotify: false
+        command: [svc.pkgCommand, "check"]
+        stdout: StdioCollector {
+            onStreamFinished: {
+                try {
+                    const d = JSON.parse(text)
+                    if (d.caps) { svc.caps = d.caps; svc.capsKnown = true }
+                    svc.pkg = d.sources || {}
+                    svc.checkedAt = Date.now()
+                    svc.pkgState = "done"
+                    if (pkgCheckProc.wantNotify || AequalynSettings.updateNotify) Qt.callLater(svc.maybeNotify)
+                } catch (e) {
+                    svc.pkgState = "failed"
+                }
+            }
+        }
+        onExited: code => { if (code !== 0) svc.pkgState = "failed" }
+    }
 
     property Process commitProc: Process {
         // one line per clone: short hash | commit date
@@ -97,6 +211,7 @@ QtObject {
                 }
                 svc.behind = behind;
                 svc.state = failed ? "failed" : behind.length > 0 ? "behind" : "same";
+                if (AequalynSettings.updateNotify) Qt.callLater(svc.maybeNotify);
             }
         }
     }

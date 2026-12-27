@@ -36,6 +36,15 @@ QtObject {
     // where aequalyn-update gets Aequalyn: "stable" (the newest published version) or
     // "edge" (main, as it is pushed); aequalyn-update reads it from this file
     property string updateChannel: "stable"
+    // whether to show a notification when updates are available, and how often
+    // to check in the background: 15 minutes to 24 hours (in minutes)
+    property bool updateNotify: false
+    property int updateCheckMinutes: 60
+    // which system sources are included in a check and an update: arch (Arch + AUR
+    // together whenever an AUR helper is installed), flatpak, snap, appimage
+    property var updateSources: ["arch", "flatpak", "snap", "appimage"]
+    readonly property var updateCheckIntervals: [15, 30, 60, 120, 240, 360, 720, 1440]
+    readonly property var updateSourceKeys: ["arch", "flatpak", "snap", "appimage"]
     property bool themeApps: true
     // apps (ids of aequalyn-app-themes --list) that keep their own colours
     property var themeAppsOff: []
@@ -755,6 +764,9 @@ QtObject {
         data.version = 1
         data.language = root.language
         data.updateChannel = root.updateChannel
+        data.updateNotify = root.updateNotify
+        data.updateCheckMinutes = root.updateCheckMinutes
+        data.updateSources = root.updateSources
         Object.assign(data, {
             appearance: {
                 themeMode: root.themeMode,
@@ -1059,6 +1071,12 @@ QtObject {
         const pick = (v, fallback) => (v === undefined || v === null) ? fallback : v
         root.language = /^(auto|[a-z][a-z])$/.test(d.language || "") ? d.language : "auto"   // Tr takes the system's for one it does not speak
         root.updateChannel = d.updateChannel === "edge" ? "edge" : "stable"
+        root.updateNotify = d.updateNotify === true
+        root.updateCheckMinutes = root.updateCheckIntervals.indexOf(Number(d.updateCheckMinutes)) >= 0
+            ? Number(d.updateCheckMinutes) : 60
+        root.updateSources = Array.isArray(d.updateSources)
+            ? d.updateSources.filter(k => root.updateSourceKeys.indexOf(k) >= 0)
+            : ["arch", "flatpak", "snap", "appimage"]
 
         root.wifiAllowRestricted = pick(w.allowRestricted, false) === true
         const tk = d.tasks && typeof d.tasks === "object" ? d.tasks : {}

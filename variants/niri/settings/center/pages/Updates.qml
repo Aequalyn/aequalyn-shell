@@ -1,4 +1,4 @@
-// Updates: whether GitHub has a newer Aequalyn, and the update itself.
+// Updates: whether GitHub has a newer Aequalyn, the system packages, and the update itself.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Window
@@ -15,7 +15,30 @@ CcPage {
     sub: "New Aequalyn arrives here as soon as it is published."
     readonly property var u: Cc.updates
     readonly property bool ready: u && u.state === "behind"
-    Component.onCompleted: if (u) u.refresh()
+    Component.onCompleted: { if (u) u.refresh(); if (u) u.checkPackages(false) }
+
+    function selected(key) { return (u ? u.sources : []).indexOf(key) >= 0 }
+    function has(key) { return !!u && u.installed(key) }
+    // Arch and AUR are one choice: toggling `arch` changes them together (or just
+    // Arch when no AUR helper is installed). Flatpak, Snap and AppImages stand alone.
+    function setSource(key, on) {
+        const cur = (u ? u.sources : []).slice()
+        const i = cur.indexOf(key)
+        if (on && i < 0) cur.push(key)
+        if (!on && i >= 0) cur.splice(i, 1)
+        AequalynSettings.apply("updateSources", cur)
+    }
+    function subOf(key, idle) {
+        if (!u || !u.capsKnown || u.pkgState === "checking") return Tr.t("Checking…")
+        if (!u.installed(key)) return Tr.t("Not installed")
+        if (u.countOf(key) > 0) return Tr.t("%1 updates", [u.countOf(key)])
+        if (u.pkgState === "done") return Tr.t("Up to date")
+        return idle
+    }
+    function actionOf(key) {
+        if (!u || !u.capsKnown) return Tr.t("Checking…")
+        return u.installed(key) ? (u.running(key) ? "Updating…" : "Update") : Tr.t("Not installed")
+    }
 
     CcRow {
         icon: page.ready ? "\u{F06B0}" : page.u && page.u.state === "same" ? "\u{F012C}" : "\u{F0450}"
@@ -56,6 +79,130 @@ CcPage {
                 run: page.run
             }
         }
+    }
+
+    // ---- system packages: Arch + AUR, Flatpak, Snap and AppImages
+    CcSection {
+        title: "Packages"
+        hint: "Arch and AUR are updated together. Choose the sources to update; one that is not on this computer says so."
+        CcRow {
+            icon: page.u && page.u.pkgTotal > 0 ? "\u{F06B0}" : "\u{F012C}"
+            highlight: page.u && page.u.pkgTotal > 0
+            title: page.u ? page.u.pkgStatus : ""
+            sub: page.u && page.u.checkedAt > 0 ? Tr.t("Checked %1", [Tr.date(page.u.checkedAt, { hour: "2-digit", minute: "2-digit" })]) : ""
+            busy: page.u && page.u.pkgState === "checking"
+            action: page.u && page.u.pkgTotal > 0 ? "Update selected" : "Check now"
+            primary: page.u && page.u.pkgTotal > 0
+            action2: page.u && page.u.pkgTotal > 0 ? "Check again" : ""
+            onActivated: page.u && page.u.pkgTotal > 0 ? page.u.updateSelected() : page.u.checkPackages(false)
+            onActivated2: page.u.checkPackages(false)
+        }
+        CcRow {
+            readonly property bool on: page.u && page.u.installed("arch")
+            icon: "\u{F0307}"
+            highlight: on && page.selected("arch") && page.u.countOf("arch") > 0
+            title: page.u && page.u.caps.combinedArch ? "Arch + AUR" : "Arch"
+            sub: page.subOf("arch", page.u && page.u.caps.combinedArch
+                ? Tr.t("Arch and AUR via %1", [page.u.caps.aurHelper]) : "")
+            action: page.actionOf("arch")
+            enabled: on
+            busy: page.u && page.u.running("arch")
+            onActivated: page.u.updatePackage("arch")
+            CcSwitch {
+                visible: page.has("arch")
+                checked: page.selected("arch")
+                onToggled: v => page.setSource("arch", v)
+                Accessible.name: Tr.t("Update %1", [Tr.t(page.u && page.u.caps.combinedArch ? "Arch + AUR" : "Arch")])
+            }
+        }
+        CcRow {
+            readonly property bool on: page.u && page.u.installed("flatpak")
+            icon: "\u{F035B}"
+            highlight: on && page.selected("flatpak") && page.u.countOf("flatpak") > 0
+            title: "Flatpak"
+            sub: page.subOf("flatpak", "")
+            action: page.actionOf("flatpak")
+            enabled: on
+            busy: page.u && page.u.running("flatpak")
+            onActivated: page.u.updatePackage("flatpak")
+            CcSwitch {
+                visible: page.has("flatpak")
+                checked: page.selected("flatpak")
+                onToggled: v => page.setSource("flatpak", v)
+                Accessible.name: Tr.t("Update %1", ["Flatpak"])
+            }
+        }
+        CcRow {
+            readonly property bool on: page.u && page.u.installed("snap")
+            icon: "\u{F035B}"
+            highlight: on && page.selected("snap") && page.u.countOf("snap") > 0
+            title: "Snap"
+            sub: page.subOf("snap", "")
+            action: page.actionOf("snap")
+            enabled: on
+            busy: page.u && page.u.running("snap")
+            onActivated: page.u.updatePackage("snap")
+            CcSwitch {
+                visible: page.has("snap")
+                checked: page.selected("snap")
+                onToggled: v => page.setSource("snap", v)
+                Accessible.name: Tr.t("Update %1", ["Snap"])
+            }
+        }
+        CcRow {
+            readonly property bool on: page.u && page.u.installed("appimage")
+            icon: "\u{F01D4}"
+            highlight: on && page.selected("appimage") && page.u.countOf("appimage") > 0
+            title: "AppImages"
+            sub: !page.u || !page.u.capsKnown || page.u.pkgState === "checking" ? Tr.t("Checking…")
+                : !on ? Tr.t("Not installed")
+                : page.u.countOf("appimage") > 0 ? Tr.t("%1 updates", [page.u.countOf("appimage")])
+                : page.u.pkgState === "done" ? Tr.t("Up to date (%1 installed)", [page.u.caps.appimages])
+                : Tr.t("%1 installed", [page.u.caps.appimages])
+            action: page.actionOf("appimage")
+            enabled: on
+            busy: page.u && page.u.running("appimage")
+            onActivated: page.u.updatePackage("appimage")
+            CcSwitch {
+                visible: page.has("appimage")
+                checked: page.selected("appimage")
+                onToggled: v => page.setSource("appimage", v)
+                Accessible.name: Tr.t("Update %1", ["AppImages"])
+            }
+        }
+        CcNote {
+            visible: text !== ""
+            color: Cc.theme.accentRed
+            text: page.u ? ["arch", "flatpak", "snap", "appimage"]
+                .map(k => page.u.pkg[k] && page.u.pkg[k].error ? Tr.maybe(page.u.pkg[k].error) : "")
+                .filter(x => x !== "").join("  ·  ") : ""
+        }
+    }
+    // ---- notifications and how often to check
+    CcSection {
+        title: "Notifications"
+        hint: "Show a notification when updates are available."
+        CcToggle {
+            setting: "updateNotify"
+            title: "Notify about updates"
+        }
+    }
+    CcSection {
+        title: "Check interval"
+        hint: "How often to look for updates, from 15 minutes to 24 hours."
+        CcChoice {
+            setting: "updateCheckMinutes"
+            options: [
+                { key: 15, label: "15 min" }, { key: 30, label: "30 min" },
+                { key: 60, label: "1 hr" }, { key: 120, label: "2 hrs" },
+                { key: 240, label: "4 hrs" }, { key: 360, label: "6 hrs" },
+                { key: 720, label: "12 hrs" }, { key: 1440, label: "24 hrs" }
+            ]
+        }
+    }
+    Connections {
+        target: AequalynSettings
+        function onUpdateChannelChanged() { if (page.u) page.u.check() }
     }
     // ---- firmware: looked for only when asked, one device at a time
     readonly property bool seen: page.visible && page.Window.window !== null && page.Window.window.visible
@@ -188,11 +335,6 @@ CcPage {
             setting: "updateChannel"
             options: [{ key: "stable", label: "Stable" }, { key: "edge", label: "Edge (every change)" }]
         }
-    }
-    // a new channel compares with something else: check again
-    Connections {
-        target: AequalynSettings
-        function onUpdateChannelChanged() { if (page.u) page.u.check(); }
     }
     CcSection {
         title: "Memory for installs"
