@@ -2217,6 +2217,16 @@ Center."*
   edge gets every change as soon as pushed. Before a first stable release they are the
   same. Changing channel triggers `u.check()`.
 - The update runs in a terminal inside the page, the Store's own, with its tabs.
+- **Packages** (`updateSources`, default all four: `arch`, `flatpak`, `snap`, `appimage`), through
+  `aequalyn-pkg-updates`: what waits in Arch and the AUR (one source, together when yay, paru or
+  another helper is installed), Flatpak, Snap and the AppImages in `~/Applications`. Each source has a
+  switch (off: not checked, not updated), **See more** (names and versions) and **Update**; **Update
+  all** runs those that have something. They run in the page's terminal, which asks for the
+  password. A source that could not be asked says why, and is never shown as up to date. After a
+  kernel update the page says to restart.
+- **Notifications** (`updateNotify`, default off): looks in the background every
+  `updateCheckMinutes` (15 to 1440, default 60) and tells you once about what is new; its **Open**
+  button brings up this page. Off, nothing is looked for in the background.
 - **Firmware** (`aequalyn-firmware`, through fwupd; no setting of its own): where fwupd is missing,
   **Set up** installs it through the approval window. **Check** fetches the makers' list and names
   the devices; opening the page asks none of them. A device with newer firmware has **See more**:
@@ -2226,7 +2236,8 @@ Center."*
   off meanwhile. An install goes on when the page closes or the shell restarts.
 - **Memory for installs** (`tasks.memory`, default `"auto"`): how much memory an install or a
   build from the Store may use. One that needs more is stopped, so it can't slow the whole
-  desktop down. The update itself has no limit.
+  desktop down. The update itself has no limit, nor has the Arch one: stopped half way,
+  it could leave the system unable to start.
 - Note: "Updating opens a terminal that asks for your password, gets the newest Aequalyn
   and its shell, puts your settings back in place and restarts the shell. Your settings,
   themes and wallpapers stay as they are."
