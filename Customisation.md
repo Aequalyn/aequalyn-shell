@@ -834,11 +834,27 @@ wait. `qs ipc call dock showOn <n> <screen|all>` and `hideOn <n> <screen|all>` d
 
 ### Notifications
 
-*Page: Notifications — "Where notifications pop up. They never cover the bar or a dock."*
+*Page: Notifications — "How messages from apps and websites pop up, and which ones may."*
 
-- **Where they pop up** (`notificationPosition`, saved with `AequalynSettings.apply`): eight positions — `top-left` Top left, `top-center` Top middle, `top-right` Top right (default), `middle-left` Middle left, `middle-right` Middle right, `bottom-left` Bottom left, `bottom-center` Bottom middle, `bottom-right` Bottom right.
-- Hint: "On every screen, beside the bar and the docks, never over them." Popups are placed by `plugins/notifications/NotificationPopup.qml` so they keep clear of bar/dock edges.
-- **Try it** row ("Sends a notification, to see where it lands.", action **Send one**) runs `notify-send -a Aequalyn <Notifications> <This is where they pop up.>`.
+All but the position and Do not disturb is one object, `notifications` in settings.json
+(`AequalynSettings.notificationsCfg`, changed with `setNotifications({...})`). Its defaults,
+its checks and what becomes of each message are in `plugins/notifications/js/Rules.js`.
+
+- **Try it**: *Send one* or *Send several* (`notify-send -a Aequalyn`).
+- **Style** (`style`): `card` (default), `compact` (a large picture, framed in the accent colour) or `line` (one line). All are painted with the look of the panels (Look → Panels, `notifications`). Also **Width** (`width`, 300 to 560, default 380), **Text size** (`text`: `small`, `normal`, `large`), **Pictures and icons** (`icons`), **Show the time left** (`bar`) and **Hide what messages say** (`hideText`).
+- **Where they pop up** (`notificationPosition`): `top-left`, `top-center`, `top-right` (default), `middle-left`, `middle-right`, `bottom-left`, `bottom-center`, `bottom-right`; with more than one screen, on every one or the one in use (`screen`: `all`, `focused`).
+- **How long and how many**: `seconds` (0 as each app asks, -1 until closed; urgent ones always stay), `max` cards on screen (1 to 10, default 5) and **One card for each sender** (`group`, default on): many at once become one card with their number.
+- **Do not disturb**: now, every day between two hours (`hours`, `from`, `to`), and whether urgent ones come through (`urgent`). What does not pop up is kept in the history.
+- **Websites while the browser is closed** (`background`, a list of browsers, default none): keeps a Chromium-based browser running without a window, so messages arrive one by one instead of all at once when it opens. The shell runs `aequalyn-web-notifications keep` for it. Firefox and the browsers made from it can't do this.
+- **Apps and websites** (`apps`): for each sender *Shown*, *Always* (`always`, also during do not disturb), *History only* (`quiet`) or *Never* (`off`). A website is `site:<host>`, an app `app:<desktop entry>`.
+
+A website's message shows the site's name, or that of your web app for it, not the browser's.
+On a pop-up: click opens it in its app, right click has *Only in the history*, *Never show* and
+*Settings*, middle click closes it, the pointer holds it, and `+3` lists the older ones. Apps that
+take an answer have a field for it.
+
+`qs ipc call notifications`: `dismiss_all`, `dismiss_last`, `open_last`, `dnd_toggle`, and the
+history's own.
 
 ### Media
 
