@@ -30,7 +30,7 @@ Singleton {
     // which package manager a command uses: runs of the same one take turns
     function laneOf(cmd) {
         const c = String(cmd)
-        // package checks run as one command per source; they take turns by that source
+        // the system packages: one command per source, which takes its turn by that source
         if (/\baequalyn-pkg-updates\b/.test(c)) {
             if (/\bflatpak\b/.test(c)) return "flatpak"
             if (/\bsnap\b/.test(c)) return "snap"
@@ -146,9 +146,10 @@ Singleton {
             ListModel { id: rows }
             function lines() { return LiveText.all(tr._text) }
 
-            // the update starts the new desktop itself, which would then live under its limit
+            // the update starts the new desktop itself, which would then live under its limit;
+            // and the system's own upgrade, stopped half way, could leave it unable to start
             function start() {
-                const share = /\baequalyn-update\b/.test(tr.command) ? "none" : AequalynSettings.taskMemory
+                const share = /\baequalyn-pkg-updates update arch\b|\baequalyn-update\b/.test(tr.command) ? "none" : AequalynSettings.taskMemory
                 tr.launch(["run", tr.key, share, tr.title, tr.command])
             }
             function attach() { tr.launch(["attach", tr.key]) }
