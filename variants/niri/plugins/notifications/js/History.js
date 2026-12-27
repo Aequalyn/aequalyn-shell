@@ -9,7 +9,8 @@
 //   notifId     the originating desktop notification id, if any
 //   summary     the title
 //   body        the message text
-//   appName     who sent it
+//   appName     who sent it (a site or web app, for one from a browser)
+//   key         the sender, as the rules know it (Rules.js)
 //   appIcon     icon name/path, when the sender supplied one
 //   image       notification image, when supplied
 //   urgency     0 low, 1 normal, 2 critical (as QML gives it)
@@ -34,6 +35,7 @@ function normalize(raw) {
             summary: summary,
             body: body,
             appName: String(e.appName || ""),
+            key: String(e.key || ""),
             appIcon: String(e.appIcon || ""),
             image: String(e.image || ""),
             urgency: Number(e.urgency) || 0,
@@ -91,6 +93,7 @@ function entry(notification, seq, suppressed) {
         summary: summary,
         body: body,
         appName: String(n.appName || ""),
+        key: String(n.key || ""),
         appIcon: String(n.appIcon || ""),
         image: String(n.image || ""),
         urgency: Number(n.urgency) || 0,

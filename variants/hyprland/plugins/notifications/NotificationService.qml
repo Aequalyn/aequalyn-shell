@@ -6,6 +6,9 @@
 // Every notification is also appended to a persistent log (Clipscape-style
 // atomic JSON in the state dir) before it is suppressed, dismissed or expires,
 // so a message you missed can be read again from the history panel.
+//
+// Who sent it and whether it pops up is decided in js/Rules.js, from Control Center ->
+// Notifications: a website's message is that site's (or your web app's), not the browser's.
 
 pragma Singleton
 
@@ -13,7 +16,10 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import Quickshell.Services.Notifications
+import Quickshell.Wayland
 import "root:/plugins/kit"
+import "root:/settings"
+import "js/Rules.js" as Rules
 import "js/History.js" as History
 
 Singleton {
@@ -22,6 +28,62 @@ Singleton {
     property list<var> notifications: []
     property bool doNotDisturb: false
     readonly property int count: notifications.length
+    readonly property var cfg: AequalynSettings.notificationsCfg
+    // what is on screen: one card a sender, or one a message
+    readonly property var groups: Rules.group(root.notifications, root.cfg.group).slice(0, root.cfg.max)
+    function setRule(key, rule) {
+        const apps = Object.assign({}, root.cfg.apps)
+        if (rule) apps[key] = rule; else delete apps[key]
+        AequalynSettings.setNotifications({ apps: apps })
+    }
+    // every sender in the history or with a rule, for the settings: [{ key, label, rule }]
+    readonly property var senders: {
+        const seen = {}
+        for (const e of root.history) if (e.key && !seen[e.key]) seen[e.key] = e.appName
+        for (const k in root.cfg.apps) if (!seen[k]) seen[k] = k.slice(k.indexOf(":") + 1)
+        return Object.keys(seen).map(k => ({ key: k, label: seen[k] || k.slice(k.indexOf(":") + 1), rule: root.cfg.apps[k] || "" }))
+            .sort((a, b) => a.label.localeCompare(b.label))
+    }
+    property var webapps: []
+    FileView {
+        path: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config") + "/aequalyn/webapps.json"
+        watchChanges: true
+        printErrors: false
+        onFileChanged: reload()
+        onLoaded: { try { root.webapps = JSON.parse(text()).apps || [] } catch (e) { root.webapps = [] } }
+    }
+
+    // the browsers that go on receiving with no window open (aequalyn-web-notifications)
+    Process {
+        id: keeper
+        readonly property string wanted: AequalynSettings.walled ? "" : root.cfg.background.join(" ")
+        command: ["aequalyn-web-notifications", "keep"].concat(root.cfg.background)
+        onWantedChanged: { failed = false; Qt.callLater(keeper.again) }
+        function again() {
+            if (keeper.running) keeper.running = false
+            else if (keeper.wanted !== "") keeper.running = true
+        }
+        onRunningChanged: if (!running && wanted !== "" && !failed) restart.restart()
+        property bool failed: false
+        onExited: code => failed = code === 3   // none of them can
+    }
+    Timer { id: restart; interval: 2000; onTriggered: if (keeper.wanted !== "") keeper.running = true }
+
+    // after a click: the window it came from, when the app didn't bring it up itself
+    function bringUp(d) {
+        const wanted = [d.site, d.entry, d.appName].map(x => String(x || "").toLowerCase()).filter(x => x !== "")
+        const id = w => String(w.appId || "").toLowerCase()
+        const all = ToplevelManager.toplevels.values
+        for (const x of wanted) {
+            const hit = all.filter(w => id(w) !== "" && (id(w) === x || (x === d.site && id(w).indexOf(x) >= 0)))
+            if (!hit.length) continue
+            if (!hit.some(w => w.activated)) hit[0].activate()
+            return
+        }
+    }
+    property var _toRaise: null
+    Timer { id: raise; interval: 400; onTriggered: if (root._toRaise) root.bringUp(root._toRaise) }
+    function raiseSoon(d) { root._toRaise = { site: d.site, entry: d.entry, appName: d.appName }; raise.restart() }
     property int _seqCounter: 0
 
     // ---- the persistent log ------------------------------------------------
@@ -55,11 +117,13 @@ Singleton {
         root.historyReady = true
     }
 
-    function _record(notification, suppressed) {
+    function _record(notification, suppressed, from) {
         if (!root.historyReady) return
         if (!notification || (!notification.summary && !notification.body
                               && !notification.appName && !notification.image)) return
-        const e = History.entry(notification, root._seqCounter++, suppressed === true)
+        const e = History.entry({ id: notification.id, summary: from.summary, body: from.body, appName: from.source, key: from.key,
+            appIcon: from.icon || notification.appIcon, image: notification.image, urgency: notification.urgency },
+            root._seqCounter++, suppressed === true)
         root.history = History.add(root.history, e)
         if (root.historyVisible) root.seenAt = e.at
         saveTimer.restart()
@@ -123,6 +187,8 @@ Singleton {
         actionsSupported:    true
         bodySupported:       true
         bodyMarkupSupported: true
+        bodyHyperlinksSupported: true
+        inlineReplySupported: true
         imageSupported:      true
         keepOnReload:        false
 
@@ -131,8 +197,11 @@ Singleton {
                 && !notification.body && !notification.image) return;
 
             // Archive before DND hides it or a later dismiss destroys it.
-            root._record(notification, root.doNotDisturb);
-            if (root.doNotDisturb) return;
+            const from = Rules.read(notification, root.webapps);
+            const what = Rules.decide(root.cfg, from.key, notification.urgency, root.doNotDisturb, new Date().getHours());
+            if (what === "off") return;
+            root._record(notification, what === "quiet", from);
+            if (what === "quiet") return;
 
             notification.tracked = true;
 
@@ -157,9 +226,11 @@ Singleton {
 
             root.notifications = [data, ...root.notifications];
 
-            if (root.notifications.length > 5) {
-                root.notifications[root.notifications.length - 1].dismiss();
-            }
+            // what no longer fits: whole senders past the last card, then the oldest of a flood
+            const shown = Rules.group(root.notifications, root.cfg.group);
+            const over = shown.slice(root.cfg.max).reduce((a, g) => a.concat(g.items), [])
+                .concat(shown.slice(0, root.cfg.max).reduce((a, g) => a.concat(g.items.slice(30)), []));
+            for (const n of over) n.expire();
         }
     }
 

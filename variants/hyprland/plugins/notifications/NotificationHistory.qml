@@ -16,6 +16,8 @@ Scope {
     property var theme: null
     property bool open: false
     readonly property bool panelOpen: panel.open
+    // the screen in use, "" when it isn't known
+    readonly property string focused: Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : ""
 
     // the monitor that asked for the panel: it never follows the focus later.
     // The quick panel passes its own screen; otherwise Hyprland's focus (or the

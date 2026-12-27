@@ -22,6 +22,7 @@ import "../style/Style.js" as Style
 import "../style/ConsoleLook.js" as ConsoleLook
 import "../style/FilesLook.js" as FilesLook
 import "TerminalCursor.js" as TerminalCursor
+import "../plugins/notifications/js/Rules.js" as NotificationRules
 import "../style/parts/Community.js" as Community
 import "center/LockDesigns.js" as LockDesigns
 import "../plugins/bar/widgets/Widgets.js" as Widgets
@@ -59,6 +60,12 @@ QtObject {
     readonly property var notificationPlaces: ["top-left", "top-center", "top-right", "middle-left", "middle-right",
                                                "bottom-left", "bottom-center", "bottom-right"]
     property string notificationPosition: "top-right"
+    // how they look, how long they stay, who may pop up and when (plugins/notifications/js/Rules.js)
+    property var notificationsCfg: NotificationRules.clean(null)
+    function setNotifications(patch) {
+        root.notificationsCfg = NotificationRules.clean(Object.assign({}, root.notificationsCfg, patch))
+        root.save()
+    }
     property int barOpacity: 100
     // widest the bar's regions get before they scroll, in % of the bar's width, so it's the
     // same on every screen (never into the next region); 33 = equal thirds, 0 = as wide as fits
@@ -833,6 +840,7 @@ QtObject {
             startup: root.startupCfg,
             terminalCursor: root.terminalCursorCfg,
             quickPanel: root.quickPanelCfg,
+            notifications: root.notificationsCfg,
             panelLook: root.panelLookCfg,
             console: root.consoleCfg,
             files: root.filesCfg,
@@ -1211,6 +1219,7 @@ QtObject {
         root.liveBattery = ["same", "slow", "still"].indexOf(d.liveBattery) >= 0 ? d.liveBattery : "slow"
         root.windowBorder = ["none", "flow", "run"].indexOf(d.windowBorder) >= 0 ? d.windowBorder : "none"
         root.windowBorderSpeed = ["slow", "normal", "fast"].indexOf(d.windowBorderSpeed) >= 0 ? d.windowBorderSpeed : "normal"
+        root.notificationsCfg = NotificationRules.clean(d.notifications)
         root.panelLookCfg = d.panelLook && typeof d.panelLook === "object" && !Array.isArray(d.panelLook) ? d.panelLook : ({ all: {} })
         // the plugins: worked out whole and set once (every change rebuilds them all)
         {

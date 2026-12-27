@@ -22,6 +22,7 @@ import "../style/Style.js" as Style
 import "../style/ConsoleLook.js" as ConsoleLook
 import "../style/FilesLook.js" as FilesLook
 import "TerminalCursor.js" as TerminalCursor
+import "../plugins/notifications/js/Rules.js" as NotificationRules
 import "../style/parts/Community.js" as Community
 import "center/LockDesigns.js" as LockDesigns
 import "../plugins/bar/widgets/Widgets.js" as Widgets
@@ -59,6 +60,12 @@ QtObject {
     readonly property var notificationPlaces: ["top-left", "top-center", "top-right", "middle-left", "middle-right",
                                                "bottom-left", "bottom-center", "bottom-right"]
     property string notificationPosition: "top-right"
+    // how they look, how long they stay, who may pop up and when (plugins/notifications/js/Rules.js)
+    property var notificationsCfg: NotificationRules.clean(null)
+    function setNotifications(patch) {
+        root.notificationsCfg = NotificationRules.clean(Object.assign({}, root.notificationsCfg, patch))
+        root.save()
+    }
     property int barOpacity: 100
     // widest the bar's regions get before they scroll, in % of the bar's width, so it's the
     // same on every screen (never into the next region); 33 = equal thirds, 0 = as wide as fits
@@ -831,6 +838,7 @@ QtObject {
             terminalCursor: root.terminalCursorCfg,
             quickPanel: root.quickPanelCfg,
             desktopMenu: root.desktopMenuCfg,
+            notifications: root.notificationsCfg,
             panelLook: root.panelLookCfg,
             console: root.consoleCfg,
             files: root.filesCfg,
@@ -1171,6 +1179,7 @@ QtObject {
         root.startupCfg = root._merge(root.startupDefaults, d.startup)
         root.terminalCursorCfg = TerminalCursor.clean(d.terminalCursor)
         root.quickPanelCfg = root._merge(root.quickPanelDefaults, d.quickPanel)
+        root.notificationsCfg = NotificationRules.clean(d.notifications)
         root.desktopMenuCfg = root._merge(root.desktopMenuDefaults, d.desktopMenu)
         root.consoleCfg = ConsoleLook.clean(d.console)
         root.filesCfg = FilesLook.clean(d.files)

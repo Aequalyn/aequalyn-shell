@@ -48,15 +48,15 @@ for (const marker of [
     '"js/History.js" as History',
     "notification-history.json",
     "atomicWrites: true",
-    "root._record(notification, root.doNotDisturb);",
-    "if (root.doNotDisturb) return;",
+    'root._record(notification, what === "quiet", from);',
+    'if (what === "quiet") return;',
     "function clearHistory()",
     "function removeHistoryEntry(id)",
     "function copyHistoryEntry(id)",
     "function toggleHistory()"
 ]) ok(svc.includes(marker), "service archives: " + marker);
-ok(svc.indexOf("root._record(notification, root.doNotDisturb);")
-   < svc.indexOf("if (root.doNotDisturb) return;"),
+ok(svc.indexOf('root._record(notification, what === "quiet", from);')
+   < svc.indexOf('if (what === "quiet") return;'),
    "archive happens before the DND early return");
 
 // -- the reader panel and its controls --------------------------------------
