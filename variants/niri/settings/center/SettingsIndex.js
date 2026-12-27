@@ -76,6 +76,7 @@ var entries = [
     {"page": "notifications", "title": "Let urgent ones through", "kind": "toggle", "sub": "An empty battery, a failed disk.", "group": "Do not disturb"},
     {"page": "notifications", "title": "Websites while the browser is closed", "kind": "group", "sub": "Messages from websites you allowed arrive through the browser. While it is closed they wait, then come all at once. Kept running without a window, it shows each one as it arrives; it uses some memory for that."},
     {"page": "notifications", "title": "Apps and websites", "kind": "group", "sub": "Everyone who sent you something. Always also shows during do not disturb."},
+    {"page": "notifications", "title": "Open web apps in their own window", "kind": "toggle", "sub": "A click on a message from one of your web apps opens that web app, not a browser tab. Other websites open in the browser.", "group": "Apps and websites"},
     {"page": "dock", "title": "Add a dock", "kind": "button"},
     {"page": "dock", "title": "Open apps that aren't pinned", "kind": "group"},
     {"page": "picker", "title": "Try it", "kind": "button"},

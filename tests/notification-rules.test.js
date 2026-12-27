@@ -45,4 +45,10 @@ eq(R.group(list, false).map(g => g.id), ["5", "4", "3", "2"]);
 // how long it stays
 eq([R.stays(cfg(), -1, 1), R.stays(cfg(), 0, 1), R.stays(cfg(), 8000, 1), R.stays(cfg(), 8000, 2)], [5000, 0, 8000, 0]);
 eq([R.stays(cfg({ seconds: 3 }), 8000, 1), R.stays(cfg({ seconds: -1 }), 8000, 1)], [3000, 0]);
+// a click on a web app's message finds its window, and never the browser's or another site's
+assert.strictEqual(n.webapp, "chat");
+assert.strictEqual(R.read({ appName: "Brave", body: "news.example\nHello" }, web).webapp, "");
+eq(["chrome-www.chat.example__app-Default", "brave-chat.example__-Default", "chromium", "chrome-my.chat.example__-Default", ""].map(i => R.isWebapp(i, "chat.example")), [true, true, false, false, false]);
+assert.strictEqual(R.isWebapp("chrome-x__-Default", ""), false);
+eq(["Chromium", "chrome-chat.example__-Default", "kitty", ""].map(i => R.isBrowserWindow(i, "chromium", "chat.example")), [true, true, false, false]);
 console.log("notification-rules: ok");

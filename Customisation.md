@@ -848,6 +848,8 @@ its checks and what becomes of each message are in `plugins/notifications/js/Rul
 - **Websites while the browser is closed** (`background`, a list of browsers, default none): keeps a Chromium-based browser running without a window, so messages arrive one by one instead of all at once when it opens. The shell runs `aequalyn-web-notifications keep` for it. Firefox and the browsers made from it can't do this.
 - **Apps and websites** (`apps`): for each sender *Shown*, *Always* (`always`, also during do not disturb), *History only* (`quiet`) or *Never* (`off`). A website is `site:<host>`, an app `app:<desktop entry>`.
 
+- **Open web apps in their own window** (`ownWindow`, default on): a click on a web app's message goes to that web app's window, and opens it when it is closed. The browser alone would open a tab. It shows the web app as it was, not that one message. Off, the website decides. Other websites always open in the browser.
+
 A website's message shows the site's name, or that of your web app for it, not the browser's.
 On a pop-up: click opens it in its app, right click has *Only in the history*, *Never show* and
 *Settings*, middle click closes it, the pointer holds it, and `+3` lists the older ones. Apps that

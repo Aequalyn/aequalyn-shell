@@ -71,19 +71,47 @@ Singleton {
 
     // after a click: the window it came from, when the app didn't bring it up itself
     function bringUp(d) {
-        const wanted = [d.site, d.entry, d.appName].map(x => String(x || "").toLowerCase()).filter(x => x !== "")
         const id = w => String(w.appId || "").toLowerCase()
-        const all = ToplevelManager.toplevels.values
-        for (const x of wanted) {
-            const hit = all.filter(w => id(w) !== "" && (id(w) === x || (x === d.site && id(w).indexOf(x) >= 0)))
+        for (const x of [d.entry, d.appName].map(x => String(x || "").toLowerCase())) {
+            const hit = x === "" ? [] : ToplevelManager.toplevels.values.filter(w => id(w) === x)
             if (!hit.length) continue
             if (!hit.some(w => w.activated)) hit[0].activate()
             return
         }
     }
+    // the web app's window, when it is open, else a new one
+    function openWebapp(slug, site) {
+        const own = ToplevelManager.toplevels.values.find(w => Rules.isWebapp(w.appId, site))
+        if (own) own.activate()
+        else Quickshell.execDetached(["aequalyn-webapp", "launch", slug])
+    }
     property var _toRaise: null
-    Timer { id: raise; interval: 400; onTriggered: if (root._toRaise) root.bringUp(root._toRaise) }
-    function raiseSoon(d) { root._toRaise = { site: d.site, entry: d.entry, appName: d.appName }; raise.restart() }
+    // a website opens in one of the browser's windows: the one whose title changes, or a new one
+    Timer {
+        id: raise
+        property int tries: 0
+        interval: 300
+        repeat: true
+        onTriggered: {
+            const d = root._toRaise
+            raise.tries++
+            const got = d && d.site !== "" ? ToplevelManager.toplevels.values.find(w => {
+                const was = d.before.find(b => b.window === w)
+                return (!was || was.title !== w.title) && Rules.isBrowserWindow(w.appId, d.entry, d.site)
+            }) : null
+            if (d && !got && d.site !== "" && raise.tries < 6) return
+            raise.stop()
+            root._toRaise = null
+            if (got) got.activate()
+            else if (d) root.bringUp(d)
+        }
+    }
+    function raiseSoon(d) {
+        root._toRaise = { site: d.site, entry: d.entry, appName: d.appName,
+            before: ToplevelManager.toplevels.values.map(w => ({ window: w, title: w.title })) }
+        raise.tries = 0
+        raise.restart()
+    }
     property int _seqCounter: 0
 
     // ---- the persistent log ------------------------------------------------

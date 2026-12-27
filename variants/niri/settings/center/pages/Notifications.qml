@@ -184,6 +184,12 @@ CcPage {
     CcSection {
         title: "Apps and websites"
         hint: "Everyone who sent you something. Always also shows during do not disturb."
+        CcToggle {
+            title: "Open web apps in their own window"
+            sub: "A click on a message from one of your web apps opens that web app, not a browser tab. Other websites open in the browser."
+            checked: page.cfg.ownWindow
+            onToggled: v => page.set("ownWindow", v)
+        }
         CcField {
             visible: NotificationService.senders.length > 8
             Layout.fillWidth: true

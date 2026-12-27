@@ -18,6 +18,7 @@ var DEFAULTS = {
     hours: false, from: 22, to: 7,
     urgent: false,          // critical ones come through while quiet
     apps: {},               // sender -> quiet | off | always
+    ownWindow: true,        // a web app's message opens that web app, not a browser tab
     background: []          // browsers kept running without a window
 };
 var ONE_OF = { style: ["card", "compact", "line"], text: ["small", "normal", "large"], screen: ["all", "focused"] };
@@ -76,9 +77,22 @@ function read(n, apps) {
         key: site ? "site:" + site : "app:" + (entry || who || "?").toLowerCase(),
         source: app ? String(app.name) : site || who,
         site: site, browser: browser, entry: entry,
+        webapp: app ? String(app.slug || app.name) : "",   // the web app it belongs to
         icon: app ? String(app.icon || (app.slug ? "aequalyn-webapp-" + app.slug : "")) : "",
         summary: plain(n.summary), body: plain(body)
     };
+}
+
+// a Chromium-based browser names a web app's window after its address: chrome-<host>__<path>-<profile>
+function isWebapp(appId, site) {
+    var m = /^[a-z]+-(.+?)__/i.exec(String(appId || ""));
+    return !!m && site !== "" && m[1].toLowerCase().replace(/^www\./, "") === site;
+}
+
+// one a website's message can open in: the browser's own, or the site's app window
+function isBrowserWindow(appId, entry, site) {
+    var id = String(appId || "").toLowerCase();
+    return id !== "" && (id === String(entry || "").toLowerCase() || isWebapp(appId, site));
 }
 
 function quietHour(cfg, hour) {

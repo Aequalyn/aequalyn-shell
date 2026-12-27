@@ -20,6 +20,7 @@ QtObject {
     property string key: ""          // the sender, as the rules know it
     property string source: ""       // its name: the site or web app, else the app
     property string site: ""
+    property string webapp: ""       // the web app it belongs to
     property string entry: ""        // the app's desktop entry
     property string summary: ""
     property string body: ""
@@ -41,7 +42,7 @@ QtObject {
         const n = notification;
         if (!n) return;
         const from = Rules.read(n, NotificationService.webapps);
-        key = from.key; source = from.source; site = from.site; entry = from.entry;
+        key = from.key; source = from.source; site = from.site; entry = from.entry; webapp = from.webapp;
         summary = from.summary; body = from.body;
         appName = n.appName || "";
         appIcon = from.icon || n.appIcon || "";
@@ -97,9 +98,13 @@ QtObject {
     function dismiss(): void { _end(n => n.dismiss()) }
     function expire(): void { _end(n => n.expire()) }
 
-    // a click on the card: what the app opens for it, and its window
+    // a click on the card: what the app opens for it, and its window. A browser would open a
+    // web app's message in a tab of its own, so that one goes to the web app's window instead
     function open(): void {
-        if (opens) invokeAction("default");
+        if (webapp !== "" && NotificationService.cfg.ownWindow) {
+            NotificationService.openWebapp(webapp, site);
+            dismiss();
+        } else if (opens) invokeAction("default");
         else { NotificationService.raiseSoon(notificationData); dismiss(); }
     }
     function invokeAction(identifier): void {
