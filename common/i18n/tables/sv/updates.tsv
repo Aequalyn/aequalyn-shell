@@ -8,3 +8,45 @@ Arch Linux, Hyprland and Quickshell	Arch Linux, Hyprland och Quickshell
 Arch Linux, niri and Quickshell	Arch Linux, niri och Quickshell
 Arch Linux, labwc and Quickshell	Arch Linux, labwc och Quickshell
 edge	edge
+%1 update available	%1 uppdatering tillgänglig
+%1 update	%1 uppdatering
+The system and its apps, from Arch and the AUR, Flatpak, Snap and AppImages. One you turn off is not checked and not updated.	Systemet och dess appar, från Arch och AUR, Flatpak, Snap och AppImage. En källa du stänger av kontrolleras inte och uppdateras inte.
+No source is chosen	Ingen källa är vald
+None in your Applications folder	Inga i din mapp Applications
+Left out	Utelämnad
+Couldn't check: %1	Kunde inte kontrollera: %1
+%1 can't be checked	%1 kan inte kontrolleras
+Update all	Uppdatera alla
+See less	Visa mindre
+and %1 more	och %1 till
+The kernel was updated: restart the computer to finish.	Kärnan har uppdaterats: starta om datorn för att slutföra.
+Looks for updates in the background and tells you when there are some. Nothing is installed by itself.	Letar efter uppdateringar i bakgrunden och säger till när det finns några. Inget installeras av sig självt.
+Packages	Paket
+Arch + AUR	Arch + AUR
+Arch	Arch
+Flatpak	Flatpak
+Snap	Snap
+AppImages	AppImage
+Up to date	Uppdaterat
+%1 updates	%1 uppdateringar
+%1 updates available	%1 uppdateringar tillgängliga
+Packages are up to date	Paketen är uppdaterade
+Checking packages…	Kontrollerar paketen…
+Couldn't check packages	Kunde inte kontrollera paketen
+Checked %1	Kontrollerat %1
+Arch + AUR update	Uppdatering av Arch + AUR
+Arch update	Uppdatering av Arch
+Flatpak update	Uppdatering av Flatpak
+Snap update	Uppdatering av Snap
+AppImage update	Uppdatering av AppImage
+Aequalyn: an update is ready	Aequalyn: en uppdatering är redo
+Updates available	Uppdateringar tillgängliga
+Notify about updates	Meddela om uppdateringar
+15 min	15 min
+30 min	30 min
+1 hr	1 tim
+2 hrs	2 tim
+4 hrs	4 tim
+6 hrs	6 tim
+12 hrs	12 tim
+24 hrs	24 tim

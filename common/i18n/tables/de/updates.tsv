@@ -8,3 +8,45 @@ Arch Linux, Hyprland and Quickshell	Arch Linux, Hyprland und Quickshell
 Arch Linux, niri and Quickshell	Arch Linux, niri und Quickshell
 Arch Linux, labwc and Quickshell	Arch Linux, labwc und Quickshell
 edge	edge
+%1 update available	%1 Aktualisierung verfügbar
+%1 update	%1 Aktualisierung
+The system and its apps, from Arch and the AUR, Flatpak, Snap and AppImages. One you turn off is not checked and not updated.	Das System und seine Apps, aus Arch und dem AUR, Flatpak, Snap und AppImages. Eine ausgeschaltete Quelle wird weder geprüft noch aktualisiert.
+No source is chosen	Keine Quelle ausgewählt
+None in your Applications folder	Keine in deinem Ordner Applications
+Left out	Ausgelassen
+Couldn't check: %1	Prüfung nicht möglich: %1
+%1 can't be checked	%1 nicht prüfbar
+Update all	Alle aktualisieren
+See less	Weniger anzeigen
+and %1 more	und %1 weitere
+The kernel was updated: restart the computer to finish.	Der Kernel wurde aktualisiert: Starte den Computer neu, um abzuschließen.
+Looks for updates in the background and tells you when there are some. Nothing is installed by itself.	Sucht im Hintergrund nach Aktualisierungen und sagt dir, wenn es welche gibt. Nichts wird von selbst installiert.
+Packages	Pakete
+Arch + AUR	Arch + AUR
+Arch	Arch
+Flatpak	Flatpak
+Snap	Snap
+AppImages	AppImages
+Up to date	Aktuell
+%1 updates	%1 Aktualisierungen
+%1 updates available	%1 Aktualisierungen verfügbar
+Packages are up to date	Die Pakete sind aktuell
+Checking packages…	Pakete werden geprüft…
+Couldn't check packages	Pakete konnten nicht geprüft werden
+Checked %1	Geprüft: %1
+Arch + AUR update	Arch- und AUR-Aktualisierung
+Arch update	Arch-Aktualisierung
+Flatpak update	Flatpak-Aktualisierung
+Snap update	Snap-Aktualisierung
+AppImage update	AppImage-Aktualisierung
+Aequalyn: an update is ready	Aequalyn: Eine Aktualisierung ist bereit
+Updates available	Aktualisierungen verfügbar
+Notify about updates	Über Aktualisierungen informieren
+15 min	15 Min.
+30 min	30 Min.
+1 hr	1 Std.
+2 hrs	2 Std.
+4 hrs	4 Std.
+6 hrs	6 Std.
+12 hrs	12 Std.
+24 hrs	24 Std.

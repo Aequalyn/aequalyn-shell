@@ -8,3 +8,45 @@ Arch Linux, Hyprland and Quickshell	Arch Linux, Hyprland e Quickshell
 Arch Linux, niri and Quickshell	Arch Linux, niri e Quickshell
 Arch Linux, labwc and Quickshell	Arch Linux, labwc e Quickshell
 edge	edge
+%1 update available	%1 atualização disponível
+%1 update	%1 atualização
+The system and its apps, from Arch and the AUR, Flatpak, Snap and AppImages. One you turn off is not checked and not updated.	O sistema e as suas aplicações, do Arch e do AUR, Flatpak, Snap e AppImages. Uma fonte desligada não é verificada nem atualizada.
+No source is chosen	Nenhuma fonte escolhida
+None in your Applications folder	Nenhuma na sua pasta Applications
+Left out	Deixada de fora
+Couldn't check: %1	Não foi possível verificar: %1
+%1 can't be checked	%1 sem verificação possível
+Update all	Atualizar tudo
+See less	Ver menos
+and %1 more	e mais %1
+The kernel was updated: restart the computer to finish.	O kernel foi atualizado: reinicie o computador para terminar.
+Looks for updates in the background and tells you when there are some. Nothing is installed by itself.	Procura atualizações em segundo plano e avisa quando existirem. Nada se instala sozinho.
+Packages	Pacotes
+Arch + AUR	Arch + AUR
+Arch	Arch
+Flatpak	Flatpak
+Snap	Snap
+AppImages	AppImages
+Up to date	Atualizado
+%1 updates	%1 atualizações
+%1 updates available	%1 atualizações disponíveis
+Packages are up to date	Os pacotes estão atualizados
+Checking packages…	A verificar os pacotes…
+Couldn't check packages	Não foi possível verificar os pacotes
+Checked %1	Verificado: %1
+Arch + AUR update	Atualização do Arch + AUR
+Arch update	Atualização do Arch
+Flatpak update	Atualização do Flatpak
+Snap update	Atualização do Snap
+AppImage update	Atualização de AppImages
+Aequalyn: an update is ready	Aequalyn: há uma atualização pronta
+Updates available	Atualizações disponíveis
+Notify about updates	Avisar sobre atualizações
+15 min	15 min
+30 min	30 min
+1 hr	1 h
+2 hrs	2 h
+4 hrs	4 h
+6 hrs	6 h
+12 hrs	12 h
+24 hrs	24 h
