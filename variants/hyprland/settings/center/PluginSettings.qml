@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/settings"
 import "root:/plugins/kit"
+import "root:/plugins/modes/Modes.js" as ModeList
 
 ColumnLayout {
     id: ps
@@ -20,7 +21,7 @@ ColumnLayout {
     function val(key, fallback) { return SandboxSettings.value(ps.plugin, key, fallback) }
     function put(key, value) { SandboxSettings.setValue(ps.plugin, key, value) }
     // which of these has settings here
-    readonly property bool has: ["weather", "diskWatch", "batteryGuard", "nightLight", "breaks"].indexOf(plugin) >= 0
+    readonly property bool has: ["weather", "diskWatch", "batteryGuard", "nightLight", "breaks", "island", "modes"].indexOf(plugin) >= 0
 
     Component.onCompleted: SandboxSettings.refresh(ps.plugin)
     onPluginChanged: SandboxSettings.refresh(ps.plugin)
@@ -54,6 +55,55 @@ ColumnLayout {
             onChosen: key => ps.put("units", key)
         }
         CcNote { text: "The weather widget shows it on the bar: add it on the Bar page." }
+    }
+
+    // ---- island -----------------------------------------------------------------------
+    CcSection {
+        visible: ps.plugin === "island" && ps.on
+        title: "How it opens"
+        hint: "Super + Alt + I always opens it. Files dragged to the top edge open its tray."
+        CcToggle {
+            title: "At the screen's top edge"
+            sub: "The pointer against the middle of it opens the island."
+            checked: ps.val("edge", true) === true
+            onToggled: v => ps.put("edge", v)
+        }
+        CcSlider {
+            visible: ps.val("edge", true) === true
+            title: "After"
+            value: Number(ps.val("wait", 250))
+            from: 0; to: 1000; step: 50; unit: " ms"
+            onCommitted: v => ps.put("wait", v)
+        }
+    }
+
+    // ---- modes ------------------------------------------------------------------------
+    Repeater {
+        model: ps.plugin === "modes" && ps.on ? ModeList.list : []
+        CcSection {
+            id: mode
+            required property var modelData
+            readonly property var now: ModeList.of(modelData.id, ps.val(modelData.id, null))
+            function change(patch) { ps.put(modelData.id, Object.assign({}, ps.val(modelData.id, null) || {}, patch)) }
+            title: modelData.name
+            CcToggle { title: "Do not disturb"; checked: mode.now.dnd === true; onToggled: v => mode.change({ dnd: v }) }
+            CcToggle { title: "Keep awake"; checked: mode.now.awake === true; onToggled: v => mode.change({ awake: v }) }
+            CcRow {
+                title: "Power"
+                CcSegments {
+                    Layout.preferredWidth: 420
+                    options: [{ key: "", label: "As it is" }, { key: "saver", label: "Saver" }, { key: "balanced", label: "Balanced" }, { key: "performance", label: "Performance" }]
+                    current: mode.now.power
+                    onChosen: key => mode.change({ power: key })
+                }
+            }
+            CcRow {
+                title: "Its own wallpaper"
+                sub: mode.now.wallpaper ? mode.now.wallpaper.slice(mode.now.wallpaper.lastIndexOf("/") + 1) : "None: the wallpaper stays as it is."
+                action: mode.now.wallpaper ? "Remove" : "Use the one showing now"
+                onActivated: mode.now.wallpaper ? mode.change({ wallpaper: "" }) : Quickshell.execDetached(["qs", "-p", Quickshell.shellDir, "ipc", "call", "modes", "wallpaper", mode.modelData.id])
+            }
+        }
     }
 
     // ---- disk watch -------------------------------------------------------------------
