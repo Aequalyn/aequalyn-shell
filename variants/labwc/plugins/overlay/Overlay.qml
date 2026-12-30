@@ -102,7 +102,8 @@ Scope {
         FileView { id: stat; path: "/proc/stat"; blockLoading: true; printErrors: false }
         FileView { id: meminfo; path: "/proc/meminfo"; blockLoading: true; printErrors: false }
         Timer {
-            interval: 1500; repeat: true; running: true; triggeredOnStart: true
+            // the first reading needs two samples: take the second soon, not after 1.5 s at 0%
+            interval: res.cpu.length ? 1500 : 300; repeat: true; running: true; triggeredOnStart: true
             onTriggered: {
                 stat.reload(); meminfo.reload()
                 const f = String(stat.text()).split("\n")[0].trim().split(/\s+/).slice(1, 9).map(Number), all = f.reduce((a, b) => a + b, 0), rest = f[3] + f[4]
