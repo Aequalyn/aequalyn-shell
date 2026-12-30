@@ -83,7 +83,8 @@ Scope {
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.namespace: "aequalyn-island"
+            // not aequalyn-*: the compositor would blur its whole window, a patch at the top while it is closed
+            WlrLayershell.namespace: "aequalyn_island"
             WlrLayershell.keyboardFocus: open && root.byKey && !AequalynSettings.askingRoot ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             anchors.top: true
             implicitWidth: 620 + 2 * (body.reach + body.glow)
