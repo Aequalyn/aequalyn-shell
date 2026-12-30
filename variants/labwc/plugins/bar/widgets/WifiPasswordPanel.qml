@@ -46,7 +46,7 @@ PanelWindow {
         const sideways = side === "left" || side === "right";
         const size = sideways ? win.implicitHeight : win.implicitWidth;
         const room = screen ? (sideways ? screen.height : screen.width) : 100000;
-        const want = sideways ? p.y + anchorItem.height / 2 - size / 2 : p.x + (barWin && barWin.offX || 0) + anchorItem.width / 2 - size / 2;
+        const want = sideways ? p.y + (barWin && barWin.offY || 0) + anchorItem.height / 2 - size / 2 : p.x + (barWin && barWin.offX || 0) + anchorItem.width / 2 - size / 2;
         return Math.max(0, Math.min(Math.round(want), room - size));
     }
 

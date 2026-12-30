@@ -160,6 +160,23 @@ CcPage {
                 onCommitted: v => AequalynSettings.setBarPart(modelData.key, { size: v })
             }
         }
+        CcRow {
+            visible: AequalynSettings.barFree.on
+            title: "Vertical parts"
+            sub: "Their widgets stack from top to bottom."
+            Row {
+                spacing: 8
+                Repeater {
+                    model: [{ key: "left", label: "Left" }, { key: "center", label: "Middle" }, { key: "right", label: "Right" }]
+                    CcButton {
+                        required property var modelData
+                        text: modelData.label
+                        primary: AequalynSettings.barFree.parts[modelData.key].vertical
+                        onClicked: AequalynSettings.setBarPart(modelData.key, { vertical: !primary })
+                    }
+                }
+            }
+        }
         CcToggle {
             visible: AequalynSettings.barFree.on
             title: "Lock them in place"
@@ -170,7 +187,7 @@ CcPage {
         CcToggle {
             visible: AequalynSettings.barFree.on && !AequalynSettings.barFree.under
             title: "Windows keep clear of them"
-            sub: "For parts at the top or the bottom of the screen."
+            sub: "For parts along an edge of the screen."
             checked: AequalynSettings.barFree.clear
             onToggled: v => AequalynSettings.setBarFree({ clear: v })
         }

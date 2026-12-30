@@ -122,7 +122,7 @@ Item {
     const key = slot.screen.name;
     const ink = slot.tone.a > 0 ? String(slot.tone) : "";
     return slot.bar.vertical
-      ? { screen: key, x: Math.round(p.x), y: Math.round(p.y + 4), w: Math.round(slot.width), h: slot.boxedW, ink: ink }
+      ? { screen: key, x: Math.round(p.x), y: Math.round(p.y + 4), w: Math.round(slot.width), h: slot.boxedW, ink: ink, vertical: true }
       : { screen: key, x: Math.round(p.x + 4), y: Math.round(p.y), w: slot.boxedW, h: Math.round(slot.height), ink: ink };
   }
   function reportBox() {

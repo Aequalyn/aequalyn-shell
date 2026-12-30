@@ -76,7 +76,8 @@ function edgeLen(g, mon, edge) {
 }
 
 function marginOf(g, edge) { var v = g.margins ? g.margins[edge] : undefined; return v === undefined ? 6 : v; }
-function barOffset(g, edge) { return edge === g.barEdge && g.barShown ? g.barThick : 0; }
+// barAt: a free bar's thickness at each edge
+function barOffset(g, edge) { return g.barAt ? (g.barShown ? g.barAt[edge] || 0 : 0) : edge === g.barEdge && g.barShown ? g.barThick : 0; }
 
 // how far in from that edge of that screen the bar and the docks reach
 function extent(list, apps, g, mon, edge) {

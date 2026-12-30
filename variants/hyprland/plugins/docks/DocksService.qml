@@ -133,9 +133,7 @@ Scope {
   readonly property var barStyle: BarLooks.clean(AequalynSettings.barStyleWorn)
   readonly property int barThickness: {
     const size = AequalynSettings.barHeight;
-    // a free bar: as thick as the biggest of its parts at that edge
-    if (AequalynSettings.barFree.on)
-      return Math.ceil((barStyle.enabled ? Shapes.thicknessFor(size, BarFree.lookFor(barStyle)) : size) * BarFree.sizeAt(AequalynSettings.barFree, barEdge));
+    if (AequalynSettings.barFree.on) return barEdge === "" ? 0 : barAt[barEdge];
     if (!barStyle.enabled) return size;
     return Shapes.thicknessFor(size, barStyle) + Shapes.floatGapFor(barStyle);
   }
@@ -167,10 +165,17 @@ Scope {
   property var margins: Object.assign({}, defaultMargins)
 
   // a dock on the bar's edge sits past the bar
-  readonly property string barEdge: AequalynSettings.barFree.on ? (BarFree.sizeAt(AequalynSettings.barFree, "top") > 0 ? "top" : "bottom")
+  // a free bar can be along several edges: how thick it is at each, null for a fixed one
+  readonly property var barAt: {
+    if (!AequalynSettings.barFree.on) return null;
+    const size = AequalynSettings.barHeight, one = barStyle.enabled ? Shapes.thicknessFor(size, BarFree.lookFor(barStyle)) : size, out = {};
+    for (const e of ["top", "bottom", "left", "right"]) out[e] = Math.ceil(one * BarFree.sizeAt(AequalynSettings.barFree, e));
+    return out;
+  }
+  readonly property string barEdge: barAt ? (["top", "bottom", "left", "right"].find(e => barAt[e] > 0) || "")
                                     : ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
                                     ? AequalynSettings.barPosition : "top"
-  function barOffset(mon, edge) { return edge === barEdge && barShown ? barThickness : 0; }
+  function barOffset(mon, edge) { return barAt ? (barShown ? barAt[edge] : 0) : edge === barEdge && barShown ? barThickness : 0; }
   function barInfoFor(mon) { return barShown ? barEdge + " " + barThickness + "px" : "hidden"; }
   function marginOf(edge) { const v = margins[edge]; return v === undefined ? 6 : v; }
 
@@ -225,7 +230,7 @@ Scope {
   readonly property var geo: ({
     screens: Quickshell.screens.map(s => ({ name: s.name, width: s.width, height: s.height })),
     gen: root.screenGen,
-    barEdge: root.barEdge, barThick: root.barThickness, barShown: root.barShown,
+    barEdge: root.barEdge, barThick: root.barThickness, barAt: root.barAt, barShown: root.barShown,
     margins: root.margins,
     endRoom: (d, t) => Style.endRoom(d, t, 8)
   })

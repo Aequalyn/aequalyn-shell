@@ -31,6 +31,8 @@ Scope {
             // row, up to that (as on a fixed bar)
             function limitFor(region) {
                 const p = free.cfg.parts, w = modelData.width
+                if (p[region].vertical) return modelData.height
+                if (p.center.vertical) return w
                 const side = region === "left" ? p.left.x <= 0.002 : region === "right" && p.right.x >= 0.998
                 return side && middle > 1 && Math.abs(p[region].y - p.center.y) < 0.01 && Math.abs(p.center.x - 0.5) < 0.01
                     ? Math.max(120, (w - middle) / 2 - 8) : w
@@ -44,8 +46,9 @@ Scope {
                     readonly property var place: free.cfg.parts[modelData]
                     // for the panels its widgets open (QuickPopup and the ones that take the
                     // keyboard): the side it is on, how far in it reaches, where it starts
-                    readonly property string barSide: margins.top + height / 2 > screen.height / 2 ? "bottom" : "top"
-                    readonly property int barReach: barSide === "top" ? margins.top + height : screen.height - margins.top
+                    readonly property bool far: place.vertical ? margins.left + width / 2 > screen.width / 2 : margins.top + height / 2 > screen.height / 2
+                    readonly property string barSide: place.vertical ? (far ? "right" : "left") : (far ? "bottom" : "top")
+                    readonly property int barReach: ({ top: margins.top + height, bottom: screen.height - margins.top, left: margins.left + width, right: screen.width - margins.left })[barSide]
                     readonly property int offX: margins.left
                     readonly property int offY: margins.top
                     screen: perScreen.modelData
@@ -68,6 +71,7 @@ Scope {
                     BarPart {
                         id: part; region: win.modelData; bar: free.bar; screen: win.screen
                         limit: perScreen.limitFor(win.modelData)
+                        far: win.far
                         onImplicitWidthChanged: if (win.modelData === "center") perScreen.middle = part.empty ? 0 : implicitWidth
                         Component.onCompleted: if (win.modelData === "center") perScreen.middle = part.empty ? 0 : implicitWidth
                     }
@@ -77,10 +81,12 @@ Scope {
                         visible: !free.cfg.locked
                         opacity: grip.containsMouse ? 1 : over.hovered ? 0.55 : 0
                         Behavior on opacity { NumberAnimation { duration: 150 } }
-                        width: Math.max(10, free.bar.sectionMargin * part.size); height: parent.height
+                        width: win.place.vertical ? parent.width : Math.max(10, free.bar.sectionMargin * part.size)
+                        height: win.place.vertical ? Math.max(10, free.bar.sectionMargin * part.size) : parent.height
                         Text {
                             anchors.centerIn: parent
                             text: "\u{F01DD}"
+                            rotation: win.place.vertical ? 90 : 0
                             color: grip.containsMouse ? free.bar.theme.accentPrimary : free.bar.textColor
                             font.family: free.bar.iconFont
                             font.pixelSize: 12
@@ -96,9 +102,9 @@ Scope {
                 }
             }
 
-            // the room windows leave to the parts at the top and at the bottom
+            // the room windows leave to the parts along an edge
             Variants {
-                model: free.cfg.clear && !free.cfg.under ? ["top", "bottom"] : []
+                model: free.cfg.clear && !free.cfg.under ? ["top", "bottom", "left", "right"] : []
                 PanelWindow {
                     id: room
                     required property string modelData
@@ -109,8 +115,9 @@ Scope {
                     mask: Region {}
                     WlrLayershell.layer: WlrLayer.Bottom
                     WlrLayershell.namespace: "aequalyn-bar-room"
-                    anchors { top: modelData === "top"; bottom: modelData === "bottom"; left: true; right: true }
+                    anchors { top: modelData !== "bottom"; bottom: modelData !== "top"; left: modelData !== "right"; right: modelData !== "left" }
                     implicitHeight: 1
+                    implicitWidth: 1
                     exclusiveZone: need
                     onExclusiveZoneChanged: AtelierHost.roomChanged()
                 }
@@ -149,6 +156,7 @@ Scope {
                                 // while it is dragged or sized: here only, saved when let go
                                 property var now: null
                                 readonly property real size: now ? now.size : place.size
+                                readonly property bool far: place.vertical ? x + width / 2 > board.width / 2 : y + height / 2 > board.height / 2
                                 visible: !inside.empty
                                 width: inside.implicitWidth
                                 height: inside.implicitHeight
@@ -170,7 +178,7 @@ Scope {
                                 }
 
                                 // (the widgets take no part in it: their own dragging would take this one over)
-                                BarPart { id: inside; enabled: false; region: tile.modelData; bar: free.bar; screen: desk.screen; size: tile.size / 100; limit: perScreen.limitFor(tile.modelData) }
+                                BarPart { id: inside; enabled: false; region: tile.modelData; bar: free.bar; screen: desk.screen; size: tile.size / 100; limit: perScreen.limitFor(tile.modelData); far: tile.far }
                                 Rectangle {
                                     anchors.fill: parent
                                     anchors.margins: -3
@@ -180,10 +188,22 @@ Scope {
                                     border.color: free.bar.theme.accentPrimary
                                     opacity: move.containsMouse || move.pressed || corner.pressed ? 1 : 0.5
                                 }
+                                Rectangle {  // level or vertical
+                                    z: 2
+                                    y: said.y + (said.height - height) / 2
+                                    x: said.x + said.width + 8
+                                    width: 24; height: 24; radius: 12
+                                    color: turn.containsMouse ? free.bar.theme.accentPrimary : free.bar.theme.bgSurface
+                                    Text { anchors.centerIn: parent; text: "\u{F0467}"; font.family: free.bar.iconFont; font.pixelSize: 14; color: turn.containsMouse ? free.bar.theme.bgBase : free.bar.theme.textPrimary }
+                                    Accessible.role: Accessible.Button; Accessible.name: Tr.t("Turn it")
+                                    MouseArea { id: turn; anchors.fill: parent; hoverEnabled: true; cursorShape: Qt.PointingHandCursor; onClicked: AequalynSettings.setBarPart(tile.modelData, { vertical: !tile.place.vertical }) }
+                                }
                                 Text {
-                                    readonly property bool below: tile.y < 24
-                                    y: below ? tile.height + 7 : -height - 7
-                                    x: Math.max(-tile.x + 4, Math.min(0, board.width - tile.x - width - 4))
+                                    id: said
+                                    readonly property bool below: tile.y < 34
+                                    y: below ? (tile.height + 40 > board.height - tile.y ? 8 : tile.height + 9) : -height - 9
+                                    x: tile.place.vertical && below && tile.height + 40 > board.height - tile.y ? (tile.far ? -width - 44 : tile.width + 10)
+                                       : Math.max(-tile.x + 4, Math.min(0, board.width - tile.x - width - 40))
                                     text: Tr.t({ left: "Left", center: "Middle", right: "Right" }[tile.modelData]) + "  " + Math.round(tile.size) + "%"
                                     color: free.bar.theme.textPrimary
                                     font.family: free.bar.font
@@ -250,7 +270,7 @@ Scope {
                                 anchors.centerIn: parent
                                 spacing: 14
                                 Text {
-                                    text: Tr.t("Drag each part where you want it. Its corner or the wheel makes it bigger or smaller.")
+                                    text: Tr.t("Drag each part where you want it. Its corner or the wheel makes it bigger or smaller, the round arrow turns it.")
                                     width: Math.min(implicitWidth, 460)
                                     wrapMode: Text.WordWrap
                                     horizontalAlignment: Text.AlignHCenter

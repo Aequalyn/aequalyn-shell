@@ -9,8 +9,11 @@ Right part	Oikea osa
 Lock them in place	Lukitse paikoilleen
 Hides the grips, so nothing moves by accident.	Piilottaa kahvat, jottei mikään liiku vahingossa.
 Windows keep clear of them	Ikkunat väistävät niitä
-For parts at the top or the bottom of the screen.	Näytön ylä- tai alareunassa oleville osille.
 Under the windows	Ikkunoiden alla
 They lie on the desktop, and windows cover them.	Ne ovat työpöydällä, ja ikkunat peittävät ne.
-Drag each part where you want it. Its corner or the wheel makes it bigger or smaller.	Vedä kukin osa haluamaasi paikkaan. Kulma tai rulla suurentaa tai pienentää sitä.
 Put them back	Palauta paikoilleen
+Vertical parts	Pystysuorat osat
+Their widgets stack from top to bottom.	Niiden widgetit pinoutuvat ylhäältä alas.
+Turn it	Käännä se
+For parts along an edge of the screen.	Näytön reunassa oleville osille.
+Drag each part where you want it. Its corner or the wheel makes it bigger or smaller, the round arrow turns it.	Vedä kukin osa haluamaasi paikkaan. Kulma tai rulla muuttaa kokoa, pyöreä nuoli kääntää sen.

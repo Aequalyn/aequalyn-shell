@@ -52,6 +52,7 @@ PopupWindow {
     anchor.item: anchorItem
     // on the windows' side of the widget: under it on a top bar, over it on a bottom bar,
     // beside it on a side bar, 8 px off
+    readonly property var barWindow: anchorItem ? anchorItem.QsWindow.window : null
     readonly property string barSide: barWindow && barWindow.barSide ? barWindow.barSide
                                       : ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
                                       ? AequalynSettings.barPosition : "top"

@@ -25,7 +25,7 @@ function clean(raw) {
     out.parts = {};
     PARTS.forEach(function(k) {
         var p = d.parts && typeof d.parts === "object" && d.parts[k] ? d.parts[k] : {}, h = HOME[k];
-        out.parts[k] = { x: num(p.x, 0, 1, h.x), y: num(p.y, 0, 1, h.y), size: Math.round(num(p.size, SIZE[0], SIZE[1], h.size)) };
+        out.parts[k] = { x: num(p.x, 0, 1, h.x), y: num(p.y, 0, 1, h.y), size: Math.round(num(p.size, SIZE[0], SIZE[1], h.size)), vertical: p.vertical === true };
     });
     return out;
 }
@@ -34,8 +34,12 @@ function clean(raw) {
 function at(share, room, size) { return Math.round(share * Math.max(0, room - size)); }
 function share(pos, room, size) { return room - size <= 0 ? 0 : Math.max(0, Math.min(1, pos / (room - size))); }
 
-// the edge a part sits at: "top", "bottom", or "" away from both
-function edgeOf(p) { return p.y <= 0.002 ? "top" : p.y >= 0.998 ? "bottom" : ""; }
+// the edge a part lies along: a level one the top or the bottom, a vertical one the left or
+// the right; "" away from both
+function edgeOf(p) {
+    var v = p.vertical ? p.x : p.y;
+    return v <= 0.002 ? (p.vertical ? "left" : "top") : v >= 0.998 ? (p.vertical ? "right" : "bottom") : "";
+}
 // how much bigger than the bar's own thickness what sits at that edge is; 0: nothing there
 function sizeAt(cfg, edge) {
     return PARTS.reduce(function(m, k) { return edgeOf(cfg.parts[k]) === edge ? Math.max(m, cfg.parts[k].size / 100) : m; }, 0);

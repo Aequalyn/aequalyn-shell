@@ -1,5 +1,5 @@
 // One part of a free bar (left, center or right): its widgets with the bar's shape behind
-// them, as long as they need and at its own size. BarFree.qml puts it in a window of its own,
+// them, as long as they need, level or vertical, and at its own size. BarFree.qml puts it in a window of its own,
 // and in the arranging view.
 import QtQuick
 import "root:/settings"
@@ -10,14 +10,32 @@ Item {
     id: part
     required property string region
     required property var bar            // Bar.qml
+    readonly property bool vertical: AequalynSettings.barFree.parts[region].vertical
+    // which half of the screen it is in: its panels open towards the other one
+    property bool far: false
+    // the bar as this part's widgets see it: the same one, but turned as the part is
+    // (one object for good, that looks up its direction each time: the widgets keep it)
+    readonly property string side: vertical ? (far ? "right" : "left") : (far ? "bottom" : "top")
+    readonly property var facing: part.faced(part.bar)
+    function faced(it) {
+        const own = { vertical: () => part.vertical, position: () => part.side, atBottom: () => part.side === "bottom",
+                      edgeAtStart: () => part.side === "top" || part.side === "left" }
+        return new Proxy(it, {
+            get: (bar, k) => own.hasOwnProperty(k) ? own[k]() : typeof bar[k] === "function" ? (...a) => bar[k](...a) : bar[k],
+            set: (bar, k, v) => { bar[k] = v; return true },
+            has: (bar, k) => own.hasOwnProperty(k) || k in bar
+        })
+    }
     property var screen
     property real size: AequalynSettings.barFree.parts[region].size / 100
     // the widgets' own length, and the most there is room for: past that they scroll
-    property real limit: screen ? screen.width : 1920
+    property real limit: !screen ? 1920 : vertical ? screen.height : screen.width
     readonly property real room: Math.max(80, limit / size - 2 * bar.sectionMargin)
-    readonly property bool empty: sec.row.width < 2
-    readonly property real naturalW: Math.ceil(Math.min(sec.row.width, room)) + 2 * bar.sectionMargin
-    readonly property real naturalH: bar.bandThickness
+    readonly property real need: vertical ? sec.row.height : sec.row.width
+    readonly property bool empty: need < 2
+    readonly property real along: Math.ceil(Math.min(need, room)) + 2 * bar.sectionMargin
+    readonly property real naturalW: vertical ? bar.bandThickness : along
+    readonly property real naturalH: vertical ? along : bar.bandThickness
     implicitWidth: Math.ceil(naturalW * size)
     implicitHeight: Math.ceil(naturalH * size)
 
@@ -38,9 +56,9 @@ Item {
         readonly property bool dragging: dragRegion !== "" && dragSlot !== null && dragSlot.dragActive === true
         function startDrag(slot, region, index, plugin) { dragSlot = slot; dragRegion = region; hoverRegion = region; dragIndex = index; hoverIndex = index }
         function trackDrag(slot, pos) {
-            const x = slot.mapToItem(sec.row, pos.x, pos.y).x
+            const p = slot.mapToItem(sec.row, pos.x, pos.y)
             let to = 0
-            for (const c of sec.row.children) if (c.index !== undefined && c.visible && x > c.x + c.width / 2) to = c.index + 1
+            for (const c of sec.row.children) if (c.index !== undefined && c.visible && (part.vertical ? p.y > c.y + c.height / 2 : p.x > c.x + c.width / 2)) to = c.index + 1
             hoverIndex = part.region === "left" && to === 0 && slot.modelData !== "appsmenu" && sec.ids[0] === "appsmenu" ? 1 : to
         }
         function finishDrag() {
@@ -52,15 +70,15 @@ Item {
         Rectangle {
             visible: band.dragging
             z: 10
-            width: 2; radius: 1
-            height: parent.height - 10
-            y: 5
+            radius: 1
             color: part.bar.theme.accentPrimary
-            x: {
+            readonly property real at: {
                 let at = 0
-                for (const c of sec.row.children) if (c.index !== undefined && c.visible && c.index < band.hoverIndex) at = c.x + c.width
-                return sec.x + at
+                for (const c of sec.row.children) if (c.index !== undefined && c.visible && c.index < band.hoverIndex) at = part.vertical ? c.y + c.height : c.x + c.width
+                return part.bar.sectionMargin + at
             }
+            width: part.vertical ? parent.width - 10 : 2; height: part.vertical ? 2 : parent.height - 10
+            x: part.vertical ? 5 : at; y: part.vertical ? at : 5
         }
 
         BarDecor {
@@ -70,7 +88,8 @@ Item {
             theme: part.bar.theme
             look: part.bar.look
             barSize: part.bar.barSize
-            edgeAtStart: true
+            edgeAtStart: !part.far
+            vertical: part.vertical
             sections: [sec.row]
             viewports: [sec]
             regionNames: [part.region]
@@ -84,10 +103,11 @@ Item {
         }
         BarSection {
             id: sec
-            region: part.region; bar: part.bar; band: band; screen: part.screen
-            x: part.bar.sectionMargin
-            width: part.naturalW - 2 * part.bar.sectionMargin
-            height: parent.height
+            region: part.region; bar: part.facing; band: band; screen: part.screen
+            x: part.vertical ? 0 : part.bar.sectionMargin
+            y: part.vertical ? part.bar.sectionMargin : 0
+            width: part.vertical ? parent.width : part.along - 2 * part.bar.sectionMargin
+            height: part.vertical ? part.along - 2 * part.bar.sectionMargin : parent.height
         }
     }
     function scrollBy(d) { sec.scrollBy(d) }

@@ -387,10 +387,12 @@ Scope {
       // on a free bar its panel opens beside the slot itself: from the edge it is nearer to
       const own = root.free && slots.length ? slots[0] : null;
       const scr = own ? Quickshell.screens.find(s => s.name === own.screen) : null;
-      const low = !!scr && own.y + own.h / 2 > scr.height / 2;
-      const doc = JSON.stringify({ slots: slots, theme: pal, position: low ? "bottom" : root.position,
-                                   vertical: root.vertical, thickness: root.bandThickness,
-                                   window: own ? (low ? scr.height - own.y : own.y + own.h) : root.windowThickness,
+      const tall = !!own && own.vertical === true;
+      const low = !!scr && (tall ? own.x + own.w / 2 > scr.width / 2 : own.y + own.h / 2 > scr.height / 2);
+      const side = !own ? root.position : tall ? (low ? "right" : "left") : low ? "bottom" : "top";
+      const doc = JSON.stringify({ slots: slots, theme: pal, position: side,
+                                   vertical: own ? tall : root.vertical, thickness: root.bandThickness,
+                                   window: own && scr ? ({ top: own.y + own.h, bottom: scr.height - own.y, left: own.x + own.w, right: scr.width - own.x })[side] : root.windowThickness,
                                    iconFont: root.iconFont, chipAcross: root.chipAcross, barSize: root.barSize,
                                    chipColor: String(root.chipColor), textColor: String(root.textColor),
                                    panelLook: root.panelLook });
