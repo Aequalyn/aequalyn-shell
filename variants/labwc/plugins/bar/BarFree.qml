@@ -8,6 +8,7 @@ import Quickshell.Wayland
 import "root:/settings"
 import "root:/i18n"
 import "root:/plugins/atelier"
+import "root:/style/backdrop"
 import "root:/style/Wheel.js" as Wheel
 import "root:/style/BarFree.js" as Free
 
@@ -123,15 +124,44 @@ Scope {
                 }
             }
 
+            // behind the parts while arranging: the desktop as behind every panel
+            // (Control Center -> Windows -> Behind panels); the parts' layer shows just after it, above it
+            property bool started: false
+            Component.onCompleted: started = true
+            property bool above: false
+            Timer { id: lift; interval: 50; onTriggered: perScreen.above = true }
+            Connections {
+                target: free
+                function onArrangingChanged() {
+                    perScreen.above = false
+                    if (free.arranging && shade.backingWindowVisible) lift.restart()
+                }
+            }
+            PanelWindow {
+                id: shade
+                screen: perScreen.modelData
+                visible: veil.shown
+                color: "transparent"
+                exclusionMode: ExclusionMode.Ignore
+                WlrLayershell.layer: WlrLayer.Overlay
+                WlrLayershell.namespace: veil.layerName("bar_arrange")
+                WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+                anchors { top: true; bottom: true; left: true; right: true }
+                onBackingWindowVisibleChanged: if (backingWindowVisible && free.arranging) lift.restart()
+                // opens once this screen is set up: arranging can be what turned the free bar on
+                Backdrop { id: veil; screen: perScreen.modelData; open: free.arranging && perScreen.started; theme: free.bar.theme; tintAlpha: 0.35 }
+            }
+
             LazyLoader {
-                active: free.arranging
+                active: free.arranging && perScreen.above
                 PanelWindow {
                     id: desk
                     screen: perScreen.modelData
-                    color: Qt.rgba(0, 0, 0, 0.35)
+                    color: "transparent"
                     exclusionMode: ExclusionMode.Ignore
                     WlrLayershell.layer: WlrLayer.Overlay
-                    WlrLayershell.namespace: "aequalyn-bar-arrange"
+                    // not aequalyn-*: the compositor would blur it whole, whatever Behind panels says
+                    WlrLayershell.namespace: "aequalyn_bar_arrange"
                     WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
                     anchors { top: true; bottom: true; left: true; right: true }
                     property real guideX: -1
