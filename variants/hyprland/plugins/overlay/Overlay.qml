@@ -11,14 +11,22 @@ import Quickshell.Services.Pipewire
 import "root:/plugins/kit"
 import "root:/settings"
 import "root:/style"
+import "root:/style/backdrop"
 import "root:/i18n"
 
 Scope {
     id: root
     property var theme: null
     property bool open: false
-    onOpenChanged: if (!open) leaving.restart()
+    onOpenChanged: {
+        if (!open) { leaving.restart(); return }
+        root.above = false
+        if (shade.backingWindowVisible) lift.restart()
+    }
     Timer { id: leaving; interval: 280 }     // its cards fade out first
+    // the cards' window shows again just after the backdrop's, so it stays above it
+    property bool above: false
+    Timer { id: lift; interval: 50; onTriggered: root.above = true }
     readonly property var cards: [
         { id: "mixer", icon: "\u{F057E}", title: "Sound mixer", w: 300, x: 0.03, y: 0.12 },
         { id: "resources", icon: "\u{F0EE0}", title: "Resources", w: 260, x: 0.97, y: 0.12 },
@@ -181,26 +189,36 @@ Scope {
                 MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: store.set("crossColor", parent.modelData) } } } }
     }
 
+    // behind it while it is open: the desktop as behind every panel (Control Center -> Windows -> Behind panels)
+    PanelWindow {
+        id: shade
+        visible: veil.shown
+        color: "transparent"
+        exclusionMode: ExclusionMode.Ignore
+        WlrLayershell.layer: WlrLayer.Overlay
+        WlrLayershell.namespace: veil.layerName("overlay")
+        WlrLayershell.keyboardFocus: WlrKeyboardFocus.None
+        anchors { top: true; bottom: true; left: true; right: true }
+        onBackingWindowVisibleChanged: if (backingWindowVisible && root.open) lift.restart()
+        Backdrop { id: veil; open: root.open; theme: root.theme; tintAlpha: 0.45 }
+    }
+
     LazyLoader {
         active: root.open || leaving.running || root.pinned.length > 0 || root.cross
         PanelWindow {
             id: over
+            visible: !root.open || root.above
             color: "transparent"
             exclusionMode: ExclusionMode.Ignore
             WlrLayershell.layer: WlrLayer.Overlay
-            WlrLayershell.namespace: "aequalyn-overlay"
+            // not aequalyn-*: the compositor would blur the whole screen behind pinned cards
+            WlrLayershell.namespace: "aequalyn_overlay"
             WlrLayershell.keyboardFocus: root.open && !AequalynSettings.askingRoot ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
             anchors { top: true; bottom: true; left: true; right: true }
             mask: root.open ? null : nowhere
             Region { id: nowhere }
 
-            Rectangle {
-                anchors.fill: parent
-                color: "black"
-                opacity: root.open ? 0.45 : 0
-                Behavior on opacity { NumberAnimation { duration: 160 } }
-                MouseArea { anchors.fill: parent; enabled: root.open; onClicked: root.open = false }
-            }
+            MouseArea { anchors.fill: parent; enabled: root.open; onClicked: root.open = false }
             Shortcut { sequence: "Escape"; enabled: root.open; onActivated: root.open = false }
 
             Item {  // the crosshair, in the very middle
