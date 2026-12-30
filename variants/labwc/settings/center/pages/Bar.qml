@@ -136,6 +136,54 @@ CcPage {
     // ---- size and place -------------------------------------------------------------------
     CcSection {
         visible: page.tab === 2
+        title: "Fixed or free"
+        hint: "Fixed: in one piece at an edge of the screen. Free: its left, middle and right part each go anywhere on the screen, at their own size."
+        CcSegments {
+            options: [{ key: false, label: "Fixed to an edge" }, { key: true, label: "Free" }]
+            current: AequalynSettings.barFree.on
+            onChosen: key => AequalynSettings.setBarFree({ on: key })
+        }
+        CcRow {
+            visible: AequalynSettings.barFree.on
+            title: "Move and size its parts"
+            sub: "Drag them on the screen itself. The grip at a part's start opens this too."
+            action: "Arrange"
+            onActivated: AequalynSettings.barArranging = true
+        }
+        Repeater {
+            model: AequalynSettings.barFree.on ? [{ key: "left", label: "Left part" }, { key: "center", label: "Middle part" }, { key: "right", label: "Right part" }] : []
+            CcSlider {
+                required property var modelData
+                title: modelData.label
+                from: 60; to: 200; step: 5; unit: "%"
+                value: AequalynSettings.barFree.parts[modelData.key].size
+                onCommitted: v => AequalynSettings.setBarPart(modelData.key, { size: v })
+            }
+        }
+        CcToggle {
+            visible: AequalynSettings.barFree.on
+            title: "Lock them in place"
+            sub: "Hides the grips, so nothing moves by accident."
+            checked: AequalynSettings.barFree.locked
+            onToggled: v => AequalynSettings.setBarFree({ locked: v })
+        }
+        CcToggle {
+            visible: AequalynSettings.barFree.on && !AequalynSettings.barFree.under
+            title: "Windows keep clear of them"
+            sub: "For parts at the top or the bottom of the screen."
+            checked: AequalynSettings.barFree.clear
+            onToggled: v => AequalynSettings.setBarFree({ clear: v })
+        }
+        CcToggle {
+            visible: AequalynSettings.barFree.on
+            title: "Under the windows"
+            sub: "They lie on the desktop, and windows cover them."
+            checked: AequalynSettings.barFree.under
+            onToggled: v => AequalynSettings.setBarFree({ under: v })
+        }
+    }
+    CcSection {
+        visible: page.tab === 2 && !AequalynSettings.barFree.on
         title: "Where it sits"
         hint: "Any edge of every screen. Its panels open on the windows' side of it; on the left or the right its widgets stack, with their readings shortened, and the window title runs along the bar."
         CcChoice {
