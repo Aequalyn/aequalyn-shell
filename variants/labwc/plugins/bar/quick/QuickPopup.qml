@@ -67,8 +67,18 @@ PopupWindow {
     anchor.gravity: openEdge
     anchor.adjustment: PopupAdjustment.Slide
 
+    // it glides out of the bar, over the first moments it is there already: nothing waits for it
+    property real way: 1
+    NumberAnimation { id: glide; target: pop; property: "way"; from: 0; to: 1; duration: 230; easing.type: Easing.OutBack; easing.overshoot: 0.8 }
+    onOpenChanged: if (open) glide.restart()
+
     Rectangle {
-        anchors.fill: parent
+        width: parent.width; height: parent.height
+        x: pop.sideways ? (1 - pop.way) * (pop.barSide === "left" ? -18 : 18) : 0
+        y: pop.sideways ? 0 : (1 - pop.way) * (pop.barSide === "bottom" ? 18 : -18)
+        opacity: 0.25 + 0.75 * Math.min(1, pop.way * 1.4)
+        scale: 0.96 + 0.04 * pop.way
+        transformOrigin: ({ top: Item.Top, bottom: Item.Bottom, left: Item.Left, right: Item.Right })[pop.barSide]
         radius: pop.panelLook.radius
         color: "transparent"
         border.width: 0
