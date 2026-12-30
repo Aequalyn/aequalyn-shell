@@ -75,7 +75,7 @@ Scope {
         }
         case "bar.position":
             return root.edges.map(e => ({ icon: e.icon, title: e.label, sub: "The bar at the " + e.key + " of the screen", key: e.key,
-                                          now: e.key === AequalynSettings.barPosition }))
+                                          now: !AequalynSettings.barFree.on && e.key === AequalynSettings.barPosition }))
         case "bar.sets": {
             const now = root.svc ? root.svc.ensembleOf() : ""
             return Looks.ensembles.map(x => look(x, now))
@@ -179,6 +179,7 @@ Scope {
             return
         case "bar.position":
             AequalynSettings.barPosition = it.key
+            AequalynSettings.barFree = Object.assign({}, AequalynSettings.barFree, { on: false })
             AequalynSettings.save()
             return
         case "bar.sets": if (root.svc) root.svc.applyEnsemble(it.key); return

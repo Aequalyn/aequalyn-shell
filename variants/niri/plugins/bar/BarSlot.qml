@@ -112,7 +112,13 @@ Item {
       const a = slot.mapToItem(vp, 0, 0);
       if (a.x < -0.5 || a.y < -0.5 || a.x + slot.width > vp.width + 0.5 || a.y + slot.height > vp.height + 0.5) return null;
     }
-    const p = slot.mapToItem(null, 0, 0);
+    const p = slot.mapToItem(null, 0, 0), win = slot.QsWindow.window;
+    // (a part of a free bar is a window somewhere on the screen, at a size of its own)
+    if (win && win.offX !== undefined) {
+      const far = slot.mapToItem(null, slot.width, slot.height);
+      p.x = win.offX + (p.x + far.x - slot.width) / 2;
+      p.y = win.offY + (p.y + far.y - slot.height) / 2;
+    }
     const key = slot.screen.name;
     const ink = slot.tone.a > 0 ? String(slot.tone) : "";
     return slot.bar.vertical
@@ -204,7 +210,8 @@ Item {
       const x = Number(d.x), y = Number(d.y);
       if (!isFinite(x) || !isFinite(y)) return;
       // along the bar only: off the bar is how a widget is taken off it, never by a wobble
-      const along = slot.mapFromItem(null, x, y);
+      const win = slot.QsWindow.window;
+      const along = slot.mapFromItem(null, x - (win && win.offX || 0), y - (win && win.offY || 0));
       if (slot.bar.vertical) along.x = slot.width / 2; else along.y = slot.height / 2;
       if (d.phase === "move") {
         if (!slot.boxDragging) {

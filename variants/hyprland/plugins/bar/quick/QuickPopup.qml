@@ -51,7 +51,7 @@ PopupWindow {
     property ClickCatcher around: ClickCatcher {
         active: pop.visible
         keysOn: pop.barWindow && !pop.typing ? pop.barWindow.screen : null
-        spare: pop.barSide
+        spare: pop.barWindow && pop.barWindow.barSide ? "" : pop.barSide
         spareSize: !pop.barWindow ? 0 : pop.sideways ? pop.barWindow.width : pop.barWindow.height
         onDismissed: pop.dismissed()
     }
@@ -62,7 +62,8 @@ PopupWindow {
     anchor.item: anchorItem
     // on the windows' side of the widget: under it on a top bar, over it on a bottom bar,
     // beside it on a side bar, 8 px off
-    readonly property string barSide: ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
+    readonly property string barSide: barWindow && barWindow.barSide ? barWindow.barSide
+                                      : ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
                                       ? AequalynSettings.barPosition : "top"
     readonly property bool sideways: barSide === "left" || barSide === "right"
     readonly property int openEdge: barSide === "bottom" ? Edges.Top : barSide === "left" ? Edges.Right

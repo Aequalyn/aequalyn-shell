@@ -35,11 +35,11 @@ PanelWindow {
     WlrLayershell.keyboardFocus: visible ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
     screen: anchorItem && anchorItem.QsWindow && anchorItem.QsWindow.window ? anchorItem.QsWindow.window.screen : null
 
-    readonly property string side: ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
+    readonly property string side: barWin && barWin.barSide ? barWin.barSide : ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
                                     ? AequalynSettings.barPosition : "top"
     readonly property var barWin: anchorItem && anchorItem.QsWindow ? anchorItem.QsWindow.window : null
     // the bar's thickness: how far from the screen edge the panel starts
-    readonly property int thick: barWin ? (side === "left" || side === "right" ? barWin.width : barWin.height) : 0
+    readonly property int thick: barWin && barWin.barReach !== undefined ? barWin.barReach : barWin ? (side === "left" || side === "right" ? barWin.width : barWin.height) : 0
     readonly property int gap: 8
     // centred on the widget along the bar, never past either end of the screen
     readonly property int along: {
@@ -48,7 +48,7 @@ PanelWindow {
         const sideways = side === "left" || side === "right";
         const size = sideways ? win.implicitHeight : win.implicitWidth;
         const room = screen ? (sideways ? screen.height : screen.width) : 100000;
-        const want = sideways ? p.y + anchorItem.height / 2 - size / 2 : p.x + anchorItem.width / 2 - size / 2;
+        const want = sideways ? p.y + anchorItem.height / 2 - size / 2 : p.x + (barWin && barWin.offX || 0) + anchorItem.width / 2 - size / 2;
         return Math.max(0, Math.min(Math.round(want), room - size));
     }
 

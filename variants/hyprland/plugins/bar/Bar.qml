@@ -17,6 +17,7 @@ import "widgets/Widgets.js" as Widgets
 import  "../../style/Shapes.js" as Shapes
 import  "../../style/BarLooks.js" as BarLooks
 import  "../../style/Colors.js" as Colors
+import  "../../style/BarFree.js" as BarFreeLook
 import "root:/plugins/atelier"
 import "root:/style/Wheel.js" as Wheel
 import "root:/i18n"
@@ -88,7 +89,12 @@ Scope {
   // ---- the bar's look (Atelier -> Bar) ------------------------------------
   // Shapes painted behind the widgets (BarDecor): one band, a pill, an island
   // per group or a pill per widget, floating or stuck to the edge.
-  readonly property var look: BarLooks.clean(AequalynSettings.barStyleWorn)
+  // free: in three parts anywhere on the screen (BarFree.qml), else in one piece at an edge
+  readonly property bool free: AequalynSettings.barFree.on
+  readonly property var look: {
+    const l = BarLooks.clean(AequalynSettings.barStyleWorn);
+    return root.free ? BarFreeLook.lookFor(l) : l;
+  }
   readonly property bool styled: look.enabled
   readonly property int barSize: AequalynSettings.barHeight
   // widgets keep their own chips unless every widget already sits in a pill
@@ -102,7 +108,7 @@ Scope {
   readonly property int windowThickness: bandThickness + floatGap
   // the screen edge it sits on (Settings -> Bar): "top", "bottom", "left" or "right".
   // Plugins read position to open their panels on the other side of it
-  readonly property string position: ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
+  readonly property string position: !root.free && ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
                                      ? AequalynSettings.barPosition : "top"
   readonly property bool atBottom: position === "bottom"
   // a side bar: its regions run top to bottom and its widgets stack (bar.vertical)
@@ -154,6 +160,12 @@ Scope {
   IpcHandler {
     target: "bar"
     function toggle(): void { root.barVisible = !root.barVisible; }
+    // the free bar: its parts to drag and to size, and free or fixed
+    function arrange(): void {
+      if (!AequalynSettings.barFree.on) AequalynSettings.setBarFree({ on: true });
+      AequalynSettings.barArranging = !AequalynSettings.barArranging;
+    }
+    function free(): void { AequalynSettings.setBarFree({ on: !AequalynSettings.barFree.on }); }
     // the Bluetooth popup on the focused screen (`qs ipc call bar bluetooth`)
     function bluetooth(): void {
       const name = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
@@ -370,8 +382,14 @@ Scope {
     for (let i = 0; i < boxWriters.count; i++) {
       const w = boxWriters.objectAt(i);
       if (!w || !(w.pluginId in root.boxSlots)) continue;
-      const doc = JSON.stringify({ slots: Object.values(root.boxSlots[w.pluginId]), theme: pal, position: root.position,
-                                   vertical: root.vertical, thickness: root.bandThickness, window: root.windowThickness,
+      const slots = Object.values(root.boxSlots[w.pluginId]);
+      // on a free bar its panel opens beside the slot itself: from the edge it is nearer to
+      const own = root.free && slots.length ? slots[0] : null;
+      const scr = own ? Quickshell.screens.find(s => s.name === own.screen) : null;
+      const low = !!scr && own.y + own.h / 2 > scr.height / 2;
+      const doc = JSON.stringify({ slots: slots, theme: pal, position: low ? "bottom" : root.position,
+                                   vertical: root.vertical, thickness: root.bandThickness,
+                                   window: own ? (low ? scr.height - own.y : own.y + own.h) : root.windowThickness,
                                    iconFont: root.iconFont, chipAcross: root.chipAcross, barSize: root.barSize,
                                    chipColor: String(root.chipColor), textColor: String(root.textColor),
                                    panelLook: root.panelLook });
@@ -401,8 +419,9 @@ Scope {
   }
 
   // ---- windows (one bar per screen) --------------------------------------
+  BarFree { bar: root }
   Variants {
-    model: Quickshell.screens
+    model: root.free ? [] : Quickshell.screens
 
     PanelWindow {
       id: barWindow

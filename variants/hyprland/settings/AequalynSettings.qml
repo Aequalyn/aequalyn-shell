@@ -18,6 +18,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "../style/BarLooks.js" as BarLooks
+import "../style/BarFree.js" as BarFree
 import "../style/Style.js" as Style
 import "../style/ConsoleLook.js" as ConsoleLook
 import "../style/FilesLook.js" as FilesLook
@@ -56,6 +57,19 @@ QtObject {
     property int barHeight: 32
     // the screen edge the bar sits on: "top", "bottom", "left" or "right"
     property string barPosition: "top"
+    // or free: its three parts anywhere on the screen, each at its own size (style/BarFree.js)
+    property var barFree: BarFree.clean(null)
+    property bool barArranging: false   // they are being dragged and sized now
+    function setBarFree(patch) {
+        root.barFree = BarFree.clean(Object.assign({}, root.barFree, patch))
+        if (!root.barFree.on) root.barArranging = false
+        root.save()
+    }
+    function setBarPart(part, patch) {
+        const parts = Object.assign({}, root.barFree.parts)
+        parts[part] = Object.assign({}, parts[part], patch)
+        root.setBarFree({ parts: parts })
+    }
     // where notifications pop up (Control Center -> Notifications), always clear of the bar and docks
     readonly property var notificationPlaces: ["top-left", "top-center", "top-right", "middle-left", "middle-right",
                                                "bottom-left", "bottom-center", "bottom-right"]
@@ -787,6 +801,7 @@ QtObject {
                 barRight: root.barRight,
                 barHeight: root.barHeight,
                 barPosition: root.barPosition,
+                barFree: root.barFree,
                 notificationPosition: root.notificationPosition,
                 barOpacity: root.barOpacity,
                 barSidePercent: root.barSidePercent,
@@ -1096,6 +1111,7 @@ QtObject {
         root.themeReopen = pick(a.themeReopen, root.themeReopen)
         root.themeBrowser = pick(a.themeBrowser, root.themeBrowser)
         root.barHeight = pick(a.barHeight, root.barHeight)
+        root.barFree = BarFree.clean(a.barFree)
         root.barPosition = ["bottom", "left", "right"].indexOf(a.barPosition) >= 0 ? a.barPosition : "top"
         root.notificationPosition = root.notificationPlaces.indexOf(a.notificationPosition) >= 0 ? a.notificationPosition : "top-right"
         root.barOpacity = pick(a.barOpacity, root.barOpacity)

@@ -20,6 +20,7 @@ import  "../../style/AequalynLooks.js" as AequalynLooks
 import "root:/plugins/atelier"
 import "root:/plugins/kit"
 import "root:/settings"
+import "root:/style/BarFree.js" as BarFree
 import "root:/i18n"
 
 Scope {
@@ -132,6 +133,9 @@ Scope {
   readonly property var barStyle: BarLooks.clean(AequalynSettings.barStyleWorn)
   readonly property int barThickness: {
     const size = AequalynSettings.barHeight;
+    // a free bar: as thick as the biggest of its parts at that edge
+    if (AequalynSettings.barFree.on)
+      return Math.ceil((barStyle.enabled ? Shapes.thicknessFor(size, BarFree.lookFor(barStyle)) : size) * BarFree.sizeAt(AequalynSettings.barFree, barEdge));
     if (!barStyle.enabled) return size;
     return Shapes.thicknessFor(size, barStyle) + Shapes.floatGapFor(barStyle);
   }
@@ -163,7 +167,8 @@ Scope {
   property var margins: Object.assign({}, defaultMargins)
 
   // a dock on the bar's edge sits past the bar
-  readonly property string barEdge: ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
+  readonly property string barEdge: AequalynSettings.barFree.on ? (BarFree.sizeAt(AequalynSettings.barFree, "top") > 0 ? "top" : "bottom")
+                                    : ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
                                     ? AequalynSettings.barPosition : "top"
   function barOffset(mon, edge) { return edge === barEdge && barShown ? barThickness : 0; }
   function barInfoFor(mon) { return barShown ? barEdge + " " + barThickness + "px" : "hidden"; }

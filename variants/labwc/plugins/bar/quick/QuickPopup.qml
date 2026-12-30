@@ -52,7 +52,8 @@ PopupWindow {
     anchor.item: anchorItem
     // on the windows' side of the widget: under it on a top bar, over it on a bottom bar,
     // beside it on a side bar, 8 px off
-    readonly property string barSide: ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
+    readonly property string barSide: barWindow && barWindow.barSide ? barWindow.barSide
+                                      : ["bottom", "left", "right"].indexOf(AequalynSettings.barPosition) >= 0
                                       ? AequalynSettings.barPosition : "top"
     readonly property bool sideways: barSide === "left" || barSide === "right"
     readonly property int openEdge: barSide === "bottom" ? Edges.Top : barSide === "left" ? Edges.Right
