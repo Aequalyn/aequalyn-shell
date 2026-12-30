@@ -834,6 +834,16 @@ wait. `qs ipc call dock showOn <n> <screen|all>` and `hideOn <n> <screen|all>` d
 
 - **Every part** — full `StyleEditor` shared with the bar; `onChanged` writes through `setLook` with the selected scope. Edge shown as top if dock edge is top, else bottom.
 
+### Island, modes, overlay and screen time
+
+Four plugins, off until turned on (Store → Plugins). Each keeps its own settings in
+`~/.local/state/aequalyn/<id>/`.
+
+- **Island** (`island`, Super + Alt + I): opens from the middle of the screen's top edge, by key or with the pointer against it (`edge`, after `wait` ms). *Now* has what plays, the week and quick switches; *Tray* keeps files close: drag them to the edge, and out again to any window. The files stay where they are. With KDE Connect installed and a phone paired, dropping files on the phone sends them.
+- **Modes** (`modes`, Super + Alt + M): *Work*, *Personal*, *Gaming* and *Sleep* each set do not disturb, keep awake, the power profile and a wallpaper of their own. Enter starts one until you end it, 1 and 2 for that many hours; ending it puts everything back. `qs ipc call modes start gaming 60`, `modes end`.
+- **Overlay** (`overlay`, Super + Alt + O): the sound of each app, the processor and memory, what plays, notes and a crosshair, in small windows you drag anywhere. A pinned one stays when it closes, and clicks go through it.
+- **Screen time** (`screenTime`, Super + Alt + J): how long each app was in front of you, for today, 7 and 30 days. Nothing is counted after two idle minutes; 60 days are kept, on this computer only.
+
 ### Notifications
 
 *Page: Notifications — "How messages from apps and websites pop up, and which ones may."*
