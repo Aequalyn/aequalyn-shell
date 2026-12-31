@@ -3,7 +3,7 @@
 //
 // The tabs are underlined (CcTabs), and the body is roomy: the pattern is in Cc.qml. A sub page set in `fills` holds one big piece that scrolls by itself
 // (an Atelier pane); it then takes the whole height instead of scrolling with the
-// page. Stages (live previews) keep their own size and place.
+// page. Stages (live previews) keep their own size, and scroll away with the settings.
 import QtQuick
 import QtQuick.Layouts
 import QtQuick.Controls
@@ -32,13 +32,13 @@ Item {
     property var fills: []          // the sub pages that fill the page
     default property alias content: body.data
     property alias actions: actionRow.data
-    // A live picture pinned under the title: it stays put while the choices below scroll,
-    // and changes as they do. `stageHeight` 0 means none; `stageTabs` limits it to some
-    // sub pages (empty: all of them).
+    // A live picture on top of the page's settings: it changes as they do, and scrolls away
+    // with them, so they get the whole page. `stageHeight` 0 means none; `stageTabs` limits
+    // it to some sub pages (empty: all of them).
     property alias stage: stageHolder.data
     property int stageHeight: 0
     // the height the page's body can show without scrolling
-    readonly property real bodyRoom: flick.height
+    readonly property real bodyRoom: flick.height - body.y
     // false keeps the preview at stageHeight, for one that only holds a line of text
     property bool stageGrows: true
     property var stageTabs: []
@@ -49,7 +49,7 @@ Item {
     // (a Loader with `active: page.opened(i)`), then kept
     property var seen: [0]
     // `settled` turns true a moment after the page is made: heavy parts wait for it, so the
-    // pinned picture paints first instead of together with dozens of cards
+    // live picture paints first instead of together with dozens of cards
     property bool settled: false
     Timer { interval: 60; running: true; onTriggered: page.settled = true }
     function opened(i) { return settled && seen.indexOf(i) >= 0; }
@@ -228,23 +228,10 @@ Item {
         }
     }
 
-    Item {
-        id: stageHolder
-        anchors.top: header.bottom
-        anchors.topMargin: page.hasStage ? 18 : 0
-        anchors.left: parent.left
-        anchors.right: parent.right
-        anchors.rightMargin: 14
-        // the preview grows with the window (its height was set for a page about 600 tall),
-        // and leaves at least half of the page to the settings below it
-        height: !page.hasStage ? 0 : !page.stageGrows ? page.stageHeight : Math.round(Math.min(page.stageHeight * Math.max(1, page.height / 600), Math.max(page.stageHeight, page.height * 0.5)))
-        visible: page.hasStage
-    }
-
     Flickable {
         id: flick
-        anchors.top: stageHolder.bottom
-        anchors.topMargin: page.fill ? 14 : 24
+        anchors.top: header.bottom
+        anchors.topMargin: page.hasStage ? 18 : page.fill ? 14 : 24
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
@@ -252,14 +239,24 @@ Item {
         interactive: !page.fill
         boundsBehavior: Flickable.StopAtBounds
         contentWidth: width
-        contentHeight: page.fill ? height : body.implicitHeight + 24
+        contentHeight: page.fill ? height : body.y + body.implicitHeight + 24
         ScrollBar.vertical: ScrollBar { policy: page.fill ? ScrollBar.AlwaysOff : ScrollBar.AsNeeded }
+
+        Item {
+            id: stageHolder
+            width: flick.width - 14
+            // the preview grows with the window (its height was set for a page about 600 tall),
+            // and leaves at least half of the page to the settings below it
+            height: !page.hasStage ? 0 : !page.stageGrows ? page.stageHeight : Math.round(Math.min(page.stageHeight * Math.max(1, page.height / 600), Math.max(page.stageHeight, page.height * 0.5)))
+            visible: page.hasStage
+        }
 
         ColumnLayout {
             id: body
             readonly property bool ccBody: true
+            y: page.hasStage ? stageHolder.height + (page.fill ? 14 : 24) : 0
             width: flick.width - (page.fill ? 0 : 14)
-            height: page.fill ? flick.height : implicitHeight
+            height: page.fill ? flick.height - y : implicitHeight
             spacing: page.fill ? 10 : 24
         }
         // the outline that lights up a setting the search found

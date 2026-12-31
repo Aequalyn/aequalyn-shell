@@ -565,7 +565,7 @@ shows." Tabs: **Ready-made**, **Shape and colours**, **Size and place**, **What 
 Look settings are stored in `settings.json → barStyle` (cleaned by
 `style/BarLooks.js`); visit/order settings use core keys in `settings.json`.*
 
-A live stage preview is pinned at the top (tabs 0–2 show the desktop with bar and docks;
+A live stage preview is at the top and scrolls with the page (tabs 0–2 show the desktop with bar and docks;
 tab 3 shows the widget strip in left/middle/right parts).
 
 #### Ready-made and look (`StyleEditor` / `BarLooks.js`)
