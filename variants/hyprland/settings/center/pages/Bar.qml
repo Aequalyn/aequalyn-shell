@@ -30,7 +30,8 @@ CcPage {
     }) : []
 
     // ---- the picture on top: your desktop, or your bar's widgets in order --------------
-    stageHeight: tab === 3 ? Math.min(220, widgetStrip.implicitHeight) : 320
+    stageHeight: tab === 3 ? widgetStrip.implicitHeight : 320
+    stageGrows: tab !== 3
     stage: [
         Stage {
             visible: page.tab !== 3
