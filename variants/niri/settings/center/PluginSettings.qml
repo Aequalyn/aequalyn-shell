@@ -6,6 +6,7 @@ import QtQuick.Layouts
 import Quickshell
 import "root:/settings"
 import "root:/plugins/kit"
+import "root:/i18n"
 import "root:/plugins/modes/Modes.js" as ModeList
 
 ColumnLayout {
@@ -21,7 +22,7 @@ ColumnLayout {
     function val(key, fallback) { return SandboxSettings.value(ps.plugin, key, fallback) }
     function put(key, value) { SandboxSettings.setValue(ps.plugin, key, value) }
     // which of these has settings here
-    readonly property bool has: ["weather", "diskWatch", "batteryGuard", "nightLight", "breaks", "island", "modes"].indexOf(plugin) >= 0
+    readonly property bool has: ["weather", "diskWatch", "batteryGuard", "nightLight", "breaks", "island", "modes", "privacy", "tips"].indexOf(plugin) >= 0
 
     Component.onCompleted: SandboxSettings.refresh(ps.plugin)
     onPluginChanged: SandboxSettings.refresh(ps.plugin)
@@ -104,6 +105,48 @@ ColumnLayout {
                 onActivated: mode.now.wallpaper ? mode.change({ wallpaper: "" }) : Quickshell.execDetached(["qs", "-p", Quickshell.shellDir, "ipc", "call", "modes", "wallpaper", mode.modelData.id])
             }
         }
+    }
+
+    // ---- privacy ----------------------------------------------------------------------
+    CcSection {
+        visible: ps.plugin === "privacy" && ps.on
+        title: "What one key does"
+        hint: "Super + Alt + P, and again or Esc to put it all back. Messages are always held back meanwhile."
+        CcToggle { title: "Cover the screens"; sub: "With your wallpaper and the time. It doesn't lock the computer."; checked: ps.val("cover", true) === true; onToggled: v => ps.put("cover", v) }
+        CcToggle { title: "Microphone off"; checked: ps.val("mic", true) === true; onToggled: v => ps.put("mic", v) }
+        CcToggle { title: "Pause what plays"; checked: ps.val("pause", true) === true; onToggled: v => ps.put("pause", v) }
+    }
+    CcSection {
+        visible: ps.plugin === "privacy" && ps.on
+        title: "While your screen is shared"
+        CcToggle { title: "Hold messages back"; sub: "So nobody in the call reads them. They wait in the history."; checked: ps.val("sharing", true) === true; onToggled: v => ps.put("sharing", v) }
+    }
+
+    // ---- tips -------------------------------------------------------------------------
+    CcSection {
+        visible: ps.plugin === "tips" && ps.on
+        title: "For how long"
+        hint: "One tip a day. What you already use is left out, and each comes once before any comes again."
+        CcSegments {
+            options: [{ key: "week", label: "The first week" }, { key: "days", label: "A number of days" }, { key: "always", label: "Every day" }]
+            current: String(ps.val("period", "week"))
+            onChosen: key => ps.put("period", key)
+        }
+        CcSlider {
+            visible: ps.val("period", "week") === "days"
+            title: "Days"
+            value: Number(ps.val("days", 30))
+            from: 2; to: 90; step: 1
+            onCommitted: v => ps.put("days", Math.round(v))
+        }
+        CcSlider {
+            title: "At"
+            value: Number(ps.val("hour", 10))
+            from: 0; to: 23; step: 1
+            format: v => Tr.date(new Date(2026, 0, 1, Math.round(v)), "HH:mm")
+            onCommitted: v => ps.put("hour", Math.round(v))
+        }
+        CcRow { title: "Try it"; sub: "Shows the next tip now."; action: "Show one"; onActivated: Quickshell.execDetached(["qs", "-p", Quickshell.shellDir, "ipc", "call", "tips", "now"]) }
     }
 
     // ---- disk watch -------------------------------------------------------------------
