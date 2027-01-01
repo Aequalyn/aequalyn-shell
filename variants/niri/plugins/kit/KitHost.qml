@@ -11,6 +11,8 @@ import "root:/settings/center"
 Singleton {
     id: host
     property var running: ({})
+    // a part of the shell was opened by hand, by its panel's name (the daily tips leave it out)
+    signal used(string name)
 
     function register(id, svc) {
         const n = Object.assign({}, host.running)

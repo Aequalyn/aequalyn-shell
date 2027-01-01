@@ -74,7 +74,7 @@ Scope {
     function toggle() { kp.open = !kp.open }
     function show() { kp.open = true }
     function hide() { kp.open = false }
-    onOpenChanged: if (open) { kp.current = 0; focusTimer.restart() }
+    onOpenChanged: if (open) { kp.current = 0; focusTimer.restart(); KitHost.used(kp.name) }
     onQueryChanged: kp.current = 0
     onItemsChanged: if (kp.current >= kp.items.length) kp.current = Math.max(0, kp.items.length - 1)
     Timer { id: focusTimer; interval: 30; onTriggered: field.forceActiveFocus() }
