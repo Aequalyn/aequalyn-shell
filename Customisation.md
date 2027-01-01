@@ -844,6 +844,22 @@ Four plugins, off until turned on (Store → Plugins). Each keeps its own settin
 - **Overlay** (`overlay`, Super + Alt + O): the sound of each app, the processor and memory, what plays, notes and a crosshair, in small windows you drag anywhere. A pinned one stays when it closes, and clicks go through it.
 - **Screen time** (`screenTime`, Super + Alt + J): how long each app was in front of you, for today, 7 and 30 days. Nothing is counted after two idle minutes; 60 days are kept, on this computer only.
 
+### Everyday help
+
+Plugins (Store → Plugins), off until turned on, except that a new installation starts with
+*How do I…?* and *Tip of the day*. Each keeps its own file in `~/.local/state/aequalyn/<id>/`.
+
+- **Window memory** (`windowMemory`; Start-up, *Open what was open last time*): the open apps are noted in `~/.local/state/aequalyn/windows.json` seconds after something opens or closes, so a crash or a cut in the power loses nothing. At the next login they open again on their screens and workspaces, besides the start-up apps you chose; an app in both opens once. Viewers and editors come back with their file when it can be told. Unsaved text can't come back. On labwc an app returns to the workspace it was opened on.
+- **Undo** (`undo`, Super + Alt + Z; with Shift, the list): a setting, a closed window (the app opens again), what Aequalyn FM moved, renamed or binned, a wallpaper you picked. The last 30, until the shell restarts.
+- **Today** (`today`, Super + Alt + Y): what was copied, downloaded, captured and opened, today or in 7 days. It reads what is there already (`aequalyn-today`) and leaves out clips that looked like passwords.
+- **Privacy moment** (`privacy`, Super + Alt + P): covers the screens with the wallpaper, mutes the microphone, pauses what plays and holds messages back; again, or Esc, puts it back. It is not a lock. It can hold messages back while the screen is shared.
+- **How do I…?** (`howto`, Super + Alt + G): guides that open the real settings and light them up (`plugins/howto/Guides.js`).
+- **Tip of the day** (`tips`): one a day at the hour you choose, for the first week (`period` `week`), a number of days (`days`) or always (`always`). What you already use is left out.
+
+Right-click a notification to have it back in an hour, tonight (20:00) or tomorrow (9:00), also
+after a restart. *Lock and sleep* → *If this computer gets lost* puts a name and a contact on the
+lock screen (`power.lockOwner`) and says what protects the computer (`aequalyn-lost-check`).
+
 ### Notifications
 
 *Page: Notifications — "How messages from apps and websites pop up, and which ones may."*
