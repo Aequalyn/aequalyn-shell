@@ -1,0 +1,151 @@
+After a restart, planned or not, the apps that were open come back where they were.	Uudelleenkäynnistyksen jälkeen, suunnitellun tai ei, avoinna olleet sovellukset palaavat paikoilleen.
+Takes back the last thing you did: a setting, a closed window, a moved file, a wallpaper. With Shift, a list of them.	Kumoaa viimeisimmän asian: asetuksen, suljetun ikkunan, siirretyn tiedoston, taustakuvan. Vaihto-näppäimellä näet luettelon.
+What you copied, downloaded, captured and opened today, in one timeline.	Mitä kopioit, latasit, kaappasit ja avasit tänään, yhdellä aikajanalla.
+Someone walks up: one key covers the screens, mutes the microphone and holds messages back.	Joku tulee: yksi näppäin peittää näytöt, mykistää mikrofonin ja pidättää viestit.
+Pick what you want to do, and it shows you the real settings, step by step.	Valitse, mitä haluat tehdä, niin näet oikeat asetukset vaihe vaiheelta.
+One small thing worth knowing a day: for the first week, for some days, or always.	Yksi hyödyllinen asia päivässä: ensimmäisen viikon, joitakin päiviä tai aina.
+Window memory	Ikkunamuisti
+Privacy moment	Yksityinen hetki
+How do I…?	Miten teen…?
+Tip of the day	Päivän vinkki
+A file you deleted	Poistamasi tiedosto
+A file you renamed	Uudelleen nimeämäsi tiedosto
+A file you made	Luomasi tiedosto
+Files you moved or copied	Siirtämäsi tai kopioimasi tiedostot
+How a folder is sorted	Kansion lajittelu
+A change to your files	Muutos tiedostoihisi
+What one key does	Mitä yksi näppäin tekee
+Super + Alt + P, and again or Esc to put it all back. Messages are always held back meanwhile.	Super + Alt + P, ja uudelleen tai Esc palauttaa kaiken. Viestit pidätetään aina sillä välin.
+Cover the screens	Peitä näytöt
+With your wallpaper and the time. It doesn't lock the computer.	Taustakuvallasi ja kellolla. Se ei lukitse tietokonetta.
+Pause what plays	Keskeytä toisto
+While your screen is shared	Kun näyttösi on jaettu
+Hold messages back	Pidätä viestit
+So nobody in the call reads them. They wait in the history.	Jottei kukaan puhelussa lue niitä. Ne odottavat historiassa.
+For how long	Kuinka kauan
+One tip a day. What you already use is left out, and each comes once before any comes again.	Yksi vinkki päivässä. Jo käyttämäsi jätetään pois, ja jokainen tulee kerran ennen kuin mikään toistuu.
+The first week	Ensimmäinen viikko
+A number of days	Päivien määrä
+At	Kello
+Shows the next tip now.	Näyttää seuraavan vinkin nyt.
+Show one	Näytä yksi
+If this computer gets lost	Jos tämä tietokone katoaa
+Shown at the bottom of the lock screen, to whoever finds it. Write only what a stranger may read.	Näkyy lukitusnäytön alareunassa löytäjälle. Kirjoita vain se, minkä vieras saa lukea.
+Show who it belongs to	Näytä, kenelle se kuuluu
+Your name	Nimesi
+A phone number or an address, not this computer's own	Puhelinnumero tai osoite, ei tämän tietokoneen oma
+The disk is encrypted	Levy on salattu
+Without your password nobody can read your files, even with the disk taken out.	Ilman salasanaasi kukaan ei voi lukea tiedostojasi, vaikka levy irrotettaisiin.
+The disk is not encrypted	Levyä ei ole salattu
+Whoever takes the disk out can read your files. Encryption is chosen when Aequalyn is installed.	Levyn irrottaja voi lukea tiedostosi. Salaus valitaan Aequalynin asennuksessa.
+It locks by itself	Se lukittuu itsestään
+After a while without you, it asks for your password.	Kun olet ollut hetken poissa, se kysyy salasanaasi.
+It never locks by itself	Se ei koskaan lukitu itsestään
+Turn on Lock the screen when I'm away, above.	Ota yllä käyttöön Lukitse näyttö, kun olen poissa.
+It starts without asking for the password	Se käynnistyy kysymättä salasanaa
+Logging in by itself is on. Whoever turns it on is in.	Automaattinen kirjautuminen on käytössä. Käynnistäjä pääsee sisään.
+Your setup was saved	Kokoonpanosi on tallennettu
+Your setup was never saved	Kokoonpanoasi ei ole koskaan tallennettu
+Save it to a file and keep that somewhere else. Your own files need a copy too.	Tallenna se tiedostoon ja säilytä muualla. Myös omat tiedostosi tarvitsevat kopion.
+Open what was open last time	Avaa viimeksi avoinna olleet
+After a restart, planned or not, your apps come back on their screens and workspaces, besides the ones chosen below. What you typed and didn't save can't come back.	Uudelleenkäynnistyksen jälkeen, suunnitellun tai ei, sovelluksesi palaavat näytöilleen ja työtiloihinsa alla valittujen lisäksi. Tallentamaton teksti ei voi palata.
+Taken back	Kumottu
+A setting	Asetus
+A closed window	Suljettu ikkuna
+A wallpaper	Taustakuva
+take it back	kumoa
+Downloaded	Ladatut
+Captured	Kaapatut
+The last 7 days	Viimeiset 7 päivää
+Search what you copied, downloaded, captured or opened	Etsi kopioimaasi, lataamaasi, kaappaamaasi tai avaamaasi
+open or copy	avaa tai kopioi
+its folder	sen kansio
+What do you want to do?	Mitä haluat tehdä?
+1 step	1 vaihe
+%1 steps	%1 vaihetta
+No guide for that yet. Ctrl + K in the Control Center searches every setting.	Siihen ei ole vielä opasta. Ctrl + K Ohjauskeskuksessa hakee kaikista asetuksista.
+show me	näytä
+Show it again	Näytä uudelleen
+Connect a printer	Yhdistä tulostin
+Turn the printer on, and plug it in or join it to the same Wi-Fi as this computer.	Käynnistä tulostin ja kytke se, tai yhdistä se samaan Wi-Fiin kuin tämä tietokone.
+This is where printing is turned on.	Tulostus otetaan käyttöön tästä.
+Printers nearby show here. Press Add beside yours.	Lähellä olevat tulostimet näkyvät tässä. Paina Lisää omasi vieressä.
+It is listed here. Send a test page, and set its paper and colours.	Se on luettelossa. Lähetä testisivu ja valitse paperi ja värit.
+Join a Wi-Fi network	Yhdistä Wi-Fi-verkkoon
+Wi-Fi is turned on and off here.	Wi-Fi kytketään päälle ja pois tästä.
+Click a network and type its password. It joins by itself from then on.	Napsauta verkkoa ja kirjoita salasana. Siitä lähtien se yhdistää itse.
+Connect Bluetooth headphones	Yhdistä Bluetooth-kuulokkeet
+Hold the button on the headphones until their light blinks: they can be found now.	Pidä kuulokkeiden painiketta painettuna, kunnes valo vilkkuu: nyt ne löytyvät.
+Bluetooth is turned on here.	Bluetooth otetaan käyttöön tästä.
+They show here after a moment. Click them to connect.	Ne näkyvät tässä hetken päästä. Yhdistä napsauttamalla.
+Use a second screen	Käytä toista näyttöä
+Plug the screen in. It should light up by itself.	Kytke näyttö. Sen pitäisi syttyä itsestään.
+Arrange them here: drag each to where it stands on your desk.	Järjestä ne tässä: vedä kukin siihen, missä se on pöydälläsi.
+Make text bigger	Suurenna tekstiä
+This changes the size of the text everywhere.	Tämä muuttaa tekstin kokoa kaikkialla.
+Change the wallpaper	Vaihda taustakuva
+All the wallpapers are behind this button.	Kaikki taustakuvat ovat tämän painikkeen takana.
+Your own pictures go in this folder, and then show with the others.	Omat kuvasi kuuluvat tähän kansioon ja näkyvät sitten muiden joukossa.
+Change the colours	Vaihda värit
+Colours can come from your wallpaper or from a theme.	Värit voivat tulla taustakuvastasi tai teemasta.
+Pick a theme here.	Valitse teema tästä.
+Change the language	Vaihda kieli
+Pick the language of the desktop here.	Valitse työpöydän kieli tästä.
+Change the keyboard layout	Vaihda näppäimistöasettelu
+Pick the layout printed on your keys.	Valitse näppäimiisi painettu asettelu.
+Fix sound that doesn't come out	Korjaa ääni, joka ei kuulu
+See that it isn't muted, and that the volume is up.	Katso, ettei sitä ole mykistetty ja että äänenvoimakkuus on ylhäällä.
+Pick where it should play: the speakers, headphones or a screen.	Valitse, mistä sen pitää kuulua: kaiuttimista, kuulokkeista vai näytöstä.
+Sound clear in a call	Kuulosta selkeältä puhelussa
+How loud others hear you.	Kuinka kovaa muut kuulevat sinut.
+This takes fans, typing and street noise out of your voice.	Tämä poistaa äänestäsi tuulettimet, näppäilyn ja kadun melun.
+Open an app when I log in	Avaa sovellus, kun kirjaudun
+Add the app here, and pick its workspace and screen.	Lisää sovellus tähän ja valitse sen työtila ja näyttö.
+Turn it on here, and pick after how many minutes.	Ota se käyttöön tästä ja valitse, monenko minuutin päästä.
+Update the computer	Päivitä tietokone
+Aequalyn's own updates are here.	Aequalynin omat päivitykset ovat tässä.
+And the apps' and the system's here.	Ja sovellusten ja järjestelmän tässä.
+Install an app	Asenna sovellus
+Search the Store for the app, or for what it should do, and press Install.	Etsi Kaupasta sovellusta tai sitä, mitä sen pitäisi tehdä, ja paina Asenna.
+Stop messages for a while	Pysäytä viestit hetkeksi
+Turn them off now, or every day between two hours.	Poista ne käytöstä nyt tai joka päivä kahden kellonajan välillä.
+Or only for one app or website.	Tai vain yhdeltä sovellukselta tai sivustolta.
+This saves your settings to a file. Keep a copy on another disk.	Tämä tallentaa asetuksesi tiedostoon. Pidä kopio toisella levyllä.
+And this brings them back, here or on another computer.	Ja tämä palauttaa ne, tähän tai toiseen tietokoneeseen.
+Go back after something broke	Palaa takaisin, kun jokin hajosi
+Take a snapshot before something big: it remembers the whole system.	Ota tilannevedos ennen jotain suurta: se muistaa koko järjestelmän.
+Earlier ones are listed here.	Aiemmat ovat tässä.
+Set the time and the time zone	Aseta aika ja aikavyöhyke
+Pick where you are.	Valitse, missä olet.
+With this on, the time sets itself.	Kun tämä on päällä, aika asettuu itsestään.
+Find every keyboard shortcut	Löydä kaikki pikanäppäimet
+Here they all are, and you can change them. Super + Alt + K opens this page at any time.	Tässä ne kaikki ovat, ja voit muuttaa niitä. Super + Alt + K avaa tämän sivun milloin tahansa.
+Super + Space opens your apps. Type the first letters, then Enter.	Super + Välilyönti avaa sovelluksesi. Kirjoita ensimmäiset kirjaimet ja paina Enter.
+Super + Alt + K shows every shortcut, whenever you forget one.	Super + Alt + K näyttää kaikki pikanäppäimet, kun unohdat jonkin.
+In the Control Center, Ctrl + K finds any setting by name.	Ohjauskeskuksessa Ctrl + K löytää minkä tahansa asetuksen nimellä.
+Super + Ctrl + V shows everything you copied lately, pictures too.	Super + Ctrl + V näyttää kaiken äskettäin kopioimasi, myös kuvat.
+The whole desktop takes its colours from your wallpaper. Try another.	Koko työpöytä ottaa värinsä taustakuvastasi. Kokeile toista.
+Right-click a widget on the bar for its own panel.	Napsauta palkin widgettiä hiiren oikealla, niin sen paneeli avautuu.
+Changed something by mistake? Super + Alt + Z takes it back.	Muutitko jotain vahingossa? Super + Alt + Z kumoaa sen.
+Need to focus? Messages can wait, now or every day at the same hours.	Pitääkö keskittyä? Viestit voivat odottaa, nyt tai joka päivä samaan aikaan.
+Super + Alt + Y shows what you copied, downloaded and captured today.	Super + Alt + Y näyttää, mitä kopioit, latasit ja kaappasit tänään.
+Right-click a message and it comes back later: in an hour, tonight or tomorrow.	Napsauta viestiä oikealla, niin se palaa myöhemmin: tunnin päästä, illalla tai huomenna.
+Print takes a picture of the screen, and you can draw on it right away.	Print ottaa kuvan näytöstä, ja voit piirtää siihen heti.
+Before a big change, take a snapshot: you can go back to it.	Ota tilannevedos ennen suurta muutosta: voit palata siihen.
+The bar can come apart: its three parts go anywhere on the screen.	Palkin voi jakaa: sen kolme osaa voivat olla missä tahansa näytöllä.
+Someone looking over? Super + Alt + P covers the screen and mutes you.	Katsooko joku? Super + Alt + P peittää näytön ja mykistää sinut.
+Calls sound better without the fan: take the noise out of your voice.	Puhelut kuulostavat paremmilta ilman tuuletinta: poista melu äänestäsi.
+Super + Alt + G shows you how to do things, step by step.	Super + Alt + G näyttää vaihe vaiheelta, miten asiat tehdään.
+Modes set quiet, power and wallpaper in one go, and put it all back after.	Tilat asettavat hiljaisuuden, virran ja taustakuvan kerralla ja palauttavat kaiken.
+Save your setup to a file, so a new computer feels like this one in minutes.	Tallenna kokoonpanosi tiedostoon, niin uusi tietokone on minuuteissa kuin tämä.
+Apps you always use can open by themselves, each on its workspace.	Aina käyttämäsi sovellukset voivat avautua itsestään, kukin omaan työtilaansa.
+The Store has looks, themes and plugins made by others.	Kaupassa on muiden tekemiä ulkoasuja, teemoja ja liitännäisiä.
+Show me	Näytä
+In an hour	Tunnin päästä
+Tonight	Illalla
+Tomorrow	Huomenna
+If you found this computer: %1	Jos löysit tämän tietokoneen: %1
+close	sulje
+move	siirry
+use	käytä
+kind	tyyppi
