@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import "root:/settings"
+import "root:/plugins/bar"
 import ".."
 import "root:/i18n"
 
@@ -14,6 +15,8 @@ CcPage {
     sub: "Your time zone, and how the time shows on the bar."
 
     property date now: new Date()
+    readonly property var calColours: ["#4fc3a1", "#5b8def", "#e0a63a", "#e06c75", "#b07de0"]
+    property string calColour: calColours[CalendarEvents.calendars.length % calColours.length]
     Timer { interval: 1000; repeat: true; running: true; onTriggered: page.now = new Date() }
     function format(h24, seconds) {
         return (h24 ? "HH:mm" : "h:mm") + (seconds ? ":ss" : "") + (h24 ? "" : " AP");
@@ -208,6 +211,62 @@ CcPage {
                 { key: "calendar", label: "Right click opens the calendar" },
                 { key: "nothing", label: "Right click does nothing" }
             ]
+        }
+    }
+
+    // ---- calendars: what shows under the clock, and when it reminds you --------------------
+    CcSection {
+        title: "Calendars"
+        hint: "Google, Outlook, Nextcloud, iCloud and most others give a secret iCal link. Events show in the calendar on the bar; nothing is ever changed in them."
+        Repeater {
+            model: CalendarEvents.calendars
+            CcRow {
+                required property var modelData
+                icon: "\u{F00ED}"
+                title: modelData.name
+                sub: modelData.error ? Tr.t("Last time it couldn't be read: %1", [Tr.maybe(modelData.error)]) : modelData.where
+                action2: "Remove"
+                danger2: true
+                onActivated2: CalendarEvents.remove(modelData.id)
+                Rectangle { implicitWidth: 12; implicitHeight: 12; radius: 6; color: modelData.colour || Cc.theme.accentPrimary }
+            }
+        }
+        CcField { id: calLink; Layout.fillWidth: true; placeholder: "The calendar's link, or an .ics file"; onAccepted: addCalendar.clicked() }
+        RowLayout {
+            Layout.fillWidth: true
+            spacing: 10
+            CcField { id: calName; Layout.fillWidth: true; placeholder: "A name (optional)"; onAccepted: addCalendar.clicked() }
+            Repeater {
+                model: page.calColours
+                Rectangle {
+                    required property string modelData
+                    readonly property bool picked: page.calColour === modelData
+                    implicitWidth: 22; implicitHeight: 22; radius: 11
+                    color: modelData
+                    border.width: picked ? 2 : 0
+                    border.color: Cc.theme.textPrimary
+                    MouseArea { anchors.fill: parent; cursorShape: Qt.PointingHandCursor; onClicked: page.calColour = parent.modelData }
+                }
+            }
+            CcButton {
+                id: addCalendar
+                text: CalendarEvents.busy ? "Reading…" : "Add"
+                primary: true
+                enabled: !CalendarEvents.busy
+                onClicked: CalendarEvents.add(calName.text, calLink.text, page.calColour)
+            }
+        }
+        CcNote { visible: CalendarEvents.said !== ""; text: CalendarEvents.said }
+        Connections { target: CalendarEvents; function onAdded() { calLink.text = ""; calName.text = ""; page.calColour = page.calColours[CalendarEvents.calendars.length % page.calColours.length] } }
+    }
+    CcSection {
+        visible: CalendarEvents.calendars.length > 0
+        title: "Remind me"
+        hint: "With a button to join, when the event has a call."
+        CcSegments {
+            options: [{ key: "-1", label: "Never" }, { key: "0", label: "When it starts" }, { key: "5", label: "5 min before" }, { key: "10", label: "10 min before" }, { key: "30", label: "30 min before" }]
+            current: String(CalendarEvents.remind)
+            onChosen: key => CalendarEvents.setRemind(Number(key))
         }
     }
     CcToggle { setting: "showClock"; title: "Clock on the bar" }
