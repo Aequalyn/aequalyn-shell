@@ -20,6 +20,7 @@ import Quickshell.Wayland
 import "root:/plugins/kit"
 import "root:/settings"
 import "js/Rules.js" as Rules
+import "root:/i18n"
 import "js/History.js" as History
 
 Singleton {
@@ -68,6 +69,26 @@ Singleton {
         onExited: code => failed = code === 3   // none of them can
     }
     Timer { id: restart; interval: 2000; onTriggered: if (keeper.wanted !== "") keeper.running = true }
+
+    // ---- put off: a message that comes back later, also after a restart ------------------
+    KitStore { id: later; pluginId: "notifications"; fileName: "later.json" }
+    readonly property var putOff: Array.isArray(later.values.list) ? later.values.list : []
+    function remind(d, which) {
+        const at = Rules.laterAt(which, new Date())
+        if (!at) return
+        later.set("list", root.putOff.concat([{ at: at, source: String(d.source), summary: String(d.summary), body: String(d.body).slice(0, 2000) }]).slice(-50))
+    }
+    Timer {
+        interval: 20000; repeat: true; triggeredOnStart: true
+        running: later.loaded && root.putOff.length > 0
+        onTriggered: {
+            const now = Date.now(), due = root.putOff.filter(r => r.at <= now)
+            if (!due.length) return
+            later.set("list", root.putOff.filter(r => r.at > now))
+            for (const r of due) Quickshell.execDetached(["notify-send", "-a", "Aequalyn", "-t", "0", "--", r.summary || r.source || Tr.t("New message"),
+                [r.source, r.body].filter(x => x).join("\n").replace(/&/g, "&amp;").replace(/</g, "&lt;")])
+        }
+    }
 
     // after a click: the window it came from, when the app didn't bring it up itself
     function bringUp(d) {

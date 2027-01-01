@@ -4,7 +4,8 @@
 //   card      who sent it on top, then the message
 //   compact   a large picture and the message beside it, framed in the accent colour
 //   line      one line, for a glance
-// Click: open it in its app. Right click: more (keep this sender quiet, never show it).
+// Click: open it in its app. Right click: more (have it back later, keep this sender quiet,
+// never show it).
 // Hovering holds it.
 import QtQuick
 import QtQuick.Layouts
@@ -14,6 +15,7 @@ import Quickshell.Services.Notifications
 import "root:/settings"
 import "root:/style"
 import "root:/i18n"
+import "js/Rules.js" as Rules
 
 Rectangle {
     id: card
@@ -318,6 +320,14 @@ Rectangle {
             visible: card.managing
             Layout.fillWidth: true
             spacing: 6
+            Repeater {
+                model: [{ k: "hour", t: "In an hour" }, { k: "tonight", t: "Tonight" }, { k: "tomorrow", t: "Tomorrow" }].filter(x => card.managing && Rules.laterAt(x.k, new Date()) > 0)
+                Pill {
+                    required property var modelData
+                    text: "\u{F0150} " + Tr.t(modelData.t)
+                    onClicked: { const n = card.n; NotificationService.remind(n, modelData.k); n.dismiss() }
+                }
+            }
             Pill { text: Tr.t("Only in the history"); onClicked: { NotificationService.setRule(card.n.key, "quiet"); card.close() } }
             Pill { text: Tr.t("Never show"); onClicked: { NotificationService.setRule(card.n.key, "off"); card.close() } }
             Pill { text: Tr.t("Settings"); onClicked: { card.managing = false; Quickshell.execDetached(["qs", "-p", Quickshell.shellDir, "ipc", "call", "aequalyn", "page", "notifications"]) } }

@@ -95,6 +95,14 @@ function isBrowserWindow(appId, entry, site) {
     return id !== "" && (id === String(entry || "").toLowerCase() || isWebapp(appId, site));
 }
 
+// when a message put off comes back: "hour", "tonight" (20:00) or "tomorrow" (9:00), in ms;
+// 0: tonight is already over
+function laterAt(which, now) {
+    if (which === "hour") return now.getTime() + 3600000;
+    var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + (which === "tomorrow" ? 1 : 0), which === "tomorrow" ? 9 : 20);
+    return d > now ? d.getTime() : 0;
+}
+
 function quietHour(cfg, hour) {
     if (!cfg.hours || cfg.from === cfg.to) return false;
     return cfg.from < cfg.to ? hour >= cfg.from && hour < cfg.to : hour >= cfg.from || hour < cfg.to;
