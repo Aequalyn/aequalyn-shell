@@ -856,9 +856,31 @@ Plugins (Store → Plugins), off until turned on, except that a new installation
 - **How do I…?** (`howto`, Super + Alt + G): guides that open the real settings and light them up (`plugins/howto/Guides.js`).
 - **Tip of the day** (`tips`): one a day at the hour you choose, for the first week (`period` `week`), a number of days (`days`) or always (`always`). What you already use is left out.
 
+- **What's new** (`whatsNew`, on by default): after an update that brought something, one card with it (`plugins/whatsNew/News.js`), each thing with a button that shows it or turns it on. Once for each version; *Don't show this again* turns it off.
+- **Plugged in** (`plugged`, on for new installations): a card for a USB stick, drive, card, camera or phone: open, import photos, eject. Nothing is mounted before you ask. Photos go to `Pictures/Imported/<day>`, each only once, and nothing on the device changes (`aequalyn-plugged`).
+- **Tidy files** (`tidy`, rules in the Store's plugin settings): each rule has a folder, which files (kinds, endings, a word in the name, or single files), how long they must have been left alone, and where they go: a folder (also one for each kind or month) or the bin. *What would it do now?* shows it first, *Ask me first* waits for your yes, and every run can be undone (`aequalyn-tidy look | run | undo`). Hidden and unfinished files, files in use, links and git projects are left alone.
+- **Keep an eye** (`pinView`, Super + Alt + W): a live view of a part of a window, on top of everything. Drag it, scroll to size it, click it to go to its window. labwc gives no picture of one window, so there it is a part of the screen.
+
 Right-click a notification to have it back in an hour, tonight (20:00) or tomorrow (9:00), also
 after a restart. *Lock and sleep* → *If this computer gets lost* puts a name and a contact on the
 lock screen (`power.lockOwner`) and says what protects the computer (`aequalyn-lost-check`).
+
+### Folders and glued apps on a dock
+
+Hold an app over another one for a moment and let go: they share a folder. Click the folder to see
+what is in it, beside the dock and in the dock's own look; the pencil (or a right click) names it and
+takes apps out, and + adds one. Right-click an app to glue it to the one beside it: one click on either
+opens both, and each takes half of the screen (on a tiling layout they stand side by side anyway).
+Kept in `docks.json` as `folders` and `pairs`, beside `apps`. `qs ipc call dock combine 1 <app> <onto>`
+and `dock glue 1 <left> <right>` do the same.
+
+### Calendars
+
+Clock → *Calendars* adds a calendar by its secret iCal link (Google, Outlook, Nextcloud, iCloud) or an
+`.ics` file. Its events show in the calendar under the clock, with *Join* for a Meet, Zoom, Teams, Webex
+or Jitsi call, and a reminder comes before each. Calendars are read every 15 minutes and never written
+to. The links are kept for your account only in `~/.local/state/aequalyn/calendar/`, never in the
+settings, which go into exports (`aequalyn-calendar add | list | events`).
 
 ### Notifications
 
