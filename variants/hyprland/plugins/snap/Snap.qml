@@ -11,6 +11,7 @@ import Quickshell.Hyprland
 import Quickshell.Wayland
 import "root:/settings"
 import "root:/plugins/atelier"
+import "root:/plugins/kit"
 import "root:/i18n"
 
 Scope {
@@ -305,6 +306,31 @@ Scope {
             // hyprctl's legacy `dispatch` command is not usable with a Lua
             // config; go through the Lua dispatcher directly.
             root.place(win, px, py, pw, ph)
+        }
+    }
+
+    // Two windows, each half of their screen (the dock's glued apps). Only where both float on
+    // the same workspace: a tiling layout has them side by side already.
+    property var pair: null
+    function halves(a, b) {
+        const find = t => { const h = Hyprland.toplevels.values.find(x => x.wayland === t); return h ? norm(h.address) : "" }
+        root.pair = { a: find(a), b: find(b), tries: 0 }
+        root.refresh()
+        pairSoon.restart()
+    }
+    Timer {
+        id: pairSoon
+        interval: 250
+        onTriggered: {
+            const p = root.pair, of = x => root.clients.find(c => norm(c.address) === x && c.mapped !== false)
+            if (!p || p.a === "" || p.b === "") { root.pair = null; return }
+            const ca = of(p.a), cb = of(p.b)
+            if (!ca || !cb) { if (++p.tries < 6) { root.refresh(); pairSoon.restart() } else root.pair = null; return }
+            root.pair = null
+            if (ca.floating !== true || cb.floating !== true || root.wsId(ca) !== root.wsId(cb)) return
+            const mon = root.clientMonitor(ca)
+            placeZones(root.presets[0], 0, [ca, cb], mon)
+            root.lastSnap = { preset: 0, chosen: 0, addresses: [String(ca.address), String(cb.address)], monitor: mon }
         }
     }
 
@@ -626,7 +652,8 @@ Scope {
         function onBarPositionChanged() { roomSoon.restart() }
         function onBarStyleWornChanged() { roomSoon.restart() }
     }
-    Component.onCompleted: { decoProc.running = true; root.refresh() }
+    Component.onCompleted: { KitHost.register("snap", root); decoProc.running = true; root.refresh() }
+    Component.onDestruction: KitHost.unregister("snap", root)
 
     IpcHandler {
         target: "snap"

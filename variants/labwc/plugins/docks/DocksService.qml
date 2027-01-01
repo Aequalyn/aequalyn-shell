@@ -13,6 +13,7 @@ import "root:/plugins/compositor"
 import Quickshell.Wayland
 import  "../../style/Style.js" as Style
 import "DockPlan.js" as DockPlan
+import "DockGroups.js" as Groups
 import  "../../style/Shapes.js" as Shapes
 import  "../../style/BarLooks.js" as BarLooks
 import  "../../style/Colors.js" as Colors
@@ -41,7 +42,7 @@ Scope {
   readonly property int maxPerMonitor: DockPlan.PER_MONITOR
   // a dock's settings. the body's shape, surface, edge and ornaments come from style/Style.js
   readonly property var defaults: Object.assign({
-    apps: [], edge: "bottom", align: "center", stretch: false,
+    apps: [], folders: ({}), pairs: [], edge: "bottom", align: "center", stretch: false,
     autohide: false, reserve: true, style: "theme", size: 44, iconScale: 100,
     opacity: 90, radius: 16, monitor: "", attention: "pulse",
     hideEffect: "slide", hideSpeed: 180, showDelay: 0, hideDelay: 450,
@@ -94,13 +95,9 @@ Scope {
     if (d.style === "mono") d.style = "monochrome";
     if (styles.indexOf(d.style) < 0) d.style = defaults.style;
     for (const c of ["customBg", "customFg", "accentColor"]) d[c] = validHex(d[c], defaults[c]);
-    if (!Array.isArray(d.apps)) d.apps = [];
-    // app ids only: plain strings, no control chars, no dupes; DesktopEntries.byId wants
-    // "kitty", not "kitty.desktop", so older docks get their ids fixed here
-    d.apps = d.apps.filter(a => typeof a === "string" && a.length > 0 && a.length <= 255
-                                && !/[\u0000-\u001f\u007f]/.test(a))
-      .map(a => a.replace(/\.desktop$/, ""))
-      .filter((a, i, all) => a.length > 0 && all.indexOf(a) === i).slice(0, 64);
+    // app ids ("kitty", not "kitty.desktop", as DesktopEntries.byId wants them) and folders, each
+    // once, and the apps glued together (DockGroups.js)
+    Object.assign(d, Groups.clean(d));
     for (const b of ["stretch", "autohide", "reserve", "edgeHint"]) d[b] = d[b] === true;
     d.followBar = d.followBar !== false;
     d.monitor = typeof d.monitor === "string" && d.monitor.length <= 64 ? d.monitor : "";
@@ -390,14 +387,52 @@ Scope {
 
   function addApp(i, id) {
     id = String(id || "").replace(/\.desktop$/, "");
-    if (!id || docks[i].apps.indexOf(id) >= 0) return;
+    if (!id || Groups.all(docks[i]).indexOf(id) >= 0) return;
     const n = docks.slice();
     n[i] = Object.assign({}, n[i], { apps: n[i].apps.concat([id]) });
     if (!layoutOk(n)) { warn("This dock is full. Use a smaller icon size or fewer docks on this edge."); return; }
     commit(n);
   }
 
-  function removeApp(i, id) { patch(i, "apps", docks[i].apps.filter(a => a !== id)); }
+  // an app, or a folder with what is in it
+  function removeApp(i, id) { regroup(i, d => Groups.without(d, id)); }
+
+  // two windows side by side: labwc's own Super + Left and Super + Right, on each in turn
+  property var halving: []
+  function halves(a, b) { halving = [[a, "Left"], [b, "Right"]]; halve.restart(); }
+  Timer {
+    id: halve
+    interval: 180; repeat: true
+    onTriggered: {
+      const h = root.halving[0];
+      if (!h) { stop(); return; }
+      if (!h[0].activated) { h[0].activate(); return; }   // pressed once it has the focus
+      root.halving = root.halving.slice(1);
+      Quickshell.execDetached(["wtype", "-M", "logo", "-k", h[1]]);
+    }
+  }
+
+  // ---- folders and glued apps (DockGroups.js): each takes dock i to what `rule` makes of it
+  function regroup(i, rule) {
+    if (!docks[i]) return false;
+    const n = docks.slice();
+    n[i] = Object.assign({}, n[i], rule(n[i]));
+    if (n[i].apps.length > docks[i].apps.length && !layoutOk(n)) {
+      warn("This dock is full. Use a smaller icon size or fewer docks on this edge.");
+      return false;
+    }
+    commit(n);
+    return true;
+  }
+  function combine(i, moved, onto) { return regroup(i, d => Groups.combine(d, moved, onto)); }
+  function putInFolder(i, folder, id) { return regroup(i, d => Groups.put(d, folder, id)); }
+  function takeOut(i, folder, id) { return regroup(i, d => Groups.takeOut(d, folder, id)); }
+  function emptyFolder(i, folder) { return regroup(i, d => Groups.empty(d, folder)); }
+  function renameFolder(i, folder, name) { return regroup(i, d => Groups.rename(d, folder, name)); }
+  function glue(i, a, b) { return regroup(i, d => Groups.glue(d, a, b)); }
+  function unglue(i, a) { return regroup(i, d => Groups.unglue(d, a)); }
+  function folderToPair(i, folder) { return regroup(i, d => Groups.folderToPair(d, folder)); }
+  function pairToFolder(i, a) { return regroup(i, d => Groups.pairToFolder(d, a)); }
 
   // Uninstalled apps leave the docks by themselves. Apps are only ever pinned from the
   // desktop entries, so one whose entry is gone was uninstalled. It has to stay gone a
@@ -409,7 +444,7 @@ Scope {
     const list = AppEntries.apps;
     if (!list || list.length < 5 || docks.length === 0) return;
     const now = Date.now(), since = {}, gone = [];
-    for (const d of docks) for (const id of d.apps) {
+    for (const d of docks) for (const id of Groups.all(d)) {
       if (AppEntries.byId(id)) continue;
       since[id] = missingSince[id] || now;
       if (now - since[id] >= goneAfter && gone.indexOf(id) < 0) gone.push(id);
@@ -419,10 +454,10 @@ Scope {
     // more than half of them at once looks like the entries not being read right,
     // not like uninstalling: leave the docks alone
     const pinned = [];
-    for (const d of docks) for (const id of d.apps) if (pinned.indexOf(id) < 0) pinned.push(id);
+    for (const d of docks) for (const id of Groups.all(d)) if (pinned.indexOf(id) < 0) pinned.push(id);
     if (gone.length > 1 && gone.length * 2 > pinned.length) return;
-    commit(docks.map(d => d.apps.some(a => gone.indexOf(a) >= 0)
-      ? Object.assign({}, d, { apps: d.apps.filter(a => gone.indexOf(a) < 0) }) : d));
+    commit(docks.map(d => Groups.all(d).some(a => gone.indexOf(a) >= 0)
+      ? Object.assign({}, d, gone.reduce((n, a) => Groups.without(n, a), d)) : d));
     warn(gone.length === 1 ? gone[0].replace(/\.desktop$/, "") + " is no longer installed, so it left the dock."
                            : gone.length + " apps are no longer installed, so they left the docks.");
   }
@@ -434,9 +469,7 @@ Scope {
   }
 
   function moveApp(i, from, to) {
-    const a = docks[i].apps.slice();
-    a.splice(to, 0, a.splice(from, 1)[0]);
-    patch(i, "apps", a);
+    regroup(i, d => Groups.move(d, from, to));
   }
 
   // new dock goes on the monitor of the dock whose settings are open
@@ -462,7 +495,7 @@ Scope {
     const d = docks[i];
     if (!d) return;
     const n = docks.slice();
-    n[i] = cleanDock({ apps: d.apps, edge: d.edge, align: d.align, monitor: d.monitor, also: d.also, reserve: d.reserve });
+    n[i] = cleanDock({ apps: d.apps, folders: d.folders, pairs: d.pairs, edge: d.edge, align: d.align, monitor: d.monitor, also: d.also, reserve: d.reserve });
     if (!layoutOk(n)) { warn("The default icon size does not fit here. Remove some icons first."); return; }
     commit(n);
   }
@@ -616,6 +649,10 @@ Scope {
     function show(): void { AequalynSettings.togglePlugin("docks", true); }
     function hide(): void { AequalynSettings.togglePlugin("docks", false); }
     function add(): void { root.addDock(0); }
+    // folders and glued apps, on dock n: what is on it, an app onto another, two apps as one
+    function apps(n: int): string { const d = root.docks[n - 1]; return d ? JSON.stringify({ apps: d.apps, folders: d.folders, pairs: d.pairs }) : ""; }
+    function combine(n: int, app: string, onto: string): string { return root.combine(n - 1, app, onto) ? "ok" : root.notice; }
+    function glue(n: int, first: string, second: string): string { return root.glue(n - 1, first, second) ? "ok" : root.notice; }
     // dock n (0: every dock) also on a monitor ("all": every monitor), or no longer
     function showOn(n: int, monitor: string): string {
       return root.showOn(n - 1, monitor === "all" ? "*" : monitor) ? "ok" : root.notice;

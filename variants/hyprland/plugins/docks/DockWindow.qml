@@ -9,6 +9,7 @@ import "root:/settings"
 import  "../../style/Paint.js" as Paint
 import "../../style/live"
 import "DockFit.js" as DockFit
+import "DockGroups.js" as Groups
 import "root:/settings/AppList.js" as AppList
 import "root:/i18n"
 
@@ -30,7 +31,7 @@ PanelWindow {
   readonly property var shownApps: {
     const pinned = Array.isArray(cfg.apps) ? cfg.apps.slice() : [];
     const norm = x => String(x).toLowerCase().replace(/\.desktop$/, "");
-    const pinnedSet = new Set(pinned.map(norm));
+    const pinnedSet = new Set(Groups.all(cfg).map(norm));
     const out = pinned.slice();
     if (!win.primary || AequalynSettings.dockUnpinned !== "primary") return out;
     AppEntries.rev;
@@ -130,6 +131,19 @@ PanelWindow {
 
   property int dragFrom: -1
   property int dragTo: -1
+  // the slot an app is held over, and then, a moment later, the one it will be dropped onto
+  property real dragOff: 0
+  property int dropNear: -1
+  property int dropOn: -1
+  Timer { id: dropHold; interval: 320; onTriggered: win.dropOn = win.dropNear }
+  function nearSlot(i) {
+    if (i === dropNear) return;
+    dropNear = i; dropOn = -1;
+    if (i >= 0) dropHold.restart(); else dropHold.stop();
+  }
+  // the folder that is open beside the dock, and the one an app is being added to
+  property string openFolder: ""
+  property string addInto: ""
   property var hoverSlot: null
   property var previewSlot: null
   property var menuSlot: null
@@ -140,7 +154,7 @@ PanelWindow {
   property bool lingering: false
   // pointer on the dock or its strip (after the show delay)
   property bool hoverOpen: false
-  readonly property bool popOpen: menuSlot !== null || addOpen || setOpen || previewPop.visible
+  readonly property bool popOpen: menuSlot !== null || openFolder !== "" || addOpen || setOpen || previewPop.visible
   readonly property bool open: !cfg.autohide || hoverOpen || popOpen || lingering
 
   // auto-hide. hideT: 0 shown, 1 hidden. animated by hand (not a Behavior)
@@ -209,7 +223,7 @@ PanelWindow {
   // so this name must stay outside both (an underscore, not a dash).
   WlrLayershell.namespace: "aequalyn_dock"
   WlrLayershell.layer: WlrLayer.Top
-  WlrLayershell.keyboardFocus: (addOpen || setOpen) ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
+  WlrLayershell.keyboardFocus: (addOpen || setOpen || openFolder !== "") ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
 
   function windowsOf(e) {
     if (!e) return [];
@@ -246,10 +260,58 @@ PanelWindow {
   readonly property bool anyUrgent: {
     if (cfg.attention === "off") return false;
     for (let k = 0; k < shownApps.length; k++) {
-      const ws = windowsOf((AppEntries.rev, AppEntries.byId(shownApps[k])));
+      const ws = windowsAt(shownApps[k]);
       for (let j = 0; j < ws.length; j++) if (isUrgent(ws[j])) return true;
     }
     return false;
+  }
+
+  // the windows of what stands in a slot: an app's, or every app's in a folder
+  function windowsAt(x) {
+    AppEntries.rev;
+    if (!Groups.isFolder(x)) return windowsOf(AppEntries.byId(x));
+    const f = (cfg.folders || {})[Groups.idOf(x)];
+    return f ? f.apps.reduce((l, a) => l.concat(windowsOf(AppEntries.byId(a))), []) : [];
+  }
+  // two apps glued together: what isn't open opens, the left one first, and both come forward,
+  // the one you clicked last. Where windows float, each then takes its half of the screen.
+  function openPair(clicked) {
+    const other = Groups.partner(cfg, clicked), i = cfg.apps.indexOf(clicked), j = cfg.apps.indexOf(other);
+    const order = (i < j ? [clicked, other] : [other, clicked]).map(a => AppEntries.byId(a)).filter(Boolean);
+    const closed = order.filter(e => windowsOf(e).length === 0);
+    if (closed.length === 0) {
+      const a = windowsOf(AppEntries.byId(other)), b = windowsOf(AppEntries.byId(clicked));
+      if (b.some(t => t.activated)) { activate(AppEntries.byId(clicked), b); return; }
+      a[0].activate(); pairSecond.w = b[0]; pairSecond.restart();
+      return;
+    }
+    order.filter(e => closed.indexOf(e) < 0).forEach(e => windowsOf(e)[0].activate());
+    launchEntry(closed[0]);
+    if (closed.length > 1) { pairNext.e = closed[1]; pairNext.since = Date.now(); pairNext.first = closed[0]; pairNext.restart(); }
+    pairPlace.order = order; pairPlace.since = Date.now(); pairPlace.restart();
+  }
+  Timer { id: pairSecond; property var w: null; interval: 120; onTriggered: if (w) w.activate() }
+  // the second once the first has its window, so they stand in their order; or after 2 seconds
+  Timer {
+    id: pairNext
+    property var e: null
+    property var first: null
+    property double since: 0
+    interval: 150; repeat: true
+    onTriggered: if (win.windowsOf(first).length > 0 || Date.now() - since > 2000) { stop(); win.launchEntry(e); }
+  }
+  Timer {
+    id: pairPlace
+    property var order: []
+    property double since: 0
+    interval: 300; repeat: true
+    onTriggered: {
+      if (Date.now() - since > 15000) { stop(); return; }
+      const ws = order.map(e => win.windowsOf(e)[0]);
+      if (ws.length !== 2 || !ws[0] || !ws[1]) return;
+      stop();
+      svc.halves(ws[0], ws[1]);
+    }
   }
 
   function activate(e, ws) {
@@ -262,7 +324,7 @@ PanelWindow {
     ws[(i + 1) % ws.length].activate();
   }
 
-  function closePopups() { menuSlot = null; addOpen = false; previewSlot = null; }
+  function closePopups() { openFolder = ""; menuSlot = null; addOpen = false; previewSlot = null; }
 
   Timer { id: linger; interval: win.cfg.hideDelay; onTriggered: win.lingering = false }
   Timer { id: showDelay; interval: win.cfg.showDelay; onTriggered: win.hoverOpen = true }
@@ -270,7 +332,7 @@ PanelWindow {
     id: hoverDelay
     interval: 250
     onTriggered: {
-      if (win.hoverSlot && win.hoverSlot.wins.length > 0 && win.menuSlot === null && !win.addOpen && !win.setOpen)
+      if (win.hoverSlot && win.hoverSlot.wins.length > 0 && win.openFolder === "" && !win.hoverSlot.folder && win.menuSlot === null && !win.addOpen && !win.setOpen)
         win.previewSlot = win.hoverSlot;
     }
   }
@@ -433,6 +495,16 @@ PanelWindow {
       onPressed: { win.previewSlot = null; win.openSettings(); }
     }
 
+    // where the open folder's slot is: kept apart from the slots, which are made again whenever
+    // the dock changes, and would take the folder's window with them
+    Item {
+      id: folderAt
+      property int index: 0
+      x: grid.x + (win.hz ? index * win.step : 0)
+      y: grid.y + (win.hz ? 0 : index * win.step)
+      width: win.cell; height: win.cell
+    }
+
     Grid {
       id: grid
       columns: win.hz ? 1000 : 1
@@ -452,17 +524,23 @@ PanelWindow {
           required property int index
           // reading rev re-runs this when the apps change, so it never goes stale
           readonly property var entry: { AppEntries.rev; return AppEntries.byId(modelData); }
-          readonly property var wins: win.windowsOf(entry)
+          // a folder's { name, apps }, null for an app; and whether it is glued to the slot before or after
+          readonly property var folder: Groups.isFolder(modelData) ? (win.cfg.folders || {})[Groups.idOf(modelData)] || null : null
+          readonly property string twin: folder ? "" : Groups.partner(win.cfg, modelData)
+          readonly property bool twinNext: twin !== "" && win.shownApps[index + 1] === twin
+          readonly property var wins: win.windowsAt(modelData)
           readonly property color tone: win.toneFor(entry)
           readonly property bool attention: win.cfg.attention !== "off" && wins.some(t => win.isUrgent(t))
           property bool dragging: false
           property real off: 0
+          onOffChanged: if (dragging) win.dragOff = off
           readonly property real shift: {
             if (dragging) return off;
             if (win.dragFrom < 0) return 0;
-            if (win.dragFrom < index && index <= win.dragTo) return -win.step;
-            if (win.dragTo <= index && index < win.dragFrom) return win.step;
-            return 0;
+            // the other half of a glued pair comes along
+            if (twin !== "" && win.shownApps[win.dragFrom] === twin) return win.dragOff;
+            if (win.dropOn >= 0 || index >= win.cfg.apps.length) return 0;
+            return Groups.aside(win.cfg, index, win.dragFrom, win.dragTo) * win.step;
           }
 
           // wave: icons pop one after another
@@ -501,6 +579,34 @@ PanelWindow {
             Behavior on y { enabled: !slot.dragging; NumberAnimation { duration: 120 } }
           }
 
+          // glued: one tile under both, and the two halves of a clasp where they meet
+          Rectangle {
+            visible: slot.twinNext
+            z: -1
+            width: win.hz ? win.cell * 2 + win.gap : win.cell
+            height: win.hz ? win.cell : win.cell * 2 + win.gap
+            radius: 12
+            color: Qt.alpha(win.pal.fg, 0.08)
+            border.width: 1
+            border.color: Qt.alpha(win.pal.ac, 0.55)
+            Rectangle {
+              anchors.centerIn: parent
+              width: win.hz ? Math.max(8, win.gap + 4) : Math.round(win.cell * 0.28)
+              height: win.hz ? Math.round(win.cell * 0.28) : Math.max(8, win.gap + 4)
+              radius: 4
+              color: win.pal.ac
+            }
+          }
+          // an app held over this one: let go and they share a folder
+          Rectangle {
+            anchors.fill: parent
+            visible: win.dropOn === slot.index
+            radius: 14
+            color: Qt.alpha(win.pal.ac, 0.22)
+            border.width: 2
+            border.color: win.pal.ac
+          }
+
           Rectangle {
             anchors.fill: parent
             radius: 12
@@ -515,6 +621,31 @@ PanelWindow {
             size: win.iconPx
             entry: slot.entry
             wins: slot.wins
+            visible: !slot.folder
+          }
+          // a folder: a tile with the first four it holds
+          Rectangle {
+            id: tile
+            anchors.centerIn: parent
+            visible: slot.folder !== null
+            width: win.iconPx; height: win.iconPx
+            radius: width * 0.28
+            color: Qt.alpha(win.pal.fg, 0.13)
+            border.width: 1
+            border.color: Qt.alpha(win.openFolder !== "" && Groups.token(win.openFolder) === slot.modelData ? win.pal.ac : win.pal.fg, win.openFolder !== "" ? 0.7 : 0.18)
+            Grid {
+              anchors.centerIn: parent
+              columns: 2
+              spacing: Math.max(1, Math.round(tile.width * 0.07))
+              Repeater {
+                model: slot.folder ? slot.folder.apps.slice(0, 4) : []
+                AppIcon {
+                  required property string modelData
+                  size: Math.max(4, Math.round(tile.width * 0.36))
+                  entry: { AppEntries.rev; return AppEntries.byId(modelData); }
+                }
+              }
+            }
           }
 
           // letter tile when there's no icon at all
@@ -522,7 +653,7 @@ PanelWindow {
             anchors.centerIn: parent
             width: win.iconPx; height: win.iconPx
             radius: width * 0.25
-            visible: appIcon.missing
+            visible: appIcon.missing && !slot.folder
             color: Qt.alpha(win.pal.fg, 0.15)
             Text {
               anchors.centerIn: parent
@@ -574,7 +705,7 @@ PanelWindow {
 
             function reset() {
               slot.dragging = false; slot.off = 0; moved = false;
-              win.dragFrom = -1; win.dragTo = -1;
+              win.dragFrom = -1; win.dragTo = -1; win.nearSlot(-1);
             }
 
             onEntered: { hoverLeave.stop(); win.hoverSlot = slot; hoverDelay.restart(); }
@@ -587,7 +718,7 @@ PanelWindow {
             // press lets the release of that same click dismiss them at once
             onClicked: m => {
               if (m.button === Qt.RightButton) {
-                win.previewSlot = null; win.addOpen = false;
+                win.previewSlot = null; win.addOpen = false; win.openFolder = "";
                 win.menuSlot = slot;
               }
             }
@@ -603,15 +734,29 @@ PanelWindow {
               slot.dragging = true;
               slot.off = d;
               win.dragFrom = slot.index;
-              win.dragTo = Math.max(0, Math.min(win.shownApps.length - 1, slot.index + Math.round(d / win.step)));
+              win.dragTo = Math.max(0, Math.min(win.cfg.apps.length - 1, slot.index + Math.round(d / win.step)));
+              // held right over another one (not a glued one, nor while it is glued itself)
+              const over = d / win.step, at = slot.index + Math.round(over);
+              win.nearSlot(Math.abs(over - Math.round(over)) < 0.3 && at !== slot.index && at >= 0 && at < win.cfg.apps.length
+                           && slot.twin === "" && Groups.partner(win.cfg, win.cfg.apps[at]) === "" ? at : -1);
             }
 
             onReleased: m => {
               if (m.button !== Qt.LeftButton) return;
               if (moved) {
-                const to = win.dragTo, from = slot.index;
+                const to = win.dragTo, from = slot.index, onto = win.dropOn >= 0 ? win.cfg.apps[win.dropOn] : "", me = slot.modelData;
                 reset();
-                if (to !== from) win.svc.moveApp(win.idx, from, to);
+                if (onto !== "") win.svc.combine(win.idx, me, onto);
+                else if (to !== from) win.svc.moveApp(win.idx, from, to);
+              } else if (slot.folder) {
+                const id = Groups.idOf(slot.modelData);
+                win.previewSlot = null; win.addOpen = false;
+                folderAt.index = slot.index;
+                // the click that closed it is not one that opens it again
+                if (folderPop.closed === id && Date.now() - folderPop.closedAt < 250) return;
+                win.openFolder = id;
+              } else if (slot.twin !== "") {
+                win.openPair(slot.modelData);
               } else {
                 win.activate(slot.entry, slot.wins);
               }
@@ -677,6 +822,20 @@ PanelWindow {
       }
     }
   }
+  }
+
+  DockFolder {
+    id: folderPop
+    win: win
+    folder: win.openFolder
+    property string closed: ""
+    property double closedAt: 0
+    property string was: ""
+    onFolderChanged: { if (folder === "") { closed = was; closedAt = Date.now(); } was = folder; }
+    anchor.item: folderAt
+    anchor.edges: win.popEdge
+    anchor.gravity: win.popEdge
+    anchor.adjustment: PopupAdjustment.Slide
   }
 
   PopupWindow {
@@ -771,6 +930,26 @@ PanelWindow {
     readonly property var items: {
       const s = win.menuSlot;
       const out = [];
+      if (s && s.folder) {
+        const id = Groups.idOf(s.modelData), at = s.index;
+        out.push({ t: "Open the folder", f: () => { folderAt.index = at; win.openFolder = id; } });
+        out.push({ t: "Rename", f: () => { folderAt.index = at; win.openFolder = id; Qt.callLater(folderPop.edit); } });
+        out.push({ t: "Add an app", f: () => { win.addInto = id; win.addOpen = true; } });
+        if (s.folder.apps.length === 2) out.push({ t: "Glue them: one click opens both", f: () => win.svc.folderToPair(win.idx, id) });
+        out.push({ t: "Take everything out", f: () => win.svc.emptyFolder(win.idx, id) });
+      } else if (s && s.twin !== "") {
+        const me = s.modelData;
+        out.push({ t: "Open both", f: () => win.openPair(me) });
+        out.push({ t: "Open only this one", f: () => win.activate(s.entry, s.wins) });
+        out.push({ t: "Unglue", f: () => win.svc.unglue(win.idx, me) });
+        out.push({ t: "Make a folder of them", f: () => win.svc.pairToFolder(win.idx, me) });
+      } else if (s && win.cfg.apps.indexOf(s.modelData) >= 0) {
+        // the apps beside it, each to glue it to
+        for (const k of [s.index - 1, s.index + 1]) {
+          const o = win.cfg.apps[k], e = o && !Groups.isFolder(o) && Groups.partner(win.cfg, o) === "" ? AppEntries.byId(o) : null, me = s.modelData;
+          if (e) out.push({ t: Tr.t("Glue to %1: one click opens both", [e.name]), f: () => k < s.index ? win.svc.glue(win.idx, o, me) : win.svc.glue(win.idx, me, o) });
+        }
+      }
       if (s && s.entry) {
         out.push({ t: "New window", f: () => win.launchEntry(s.entry) });
         (s.entry.actions || []).forEach(a => { out.push({ t: a.name, f: () => win.launchEntry(a) }); });
@@ -837,7 +1016,7 @@ PanelWindow {
     id: addPop
     grabFocus: true
     readonly property var choices: win.addOpen
-      ? AppList.find(AppEntries.apps, search.text).filter(e => win.shownApps.indexOf(e.id) < 0) : []
+      ? AppList.find(AppEntries.apps, search.text).filter(e => win.shownApps.indexOf(e.id) < 0 && Groups.all(win.cfg).indexOf(e.id) < 0) : []
     visible: win.addOpen
     anchor.item: addBtn
     anchor.edges: win.popEdge
@@ -848,7 +1027,7 @@ PanelWindow {
     color: "transparent"
     onVisibleChanged: {
       if (visible) { search.clear(); search.forceActiveFocus(); }
-      else win.addOpen = false;
+      else { win.addOpen = false; win.addInto = ""; }
     }
 
     Rectangle {
@@ -919,9 +1098,10 @@ PanelWindow {
             // closing empties choices and destroys this delegate at once, so capture
             // what the add needs before closing, not after
             onClicked: {
-              const appId = choice.modelData.id, svc = win.svc, idx = win.idx;
+              const appId = choice.modelData.id, svc = win.svc, idx = win.idx, into = win.addInto;
               win.addOpen = false;
-              svc.addApp(idx, appId);
+              if (into !== "") svc.putInFolder(idx, into, appId);
+              else svc.addApp(idx, appId);
             }
           }
         }
