@@ -27,7 +27,8 @@ PopupWindow {
 
   grabFocus: true
   visible: folder !== "" && held !== null
-  onVisibleChanged: if (!visible) { if (editing) done(); win.openFolder = ""; }
+  // a moment later: what closed it may be the folder itself going away
+  onVisibleChanged: if (!visible) Qt.callLater(() => { if (pop.visible) return; if (pop.editing) pop.done(); pop.win.openFolder = ""; })
 
   // the dock's own look; its ends are made for a thin bar, so on something this tall they are
   // rounded, and words need something behind them

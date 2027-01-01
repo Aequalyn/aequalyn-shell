@@ -313,8 +313,7 @@ Scope {
     // the same workspace: a tiling layout has them side by side already.
     property var pair: null
     function halves(a, b) {
-        const find = t => { const h = Hyprland.toplevels.values.find(x => x.wayland === t); return h ? norm(h.address) : "" }
-        root.pair = { a: find(a), b: find(b), tries: 0 }
+        root.pair = { a: a, b: b, tries: 0 }
         root.refresh()
         pairSoon.restart()
     }
@@ -322,10 +321,15 @@ Scope {
         id: pairSoon
         interval: 250
         onTriggered: {
-            const p = root.pair, of = x => root.clients.find(c => norm(c.address) === x && c.mapped !== false)
-            if (!p || p.a === "" || p.b === "") { root.pair = null; return }
+            const p = root.pair
+            if (!p) return
+            // a window that has only just opened has no address yet: looked up again each time
+            const of = t => {
+                const h = Hyprland.toplevels.values.find(x => x.wayland === t), at = h ? norm(h.address) : ""
+                return at !== "" ? root.clients.find(c => norm(c.address) === at && c.mapped !== false) : undefined
+            }
             const ca = of(p.a), cb = of(p.b)
-            if (!ca || !cb) { if (++p.tries < 6) { root.refresh(); pairSoon.restart() } else root.pair = null; return }
+            if (!ca || !cb) { if (++p.tries < 16) { root.refresh(); pairSoon.restart() } else root.pair = null; return }
             root.pair = null
             if (ca.floating !== true || cb.floating !== true || root.wsId(ca) !== root.wsId(cb)) return
             const mon = root.clientMonitor(ca)
