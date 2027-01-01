@@ -267,6 +267,23 @@ Item {
     border.color: root.border; border.width: 1
   }
 
+  // ---- whose it is, for who finds it (Control Center -> Lock and sleep) ------------
+  Text {
+    readonly property var owner: AequalynSettings.lockOwner
+    visible: owner.on === true && text !== ""
+    z: 20
+    anchors.horizontalCenter: parent.horizontalCenter
+    anchors.bottom: parent.bottom
+    anchors.bottomMargin: 22
+    width: Math.min(implicitWidth, parent.width - 48)
+    elide: Text.ElideRight
+    textFormat: Text.PlainText
+    text: [owner.name, owner.contact].filter(x => x).length ? Tr.t("If you found this computer: %1", [[owner.name, owner.contact].filter(x => x).join("  ·  ")]) : ""
+    color: root.fg
+    style: Text.Raised; styleColor: "#90000000"
+    font.family: AequalynSettings.uiFont; font.pixelSize: 15
+  }
+
   // ---- clock ---------------------------------------------------------------
   Text {
     id: clockText

@@ -745,6 +745,13 @@ QtObject {
     property string lockWallpaperSource: "wallpaper" // wallpaper | theme | solid
     property string lockFieldPosition: "center" // center | bottom | left
     property bool lockShowUser: true
+    // who to call when this computer is found, on the lock screen (Lock and sleep)
+    property var lockOwner: ({ on: false, name: "", contact: "" })
+    function cleanOwner(o) {
+        const d = o && typeof o === "object" ? o : {}, line = s => String(s || "").replace(/[\u0000-\u001f]/g, " ").slice(0, 120)
+        return { on: d.on === true, name: line(d.name), contact: line(d.contact) }
+    }
+    function setLockOwner(patch) { root.lockOwner = root.cleanOwner(Object.assign({}, root.lockOwner, patch)); root.save() }
     property bool lockShowClock: true
     property bool lockShowDate: true
     property bool lockShowMedia: true
@@ -954,6 +961,7 @@ QtObject {
                 lockWallpaperSource: root.lockWallpaperSource,
                 lockFieldPosition: root.lockFieldPosition,
                 lockShowUser: root.lockShowUser,
+                lockOwner: root.lockOwner,
                 lockShowClock: root.lockShowClock,
                 lockShowDate: root.lockShowDate,
                 lockShowMedia: root.lockShowMedia,
@@ -1316,6 +1324,7 @@ QtObject {
         root.lockStyle = root.knownLockStyle(p.lockStyle) ? String(p.lockStyle) : "classic"
         root.lockWallpaperSource = ["wallpaper","theme","solid"].indexOf(p.lockWallpaperSource) >= 0 ? p.lockWallpaperSource : root.lockWallpaperSource
         root.lockFieldPosition = ["center","bottom","left"].indexOf(p.lockFieldPosition) >= 0 ? p.lockFieldPosition : root.lockFieldPosition
+        root.lockOwner = root.cleanOwner(p.lockOwner)
         root.lockShowUser = pick(p.lockShowUser, root.lockShowUser)
         root.lockShowClock = pick(p.lockShowClock, root.lockShowClock)
         root.lockShowDate = pick(p.lockShowDate, root.lockShowDate)

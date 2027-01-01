@@ -149,6 +149,46 @@ CcPage {
             from: 1; to: 60; step: 1; unit: " min"
         }
     }
+    // ---- lost or stolen: who to call, and what protects what is on it
+    CcSection {
+        title: "If this computer gets lost"
+        hint: "Shown at the bottom of the lock screen, to whoever finds it. Write only what a stranger may read."
+        readonly property var owner: AequalynSettings.lockOwner
+        id: lost
+        CcToggle { title: "Show who it belongs to"; checked: lost.owner.on === true; onToggled: v => AequalynSettings.setLockOwner({ on: v }) }
+        CcField { visible: lost.owner.on === true; Layout.fillWidth: true; placeholder: "Your name"; text: lost.owner.name; onTextChanged: if (text !== lost.owner.name) AequalynSettings.setLockOwner({ name: text }) }
+        CcField { visible: lost.owner.on === true; Layout.fillWidth: true; placeholder: "A phone number or an address, not this computer's own"; text: lost.owner.contact; onTextChanged: if (text !== lost.owner.contact) AequalynSettings.setLockOwner({ contact: text }) }
+        Repeater {
+            model: page.checks
+            CcRow {
+                required property var modelData
+                icon: modelData.good ? "\u{F012C}" : "\u{F0026}"
+                title: modelData.title
+                sub: modelData.sub
+                action: modelData.page ? "Open" : ""
+                onActivated: if (modelData.page) Cc.ipc(["aequalyn", "page", modelData.page], false)
+            }
+        }
+    }
+    property var safety: null
+    readonly property var checks: {
+        const s = page.safety, out = []
+        if (!s) return out
+        if (s.encrypted !== null) out.push(s.encrypted ? { good: true, title: "The disk is encrypted", sub: "Without your password nobody can read your files, even with the disk taken out." }
+            : { good: false, title: "The disk is not encrypted", sub: "Whoever takes the disk out can read your files. Encryption is chosen when Aequalyn is installed." })
+        out.push(AequalynSettings.lockEnabled ? { good: true, title: "It locks by itself", sub: "After a while without you, it asks for your password." }
+            : { good: false, title: "It never locks by itself", sub: "Turn on Lock the screen when I'm away, above." })
+        if (s.autologin) out.push({ good: false, title: "It starts without asking for the password", sub: "Logging in by itself is on. Whoever turns it on is in.", page: "lockscreens" })
+        out.push(s.backup > 0 ? { good: true, title: "Your setup was saved", sub: Tr.date(new Date(s.backup * 1000), "d MMMM yyyy") }
+            : { good: false, title: "Your setup was never saved", sub: "Save it to a file and keep that somewhere else. Your own files need a copy too.", page: "backup" })
+        return out
+    }
+    Process {
+        running: true
+        command: ["aequalyn-lost-check"]
+        stdout: StdioCollector { onStreamFinished: { try { page.safety = JSON.parse(text) } catch (e) {} } }
+    }
+
     // how it looks while locked: one of the designs (bin/aequalyn-lockscreen), in your
     // theme's colours over your wallpaper
     readonly property var lockStyles: LockDesigns.list
