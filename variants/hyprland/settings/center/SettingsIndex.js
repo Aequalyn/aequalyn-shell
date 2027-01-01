@@ -310,6 +310,7 @@ var entries = [
     {"page": "sleep", "title": "After", "kind": "slider", "group": "Sleep", "setting": "suspendMinutes", "from": 1.0, "to": 240.0, "step": 1.0, "unit": " min"},
     {"page": "updates", "title": "Update anyway", "kind": "button"},
     {"page": "updates", "title": "The update", "kind": "group"},
+    {"page": "updates", "title": "If an update goes wrong", "kind": "group", "sub": "Before every update, the version that works is kept. An update that stops half way, or that the desktop doesn't come up on, goes back to it by itself."},
     {"page": "updates", "title": "Packages", "kind": "group", "sub": "The system and its apps, from Arch and the AUR, Flatpak, Snap and AppImages. One you turn off is not checked and not updated."},
     {"page": "updates", "title": "Notifications", "kind": "group", "sub": "Looks for updates in the background and tells you when there are some. Nothing is installed by itself."},
     {"page": "updates", "title": "Notify about updates", "kind": "toggle", "group": "Notifications", "setting": "updateNotify"},

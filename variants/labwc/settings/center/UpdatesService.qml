@@ -36,7 +36,7 @@ Item {
         : state === "running" ? "Updating…"
         : "Not checked yet"
 
-    function refresh() { if (!commitProc.running) commitProc.running = true; }
+    function refresh() { if (!commitProc.running) commitProc.running = true; if (!safeProc.running) safeProc.running = true; }
     function check() {
         state = "checking";
         refresh();
@@ -51,11 +51,25 @@ Item {
         state = "running";
         LiveRuns.run(Tr.t("Aequalyn update"), svc.command);
     }
-    readonly property var run: LiveRuns.tasks.find(t => t.command === svc.command) || null
+    readonly property var run: LiveRuns.tasks.find(t => t.command === svc.command || t.command === svc.backCommand) || null
+
+    // ---- the version that is kept (aequalyn-safe) -------------------------------------
+    // { kept, at, now, phase, why, from, returned, can }: what an update that doesn't work goes
+    // back to by itself, and what you can go back to
+    property var safe: ({})
+    readonly property string backCommand: "aequalyn-update --back"
+    function goBack() {
+        state = "running"
+        LiveRuns.run(Tr.t("Going back"), svc.backCommand)
+    }
+    property Process safeProc: Process {
+        command: ["aequalyn-safe", "status"]
+        stdout: StdioCollector { onStreamFinished: { try { svc.safe = JSON.parse(text) } catch (e) { svc.safe = ({}) } } }
+    }
     readonly property Connections runEnds: Connections {
         target: LiveRuns
         function onFinished(command, code) {
-            if (command === svc.command) svc.check()
+            if (command === svc.command || command === svc.backCommand) svc.check()
             // one that failed or was stopped may have updated some of it
             if (svc.sourceOf(command) !== "") svc.checkPackages()
         }

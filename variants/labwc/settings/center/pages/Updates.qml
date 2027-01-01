@@ -67,6 +67,30 @@ CcPage {
         hint: LiveRuns.stateText(page.run)
         Terminal { run: page.run }
     }
+    // ---- the version that works is always kept
+    CcSection {
+        id: safety
+        readonly property var s: page.u ? page.u.safe : ({})
+        visible: s.kept !== undefined && s.kept !== ""
+        title: "If an update goes wrong"
+        hint: "Before every update, the version that works is kept. An update that stops half way, or that the desktop doesn't come up on, goes back to it by itself."
+        property bool sure: false
+        CcNote {
+            visible: safety.s.phase === "back" && safety.s.why !== "" && safety.s.why !== "you went back"
+            color: Cc.theme.textPrimary
+            text: Tr.t("The last update didn't work on this computer, so it was taken back on %1.", [Tr.date(safety.s.returned * 1000, "d MMMM, HH:mm")])
+        }
+        CcRow {
+            icon: "\u{F0565}"
+            title: Tr.t("Aequalyn %1 is kept", [safety.s.kept || ""])
+            sub: safety.sure ? "Your settings and files stay as they are. The next update brings the newer one again."
+                : Tr.t("From %1", [Tr.date((safety.s.at || 0) * 1000, "d MMMM, HH:mm")])
+            action: !safety.s.can || page.run && page.run.phase !== "done" ? "" : safety.sure ? "Yes, go back" : "Go back to it"
+            action2: safety.sure ? "Cancel" : ""
+            onActivated: { if (safety.sure) page.u.goBack(); safety.sure = !safety.sure }
+            onActivated2: safety.sure = false
+        }
+    }
     component Terminal: Rectangle {
         id: terminal
         property var run: null
