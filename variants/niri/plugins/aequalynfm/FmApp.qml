@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import "root:/plugins/aequalynfm/compat"
+import "root:/plugins/kit"
 import "root:/i18n"
 
 // aequalyn-fm's process-wide side: the file daemon, its own settings file, the open
@@ -826,6 +827,16 @@ Scope {
             return ;
 
         app.undoList = app.undoList.concat([entry]).slice(-30);
+        // the desktop's own undo knows it too (Super + Alt + Z), for as long as it is here
+        const desk = KitHost.get("undo");
+        if (desk) desk.add({
+            "kind": "file",
+            "icon": "\u{F024B}",
+            "title": Tr.t({ "trash": "A file you deleted", "rename": "A file you renamed", "create": "A file you made", "transfer": "Files you moved or copied", "sorts": "How a folder is sorted" }[entry.kind] || "A change to your files"),
+            "sub": entry.paths && entry.paths.length ? String(entry.paths[0]).split("/").pop() : "",
+            "undo": function() { app.undoEntry(entry); },
+            "alive": function() { return app.undoList.indexOf(entry) >= 0; }
+        });
     }
 
     function undo() {
