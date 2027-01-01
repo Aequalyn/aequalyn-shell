@@ -303,6 +303,8 @@ var entries = [
     {"page": "clock", "title": "Show the date on the bar", "kind": "toggle", "setting": "showBarDate"},
     {"page": "clock", "title": "Date format", "kind": "choice", "setting": "clockDateFormat", "options": [{"key": "ddd MMM d", "label": "Tue Nov 16 — Short"}, {"key": "dddd, d MMMM", "label": "Tuesday, 16 November — Long"}, {"key": "dd/MM/yyyy", "label": "16/11/2026 — Day first"}, {"key": "MM/dd/yyyy", "label": "11/16/2026 — Month first"}, {"key": "yyyy-MM-dd", "label": "2026-11-16 — ISO"}]},
     {"page": "clock", "title": "Clock clicks", "kind": "group"},
+    {"page": "clock", "title": "Calendars", "kind": "group", "sub": "Google, Outlook, Nextcloud, iCloud and most others give a secret iCal link. Events show in the calendar on the bar; nothing is ever changed in them."},
+    {"page": "clock", "title": "Remind me", "kind": "group", "sub": "With a button to join, when the event has a call."},
     {"page": "clock", "title": "Clock on the bar", "kind": "toggle", "setting": "showClock"},
     {"page": "startup", "title": "Open what was open last time", "kind": "toggle", "sub": "After a restart, planned or not, your apps come back on their screens and workspaces, besides the ones chosen below. What you typed and didn't save can't come back."},
     {"page": "startup", "title": "Which list", "kind": "group", "sub": "Each session can have its own apps, or open the same ones as another."},

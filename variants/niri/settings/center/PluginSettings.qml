@@ -22,7 +22,7 @@ ColumnLayout {
     function val(key, fallback) { return SandboxSettings.value(ps.plugin, key, fallback) }
     function put(key, value) { SandboxSettings.setValue(ps.plugin, key, value) }
     // which of these has settings here
-    readonly property bool has: ["weather", "diskWatch", "batteryGuard", "nightLight", "breaks", "island", "modes", "privacy", "tips"].indexOf(plugin) >= 0
+    readonly property bool has: ["weather", "diskWatch", "batteryGuard", "nightLight", "breaks", "island", "modes", "privacy", "tips", "tidy"].indexOf(plugin) >= 0
 
     Component.onCompleted: SandboxSettings.refresh(ps.plugin)
     onPluginChanged: SandboxSettings.refresh(ps.plugin)
@@ -121,6 +121,9 @@ ColumnLayout {
         title: "While your screen is shared"
         CcToggle { title: "Hold messages back"; sub: "So nobody in the call reads them. They wait in the history."; checked: ps.val("sharing", true) === true; onToggled: v => ps.put("sharing", v) }
     }
+
+    // ---- tidy -------------------------------------------------------------------------
+    Loader { Layout.fillWidth: true; visible: active; active: ps.plugin === "tidy" && ps.on; sourceComponent: TidyRules { owner: ps } }
 
     // ---- tips -------------------------------------------------------------------------
     CcSection {
