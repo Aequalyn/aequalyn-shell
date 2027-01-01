@@ -3,7 +3,7 @@ const fs = require("fs"), path = require("path"), assert = require("assert"), vm
 const V = ["hyprland", "niri", "labwc"], read = (v, f) => fs.readFileSync(path.join(__dirname, "..", "variants", v, f), "utf8");
 const load = f => { const c = { console }; vm.createContext(c); vm.runInContext(read("hyprland", f).replace(/^\.(pragma|import).*/gm, ""), c); return c; };
 const plain = x => JSON.parse(JSON.stringify(x)), eq = (a, b, m) => assert.deepStrictEqual(plain(a), b, m);
-for (const f of ["howto/HowTo.qml", "howto/Guides.js", "tips/Tips.qml", "tips/js/Tips.js", "undo/Undo.qml", "undo/js/Diff.js", "today/Today.qml", "privacy/Privacy.qml", "windowMemory/WindowMemory.qml"])
+for (const f of ["howto/HowTo.qml", "howto/Guides.js", "tips/Tips.qml", "tips/js/Tips.js", "undo/Undo.qml", "undo/js/Diff.js", "today/Today.qml", "privacy/Privacy.qml", "windowMemory/WindowMemory.qml", "plugged/Plugged.qml", "tidy/Tidy.qml", "whatsNew/WhatsNew.qml", "whatsNew/News.js", "docks/DockFolder.qml", "docks/AppIcon.qml", "bar/CalendarEvents.qml", "bar/widgets/CalendarQuick.qml"])
   for (const v of V) assert.strictEqual(read(v, "plugins/" + f), read("hyprland", "plugins/" + f), v + " has the same " + f);
 
 // every step lights up a control that is there, in every session
@@ -42,4 +42,18 @@ eq(D.changes(null, null), []);
 
 const R = load("plugins/notifications/js/Rules.js"), n = at(5, 12);
 eq([R.laterAt("hour", n), R.laterAt("tonight", n), R.laterAt("tomorrow", n), R.laterAt("tonight", at(5, 21))], [at(5, 13).getTime(), at(5, 20).getTime(), at(6, 9).getTime(), 0]);
+const pin = v => read(v, "plugins/pinView/PinView.qml").replace(/byScreen: (true|false)/, "byScreen");
+for (const v of V) assert.strictEqual(pin(v), pin("hyprland"), v + " has the same PinView but for the one line");
+assert.ok(/byScreen: true/.test(read("labwc", "plugins/pinView/PinView.qml")) && /byScreen: false/.test(read("niri", "plugins/pinView/PinView.qml")));
+for (const v of V) assert.strictEqual(read(v, "settings/center/TidyRules.qml"), read("hyprland", "settings/center/TidyRules.qml"));
+
+// what's new: what came since, never more, and everything it shows is there
+const N = load("plugins/whatsNew/News.js");
+eq([N.compare("0.2.5.0", "0.2.6.0"), N.compare("v0.2.6.0", "0.2.6.0"), N.compare("0.10.0.0", "0.2.9.9"), N.compare("0.2.6.0-1", "0.2.6.0")], [-1, 0, 1, 1]);
+eq([N.since("0.2.6.0", "0.2.7.0").length, N.since("0.2.5.0", "0.2.5.1").length], [0, 0]);
+assert.ok(N.since("0.2.5.0", "0.2.6.0").length > 0);
+for (const v of V) for (const n of N.list) for (const it of n.items) {
+  if (it.plugin) assert.ok(read(v, "Plugins.js").includes(`{ id: "${it.plugin}"`), v + ": " + it.plugin);
+  if (it.call && it.call[1] === "reveal") assert.ok(read(v, "settings/center/SettingsIndex.js").includes(`{"page": ${JSON.stringify(it.call[2])}, "title": ${JSON.stringify(it.call[3])}`), v + ": " + it.call);
+}
 console.log("howto: ok");

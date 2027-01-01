@@ -59,6 +59,9 @@ var list = [
     { id: "clock", icon: "\u{F0954}", title: "Set the time and the time zone", words: "clock hour date travel", steps: [
         { text: "Pick where you are.", page: "clock", label: "Time zone" },
         { text: "With this on, the time sets itself.", page: "clock", label: "Set the time from the internet" }] },
+    { id: "calendar", icon: "\u{F00ED}", title: "See my events and get reminders", words: "calendar google outlook meeting appointment agenda ics", steps: [
+        { text: "In your calendar's own settings on the web, copy its secret iCal address." },
+        { text: "Paste it here and press Add. Its events then show under the clock.", page: "clock", label: "Calendars" }] },
     { id: "windows", icon: "\u{F05B2}", title: "Find every keyboard shortcut", words: "keys super hotkeys help", steps: [
         { text: "Here they all are, and you can change them. Super + Alt + K opens this page at any time.", ipc: ["aequalyn", "page", "keybinds"] }] }
 ];

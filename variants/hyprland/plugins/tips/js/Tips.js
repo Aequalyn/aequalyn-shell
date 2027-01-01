@@ -23,7 +23,10 @@ var list = [
     { id: "modes", text: "Modes set quiet, power and wallpaper in one go, and put it all back after.", used: "modes", needs: "modes" },
     { id: "backup", text: "Save your setup to a file, so a new computer feels like this one in minutes.", guide: "backup" },
     { id: "startup", text: "Apps you always use can open by themselves, each on its workspace.", guide: "startup" },
-    { id: "looks", text: "The Store has looks, themes and plugins made by others.", ipc: ["store", "toggle"], used: "store" }
+    { id: "looks", text: "The Store has looks, themes and plugins made by others.", ipc: ["store", "toggle"], used: "store" },
+    { id: "dockFolder", text: "Hold an app over another on the dock and let go: they share a folder." },
+    { id: "calendar", text: "Your calendar's events can show under the clock, with a reminder before each.", guide: "calendar" },
+    { id: "pinView", text: "Super + Alt + W keeps a small live view of any window on top.", ipc: ["pinView", "toggle"], used: "pinView", needs: "pinView" }
 ];
 
 function day(date) { return date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate(); }
