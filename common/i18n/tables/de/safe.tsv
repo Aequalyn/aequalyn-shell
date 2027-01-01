@@ -1,0 +1,11 @@
+If an update goes wrong	Wenn ein Update schiefgeht
+Before every update, the version that works is kept. An update that stops half way, or that the desktop doesn't come up on, goes back to it by itself.	Vor jedem Update wird die Version behalten, die läuft. Ein Update, das mittendrin stoppt oder mit dem der Desktop nicht startet, geht von selbst zu ihr zurück.
+The last update didn't work on this computer, so it was taken back on %1.	Das letzte Update lief auf diesem Computer nicht und wurde am %1 zurückgenommen.
+Aequalyn %1 is kept	Aequalyn %1 ist aufgehoben
+Your settings and files stay as they are. The next update brings the newer one again.	Deine Einstellungen und Dateien bleiben, wie sie sind. Das nächste Update bringt die neuere wieder.
+From %1	Vom %1
+Yes, go back	Ja, zurückgehen
+Go back to it	Zu ihr zurück
+Going back	Zurückgehen
+The update was taken back	Das Update wurde zurückgenommen
+It didn't work here, so Aequalyn %1 is back, with your settings as they were.	Es lief hier nicht, darum ist Aequalyn %1 zurück, mit deinen Einstellungen wie zuvor.

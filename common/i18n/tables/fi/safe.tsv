@@ -1,0 +1,11 @@
+If an update goes wrong	Jos päivitys epäonnistuu
+Before every update, the version that works is kept. An update that stops half way, or that the desktop doesn't come up on, goes back to it by itself.	Ennen jokaista päivitystä toimiva versio säilytetään. Päivitys, joka pysähtyy kesken tai jolla työpöytä ei käynnisty, palaa siihen itsestään.
+The last update didn't work on this computer, so it was taken back on %1.	Viimeisin päivitys ei toiminut tässä tietokoneessa, joten se peruttiin %1.
+Aequalyn %1 is kept	Aequalyn %1 on tallessa
+Your settings and files stay as they are. The next update brings the newer one again.	Asetuksesi ja tiedostosi pysyvät ennallaan. Seuraava päivitys tuo uudemman takaisin.
+From %1	Päiväys %1
+Yes, go back	Kyllä, palaa
+Go back to it	Palaa siihen
+Going back	Palataan
+The update was taken back	Päivitys peruttiin
+It didn't work here, so Aequalyn %1 is back, with your settings as they were.	Se ei toiminut täällä, joten Aequalyn %1 on palannut, asetuksesi ennallaan.
