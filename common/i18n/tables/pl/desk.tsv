@@ -1,0 +1,138 @@
+USB stick	Pendrive
+Drive	Dysk
+Memory card	Karta pamięci
+Phone	Telefon
+Disc	Płyta
+Bringing photos: %1 of %2	Kopiowanie zdjęć: %1 z %2
+Opening…	Otwieranie…
+Looking for photos…	Szukanie zdjęć…
+Writing everything out…	Zapisywanie reszty…
+That didn't work.	Nie udało się.
+You can take it out now.	Można już wyjąć.
+%1 brought over, %2 could not be read.	Skopiowano: %1, nie do odczytania: %2.
+%1 new, in Pictures › Imported.	Nowe: %1, w Obrazy › Imported.
+Nothing new: they are all here already.	Nic nowego: wszystkie już tu są.
+There are no photos on it.	Nie ma na nim zdjęć.
+locked with a password	zablokowane hasłem
+See them	Zobacz
+Import photos	Importuj zdjęcia
+Put them away	Uporządkuj
+1 file to put away	1 plik do uporządkowania
+the bin	kosz
+1 file put away	Uporządkowano 1 plik
+Drag over the part to keep an eye on	Przeciągnij po części, którą chcesz obserwować
+Keep an eye on a window	Obserwuj okno
+No windows are open	Żadne okno nie jest otwarte
+the whole window	całe okno
+Take all views away	Usuń wszystkie podglądy
+This window can't be seen right now. Show it on its workspace first.	Tego okna teraz nie widać. Najpierw pokaż je na jego obszarze roboczym.
+New in Aequalyn	Nowości w Aequalyn
+Don't show this again	Nie pokazuj więcej
+All changes	Wszystkie zmiany
+Folders on the dock	Foldery w doku
+Hold an app over another for a moment and let go: they share a folder. Right-click an app to glue it to the one beside it, so one click opens both.	Przytrzymaj aplikację chwilę nad inną i puść: będą w jednym folderze. Kliknij aplikację prawym przyciskiem, by skleić ją z sąsiednią, a jedno kliknięcie otworzy obie.
+Your events under the clock	Wydarzenia pod zegarem
+Add your calendar, and it reminds you before each event, with a button to join the call.	Dodaj kalendarz, a przypomni przed każdym wydarzeniem, z przyciskiem dołączenia do rozmowy.
+A small live view of any part of a window stays on top: a download, a match, a render.	Mały podgląd na żywo dowolnej części okna zostaje na wierzchu: pobieranie, mecz, render.
+Files that put themselves away	Pliki, które porządkują się same
+You say which folder, which files and where to. It can show you first, and take it back.	Wskazujesz folder, pliki i miejsce. Może najpierw pokazać, a potem cofnąć.
+Plug something in, get a card	Podłącz coś, dostaniesz kartę
+Open it, bring over its new photos, or eject it safely.	Otwórz, skopiuj nowe zdjęcia lub bezpiecznie wysuń.
+Name this folder	Nazwij ten folder
+It could not be added.	Nie udało się dodać.
+An event	Wydarzenie
+In %1 min, at %2	Za %1 min, o %2
+Now, at %1	Teraz, o %1
+Installers	Instalatory
+after %1 days	po %1 dniach
+Rules	Reguły
+Each looks in one folder and puts the files you mean somewhere else. The first rule that means a file has it. Nothing is ever deleted: the most is the bin.	Każda patrzy w jeden folder i przenosi wskazane pliki gdzie indziej. Plik dostaje pierwsza pasująca reguła. Nic nie jest usuwane: najwyżej trafia do kosza.
+A rule	Reguła
+Not run: %1	Nie działa: %1
+Change	Zmień
+A new rule	Nowa reguła
+Downloads into folders by kind	Pobrane do folderów według rodzaju
+Downloads by kind	Pobrane według rodzaju
+Pictures to Pictures	Obrazy do Obrazów
+Downloaded pictures	Pobrane obrazy
+Old installers to the bin	Stare instalatory do kosza
+Old installers	Stare instalatory
+Which files	Które pliki
+Everything you fill in has to fit. Hidden files, unfinished downloads and files in use are always left alone.	Wszystko, co wypełnisz, musi pasować. Ukryte pliki, niedokończone pobierania i pliki w użyciu są zawsze zostawiane.
+A name for this rule	Nazwa tej reguły
+In this folder	W tym folderze
+Choose	Wybierz
+And in the folders inside it	I w folderach w środku
+Only these files	Tylko te pliki
+Choose single files, and nothing else is touched.	Wybierz pojedyncze pliki, a nic innego nie będzie ruszane.
+Endings, like pdf, docx	Rozszerzenia, np. pdf, docx
+In the name, like invoice	W nazwie, np. faktura
+Not touched for	Nieruszane od
+Any time	Dowolny czas
+Where they go	Dokąd trafiają
+A folder	Folder
+The bin	Kosz
+None yet	Jeszcze żaden
+A folder for each kind	Folder dla każdego rodzaju
+A folder for each month	Folder dla każdego miesiąca
+Ask me first	Najpierw zapytaj
+A message once a day, when there is something to put away.	Jedna wiadomość dziennie, gdy jest co porządkować.
+What would it do now?	Co zrobiłaby teraz?
+Nothing is moved by looking.	Samo sprawdzenie niczego nie przenosi.
+Nothing: no file fits right now.	Nic: teraz żaden plik nie pasuje.
+After it	Potem
+Tell me what was put away	Powiedz, co uporządkowano
+With a button that puts it back.	Z przyciskiem, który to przywraca.
+After an update, one card with what is new for you, and a button that shows it.	Po aktualizacji jedna karta z nowościami dla ciebie i przycisk, który je pokazuje.
+A USB stick, card, camera or phone: open it, bring over its new photos, or eject it safely.	Pendrive, karta, aparat lub telefon: otwórz, skopiuj nowe zdjęcia lub bezpiecznie wysuń.
+Puts files away by your rules: which folder, which files, how old, and where to. And back again.	Porządkuje pliki według twoich reguł: który folder, które pliki, jak stare i dokąd. I z powrotem.
+A small live view of any part of a window, on top of everything: a download, a match, a render.	Mały podgląd na żywo dowolnej części okna, nad wszystkim: pobieranie, mecz, render.
+What's new	Co nowego
+Plugged in	Podłączone
+Tidy files	Porządkowanie plików
+Keep an eye	Obserwuj
+Nothing planned	Nic w planie
+All day	Cały dzień
+Add a calendar	Dodaj kalendarz
+Glue them: one click opens both	Sklej je: jedno kliknięcie otwiera obie
+Take everything out	Wyjmij wszystko
+Open both	Otwórz obie
+Open only this one	Otwórz tylko tę
+Unglue	Rozklej
+Make a folder of them	Zrób z nich folder
+Glue to %1: one click opens both	Sklej z %1: jedno kliknięcie otwiera obie
+See my events and get reminders	Zobacz wydarzenia i dostawaj przypomnienia
+In your calendar's own settings on the web, copy its secret iCal address.	W ustawieniach kalendarza w sieci skopiuj jego tajny adres iCal.
+Paste it here and press Add. Its events then show under the clock.	Wklej go tutaj i naciśnij Dodaj. Wydarzenia pojawią się pod zegarem.
+Calendars	Kalendarze
+Hold an app over another on the dock and let go: they share a folder.	Przytrzymaj w doku aplikację nad inną i puść: będą w jednym folderze.
+Your calendar's events can show under the clock, with a reminder before each.	Wydarzenia z kalendarza mogą być pod zegarem, z przypomnieniem przed każdym.
+Super + Alt + W keeps a small live view of any window on top.	Super + Alt + W trzyma na wierzchu mały podgląd dowolnego okna.
+Google, Outlook, Nextcloud, iCloud and most others give a secret iCal link. Events show in the calendar on the bar; nothing is ever changed in them.	Google, Outlook, Nextcloud, iCloud i większość innych daje tajny link iCal. Wydarzenia są w kalendarzu na pasku; nic nie jest w nich zmieniane.
+Remind me	Przypominaj
+With a button to join, when the event has a call.	Z przyciskiem dołączenia, gdy wydarzenie ma rozmowę.
+Last time it couldn't be read: %1	Ostatnio nie udało się go odczytać: %1
+The calendar's link, or an .ics file	Link kalendarza lub plik .ics
+A name (optional)	Nazwa (opcjonalnie)
+When it starts	Gdy się zaczyna
+5 min before	5 min wcześniej
+10 min before	10 min wcześniej
+30 min before	30 min wcześniej
+choose a folder	wybierz folder
+only folders of yours	tylko własne foldery
+not everything in your home folder	nie cały folder domowy
+not a hidden folder	nie ukryty folder
+that folder is not there	tego folderu nie ma
+say which files, or how old	podaj, które pliki lub jak stare
+choose where they go	wybierz, dokąd trafią
+they are there already	już tam są
+%1 files to put away	Pliki do uporządkowania: %1
+%1 files put away	Uporządkowane pliki: %1
+choose	wybierz
+the site can't be reached	nie można połączyć się ze stroną
+The site can't be reached.	Nie można połączyć się ze stroną.
+There is no calendar there.	Nie ma tam kalendarza.
+That calendar is here already.	Ten kalendarz już tu jest.
+That is not a calendar link: it starts with https:// or webcal://.	To nie jest link kalendarza: zaczyna się od https:// lub webcal://.
+That is the calendar's page: take its secret address in iCal format, in the calendar's settings.	To strona kalendarza: użyj tajnego adresu w formacie iCal z jego ustawień.
+after 1 day	po 1 dniu

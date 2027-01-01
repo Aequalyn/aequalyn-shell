@@ -1,0 +1,138 @@
+USB stick	Pen USB
+Drive	Unidade
+Memory card	Cartão de memória
+Phone	Telemóvel
+Disc	Disco
+Bringing photos: %1 of %2	A trazer fotos: %1 de %2
+Opening…	A abrir…
+Looking for photos…	A procurar fotos…
+Writing everything out…	A escrever o que falta…
+That didn't work.	Não resultou.
+You can take it out now.	Já o podes retirar.
+%1 brought over, %2 could not be read.	%1 trazidas, %2 não puderam ser lidas.
+%1 new, in Pictures › Imported.	%1 novas, em Imagens › Imported.
+Nothing new: they are all here already.	Nada de novo: já estão todas aqui.
+There are no photos on it.	Não tem fotos.
+locked with a password	bloqueado com palavra-passe
+See them	Vê-las
+Import photos	Importar fotos
+Put them away	Arrumá-los
+1 file to put away	1 ficheiro para arrumar
+the bin	o lixo
+1 file put away	1 ficheiro arrumado
+Drag over the part to keep an eye on	Arrasta sobre a parte que queres vigiar
+Keep an eye on a window	Vigiar uma janela
+No windows are open	Não há janelas abertas
+the whole window	a janela toda
+Take all views away	Tirar todas as vistas
+This window can't be seen right now. Show it on its workspace first.	Esta janela não se vê agora. Mostra-a primeiro na sua área de trabalho.
+New in Aequalyn	Novo no Aequalyn
+Don't show this again	Não mostrar mais
+All changes	Todas as alterações
+Folders on the dock	Pastas na dock
+Hold an app over another for a moment and let go: they share a folder. Right-click an app to glue it to the one beside it, so one click opens both.	Segura uma aplicação sobre outra um momento e larga: partilham uma pasta. Clica com o botão direito numa aplicação para a colar à do lado, e um clique abre as duas.
+Your events under the clock	Os teus eventos sob o relógio
+Add your calendar, and it reminds you before each event, with a button to join the call.	Adiciona o teu calendário e ele avisa-te antes de cada evento, com um botão para entrar na chamada.
+A small live view of any part of a window stays on top: a download, a match, a render.	Uma pequena vista ao vivo de qualquer parte de uma janela fica por cima: uma transferência, um jogo, um render.
+Files that put themselves away	Ficheiros que se arrumam sozinhos
+You say which folder, which files and where to. It can show you first, and take it back.	Dizes que pasta, que ficheiros e para onde. Pode mostrar-te primeiro e anular.
+Plug something in, get a card	Liga algo, recebe um cartão
+Open it, bring over its new photos, or eject it safely.	Abre-o, traz as fotos novas ou ejeta-o em segurança.
+Name this folder	Dá um nome a esta pasta
+It could not be added.	Não foi possível adicionar.
+An event	Um evento
+In %1 min, at %2	Em %1 min, às %2
+Now, at %1	Agora, às %1
+Installers	Instaladores
+after %1 days	após %1 dias
+Rules	Regras
+Each looks in one folder and puts the files you mean somewhere else. The first rule that means a file has it. Nothing is ever deleted: the most is the bin.	Cada uma olha numa pasta e põe noutro sítio os ficheiros que indicas. A primeira regra que serve fica com o ficheiro. Nada é apagado: no máximo vai para o lixo.
+A rule	Uma regra
+Not run: %1	Não executada: %1
+Change	Alterar
+A new rule	Uma regra nova
+Downloads into folders by kind	Transferências em pastas por tipo
+Downloads by kind	Transferências por tipo
+Pictures to Pictures	Imagens para Imagens
+Downloaded pictures	Imagens transferidas
+Old installers to the bin	Instaladores antigos para o lixo
+Old installers	Instaladores antigos
+Which files	Que ficheiros
+Everything you fill in has to fit. Hidden files, unfinished downloads and files in use are always left alone.	Tudo o que preencheres tem de coincidir. Ficheiros ocultos, transferências por acabar e ficheiros em uso nunca são tocados.
+A name for this rule	Um nome para esta regra
+In this folder	Nesta pasta
+Choose	Escolher
+And in the folders inside it	E nas pastas dentro dela
+Only these files	Só estes ficheiros
+Choose single files, and nothing else is touched.	Escolhe ficheiros específicos e mais nada é tocado.
+Endings, like pdf, docx	Extensões, como pdf, docx
+In the name, like invoice	No nome, como fatura
+Not touched for	Sem mexer há
+Any time	Qualquer altura
+Where they go	Para onde vão
+A folder	Uma pasta
+The bin	O lixo
+None yet	Ainda nenhuma
+A folder for each kind	Uma pasta por tipo
+A folder for each month	Uma pasta por mês
+Ask me first	Perguntar-me primeiro
+A message once a day, when there is something to put away.	Uma mensagem por dia, quando há algo para arrumar.
+What would it do now?	O que faria agora?
+Nothing is moved by looking.	Ver não move nada.
+Nothing: no file fits right now.	Nada: nenhum ficheiro serve agora.
+After it	Depois
+Tell me what was put away	Dizer-me o que foi arrumado
+With a button that puts it back.	Com um botão que o repõe.
+After an update, one card with what is new for you, and a button that shows it.	Depois de uma atualização, um cartão com o que é novo para ti e um botão que o mostra.
+A USB stick, card, camera or phone: open it, bring over its new photos, or eject it safely.	Uma pen USB, cartão, câmara ou telemóvel: abre-o, traz as fotos novas ou ejeta-o em segurança.
+Puts files away by your rules: which folder, which files, how old, and where to. And back again.	Arruma ficheiros pelas tuas regras: que pasta, que ficheiros, de quando e para onde. E de volta.
+A small live view of any part of a window, on top of everything: a download, a match, a render.	Uma pequena vista ao vivo de qualquer parte de uma janela, por cima de tudo: uma transferência, um jogo, um render.
+What's new	Novidades
+Plugged in	Ligado
+Tidy files	Arrumar ficheiros
+Keep an eye	Vigiar
+Nothing planned	Nada planeado
+All day	Todo o dia
+Add a calendar	Adicionar um calendário
+Glue them: one click opens both	Colá-las: um clique abre as duas
+Take everything out	Tirar tudo
+Open both	Abrir as duas
+Open only this one	Abrir só esta
+Unglue	Descolar
+Make a folder of them	Fazer uma pasta com elas
+Glue to %1: one click opens both	Colar a %1: um clique abre as duas
+See my events and get reminders	Ver os meus eventos e receber lembretes
+In your calendar's own settings on the web, copy its secret iCal address.	Nas definições do teu calendário na web, copia o endereço secreto iCal.
+Paste it here and press Add. Its events then show under the clock.	Cola-o aqui e prime Adicionar. Os eventos aparecem então sob o relógio.
+Calendars	Calendários
+Hold an app over another on the dock and let go: they share a folder.	Segura uma aplicação sobre outra na dock e larga: partilham uma pasta.
+Your calendar's events can show under the clock, with a reminder before each.	Os eventos do teu calendário podem aparecer sob o relógio, com um lembrete antes de cada um.
+Super + Alt + W keeps a small live view of any window on top.	Super + Alt + W mantém por cima uma pequena vista ao vivo de uma janela.
+Google, Outlook, Nextcloud, iCloud and most others give a secret iCal link. Events show in the calendar on the bar; nothing is ever changed in them.	Google, Outlook, Nextcloud, iCloud e a maioria dão uma ligação iCal secreta. Os eventos aparecem no calendário da barra; nada é alterado neles.
+Remind me	Lembrar-me
+With a button to join, when the event has a call.	Com um botão para entrar, quando o evento tem uma chamada.
+Last time it couldn't be read: %1	Da última vez não pôde ser lido: %1
+The calendar's link, or an .ics file	A ligação do calendário, ou um ficheiro .ics
+A name (optional)	Um nome (opcional)
+When it starts	Quando começa
+5 min before	5 min antes
+10 min before	10 min antes
+30 min before	30 min antes
+choose a folder	escolhe uma pasta
+only folders of yours	só pastas tuas
+not everything in your home folder	não toda a tua pasta pessoal
+not a hidden folder	não uma pasta oculta
+that folder is not there	essa pasta não existe
+say which files, or how old	diz que ficheiros, ou de quando
+choose where they go	escolhe para onde vão
+they are there already	já estão lá
+%1 files to put away	%1 ficheiros para arrumar
+%1 files put away	%1 ficheiros arrumados
+choose	escolher
+the site can't be reached	o site não está acessível
+The site can't be reached.	O site não está acessível.
+There is no calendar there.	Não há nenhum calendário aí.
+That calendar is here already.	Esse calendário já está aqui.
+That is not a calendar link: it starts with https:// or webcal://.	Isso não é uma ligação de calendário: começa por https:// ou webcal://.
+That is the calendar's page: take its secret address in iCal format, in the calendar's settings.	Essa é a página do calendário: usa o endereço secreto em formato iCal, nas definições dele.
+after 1 day	após 1 dia

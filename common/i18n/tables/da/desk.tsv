@@ -1,0 +1,138 @@
+USB stick	USB-stik
+Drive	Drev
+Memory card	Hukommelseskort
+Phone	Telefon
+Disc	Disk
+Bringing photos: %1 of %2	Henter billeder: %1 af %2
+Opening…	Åbner…
+Looking for photos…	Leder efter billeder…
+Writing everything out…	Skriver alt færdigt…
+That didn't work.	Det virkede ikke.
+You can take it out now.	Du kan tage den ud nu.
+%1 brought over, %2 could not be read.	%1 hentet, %2 kunne ikke læses.
+%1 new, in Pictures › Imported.	%1 nye, i Billeder › Imported.
+Nothing new: they are all here already.	Intet nyt: de er her alle sammen allerede.
+There are no photos on it.	Der er ingen billeder på den.
+locked with a password	låst med adgangskode
+See them	Se dem
+Import photos	Importér billeder
+Put them away	Ryd op
+1 file to put away	1 fil at rydde op
+the bin	papirkurven
+1 file put away	1 fil ryddet op
+Drag over the part to keep an eye on	Træk hen over den del, du vil holde øje med
+Keep an eye on a window	Hold øje med et vindue
+No windows are open	Ingen vinduer er åbne
+the whole window	hele vinduet
+Take all views away	Fjern alle visninger
+This window can't be seen right now. Show it on its workspace first.	Vinduet kan ikke ses lige nu. Vis det først på dets arbejdsområde.
+New in Aequalyn	Nyt i Aequalyn
+Don't show this again	Vis ikke dette igen
+All changes	Alle ændringer
+Folders on the dock	Mapper på docken
+Hold an app over another for a moment and let go: they share a folder. Right-click an app to glue it to the one beside it, so one click opens both.	Hold en app over en anden et øjeblik, og slip: de deler en mappe. Højreklik på en app for at lime den til den ved siden af, så åbner ét klik begge.
+Your events under the clock	Dine begivenheder under uret
+Add your calendar, and it reminds you before each event, with a button to join the call.	Tilføj din kalender, så minder den dig om hver begivenhed, med en knap til at deltage i opkaldet.
+A small live view of any part of a window stays on top: a download, a match, a render.	En lille livevisning af en del af et vindue bliver liggende øverst: en download, en kamp, en rendering.
+Files that put themselves away	Filer, der rydder sig selv op
+You say which folder, which files and where to. It can show you first, and take it back.	Du siger hvilken mappe, hvilke filer og hvorhen. Den kan vise dig det først og fortryde det.
+Plug something in, get a card	Sæt noget til, få et kort
+Open it, bring over its new photos, or eject it safely.	Åbn det, hent de nye billeder, eller skub det sikkert ud.
+Name this folder	Giv mappen et navn
+It could not be added.	Den kunne ikke tilføjes.
+An event	En begivenhed
+In %1 min, at %2	Om %1 min, kl. %2
+Now, at %1	Nu, kl. %1
+Installers	Installationsfiler
+after %1 days	efter %1 dage
+Rules	Regler
+Each looks in one folder and puts the files you mean somewhere else. The first rule that means a file has it. Nothing is ever deleted: the most is the bin.	Hver kigger i én mappe og lægger de filer, du mener, et andet sted. Den første regel, der passer, får filen. Intet slettes nogensinde: højst ender det i papirkurven.
+A rule	En regel
+Not run: %1	Køres ikke: %1
+Change	Skift
+A new rule	En ny regel
+Downloads into folders by kind	Overførsler i mapper efter type
+Downloads by kind	Overførsler efter type
+Pictures to Pictures	Billeder til Billeder
+Downloaded pictures	Hentede billeder
+Old installers to the bin	Gamle installationsfiler i papirkurven
+Old installers	Gamle installationsfiler
+Which files	Hvilke filer
+Everything you fill in has to fit. Hidden files, unfinished downloads and files in use are always left alone.	Alt, hvad du udfylder, skal passe. Skjulte filer, ufærdige downloads og filer i brug lades altid være.
+A name for this rule	Et navn til reglen
+In this folder	I denne mappe
+Choose	Vælg
+And in the folders inside it	Og i mapperne i den
+Only these files	Kun disse filer
+Choose single files, and nothing else is touched.	Vælg enkelte filer, så røres intet andet.
+Endings, like pdf, docx	Filendelser, som pdf, docx
+In the name, like invoice	I navnet, som faktura
+Not touched for	Ikke rørt i
+Any time	Når som helst
+Where they go	Hvor de skal hen
+A folder	En mappe
+The bin	Papirkurven
+None yet	Ingen endnu
+A folder for each kind	En mappe for hver type
+A folder for each month	En mappe for hver måned
+Ask me first	Spørg mig først
+A message once a day, when there is something to put away.	Én besked om dagen, når der er noget at rydde op.
+What would it do now?	Hvad ville den gøre nu?
+Nothing is moved by looking.	Intet flyttes af at kigge.
+Nothing: no file fits right now.	Intet: ingen fil passer lige nu.
+After it	Bagefter
+Tell me what was put away	Fortæl mig, hvad der blev ryddet op
+With a button that puts it back.	Med en knap, der lægger det tilbage.
+After an update, one card with what is new for you, and a button that shows it.	Efter en opdatering ét kort med det, der er nyt for dig, og en knap, der viser det.
+A USB stick, card, camera or phone: open it, bring over its new photos, or eject it safely.	USB-stik, kort, kamera eller telefon: åbn det, hent de nye billeder, eller skub det sikkert ud.
+Puts files away by your rules: which folder, which files, how old, and where to. And back again.	Rydder filer op efter dine regler: hvilken mappe, hvilke filer, hvor gamle og hvorhen. Og tilbage igen.
+A small live view of any part of a window, on top of everything: a download, a match, a render.	En lille livevisning af en del af et vindue, oven på alt: en download, en kamp, en rendering.
+What's new	Nyheder
+Plugged in	Tilsluttet
+Tidy files	Ryd op i filer
+Keep an eye	Hold øje med
+Nothing planned	Intet planlagt
+All day	Hele dagen
+Add a calendar	Tilføj en kalender
+Glue them: one click opens both	Lim dem sammen: ét klik åbner begge
+Take everything out	Tag alt ud
+Open both	Åbn begge
+Open only this one	Åbn kun denne
+Unglue	Løsn
+Make a folder of them	Lav en mappe af dem
+Glue to %1: one click opens both	Lim til %1: ét klik åbner begge
+See my events and get reminders	Se mine begivenheder og få påmindelser
+In your calendar's own settings on the web, copy its secret iCal address.	Kopiér kalenderens hemmelige iCal-adresse i dens indstillinger på nettet.
+Paste it here and press Add. Its events then show under the clock.	Indsæt den her, og tryk på Tilføj. Begivenhederne vises så under uret.
+Calendars	Kalendere
+Hold an app over another on the dock and let go: they share a folder.	Hold en app over en anden på docken, og slip: de deler en mappe.
+Your calendar's events can show under the clock, with a reminder before each.	Begivenhederne i din kalender kan vises under uret, med en påmindelse før hver.
+Super + Alt + W keeps a small live view of any window on top.	Super + Alt + W holder en lille livevisning af et vindue øverst.
+Google, Outlook, Nextcloud, iCloud and most others give a secret iCal link. Events show in the calendar on the bar; nothing is ever changed in them.	Google, Outlook, Nextcloud, iCloud og de fleste andre giver et hemmeligt iCal-link. Begivenheder vises i kalenderen på linjen; intet ændres nogensinde i dem.
+Remind me	Mind mig om det
+With a button to join, when the event has a call.	Med en knap til at deltage, når begivenheden har et opkald.
+Last time it couldn't be read: %1	Sidst kunne den ikke læses: %1
+The calendar's link, or an .ics file	Kalenderens link eller en .ics-fil
+A name (optional)	Et navn (valgfrit)
+When it starts	Når den starter
+5 min before	5 min før
+10 min before	10 min før
+30 min before	30 min før
+choose a folder	vælg en mappe
+only folders of yours	kun dine egne mapper
+not everything in your home folder	ikke alt i din hjemmemappe
+not a hidden folder	ikke en skjult mappe
+that folder is not there	den mappe findes ikke
+say which files, or how old	sig hvilke filer, eller hvor gamle
+choose where they go	vælg, hvor de skal hen
+they are there already	de er der allerede
+%1 files to put away	%1 filer at rydde op
+%1 files put away	%1 filer ryddet op
+choose	vælg
+the site can't be reached	webstedet kan ikke nås
+The site can't be reached.	Webstedet kan ikke nås.
+There is no calendar there.	Der er ingen kalender der.
+That calendar is here already.	Den kalender er her allerede.
+That is not a calendar link: it starts with https:// or webcal://.	Det er ikke et kalenderlink: det begynder med https:// eller webcal://.
+That is the calendar's page: take its secret address in iCal format, in the calendar's settings.	Det er kalenderens side: tag dens hemmelige adresse i iCal-format i indstillingerne.
+after 1 day	efter 1 dag

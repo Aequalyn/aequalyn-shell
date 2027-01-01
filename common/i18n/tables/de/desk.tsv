@@ -1,0 +1,138 @@
+USB stick	USB-Stick
+Drive	Laufwerk
+Memory card	Speicherkarte
+Phone	Telefon
+Disc	Disc
+Bringing photos: %1 of %2	Fotos werden geholt: %1 von %2
+Opening…	Wird geöffnet…
+Looking for photos…	Fotos werden gesucht…
+Writing everything out…	Alles wird fertig geschrieben…
+That didn't work.	Das hat nicht geklappt.
+You can take it out now.	Du kannst es jetzt herausnehmen.
+%1 brought over, %2 could not be read.	%1 geholt, %2 waren nicht lesbar.
+%1 new, in Pictures › Imported.	%1 neue, in Bilder › Imported.
+Nothing new: they are all here already.	Nichts Neues: Sie sind alle schon hier.
+There are no photos on it.	Es sind keine Fotos darauf.
+locked with a password	mit Passwort gesperrt
+See them	Ansehen
+Import photos	Fotos importieren
+Put them away	Aufräumen
+1 file to put away	1 Datei aufzuräumen
+the bin	der Papierkorb
+1 file put away	1 Datei aufgeräumt
+Drag over the part to keep an eye on	Zieh über den Teil, den du im Auge behalten willst
+Keep an eye on a window	Ein Fenster im Auge behalten
+No windows are open	Es sind keine Fenster offen
+the whole window	das ganze Fenster
+Take all views away	Alle Ansichten entfernen
+This window can't be seen right now. Show it on its workspace first.	Dieses Fenster ist gerade nicht zu sehen. Zeig es zuerst auf seiner Arbeitsfläche.
+New in Aequalyn	Neu in Aequalyn
+Don't show this again	Nicht mehr anzeigen
+All changes	Alle Änderungen
+Folders on the dock	Ordner auf dem Dock
+Hold an app over another for a moment and let go: they share a folder. Right-click an app to glue it to the one beside it, so one click opens both.	Halte eine App kurz über eine andere und lass los: Sie teilen sich einen Ordner. Mit einem Rechtsklick klebst du eine App an die daneben, dann öffnet ein Klick beide.
+Your events under the clock	Deine Termine unter der Uhr
+Add your calendar, and it reminds you before each event, with a button to join the call.	Füge deinen Kalender hinzu, und er erinnert dich vor jedem Termin, mit einer Schaltfläche zum Beitreten.
+A small live view of any part of a window stays on top: a download, a match, a render.	Eine kleine Live-Ansicht eines Fensterteils bleibt obenauf: ein Download, ein Spiel, ein Rendering.
+Files that put themselves away	Dateien, die sich selbst aufräumen
+You say which folder, which files and where to. It can show you first, and take it back.	Du sagst, welcher Ordner, welche Dateien und wohin. Es kann es dir vorher zeigen und zurücknehmen.
+Plug something in, get a card	Etwas anschließen, eine Karte bekommen
+Open it, bring over its new photos, or eject it safely.	Öffne es, hol die neuen Fotos oder wirf es sicher aus.
+Name this folder	Gib diesem Ordner einen Namen
+It could not be added.	Es konnte nicht hinzugefügt werden.
+An event	Ein Termin
+In %1 min, at %2	In %1 Min., um %2
+Now, at %1	Jetzt, um %1
+Installers	Installationsdateien
+after %1 days	nach %1 Tagen
+Rules	Regeln
+Each looks in one folder and puts the files you mean somewhere else. The first rule that means a file has it. Nothing is ever deleted: the most is the bin.	Jede schaut in einen Ordner und legt die gemeinten Dateien woanders ab. Die erste passende Regel bekommt die Datei. Nie wird etwas gelöscht: Höchstens kommt es in den Papierkorb.
+A rule	Eine Regel
+Not run: %1	Nicht ausgeführt: %1
+Change	Ändern
+A new rule	Eine neue Regel
+Downloads into folders by kind	Downloads in Ordner nach Art
+Downloads by kind	Downloads nach Art
+Pictures to Pictures	Bilder zu Bilder
+Downloaded pictures	Heruntergeladene Bilder
+Old installers to the bin	Alte Installationsdateien in den Papierkorb
+Old installers	Alte Installationsdateien
+Which files	Welche Dateien
+Everything you fill in has to fit. Hidden files, unfinished downloads and files in use are always left alone.	Alles, was du ausfüllst, muss passen. Versteckte Dateien, unfertige Downloads und Dateien in Benutzung bleiben immer unberührt.
+A name for this rule	Ein Name für diese Regel
+In this folder	In diesem Ordner
+Choose	Wählen
+And in the folders inside it	Und in den Ordnern darin
+Only these files	Nur diese Dateien
+Choose single files, and nothing else is touched.	Wähle einzelne Dateien, und nichts anderes wird angerührt.
+Endings, like pdf, docx	Endungen wie pdf, docx
+In the name, like invoice	Im Namen, wie Rechnung
+Not touched for	Nicht angerührt seit
+Any time	Jederzeit
+Where they go	Wohin sie kommen
+A folder	Ein Ordner
+The bin	Der Papierkorb
+None yet	Noch keiner
+A folder for each kind	Ein Ordner für jede Art
+A folder for each month	Ein Ordner für jeden Monat
+Ask me first	Mich vorher fragen
+A message once a day, when there is something to put away.	Eine Nachricht am Tag, wenn es etwas aufzuräumen gibt.
+What would it do now?	Was würde sie jetzt tun?
+Nothing is moved by looking.	Durch Nachsehen wird nichts verschoben.
+Nothing: no file fits right now.	Nichts: Gerade passt keine Datei.
+After it	Danach
+Tell me what was put away	Mir sagen, was aufgeräumt wurde
+With a button that puts it back.	Mit einer Schaltfläche, die es zurücklegt.
+After an update, one card with what is new for you, and a button that shows it.	Nach einem Update eine Karte mit dem, was für dich neu ist, und einer Schaltfläche, die es zeigt.
+A USB stick, card, camera or phone: open it, bring over its new photos, or eject it safely.	USB-Stick, Karte, Kamera oder Telefon: Öffne es, hol die neuen Fotos oder wirf es sicher aus.
+Puts files away by your rules: which folder, which files, how old, and where to. And back again.	Räumt Dateien nach deinen Regeln auf: welcher Ordner, welche Dateien, wie alt und wohin. Und wieder zurück.
+A small live view of any part of a window, on top of everything: a download, a match, a render.	Eine kleine Live-Ansicht eines Fensterteils, über allem: ein Download, ein Spiel, ein Rendering.
+What's new	Was ist neu
+Plugged in	Angeschlossen
+Tidy files	Dateien aufräumen
+Keep an eye	Im Auge behalten
+Nothing planned	Nichts geplant
+All day	Ganztägig
+Add a calendar	Einen Kalender hinzufügen
+Glue them: one click opens both	Zusammenkleben: ein Klick öffnet beide
+Take everything out	Alles herausnehmen
+Open both	Beide öffnen
+Open only this one	Nur diese öffnen
+Unglue	Trennen
+Make a folder of them	Einen Ordner daraus machen
+Glue to %1: one click opens both	An %1 kleben: ein Klick öffnet beide
+See my events and get reminders	Meine Termine sehen und erinnert werden
+In your calendar's own settings on the web, copy its secret iCal address.	Kopiere in den Einstellungen deines Kalenders im Web seine geheime iCal-Adresse.
+Paste it here and press Add. Its events then show under the clock.	Füge sie hier ein und drücke Hinzufügen. Die Termine stehen dann unter der Uhr.
+Calendars	Kalender
+Hold an app over another on the dock and let go: they share a folder.	Halte auf dem Dock eine App über eine andere und lass los: Sie teilen sich einen Ordner.
+Your calendar's events can show under the clock, with a reminder before each.	Die Termine deines Kalenders können unter der Uhr stehen, mit einer Erinnerung davor.
+Super + Alt + W keeps a small live view of any window on top.	Super + Alt + W hält eine kleine Live-Ansicht eines Fensters obenauf.
+Google, Outlook, Nextcloud, iCloud and most others give a secret iCal link. Events show in the calendar on the bar; nothing is ever changed in them.	Google, Outlook, Nextcloud, iCloud und die meisten anderen geben einen geheimen iCal-Link. Termine stehen im Kalender auf der Leiste; an ihnen wird nie etwas geändert.
+Remind me	Mich erinnern
+With a button to join, when the event has a call.	Mit einer Schaltfläche zum Beitreten, wenn der Termin ein Gespräch hat.
+Last time it couldn't be read: %1	Beim letzten Mal war er nicht lesbar: %1
+The calendar's link, or an .ics file	Der Link des Kalenders oder eine .ics-Datei
+A name (optional)	Ein Name (optional)
+When it starts	Wenn er beginnt
+5 min before	5 Min. vorher
+10 min before	10 Min. vorher
+30 min before	30 Min. vorher
+choose a folder	wähle einen Ordner
+only folders of yours	nur eigene Ordner
+not everything in your home folder	nicht alles in deinem persönlichen Ordner
+not a hidden folder	kein versteckter Ordner
+that folder is not there	diesen Ordner gibt es nicht
+say which files, or how old	sag, welche Dateien oder wie alt
+choose where they go	wähle, wohin sie kommen
+they are there already	sie sind schon dort
+%1 files to put away	%1 Dateien aufzuräumen
+%1 files put away	%1 Dateien aufgeräumt
+choose	wählen
+the site can't be reached	die Seite ist nicht erreichbar
+The site can't be reached.	Die Seite ist nicht erreichbar.
+There is no calendar there.	Dort ist kein Kalender.
+That calendar is here already.	Dieser Kalender ist schon da.
+That is not a calendar link: it starts with https:// or webcal://.	Das ist kein Kalenderlink: Er beginnt mit https:// oder webcal://.
+That is the calendar's page: take its secret address in iCal format, in the calendar's settings.	Das ist die Seite des Kalenders: Nimm seine Privatadresse im iCal-Format aus den Kalendereinstellungen.
+after 1 day	nach 1 Tag

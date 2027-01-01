@@ -1,0 +1,138 @@
+USB stick	USB-tikku
+Drive	Asema
+Memory card	Muistikortti
+Phone	Puhelin
+Disc	Levy
+Bringing photos: %1 of %2	Tuodaan kuvia: %1/%2
+Opening…	Avataan…
+Looking for photos…	Etsitään kuvia…
+Writing everything out…	Kirjoitetaan loput…
+That didn't work.	Se ei onnistunut.
+You can take it out now.	Voit irrottaa sen nyt.
+%1 brought over, %2 could not be read.	%1 tuotu, %2 ei voitu lukea.
+%1 new, in Pictures › Imported.	%1 uutta, kansiossa Kuvat › Imported.
+Nothing new: they are all here already.	Ei uutta: kaikki ovat jo täällä.
+There are no photos on it.	Siinä ei ole kuvia.
+locked with a password	lukittu salasanalla
+See them	Näytä ne
+Import photos	Tuo kuvat
+Put them away	Siivoa ne
+1 file to put away	1 tiedosto siivottavana
+the bin	roskakori
+1 file put away	1 tiedosto siivottu
+Drag over the part to keep an eye on	Vedä sen osan yli, jota haluat pitää silmällä
+Keep an eye on a window	Pidä ikkunaa silmällä
+No windows are open	Yhtään ikkunaa ei ole auki
+the whole window	koko ikkuna
+Take all views away	Poista kaikki näkymät
+This window can't be seen right now. Show it on its workspace first.	Ikkuna ei näy juuri nyt. Tuo se ensin esiin työtilassaan.
+New in Aequalyn	Uutta Aequalynissa
+Don't show this again	Älä näytä enää
+All changes	Kaikki muutokset
+Folders on the dock	Kansioita telakassa
+Hold an app over another for a moment and let go: they share a folder. Right-click an app to glue it to the one beside it, so one click opens both.	Pidä sovellusta hetki toisen päällä ja päästä irti: ne jakavat kansion. Napsauta sovellusta oikealla ja liimaa se viereiseen, niin yksi napsautus avaa molemmat.
+Your events under the clock	Tapahtumasi kellon alla
+Add your calendar, and it reminds you before each event, with a button to join the call.	Lisää kalenterisi, niin se muistuttaa ennen jokaista tapahtumaa ja tarjoaa painikkeen puheluun liittymiseen.
+A small live view of any part of a window stays on top: a download, a match, a render.	Pieni reaaliaikainen näkymä ikkunan osasta pysyy päällimmäisenä: lataus, ottelu, renderöinti.
+Files that put themselves away	Tiedostot, jotka siivoavat itsensä
+You say which folder, which files and where to. It can show you first, and take it back.	Sinä kerrot, mikä kansio, mitkä tiedostot ja minne. Se voi näyttää ensin ja perua.
+Plug something in, get a card	Kytke jotain, saat kortin
+Open it, bring over its new photos, or eject it safely.	Avaa se, tuo uudet kuvat tai irrota se turvallisesti.
+Name this folder	Nimeä tämä kansio
+It could not be added.	Sitä ei voitu lisätä.
+An event	Tapahtuma
+In %1 min, at %2	%1 min päästä, klo %2
+Now, at %1	Nyt, klo %1
+Installers	Asennustiedostot
+after %1 days	%1 päivän jälkeen
+Rules	Säännöt
+Each looks in one folder and puts the files you mean somewhere else. The first rule that means a file has it. Nothing is ever deleted: the most is the bin.	Kukin katsoo yhteen kansioon ja vie tarkoittamasi tiedostot muualle. Ensimmäinen sopiva sääntö saa tiedoston. Mitään ei koskaan poisteta: enintään se menee roskakoriin.
+A rule	Sääntö
+Not run: %1	Ei ajeta: %1
+Change	Muuta
+A new rule	Uusi sääntö
+Downloads into folders by kind	Lataukset kansioihin lajeittain
+Downloads by kind	Lataukset lajeittain
+Pictures to Pictures	Kuvat Kuviin
+Downloaded pictures	Ladatut kuvat
+Old installers to the bin	Vanhat asennustiedostot roskakoriin
+Old installers	Vanhat asennustiedostot
+Which files	Mitkä tiedostot
+Everything you fill in has to fit. Hidden files, unfinished downloads and files in use are always left alone.	Kaiken täyttämäsi on sovittava. Piilotiedostot, keskeneräiset lataukset ja käytössä olevat tiedostot jätetään aina rauhaan.
+A name for this rule	Säännön nimi
+In this folder	Tässä kansiossa
+Choose	Valitse
+And in the folders inside it	Ja sen sisällä olevissa kansioissa
+Only these files	Vain nämä tiedostot
+Choose single files, and nothing else is touched.	Valitse yksittäiset tiedostot, niin muuhun ei kosketa.
+Endings, like pdf, docx	Päätteet, kuten pdf, docx
+In the name, like invoice	Nimessä, kuten lasku
+Not touched for	Koskematta
+Any time	Milloin vain
+Where they go	Minne ne menevät
+A folder	Kansio
+The bin	Roskakori
+None yet	Ei vielä
+A folder for each kind	Kansio kullekin lajille
+A folder for each month	Kansio kullekin kuukaudelle
+Ask me first	Kysy minulta ensin
+A message once a day, when there is something to put away.	Yksi viesti päivässä, kun on jotain siivottavaa.
+What would it do now?	Mitä se tekisi nyt?
+Nothing is moved by looking.	Katsominen ei siirrä mitään.
+Nothing: no file fits right now.	Ei mitään: mikään tiedosto ei sovi juuri nyt.
+After it	Sen jälkeen
+Tell me what was put away	Kerro, mitä siivottiin
+With a button that puts it back.	Painikkeella, joka palauttaa sen.
+After an update, one card with what is new for you, and a button that shows it.	Päivityksen jälkeen yksi kortti siitä, mikä on sinulle uutta, ja painike, joka näyttää sen.
+A USB stick, card, camera or phone: open it, bring over its new photos, or eject it safely.	USB-tikku, kortti, kamera tai puhelin: avaa se, tuo uudet kuvat tai irrota se turvallisesti.
+Puts files away by your rules: which folder, which files, how old, and where to. And back again.	Siivoaa tiedostot sääntöjesi mukaan: mikä kansio, mitkä tiedostot, kuinka vanhat ja minne. Ja takaisin.
+A small live view of any part of a window, on top of everything: a download, a match, a render.	Pieni reaaliaikainen näkymä ikkunan osasta, kaiken päällä: lataus, ottelu, renderöinti.
+What's new	Mitä uutta
+Plugged in	Kytketty
+Tidy files	Siivoa tiedostot
+Keep an eye	Pidä silmällä
+Nothing planned	Ei suunnitelmia
+All day	Koko päivä
+Add a calendar	Lisää kalenteri
+Glue them: one click opens both	Liimaa ne: yksi napsautus avaa molemmat
+Take everything out	Ota kaikki pois
+Open both	Avaa molemmat
+Open only this one	Avaa vain tämä
+Unglue	Irrota toisistaan
+Make a folder of them	Tee niistä kansio
+Glue to %1: one click opens both	Liimaa: %1, yksi napsautus avaa molemmat
+See my events and get reminders	Näe tapahtumani ja saa muistutuksia
+In your calendar's own settings on the web, copy its secret iCal address.	Kopioi kalenterisi asetuksista verkossa sen salainen iCal-osoite.
+Paste it here and press Add. Its events then show under the clock.	Liitä se tähän ja paina Lisää. Tapahtumat näkyvät sitten kellon alla.
+Calendars	Kalenterit
+Hold an app over another on the dock and let go: they share a folder.	Pidä telakassa sovellusta toisen päällä ja päästä irti: ne jakavat kansion.
+Your calendar's events can show under the clock, with a reminder before each.	Kalenterisi tapahtumat voivat näkyä kellon alla, ja jokaisesta muistutetaan ennalta.
+Super + Alt + W keeps a small live view of any window on top.	Super + Alt + W pitää pienen reaaliaikaisen näkymän ikkunasta päällimmäisenä.
+Google, Outlook, Nextcloud, iCloud and most others give a secret iCal link. Events show in the calendar on the bar; nothing is ever changed in them.	Google, Outlook, Nextcloud, iCloud ja useimmat muut antavat salaisen iCal-linkin. Tapahtumat näkyvät palkin kalenterissa; niihin ei koskaan muuteta mitään.
+Remind me	Muistuta minua
+With a button to join, when the event has a call.	Liittymispainikkeella, kun tapahtumassa on puhelu.
+Last time it couldn't be read: %1	Viimeksi sitä ei voitu lukea: %1
+The calendar's link, or an .ics file	Kalenterin linkki tai .ics-tiedosto
+A name (optional)	Nimi (valinnainen)
+When it starts	Kun se alkaa
+5 min before	5 min ennen
+10 min before	10 min ennen
+30 min before	30 min ennen
+choose a folder	valitse kansio
+only folders of yours	vain omia kansioitasi
+not everything in your home folder	ei koko kotikansiotasi
+not a hidden folder	ei piilokansiota
+that folder is not there	sitä kansiota ei ole
+say which files, or how old	kerro mitkä tiedostot tai kuinka vanhat
+choose where they go	valitse, minne ne menevät
+they are there already	ne ovat jo siellä
+%1 files to put away	%1 tiedostoa siivottavana
+%1 files put away	%1 tiedostoa siivottu
+choose	valitse
+the site can't be reached	sivustoon ei saada yhteyttä
+The site can't be reached.	Sivustoon ei saada yhteyttä.
+There is no calendar there.	Siellä ei ole kalenteria.
+That calendar is here already.	Kalenteri on jo täällä.
+That is not a calendar link: it starts with https:// or webcal://.	Se ei ole kalenterin linkki: se alkaa https:// tai webcal://.
+That is the calendar's page: take its secret address in iCal format, in the calendar's settings.	Se on kalenterin sivu: ota sen salainen iCal-osoite kalenterin asetuksista.
+after 1 day	1 päivän jälkeen
