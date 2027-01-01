@@ -97,6 +97,12 @@ CcPage {
         onChosen: k => page.session = k
     }
 
+    CcToggle {
+        title: "Open what was open last time"
+        sub: "After a restart, planned or not, your apps come back on their screens and workspaces, besides the ones chosen below. What you typed and didn't save can't come back."
+        checked: AequalynSettings.enabledPlugins.indexOf("windowMemory") >= 0
+        onToggled: v => AequalynSettings.togglePlugin("windowMemory", v)
+    }
     CcSection {
         title: "Which list"
         hint: "Each session can have its own apps, or open the same ones as another."

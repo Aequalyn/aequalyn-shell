@@ -52,7 +52,10 @@ Singleton {
     function idFor(t) {
         for (const k of root.known) if (k.toplevel === t) return k.id
         const id = root.nextId++
-        root.known = root.known.concat([{ toplevel: t, id: id }])
+        // labwc tells no one which workspace a window is on: the one in use when it came is
+        // the best there is (for window memory)
+        const on = root.workspaces.find(w => w.is_active)
+        root.known = root.known.concat([{ toplevel: t, id: id, workspace: on ? Number(on.id) || 0 : 0 }])
         return id
     }
 
@@ -268,7 +271,8 @@ Singleton {
         }
         // aequalyn-reopen asks for a window to close, as its own button does
         function windows(): string {
-            return JSON.stringify((root.windows || []).map(w => ({ id: w.id, app_id: w.app_id, title: w.title })))
+            return JSON.stringify((root.windows || []).map(w => ({ id: w.id, app_id: w.app_id, title: w.title,
+                workspace: (root.known.find(k => k.id === w.id) || {}).workspace || 0 })))
         }
         function close(id: string): string { root.closeWindow(Number(id)); return "ok" }
         function goto(id: string): string { root.activateWorkspace(Number(id), ""); return "ok" }
