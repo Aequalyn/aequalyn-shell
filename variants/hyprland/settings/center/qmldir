@@ -24,6 +24,7 @@ UpdatesService 1.0 UpdatesService.qml
 BackupService 1.0 BackupService.qml
 CcPluginRows 1.0 CcPluginRows.qml
 PluginSettings 1.0 PluginSettings.qml
+TidyRules 1.0 TidyRules.qml
 CcSearchableChoice 1.0 CcSearchableChoice.qml
 EqGraph 1.0 EqGraph.qml
 WindowBorderSection 1.0 WindowBorderSection.qml
