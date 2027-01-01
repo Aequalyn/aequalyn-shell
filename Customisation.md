@@ -2310,6 +2310,8 @@ Center."*
   and its shell, puts your settings back in place and restarts the shell. Your settings,
   themes and wallpapers stay as they are."
 
+- **If an update goes wrong**: the version that is kept (`aequalyn-safe status`) and **Go back to it** (`aequalyn-update --back`; your settings stay). An update that fails, is cut off or doesn't come up returns to it by itself and says so here and in a notification. There is no setting for it: it is always on.
+
 ### Backup
 
 *Page: Backup — "Keep your setup, or move it to another computer. Snapshots go back in
